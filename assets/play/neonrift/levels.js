@@ -2408,7 +2408,7 @@ CH1.forEach((x, i) => {
 // near the places a level already proves reachable (shards, checkpoints, plates, the portal); power-ups wait
 // next to checkpoints and in the cavern. All of it is generated, deterministic and data-only.
 // =====================================================================================================
-const POWERS = ['shield', 'speed', 'magnet', 'blaster'];
+const POWERS = ['shield', 'blaster', 'speed', 'scatter', 'magnet', 'frost', 'rail', 'nova'];
 function rng(seed) { let s = seed >>> 0 || 1; return () => { s ^= s << 13; s ^= s >>> 17; s ^= s << 5; return ((s >>> 0) % 100000) / 100000; }; }
 const top = (b) => b.p[1] + b.s[1] / 2;
 const bot = (b) => b.p[1] - b.s[1] / 2;

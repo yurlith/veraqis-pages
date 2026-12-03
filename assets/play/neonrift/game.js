@@ -12,7 +12,7 @@ import * as render from './render.js';
 import * as models from './models.js';
 import { buildWorld } from './world.js';
 import { LEVELS } from './levels.js';
-import { createPickups, POWER } from './pickups.js';
+import { createPickups, POWER, WEAPONS } from './pickups.js';
 import { buildDecor } from './decor.js';
 
 // ---------- physics and hero tuning (level design depends on the contract's numbers) ----------
@@ -34,8 +34,17 @@ const DASH_TIME = 0.2;
 const DASH_SPEED = DASH_DIST / DASH_TIME;
 const ZAP_RANGE = 14;
 const ZAP_CD = 0.45;
+const UP = new THREE.Vector3(0, 1, 0);
 const BLAST_RANGE = 18;      // the blaster reaches further than Vera's zap
 const BLAST_CD = 0.18;       // and fires on its own while the button is held
+// every weapon: range, cooldown, damage per ray, rays and their fan, pierce, freeze time, explosion radius
+const GUNS = {
+  blaster: { range: BLAST_RANGE, cd: BLAST_CD, dmg: 1, rays: 1, fan: 0, pierce: 0, stun: 0, boom: 0, width: 0.11 },
+  scatter: { range: 11, cd: 0.55, dmg: 1, rays: 5, fan: 0.32, pierce: 0, stun: 0, boom: 0, width: 0.07 },
+  rail: { range: 30, cd: 0.9, dmg: 3, rays: 1, fan: 0, pierce: 3, stun: 0, boom: 0, width: 0.16 },
+  frost: { range: 16, cd: 0.35, dmg: 1, rays: 1, fan: 0, pierce: 0, stun: 6, boom: 0, width: 0.1 },
+  nova: { range: 20, cd: 1.0, dmg: 2, rays: 1, fan: 0, pierce: 0, stun: 0, boom: 3.2, width: 0.13 },
+};
 const POUND_RADIUS = 2;
 const POUND_SPEED = 24;
 const AIR_DRAG = 3;           // m/s² — momentum is kept in the air when the stick is let go
@@ -84,6 +93,7 @@ const CAM = {
 };
 const ZAPPABLE = new Set(['enemy', 'node', 'switch', 'turret', 'sentry', 'crawler', 'warden', 'target']);
 const GAME_CODES = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'ShiftLeft', 'ShiftRight', 'KeyE', 'KeyZ', 'KeyX', 'KeyP', 'Tab',
+  'KeyC', 'Enter', 'Slash', 'Period', 'NumpadEnter', 'Numpad0',
   'Digit1', 'Digit2', 'Digit3', 'Numpad1', 'Numpad2', 'Numpad3']);
 const QKEY = 'veraqis.neonrift.quality';
 const QUALITIES = ['auto', 'high', 'medium', 'low'];
@@ -362,7 +372,7 @@ function play(api) {
       airJumps: S.airJumps, dashReady: true, dashT: 0, dashCd: 0, dashDir: new THREE.Vector3(), dashGround: false, trail: null,
       dashFrom: new THREE.Vector3(), lastDash: 0,
       glideFuel: GLIDE_TIME, gliding: false, pound: null, poundT: 0, zapT: 0, zapCd: 0, sniffCd: 0,
-      speedSm: 0, prev: new THREE.Vector3(), hintShown: false, pw: { shield: 0, speed: 0, magnet: 0, blaster: 0 },
+      speedSm: 0, prev: new THREE.Vector3(), hintShown: false, pw: { shield: 0, speed: 0, magnet: 0, blaster: 0, scatter: 0, rail: 0, frost: 0, nova: 0 },
       s: { speed: 0, vy: 0, grounded: true, action: 'idle', active: false, blink: false },
     };
   });
@@ -371,6 +381,8 @@ function play(api) {
   let pk = null;
   try { pk = createPickups({ scene, def }); } catch (err) { console.warn('Neon Rift: pick-ups off', err); }
   const pwLeft = (hh, kind) => (hh.pw && hh.pw[kind]) || 0;
+  // the weapon a hero holds (the last one picked up that still has time), or null
+  const weaponOf = (hh) => (hh.weapon && pwLeft(hh, hh.weapon) > 0 ? hh.weapon : null);
   const coinState = { got: 0, life: 0 };
   // set dressing along the floor edges (visual only); its density follows the quality tier
   let decor = null;
@@ -448,7 +460,8 @@ function play(api) {
   })();
   function paintReticle(t) {
     const hh = heroes[active];
-    const blast = hh.pw.blaster > 0;
+    const wk = weaponOf(hh);
+    const blast = !!wk;
     const can = hh.alive && mode === 'play' && (blast || hh.S.glide) && typeof W.aim === 'function';
     let a = null;
     if (can) {
@@ -456,7 +469,7 @@ function play(api) {
       retFrom.set(b.pos.x, b.pos.y + hh.S.height * 0.68, b.pos.z);
       for (const yaw of [cam.yaw, hh.yawVis]) {
         retDir.set(Math.sin(yaw), 0.12, Math.cos(yaw)).normalize();
-        try { a = W.aim(retFrom, retDir, blast ? BLAST_RANGE : ZAP_RANGE, 34); } catch { a = null; }
+        try { a = W.aim(retFrom, retDir, blast ? GUNS[wk].range : ZAP_RANGE, 34); } catch { a = null; }
         if (a && a.point) break;
       }
     }
@@ -466,7 +479,7 @@ function play(api) {
     reticle.sp.position.copy(a.point);
     const s = 0.9 + Math.min(1.4, a.dist * 0.05) + Math.sin(t * 8) * 0.05;
     reticle.sp.scale.set(s, s, 1);
-    reticle.mat.color.set(blast ? POWER.blaster.color : '#5ee7ff');
+    reticle.mat.color.set(blast ? POWER[wk].color : '#5ee7ff');
     reticle.mat.rotation = t * 1.5;
   }
   let active = 0;
@@ -536,7 +549,10 @@ function play(api) {
   pauseBtn.addEventListener('click', () => { togglePause(); if (!paused) api.stage.focus({ preventScroll: true }); });
   const qBtn = h('button', { class: 'g-btn g-btn--ghost nr-qbtn', type: 'button', title: 'Graphics quality' });
   qBtn.addEventListener('click', () => { cycleQuality(); api.stage.focus({ preventScroll: true }); });
-  bar.el.querySelector('.hud-quit')?.prepend(pauseBtn, qBtn);
+  const coopBtn = h('button', { class: 'g-btn g-btn--ghost nr-coopbtn', type: 'button', title: 'Two players on one screen (C)', 'aria-pressed': 'false' }, '2P ', h('span', { class: 'g-key' }, 'C'));
+  coopBtn.addEventListener('click', () => { setCoop(!coop); api.stage.focus({ preventScroll: true }); });
+  if (heroes.length < 2) coopBtn.hidden = true;
+  bar.el.querySelector('.hud-quit')?.prepend(pauseBtn, qBtn, coopBtn);
 
   // hero cards: portrait, name, hearts, key; a tap or click switches
   const cards = heroes.map((hh, i) => {
@@ -629,6 +645,16 @@ function play(api) {
   // ---------- input ----------
   const keys = new Set();
   const press = { jump: false, action: false, dash: false };
+  // ---------- two players on one screen ----------
+  // P1: WASD · Space · E · Left Shift · Tab (+ the first gamepad when there are two).
+  // P2: arrows · Enter · Right Shift · / · . — or a gamepad (the only one, or the second).
+  const press2 = { jump: false, action: false, dash: false };
+  const pad2 = { x: 0, y: 0, jump: false, act: false, on: false };
+  const gpPrev2 = [];
+  const inp2 = { wx: 0, wz: 0, mag: 0, jumpHeld: false, jumpPressed: false, actionPressed: false, actionHeld: false, dashPressed: false, camYaw: 0, camPitch: 0 };
+  const COOP_KEY = 'veraqis.neonrift.coop';
+  let coop = false;
+  let active2 = -1;
   const stick = { id: null, x: 0, y: 0, cx: 0, cy: 0 };
   const look = { dx: 0, dy: 0, zoom: 1 };
   const touches = new Map();
@@ -645,6 +671,7 @@ function play(api) {
   function clearInput() {
     keys.clear(); jumpTouch = false; restStick(); touches.clear(); pinch = 0; mouse = null;
     press.jump = press.action = press.dash = false;
+    press2.jump = press2.action = press2.dash = false;
     jumpBtn.classList.remove('on'); actBtn.classList.remove('on'); actTouch = false;
   }
   function onDown(e) {
@@ -667,6 +694,13 @@ function play(api) {
     if (e.code === 'KeyP') { if (!e.repeat) togglePause(); return; }
     keys.add(e.code);
     if (e.repeat) return;
+    if (e.code === 'KeyC') { setCoop(!coop); return; }
+    if (coop) {
+      if (e.code === 'Enter' || e.code === 'NumpadEnter' || e.code === 'Numpad0') { press2.jump = true; return; }
+      if (e.code === 'ShiftRight') { press2.action = true; return; }
+      if (e.code === 'Slash') { press2.dash = true; return; }
+      if (e.code === 'Period') { cycle2(1); return; }
+    }
     if (e.code === 'Space') press.jump = true;
     else if (e.code === 'KeyE') press.action = true;
     else if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') press.dash = true;
@@ -749,7 +783,7 @@ function play(api) {
   // with a blaster the button fires (and keeps firing while held) — for Pix too, whose button normally dashes
   holdBtn(actBtn, () => {
     const hh = heroes[active];
-    if (hh.S.dash && !(hh.pw && hh.pw.blaster > 0)) press.dash = true; else { press.action = true; actTouch = true; }
+    if (hh.S.dash && !weaponOf(hh)) press.dash = true; else { press.action = true; actTouch = true; }
   }, () => { actTouch = false; });
   holdBtn(swBtn, () => cycle(1));
   stickZone.addEventListener('contextmenu', (e) => e.preventDefault());
@@ -803,12 +837,19 @@ function play(api) {
   // gamepad: left stick moves, right stick turns the camera, A jump, X ability, B dash, LB/RB switch, Start pause
   const dz = (v, d = 0.16) => (Math.abs(v) < d ? 0 : (v - Math.sign(v) * d) / (1 - d));
   function pollPad() {
-    let gp = null;
+    let pads = [];
     try {
       const list = navigator.getGamepads ? navigator.getGamepads() : [];
-      for (const g of list) if (g && g.connected) { gp = g; break; }
-    } catch { gp = null; }
-    if (!gp) { pad.on = false; pad.x = pad.y = pad.cx = pad.cy = pad.zoom = 0; pad.jump = false; return; }
+      for (const g of list) if (g && g.connected) pads.push(g);
+    } catch { pads = []; }
+    // two players: the second gamepad is P2's; with only one gamepad it is P2's and P1 keeps the keyboard
+    let gp = pads[0] || null;
+    if (coop) {
+      const g2 = pads.length > 1 ? pads[1] : pads[0] || null;
+      if (pads.length < 2) gp = null;
+      pollPad2(g2);
+    } else { pad2.on = false; }
+    if (!gp) { pad.on = false; pad.x = pad.y = pad.cx = pad.cy = pad.zoom = 0; pad.jump = false; pad.act = false; return; }
     const b = (i) => !!(gp.buttons[i] && gp.buttons[i].pressed);
     let ax = gp.axes[0] || 0;
     let ay = gp.axes[1] || 0;
@@ -840,6 +881,49 @@ function play(api) {
     }
   }
 
+  function pollPad2(gp) {
+    if (!gp) { pad2.on = false; pad2.x = pad2.y = 0; pad2.jump = pad2.act = false; return; }
+    const b = (i) => !!(gp.buttons[i] && gp.buttons[i].pressed);
+    let ax = gp.axes[0] || 0; let ay = gp.axes[1] || 0;
+    const m = Math.hypot(ax, ay);
+    if (m < 0.18) { ax = 0; ay = 0; } else { const k = Math.min(1, (m - 0.18) / 0.82) / m; ax *= k; ay *= k; }
+    if (b(14)) ax = -1; if (b(15)) ax = 1; if (b(12)) ay = -1; if (b(13)) ay = 1;
+    pad2.on = true; pad2.x = ax; pad2.y = -ay; pad2.jump = b(0); pad2.act = b(2);
+    for (let i = 0; i < 16; i++) {
+      const now = b(i);
+      if (now && !gpPrev2[i]) {
+        if (mode === 'intro' && !paused) skipIntro();
+        else if (i === 9) togglePause();
+        else if (paused) { if (i === 0) togglePause(false); }
+        else if (i === 0) press2.jump = true;
+        else if (i === 1) press2.dash = true;
+        else if (i === 2) press2.action = true;
+        else if (i === 4) cycle2(-1);
+        else if (i === 5) cycle2(1);
+      }
+      gpPrev2[i] = now;
+    }
+  }
+  function readInput2() {
+    let x = 0; let y = 0;
+    if (pad2.on && (pad2.x || pad2.y)) { x = pad2.x; y = pad2.y; }
+    else {
+      x = (keys.has('ArrowRight') ? 1 : 0) - (keys.has('ArrowLeft') ? 1 : 0);
+      y = (keys.has('ArrowUp') ? 1 : 0) - (keys.has('ArrowDown') ? 1 : 0);
+    }
+    const mag = Math.min(1, Math.hypot(x, y));
+    const sy = Math.sin(cam.yaw); const cy = Math.cos(cam.yaw);
+    inp2.wx = sy * y - cy * x; inp2.wz = cy * y + sy * x;
+    const wl = Math.hypot(inp2.wx, inp2.wz);
+    if (wl > 1e-6) { inp2.wx /= wl; inp2.wz /= wl; }
+    inp2.mag = mag;
+    inp2.jumpHeld = keys.has('Enter') || keys.has('NumpadEnter') || keys.has('Numpad0') || pad2.jump;
+    inp2.jumpPressed = press2.jump;
+    inp2.actionPressed = press2.action;
+    inp2.actionHeld = keys.has('ShiftRight') || pad2.act;
+    inp2.dashPressed = press2.dash;
+    return inp2;
+  }
   function readInput() {
     let x = 0;
     let y = 0;
@@ -850,8 +934,9 @@ function play(api) {
       if (stick.id != null && (stick.x || stick.y)) { x = stick.x; y = stick.y; }
       else if (pad.on && (pad.x || pad.y)) { x = pad.x; y = pad.y; }
       else {
-        x = (keys.has('KeyD') || keys.has('ArrowRight') ? 1 : 0) - (keys.has('KeyA') || keys.has('ArrowLeft') ? 1 : 0);
-        y = (keys.has('KeyW') || keys.has('ArrowUp') ? 1 : 0) - (keys.has('KeyS') || keys.has('ArrowDown') ? 1 : 0);
+        const ar = !coop;     // in two-player mode the arrows belong to P2
+        x = (keys.has('KeyD') || (ar && keys.has('ArrowRight')) ? 1 : 0) - (keys.has('KeyA') || (ar && keys.has('ArrowLeft')) ? 1 : 0);
+        y = (keys.has('KeyW') || (ar && keys.has('ArrowUp')) ? 1 : 0) - (keys.has('KeyS') || (ar && keys.has('ArrowDown')) ? 1 : 0);
       }
     }
     const mag = Math.min(1, Math.hypot(x, y));
@@ -971,8 +1056,15 @@ function play(api) {
       try { below = W.raycast(tC.set(b.pos.x, b.pos.y + 0.2, b.pos.z), DOWN, 40); } catch { below = null; }
       cam.doomT = below ? 0 : cam.doomT + dt;
     }
+    let coopSep = 0;
     if (hh.alive && cam.doomT < 0.05) {
       focusTarget(hh, tA);
+      const h2 = coop && active2 >= 0 ? heroes[active2] : null;
+      if (h2 && h2.alive) {
+        focusTarget(h2, tD);
+        coopSep = Math.hypot(tD.x - tA.x, tD.z - tA.z);
+        tA.lerp(tD, 0.5);
+      }
       tB.set(b.vel.x, 0, b.vel.z).multiplyScalar(CAM.lookAhead);
       if (tB.lengthSq() > 2.6) tB.setLength(1.6);
       cam.ahead.lerp(tB, 1 - Math.exp(-dt * 2.6));
@@ -983,7 +1075,7 @@ function play(api) {
       cam.focus.y = smoothDamp(cam.focus.y, tA.y, cam.fvy, vt, dt);
     }
     cam.disp.copy(cam.focus);
-    let distMul = hh.S.cam * aspectK;
+    let distMul = hh.S.cam * aspectK * (1 + clamp((coopSep - 4) / 14, 0, 1.3));
     if (cam.swoop) {
       const s = cam.swoop;
       s.t += dt;
@@ -1219,9 +1311,11 @@ function play(api) {
   function zap(hh, blast = false) {
     if (hh.zapCd > 0) return;
     const b = hh.body;
-    const col = blast ? POWER.blaster.color : '#5ee7ff';
-    hh.zapCd = blast ? BLAST_CD : ZAP_CD; hh.zapT = 0.3; st.zaps++;
-    const range = blast ? BLAST_RANGE : ZAP_RANGE;
+    const wk = blast ? weaponOf(hh) || 'blaster' : null;
+    const gun = wk ? GUNS[wk] : null;
+    const col = wk ? POWER[wk].color : '#5ee7ff';
+    hh.zapCd = gun ? gun.cd : ZAP_CD; hh.zapT = 0.3; st.zaps++;
+    const range = gun ? gun.range : ZAP_RANGE;
     tA.set(b.pos.x, b.pos.y + hh.S.height * 0.68, b.pos.z);
     let found = false;
     if (typeof W.aim === 'function') {
@@ -1232,7 +1326,7 @@ function play(api) {
         if (a && a.point) { aimBest.copy(a.point); return true; }
         return false;
       };
-      found = tryAim(cam.yaw) || tryAim(hh.yawVis);
+      found = hh === heroes[active] ? tryAim(cam.yaw) || tryAim(hh.yawVis) : tryAim(hh.yawVis) || tryAim(cam.yaw);
     } else found = findAim(tA, cam.yaw, aimBest) || findAim(tA, hh.yawVis, aimBest);
     let yaw;
     if (found) yaw = Math.atan2(aimBest.x - b.pos.x, aimBest.z - b.pos.z);
@@ -1246,18 +1340,59 @@ function play(api) {
     const dir = new THREE.Vector3();
     if (found) dir.copy(aimBest).sub(zapFrom).normalize();
     else dir.set(Math.sin(yaw), 0, Math.cos(yaw));
+    if (gun && (gun.rays > 1 || gun.pierce || gun.boom || gun.stun)) { fireGun(hh, wk, gun, col, dir, range); return; }
     let hit = null;
     try { hit = W.zap(zapFrom.clone(), dir.clone(), range, { dmg: 1 }); } catch { hit = null; }
     const end = hit && hit.point ? hit.point.clone() : zapFrom.clone().addScaledVector(dir, range);
-    fx.beam?.(zapFrom.clone(), end, col, blast ? 0.11 : 0.07);
+    fx.beam?.(zapFrom.clone(), end, col, gun ? gun.width : 0.07);
     if (hit) fx.sparkle?.(end.clone(), col);
-    if (blast) sfx.tone(300, 0.09, 'sawtooth', 0.035, 140); else sfx.zap();
+    if (gun) sfx.tone(300, 0.09, 'sawtooth', 0.035, 140); else sfx.zap();
     if (hit && ZAPPABLE.has(hit.kind)) {
       sfx.tone(1320, 0.08, 'triangle', 0.04, 0, 0.05);
       // hit feedback: a marker where it landed and a short shake when something breaks
       if (hit.effect === 'stun' || hit.effect === 'damage') fx.text?.(end.clone().setY(end.y + 0.6), '✕', col);
       if (hit.effect === 'destroy') shakeCam(0.25);
     }
+  }
+  // scatter (a fan of rays), rail (pierces a line), frost (freezes), nova (explodes where it lands)
+  function fireGun(hh, wk, gun, col, dir0, range) {
+    const from = zapFrom.clone();
+    let frags = 0;
+    const hitFx = (h, end) => {
+      if (h && ZAPPABLE.has(h.kind)) {
+        if (h.effect === 'destroy') frags++;
+        else if (h.effect === 'stun' || h.effect === 'damage') fx.text?.(end.clone().setY(end.y + 0.6), wk === 'frost' ? '❄' : '✕', col);
+      }
+    };
+    for (let r = 0; r < gun.rays; r++) {
+      const dir = dir0.clone();
+      if (gun.rays > 1) dir.applyAxisAngle(UP, (r / (gun.rays - 1) - 0.5) * 2 * gun.fan).normalize();
+      let o = from.clone(); let left = range; let end = null;
+      for (let k = 0; k <= gun.pierce; k++) {
+        let h = null;
+        try { h = W.zap(o.clone(), dir.clone(), left, { dmg: gun.dmg, stun: gun.stun }); } catch { h = null; }
+        end = h && h.point ? h.point.clone() : o.clone().addScaledVector(dir, left);
+        hitFx(h, end);
+        if (!h || !gun.pierce || h.kind !== 'enemy') break;
+        left -= h.dist + 0.8;
+        if (left <= 0.5) break;
+        o = end.clone().addScaledVector(dir, 0.8);
+      }
+      fx.beam?.(from.clone(), end, col, gun.width);
+      if (gun.boom) {
+        let n = 0;
+        try { n = W.blast(end, gun.boom, gun.dmg); } catch { n = 0; }
+        fx.shockwave?.(end.clone(), col, gun.boom * 0.6);
+        fx.burst?.(end.clone(), col, 30, 6);
+        shakeCam(0.3);
+        if (n) sfx.noise(0.25, 0.1, 900);
+      } else fx.sparkle?.(end.clone(), col);
+    }
+    if (frags) shakeCam(0.25);
+    if (wk === 'rail') { sfx.tone(140, 0.25, 'sawtooth', 0.05, 900); shakeCam(0.15); }
+    else if (wk === 'scatter') sfx.noise(0.18, 0.09, 1800);
+    else if (wk === 'frost') sfx.tone(1700, 0.12, 'sine', 0.035, 900);
+    else if (wk === 'nova') sfx.tone(90, 0.3, 'square', 0.05, 40);
   }
   function sniff(hh) {
     if (hh.sniffCd > 0) return;
@@ -1284,7 +1419,7 @@ function play(api) {
   }
   function action(hh, input, onGround) {
     // the blaster: everyone shoots (Brick still pounds in the air)
-    if (pwLeft(hh, 'blaster') > 0 && !(hh.S.pound && !onGround)) zap(hh, true);
+    if (weaponOf(hh) && !(hh.S.pound && !onGround)) zap(hh, true);
     else if (hh.S.glide) zap(hh);
     else if (hh.S.pound) startPound(hh, onGround);
     else sniff(hh);
@@ -1331,7 +1466,7 @@ function play(api) {
       }
       if (input.dashPressed && S.dash && hh.dashReady && hh.dashT <= 0 && free) { startDash(hh, input); input.dashPressed = false; }
       if (input.actionPressed && hh.hurtT <= 0) action(hh, input, onGround);
-      else if (input.actionHeld && hh.hurtT <= 0 && pwLeft(hh, 'blaster') > 0 && hh.zapCd <= 0 && !(hh.S.pound && !onGround)) zap(hh, true);   // autofire
+      else if (input.actionHeld && hh.hurtT <= 0 && weaponOf(hh) && hh.zapCd <= 0 && !(hh.S.pound && !onGround)) zap(hh, true);   // autofire
     }
     // ---- glide: hold jump while falling ----
     hh.gliding = !!(S.glide && input && input.jumpHeld && !b.grounded && b.vel.y < 0 && hh.glideFuel > 0 && free && hh.dashT <= 0);
@@ -1462,7 +1597,7 @@ function play(api) {
     if (hh.active) { shakeCam(0.55); hitFlash(); buzz(70); }
     paintHearts(i, true);
     if (hh.hearts <= 0) { later(() => teamWipe(hh), 380); return; }
-    if (!hh.active) toast(api.toasts, `${hh.S.name} is under attack!`, 'bad', 2000);
+    if (!hh.active && !(coop && heroes[active2] === hh)) toast(api.toasts, `${hh.S.name} is under attack!`, 'bad', 2000);
     api.say(`${hh.S.name} was hit. ${hh.hearts} ${hh.hearts === 1 ? 'heart' : 'hearts'} left.`);
   }
   // A hero that is out plays its 'dead' animation for a moment, then pops back in at the checkpoint.
@@ -1716,6 +1851,7 @@ function play(api) {
       } else if (ev.type === 'power') {
         const P = POWER[ev.kind];
         if (!P) continue;
+        if (P.weapon) { for (const w of WEAPONS) hh.pw[w] = 0; hh.weapon = ev.kind; }
         hh.pw[ev.kind] = P.time;
         st.powers = (st.powers || 0) + 1;
         if (mission && mission.kind === 'nopower') failMission(`${hh.S.name} took a power-up`);
@@ -1730,7 +1866,7 @@ function play(api) {
   let shownFire = false;
   function paintPowers() {
     const hh = heroes[active];
-    const fire = hh.pw.blaster > 0;
+    const fire = !!weaponOf(hh);
     if (fire !== shownFire) {
       shownFire = fire;
       paintHint();
@@ -1743,7 +1879,7 @@ function play(api) {
     for (const k of list) {
       const left = hh.pw[k];
       const chip = h('span', { class: 'nr-pw nr-pw--' + k + (left < 3 ? ' low' : '') }, h('b', null, POWER[k].name), ' ', String(Math.ceil(left)),
-        k === 'blaster' ? (touchUI ? ' · hold FIRE' : ' · hold E') : '');
+        POWER[k].weapon ? (touchUI ? ' · hold FIRE' : ' · hold E') : '');
       powersEl.append(chip);
     }
     powersEl.classList.toggle('on', list.length > 0);
@@ -1859,6 +1995,7 @@ function play(api) {
   function select(i) {
     if (mode === 'intro') skipIntro();
     if (over || mode === 'won' || i < 0 || i >= heroes.length || i === active) return false;
+    if (coop && i === active2) active2 = active;          // P1 takes P2's hero: they swap
     const prev = heroes[active];
     prev.active = false; prev.gliding = false;
     active = i;
@@ -1886,7 +2023,33 @@ function play(api) {
   }
   function cycle(d) {
     if (heroes.length < 2) { if (mode === 'play') toast(api.toasts, 'Only Vera in this level.', 'info', 1400); return; }
-    select((active + d + heroes.length) % heroes.length);
+    let i = (active + d + heroes.length) % heroes.length;
+    if (coop && i === active2) i = (i + d + heroes.length) % heroes.length;
+    if (i !== active2) select(i);
+  }
+  // P2 switches among the heroes P1 is not playing
+  function cycle2(d) {
+    if (!coop || heroes.length < 3) return;
+    let i = active2;
+    do { i = (i + d + heroes.length) % heroes.length; } while (i === active);
+    if (i === active2) return;
+    heroes[active2].gliding = false;
+    active2 = i;
+    paintTeam(); paintHint();
+    sfx.tone(392, 0.07, 'triangle', 0.05); sfx.tone(587, 0.1, 'triangle', 0.05, 0, 0.06);
+    fx.sparkle?.(heroes[i].body.pos.clone().setY(heroes[i].body.pos.y + heroes[i].S.height + 0.2), heroes[i].S.color);
+  }
+  function setCoop(on) {
+    if (touchUI && on) { toast(api.toasts, 'Two players needs a keyboard or gamepads.', 'info', 2200); return; }
+    if (on && heroes.length < 2) { toast(api.toasts, 'Two players from level 2 on — this level has one hero.', 'info', 2400); return; }
+    coop = !!on;
+    active2 = coop ? heroes.findIndex((x, i) => i !== active) : -1;
+    try { window.localStorage.setItem(COOP_KEY, coop ? '1' : '0'); } catch { /* ignore */ }
+    coopBtn.classList.toggle('on', coop);
+    coopBtn.setAttribute('aria-pressed', String(coop));
+    paintTeam(); paintHint();
+    if (coop) toast(api.toasts, `2 players! P2 plays ${heroes[active2].S.name}: arrows move · Enter jump · Right Shift ability · / dash · . switch — or a gamepad.`, 'good', 5200);
+    else toast(api.toasts, 'Back to one player.', 'info', 1600);
   }
 
   // ---------- HUD painting ----------
@@ -1899,7 +2062,7 @@ function play(api) {
     c.el.classList.toggle('low', hh.hearts <= 1);
   }
   function paintTeam() {
-    cards.forEach((c, i) => { c.el.classList.toggle('on', i === active); c.el.setAttribute('aria-pressed', String(i === active)); paintHearts(i, false); });
+    cards.forEach((c, i) => { c.el.classList.toggle('on', i === active); c.el.classList.toggle('p2', coop && i === active2); c.el.classList.toggle('p1', coop && i === active); c.el.setAttribute('aria-pressed', String(i === active)); paintHearts(i, false); });
   }
   const K = (t) => h('span', { class: 'g-key' }, t);
   function paintHint() {
@@ -1911,8 +2074,11 @@ function play(api) {
       pix: [K('Space'), '×2 ', h('b', null, 'double jump'), ' · ', K('Shift'), ' ', h('b', null, 'dash'), ' ', meterEl, ' · ', K('E'), ' sniff · low tunnels'],
       brick: [K('Space'), ' + ', K('E'), ' ', h('b', null, 'ground-pound'), ' · pushes crates · heavy · laser-proof'],
     }[hh.id] || [];
-    const fire = hh.pw && hh.pw.blaster > 0;
-    hintEl.append(h('span', { class: 'nr-hint-n' }, hh.S.name), ...parts, ...(fire ? [' · ', K('E'), ' hold to ', h('b', null, 'fire')] : []));
+    const fire = !!(hh.pw && weaponOf(hh));
+    hintEl.append(h('span', { class: 'nr-hint-n' }, coop ? 'P1 ' + hh.S.name : hh.S.name), ...parts, ...(fire ? [' · ', K('E'), ' hold to ', h('b', null, 'fire')] : []));
+    if (coop && active2 >= 0) {
+      hintEl.append(h('br'), h('span', { class: 'nr-hint-n nr-hint-p2' }, 'P2 ' + heroes[active2].S.name), K('←↑↓→'), ' move · ', K('Enter'), ' jump · ', K('R-Shift'), ' ability · ', K('/'), ' dash · ', K('.'), ' switch — or a gamepad');
+    }
     actIc.textContent = hh.S.glide ? '⚡' : hh.S.dash ? '»' : '▼';
     actTxt.textContent = hh.S.glide ? 'ZAP' : hh.S.dash ? 'DASH' : 'POUND';
     actBtn.setAttribute('aria-label', hh.S.glide ? 'Zap' : hh.S.dash ? 'Dash' : 'Ground-pound');
@@ -2107,12 +2273,15 @@ function play(api) {
     shardT = Math.max(0, shardT - dt);
     const input = mode === 'play' && !over ? readInput() : null;
     press.jump = press.action = press.dash = false;
+    const input2 = coop && active2 >= 0 && mode === 'play' && !over ? readInput2() : null;
+    press2.jump = press2.action = press2.dash = false;
     // the heroes: the active one gets the input, the others idle where they are
     const steps = Math.max(1, Math.min(4, Math.ceil(dt / MAX_STEP)));
     const h2 = dt / steps;
     for (let k = 0; k < steps; k++) {
-      for (const hh of heroes) stepHero(hh, h2, hh.active ? input : null);
+      for (let i = 0; i < heroes.length; i++) { const hh = heroes[i]; stepHero(hh, h2, hh.active ? input : i === active2 ? input2 : null); }
       if (input) { input.jumpPressed = false; input.actionPressed = false; input.dashPressed = false; }
+      if (input2) { input2.jumpPressed = false; input2.actionPressed = false; input2.dashPressed = false; }
     }
     let evs = null;
     try { evs = W.update(clock, dt, heroes); } catch (err) { if (debug) console.warn(err); }
@@ -2157,6 +2326,8 @@ function play(api) {
 
   // ---------- start ----------
   later(() => { speak(story.intro); if (mission) toast(api.toasts, `Mission: ${mission.text}`, 'info', 4200); }, motion ? 1300 : 300);
+  // two players: remembered from the last time (keyboard and gamepad only)
+  try { if (window.localStorage.getItem(COOP_KEY) === '1' && !touchUI && heroes.length > 1) { coop = true; active2 = heroes.findIndex((x, i) => i !== active); coopBtn.classList.add('on'); coopBtn.setAttribute('aria-pressed', 'true'); } } catch { /* ignore */ }
   paintTeam(); paintHint(); paintQuality();
   fit();
   if (motion) buildIntro();
@@ -2176,9 +2347,11 @@ function play(api) {
       world: W,
       pk,
       culler,
+      coop: (on) => { if (on !== undefined) setCoop(!!on); return { coop, p1: heroes[active].id, p2: active2 >= 0 ? heroes[active2].id : null }; },
       decor: () => decor,
       coins: () => coinState.got,
       power: (kind, t = 10) => { heroes[active].pw[kind] = t; },
+      weapon: (kind, t = 15) => { const hh = heroes[active]; for (const w of WEAPONS) hh.pw[w] = 0; hh.weapon = kind; hh.pw[kind] = t; hh.zapCd = 0; },
       pw: () => ({ ...heroes[active].pw }),
       get R() { return R; },
       THREE,

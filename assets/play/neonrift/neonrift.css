@@ -260,7 +260,7 @@
 .nr-touchui .nr-boss{top:calc(max(10px,env(safe-area-inset-top)) + 150px);width:min(320px,60%)}
 @media (prefers-reduced-motion:reduce){.nr-talk,.nr-boss{transition:none}.nr-boss.open .nr-boss-fill{animation:none}}
 /* power-ups of the active hero: chips under the portal counter */
-.nr-powers{position:absolute;z-index:4;left:50%;top:calc(max(14px,env(safe-area-inset-top)) + 34px);transform:translateX(-50%);display:flex;gap:6px;opacity:0;pointer-events:none;transition:opacity .2s ease}
+.nr-powers{position:absolute;z-index:4;left:50%;top:calc(max(14px,env(safe-area-inset-top)) + 72px);transform:translateX(-50%);display:flex;gap:6px;opacity:0;pointer-events:none;transition:opacity .2s ease}
 .nr-powers.on{opacity:1}
 .nr-pw{font:700 12px var(--mono);letter-spacing:.4px;padding:4px 9px;border-radius:999px;background:rgba(10,8,26,.72);border:1px solid currentColor;white-space:nowrap}
 .nr-pw b{font-weight:800;text-transform:uppercase}
@@ -272,3 +272,12 @@
 @media (max-width:560px){.nr-touchui .nr-powers{top:calc(max(10px,env(safe-area-inset-top)) + 162px)}}
 @media (max-height:500px){.nr-touchui .nr-powers{top:auto;bottom:max(12px,env(safe-area-inset-bottom))}}
 .nr-tb--act.nr-tb--fire{background:radial-gradient(circle at 35% 30%,#ffd0b0,#ea3d0c 70%);border-color:#ff7a3d;box-shadow:0 0 26px rgba(255,122,61,.65)}
+/* two players */
+.nr-coopbtn.on{background:rgba(255,122,61,.18);border-color:#ff7a3d;color:#ffd0b0}
+.nr-touchui .nr-coopbtn{display:none}
+.nr-card.p1::before,.nr-card.p2::before{position:absolute;top:-8px;left:-6px;font:800 10px var(--mono);padding:2px 5px;border-radius:6px;letter-spacing:.5px;z-index:2}
+.nr-card.p1::before{content:"P1";background:#7c3aed;color:#fff}
+.nr-card.p2::before{content:"P2";background:#ff7a3d;color:#1a0a02}
+.nr-card.p2{border-color:#ff7a3d;box-shadow:0 0 0 2px rgba(255,122,61,.45)}
+.nr-hint-p2{color:#ffb98c}
+.nr-pw--scatter{color:#facc15}.nr-pw--rail{color:#a78bfa}.nr-pw--frost{color:#7dd3fc}.nr-pw--nova{color:#fb7185}
