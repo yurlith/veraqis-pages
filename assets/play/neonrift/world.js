@@ -1156,12 +1156,12 @@ export function buildWorld(def, { R = null, models = null, render = null } = {})
   // Phase n done → signal `<id>:<n>` latches on (floors can fall, gates can open); defeat → signal `<id>`.
   const sweepGeo = new THREE.BoxGeometry(1, 1, 1);
   ownGeo.push(sweepGeo);
-  const BHEX = { maw: '#ff8a3d', queen: '#c084fc', architect: '#3cffd0' };
+  const BHEX = { maw: '#ff8a3d', queen: '#c084fc', architect: '#3cffd0', wyrm: '#7dd3fc' };
   function newBoss(src, x, y, z) {
-    const kind = src.kind === 'queen' || src.kind === 'architect' ? src.kind : 'maw';
+    const kind = ['queen', 'architect', 'wyrm'].includes(src.kind) ? src.kind : 'maw';
     const e = newEnemy(src, kind, x, y, z);
     e.boss = true; e.id = String(src.id || kind);   // e.type is 'maw' | 'queen' | 'architect'
-    e.name = src.name || (kind === 'queen' ? 'The Null Queen' : kind === 'architect' ? 'The Architect' : 'The Maw');
+    e.name = src.name || (kind === 'queen' ? 'The Null Queen' : kind === 'architect' ? 'The Architect' : kind === 'wyrm' ? 'The Frost Wyrm' : 'The Maw');
     e.wake = num(src.wake, 20); e.reach = num(src.reach, 30); e.sinkBy = num(src.sink, kind === 'maw' ? 2.4 : 1.8);
     const ph = Array.isArray(src.phases) && src.phases.length ? src.phases : [{ need: 'timer' }];
     e.phases = ph.map((P) => {
@@ -1188,7 +1188,7 @@ export function buildWorld(def, { R = null, models = null, render = null } = {})
       group.add(mesh);
       return mesh;
     };
-    const SWC = { maw: [[3, 0.5, 0.9], [1.6, 0.2, 0.5]], queen: [[3, 1.6, 3], [1.2, 0.4, 1.6]], architect: [[0.8, 3, 2.4], [0.2, 1.4, 1.2]] }[kind];
+    const SWC = { maw: [[3, 0.5, 0.9], [1.6, 0.2, 0.5]], queen: [[3, 1.6, 3], [1.2, 0.4, 1.6]], architect: [[0.8, 3, 2.4], [0.2, 1.4, 1.2]], wyrm: [[1.6, 2.6, 3.2], [0.5, 1, 1.6]] }[kind];
     e.sw.core = mk(new THREE.Color(...SWC[0]), 1);
     e.sw.glow = mk(new THREE.Color(...SWC[1]), 0.5);
     e.s.phase = 1; e.s.shield = true; e.s.phases = e.phases.length;
@@ -2014,6 +2014,7 @@ export function buildWorld(def, { R = null, models = null, render = null } = {})
   const COL_MAW = new THREE.Color(3.0, 0.55, 0.2);
   const COL_QUEEN = new THREE.Color(2.2, 0.9, 3.0);
   const COL_ARCH = new THREE.Color(0.6, 3.0, 2.4);
+  const COL_WYRM = new THREE.Color(1.4, 2.4, 3.2);
   function bossTarget(e) {
     const ok = (h) => h && h.alive && bst(h.body).safeT <= 0 && (h.body.pos.x - e.base.x) ** 2 + (h.body.pos.z - e.base.z) ** 2 < e.reach * e.reach &&
       Math.abs(h.body.pos.y - e.floorY) < 9;
@@ -2129,22 +2130,23 @@ export function buildWorld(def, { R = null, models = null, render = null } = {})
     e.y += (ty - e.y) * Math.min(1, dt * 3);
     if (e.type === 'queen') { e.x = e.base.x + Math.sin(CLK.now * 0.5) * 2.2; e.z = e.base.z + Math.sin(CLK.now * 1.0) * 1.2; }
     else if (e.type === 'architect') { const a = CLK.now * 0.42; e.x = e.base.x + Math.sin(a) * 4.2; e.z = e.base.z + Math.cos(a) * 3.2; }
+    else if (e.type === 'wyrm') { const a = CLK.now * 0.32; e.x = e.base.x + Math.sin(a) * 6; e.z = e.base.z + Math.sin(a * 2) * 3; }
     else { e.x += (e.base.x - e.x) * Math.min(1, dt * 2); e.z += (e.base.z - e.z) * Math.min(1, dt * 2); }
     const tgt = bossTarget(e);
     if (tgt) { aimAt(e, tgt); e.yaw = turnTo(e.yaw, Math.atan2(e.aimV.x - e.x, e.aimV.z - e.z), 2.2 * dt); } else e.aimOn = false;
     const fight = !e.vulnerable && e.trans <= 0 && gd < 0.5;
     const has = (a) => P.attacks.includes(a);
-    const col = e.type === 'queen' ? COL_QUEEN : e.type === 'architect' ? COL_ARCH : COL_MAW;
+    const col = e.type === 'queen' ? COL_QUEEN : e.type === 'architect' ? COL_ARCH : e.type === 'wyrm' ? COL_WYRM : COL_MAW;
     if (fight && tgt) {
       if (has('volley')) {
         e.aimT -= dt * P.rate;
-        if (e.aimT <= 0) { e.volley = e.type === 'maw' ? 3 : e.type === 'architect' ? 5 : 4; e.volleyT = 0; e.aimT = 2.7; }
+        if (e.aimT <= 0) { e.volley = e.type === 'maw' ? 3 : e.type === 'architect' || e.type === 'wyrm' ? 5 : 4; e.volleyT = 0; e.aimT = 2.7; }
         if (e.volley > 0) {
           e.volleyT -= dt;
           if (e.volleyT <= 0) {
             e.volley--; e.volleyT = 0.2;
             // the Queen fans her volley; the Maw spits straight
-            const spread = e.type === 'queen' ? (e.volley - 1.5) * 0.12 : e.type === 'architect' ? (e.volley - 2) * 0.16 : 0;
+            const spread = e.type === 'queen' ? (e.volley - 1.5) * 0.12 : e.type === 'architect' ? (e.volley - 2) * 0.16 : e.type === 'wyrm' ? (e.volley - 2) * 0.22 : 0;
             const dx = e.aimV.x - e.x; const dz = e.aimV.z - e.z;
             const c = Math.cos(spread); const sn = Math.sin(spread);
             fire(e, e.x, e.y, e.z, dx * c + dz * sn, e.aimV.y - e.y, -dx * sn + dz * c, 6, 0.34, false, col, 6);
@@ -2165,7 +2167,7 @@ export function buildWorld(def, { R = null, models = null, render = null } = {})
             const a = rnd() * TAU; const r = k === 0 ? 0 : 1.5 + rnd() * 2;
             const px = b.pos.x + Math.sin(a) * r + b.vel.x * 0.6; const pz = b.pos.z + Math.cos(a) * r + b.vel.z * 0.6;
             const gy = castSolid(px, b.pos.y + 3, pz, 0, -1, 0, 12, null, false) ? b.pos.y + 3 - RC.t : b.pos.y;
-            fx('shockwave', V(px, gy + 0.05, pz), e.type === 'queen' ? '#e879f9' : e.type === 'architect' ? '#3cffd0' : '#ff8a3d', 1.3);
+            fx('shockwave', V(px, gy + 0.05, pz), e.type === 'queen' ? '#e879f9' : e.type === 'architect' ? '#3cffd0' : e.type === 'wyrm' ? '#7dd3fc' : '#ff8a3d', 1.3);
             const sh = fire(e, px, gy + 11 + k * 1.2, pz, 0, -1, 0, 9, 0.42, false, col, 3);
             if (sh) sh.dmg = 1;
           }

@@ -52,6 +52,7 @@ const CAST = {
   vera: { name: 'Vera', color: '#c4b5fd' }, pix: { name: 'Pix', color: '#5ee7ff' }, brick: { name: 'Brick', color: '#ffb347' },
   echo: { name: 'Echo', color: '#5ef2c0' }, queen: { name: 'The Null Queen', color: '#e879f9' }, maw: { name: 'The Maw', color: '#ff8a3d' },
   architect: { name: 'The Architect', color: '#5eead4' },
+  wyrm: { name: 'The Frost Wyrm', color: '#7dd3fc' },
 };
 const MKEY = 'veraqis.neonrift.missions';
 function missionsDone() { try { const v = JSON.parse(window.localStorage.getItem(MKEY) || '[]'); return Array.isArray(v) ? v : []; } catch { return []; } }
@@ -200,6 +201,19 @@ function drawFace(c, id, s) {
     c.fillStyle = '#0b1220'; rrect(c, -28, -10, 56, 16, 8); c.fill();
     c.fillStyle = '#3cffd0'; glow('#3cffd0', 1.8); rrect(c, -24, -5, 48, 6, 3); c.fill(); c.shadowBlur = 0;
     c.fillStyle = '#5eead4'; c.beginPath(); c.arc(0, 32, 5, 0, TAU); c.fill();
+  } else if (id === 'wyrm') {
+    // the Frost Wyrm: an ice dragon head with crystal horns and pale eyes
+    c.fillStyle = '#7dd3fc'; glow('#7dd3fc', 1.2);
+    for (const sd of [-1, 1]) { c.beginPath(); c.moveTo(sd * 18, -22); c.lineTo(sd * 34, -50); c.lineTo(sd * 26, -18); c.closePath(); c.fill(); }
+    c.shadowBlur = 0;
+    const wg = c.createLinearGradient(0, -26, 0, 40);
+    wg.addColorStop(0, '#e0f2fe'); wg.addColorStop(1, '#7aa6c8');
+    c.fillStyle = wg; rrect(c, -30, -26, 60, 46, 18); c.fill();
+    c.fillStyle = '#1e3350'; rrect(c, -24, 18, 48, 20, 8); c.fill();
+    c.fillStyle = '#e0f2fe'; for (let i = -2; i <= 2; i++) { c.beginPath(); c.moveTo(i * 9 - 3, 18); c.lineTo(i * 9, 27); c.lineTo(i * 9 + 3, 18); c.fill(); }
+    c.fillStyle = '#e0f2fe'; glow('#7dd3fc', 1.6);
+    for (const sd of [-1, 1]) { c.beginPath(); c.ellipse(sd * 13, -4, 7, 4, sd * 0.3, 0, TAU); c.fill(); }
+    c.shadowBlur = 0;
   } else if (id === 'maw') {
     // the Maw: an armoured eel head, jaws open, four amber eyes
     c.fillStyle = '#2a1c24'; c.beginPath(); c.ellipse(0, -4, 40, 30, 0, 0, TAU); c.fill();
@@ -1219,7 +1233,9 @@ function play(api) {
     } else {
       const ctrl = !input ? 0 : hh.hurtT > 0 ? 0.25 : 1;
       const mag = input ? input.mag * ctrl : 0;
-      const run = S.run * (hh.pw.speed > 0 ? 1.45 : 1);
+      // ice: on levels marked slippery, 'ice' floors keep your momentum (slow to start, slow to stop)
+      const icy = def.slippery && onGround && b.ground && b.ground.src && b.ground.src.m === 'ice';
+      const run = S.run * (hh.pw.speed > 0 ? 1.45 : 1) * (icy ? 1.12 : 1);
       const tx = input ? input.wx * run * mag : 0;
       const tz = input ? input.wz * run * mag : 0;
       let a;
@@ -1228,6 +1244,7 @@ function play(api) {
         if (onGround && b.vel.x * tx + b.vel.z * tz < 0) a *= 1.7;   // reversing: extra grip
       } else a = onGround ? S.decel * (hh.hurtT > 0 ? 0.3 : 1) : AIR_DRAG;
       if (hh.gliding) a *= 0.8;
+      if (icy) a *= 0.2;
       const dvx = tx - b.vel.x;
       const dvz = tz - b.vel.z;
       const dl = Math.hypot(dvx, dvz);
@@ -1501,6 +1518,8 @@ function play(api) {
       case 'shards': return (W.shards || 0) >= (W.shardsTotal || 0);
       case 'coins': return coinState.got >= (Number(mission.n) || 1);
       case 'nopower': return !st.powers;
+      case 'pacifist': return !st.enemies;
+      case 'allcoins': return !!pk && coinState.got >= pk.total;
       default: return false;
     }
   }
@@ -1673,6 +1692,7 @@ function play(api) {
           break;
         case 'enemyDown': {
           st.enemies++;
+          if (mission && mission.kind === 'pacifist' && !ev.boss) failMission('an enemy was fragged');
           sfx.good(3); sfx.noise(0.2, 0.08, 2400);
           if (ev.pos) { const p = toV3(ev.pos, new THREE.Vector3()); fx.burst?.(p.clone().setY(p.y + 0.6), '#3ddc97', 26, 5); fx.text?.(p.clone().setY(p.y + 1.6), '+50', '#3ddc97'); }
           break;

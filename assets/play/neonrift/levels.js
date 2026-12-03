@@ -1927,6 +1927,413 @@ function theArchitect() {
   };
 }
 
+// =====================================================================================================
+// CHAPTER 4 · THE AURORA GLACIER — the last rift shard fell north and froze. Polar night, aurora, snow.
+// New here: slippery ice (`slippery: true` levels — floors of 'ice' keep your momentum), a pacifist mission,
+// a relay station and the Frost Wyrm. Snow is 'sand' (white in this theme), rock is 'stone'.
+// =====================================================================================================
+const SNOW = 'sand';
+const ICE = 'ice';
+const AG = 'glow:#7cffb8';
+
+// ---------- 17 · AURORA GLACIER (ice) — sneak, don't fight ----------
+// A frozen lake where every step slides, a snow ridge, a thin-ice bridge that cracks under you, and a gate
+// Vera opens for twelve seconds. Crawlers and a drone patrol the ice: the mission is to leave them alone.
+function auroraGlacier() {
+  const blocks = [
+    span(-6, -6, 6, 6, -4, 0, SNOW),                                       // start
+    span(-11, 6, 11, 34, -4, 0, ICE),                                      // the frozen lake
+    post(-6, 14, 1.6, 0, 1.0, 'stone'), post(5, 20, 2, 0, 1.2, 'stone'), post(-3, 27, 1.4, 0, 0.8, 'stone'),
+    post(8.5, 30, 1.2, 0, 2.2, ICE),                                       // an ice pillar (Pix)
+    span(-11.6, 6, -11, 34, 0, 1.6, 'stone'), span(11, 6, 11.6, 34, 0, 1.6, 'stone'),
+    ...stairs(-3, 34, 3, 40, '+z', 3, 0, 1.5, 'stone'),
+    span(-6, 40, 6, 50, -2, 1.5, SNOW),                                    // the snow ridge
+    post(-5, 48.5, 1.2, 1.5, 2.6, 'stone'),                                // a boulder (Vera / Pix)
+    // the plateau, its gate wall and the portal hollow
+    span(-8, 62, 8, 80, -2, 1.5, SNOW),
+    span(-8.6, 62, -8, 80, 1.5, 3.5, 'stone'), span(8, 62, 8.6, 80, 1.5, 3.5, 'stone'),
+    post(5.5, 74, 1, 1.5, 3, 'stone'),                                     // node rock
+    ...wall('x', -8.6, 8.6, 80.3, 0.6, 1.5, 5, 'stone', [[-2, 2, 1.5, 4.9]]),
+    span(-6, 80, 6, 94, -2, 1.5, SNOW),
+    span(-2.2, 93.5, 2.2, 94, 1.5, 6, ICE), span(-2.6, 93.6, -2.2, 94, 1.5, 6, AG), span(2.2, 93.6, 2.6, 94, 1.5, 6, AG),
+  ];
+  // the thin-ice bridge: cracks a moment after you step on it, re-freezes after a few seconds
+  const crumbles = [51.2, 53.6, 56, 58.4, 60.8].map((z, i) => ({ p: [i % 2 ? 0.5 : -0.5, 1.25, z], s: [3, 0.5, 2.2], m: ICE, delay: 0.7, back: 3 }));
+  return {
+    chapter: 'Chapter 4 · The Aurora Glacier',
+    name: 'Aurora Glacier',
+    blurb: 'Polar night, and the ice is moving',
+    title: 'Aurora Glacier',
+    say: 'Echo picked up a cold signal from the north. The last shard of the rift — frozen in a glacier.',
+    intro: 'The rift is closed, but one shard flew north when the Architect fell. Now the aurora over the glacier glows the wrong colour, and something huge sleeps under the ice. The team follows the signal across a frozen lake where nothing stops sliding.',
+    brief: [
+      ['NEW · ICE', 'Ice floors are slippery: you speed up slowly and slide when you let go. Plan your stops.', true],
+      ['THIN ICE', 'The ice bridge cracks a moment after you step on it — keep moving, it re-freezes.', true],
+      ['GATE', 'Get everyone to the gate, then Vera zaps the node on the rock — it stays open for 20 s.', true],
+      ['MISSION', 'Expert: get through without a single frag.', true],
+    ],
+    mission: { kind: 'pacifist', text: 'no frags — sneak past everything' },
+    lesson: 'not every fight is worth it. Sliding past a crawler takes timing; fragging it costs you the mission.',
+    story: {
+      intro: [['pix', 'Cold. Cold cold cold.'], ['brick', 'Brick likes cold. Brick does not slide. Brick… slides.'], ['echo', 'Don’t hurt the creatures here. They’re only frozen and scared.']],
+      at: [
+        { p: [0, 1.5, 44], r: 4, lines: [['vera', 'That bridge is thin ice. One at a time — and don’t stop.']] },
+        { p: [0, 1.5, 70], r: 4, lines: [['echo', 'Under the glacier… something is breathing.']] },
+      ],
+      outro: [['vera', 'Not a single shot fired.'], ['echo', 'Good. Save your strength. The shard is guarded.']],
+    },
+    def: {
+      theme: 'ice',
+      slippery: true,
+      underside: true,
+      heroes: ['vera', 'pix', 'brick'],
+      start: { p: [0, 0, 0], yaw: 0 },
+      killY: -15,
+      par: 170,
+      blocks,
+      crumbles,
+      items: [
+        shard(0, 0 + SH, -4.5),                  // behind the start
+        shard(-6, 1.0 + SH, 14),                 // on a lake rock
+        shard(8.5, 2.2 + SH, 30),                // on the ice pillar (Pix)
+        shard(-10, 0 + SH, 32.5),                // lake corner
+        shard(-5, 2.6 + SH, 48.5),               // on the boulder
+        shard(0, 2.9, 56),                       // over the thin ice
+        shard(-7, 1.5 + SH, 63.5),               // plateau corner
+        shard(5.5, 3 + SH + 0.3, 76.5),          // by the node rock
+        shard(-5, 1.5 + SH, 92.5),               // portal hollow
+        shard(5, 1.5 + SH, 82),                  // portal hollow
+        checkpoint(0, 0, 8, 'lake'),
+        checkpoint(0, 1.5, 42, 'ridge'),
+        checkpoint(-3, 1.5, 65, 'plateau'),
+        checkpoint(-2, 1.5, 77, 'atgate'),
+        { type: 'node', id: 'gn', p: [5.5, 3, 74], time: 20 },
+        { type: 'door', p: [0, 1.5, 80.3], s: [4, 3.4, 0.6], when: 'gn' },
+        { type: 'portal', p: [0, 1.5, 89] },
+        sign(3, 0, -3, 'AURORA GLACIER · thin ice'),
+      ],
+      enemies: [
+        { type: 'crawler', p: [-4, 0, 20], range: 6 },
+        { type: 'crawler', p: [5, 0, 28], range: 5 },
+        { type: 'sentry', p: [0, 4.6, 70], path: [[-6, 4.6, 70], [6, 4.6, 70]], speed: 1.4, range: 9 },
+        { type: 'crawler', p: [-4, 1.5, 76], range: 4 },
+      ],
+      tips: [
+        tip(0, 0, 9, 3, 'Ice! You slide when you let go — start turning early.'),
+        tip(0, 1.5, 47, 3, 'Thin ice ahead: it cracks under you. Don’t stop on it.'),
+        tip(0, 1.5, 70, 3, 'Everyone to the gate first — then Vera zaps the node: it opens for 20 seconds.'),
+      ],
+    },
+    solve: [
+      ['go', 'all', 'ridge'],
+      ['go', 'all', 'plateau'],
+      ['go', 'all', 'atgate'],
+      ['zap', 'gn'],
+      ['go', 'all', 'portal'],
+    ],
+  };
+}
+
+// ---------- 18 · THE RELAY STATION (ice) — coins ----------
+// An old weather station on the ice. The heater (heavy plate, crate) melts the ice wall; Pix crawls through
+// the frozen vent to the generator switch that powers the lift; the antenna nodes light the bridge.
+function relayStation() {
+  const blocks = [
+    span(-6, -6, 6, 6, -4, 0, SNOW),                                       // start
+    span(-10, 6, 10, 30, -4, 0, SNOW),                                     // the yard
+    span(-4, 12, 4, 22, 0, 0.02, ICE),                                     // an ice patch (slide!)
+    span(-10, 30, -2, 31, 0, 4, 'metal'), span(2, 30, 10, 31, 0, 4, 'metal'), span(-2, 30, 2, 31, 3.4, 4, 'metal'),
+    span(-10.6, 6, -10, 30, 0, 2, 'stone'), span(10, 6, 10.6, 30, 0, 2, 'stone'),
+    // the station hall
+    span(-10, 31, 10, 56, -4, 0, 'metal'),
+    span(-10.6, 31, -10, 56, 0, 4, 'metal'), span(10, 31, 10.6, 56, 0, 4, 'metal'),
+    // the generator room: a frozen vent (Pix) in its wall
+    ...wall('z', 31, 41, 5.7, 0.6, 0, 4, 'metal', [[35, 37, 0, 1.1]]),
+    span(6, 40.4, 10, 41, 0, 4, 'metal'), span(5.4, 31, 10.6, 41, 4, 4.3, 'metal'),     // the generator room is roofed
+    // the lift shaft at the back, the upper deck
+    span(-4, 56, 10, 56.6, 0, 6.5, 'metal'),                               // back wall (the deck opens onto the ridge)
+    span(-10, 46, -4, 56, 2, 4.5, 'metal'),                                // upper deck (west)
+    post(-8.5, 44.5, 1, 0, 1.2, 'metal'),                                  // a locker (shard)
+    // outside: the antenna ridge and the bridge
+    span(-10, 56.6, -4, 66, 2, 4.5, SNOW),
+    post(-9, 64, 0.8, 4.5, 6.5, 'metal'), post(-5, 64, 0.8, 4.5, 6.5, 'metal'),
+    span(6, 64, 12, 82, 2, 4.5, SNOW),                                     // the far ledge with the portal
+    span(11.4, 64, 12, 82, 4.5, 5.5, 'stone'),
+  ];
+  return {
+    name: 'The Relay Station',
+    blurb: 'A weather station, frozen solid',
+    title: 'The Relay Station',
+    say: 'A weather station. If we power its antenna, we can track the shard.',
+    intro: 'Halfway up the glacier stands an abandoned relay station, frozen shut. Its antenna could pinpoint the shard — if the team can thaw the doors, restart the generator and climb to the roof before the aurora fades.',
+    brief: [
+      ['HEATER', 'Brick: push the crate onto the heater plate — the ice wall melts while it sits there.', true],
+      ['GENERATOR', 'Pix crawls through the frozen vent and throws the generator switch: the lift runs.', true],
+      ['ANTENNA', 'Vera zaps both antenna nodes — a shuttle starts running to the far ledge.', true],
+      ['MISSION', 'Collect {n} coins.', true],
+    ],
+    mission: { kind: 'coins', share: 0.75, text: 'collect {n} coins' },
+    lesson: 'a station is a machine: heat, power, signal — each hero runs one part of it.',
+    story: {
+      intro: [['vera', 'Heat first, then power, then the antenna.'], ['pix', 'I call the vent!'], ['brick', 'Brick calls the crate.']],
+      at: [
+        { p: [0, 0, 34], r: 4, lines: [['echo', 'The generator is behind that wall. Only Pix will fit.']] },
+        { p: [-7, 4.5, 60], r: 4, lines: [['vera', 'Two nodes on the antenna. Light both.']] },
+      ],
+      outro: [['echo', 'Signal locked. The shard is in the Wyrm’s nest, at the top of the glacier.'], ['brick', 'Wyrm. Big?'], ['echo', 'Very.']],
+    },
+    def: {
+      theme: 'ice',
+      slippery: true,
+      underside: true,
+      heroes: ['vera', 'pix', 'brick'],
+      start: { p: [0, 0, 0], yaw: 0 },
+      killY: -15,
+      par: 190,
+      blocks,
+      movers: [
+        { p: [-2.4, -0.25, 52], s: [3, 0.5, 3], m: 'metal', path: [[-2.4, -0.25, 52], [-2.4, 4.25, 52]], speed: 1.5, wait: 1.5, mode: 'pingpong', when: 'gen' },
+        { p: [-2.5, 4.25, 65], s: [3, 0.5, 3], m: 'metal', path: [[-2.5, 4.25, 65], [4.5, 4.25, 65]], speed: 2, wait: 1, mode: 'pingpong', when: ['an1', 'an2'] },
+      ],
+      hazards: [],
+      items: [
+        shard(0, 0 + SH, -4.5),                  // behind the start
+        shard(-9, 0 + SH, 8),                    // yard corner
+        shard(0, 1.2, 17),                       // over the ice patch
+        shard(8, 0 + SH, 38),                    // in the generator room (Pix)
+        shard(-8.5, 1.2 + SH, 44.5),             // on the step post
+        shard(-7, 4.5 + SH, 50),                 // upper deck
+        shard(-7, 6.5 + SH, 64),                 // on the antenna (Pix)
+        shard(9, 4.5 + SH, 80),                  // far ledge
+        shard(2, 0 + SH, 54),                    // by the lift
+        shard(-9, 0 + SH, 54.5),                 // hall corner
+        checkpoint(0, 0, 9, 'yard'),
+        checkpoint(-2, 0, 34, 'hall'),
+        checkpoint(-7, 4.5, 58, 'roof'),
+        { type: 'crate', tag: 'c3', p: [-6, 0.7, 20], s: [1.4, 1.4, 1.4] },
+        { type: 'plate', id: 'heat', p: [-6, 0, 27], heavy: true },
+        { type: 'door', p: [0, 0, 30.5], s: [4, 3.4, 1], when: 'heat' },
+        { type: 'switch', id: 'gen', p: [8, 0, 35.5] },
+        { type: 'node', id: 'an1', p: [-9, 6.5, 64] },
+        { type: 'node', id: 'an2', p: [-5, 6.5, 64] },
+        { type: 'portal', p: [9, 4.5, 75] },
+        sign(3, 0, -3, 'RELAY STATION 7 · out of service'),
+      ],
+      enemies: [
+        { type: 'crawler', p: [5, 0, 24], range: 6 },
+        { type: 'turret', p: [8.5, 0, 52], range: 13, rate: 0.9 },
+        { type: 'sentry', p: [9, 7, 72], path: [[8, 7, 68], [10, 7, 79]], speed: 1.3, range: 9 },
+      ],
+      tips: [
+        tip(-6, 0, 18, 3, 'Brick: push the crate onto the heater plate by the frozen door.'),
+        tip(4, 0, 36, 3, 'A frozen vent — only Pix fits. The generator switch is inside.'),
+        tip(-1, 0, 49, 3, 'The lift runs once the generator is on.'),
+      ],
+    },
+    solve: [
+      ['push', 'c3', [-6, 27]],
+      ['go', 'all', 'hall'],
+      ['hit', 'pix', 'gen'],
+      ['go', 'all', 'roof'],
+      ['zap', 'an1'], ['zap', 'an2'],
+      ['go', 'all', 'portal'],
+    ],
+  };
+}
+
+// ---------- 19 · AVALANCHE RUN (ice) — against the clock ----------
+// Ice floes drift across a crevasse (they are slippery too), a launch pad up the ice wall, frost beams that
+// pulse across the shelf, thin ice, and the climb to the ridge where the Wyrm's nest begins.
+function avalancheRun() {
+  const blocks = [
+    span(-6, -6, 6, 8, -4, 0, SNOW),                                       // start
+    span(-8, 22, 8, 34, -4, 0, SNOW),                                      // the snow shelf
+    post(-6, 30, 1.6, 0, 1.2, 'stone'), post(6, 26, 1.4, 0, 2.2, ICE),
+    span(-8, 34.5, 8, 50, -2, 3.4, ICE),                                   // the upper ice shelf
+    span(-8.6, 34.5, -8, 50, 3.4, 4.4, 'stone'), span(8, 34.5, 8.6, 50, 3.4, 4.4, 'stone'),
+    span(-7, 62, 7, 78, -2, 3.4, SNOW),                                    // the ridge
+    ...stairs(-3, 68, 3, 74, '+z', 3, 3.4, 4.6, 'stone'),
+    span(-6, 74, 6, 84, 0, 4.6, SNOW),                                     // the nest gate
+    span(-2.4, 83.5, 2.4, 84, 4.6, 9.4, ICE), span(-2.8, 83.6, -2.4, 84, 4.6, 9.4, AG), span(2.4, 83.6, 2.8, 84, 4.6, 9.4, AG),
+  ];
+  const crumbles = [51.2, 53.6, 56, 58.4, 60.8].map((z, i) => ({ p: [i % 2 ? -0.6 : 0.6, 3.15, z], s: [3, 0.5, 2.2], m: ICE, delay: 0.6, back: 2.5 }));
+  return {
+    name: 'Avalanche Run',
+    blurb: 'The glacier is waking — run',
+    title: 'Avalanche Run',
+    say: 'The whole glacier is shaking. Whatever’s up there knows we’re coming.',
+    intro: 'The signal leads straight up the glacier, and the glacier is not happy about it. Ice floes drift over a crevasse, frost beams pulse across the shelves and the thin ice cracks behind you. There is no time to be careful — only time to be fast.',
+    brief: [
+      ['ICE FLOES', 'The floes drift across the crevasse. They are ice too — land and stop gently.', true],
+      ['LAUNCH PAD', 'The pad throws you up the ice wall. Steer forward in the air.', true],
+      ['FROST BEAMS', 'They pulse — cross between pulses. Brick walks straight through.', true],
+      ['MISSION', 'Hard: reach the nest gate in under 2:00.', true],
+    ],
+    mission: { kind: 'time', t: 120, text: 'clear it in under 2:00' },
+    lesson: 'speed on ice is a plan, not a reflex: line up each jump before you need it.',
+    story: {
+      intro: [['vera', 'Up. Fast. Don’t stop on the ice.'], ['pix', 'Finally, a level that wants me to run!']],
+      at: [
+        { p: [0, 3.4, 40], r: 4, lines: [['echo', 'Frost beams. Its breath is in the ice itself.']] },
+        { p: [0, 3.4, 66], r: 4, lines: [['brick', 'Brick hears it. Under the ice. Breathing.']] },
+      ],
+      outro: [['echo', 'The nest. The shard is inside — and so is the Wyrm.']],
+    },
+    def: {
+      theme: 'ice',
+      slippery: true,
+      underside: true,
+      heroes: ['vera', 'pix', 'brick'],
+      start: { p: [0, 0, 0], yaw: 0 },
+      killY: -15,
+      par: 120,
+      blocks,
+      crumbles,
+      movers: [
+        { p: [-3, -0.25, 10.2], s: [3.4, 0.5, 3.4], m: ICE, path: [[-3, -0.25, 10.2], [3, -0.25, 10.2]], speed: 1.4, wait: 0.8, mode: 'pingpong' },
+        { p: [3, -0.25, 14.8], s: [3.4, 0.5, 3.4], m: ICE, path: [[3, -0.25, 14.8], [-3, -0.25, 14.8]], speed: 1.4, wait: 0.8, mode: 'pingpong' },
+        { p: [-3, -0.25, 19.4], s: [3.4, 0.5, 3.4], m: ICE, path: [[-3, -0.25, 19.4], [3, -0.25, 19.4]], speed: 1.4, wait: 0.8, mode: 'pingpong' },
+      ],
+      hazards: [
+        ...curtain(-8, 8, 40, 3.75, 3, { period: [1.3, 1.5] }),
+        ...curtain(-8, 8, 45, 3.75, 3, { period: [1.3, 1.5], phase: 1.0 }),
+      ],
+      items: [
+        shard(0, 0 + SH, -4.5),                  // behind the start
+        shard(0, 1.4, 12.5),                     // between the floes
+        shard(-6, 1.2 + SH, 30),                 // on a rock
+        shard(6, 2.2 + SH, 26),                  // on the ice pillar (Pix)
+        shard(-7, 3.4 + SH, 36),                 // upper shelf corner
+        shard(0, 4.8, 42.5),                     // between the beams
+        shard(0, 5, 56),                         // over the thin ice
+        shard(6, 3.4 + SH, 64),                  // ridge corner
+        shard(-5, 4.6 + SH, 82),                 // by the gate
+        shard(5, 4.6 + SH, 82),                  // by the gate
+        checkpoint(0, 0, 24, 'shelf'),
+        checkpoint(0, 3.4, 37, 'upper'),
+        checkpoint(0, 3.4, 64, 'ridge'),
+        { type: 'bounce', p: [0, 0, 33.2], power: 15 },
+        { type: 'portal', p: [0, 4.6, 79] },
+        sign(3, 0, -3, 'AVALANCHE RUN · do not stop'),
+      ],
+      enemies: [
+        { type: 'crawler', p: [4, 0, 30], range: 5 },
+        { type: 'sentry', p: [0, 6.5, 66], path: [[-5, 6.5, 66], [5, 6.5, 66]], speed: 1.6, range: 9 },
+      ],
+      tips: [
+        tip(0, 0, 6, 3, 'Ice floes! Hop on as one drifts close — they are slippery too.'),
+        tip(0, 0, 31, 3, 'Launch pad: it throws you up the ice wall. Steer forward.'),
+        tip(0, 3.4, 47, 3, 'Thin ice — keep running.'),
+      ],
+    },
+    solve: [
+      ['go', 'all', 'shelf'],
+      ['go', 'all', 'upper'],
+      ['go', 'all', 'ridge'],
+      ['go', 'all', 'portal'],
+    ],
+  };
+}
+
+// ---------- 20 · THE FROST WYRM (ice boss) ----------
+// An ice plate high on the glacier, slippery underfoot, with nothing but sky around it. 1 · Brick holds the
+// heavy plate, Pix the light one → the armour cracks: zap ×3. 2 · Vera lights the three timed nodes on the
+// ice pillars → zap ×3. 3 · ice crawlers hatch: Brick pounds them, then zap ×3. Blasters on the rim.
+function theFrostWyrm() {
+  const blocks = [
+    span(-5, -6, 5, 6, -4, 0, SNOW),                                       // start
+    span(-2, 6, 2, 24, -4, 0, SNOW),                                       // the ridge path
+    span(-6, 24, 6, 30, -4, 0, SNOW),                                      // the nest gate
+    post(-5, 29.5, 0.8, 0, 6, ICE), post(5, 29.5, 0.8, 0, 6, ICE),
+    // the ice plate
+    span(-17, 30, 17, 66, -4, 0, ICE),
+    // a low snow rim (a jump stops you; it does not stop a slide off the open ends)
+    span(-17.6, 30, -17, 66, 0, 0.6, SNOW), span(17, 30, 17.6, 66, 0, 0.6, SNOW),
+    ...ring(0, 48, 7, 20, 0, (Math.PI * 2) / 20, (x, z) => post(x, z, 0.4, 0, 0.06, AG)),
+    // pillars: cover and the node pillars
+    post(-10, 38, 1.4, 0, 2.2, ICE), post(10, 38, 1.4, 0, 2.2, ICE), post(-10, 58, 1.4, 0, 2.2, ICE), post(10, 58, 1.4, 0, 2.2, ICE),
+    post(-15, 48, 1.2, 0, 2.2, 'stone'), post(15, 48, 1.2, 0, 2.2, 'stone'), post(0, 63, 1.2, 0, 2.2, 'stone'),
+    // the shrine with the portal
+    span(-4, 66, 4, 78, -4, 0, SNOW),
+    post(-3.4, 77.4, 0.6, 0, 6, AG), post(3.4, 77.4, 0.6, 0, 6, AG), span(-3.4, 77.2, 3.4, 77.6, 5.6, 6, AG),
+  ];
+  return {
+    name: 'The Frost Wyrm',
+    blurb: 'The last shard has a guardian',
+    title: 'The Frost Wyrm',
+    say: 'There it is. The shard is in its chest. We take it back — together.',
+    intro: 'At the top of the glacier the ice is smooth as glass and open to the sky. Coiled above it, the Frost Wyrm — born from the rift’s last flare — guards the final shard inside its chest. Its breath freezes the floor into a rink. Keep your footing, keep your team, and do not fall.',
+    brief: [
+      ['PHASE 1', 'Brick holds the heavy plate, Pix the light one: its armour cracks — zap it three times.', true],
+      ['PHASE 2', 'Vera: light the three timed nodes on the pillars, then zap it three times.', true],
+      ['PHASE 3', 'Ice crawlers hatch: Brick pounds them, then zap. The whole floor is ice — mind the edges.', true],
+      ['MISSION', 'Expert: win without anybody falling off.', true],
+    ],
+    mission: { kind: 'nofall', text: 'nobody falls off the ice' },
+    lesson: 'footing is a resource. On ice the team that moves less — and together — wins.',
+    story: {
+      intro: [['echo', 'The Frost Wyrm. The rift’s last flare gave it life.'], ['vera', 'And the shard gives it power. We take it back.'], ['pix', 'On ICE? Of course it’s on ice.']],
+      on: {
+        'wyrm:start': [['echo', 'The plates! Its armour draws cold through them!']],
+        'wyrm:1': [['vera', 'It’s cracking! The pillars next — I’ll light them!']],
+        'wyrm:2': [['brick', 'Little ice things. Brick pounds little ice things.']],
+        wyrm: [['echo', 'The shard is free. The glacier is just ice again.'], ['pix', 'Can we go somewhere warm now?']],
+      },
+      outro: [['echo', 'Every shard is home. The city glows all the way to the north.'], ['vera', 'Then we’re done?'], ['echo', 'For now. There are always other worlds.']],
+    },
+    def: {
+      theme: 'ice',
+      slippery: true,
+      heroes: ['vera', 'pix', 'brick'],
+      start: { p: [0, 0, 0], yaw: 0 },
+      killY: -15,
+      par: 220,
+      blocks,
+      items: [
+        shard(0, 0 + SH, -4.5),                  // behind the start
+        shard(0, 1.6, 15),                       // over the path
+        shard(-10, 2.2 + SH, 38),                // on an ice pillar (Pix)
+        shard(10, 2.2 + SH, 58),                 // on an ice pillar (Pix)
+        shard(-16, 0 + SH, 31.5),                // plate corner
+        shard(16, 0 + SH, 31.5),                 // plate corner
+        shard(-16, 0 + SH, 64.5),                // plate corner
+        shard(16, 0 + SH, 64.5),                 // plate corner
+        shard(0, 1.4, 48),                       // the centre — after the fight
+        shard(3, 0 + SH, 76.5),                  // behind the portal
+        checkpoint(0, 0, 27, 'gate'),
+        checkpoint(-13, 0, 33, 'plate'),
+        { type: 'plate', id: 'wp1', p: [-12, 0, 48], heavy: true },
+        { type: 'plate', id: 'wp2', p: [12, 0, 48] },
+        { type: 'node', id: 'wn1', p: [-15, 2.2, 48], time: 12 },
+        { type: 'node', id: 'wn2', p: [15, 2.2, 48], time: 12 },
+        { type: 'node', id: 'wn3', p: [0, 2.2, 63], time: 12 },
+        { type: 'portal', p: [0, 0, 72], when: 'wyrm' },
+        sign(3, 0, -3, 'THE NEST · turn back'),
+      ],
+      enemies: [
+        { type: 'boss', kind: 'wyrm', id: 'wyrm', name: 'The Frost Wyrm', p: [0, 5.4, 48], floor: 0, wake: 18, reach: 30, phases: [
+          { need: 'plates', ids: ['wp1', 'wp2'], window: 7, hits: 3, attacks: ['volley', 'rain'] },
+          { need: 'nodes', ids: ['wn1', 'wn2', 'wn3'], window: 6, hits: 3, attacks: ['volley', 'ring', 'rain'], rate: 1.15 },
+          { need: 'minions', minions: 3, window: 6, hits: 3, attacks: ['volley', 'ring', 'sweep', 'rain'], rate: 1.3 },
+        ] },
+      ],
+      tips: [
+        tip(0, 0, 27, 3, 'The Wyrm’s nest. Brick: heavy plate on the left. Pix: light plate on the right. The floor is ice!'),
+        tip(-13, 0, 44, 3, 'Node pillars: Vera lights all three — they stay lit for 12 s.'),
+      ],
+      powers: [{ kind: 'blaster', p: [-15, 1, 34] }, { kind: 'shield', p: [15, 1, 34] }, { kind: 'blaster', p: [15, 1, 62] }, { kind: 'magnet', p: [-15, 1, 62] }],
+    },
+    solve: [
+      ['go', 'all', 'plate'],
+      ['go', 'brick', 'wp1'], ['go', 'pix', 'wp2'],
+      ['zap', 'wn1'], ['zap', 'wn2'], ['zap', 'wn3'],
+      ['set', 'wyrm', 60],
+      ['expire', 'wn1'], ['expire', 'wn2'], ['expire', 'wn3'],
+      ['go', 'all', 'portal'],
+    ],
+  };
+}
+
 export const LEVELS = [
   rooftopRun(),
   foxInTheWires(),
@@ -1944,6 +2351,10 @@ export const LEVELS = [
   containment(),
   reactorSpire(),
   theArchitect(),
+  auroraGlacier(),
+  relayStation(),
+  avalancheRun(),
+  theFrostWyrm(),
 ];
 
 // ---------- Chapter 1 story beats and missions (merged into levels 1–8) ----------
