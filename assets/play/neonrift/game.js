@@ -2351,6 +2351,9 @@ function play(api) {
       decor: () => decor,
       coins: () => coinState.got,
       power: (kind, t = 10) => { heroes[active].pw[kind] = t; },
+      fire: () => { const hh = heroes[active]; hh.zapCd = 0; zap(hh, !!weaponOf(hh)); },
+      // scripted co-op walk for the site clips: P1 forward-left, P2 forward-right, both jump now and then
+      hold: (i) => { keys.delete('KeyW'); keys.delete('ArrowUp'); if (i % 8 < 6) { keys.add('KeyW'); keys.add('ArrowUp'); keys.add(i % 16 < 8 ? 'KeyA' : 'KeyD'); keys.add(i % 16 < 8 ? 'ArrowRight' : 'ArrowLeft'); } else { keys.delete('KeyA'); keys.delete('KeyD'); keys.delete('ArrowLeft'); keys.delete('ArrowRight'); } if (i % 8 === 3) { press.jump = true; press2.jump = true; } },
       weapon: (kind, t = 15) => { const hh = heroes[active]; for (const w of WEAPONS) hh.pw[w] = 0; hh.weapon = kind; hh.pw[kind] = t; hh.zapCd = 0; },
       pw: () => ({ ...heroes[active].pw }),
       get R() { return R; },
