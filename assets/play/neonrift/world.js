@@ -923,7 +923,7 @@ export function buildWorld(def, { R = null, models = null, render = null } = {})
   }
   function stomp(body, me, e) {
     const pix = me && (me.id === 'pix' || body.heavy);
-    if (pix && !e.armoured) {
+    if (pix && !e.armoured && !(e.noStomp && !body.heavy)) {
       killEnemy(e, 'stomp');
       body.vel.y = 9;
     } else {
@@ -1232,8 +1232,30 @@ export function buildWorld(def, { R = null, models = null, render = null } = {})
     e.home = V(x, y, z); e.wx = x; e.wz = z; e.wanderT = 0; e.steerT = rnd() * 0.1; e.heading = e.yaw; e.armoured = !!armoured;
     e.s.armoured = !!armoured;
     e.speed = 3; e.state = 'patrol';
+    // variants: swift (fast, fragile, small, magenta), brute (slow, 5 hits, double damage, only Brick stomps it)
+    const v = String(src.variant || '');
+    if (v === 'swift') {
+      e.variant = v; e.speed = 5.2; e.zhp = 1; e.range = e.s.range = e.s.range * 1.2;
+      e.body.radius = 0.35; e.body.height = 0.55; tintVis(e.vis, '#ff4fd8', 0.75);
+    } else if (v === 'brute') {
+      e.variant = v; e.speed = 2.1; e.zhp = 5; e.dmg = 2; e.noStomp = true;
+      e.body.radius = 0.68; e.body.height = 1.0; tintVis(e.vis, '#ff6a2a', 1.45);
+    }
     enemies.push(e); crawlers.push(e);
     return e;
+  }
+  // a variant look: scale the model and pull its colours toward a hue (materials are cloned, never shared)
+  function tintVis(vis, hex, scale) {
+    if (!vis || !vis.root) return;
+    const tint = new THREE.Color(hex);
+    vis.root.scale.setScalar(scale);
+    vis.root.traverse((o) => {
+      if (!o.material || Array.isArray(o.material)) return;
+      const m = o.material.clone();
+      if (m.color) m.color.lerp(tint, 0.45);
+      if (m.emissive) m.emissive.lerp(tint, 0.6);
+      o.material = m;
+    });
   }
   for (const src of Array.isArray(def.enemies) ? def.enemies : []) {
     if (!src || !Array.isArray(src.p)) continue;
@@ -1860,8 +1882,8 @@ export function buildWorld(def, { R = null, models = null, render = null } = {})
         if (hb.pos.y > top - 0.05 || hb.pos.y + hb.height < b.pos.y + 0.05) continue;
         const dx = hb.pos.x - b.pos.x; const dz = hb.pos.z - b.pos.z; const rr = hb.radius + b.radius - 0.05;
         if (dx * dx + dz * dz > rr * rr) continue;
-        if (hb.pos.y > top - 0.35 && hb.vel.y <= 0.5 && (h.id === 'pix' || hb.heavy) && !e.armoured) { killEnemy(e, 'stomp'); hb.vel.y = 9; hb.grounded = false; break; }
-        if (hurt(h, 1, b.pos.x, b.pos.y + 0.35, b.pos.z, dx, dz, KNOCK_UP, 'crawler')) e.hitPause = 0.9;
+        if (hb.pos.y > top - 0.35 && hb.vel.y <= 0.5 && (h.id === 'pix' || hb.heavy) && !e.armoured && !(e.noStomp && !hb.heavy)) { killEnemy(e, 'stomp'); hb.vel.y = 9; hb.grounded = false; break; }
+        if (hurt(h, e.dmg || 1, b.pos.x, b.pos.y + 0.35, b.pos.z, dx, dz, KNOCK_UP, 'crawler')) e.hitPause = 0.9;
       }
     }
   }

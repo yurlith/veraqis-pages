@@ -13,6 +13,7 @@ import * as models from './models.js';
 import { buildWorld } from './world.js';
 import { LEVELS } from './levels.js';
 import { createPickups, POWER } from './pickups.js';
+import { buildDecor } from './decor.js';
 
 // ---------- physics and hero tuning (level design depends on the contract's numbers) ----------
 const G = 26;                 // gravity, m/s²
@@ -371,6 +372,10 @@ function play(api) {
   try { pk = createPickups({ scene, def }); } catch (err) { console.warn('Neon Rift: pick-ups off', err); }
   const pwLeft = (hh, kind) => (hh.pw && hh.pw[kind]) || 0;
   const coinState = { got: 0, life: 0 };
+  // set dressing along the floor edges (visual only); its density follows the quality tier
+  let decor = null;
+  try { decor = buildDecor({ scene, def, theme: def.theme || 'neon', seed: (api.index || 0) + 1, quality: R.quality }); } catch (err) { if (debug) console.warn('Neon Rift: decor off', err); }
+  let decorQ = R.quality;
   // the target reticle: a ring over whatever the next shot would hit (Vera, or anyone with a blaster)
   const reticle = (() => {
     const cv = document.createElement('canvas'); cv.width = cv.height = 128;
@@ -387,6 +392,60 @@ function play(api) {
     return { sp, mat, tex };
   })();
   const retDir = new THREE.Vector3(); const retFrom = new THREE.Vector3();
+  // small-feature culling: a world object whose bounding sphere would cover only a few pixels is moved to
+  // layer 1, which the camera (and the shadow camera) do not draw. It leaves .visible alone, which the world
+  // uses for its own state (open doors, dead enemies). Re-checked a few times a second.
+  const culler = (() => {
+    // per mesh, so a laser's tiny housings drop out far away while its long beam stays
+    const list = [];
+    const SKIP = /^prop:(shard|portal|checkpoint|gate)/;
+    const group = W.group || null;
+    const sp = new THREE.Sphere();
+    if (group) {
+      group.updateMatrixWorld(true);
+      for (const ch of group.children) {
+        if (SKIP.test(ch.name || '') || /^static|^surface/.test(ch.name || '')) continue;
+        ch.traverse((o) => {
+          if (!(o.isMesh || o.isSprite || o.isPoints || o.isLine) || o.isInstancedMesh) return;
+          const g = o.geometry;
+          if (!g) return;
+          if (!g.boundingSphere) g.computeBoundingSphere();
+          if (!g.boundingSphere) return;
+          sp.copy(g.boundingSphere).applyMatrix4(o.matrixWorld);
+          if (sp.radius > 3) return;                     // long or big parts stay
+          list.push({ o, c: g.boundingSphere.center.clone(), r: g.boundingSphere.radius, culled: false });
+        });
+      }
+    }
+    let t = 0;
+    const c = new THREE.Vector3(); const sc = new THREE.Vector3();
+    const api = {
+      n: list.length,
+      culled: 0,
+      update(dt) {
+        t -= dt;
+        if (t > 0 || !list.length) return;
+        t = 0.2;
+        const camObj = R.camera;
+        const k = (R.renderer.domElement.clientHeight || 600) / (2 * Math.tan((camObj.fov * Math.PI) / 360));
+        const minPx = R.quality === 'low' ? 11 : R.quality === 'medium' ? 8 : 6;
+        let n = 0;
+        for (const e of list) {
+          c.copy(e.c).applyMatrix4(e.o.matrixWorld);
+          sc.setFromMatrixScale(e.o.matrixWorld);
+          const r = e.r * Math.max(sc.x, sc.y, sc.z);
+          const d = c.distanceTo(camObj.position);
+          const cull = d > 10 && (r / d) * k < minPx;
+          if (cull) n++;
+          if (cull === e.culled) continue;
+          e.culled = cull;
+          e.o.layers.set(cull ? 1 : 0);
+        }
+        api.culled = n;
+      },
+    };
+    return api;
+  })();
   function paintReticle(t) {
     const hh = heroes[active];
     const blast = hh.pw.blaster > 0;
@@ -2059,6 +2118,8 @@ function play(api) {
     try { evs = W.update(clock, dt, heroes); } catch (err) { if (debug) console.warn(err); }
     onEvents(evs);
     try { paintReticle(clock); } catch { reticle.sp.visible = false; }
+    try { culler.update(dt); } catch { /* ignore */ }
+    if (decor && R.quality !== decorQ) { decorQ = R.quality; decor.setQuality(decorQ); }
     if (pk) { let pe = null; try { pe = pk.update(clock, dt, heroes, pwLeft); } catch (err) { if (debug) console.warn(err); } if (pe && pe.length) onPickups(pe); }
     for (const hh of heroes) animateHero(hh, dt);
     if (mode === 'intro' && intro) updateIntro(dt);
@@ -2114,6 +2175,8 @@ function play(api) {
     window.__nr = {
       world: W,
       pk,
+      culler,
+      decor: () => decor,
       coins: () => coinState.got,
       power: (kind, t = 10) => { heroes[active].pw[kind] = t; },
       pw: () => ({ ...heroes[active].pw }),
@@ -2196,6 +2259,7 @@ function play(api) {
     ro?.disconnect();
     for (const hh of heroes) { try { hh.trail?.stop(); } catch { /* ignore */ } }
     try { pk?.dispose(); } catch { /* ignore */ }
+    try { decor?.dispose(); } catch { /* ignore */ }
     try { scene.remove(reticle.sp); reticle.mat.dispose(); reticle.tex.dispose(); } catch { /* ignore */ }
     try { W.dispose(); } catch (err) { console.warn('Neon Rift: world cleanup failed', err); }
     for (const hh of heroes) {
