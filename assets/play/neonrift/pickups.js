@@ -10,8 +10,13 @@ export const POWER = {
   shield: { name: 'Shield', color: '#5ee7ff', time: 15, say: 'Shield up — nothing can hurt you for 15 s.' },
   speed: { name: 'Speed', color: '#ffd166', time: 12, say: 'Speed boots — run 45 % faster for 12 s.' },
   magnet: { name: 'Magnet', color: '#ff4fd8', time: 15, say: 'Coin magnet — coins fly to you for 15 s.' },
-  blaster: { name: 'Blaster', color: '#ff7a3d', time: 15, say: 'Blaster — everyone shoots with the ability button for 15 s.' },
+  blaster: { name: 'Blaster', color: '#ff7a3d', time: 15, say: 'Blaster — rapid fire for 15 s. Hold the ability button.', weapon: true },
+  scatter: { name: 'Scatter', color: '#facc15', time: 15, say: 'Scatter gun — five shots in a fan, short range. Great up close.', weapon: true },
+  rail: { name: 'Rail', color: '#a78bfa', time: 15, say: 'Rail gun — one heavy shot that pierces everything in a line.', weapon: true },
+  frost: { name: 'Frost', color: '#7dd3fc', time: 15, say: 'Frost ray — freezes enemies solid for 6 s.', weapon: true },
+  nova: { name: 'Nova', color: '#fb7185', time: 15, say: 'Nova launcher — explodes where it lands and hits everything around.', weapon: true },
 };
+export const WEAPONS = Object.keys(POWER).filter((k) => POWER[k].weapon);
 const COIN_R = 0.85;         // m, pick-up radius
 const POWER_R = 1.0;
 const MAGNET_R = 7.5;

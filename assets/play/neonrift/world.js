@@ -2456,6 +2456,7 @@ export function buildWorld(def, { R = null, models = null, render = null } = {})
   function zap(origin, dir, range, opts) {
     if (disposed || !origin || !dir || !unitDir(dir)) return null;
     const dmg = Math.max(1, Math.round(num(opts && opts.dmg, 1)));
+    const stunFor = num(opts && opts.stun, 0);
     const maxT = num(range, 14);
     const ox = origin.x; const oy = origin.y; const oz = origin.z;
     const dx = RD.x; const dy = RD.y; const dz = RD.z;
@@ -2470,7 +2471,7 @@ export function buildWorld(def, { R = null, models = null, render = null } = {})
         if (o.zhp === undefined) o.zhp = ZAP_HP[o.type];
         if (!o.armoured) o.zhp -= dmg;
         if (!o.armoured && o.zhp <= 0) { killEnemy(o, 'zap'); effect = 'destroy'; } else {
-          if (o.type === 'sentry') { o.stun = 5; o.state = 'stunned'; o.target = null; o.aimOn = false; } else { o.stun = 3; o.state = 'stunned'; }
+          if (o.type === 'sentry') { o.stun = Math.max(5, stunFor); o.state = 'stunned'; o.target = null; o.aimOn = false; } else { o.stun = Math.max(3, stunFor); o.state = 'stunned'; }
           effect = 'stun';
         }
       } else if (o.type === 'turret') {
@@ -2484,6 +2485,31 @@ export function buildWorld(def, { R = null, models = null, render = null } = {})
       if (o.mode === 'toggle') { o.on = !o.on; effect = o.on ? 'on' : 'off'; } else if (o.mode === 'hold') { o.pulse = 0.6; o.on = true; effect = 'on'; } else { o.timer = o.time; o.on = true; effect = 'on'; }
     }
     return hitOut(t, ox, oy, oz, dx, dy, dz, -dx, -dy, -dz, o.kind, o, effect);
+  }
+  // an explosion: every enemy within radius of pos takes dmg (crawlers and drones lose zap hits, turrets hp,
+  // an open boss one hit); returns how many were hit. Armoured crawlers shrug it off.
+  function blast(pos, radius = 3, dmg = 2) {
+    if (disposed || !pos) return 0;
+    const rad = num(radius, 3); let n = 0;
+    for (let i = 0; i < enemies.length; i++) {
+      const o = enemies[i];
+      if (!targetOf(o)) continue;
+      const cy = (TG.y0 + TG.y1) / 2;
+      const d = Math.hypot(TG.x - pos.x, cy - pos.y, TG.z - pos.z);
+      if (d > rad + TG.r) continue;
+      n++;
+      if (o.type === 'sentry' || o.type === 'crawler') {
+        if (o.zhp === undefined) o.zhp = ZAP_HP[o.type];
+        if (o.armoured) { o.stun = 3; o.state = 'stunned'; continue; }
+        o.zhp -= dmg;
+        if (o.zhp <= 0) killEnemy(o, 'blast'); else { o.stun = 3; o.state = 'stunned'; if (o.type === 'sentry') { o.target = null; o.aimOn = false; } }
+      } else if (o.type === 'turret') {
+        o.hp -= dmg; o.stun = 0.8; o.charge = 0;
+        if (o.hp <= 0) killEnemy(o, 'blast');
+      } else if (o.boss) bossHit(o);
+      else if (o.type === 'warden') wardenHit(o);
+    }
+    return n;
   }
   // aim assist for the game: the best zap target within coneDeg of dir (clear line), or null
   const AIM = { point: V(0, 0, 0), kind: '', ref: null, dist: 0 };
@@ -2585,6 +2611,7 @@ export function buildWorld(def, { R = null, models = null, render = null } = {})
     checkpoint,                    // { index (-1 = start), pos, yaw, heroes: { id: Vector3 } } — where respawns go
     killY, bounds, group, warnings,
     moveBody, raycast, zap, pound, update, dispose,
+    blast,                         // blast(pos, radius?, dmg?) -> enemies hit (an explosion)
     aim,                           // aim(origin, dir, range?, coneDeg?) -> { point, kind, ref, dist } | null
     placeTeam: (pos, yaw) => placeTeam(pos.x, pos.y, pos.z, num(yaw, 0), false),
     signal: (id) => !!(signals.get(String(id)) && signals.get(String(id)).on),
