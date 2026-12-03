@@ -2428,8 +2428,12 @@ export function buildWorld(def, { R = null, models = null, render = null } = {})
     if (!rec) return null;
     return hitOut(best, ox, oy, oz, RD.x, RD.y, RD.z, nx, ny, nz, rec.kind, rec, '');
   }
-  function zap(origin, dir, range) {
+  // opts.dmg: damage per hit (1 by default). Crawlers take 2 hits, drones 3, turrets 3: every hit but the
+  // last stuns them, the last one destroys them. Armoured crawlers (boss minions) only stun — Brick pounds them.
+  const ZAP_HP = { crawler: 2, sentry: 3 };
+  function zap(origin, dir, range, opts) {
     if (disposed || !origin || !dir || !unitDir(dir)) return null;
+    const dmg = Math.max(1, Math.round(num(opts && opts.dmg, 1)));
     const maxT = num(range, 14);
     const ox = origin.x; const oy = origin.y; const oz = origin.z;
     const dx = RD.x; const dy = RD.y; const dz = RD.z;
@@ -2440,8 +2444,15 @@ export function buildWorld(def, { R = null, models = null, render = null } = {})
     const t = TGT.t;
     let effect = 'none';
     if (o.kind === 'enemy') {
-      if (o.type === 'sentry') { o.stun = 5; o.state = 'stunned'; o.target = null; o.aimOn = false; effect = 'stun'; } else if (o.type === 'crawler') { o.stun = 3; o.state = 'stunned'; effect = 'stun'; } else if (o.type === 'turret') {
-        o.hp--; o.stun = 0.8; o.charge = 0;
+      if (o.type === 'sentry' || o.type === 'crawler') {
+        if (o.zhp === undefined) o.zhp = ZAP_HP[o.type];
+        if (!o.armoured) o.zhp -= dmg;
+        if (!o.armoured && o.zhp <= 0) { killEnemy(o, 'zap'); effect = 'destroy'; } else {
+          if (o.type === 'sentry') { o.stun = 5; o.state = 'stunned'; o.target = null; o.aimOn = false; } else { o.stun = 3; o.state = 'stunned'; }
+          effect = 'stun';
+        }
+      } else if (o.type === 'turret') {
+        o.hp -= dmg; o.stun = 0.8; o.charge = 0;
         if (o.hp <= 0) { killEnemy(o, 'zap'); effect = 'destroy'; } else effect = 'damage';
       } else if (o.type === 'warden') effect = wardenHit(o);
       else if (o.boss) effect = bossHit(o);

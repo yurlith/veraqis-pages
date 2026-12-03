@@ -33,6 +33,8 @@ const DASH_TIME = 0.2;
 const DASH_SPEED = DASH_DIST / DASH_TIME;
 const ZAP_RANGE = 14;
 const ZAP_CD = 0.45;
+const BLAST_RANGE = 18;      // the blaster reaches further than Vera's zap
+const BLAST_CD = 0.18;       // and fires on its own while the button is held
 const POUND_RADIUS = 2;
 const POUND_SPEED = 24;
 const AIR_DRAG = 3;           // m/s² — momentum is kept in the air when the stick is let go
@@ -369,6 +371,45 @@ function play(api) {
   try { pk = createPickups({ scene, def }); } catch (err) { console.warn('Neon Rift: pick-ups off', err); }
   const pwLeft = (hh, kind) => (hh.pw && hh.pw[kind]) || 0;
   const coinState = { got: 0, life: 0 };
+  // the target reticle: a ring over whatever the next shot would hit (Vera, or anyone with a blaster)
+  const reticle = (() => {
+    const cv = document.createElement('canvas'); cv.width = cv.height = 128;
+    const c = cv.getContext('2d');
+    c.strokeStyle = '#ffffff'; c.lineWidth = 7;
+    c.beginPath(); c.arc(64, 64, 44, 0, Math.PI * 2); c.stroke();
+    c.lineWidth = 9;
+    for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2; c.beginPath(); c.moveTo(64 + Math.cos(a) * 30, 64 + Math.sin(a) * 30); c.lineTo(64 + Math.cos(a) * 58, 64 + Math.sin(a) * 58); c.stroke(); }
+    const tex = new THREE.CanvasTexture(cv);
+    const mat = new THREE.SpriteMaterial({ map: tex, color: '#5ee7ff', transparent: true, depthTest: false, depthWrite: false, toneMapped: false });
+    const sp = new THREE.Sprite(mat);
+    sp.renderOrder = 10; sp.visible = false; sp.userData.nearFade = true;
+    scene.add(sp);
+    return { sp, mat, tex };
+  })();
+  const retDir = new THREE.Vector3(); const retFrom = new THREE.Vector3();
+  function paintReticle(t) {
+    const hh = heroes[active];
+    const blast = hh.pw.blaster > 0;
+    const can = hh.alive && mode === 'play' && (blast || hh.S.glide) && typeof W.aim === 'function';
+    let a = null;
+    if (can) {
+      const b = hh.body;
+      retFrom.set(b.pos.x, b.pos.y + hh.S.height * 0.68, b.pos.z);
+      for (const yaw of [cam.yaw, hh.yawVis]) {
+        retDir.set(Math.sin(yaw), 0.12, Math.cos(yaw)).normalize();
+        try { a = W.aim(retFrom, retDir, blast ? BLAST_RANGE : ZAP_RANGE, 34); } catch { a = null; }
+        if (a && a.point) break;
+      }
+    }
+    const show = !!(a && a.point && a.kind === 'enemy');
+    reticle.sp.visible = show;
+    if (!show) return;
+    reticle.sp.position.copy(a.point);
+    const s = 0.9 + Math.min(1.4, a.dist * 0.05) + Math.sin(t * 8) * 0.05;
+    reticle.sp.scale.set(s, s, 1);
+    reticle.mat.color.set(blast ? POWER.blaster.color : '#5ee7ff');
+    reticle.mat.rotation = t * 1.5;
+  }
   let active = 0;
   heroes[0].active = true;
   const heroIndex = (id) => heroes.findIndex((hh) => hh.id === id);
@@ -535,7 +576,7 @@ function play(api) {
   let pinch = 0;
   let mouse = null;
   let jumpTouch = false;
-  const pad = { x: 0, y: 0, cx: 0, cy: 0, zoom: 0, jump: false, on: false };
+  const pad = { x: 0, y: 0, cx: 0, cy: 0, zoom: 0, jump: false, act: false, on: false };
   const gpPrev = [];
   const virt = { on: false, x: 0, y: 0, world: false, jump: false, until: 0 };
   let touchUI = touchFirst();
@@ -545,7 +586,7 @@ function play(api) {
   function clearInput() {
     keys.clear(); jumpTouch = false; restStick(); touches.clear(); pinch = 0; mouse = null;
     press.jump = press.action = press.dash = false;
-    jumpBtn.classList.remove('on'); actBtn.classList.remove('on');
+    jumpBtn.classList.remove('on'); actBtn.classList.remove('on'); actTouch = false;
   }
   function onDown(e) {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
@@ -645,7 +686,12 @@ function play(api) {
     btn.addEventListener('click', (e) => e.preventDefault());
   };
   holdBtn(jumpBtn, () => { press.jump = true; jumpTouch = true; }, () => { jumpTouch = false; });
-  holdBtn(actBtn, () => { if (heroes[active].S.dash) press.dash = true; else press.action = true; });
+  let actTouch = false;
+  // with a blaster the button fires (and keeps firing while held) — for Pix too, whose button normally dashes
+  holdBtn(actBtn, () => {
+    const hh = heroes[active];
+    if (hh.S.dash && !(hh.pw && hh.pw.blaster > 0)) press.dash = true; else { press.action = true; actTouch = true; }
+  }, () => { actTouch = false; });
   holdBtn(swBtn, () => cycle(1));
   stickZone.addEventListener('contextmenu', (e) => e.preventDefault());
   // the first touch on the stage switches the touch controls on (a touchscreen laptop, say)
@@ -717,6 +763,7 @@ function play(api) {
     pad.cx = dz(gp.axes[2] || 0); pad.cy = dz(gp.axes[3] || 0);
     pad.zoom = ((gp.buttons[6] && gp.buttons[6].value) || 0) - ((gp.buttons[7] && gp.buttons[7].value) || 0);
     pad.jump = b(0);
+    pad.act = b(2);
     for (let i = 0; i < 16; i++) {
       const now = b(i);
       if (now && !gpPrev[i]) {
@@ -761,6 +808,7 @@ function play(api) {
     inp.jumpHeld = keys.has('Space') || jumpTouch || pad.jump || virt.jump;
     inp.jumpPressed = press.jump;
     inp.actionPressed = press.action;
+    inp.actionHeld = keys.has('KeyE') || actTouch || pad.act;
     inp.dashPressed = press.dash;
     inp.camYaw = ((keys.has('KeyZ') ? 1 : 0) - (keys.has('KeyX') ? 1 : 0)) * CAM.keyYaw - pad.cx * CAM.padYaw;
     inp.camPitch = pad.cy * CAM.padPitch;
@@ -1113,14 +1161,15 @@ function play(api) {
     if (hh.zapCd > 0) return;
     const b = hh.body;
     const col = blast ? POWER.blaster.color : '#5ee7ff';
-    hh.zapCd = blast ? 0.2 : ZAP_CD; hh.zapT = 0.3; st.zaps++;
+    hh.zapCd = blast ? BLAST_CD : ZAP_CD; hh.zapT = 0.3; st.zaps++;
+    const range = blast ? BLAST_RANGE : ZAP_RANGE;
     tA.set(b.pos.x, b.pos.y + hh.S.height * 0.68, b.pos.z);
     let found = false;
     if (typeof W.aim === 'function') {
       const tryAim = (yaw) => {
         aimDir.set(Math.sin(yaw), 0.12, Math.cos(yaw)).normalize();
         let a = null;
-        try { a = W.aim(tA, aimDir, ZAP_RANGE, 34); } catch { a = null; }
+        try { a = W.aim(tA, aimDir, range, 34); } catch { a = null; }
         if (a && a.point) { aimBest.copy(a.point); return true; }
         return false;
       };
@@ -1139,12 +1188,17 @@ function play(api) {
     if (found) dir.copy(aimBest).sub(zapFrom).normalize();
     else dir.set(Math.sin(yaw), 0, Math.cos(yaw));
     let hit = null;
-    try { hit = W.zap(zapFrom.clone(), dir.clone(), ZAP_RANGE); } catch { hit = null; }
-    const end = hit && hit.point ? hit.point.clone() : zapFrom.clone().addScaledVector(dir, ZAP_RANGE);
+    try { hit = W.zap(zapFrom.clone(), dir.clone(), range, { dmg: 1 }); } catch { hit = null; }
+    const end = hit && hit.point ? hit.point.clone() : zapFrom.clone().addScaledVector(dir, range);
     fx.beam?.(zapFrom.clone(), end, col, blast ? 0.11 : 0.07);
     if (hit) fx.sparkle?.(end.clone(), col);
     if (blast) sfx.tone(300, 0.09, 'sawtooth', 0.035, 140); else sfx.zap();
-    if (hit && ZAPPABLE.has(hit.kind)) sfx.tone(1320, 0.08, 'triangle', 0.04, 0, 0.05);
+    if (hit && ZAPPABLE.has(hit.kind)) {
+      sfx.tone(1320, 0.08, 'triangle', 0.04, 0, 0.05);
+      // hit feedback: a marker where it landed and a short shake when something breaks
+      if (hit.effect === 'stun' || hit.effect === 'damage') fx.text?.(end.clone().setY(end.y + 0.6), '✕', col);
+      if (hit.effect === 'destroy') shakeCam(0.25);
+    }
   }
   function sniff(hh) {
     if (hh.sniffCd > 0) return;
@@ -1218,6 +1272,7 @@ function play(api) {
       }
       if (input.dashPressed && S.dash && hh.dashReady && hh.dashT <= 0 && free) { startDash(hh, input); input.dashPressed = false; }
       if (input.actionPressed && hh.hurtT <= 0) action(hh, input, onGround);
+      else if (input.actionHeld && hh.hurtT <= 0 && pwLeft(hh, 'blaster') > 0 && hh.zapCd <= 0 && !(hh.S.pound && !onGround)) zap(hh, true);   // autofire
     }
     // ---- glide: hold jump while falling ----
     hh.gliding = !!(S.glide && input && input.jumpHeld && !b.grounded && b.vel.y < 0 && hh.glideFuel > 0 && free && hh.dashT <= 0);
@@ -1613,8 +1668,14 @@ function play(api) {
     }
   }
   let shownPowers = '';
+  let shownFire = false;
   function paintPowers() {
     const hh = heroes[active];
+    const fire = hh.pw.blaster > 0;
+    if (fire !== shownFire) {
+      shownFire = fire;
+      paintHint();
+    }
     const list = Object.keys(POWER).filter((k) => hh.pw[k] > 0);
     const key = list.map((k) => k + Math.ceil(hh.pw[k])).join('|');
     if (key === shownPowers) return;
@@ -1622,7 +1683,8 @@ function play(api) {
     powersEl.textContent = '';
     for (const k of list) {
       const left = hh.pw[k];
-      const chip = h('span', { class: 'nr-pw nr-pw--' + k + (left < 3 ? ' low' : '') }, h('b', null, POWER[k].name), ' ', String(Math.ceil(left)));
+      const chip = h('span', { class: 'nr-pw nr-pw--' + k + (left < 3 ? ' low' : '') }, h('b', null, POWER[k].name), ' ', String(Math.ceil(left)),
+        k === 'blaster' ? (touchUI ? ' · hold FIRE' : ' · hold E') : '');
       powersEl.append(chip);
     }
     powersEl.classList.toggle('on', list.length > 0);
@@ -1790,11 +1852,13 @@ function play(api) {
       pix: [K('Space'), '×2 ', h('b', null, 'double jump'), ' · ', K('Shift'), ' ', h('b', null, 'dash'), ' ', meterEl, ' · ', K('E'), ' sniff · low tunnels'],
       brick: [K('Space'), ' + ', K('E'), ' ', h('b', null, 'ground-pound'), ' · pushes crates · heavy · laser-proof'],
     }[hh.id] || [];
-    hintEl.append(h('span', { class: 'nr-hint-n' }, hh.S.name), ...parts);
+    const fire = hh.pw && hh.pw.blaster > 0;
+    hintEl.append(h('span', { class: 'nr-hint-n' }, hh.S.name), ...parts, ...(fire ? [' · ', K('E'), ' hold to ', h('b', null, 'fire')] : []));
     actIc.textContent = hh.S.glide ? '⚡' : hh.S.dash ? '»' : '▼';
     actTxt.textContent = hh.S.glide ? 'ZAP' : hh.S.dash ? 'DASH' : 'POUND';
     actBtn.setAttribute('aria-label', hh.S.glide ? 'Zap' : hh.S.dash ? 'Dash' : 'Ground-pound');
     actBtn.className = `nr-tb nr-tb--act nr-tb--${hh.id}`;
+    if (fire) { actIc.textContent = '✸'; actTxt.textContent = 'FIRE'; actBtn.setAttribute('aria-label', 'Fire'); actBtn.classList.add('nr-tb--fire'); }
   }
   let shownSec = -1;
   let shownShards = -1;
@@ -1994,6 +2058,7 @@ function play(api) {
     let evs = null;
     try { evs = W.update(clock, dt, heroes); } catch (err) { if (debug) console.warn(err); }
     onEvents(evs);
+    try { paintReticle(clock); } catch { reticle.sp.visible = false; }
     if (pk) { let pe = null; try { pe = pk.update(clock, dt, heroes, pwLeft); } catch (err) { if (debug) console.warn(err); } if (pe && pe.length) onPickups(pe); }
     for (const hh of heroes) animateHero(hh, dt);
     if (mode === 'intro' && intro) updateIntro(dt);
@@ -2131,6 +2196,7 @@ function play(api) {
     ro?.disconnect();
     for (const hh of heroes) { try { hh.trail?.stop(); } catch { /* ignore */ } }
     try { pk?.dispose(); } catch { /* ignore */ }
+    try { scene.remove(reticle.sp); reticle.mat.dispose(); reticle.tex.dispose(); } catch { /* ignore */ }
     try { W.dispose(); } catch (err) { console.warn('Neon Rift: world cleanup failed', err); }
     for (const hh of heroes) {
       hh.root.removeFromParent();
