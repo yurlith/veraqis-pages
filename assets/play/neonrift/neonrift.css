@@ -303,3 +303,14 @@
 .nr-update p{margin:0}
 .nr-update-d{font-size:12px;color:var(--muted,#5b6b66);text-transform:uppercase;letter-spacing:.06em}
 @media(max-width:840px){.nr-updates{grid-template-columns:1fr}}
+/* the arena */
+.nr-wave{position:absolute;z-index:6;left:50%;top:28%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;opacity:0}
+.nr-wave b{display:block;font:900 clamp(34px,7vw,72px)/1 var(--sans,system-ui);letter-spacing:.04em;text-transform:uppercase;color:#fff;text-shadow:0 0 24px rgba(255,90,30,.9),0 3px 0 #7a1a05}
+.nr-wave span{display:block;margin-top:6px;font:700 15px var(--mono);color:#ffd0b0;letter-spacing:.08em;text-transform:uppercase}
+.nr-wave.on{animation:nr-wave 2.4s ease-out forwards}
+@keyframes nr-wave{0%{opacity:0;transform:translate(-50%,-50%) scale(1.25)}12%{opacity:1;transform:translate(-50%,-50%) scale(1)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-58%) scale(.98)}}
+@media (prefers-reduced-motion:reduce){.nr-wave.on{animation:none;opacity:1}}
+.nr-arena-pick{position:absolute;z-index:7;left:50%;bottom:22%;transform:translateX(-50%);display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;padding:12px 14px;border-radius:14px;background:rgba(14,8,6,.78);border:1px solid rgba(255,122,61,.5);pointer-events:auto}
+.nr-arena-pick p{flex-basis:100%;margin:0 0 4px;text-align:center;font:800 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#ffb98c}
+.nr-arena-hero.on{border-color:#ff7a3d;box-shadow:0 0 0 2px rgba(255,122,61,.5)}
+.nr-arena-pick[hidden]{display:none}

@@ -11,9 +11,10 @@ import { Game, h, hud, loop, toast, reducedMotion, touchFirst } from '../core.js
 import * as render from './render.js';
 import * as models from './models.js';
 import { buildWorld } from './world.js';
-import { LEVELS } from './levels.js';
+import { LEVELS, ARENA } from './levels.js';
 import { createPickups, POWER, WEAPONS } from './pickups.js';
 import { buildDecor } from './decor.js';
+import { createDebris } from './debris.js';
 
 // ---------- physics and hero tuning (level design depends on the contract's numbers) ----------
 const G = 26;                 // gravity, m/s²
@@ -39,11 +40,11 @@ const BLAST_RANGE = 18;      // the blaster reaches further than Vera's zap
 const BLAST_CD = 0.18;       // and fires on its own while the button is held
 // every weapon: range, cooldown, damage per ray, rays and their fan, pierce, freeze time, explosion radius
 const GUNS = {
-  blaster: { range: BLAST_RANGE, cd: BLAST_CD, dmg: 1, rays: 1, fan: 0, pierce: 0, stun: 0, boom: 0, width: 0.11 },
-  scatter: { range: 11, cd: 0.55, dmg: 1, rays: 5, fan: 0.32, pierce: 0, stun: 0, boom: 0, width: 0.07 },
-  rail: { range: 30, cd: 0.9, dmg: 3, rays: 1, fan: 0, pierce: 3, stun: 0, boom: 0, width: 0.16 },
-  frost: { range: 16, cd: 0.35, dmg: 1, rays: 1, fan: 0, pierce: 0, stun: 6, boom: 0, width: 0.1 },
-  nova: { range: 20, cd: 1.0, dmg: 2, rays: 1, fan: 0, pierce: 0, stun: 0, boom: 3.2, width: 0.13 },
+  blaster: { range: BLAST_RANGE, cd: BLAST_CD, dmg: 1, rays: 1, fan: 0, pierce: 0, stun: 0, boom: 0, width: 0.11, ammo: 60 },
+  scatter: { range: 11, cd: 0.55, dmg: 1, rays: 5, fan: 0.32, pierce: 0, stun: 0, boom: 0, width: 0.07, ammo: 14 },
+  rail: { range: 30, cd: 0.9, dmg: 3, rays: 1, fan: 0, pierce: 3, stun: 0, boom: 0, width: 0.16, ammo: 8 },
+  frost: { range: 16, cd: 0.35, dmg: 1, rays: 1, fan: 0, pierce: 0, stun: 6, boom: 0, width: 0.1, ammo: 36 },
+  nova: { range: 20, cd: 1.0, dmg: 2, rays: 1, fan: 0, pierce: 0, stun: 0, boom: 3.2, width: 0.13, ammo: 6 },
 };
 const POUND_RADIUS = 2;
 const POUND_SPEED = 24;
@@ -321,7 +322,11 @@ function noGL(api, why) {
 function play(api) {
   const { sfx } = api;
   const lv = api.level;
-  const def = lv.def || {};
+  // the arena: one hero, the one picked last time (1 / 2 / 3 before the first wave changes it)
+  const ARENA_KEY = 'veraqis.neonrift.arena';
+  const arenaPick = () => { try { const v = window.localStorage.getItem(ARENA_KEY); return ['vera', 'pix', 'brick'].includes(v) ? v : 'brick'; } catch { return 'brick'; } };
+  const def = lv.def && lv.def.arena ? { ...lv.def, heroes: [arenaPick()] } : lv.def || {};
+  const lvLabel = def.arena ? 'Arena' : `Level ${api.index + 1}`;
   const motion = !reducedMotion();
   const q = query();
   const debug = q.has('debug');
@@ -372,7 +377,7 @@ function play(api) {
       airJumps: S.airJumps, dashReady: true, dashT: 0, dashCd: 0, dashDir: new THREE.Vector3(), dashGround: false, trail: null,
       dashFrom: new THREE.Vector3(), lastDash: 0,
       glideFuel: GLIDE_TIME, gliding: false, pound: null, poundT: 0, zapT: 0, zapCd: 0, sniffCd: 0,
-      speedSm: 0, prev: new THREE.Vector3(), hintShown: false, pw: { shield: 0, speed: 0, magnet: 0, blaster: 0, scatter: 0, rail: 0, frost: 0, nova: 0 },
+      speedSm: 0, prev: new THREE.Vector3(), hintShown: false, pw: { shield: 0, speed: 0, magnet: 0, blaster: 0, scatter: 0, rail: 0, frost: 0, nova: 0 }, ammo: 0,
       s: { speed: 0, vy: 0, grounded: true, action: 'idle', active: false, blink: false },
     };
   });
@@ -382,12 +387,138 @@ function play(api) {
   try { pk = createPickups({ scene, def }); } catch (err) { console.warn('Neon Rift: pick-ups off', err); }
   const pwLeft = (hh, kind) => (hh.pw && hh.pw[kind]) || 0;
   // the weapon a hero holds (the last one picked up that still has time), or null
-  const weaponOf = (hh) => (hh.weapon && pwLeft(hh, hh.weapon) > 0 ? hh.weapon : null);
+  const weaponOf = (hh) => (hh.weapon && hh.ammo > 0 && pwLeft(hh, hh.weapon) > 0 ? hh.weapon : null);
+  // a weapon: a full magazine, or more rounds for the same gun; another gun replaces the one in hand
+  function giveWeapon(hh, kind, rounds) {
+    const g = GUNS[kind];
+    if (!g) return;
+    const same = weaponOf(hh) === kind;
+    for (const w of WEAPONS) hh.pw[w] = 0;
+    hh.weapon = kind; hh.pw[kind] = POWER[kind].time;
+    hh.ammo = Math.min(g.ammo * 3, (same ? hh.ammo : 0) + (rounds || g.ammo));
+  }
+  function spendRound(hh, wk) {
+    hh.ammo = Math.max(0, hh.ammo - 1);
+    if (hh.ammo > 0) return;
+    hh.pw[wk] = 0;
+    toast(api.toasts, `${hh.S.name}: out of ammo — find more, or another gun.`, 'bad', 2000);
+    sfx.tone(220, 0.12, 'square', 0.03); sfx.tone(160, 0.12, 'square', 0.03, 0, 0.1);
+  }
   const coinState = { got: 0, life: 0 };
   // set dressing along the floor edges (visual only); its density follows the quality tier
   let decor = null;
   try { decor = buildDecor({ scene, def, theme: def.theme || 'neon', seed: (api.index || 0) + 1, quality: R.quality }); } catch (err) { if (debug) console.warn('Neon Rift: decor off', err); }
   let decorQ = R.quality;
+  // what is left of enemies: ichor, shell chunks, plates, oil, smoke
+  let debris = null;
+  try { debris = createDebris({ scene, fx, raycast: (o, d, m) => W.raycast(o, d, m) }); } catch (err) { if (debug) console.warn('Neon Rift: debris off', err); }
+  // ---------- the arena: one hero against wave after wave ----------
+  const arena = def.arena ? (() => {
+    const A = def.arena;
+    const s = { wave: 0, state: 'prep', t: 6, queue: [], spawnT: 0, live: [], frags: 0, picked: false };
+    const WEAP = ['scatter', 'rail', 'frost', 'nova', 'blaster'];
+    const pickEl = h('div', { class: 'nr-arena-pick', role: 'group', 'aria-label': 'Choose your fighter' },
+      h('p', null, 'Choose your fighter'),
+      ...['vera', 'pix', 'brick'].map((id, i) => {
+        const b = h('button', { class: 'g-btn nr-arena-hero nr-arena-hero--' + id + (def.heroes[0] === id ? ' on' : ''), type: 'button' }, h('span', { class: 'g-key' }, String(i + 1)), ' ', HEROES[id].name);
+        b.addEventListener('click', () => arenaApi.pick(id));
+        return b;
+      }));
+    const rnd = (a) => a[Math.floor(Math.random() * a.length)];
+    function waveList(n) {
+      const L = [];
+      const crawl = Math.min(14, 3 + n * 2); const swift = n >= 2 ? Math.min(8, Math.floor(n * 0.9)) : 0;
+      const brute = n >= 3 ? Math.min(5, Math.floor((n - 1) / 2)) : 0; const drones = n >= 4 ? Math.min(4, Math.floor((n - 2) / 3)) : 0;
+      for (let i = 0; i < crawl; i++) L.push({ type: 'crawler' });
+      for (let i = 0; i < swift; i++) L.push({ type: 'crawler', variant: 'swift' });
+      for (let i = 0; i < brute; i++) L.push({ type: 'crawler', variant: 'brute' });
+      for (let i = 0; i < drones; i++) L.push({ type: 'sentry' });
+      if (n >= 5 && n % 3 === 2) L.push({ type: 'turret' });
+      for (let i = L.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [L[i], L[j]] = [L[j], L[i]]; }
+      return L;
+    }
+    function spawnNext() {
+      const q = s.queue.shift();
+      if (!q || typeof W.spawnEnemy !== 'function') return;
+      let src;
+      if (q.type === 'sentry') {
+        const r = 9; const a0 = Math.random() * Math.PI * 2;
+        const path = [0, 1, 2, 3].map((k) => [Math.cos(a0 + k * Math.PI / 2) * r, 4.2, Math.sin(a0 + k * Math.PI / 2) * r]);
+        src = { type: 'sentry', p: path[0], path, speed: 2.2, range: 16, fov: 120, mode: 'loop' };
+      } else if (q.type === 'turret') {
+        const p = rnd(A.turrets);
+        src = { type: 'turret', p, range: 18, rate: 1.2 };
+      } else {
+        const p = rnd(A.spawns);
+        src = { type: 'crawler', variant: q.variant, p: [p[0] + (Math.random() - 0.5) * 2, p[1], p[2] + (Math.random() - 0.5) * 2], range: 40 };
+      }
+      let e = null;
+      try { e = W.spawnEnemy(src); } catch (err) { if (debug) console.warn(err); }
+      if (e) s.live.push(e);
+    }
+    function startWave() {
+      s.wave++; s.state = 'fight';
+      s.queue = waveList(s.wave); s.spawnT = 0;
+      bar.set('wave', String(s.wave), 'bump');
+      showBanner(`Wave ${s.wave}`, s.wave === 1 ? 'Here they come.' : `${s.queue.length} enemies`);
+      sfx.tone(196, 0.3, 'sawtooth', 0.05); sfx.tone(294, 0.4, 'sawtooth', 0.05, 0, 0.18);
+      shakeCam(0.35);
+      api.say(`Wave ${s.wave}.`);
+    }
+    function reward() {
+      const hh = heroes[0];
+      if (hh.alive && hh.hearts < hh.S.hearts) { hh.hearts++; paintHearts(0, false); }
+      const drops = A.drops.slice().sort(() => Math.random() - 0.5);
+      try {
+        pk?.spawn(WEAP[(s.wave - 1) % WEAP.length], toV3(drops[0], new THREE.Vector3()));
+        pk?.spawn('ammo', toV3(drops[1], new THREE.Vector3()));
+        if (s.wave % 3 === 0) pk?.spawn('shield', toV3(drops[2], new THREE.Vector3()));
+      } catch { /* ignore */ }
+      toast(api.toasts, `Wave ${s.wave} cleared! +1 ♥, a new weapon and ammo on the plate.`, 'good', 2600);
+      sfx.power();
+    }
+    const arenaApi = {
+      el: pickEl,
+      state: s,
+      canPick: () => s.state === 'prep' && s.wave === 0,
+      pick(id) {
+        if (!arenaApi.canPick()) return;
+        try { window.localStorage.setItem(ARENA_KEY, id); } catch { /* ignore */ }
+        if (id === def.heroes[0]) { s.t = Math.min(s.t, 0.6); return; }
+        api.restart?.();
+      },
+      frag() { s.frags++; bar.set('frags', String(s.frags), 'bump'); },
+      score() { return s.frags * 50 + Math.max(0, s.wave - 1) * 500 + coinState.got * 10; },
+      update(dt) {
+        if (over || mode !== 'play') return;
+        if (s.state === 'prep' || s.state === 'rest') {
+          s.t -= dt;
+          pickEl.hidden = !(s.state === 'prep' && s.wave === 0);
+          if (s.t <= 0) { pickEl.hidden = true; startWave(); }
+          return;
+        }
+        if (s.queue.length) { s.spawnT -= dt; if (s.spawnT <= 0) { s.spawnT = Math.max(0.25, 0.75 - s.wave * 0.03); spawnNext(); } return; }
+        s.live = s.live.filter((e) => e.alive);
+        if (!s.live.length) { s.state = 'rest'; s.t = 5; reward(); }
+      },
+      over(who) {
+        if (over) return;
+        over = true;
+        const score = arenaApi.score();
+        const hh = heroes[0];
+        try { W.clearShots?.(); } catch { /* ignore */ }
+        showBanner('Run over', `${hh.S.name} held out until wave ${s.wave}`);
+        api.finish({
+          endlessDone: true, score, delay: 2200,
+          title: `Wave ${s.wave}`,
+          say: `${hh.S.name} held out until wave ${s.wave} with ${s.frags} frags. Your best score stays in this browser.`,
+          stats: [['Wave', String(s.wave)], ['Frags', String(s.frags)], ['Fighter', hh.S.name], ['Time', fmtTime(st.time)], ['Coins', String(coinState.got)]],
+        });
+      },
+    };
+    return arenaApi;
+  })() : null;
+  const hitBits = (h, end) => { if (debris && h && h.kind === 'enemy' && h.ref && (h.effect === 'stun' || h.effect === 'damage')) debris.hit(end, h.ref.type, h.ref.variant); };
   // the target reticle: a ring over whatever the next shot would hit (Vera, or anyone with a blaster)
   const reticle = (() => {
     const cv = document.createElement('canvas'); cv.width = cv.height = 128;
@@ -537,7 +668,10 @@ function play(api) {
   // ---------- DOM: HUD over the 3D view ----------
   const timeEl = h('span', null, '0:00');
   const parEl = h('span', { class: 'nr-par' }, `par ${fmtTime(par)}`);
-  const bar = hud(view, [
+  const bar = hud(view, def.arena ? [
+    ['wave', 'Wave', '—'],
+    ['frags', 'Frags', '0'],
+  ] : [
     ['lv', 'Level', String(api.index + 1)],
     ['shards', 'Shards', `0/${W.shardsTotal || 0}`],
     ...(pk && pk.total ? [['coins', 'Coins', `0/${pk.total}`]] : []),
@@ -573,7 +707,7 @@ function play(api) {
   const portalN = h('b', null, '0');
   const portalEl = h('div', { class: 'nr-portal', 'aria-hidden': 'true' }, h('span', { class: 'nr-portal-ic' }, '◎'), ' portal ', portalN, `/${heroes.length}`);
   const banner = h('div', { class: 'nr-banner', 'aria-hidden': 'true' },
-    h('p', { class: 'g-kicker' }, `Level ${api.index + 1}`),
+    h('p', { class: 'g-kicker' }, lvLabel),
     h('h3', null, lv.title || lv.name),
     lv.blurb ? h('p', { class: 'nr-banner-sub' }, lv.blurb) : null,
     h('p', { class: 'nr-skip' }, touchFirst() ? 'tap to skip' : 'press any key to skip'));
@@ -639,7 +773,9 @@ function play(api) {
   const bossFill = h('i', { class: 'nr-boss-fill' });
   const bossEl = h('div', { class: 'nr-boss', 'aria-hidden': 'true' }, h('span', { class: 'nr-boss-top' }, bossName, bossPips), h('span', { class: 'nr-boss-bar' }, bossFill));
   const powersEl = h('div', { class: 'nr-powers', 'aria-hidden': 'true' });
-  view.append(cine, flash, teamEl, hintEl, portalEl, powersEl, banner, touchEl, pauseEl, talkEl, bossEl);
+  const waveEl = h('div', { class: 'nr-wave', 'aria-hidden': 'true' });
+  view.append(cine, flash, teamEl, hintEl, portalEl, powersEl, banner, touchEl, pauseEl, talkEl, bossEl, waveEl);
+  if (arena) { arena.el.hidden = true; view.append(arena.el); }
   api.area.append(tips);
 
   // ---------- input ----------
@@ -705,7 +841,7 @@ function play(api) {
     else if (e.code === 'KeyE') press.action = true;
     else if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') press.dash = true;
     else if (e.code === 'Tab') cycle(e.shiftKey ? -1 : 1);
-    else if (/^(Digit|Numpad)[123]$/.test(e.code)) select(Number(e.code.slice(-1)) - 1);
+    else if (/^(Digit|Numpad)[123]$/.test(e.code)) { if (arena && arena.canPick()) arena.pick(['vera', 'pix', 'brick'][Number(e.code.slice(-1)) - 1]); else select(Number(e.code.slice(-1)) - 1); }
   }
   function onUp(e) { keys.delete(e.code); }
   document.addEventListener('keydown', onDown);
@@ -1340,6 +1476,7 @@ function play(api) {
     const dir = new THREE.Vector3();
     if (found) dir.copy(aimBest).sub(zapFrom).normalize();
     else dir.set(Math.sin(yaw), 0, Math.cos(yaw));
+    if (gun) spendRound(hh, wk);
     if (gun && (gun.rays > 1 || gun.pierce || gun.boom || gun.stun)) { fireGun(hh, wk, gun, col, dir, range); return; }
     let hit = null;
     try { hit = W.zap(zapFrom.clone(), dir.clone(), range, { dmg: 1 }); } catch { hit = null; }
@@ -1350,7 +1487,7 @@ function play(api) {
     if (hit && ZAPPABLE.has(hit.kind)) {
       sfx.tone(1320, 0.08, 'triangle', 0.04, 0, 0.05);
       // hit feedback: a marker where it landed and a short shake when something breaks
-      if (hit.effect === 'stun' || hit.effect === 'damage') fx.text?.(end.clone().setY(end.y + 0.6), '✕', col);
+      if (hit.effect === 'stun' || hit.effect === 'damage') { fx.text?.(end.clone().setY(end.y + 0.6), '✕', col); hitBits(hit, end); }
       if (hit.effect === 'destroy') shakeCam(0.25);
     }
   }
@@ -1361,7 +1498,7 @@ function play(api) {
     const hitFx = (h, end) => {
       if (h && ZAPPABLE.has(h.kind)) {
         if (h.effect === 'destroy') frags++;
-        else if (h.effect === 'stun' || h.effect === 'damage') fx.text?.(end.clone().setY(end.y + 0.6), wk === 'frost' ? '❄' : '✕', col);
+        else if (h.effect === 'stun' || h.effect === 'damage') { fx.text?.(end.clone().setY(end.y + 0.6), wk === 'frost' ? '❄' : '✕', col); hitBits(h, end); }
       }
     };
     for (let r = 0; r < gun.rays; r++) {
@@ -1646,6 +1783,7 @@ function play(api) {
   }
   let lastWipe = -9;
   function teamWipe(who) {
+    if (arena) { arena.over(who); return; }
     if (over || clock - lastWipe < 1) return;
     lastWipe = clock;
     st.teamWipes++; st.respawns++;
@@ -1828,6 +1966,12 @@ function play(api) {
   }
   let gatesUsed = 0;
   let quakeT = -9;
+  // a big centred title for a moment (arena waves)
+  function showBanner(title, sub) {
+    waveEl.textContent = '';
+    waveEl.append(h('b', null, title), sub ? h('span', null, sub) : '');
+    waveEl.classList.remove('on'); void waveEl.offsetWidth; waveEl.classList.add('on');
+  }
   // ---------- coins and power-ups ----------
   const COINS_PER_HEART = 25;
   function onPickups(evs) {
@@ -1851,13 +1995,18 @@ function play(api) {
       } else if (ev.type === 'power') {
         const P = POWER[ev.kind];
         if (!P) continue;
-        if (P.weapon) { for (const w of WEAPONS) hh.pw[w] = 0; hh.weapon = ev.kind; }
-        hh.pw[ev.kind] = P.time;
+        let say = P.say;
+        if (P.weapon) { giveWeapon(hh, ev.kind); say = `${P.say} ${hh.ammo} rounds.`; }
+        else if (ev.kind === 'ammo') {
+          const w = weaponOf(hh);
+          if (w) { const add = Math.ceil(GUNS[w].ammo * 0.6); hh.ammo = Math.min(GUNS[w].ammo * 3, hh.ammo + add); say = `+${add} rounds for the ${POWER[w].name.toLowerCase()} (${hh.ammo}).`; }
+          else { giveWeapon(hh, 'blaster', 40); say = 'Ammo — and a blaster to use it with: 40 rounds.'; }
+        } else hh.pw[ev.kind] = P.time;
         st.powers = (st.powers || 0) + 1;
         if (mission && mission.kind === 'nopower') failMission(`${hh.S.name} took a power-up`);
         fx.burst?.(ev.pos, P.color, 22, 4);
         sfx.power();
-        toast(api.toasts, `${hh.S.name}: ${P.say}`, 'good', 2600);
+        toast(api.toasts, `${hh.S.name}: ${say}`, 'good', 2600);
         api.say(`${hh.S.name} picked up ${P.name}.`);
       }
     }
@@ -1872,13 +2021,15 @@ function play(api) {
       paintHint();
     }
     const list = Object.keys(POWER).filter((k) => hh.pw[k] > 0);
-    const key = list.map((k) => k + Math.ceil(hh.pw[k])).join('|');
+    const key = list.map((k) => k + (POWER[k].weapon ? 'a' + hh.ammo : Math.ceil(hh.pw[k]))).join('|');
     if (key === shownPowers) return;
     shownPowers = key;
     powersEl.textContent = '';
     for (const k of list) {
       const left = hh.pw[k];
-      const chip = h('span', { class: 'nr-pw nr-pw--' + k + (left < 3 ? ' low' : '') }, h('b', null, POWER[k].name), ' ', String(Math.ceil(left)),
+      const wpn = POWER[k].weapon;
+      const low = wpn ? hh.ammo <= Math.max(2, Math.ceil(GUNS[k].ammo * 0.15)) : left < 3;
+      const chip = h('span', { class: 'nr-pw nr-pw--' + k + (low ? ' low' : '') }, h('b', null, POWER[k].name), ' ', wpn ? `${hh.ammo} ⁍` : String(Math.ceil(left)),
         POWER[k].weapon ? (touchUI ? ' · hold FIRE' : ' · hold E') : '');
       powersEl.append(chip);
     }
@@ -1949,6 +2100,10 @@ function play(api) {
           break;
         case 'enemyDown': {
           st.enemies++;
+          if (debris) { try { debris.kill(toV3(ev.feet || ev.pos, new THREE.Vector3()), ev.kind, ev.variant, ev.boss); } catch { /* ignore */ } }
+          // enemies sometimes drop ammo
+          if (pk && !ev.boss && ev.how !== 'fall' && Math.random() < (def.arena ? 0.3 : 0.18)) { try { pk.spawn('ammo', toV3(ev.feet || ev.pos, new THREE.Vector3())); } catch { /* ignore */ } }
+          if (arena) arena.frag(ev);
           if (mission && mission.kind === 'pacifist' && !ev.boss) failMission('an enemy was fragged');
           sfx.good(3); sfx.noise(0.2, 0.08, 2400);
           if (ev.pos) { const p = toV3(ev.pos, new THREE.Vector3()); fx.burst?.(p.clone().setY(p.y + 0.6), '#3ddc97', 26, 5); fx.text?.(p.clone().setY(p.y + 1.6), '+50', '#3ddc97'); }
@@ -2288,6 +2443,8 @@ function play(api) {
     onEvents(evs);
     try { paintReticle(clock); } catch { reticle.sp.visible = false; }
     try { culler.update(dt); } catch { /* ignore */ }
+    if (debris) { try { debris.update(dt); } catch (err) { if (debug) console.warn(err); } }
+    if (arena) { try { arena.update(dt); } catch (err) { if (debug) console.warn(err); } }
     if (decor && R.quality !== decorQ) { decorQ = R.quality; decor.setQuality(decorQ); }
     if (pk) { let pe = null; try { pe = pk.update(clock, dt, heroes, pwLeft); } catch (err) { if (debug) console.warn(err); } if (pe && pe.length) onPickups(pe); }
     for (const hh of heroes) animateHero(hh, dt);
@@ -2354,7 +2511,8 @@ function play(api) {
       fire: () => { const hh = heroes[active]; hh.zapCd = 0; zap(hh, !!weaponOf(hh)); },
       // scripted co-op walk for the site clips: P1 forward-left, P2 forward-right, both jump now and then
       hold: (i) => { keys.delete('KeyW'); keys.delete('ArrowUp'); if (i % 8 < 6) { keys.add('KeyW'); keys.add('ArrowUp'); keys.add(i % 16 < 8 ? 'KeyA' : 'KeyD'); keys.add(i % 16 < 8 ? 'ArrowRight' : 'ArrowLeft'); } else { keys.delete('KeyA'); keys.delete('KeyD'); keys.delete('ArrowLeft'); keys.delete('ArrowRight'); } if (i % 8 === 3) { press.jump = true; press2.jump = true; } },
-      weapon: (kind, t = 15) => { const hh = heroes[active]; for (const w of WEAPONS) hh.pw[w] = 0; hh.weapon = kind; hh.pw[kind] = t; hh.zapCd = 0; },
+      weapon: (kind, rounds) => { const hh = heroes[active]; giveWeapon(hh, kind, rounds); hh.zapCd = 0; },
+      ammo: () => heroes[active].ammo,
       pw: () => ({ ...heroes[active].pw }),
       get R() { return R; },
       THREE,
@@ -2436,6 +2594,7 @@ function play(api) {
     for (const hh of heroes) { try { hh.trail?.stop(); } catch { /* ignore */ } }
     try { pk?.dispose(); } catch { /* ignore */ }
     try { decor?.dispose(); } catch { /* ignore */ }
+    try { debris?.dispose(); } catch { /* ignore */ }
     try { scene.remove(reticle.sp); reticle.mat.dispose(); reticle.tex.dispose(); } catch { /* ignore */ }
     try { W.dispose(); } catch (err) { console.warn('Neon Rift: world cleanup failed', err); }
     for (const hh of heroes) {
@@ -2460,6 +2619,7 @@ if (root) {
     id: 'neon-rift',
     title: 'Neon Rift',
     levels: LEVELS,
+    endless: ARENA,
     immersive: true,
     controls: 'Move: WASD or arrows (the camera decides where forward is) · Jump: Space — hold for a higher jump; Vera glides while you hold it · E: ability — Vera zaps, Brick ground-pounds (in the air), Pix sniffs out shards · Shift: Pix dashes · Switch hero: Tab or 1 2 3 · Camera: drag with the mouse, Z / X, wheel zooms · P pause · F full screen · M sound · Esc levels. Phone: thumb stick, JUMP / ACTION / SWITCH, drag to look, pinch to zoom. Gamepad: sticks, A jump, X ability, B dash, LB/RB switch, Start pause.',
     howto: 'Every hero in a level has to stand in the portal to open it. Shards and the par time earn the other two stars. Progress is saved in this browser only.',

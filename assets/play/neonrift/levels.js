@@ -869,7 +869,7 @@ function magmaWorks() {
       par: 150,
       blocks,
       crumbles,
-      surfaces: [{ type: 'lava', p: [0, -1.5, 50], s: [60, 140] }],
+      surfaces: [{ type: 'lava', p: [0, -1.5, 50], s: [60, 140], flow: [0.25, -1.1] }],
       movers: [
         // the raft: runs while someone stands on plate pl3 on the far bank
         { p: [3, -0.25, 37.6], s: [3, 0.5, 3], m: M, path: [[3, -0.25, 37.6], [3, -0.25, 54.4]], speed: 3, wait: 1, mode: 'pingpong', when: 'pl3' },
@@ -987,7 +987,7 @@ function theWarden() {
       killY: -10,
       par: 160,
       blocks,
-      surfaces: [{ type: 'lava', p: [0, -1.5, 33], s: [60, 100] }],
+      surfaces: [{ type: 'lava', p: [0, -1.5, 33], s: [60, 100], flow: [0.7, 0.3] }],
       movers: [
         { p: [-2.5, -0.25, 21.6], s: [3, 0.5, 3], m: M, path: [[-2.5, -0.25, 21.6], [-2.5, -0.25, 28.4]], speed: 2.4, wait: 0.8, mode: 'pingpong' },
         { p: [2.5, -0.25, 28.4], s: [3, 0.5, 3], m: M, path: [[2.5, -0.25, 28.4], [2.5, -0.25, 21.6]], speed: 2.4, wait: 0.8, mode: 'pingpong' },
@@ -2408,7 +2408,7 @@ CH1.forEach((x, i) => {
 // near the places a level already proves reachable (shards, checkpoints, plates, the portal); power-ups wait
 // next to checkpoints and in the cavern. All of it is generated, deterministic and data-only.
 // =====================================================================================================
-const POWERS = ['shield', 'blaster', 'speed', 'scatter', 'magnet', 'frost', 'rail', 'nova'];
+const POWERS = ['shield', 'blaster', 'ammo', 'speed', 'scatter', 'magnet', 'frost', 'ammo', 'rail', 'nova'];
 function rng(seed) { let s = seed >>> 0 || 1; return () => { s ^= s << 13; s ^= s >>> 17; s ^= s << 5; return ((s >>> 0) % 100000) / 100000; }; }
 const top = (b) => b.p[1] + b.s[1] / 2;
 const bot = (b) => b.p[1] - b.s[1] / 2;
@@ -2601,3 +2601,64 @@ LEVELS.forEach((lv, i) => {
     for (const b of lv.brief || []) b[1] = b[1].replace('{n}', n);
   }
 });
+
+// =====================================================================================================
+// THE ARENA · THE CRUCIBLE — one hero against wave after wave (the game shell's endless mode)
+// A basalt plate in a flowing lava lake, a low dais, four pillars for cover and four islands on bridges where
+// the waves come from. game.js runs the waves (def.arena): crawlers, swift ones, brutes, drones, turrets; a
+// weapon and ammo after every wave; the run ends when the hero is out of hearts. Opens after level 2.
+// =====================================================================================================
+function crucible() {
+  const B = 'basalt';
+  const blocks = [
+    span(-13, -13, 13, 13, -4, 0, B),                                       // the plate
+    span(-3, -3, 3, 3, 0, 0.6, B),                                          // the dais
+    post(-8, -8, 1.6, 0, 2.6, B), post(8, -8, 1.6, 0, 2.6, B), post(-8, 8, 1.6, 0, 2.6, B), post(8, 8, 1.6, 0, 2.6, B),
+    // four bridges and islands
+    span(-1.5, 13, 1.5, 19, -4, 0, B), span(-5, 19, 5, 27, -4, 0, B),
+    span(-1.5, -19, 1.5, -13, -4, 0, B), span(-5, -27, 5, -19, -4, 0, B),
+    span(13, -1.5, 19, 1.5, -4, 0, B), span(19, -5, 27, 5, -4, 0, B),
+    span(-19, -1.5, -13, 1.5, -4, 0, B), span(-27, -5, -19, 5, -4, 0, B),
+    // glowing rune lines on the plate
+    span(-13, -0.1, 13, 0.1, 0, 0.02, 'glow:#ff6a1a'), span(-0.1, -13, 0.1, 13, 0, 0.02, 'glow:#ff6a1a'),
+  ];
+  return {
+    tag: 'ARENA',
+    name: 'The Crucible',
+    blurb: 'One hero. Wave after wave.',
+    unlockAfter: 2,
+    title: 'The Crucible',
+    say: 'One of us against all of them. Pick your fighter.',
+    intro: 'Deep in the lava core lies the Crucible: a basalt plate in a lake of flowing fire. Whatever the rift left behind comes here in waves. One hero goes in — and stays as long as they can.',
+    brief: [
+      ['ONE HERO', 'Pick Vera, Pix or Brick: press 1, 2 or 3 (or tap a portrait) before the first wave.', true],
+      ['WAVES', 'Each wave is bigger: crawlers, swift ones, brutes, then drones and turrets.', true],
+      ['REWARDS', 'After every wave: a heart back, a new weapon and ammo. Enemies drop ammo too.', true],
+      ['LAVA', 'The lava flows around the plate. Knock enemies in — and keep out yourself.', true],
+    ],
+    lesson: 'keep moving, use the pillars, and save the big guns for the brutes.',
+    story: {
+      intro: [['echo', 'The Crucible. Everything the rift left behind ends up here.'], ['vera', 'Then let’s clean it up.']],
+    },
+    def: {
+      theme: 'lava',
+      arena: {
+        spawns: [[0, 0, 23], [0, 0, -23], [23, 0, 0], [-23, 0, 0], [11, 0, 11], [-11, 0, 11], [11, 0, -11], [-11, 0, -11]],
+        turrets: [[0, 0, 25.5], [0, 0, -25.5], [25.5, 0, 0], [-25.5, 0, 0]],
+        drops: [[6, 0, 0], [-6, 0, 0], [0, 0, 6], [0, 0, -6]],
+      },
+      heroes: ['brick'],
+      start: { p: [0, 0.6, 0], yaw: 0 },
+      killY: -10,
+      par: 600,
+      blocks,
+      surfaces: [{ type: 'lava', p: [0, -1.5, 0], s: [150, 150], flow: [0.55, 0.35] }],
+      items: [sign(3, 0, -5, 'THE CRUCIBLE · one against all')],
+      enemies: [],
+      powers: [{ kind: 'blaster', p: [4, 1, 4] }, { kind: 'ammo', p: [-4, 1, -4] }],
+      coins: [],
+      tips: [],
+    },
+  };
+}
+export const ARENA = crucible();

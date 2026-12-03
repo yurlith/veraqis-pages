@@ -510,7 +510,9 @@ export class Game {
   }
   endlessUnlocked() {
     const p = progress(this.cfg.id).levels;
-    return this.cfg.levels.every((_, i) => p[i + 1] && p[i + 1].stars > 0);
+    // a game can open its endless mode earlier: after the first `unlockAfter` levels (0 = from the start)
+    const n = Number.isFinite(this.cfg.endless && this.cfg.endless.unlockAfter) ? this.cfg.endless.unlockAfter : this.cfg.levels.length;
+    return this.cfg.levels.slice(0, n).every((_, i) => p[i + 1] && p[i + 1].stars > 0);
   }
 
   menu() {
@@ -551,7 +553,7 @@ export class Game {
       h('span', { class: 'lv-name' }, this.cfg.endless.name),
       h('span', { class: 'lv-blurb' }, this.cfg.endless.blurb),
       h('span', { class: 'lv-foot' },
-        open ? h('span', { class: 'lv-best' }, p.endless ? `best ${fmtInt(p.endless)}` : 'no score yet') : h('span', { class: 'lv-lock' }, `🔒 unlocks after all ${this.cfg.levels.length} levels`))));
+        open ? h('span', { class: 'lv-best' }, p.endless ? `best ${fmtInt(p.endless)}` : 'no score yet') : h('span', { class: 'lv-lock' }, Number.isFinite(this.cfg.endless.unlockAfter) && this.cfg.endless.unlockAfter < this.cfg.levels.length ? `🔒 unlocks after level ${this.cfg.endless.unlockAfter}` : `🔒 unlocks after all ${this.cfg.levels.length} levels`))));
     }
     this.view.append(grid);
     if (this.cfg.howto) this.view.append(h('p', { class: 'g-dim lv-howto' }, this.cfg.howto));
@@ -604,6 +606,8 @@ export class Game {
       seed: seedFromUrl(),
       say: (t) => this.say(t),
       quit: () => this.menu(),
+      // start the same level (or endless run) again from scratch
+      restart: () => { if (done) return; done = true; window.setTimeout(() => this.run(i), 0); },
       finish: (r) => {
         if (done) return;
         done = true;

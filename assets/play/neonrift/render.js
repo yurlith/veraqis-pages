@@ -1219,7 +1219,7 @@ void main() {
 }`;
 const SURF_FS = `
 ${HASH}
-uniform float uTime; uniform sampler2D uNoise; uniform vec2 uSize;
+uniform float uTime; uniform sampler2D uNoise; uniform vec2 uSize; uniform vec2 uFlow;
 uniform vec3 uA; uniform vec3 uB; uniform vec3 uSky; uniform vec3 uSunDir; uniform vec3 uSunCol;
 varying vec3 vW; varying vec2 vUv; varying vec3 vN;
 #include <fog_pars_fragment>
@@ -1230,8 +1230,13 @@ void main() {
   vec3 v = normalize(cameraPosition - vW);
   vec4 outc = vec4(0.0, 0.0, 0.0, 1.0);
   #if defined(LAVA)
-    vec2 p = vW.xz * 0.16;
     float t = uTime;
+    // it flows: the whole pattern drifts with the current (m/s), hot streaks stretch along it
+    vec2 fl = uFlow;
+    float fs = length(fl);
+    vec2 fd = fs > 1e-3 ? fl / fs : vec2(0.0, 1.0);
+    vec2 wp2 = vW.xz - fl * t;
+    vec2 p = wp2 * 0.16;
     vec2 w = vec2(texture2D(uNoise, p * 0.5 + vec2(t * 0.02, 0.0)).r, texture2D(uNoise, p * 0.5 + vec2(0.0, t * 0.017) + 0.5).g) - 0.5;
     float n = texture2D(uNoise, p + w * 0.7 + vec2(t * 0.012, -t * 0.008)).r;
     float cell = texture2D(uNoise, p * 0.9 + w * 0.35 + vec2(-t * 0.01, t * 0.006)).b;
@@ -1241,6 +1246,12 @@ void main() {
     c = mix(c, vec3(0.05, 0.012, 0.008) * (0.6 + n * 0.6), crust * 0.9);
     c *= 0.88 + 0.12 * sin(t * 1.7 + n * 12.0);
     c += uA * (1.0 - smoothstep(0.0, 0.6, ed)) * 0.6;
+    if (fs > 1e-3) {
+      vec2 sq = vec2(dot(wp2, vec2(fd.y, -fd.x)) * 0.55, dot(wp2, fd) * 0.045);
+      float streak = texture2D(uNoise, sq + w * 0.2).g;
+      streak = smoothstep(0.62, 0.8, streak) * heat;
+      c += uA * streak * 0.9 * min(1.0, fs);
+    }
     outc = vec4(c, 1.0);
   #elif defined(WATER)
     vec2 p = vW.xz * 0.35;
@@ -2343,6 +2354,15 @@ function createFx(scene, camera, U, R) {
       rb.mesh.visible = false;
       return { stop() { if (rb.gen === gen) rb.stopping = true; } };
     },
+    // grey smoke that rises and spreads (normal blending, so it can darken)
+    smoke(pos, count = 6) {
+      const k = n(count);
+      for (let i = 0; i < k; i++) {
+        const a = rnd() * TAU, sp = 0.4 + rnd() * 0.8, g = 0.16 + rnd() * 0.12;
+        soft.spawn(pos.x + Math.cos(a) * 0.25, pos.y + rnd() * 0.3, pos.z + Math.sin(a) * 0.25, Math.cos(a) * sp, 0.9 + rnd() * 0.9, Math.sin(a) * sp,
+          g, g, g * 1.05, 0.55, 0.35 + rnd() * 0.2, 1.4 + rnd() * 0.8, 1.2 + rnd() * 0.8, -0.6, 1.2, 0);
+      }
+    },
     dust(pos) {
       const k = n(10);
       tc.copy(R._dust);
@@ -3120,6 +3140,7 @@ export function makeSurface(type, w, d, R) {
   const uniforms = THREE.UniformsUtils.merge([THREE.UniformsLib.fog, {
     uSize: { value: new THREE.Vector2(w, d) },
     uA: { value: col(a, kind === 'lava' ? 1.25 : 1) }, uB: { value: col(b) },
+    uFlow: { value: new THREE.Vector2(0, 0) },
   }]);
   // own clock: update(t) drives it; until the caller does, it follows the renderer's clock
   const clock = { value: 0 };
@@ -3143,6 +3164,8 @@ export function makeSurface(type, w, d, R) {
   return {
     mesh,
     update(t) { if (Number.isFinite(t)) { manual = true; clock.value = t; } },
+    // lava (and water) can flow: metres per second along x and z
+    setFlow(x, z) { uniforms.uFlow.value.set(Number(x) || 0, Number(z) || 0); },
     dispose() { if (mesh.parent) mesh.parent.remove(mesh); geo.dispose(); mat.dispose(); },
   };
 }
