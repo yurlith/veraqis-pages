@@ -584,6 +584,9 @@ export function buildWorld(def, { R = null, models = null, render = null } = {})
       minZ: at(sf.p, 2) - d / 2, maxZ: at(sf.p, 2) + d / 2 };
     r.vis = newSurface(type, w, d);
     r.vis.mesh.position.set(r.x, top, r.z);
+    // flow: [x, z] in m/s; lava drifts gently even when a level says nothing
+    const flow = Array.isArray(sf.flow) ? sf.flow : type === 'lava' ? [0.12, -0.35] : null;
+    if (flow && typeof r.vis.setFlow === 'function') r.vis.setFlow(at(flow, 0), at(flow, 1));
     surfaces.push(r);
     if (type === 'water') waters.push(r); else killers.push(r);
   }
@@ -1257,9 +1260,12 @@ export function buildWorld(def, { R = null, models = null, render = null } = {})
       o.material = m;
     });
   }
-  for (const src of Array.isArray(def.enemies) ? def.enemies : []) {
-    if (!src || !Array.isArray(src.p)) continue;
+  for (const src of Array.isArray(def.enemies) ? def.enemies : []) spawnOne(src);
+  // one enemy from its level data; returns the record (bosses go to `bosses` and return null)
+  function spawnOne(src) {
+    if (!src || !Array.isArray(src.p)) return null;
     const x = at(src.p, 0); const y = at(src.p, 1); const z = at(src.p, 2);
+    let made = null;
     if (src.type === 'sentry') {
       const e = newEnemy(src, 'sentry', x, y, z);
       // the patrol is `path` (a loop with 3+ points, back and forth with 2); a sentry spawned off it flies there first
@@ -1279,13 +1285,15 @@ export function buildWorld(def, { R = null, models = null, render = null } = {})
       if (aimPt && (aimPt[0] - x) ** 2 + (aimPt[2] - z) ** 2 > 1e-6) e.yaw = Math.atan2(aimPt[0] - x, aimPt[2] - z);
       e.baseYaw = e.yaw; e.state = 'patrol';
       enemies.push(e);
+      made = e;
     } else if (src.type === 'crawler') {
-      addCrawler(src, x, y, z, false);
+      made = addCrawler(src, x, y, z, false);
     } else if (src.type === 'turret') {
       const e = newEnemy(src, 'turret', x, y, z);
       e.hp = e.maxHp = 3; e.rate = Math.max(0.6, num(src.rate, 1.1)); e.cool = 1;
       e.solid = true; e.minX = x - 0.5; e.maxX = x + 0.5; e.minY = y; e.maxY = y + Math.max(0.9, e.eyeOff.y + 0.2); e.minZ = z - 0.5; e.maxZ = z + 0.5;
       enemies.push(e); dyn.push(e);
+      made = e;
     } else if (src.type === 'warden') {
       const e = newEnemy(src, 'warden', x, y, z);
       e.hp = e.maxHp = 9; e.phase = 1; e.started = false; e.window = 0; e.trans = 0; e.invT = 0; e.volley = 0; e.volleyT = 0;
@@ -1308,6 +1316,16 @@ export function buildWorld(def, { R = null, models = null, render = null } = {})
     } else if (src.type === 'boss') {
       bosses.push(newBoss(src, x, y, z));
     }
+    return made;
+  }
+  // during play (the arena's waves): a crawler, drone or turret appears now
+  function spawnEnemy(src) {
+    if (disposed) return null;
+    const e = spawnOne(src);
+    if (!e) return null;
+    placeEnemy(e);
+    fx('shockwave', V(e.x, e.type === 'sentry' ? e.y - 2 : e.y, e.z), e.variant === 'brute' ? '#ff6a2a' : e.variant === 'swift' ? '#ff4fd8' : '#ff3355', 1.6);
+    return e;
   }
   for (const e of enemies) placeEnemy(e);
   function placeEnemy(e) {
@@ -1390,7 +1408,7 @@ export function buildWorld(def, { R = null, models = null, render = null } = {})
     if (!e.alive) return;
     e.alive = false; e.state = 'dead'; e.deadT = 0; e.stun = 0; e.aimOn = false;
     if (e.type === 'turret') e.solid = true;     // the wreck stays put
-    emit({ type: 'enemyDown', pos: V(e.x, e.y + (e.type === 'crawler' ? 0.35 : 0), e.z), kind: e.type, how });
+    emit({ type: 'enemyDown', pos: V(e.x, e.y + (e.type === 'crawler' ? 0.35 : 0), e.z), kind: e.type, how, variant: e.variant || '', boss: !!e.boss, feet: V(e.x, e.y, e.z) });
     if (e.type === 'warden') { const s = sig('warden'); s.latch = true; }
     if (e.boss) { sig(e.id).latch = true; e.vulnerable = false; }
   }
@@ -2612,6 +2630,7 @@ export function buildWorld(def, { R = null, models = null, render = null } = {})
     killY, bounds, group, warnings,
     moveBody, raycast, zap, pound, update, dispose,
     blast,                         // blast(pos, radius?, dmg?) -> enemies hit (an explosion)
+    spawnEnemy,                    // spawnEnemy(src) -> record | null (crawler / sentry / turret, during play)
     aim,                           // aim(origin, dir, range?, coneDeg?) -> { point, kind, ref, dist } | null
     placeTeam: (pos, yaw) => placeTeam(pos.x, pos.y, pos.z, num(yaw, 0), false),
     signal: (id) => !!(signals.get(String(id)) && signals.get(String(id)).on),
