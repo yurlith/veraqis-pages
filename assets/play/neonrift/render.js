@@ -100,6 +100,19 @@ const THEMES = {
       [0, 1, 0.1, 30, 30, '#e6f6ff', 1.4], [0.3, -0.4, 0.8, 24, 8, '#0ea5e9', 0.9]],
     scenery: 'labs', ambient: 'spores',
   },
+  // the Aurora Glacier: polar night, snow peaks, green and violet aurora curtains, falling snow
+  ice: {
+    sky: { top: '#020716', mid: '#08203a', hor: '#1f5a73', bot: '#071624', glow: '#5effa8', glowK: 4, glowI: 0.26 },
+    body: { type: 'moon', dir: [0.5, 0.32, 0.8], size: 0.06, col: '#eaf6ff', int: 1.2 },
+    stars: 1.3, starCol: '#e6f4ff', neb: { a: '#10b981', b: '#8b5cf6', amt: 0.3 },
+    fog: ['#0c2236', 0.0085], hemi: ['#c4e6ff', '#2a4560', 1.25], key: ['#e2f4ff', 2.7, [0.36, 0.78, -0.5]], rim: ['#7cffb8', 2.2],
+    env: 0.95, envSky: 0.55, exposure: 1.02, bloom: [0.7, 0.5, 1.0], accent: ['#7cffb8', '#a78bfa'], crystal: '#a5f3fc',
+    haze: '#123049', hazeK: 0.004, vig: 0.28, sat: 1.05, heat: 0, dust: '#f0f8ff',
+    tint: { stone: '#eef5fc', rock: '#c2d2e4', metal: '#d8e6f2', wood: '#b8a594', sand: '#f2f7ff', grass: '#e6f2ff', ice: '#dff4ff', soil: '#d4e0ec' },
+    cards: [[0.5, 0.32, 0.8, 7, 7, '#eaf6ff', 2], [0.1, 0.45, 0.9, 90, 16, '#5effa8', 1.5], [-0.6, 0.4, 0.6, 70, 12, '#a78bfa', 1.1],
+      [0, 1, 0, 40, 40, '#cfe8ff', 1.2], [0.2, -0.4, 0.8, 30, 10, '#2563eb', 0.8]],
+    scenery: 'glacier', ambient: 'snow',
+  },
 };
 
 // The Underside mood that setDepth() blends any theme toward (a hero who fell below the level).
@@ -1022,6 +1035,9 @@ void main() {
   #elif defined(POLLEN)
     p += vec3(t * (0.5 + aSeed.x * 0.4), sin(t * 0.6 + aSeed.y * 6.28) * 0.8 + t * 0.05, t * 0.22 + cos(t * 0.4 + aSeed.z * 6.28));
     a = 0.45 + 0.55 * sin(t * 2.3 + aSeed.w * 30.0);
+  #elif defined(SNOW)
+    p += vec3(sin(t * 0.5 + aSeed.x * 6.28) * 0.9 + t * 0.35, -t * (1.1 + aSeed.y * 0.9), cos(t * 0.4 + aSeed.z * 6.28) * 0.9);
+    a = 0.75 + 0.25 * sin(t * 1.3 + aSeed.w * 20.0);
   #elif defined(EMBERS)
     p += vec3(sin(t * 1.1 + aSeed.x * 12.0) * 0.8 + t * 0.4, t * (1.4 + aSeed.y * 2.2), cos(t * 0.9 + aSeed.z * 12.0) * 0.8);
     a = 0.6 + 0.4 * sin(t * 9.0 + aSeed.w * 40.0);
@@ -1962,7 +1978,91 @@ function sceneryLab(c) {
   const nT = towers.length; const nB = bands.length;
   return { lod(k) { tm.count = Math.max(1, Math.round(nT * k)); bm.count = Math.round(nB * k); holo.count = Math.round(HN * k); } };
 }
-const SCENERY = { skyline: sceneryNeon, spires: sceneryCrystal, islands: scenerySky, cliffs: sceneryLava, labs: sceneryLab };
+// The Aurora Glacier: a ring of snow peaks (faceted cones), ice shards at their feet and aurora curtains —
+// tall ribbons whose light rolls along them (additive, animated in the shader with the shared time).
+const AURORA_VS = `
+varying vec2 vUv; varying float vFog;
+void main() {
+  vUv = uv;
+  vec4 mv = modelViewMatrix * vec4(position, 1.0);
+  vFog = -mv.z;
+  gl_Position = projectionMatrix * mv;
+}`;
+const AURORA_FS = `
+uniform float uTime; uniform vec3 uA; uniform vec3 uB; uniform float uSeed;
+varying vec2 vUv; varying float vFog;
+void main() {
+  float x = vUv.x * 9.0 + uSeed;
+  float wave = sin(x * 1.3 + uTime * 0.25) * 0.5 + sin(x * 3.1 - uTime * 0.4) * 0.25;
+  float rays = 0.55 + 0.45 * sin(vUv.x * 140.0 + sin(x + uTime * 0.3) * 6.0);
+  float y = vUv.y + wave * 0.12;
+  float body = smoothstep(0.0, 0.12, y) * (1.0 - smoothstep(0.25, 1.0, y));
+  float side = smoothstep(0.0, 0.12, vUv.x) * (1.0 - smoothstep(0.88, 1.0, vUv.x));
+  vec3 c = mix(uA, uB, smoothstep(0.25, 0.9, y));
+  float a = body * side * rays * (0.6 + 0.4 * sin(uTime * 0.2 + uSeed * 3.0));
+  gl_FragColor = vec4(c * a * 1.6, 1.0);
+}`;
+function sceneryGlacier(c) {
+  const { A, bag, U, th, group } = c;
+  const r = rng(1701);
+  const cone = bag.add(new THREE.ConeGeometry(1, 1, 7, 1));
+  cone.translate(0, 0.5, 0);
+  const pmat = bag.add(litMaterial(U, th, { base: '#e8f2fc', rim: '#7cffb8', rimK: 0.3, keyK: 0.55, ambK: 0.4, glow: '#1e3a5f', glowK2: 0.2, glowY: A.minY - 40, glowK: 0.02 }));
+  const peaks = [];
+  const pt = { x: 0, z: 0 };
+  for (let tries = 0; peaks.length < 60 && tries < 1600; tries++) {
+    const ring = peaks.length < 22 ? 0 : 1;
+    const d = ring ? 170 + r() * 170 : 75 + r() * 90;
+    ringPoint(A, r() * TAU, d, pt);
+    const rad = (ring ? 40 : 9) + r() * (ring ? 50 : 14);
+    if (peaks.some((o) => (o.x - pt.x) ** 2 + (o.z - pt.z) ** 2 < (o.rad * 0.6 + rad * 0.6) ** 2)) continue;
+    const base = A.minY - 90;
+    const top = (ring ? A.minY + 40 + r() * 140 : A.minY - 10 + r() * 36);
+    peaks.push({ x: pt.x, z: pt.z, rad, base, top, rot: r() * TAU });
+  }
+  const pm = new THREE.InstancedMesh(cone, pmat, peaks.length);
+  peaks.forEach((p, i) => { _e.set(0, p.rot, 0); _m4.compose(_p.set(p.x, p.base, p.z), _q.setFromEuler(_e), _s.set(p.rad, p.top - p.base, p.rad)); pm.setMatrixAt(i, _m4); });
+  pm.frustumCulled = false;
+  group.add(pm);
+  // ice shards round the near peaks
+  const shard = bag.add(new THREE.OctahedronGeometry(1, 0));
+  const smat = bag.add(new THREE.MeshStandardMaterial({ color: '#bfefff', emissive: '#2dd4bf', emissiveIntensity: 0.35, roughness: 0.15, metalness: 0.1, transparent: true, opacity: 0.85 }));
+  const SN = 40;
+  const sm = new THREE.InstancedMesh(shard, smat, SN);
+  for (let i = 0; i < SN; i++) {
+    ringPoint(A, r() * TAU, 30 + r() * 60, pt);
+    const h = 3 + r() * 9;
+    _e.set((r() - 0.5) * 0.5, r() * TAU, (r() - 0.5) * 0.5);
+    _m4.compose(_p.set(pt.x, A.minY - 8 + r() * 10, pt.z), _q.setFromEuler(_e), _s.set(h * 0.25, h, h * 0.25));
+    sm.setMatrixAt(i, _m4);
+  }
+  sm.frustumCulled = false;
+  group.add(sm);
+  // aurora curtains
+  const curtains = [];
+  const cols = [['#34d399', '#a78bfa'], ['#5effa8', '#60a5fa'], ['#22c55e', '#e879f9']];
+  for (let i = 0; i < 5; i++) {
+    const w = 260 + r() * 200; const hgt = 70 + r() * 50;
+    const g = bag.add(new THREE.PlaneGeometry(w, hgt, 48, 1));
+    const pos = g.attributes.position;
+    for (let k = 0; k < pos.count; k++) { const x = pos.getX(k); pos.setZ(k, Math.sin(x / w * Math.PI * 1.6 + i) * 40); }
+    g.translate(0, hgt / 2, 0);
+    const cc = cols[i % cols.length];
+    const m = bag.add(new THREE.ShaderMaterial({ vertexShader: AURORA_VS, fragmentShader: AURORA_FS, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, toneMapped: false,
+      uniforms: { uTime: U.time, uA: { value: col(cc[0]) }, uB: { value: col(cc[1]) }, uSeed: { value: i * 2.7 } } }));
+    const mesh = new THREE.Mesh(g, m);
+    ringPoint(A, (i / 5) * TAU + r() * 0.6, 320 + r() * 120, pt);
+    mesh.position.set(pt.x, A.maxY + 70 + r() * 50, pt.z);
+    mesh.lookAt(A.cx, mesh.position.y, A.cz);
+    mesh.frustumCulled = false;
+    mesh.renderOrder = -1;
+    group.add(mesh);
+    curtains.push(mesh);
+  }
+  const nP = peaks.length;
+  return { lod(k) { pm.count = Math.max(1, Math.round(nP * Math.max(0.5, k))); sm.count = Math.round(SN * k); curtains.forEach((m, i) => { m.visible = i < Math.max(2, Math.round(5 * k)); }); } };
+}
+const SCENERY = { skyline: sceneryNeon, spires: sceneryCrystal, islands: scenerySky, cliffs: sceneryLava, labs: sceneryLab, glacier: sceneryGlacier };
 
 // ---------- ambient particles per theme ----------
 function ambientParticles(c, kind) {
@@ -1995,6 +2095,7 @@ function ambientParticles(c, kind) {
     spores: { N: 900, box: [40, 22, 40], size: 0.16, a: '#5ef0ff', b: '#b98cff', k: 1.6, def: 'SPORES' },
     pollen: { N: 700, box: [40, 20, 40], size: 0.09, a: '#fff1b0', b: '#ffd27a', k: 1.4, def: 'POLLEN' },
     embers: { N: 1100, box: [40, 26, 40], size: 0.085, a: '#ffd27a', b: '#ff3d0a', k: 2.6, def: 'EMBERS' },
+    snow: { N: 1400, box: [40, 24, 40], size: 0.12, a: '#ffffff', b: '#cfe6ff', k: 0.75, def: 'SNOW' },
   }[kind];
   if (!cfg) return () => {};
   const box = new THREE.Vector3(...cfg.box);

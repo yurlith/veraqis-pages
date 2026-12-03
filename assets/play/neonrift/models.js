@@ -3022,6 +3022,143 @@ function buildArchitect() {
   };
 }
 
+// The Frost Wyrm (chapter 4 boss): an ice dragon coiled in the air — a long body of armoured segments that
+// follows its head through a slow figure-eight, crystal crest, tattered membrane wings, a frost core in the
+// chest that glows open when its ice armour cracks.
+const WYRM_HEX = ['#7dd3fc', '#a78bfa', '#f0abfc'];
+const WYRM_WHITE = new THREE.Color(1, 1, 1);
+function buildWyrm() {
+  const k = owner();
+  const flash = { value: new THREE.Color(0, 0, 0) };
+  const N = 14;
+  const G = {
+    seg: geo('wyrm.seg', () => new THREE.IcosahedronGeometry(0.5, 1)),
+    plate: geo('wyrm.plate', () => new THREE.ConeGeometry(0.22, 0.6, 4)),
+    head: geo('wyrm.head', () => new THREE.RoundedBoxGeometry(0.9, 0.7, 1.4, 3, 0.25)),
+    jaw: geo('wyrm.jaw', () => new THREE.RoundedBoxGeometry(0.7, 0.22, 1.1, 2, 0.08)),
+    horn: geo('wyrm.horn', () => new THREE.ConeGeometry(0.12, 0.9, 5)),
+    eye: geo('wyrm.eye', () => new THREE.SphereGeometry(0.11, 12, 8)),
+    core: geo('wyrm.core', () => new THREE.IcosahedronGeometry(0.42, 3)),
+    wing: geo('wyrm.wing', () => {
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, 0, 3.2, 0.4, -0.6, 2.6, -0.2, 0.9, 0, 0, 0, 2.6, -0.2, 0.9, 1.2, -0.3, 1.3], 3));
+      g.computeVertexNormals();
+      return g;
+    }),
+  };
+  const M = {
+    scale: k.own(rimStd({ color: '#cfe8f7', roughness: 0.22, metalness: 0.25, envMap: TX.env(), envMapIntensity: 1.3 }, '#7dd3fc', 0.7, 2.0, flash)),
+    dark: k.own(rimStd({ color: '#1e3350', roughness: 0.4, metalness: 0.5, envMap: TX.env(), envMapIntensity: 0.9 }, '#a78bfa', 0.4, 2.4, flash)),
+    crystal: k.own(unlit('#7dd3fc', 2.2)),
+    eye: k.own(unlit('#e0f2fe', 3)),
+    wing: k.own(new THREE.MeshBasicMaterial({ color: new THREE.Color('#7dd3fc').multiplyScalar(0.9), transparent: true, opacity: 0.45, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false })),
+    core: k.own(fxMaterial(FS_PLASMA, { uColor: { value: new THREE.Color() }, uHot: { value: new THREE.Color(0.9, 1, 1) }, uTime: { value: 0 }, uPower: { value: 1.2 } }, { transparent: false, blending: THREE.NormalBlending, depthWrite: true })),
+    halo: k.own(spriteMat('#7dd3fc', 1.0)),
+  };
+  const root = new THREE.Group();
+  root.name = 'enemy:wyrm';
+  const float = grp(root);
+  float.scale.setScalar(1.25);
+  // body segments (index 0 is right behind the head)
+  const segs = [];
+  for (let i = 0; i < N; i++) {
+    const g = grp(float);
+    const sc = 1.05 - (i / N) * 0.7;
+    part(g, G.seg, M.scale, null, null, [sc, sc, sc * 1.15], CAST);
+    part(g, G.plate, M.crystal, [0, 0.45 * sc, 0], null, [sc, sc, sc]);
+    segs.push({ g, sc });
+  }
+  const headG = grp(float);
+  headG.rotation.order = 'YXZ';
+  part(headG, G.head, M.scale, null, null, null, CAST);
+  const jaw = part(headG, G.jaw, M.dark, [0, -0.38, 0.15]);
+  for (const sd of [-1, 1]) {
+    part(headG, G.horn, M.crystal, [sd * 0.3, 0.45, -0.4], [-0.9, 0, sd * 0.3]);
+    part(headG, G.horn, M.crystal, [sd * 0.4, 0.3, -0.65], [-1.2, 0, sd * 0.5], 0.7);
+    part(headG, G.eye, M.eye, [sd * 0.3, 0.12, 0.6]);
+  }
+  const core = part(segs[2].g, G.core, M.core, [0, -0.25, 0]);
+  const wings = [-1, 1].map((sd) => {
+    const w = grp(segs[1].g, sd * 0.3, 0.3, 0);
+    const m = part(w, G.wing, M.wing, null, null, [sd, 1, 1]);
+    m.renderOrder = 3;
+    return w;
+  });
+  const halo = sprite(float, M.halo, [0, 0, 0], 6);
+  const eye = grp(headG, 0, 0.1, 0.6);
+  const muzzle = grp(headG, 0, -0.2, 0.9);
+  const sparks = makeSparks(k, float, 28, '#e0f2fe', 0.16);
+  const arcs = makeArcs(k, float, '#a5f3fc');
+  const e = newFoe();
+  const phaseCol = new THREE.Color(WYRM_HEX[0]);
+  const trail = [];
+  const P = new THREE.Vector3();
+  let openK = 0; let deadK = 0; let lastPhase = 0; let phaseT = 9;
+  function pathAt(u, t, amp) {
+    // a figure-eight coil around the body origin
+    return P.set(Math.sin(u) * 2.4 * amp, Math.sin(u * 2 + t * 0.7) * 0.6, Math.sin(u * 2) * 1.2 * amp);
+  }
+  function update(t, dt, s) {
+    s = s || ENEMY_DEFAULT;
+    dt = safeDt(dt);
+    foeStep(e, s, dt, root);
+    const pi = clamp(Math.floor(num(s.phase, 1) || 1) - 1, 0, 2);
+    if (pi !== lastPhase) { lastPhase = pi; phaseT = 0; }
+    phaseT += dt;
+    phaseCol.lerp(col(WYRM_HEX[pi]), 1 - Math.exp(-4 * dt));
+    const st = e.state; const dead = st === 'dead'; const stun = st === 'stunned';
+    deadK = approach(deadK, dead ? 1 : 0, 0.9, dt);
+    openK = approach(openK, s.shield === false || stun || dead ? 1 : 0, 4, dt);
+    const charge = Number.isFinite(s.charge) ? clamp(s.charge) : 0;
+    const speed = (0.7 + pi * 0.25) * (1 - openK * 0.7) * (1 - deadK);
+    const u0 = t * speed;
+    const amp = 1 - 0.4 * openK;
+    float.position.y = 0.2 * Math.sin(t * 1.1) - 0.8 * openK - 3 * easeInOut(deadK);
+    // head leads, segments trail along the coil
+    const hp = pathAt(u0, t, amp);
+    headG.position.copy(hp);
+    for (let i = 0; i < N; i++) {
+      const q = pathAt(u0 - 0.22 * (i + 1), t, amp);
+      segs[i].g.position.copy(q);
+      const n = pathAt(u0 - 0.22 * i, t, amp);
+      segs[i].g.lookAt(n.x + float.position.x, n.y, n.z);
+    }
+    // the head turns toward the aim
+    let ty = Math.atan2(hp.x - segs[0].g.position.x, hp.z - segs[0].g.position.z); let tp = 0;
+    if (finiteVec(s.aim) && !dead) { const a = aimAngles(root, s.aim, hp.x, hp.y + 0.2, hp.z); ty = a.yaw; tp = clamp(a.pitch, -0.8, 0.6); }
+    e.yaw = approachAngle(e.yaw, ty, 5, dt);
+    e.pitch = approach(e.pitch, tp, 5, dt);
+    headG.rotation.set(e.pitch, e.yaw, 0);
+    jaw.rotation.x = 0.15 + 0.5 * charge + 0.3 * openK;
+    for (let i = 0; i < 2; i++) {
+      const sd = i ? 1 : -1;
+      wings[i].rotation.z = sd * (0.35 + 0.45 * Math.sin(t * (3 + pi) + i * 0.3)) * (1 - deadK);
+    }
+    const life = 1 - deadK;
+    const pf = phaseT < 0.8 ? 1 - phaseT / 0.8 : 0;
+    const pulse = 1 + 0.25 * Math.sin(t * 2.2) + 0.9 * charge + 1.2 * pf;
+    M.crystal.color.copy(phaseCol).multiplyScalar(1.6 * pulse * life + 0.1);
+    M.eye.color.copy(phaseCol).lerp(WYRM_WHITE, 0.5).multiplyScalar(2.6 * pulse * life + 0.05);
+    M.wing.color.copy(phaseCol).multiplyScalar(0.8 * life);
+    M.core.uniforms.uColor.value.copy(phaseCol);
+    M.core.uniforms.uTime.value = t * (1.2 + pi * 0.4);
+    M.core.uniforms.uPower.value = (0.3 + 1.6 * openK + 0.5 * charge) * (0.1 + 0.9 * life);
+    core.scale.setScalar(1 + 0.7 * openK);
+    M.halo.color.copy(phaseCol).multiplyScalar(0.35 * pulse * life);
+    halo.position.copy(segs[2].g.position);
+    halo.scale.setScalar(5 + 1.5 * charge + 3 * pf + 2 * openK);
+    setRimColor(M.scale, phaseCol, 0.7 * life);
+    hitFlash(e, flash);
+    sparks.update(t, Math.max(stun ? 1 : 0, e.hitT < 0.3 ? 1 : 0, deadK * (1 - sstep(0.7, 1, deadK))), segs[2].g.position.x, segs[2].g.position.y, segs[2].g.position.z, 1.4, 1.6);
+    arcs.update(t, stun ? 1 : e.hp < 0.35 ? 0.5 : 0, segs[2].g.position.x, segs[2].g.position.y, segs[2].g.position.z, 1.4);
+    root.visible = !(dead && e.stT > 5);
+  }
+  return {
+    root, update, type: 'wyrm', anchors: { eye, muzzle, core },
+    dispose() { k.dispose(); root.removeFromParent(); },
+  };
+}
+
 export function makeEnemy(type) {
   if (type === 'crawler') return buildCrawler();
   if (type === 'turret') return buildTurret();
@@ -3029,6 +3166,7 @@ export function makeEnemy(type) {
   if (type === 'maw') return buildMaw();
   if (type === 'queen') return buildQueen();
   if (type === 'architect') return buildArchitect();
+  if (type === 'wyrm') return buildWyrm();
   return buildSentry();
 }
 
