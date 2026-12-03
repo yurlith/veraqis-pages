@@ -2551,6 +2551,7 @@ export function createRenderer(canvas, { quality = 'auto', reducedMotion = false
   let W = Math.max(1, canvas.clientWidth || canvas.width || 1);
   let H = Math.max(1, canvas.clientHeight || canvas.height || 1);
   let pr = 1;
+  let prMax = 1;            // the tier's pixel ratio; in auto mode pr slides between prMax * 0.6 and prMax
   let tier = TIERS.high;
   let auto = quality === 'auto';
   let theme = null;
@@ -2634,7 +2635,7 @@ export function createRenderer(canvas, { quality = 'auto', reducedMotion = false
   function applyTier(name) {
     tier = TIERS[name];
     R.quality = name;
-    pr = Math.min(window.devicePixelRatio || 1, tier.pr);
+    prMax = pr = Math.min(window.devicePixelRatio || 1, tier.pr);
     bloomScale = tier.bloom;
     renderer.setPixelRatio(pr);
     composer.setPixelRatio(pr);
@@ -2678,13 +2679,26 @@ export function createRenderer(canvas, { quality = 'auto', reducedMotion = false
     fps = frames / acc;
     frames = 0; acc = 0;
     if (warm > 0) { warm--; return; }
-    if (auto && fps < 40) {
-      if (++slow >= 4) {
+    if (!auto) return;
+    // dynamic resolution first: trade pixels for frames in small steps, win them back when there is headroom
+    const prMin = Math.max(0.6, prMax * 0.6);
+    if (fps < 52 && pr > prMin + 0.01) { setPr(Math.max(prMin, pr * (fps < 40 ? 0.8 : 0.9))); slow = 0; return; }
+    if (fps > 58.5 && pr < prMax - 0.01) { if (++fast >= 3) { setPr(Math.min(prMax, pr * 1.08)); fast = 0; } } else fast = 0;
+    // still slow at the lowest resolution: drop a quality tier
+    if (fps < 40) {
+      if (++slow >= 3) {
         const i = TIER_NAMES.indexOf(R.quality);
         if (i > 0) applyTier(TIER_NAMES[i - 1]);
         slow = 0;
       }
     } else slow = 0;
+  }
+  let fast = 0;
+  function setPr(v) {
+    pr = Math.round(v * 100) / 100;
+    renderer.setPixelRatio(pr);
+    composer.setPixelRatio(pr);
+    resize();
   }
   function updateLights() {
     camera.getWorldDirection(tA);

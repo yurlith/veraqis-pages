@@ -2541,6 +2541,47 @@ function placePowers(def, seed) {
   });
   return out;
 }
+function spotNear(def, x, y, z, minD = 1.6) {
+  for (const [ox, oz] of [[minD, 0], [-minD, 0], [0, minD], [0, -minD], [minD, minD], [-minD, -minD], [minD, -minD], [-minD, minD]]) {
+    const px = q(x + ox); const pz = q(z + oz);
+    if (inside(def.blocks, px, y + 0.5, pz, 0.5) || inside(def.blocks, px, y + 1.1, pz, 0.5)) continue;
+    const f = floorUnder(def.blocks, px, y + 0.05, pz, 0.3);
+    if (f && Math.abs(top(f) - y) < 0.1) return [px, y, pz];
+  }
+  return null;
+}
+function addEnemies(def, i, lv) {
+  const en = def.enemies || [];
+  if (en.some((e) => e.type === 'boss' || e.type === 'warden')) return;
+  const crawlers = en.filter((e) => e.type === 'crawler' && !e.gen && !e.variant);
+  const add = [];
+  crawlers.forEach((c) => {
+    const p = spotNear(def, c.p[0], c.p[1], c.p[2], 1.6);
+    if (p) add.push({ type: 'crawler', variant: 'swift', p, range: Math.max(c.range || 6, 6), extra: 1 });
+  });
+  if (i >= 4 && crawlers.length) {
+    const c = crawlers[crawlers.length - 1];
+    const p = spotNear(def, c.p[0], c.p[1], c.p[2], 2.6);
+    if (p) add.push({ type: 'crawler', variant: 'brute', p, range: 7, extra: 1 });
+  }
+  // quiet levels: swift crawlers guard a couple of shards that lie on open floor
+  if (i >= 1 && en.filter((e) => !e.gen).length + add.length < 3) {
+    let n = 0;
+    for (const it of def.items || []) {
+      if (n >= 2 || it.type !== 'shard') continue;
+      const f = floorUnder(def.blocks, it.p[0], it.p[1], it.p[2], 1.2);
+      if (!f || f.s[0] < 4 || f.s[2] < 4) continue;
+      const p = spotNear(def, it.p[0], top(f), it.p[2], 2.2);
+      if (p) { add.push({ type: 'crawler', variant: 'swift', p, range: 5, extra: 1 }); n++; }
+    }
+  }
+  if (def.pocket) {
+    const P = def.pocket;
+    const p = spotNear(def, q((P.x0 + P.x1) / 2), P.y, q((P.z0 + P.z1) / 2), 3);
+    if (p) add.push({ type: 'crawler', variant: 'brute', p, range: 8, gen: 1 });
+  }
+  def.enemies = [...en, ...add];
+}
 LEVELS.forEach((lv, i) => {
   const d = lv.def;
   if (!d || !Array.isArray(d.blocks)) return;
@@ -2550,6 +2591,8 @@ LEVELS.forEach((lv, i) => {
   if (!d.coins) d.coins = [...placeCoins(d, i + 1), ...extra.coins];
   if (!d.powers) d.powers = [...placePowers(d, i), ...extra.powers];
   else d.powers = [...d.powers, ...extra.powers];
+  // more enemies: a swift crawler runs with every crawler, a brute guards from level 5 on and the cavern below
+  addEnemies(d, i, lv);
   // a coin mission asks for a share of what the level holds
   if (lv.mission && lv.mission.kind === 'coins') {
     const n = Math.max(5, Math.round(d.coins.length * (lv.mission.share || 0.6)));
