@@ -27,8 +27,10 @@ function fetchHero(id) {
   return files.get(id);
 }
 export function preloadHeroes(ids = IDS) { return Promise.all(ids.map(fetchHero)); }
-let off = false;
-try { off = new URLSearchParams(location.search).has('classic'); } catch { off = false; }
+// the Blender heroes are opt-in for now (?heroes=new): the game ships with the hand-built ones until the
+// final character models are in
+let off = true;
+try { const q = new URLSearchParams(location.search); off = q.get('heroes') !== 'new' || q.has('classic'); } catch { off = true; }
 if (!off) preloadHeroes();
 
 const RIM = { vera: ['#b48cff', 0.55], pix: ['#3ee9ff', 0.45], brick: ['#ffbe3d', 0.4] };
