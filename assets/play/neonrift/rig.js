@@ -34,6 +34,16 @@ const wrap = (a) => { while (a > Math.PI) a -= Math.PI * 2; while (a < -Math.PI)
 // bones whose pose the aim / zap overlay replaces (upper body only)
 const AIM_BONES = ['spine', 'chest', 'neck', 'head', 'upper_armR', 'forearmR', 'handR', 'upper_armL', 'forearmL', 'handL'];
 const ONCE = new Set(['jump', 'land', 'hurt', 'dead']);
+// secondary motion: chains of bones that lag behind the body and stream in the wind
+// k: stiffness toward the animated pose, damp, g: gravity, wind: how much the wind pushes it
+const CHAINS = [
+  { names: ['tail1', 'tail2', 'tail3', 'tail4'], k: 70, damp: 7, g: 1.5, wind: 5 },
+  { names: ['earL'], k: 160, damp: 12, g: 0, wind: 1.5 },
+  { names: ['earR'], k: 160, damp: 12, g: 0, wind: 1.5 },
+  { names: ['sash1L', 'sash2L', 'sash3L'], k: 22, damp: 4, g: 6, wind: 9 },
+  { names: ['sash1R', 'sash2R', 'sash3R'], k: 22, damp: 4, g: 6, wind: 9 },
+  { names: ['scarf1', 'scarf2'], k: 18, damp: 3.5, g: 5, wind: 11 },
+];
 
 export function makeRigHero(id, makeFallback) {
   const spec = HERO_SPEC[id] || HERO_SPEC.vera;
@@ -126,6 +136,56 @@ function build(id, spec, gltf, root) {
   const AIM = pose('aim');
   const ZAP = pose('zap');
   const runDur = clips.run ? clips.run.duration : 0.667;
+  // spring chains: per bone a simulated tail point (world), its velocity, and the bone's length
+  scene.updateMatrixWorld(true);
+  const springs = [];
+  for (const C of CHAINS) {
+    const list = C.names.map((n) => bones[n]).filter(Boolean);
+    if (!list.length) continue;
+    const lens = list.map((b, j) => {
+      const next = list[j + 1] || b.children.find((c) => c.isBone);
+      if (next) return b.getWorldPosition(new THREE.Vector3()).distanceTo(next.getWorldPosition(new THREE.Vector3()));
+      return 0;
+    });
+    for (let j = 0; j < lens.length; j++) if (!lens[j]) lens[j] = (lens[j - 1] || 0.1) * 0.8;
+    springs.push({ ...C, bones: list, lens, X: list.map(() => new THREE.Vector3()), Vv: list.map(() => new THREE.Vector3()), init: false });
+  }
+  const sp = { h: new THREE.Vector3(), ta: new THREE.Vector3(), f: new THREE.Vector3(), d0: new THREE.Vector3(), d1: new THREE.Vector3(),
+    q: new THREE.Quaternion(), wq: new THREE.Quaternion(), pq: new THREE.Quaternion(), last: new THREE.Vector3(), lastOk: false };
+  function stepSprings(dt, wind) {
+    if (!springs.length || dt <= 0) return;
+    root.updateMatrixWorld(true);
+    root.getWorldPosition(sp.f);
+    const jump = sp.lastOk && sp.f.distanceTo(sp.last) > 3;
+    sp.last.copy(sp.f); sp.lastOk = true;
+    const wx = wind ? wind.x || 0 : 0; const wz = wind ? wind.z || 0 : 0;
+    // a little flutter on top of the gusts
+    const fl = 1 + 0.25 * Math.sin(performance.now() * 0.011) * Math.sin(performance.now() * 0.0037);
+    for (const c of springs) {
+      for (let j = 0; j < c.bones.length; j++) {
+        const b = c.bones[j];
+        b.getWorldPosition(sp.h);
+        sp.ta.set(0, c.lens[j], 0).applyMatrix4(b.matrixWorld);
+        const X = c.X[j]; const V = c.Vv[j];
+        if (!c.init || jump) { X.copy(sp.ta); V.set(0, 0, 0); continue; }
+        sp.f.copy(sp.ta).sub(X).multiplyScalar(c.k);
+        sp.f.x += wx * c.wind * fl; sp.f.z += wz * c.wind * fl; sp.f.y -= c.g;
+        V.addScaledVector(sp.f, dt).multiplyScalar(Math.exp(-c.damp * dt));
+        X.addScaledVector(V, dt);
+        // keep the bone's length, and never bend more than ~70° from the animated pose
+        sp.d0.copy(sp.ta).sub(sp.h).normalize();
+        sp.d1.copy(X).sub(sp.h).normalize();
+        if (sp.d0.dot(sp.d1) < 0.34) { sp.d1.lerp(sp.d0, 0.5).normalize(); }
+        X.copy(sp.h).addScaledVector(sp.d1, c.lens[j]);
+        sp.q.setFromUnitVectors(sp.d0, sp.d1);
+        b.getWorldQuaternion(sp.wq);
+        b.parent.getWorldQuaternion(sp.pq);
+        b.quaternion.copy(sp.pq.invert().multiply(sp.q).multiply(sp.wq));
+        b.updateMatrixWorld(true);
+      }
+      c.init = true;
+    }
+  }
   const { mesh: ring, mat: ringMat } = makeHeroRing(id);
   root.add(ring);
 
@@ -230,6 +290,7 @@ function build(id, spec, gltf, root) {
     else if (d.spawnT < 0.45) { const k = clamp(d.spawnT / 0.42); vis = 1 + 2.7 * Math.pow(k - 1, 3) + 1.7 * Math.pow(k - 1, 2); }
     body.scale.setScalar(Math.max(0.001, vis));
     body.visible = vis > 0.01 && !(s.blink && (t * 14) % 1 < 0.38);
+    try { stepSprings(dt, s.wind); } catch { /* ignore */ }
     // flash: red on a hit, white on dying and respawning
     let r = 0; let gg = 0; let b = 0;
     if (d.hurtT < 0.45) { const k = (1 - d.hurtT / 0.45) * (0.5 + 0.5 * Math.cos(d.hurtT * 48)); r += 0.75 * k; gg += 0.12 * k; b += 0.2 * k; }

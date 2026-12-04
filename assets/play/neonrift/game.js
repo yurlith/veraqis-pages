@@ -464,6 +464,21 @@ function play(api) {
     g.position.y -= swing * 0.15;
   }
   const coinState = { got: 0, life: 0 };
+  // wind: a steady direction with gusts; strength by theme unless the level says otherwise (def.wind m/s,
+  // def.windDir rad). It bends tails and cloth, drifts rain and snow, and pushes airborne heroes a little.
+  const WIND_BY_THEME = { neon: 1.2, crystal: 0.8, sky: 3.0, lava: 1.4, abyss: 0.6, lab: 0.3, ice: 3.4, falls: 4.2 };
+  const wind = { x: 0, z: 0, y: 0, speed: 0, t: (api.index || 0) * 13.7,
+    base: Number.isFinite(def.wind) ? def.wind : (WIND_BY_THEME[def.theme || 'neon'] ?? 1),
+    dir: Number.isFinite(def.windDir) ? def.windDir : ((api.index || 0) * 2.39) % (Math.PI * 2) };
+  function updWind(dt) {
+    wind.t += dt;
+    const t = wind.t;
+    const gust = 0.62 + 0.3 * Math.sin(t * 0.37) * Math.sin(t * 1.13 + 1.0) + 0.25 * Math.max(0, Math.sin(t * 0.21 + 2.0)) ** 6;
+    const d = wind.dir + 0.35 * Math.sin(t * 0.11) + 0.12 * Math.sin(t * 0.53);
+    wind.speed = wind.base * gust;
+    wind.x = Math.sin(d) * wind.speed; wind.z = Math.cos(d) * wind.speed;
+    try { R.setWind?.(wind.x, wind.z, dt); } catch { /* ignore */ }
+  }
   // set dressing along the floor edges (visual only); its density follows the quality tier
   let decor = null;
   try { decor = buildDecor({ scene, def, theme: def.theme || 'neon', seed: (api.index || 0) + 1, quality: R.quality }); } catch (err) { if (debug) console.warn('Neon Rift: decor off', err); }
@@ -1738,6 +1753,12 @@ function play(api) {
       if (dl <= step) { b.vel.x = tx; b.vel.z = tz; }
       else { b.vel.x += (dvx / dl) * step; b.vel.z += (dvz / dl) * step; }
     }
+    // ---- wind: airborne heroes drift with it — the fox most, a glider a lot, Brick barely ----
+    if (!onGround && !dashing && hh.pound !== 'slam' && wind.speed > 0.05) {
+      const k = (S.heavy ? 0.06 : S.dash ? 0.42 : 0.3) * (hh.gliding ? 2.6 : 1);
+      b.vel.x += (wind.x - b.vel.x * 0.15) * k * dt;
+      b.vel.z += (wind.z - b.vel.z * 0.15) * k * dt;
+    }
     // ---- vertical: v0 → v1 over the step; the body moves with the average, so a jump peaks at exactly
     // v²/2g whatever the frame rate (plain Euler would come up short by v·dt/2) ----
     let v0 = b.vel.y;
@@ -2533,6 +2554,7 @@ function play(api) {
     clock += dt;
     if (mode === 'play' && !over) st.time += dt;
     shardT = Math.max(0, shardT - dt);
+    updWind(dt);
     const input = mode === 'play' && !over ? readInput() : null;
     press.jump = press.action = press.dash = false;
     const input2 = coop && active2 >= 0 && mode === 'play' && !over ? readInput2() : null;
@@ -2583,7 +2605,7 @@ function play(api) {
     else a = hh.speedSm > 0.4 ? 'run' : 'idle';
     const s = hh.s;
     s.speed = hh.speedSm; s.vy = b.vel.y; s.grounded = !!b.grounded; s.action = a; s.active = hh.active; s.blink = hh.inv > 0;
-    s.gun = !!weaponOf(hh); s.firing = hh.zapT > 0;
+    s.gun = !!weaponOf(hh); s.firing = hh.zapT > 0; s.wind = wind;
     hh.root.position.copy(b.pos);
     hh.root.rotation.y = hh.yawVis;
     try { hh.model.update(clock, dt, s); } catch (err) { if (debug) console.warn(err); }
@@ -2616,6 +2638,7 @@ function play(api) {
       coop: (on) => { if (on !== undefined) setCoop(!!on); return { coop, p1: heroes[active].id, p2: active2 >= 0 ? heroes[active2].id : null }; },
       decor: () => decor,
       debris: () => debris,
+      wind: (speed, dir) => { if (speed !== undefined) wind.base = speed; if (dir !== undefined) wind.dir = dir; return { x: +wind.x.toFixed(2), z: +wind.z.toFixed(2), speed: +wind.speed.toFixed(2) }; },
       coins: () => coinState.got,
       power: (kind, t = 10) => { heroes[active].pw[kind] = t; },
       fire: () => { const hh = heroes[active]; hh.zapCd = 0; zap(hh, !!weaponOf(hh)); },

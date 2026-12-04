@@ -1023,11 +1023,11 @@ void main() {
 const AMB_VS = `
 attribute vec4 aSeed;
 uniform float uTime; uniform vec3 uCam; uniform vec3 uBox; uniform float uScale; uniform float uSize; uniform float uMotion;
-uniform vec3 uColA; uniform vec3 uColB;
+uniform vec3 uColA; uniform vec3 uColB; uniform vec3 uWindOff;
 varying vec4 vCol;
 void main() {
   float t = uTime * uMotion;
-  vec3 p = position;
+  vec3 p = position + uWindOff * (0.55 + aSeed.y * 0.7);
   float a = 1.0;
   #if defined(SPORES)
     p += vec3(sin(t * 0.21 + aSeed.x * 6.28) * 2.0, t * (0.12 + aSeed.y * 0.25), cos(t * 0.17 + aSeed.z * 6.28) * 2.0);
@@ -1067,12 +1067,13 @@ void main() {
 const RAIN_VS = `
 attribute vec4 aSeed; attribute float aEnd;
 uniform float uTime; uniform vec3 uCam; uniform vec3 uBox; uniform float uMotion; uniform vec3 uColA; uniform vec3 uColB;
+uniform vec3 uWindOff; uniform vec3 uWindVel;
 varying vec4 vCol;
 void main() {
   float t = uTime * uMotion;
   float speed = 17.0 + aSeed.y * 8.0;
-  vec3 vel = vec3(1.6, -speed, 0.6);
-  vec3 p = position + vel * t;
+  vec3 vel = vec3(1.6 + uWindVel.x * 1.4, -speed, 0.6 + uWindVel.z * 1.4);
+  vec3 p = position + vec3(0.0, -speed, 0.0) * t + vec3(1.6, 0.0, 0.6) * t + uWindOff * 1.4;
   vec3 rel = mod(p - uCam + uBox * 0.5, uBox) - uBox * 0.5;
   vec3 q = abs(rel) / (uBox * 0.5);
   float edge = (1.0 - smoothstep(0.65, 1.0, max(q.x, max(q.y, q.z)))) * smoothstep(1.5, 4.5, length(rel));
@@ -2094,7 +2095,7 @@ function ambientParticles(c, kind) {
     geo.setAttribute('aSeed', new THREE.BufferAttribute(seed, 4));
     geo.setAttribute('aEnd', new THREE.BufferAttribute(end, 1));
     const mat = bag.add(new THREE.ShaderMaterial({
-      uniforms: { uTime: U.time, uCam: U.cam, uBox: { value: box }, uMotion: U.motion, uColA: { value: col('#9fe9ff', 1.1) }, uColB: { value: col('#ff9be6', 1.1) } },
+      uniforms: { uTime: U.time, uCam: U.cam, uBox: { value: box }, uMotion: U.motion, uColA: { value: col('#9fe9ff', 1.1) }, uColB: { value: col('#ff9be6', 1.1) }, uWindOff: U.windOff, uWindVel: U.windVel },
       vertexShader: RAIN_VS, fragmentShader: RAIN_FS, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
     }));
     const lines = new THREE.LineSegments(geo, mat);
@@ -2121,7 +2122,7 @@ function ambientParticles(c, kind) {
   const mat = bag.add(new THREE.ShaderMaterial({
     defines: { [cfg.def]: '' },
     uniforms: {
-      uTime: U.time, uCam: U.cam, uBox: { value: box }, uScale: U.pscale, uSize: { value: cfg.size }, uMotion: U.motion,
+      uTime: U.time, uCam: U.cam, uBox: { value: box }, uScale: U.pscale, uSize: { value: cfg.size }, uMotion: U.motion, uWindOff: U.windOff,
       uColA: { value: col(cfg.a, cfg.k) }, uColB: { value: col(cfg.b, cfg.k) },
     },
     vertexShader: AMB_VS, fragmentShader: AMB_FS, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
@@ -2510,6 +2511,7 @@ export function createRenderer(canvas, { quality = 'auto', reducedMotion = false
     keyDir: { value: new THREE.Vector3(0, 1, 0) }, keyCol: { value: new THREE.Color() },
     hemiSky: { value: new THREE.Color() }, hemiGnd: { value: new THREE.Color() },
     cam: { value: camera.position }, pscale: { value: 600 }, motion: { value: reducedMotion ? 0.3 : 1 },
+    windOff: { value: new THREE.Vector3() }, windVel: { value: new THREE.Vector3() },
     def: null,
   };
   const mats = createMaterials(U, touch ? Math.min(4, maxAniso) : Math.min(8, maxAniso));
@@ -2589,6 +2591,14 @@ export function createRenderer(canvas, { quality = 'auto', reducedMotion = false
     setQuality(q) {
       auto = q === 'auto';
       applyTier(auto ? (touch ? 'medium' : 'high') : (TIERS[q] ? q : 'high'));
+    },
+    // wind (m/s, world x / z): drifts the ambient particles and slants the rain
+    setWind(x, z, dt) {
+      U.windVel.value.set(x, 0, z);
+      const k = dt * U.motion.value;
+      U.windOff.value.x += x * k; U.windOff.value.z += z * k;
+      if (Math.abs(U.windOff.value.x) > 4000) U.windOff.value.x = 0;
+      if (Math.abs(U.windOff.value.z) > 4000) U.windOff.value.z = 0;
     },
     setSize(cssW, cssH) {
       W = Math.max(1, Math.round(cssW)); H = Math.max(1, Math.round(cssH));
