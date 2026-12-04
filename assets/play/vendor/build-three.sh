@@ -28,6 +28,7 @@ addon_of() {
     mergeGeometries|mergeVertices) echo utils/BufferGeometryUtils.js ;;
     Sky) echo objects/Sky.js ;;
     SimplexNoise) echo math/SimplexNoise.js ;;
+    GLTFLoader) echo loaders/GLTFLoader.js ;;
     *) echo '' ;;
   esac
 }

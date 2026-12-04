@@ -435,6 +435,26 @@ function rimStd(p, rim = '#000000', strength = 0, power = 2.2, flash = NO_FLASH,
   m.onBeforeCompile = rimPatch;
   return m;
 }
+// the same rim light and hurt flash for materials made elsewhere (the Blender-built heroes in rig.js)
+export function rimify(m, rim, strength = 0.6, power = 2.4, flash = NO_FLASH) {
+  m.userData.rim = { value: col(rim).clone().multiplyScalar(strength) };
+  m.userData.rimBase = m.userData.rim.value.clone();
+  m.userData.rimPower = { value: power };
+  m.userData.flash = flash;
+  m.onBeforeCompile = rimPatch;
+  m.needsUpdate = true;
+  return m;
+}
+// the glowing ring under the active hero (same look as the procedural heroes')
+export function makeHeroRing(id) {
+  const sp = SPEC[id] || SPEC.vera;
+  const mat = ringMat(sp.ringHex);
+  const mesh = new THREE.Mesh(unitPlane(), mat);
+  mesh.position.y = 0.02;
+  mesh.scale.set(sp.ring, 1, sp.ring);
+  mesh.renderOrder = 2;
+  return { mesh, mat };
+}
 function setRim(m, k) { m.userData.rim.value.copy(m.userData.rimBase).multiplyScalar(k); }
 function setRimColor(m, c, k) { m.userData.rim.value.copy(c).multiplyScalar(k); }
 // Unlit glowing colour; values above 1 feed the bloom pass.
@@ -632,6 +652,7 @@ const SPEC = {
   pix: { run: 7.5, stride: 1.45, cy: 0.42, squash: 1.0, ring: 1.05, ringHex: '#3ee9ff', radius: 0.32, height: 0.9 },
   brick: { run: 4.2, stride: 1.9, cy: 0.88, squash: 0.65, ring: 1.8, ringHex: '#ffbe3d', radius: 0.55, height: 1.8 },
 };
+export const HERO_SPEC = SPEC;
 
 function newDriver() {
   const w = new Float32Array(NPOSE);

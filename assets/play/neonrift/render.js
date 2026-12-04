@@ -18,8 +18,8 @@ const tmpC = new THREE.Color();
 // ---------- quality tiers ----------
 // pr: pixel-ratio cap · bloom: bloom buffer scale · shadow: map size (0 = off) · ext: shadow half-extent (m)
 const TIERS = {
-  low: { pr: 1, bloom: 0.5, shadow: 0, ext: 14, fxaa: false, grade: false, parts: 0.35, scenery: 0.55 },
-  medium: { pr: 1.5, bloom: 0.75, shadow: 1024, ext: 16, fxaa: false, grade: true, parts: 0.6, scenery: 0.8 },
+  low: { pr: 1.25, bloom: 0.5, shadow: 0, ext: 14, fxaa: true, grade: false, parts: 0.35, scenery: 0.55 },
+  medium: { pr: 1.5, bloom: 0.75, shadow: 1024, ext: 16, fxaa: true, grade: true, parts: 0.6, scenery: 0.8 },
   high: { pr: 2, bloom: 1, shadow: 2048, ext: 20, fxaa: true, grade: true, parts: 1, scenery: 1 },
 };
 const TIER_NAMES = ['low', 'medium', 'high'];
@@ -2701,7 +2701,9 @@ export function createRenderer(canvas, { quality = 'auto', reducedMotion = false
     if (warm > 0) { warm--; return; }
     if (!auto) return;
     // dynamic resolution first: trade pixels for frames in small steps, win them back when there is headroom
-    const prMin = Math.max(0.6, prMax * 0.6);
+    // phones: never go below the CSS resolution (that is what made the picture blocky); above the lowest tier
+    // keep the full resolution and give up shadows and bloom first instead
+    const prMin = touch ? (R.quality === 'low' ? Math.min(prMax, 1) : prMax) : Math.max(0.75, prMax * 0.6);
     if (fps < 52 && pr > prMin + 0.01) { setPr(Math.max(prMin, pr * (fps < 40 ? 0.8 : 0.9))); slow = 0; return; }
     if (fps > 58.5 && pr < prMax - 0.01) { if (++fast >= 3) { setPr(Math.min(prMax, pr * 1.08)); fast = 0; } } else fast = 0;
     // still slow at the lowest resolution: drop a quality tier

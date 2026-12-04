@@ -15,6 +15,8 @@ import { LEVELS, ARENA } from './levels.js';
 import { createPickups, POWER, WEAPONS } from './pickups.js';
 import { buildDecor } from './decor.js';
 import { createDebris } from './debris.js';
+import { makeGun } from './guns.js';
+import { makeRigHero } from './rig.js';
 
 // ---------- physics and hero tuning (level design depends on the contract's numbers) ----------
 const G = 26;                 // gravity, m/s²
@@ -45,7 +47,9 @@ const GUNS = {
   rail: { range: 30, cd: 0.9, dmg: 3, rays: 1, fan: 0, pierce: 3, stun: 0, boom: 0, width: 0.16, ammo: 8 },
   frost: { range: 16, cd: 0.35, dmg: 1, rays: 1, fan: 0, pierce: 0, stun: 6, boom: 0, width: 0.1, ammo: 36 },
   nova: { range: 20, cd: 1.0, dmg: 2, rays: 1, fan: 0, pierce: 0, stun: 0, boom: 3.2, width: 0.13, ammo: 6 },
+  arc: { range: 15, cd: 0.5, dmg: 1, rays: 1, fan: 0, pierce: 0, stun: 0, boom: 0, width: 0.08, ammo: 24, chain: 3, chainR: 6.5 },
 };
+const GUN_ORDER = ['blaster', 'scatter', 'rail', 'frost', 'arc', 'nova'];
 const POUND_RADIUS = 2;
 const POUND_SPEED = 24;
 const AIR_DRAG = 3;           // m/s² — momentum is kept in the air when the stick is let go
@@ -94,7 +98,7 @@ const CAM = {
 };
 const ZAPPABLE = new Set(['enemy', 'node', 'switch', 'turret', 'sentry', 'crawler', 'warden', 'target']);
 const GAME_CODES = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'ShiftLeft', 'ShiftRight', 'KeyE', 'KeyZ', 'KeyX', 'KeyP', 'Tab',
-  'KeyC', 'Enter', 'Slash', 'Period', 'NumpadEnter', 'Numpad0',
+  'KeyC', 'Enter', 'Slash', 'Period', 'NumpadEnter', 'Numpad0', 'KeyQ', 'Comma',
   'Digit1', 'Digit2', 'Digit3', 'Numpad1', 'Numpad2', 'Numpad3']);
 const QKEY = 'veraqis.neonrift.quality';
 const QUALITIES = ['auto', 'high', 'medium', 'low'];
@@ -365,7 +369,7 @@ function play(api) {
   const ids = (W.heroes && W.heroes.length ? W.heroes : def.heroes || ['vera']).filter((id) => HEROES[id]);
   const heroes = ids.map((id) => {
     const S = HEROES[id];
-    const model = models.makeHero(id);
+    const model = makeRigHero(id, models.makeHero);   // the Blender hero (the procedural one until it loads)
     const root = model.root;              // ours: position (feet) and rotation.y; the model animates its children
     root.name = 'hero-' + id;
     scene.add(root);
@@ -377,7 +381,7 @@ function play(api) {
       airJumps: S.airJumps, dashReady: true, dashT: 0, dashCd: 0, dashDir: new THREE.Vector3(), dashGround: false, trail: null,
       dashFrom: new THREE.Vector3(), lastDash: 0,
       glideFuel: GLIDE_TIME, gliding: false, pound: null, poundT: 0, zapT: 0, zapCd: 0, sniffCd: 0,
-      speedSm: 0, prev: new THREE.Vector3(), hintShown: false, pw: { shield: 0, speed: 0, magnet: 0, blaster: 0, scatter: 0, rail: 0, frost: 0, nova: 0 }, ammo: 0,
+      speedSm: 0, prev: new THREE.Vector3(), hintShown: false, pw: { shield: 0, speed: 0, magnet: 0, blaster: 0, scatter: 0, rail: 0, frost: 0, nova: 0, arc: 0 }, ammo: 0, bag: {}, guns: new Map(), recoil: 0, swapT: 0,
       s: { speed: 0, vy: 0, grounded: true, action: 'idle', active: false, blink: false },
     };
   });
@@ -388,21 +392,76 @@ function play(api) {
   const pwLeft = (hh, kind) => (hh.pw && hh.pw[kind]) || 0;
   // the weapon a hero holds (the last one picked up that still has time), or null
   const weaponOf = (hh) => (hh.weapon && hh.ammo > 0 && pwLeft(hh, hh.weapon) > 0 ? hh.weapon : null);
-  // a weapon: a full magazine, or more rounds for the same gun; another gun replaces the one in hand
+  // the arsenal: every gun a hero picks up stays in the bag with its own rounds; one is in hand.
+  // A new gun goes straight into the hand; more of the same gun just adds rounds (up to three magazines).
+  const stow = (hh) => { if (hh.weapon) hh.bag[hh.weapon] = hh.ammo; };
+  const owned = (hh) => { stow(hh); return GUN_ORDER.filter((k) => (hh.bag[k] || 0) > 0); };
+  function draw(hh, kind, quiet) {
+    for (const w of WEAPONS) hh.pw[w] = 0;
+    hh.weapon = kind; hh.ammo = hh.bag[kind] || 0;
+    if (hh.ammo > 0) hh.pw[kind] = POWER[kind].time;
+    hh.swapT = 0.28; hh.zapCd = Math.max(hh.zapCd, 0.2);
+    if (!quiet) { sfx.tone(520, 0.05, 'square', 0.025); sfx.tone(780, 0.06, 'square', 0.02, 0, 0.06); }
+  }
   function giveWeapon(hh, kind, rounds) {
     const g = GUNS[kind];
     if (!g) return;
-    const same = weaponOf(hh) === kind;
-    for (const w of WEAPONS) hh.pw[w] = 0;
-    hh.weapon = kind; hh.pw[kind] = POWER[kind].time;
-    hh.ammo = Math.min(g.ammo * 3, (same ? hh.ammo : 0) + (rounds || g.ammo));
+    stow(hh);
+    hh.bag[kind] = Math.min(g.ammo * 3, (hh.bag[kind] || 0) + (rounds || g.ammo));
+    draw(hh, kind, true);
+  }
+  // next (or previous) gun that still has rounds
+  function switchGun(hh, dir = 1) {
+    if (!hh || !hh.alive) return false;
+    const list = owned(hh);
+    if (!list.length) { toast(api.toasts, `${hh.S.name} has no guns yet — they float on the level, glowing.`, 'info', 1800); return false; }
+    if (list.length === 1 && hh.weapon === list[0] && hh.ammo > 0) { toast(api.toasts, `Only the ${POWER[list[0]].name.toLowerCase()} in the bag.`, 'info', 1400); return false; }
+    const i = list.indexOf(hh.weapon);
+    const next = list[(i < 0 ? 0 : i + (dir < 0 ? list.length - 1 : 1)) % list.length];
+    draw(hh, next);
+    toast(api.toasts, `${hh.S.name}: ${POWER[next].name} — ${hh.ammo} rounds.`, 'info', 1200);
+    shownPowers = '';
+    return true;
   }
   function spendRound(hh, wk) {
     hh.ammo = Math.max(0, hh.ammo - 1);
+    hh.bag[wk] = hh.ammo;
+    hh.recoil = Math.min(1, hh.recoil + (wk === 'rail' || wk === 'nova' ? 1 : wk === 'scatter' ? 0.8 : 0.45));
     if (hh.ammo > 0) return;
     hh.pw[wk] = 0;
+    const left = owned(hh);
+    if (left.length) {
+      draw(hh, left[0]);
+      toast(api.toasts, `${hh.S.name}: ${POWER[wk].name} empty — switched to the ${POWER[left[0]].name.toLowerCase()}.`, 'info', 1800);
+      return;
+    }
     toast(api.toasts, `${hh.S.name}: out of ammo — find more, or another gun.`, 'bad', 2000);
     sfx.tone(220, 0.12, 'square', 0.03); sfx.tone(160, 0.12, 'square', 0.03, 0, 0.1);
+  }
+  // the gun in a hero's hand: one model per gun kind, placed at the hand every frame and kicked back on a shot
+  const gunQ = new THREE.Quaternion(); const gunE = new THREE.Euler(0, 0, 0, 'YXZ'); const gunP = new THREE.Vector3();
+  function paintGun(hh, dt) {
+    const wk = hh.alive ? weaponOf(hh) : null;
+    for (const [k, g] of hh.guns) g.visible = k === wk;
+    if (!wk) return;
+    let g = hh.guns.get(wk);
+    if (!g) { g = makeGun(wk); g.scale.setScalar(hh.id === 'brick' ? 1.4 : hh.id === 'pix' ? 0.8 : 1.0); scene.add(g); hh.guns.set(wk, g); }
+    g.visible = true;
+    hh.recoil = Math.max(0, hh.recoil - dt * 6);
+    hh.swapT = Math.max(0, hh.swapT - dt);
+    const hand = hh.model.anchors && hh.model.anchors.hand;
+    const yaw = hh.yawVis;
+    if (hand) hand.getWorldPosition(gunP);
+    else gunP.set(hh.body.pos.x + Math.cos(yaw) * 0.3, hh.body.pos.y + hh.S.height * 0.55, hh.body.pos.z - Math.sin(yaw) * 0.3);
+    // swap: the new gun swings up from the hip; recoil: back along the barrel and the muzzle kicks up
+    const swing = hh.swapT / 0.28;
+    gunE.set(-0.18 * hh.recoil + swing * 0.9, yaw, 0);
+    gunQ.setFromEuler(gunE);
+    g.quaternion.copy(gunQ);
+    g.position.copy(gunP);
+    g.position.x -= Math.sin(yaw) * (0.07 * hh.recoil);
+    g.position.z -= Math.cos(yaw) * (0.07 * hh.recoil);
+    g.position.y -= swing * 0.15;
   }
   const coinState = { got: 0, life: 0 };
   // set dressing along the floor edges (visual only); its density follows the quality tier
@@ -416,7 +475,7 @@ function play(api) {
   const arena = def.arena ? (() => {
     const A = def.arena;
     const s = { wave: 0, state: 'prep', t: 6, queue: [], spawnT: 0, live: [], frags: 0, picked: false };
-    const WEAP = ['scatter', 'rail', 'frost', 'nova', 'blaster'];
+    const WEAP = ['scatter', 'rail', 'arc', 'frost', 'nova', 'blaster'];
     const pickEl = h('div', { class: 'nr-arena-pick', role: 'group', 'aria-label': 'Choose your fighter' },
       h('p', null, 'Choose your fighter'),
       ...['vera', 'pix', 'brick'].map((id, i) => {
@@ -518,7 +577,9 @@ function play(api) {
     };
     return arenaApi;
   })() : null;
-  const hitBits = (h, end) => { if (debris && h && h.kind === 'enemy' && h.ref && (h.effect === 'stun' || h.effect === 'damage')) debris.hit(end, h.ref.type, h.ref.variant); };
+  // the last shot's direction: blood and debris fly the way the shot went
+  const shot = { dir: new THREE.Vector3(0, 0, 1), t: -9 };
+  const hitBits = (h, end) => { if (debris && h && h.kind === 'enemy' && h.ref && (h.effect === 'stun' || h.effect === 'damage')) debris.hit(end, h.ref.type, h.ref.variant, shot.dir); };
   // the target reticle: a ring over whatever the next shot would hit (Vera, or anyone with a blaster)
   const reticle = (() => {
     const cv = document.createElement('canvas'); cv.width = cv.height = 128;
@@ -732,16 +793,17 @@ function play(api) {
           ctrl(keyRow('Space'), 'jump · hold: higher, Vera glides'),
           ctrl(keyRow('E'), 'ability: zap · pound · sniff'),
           ctrl(keyRow('Shift'), 'Pix dashes'),
+          ctrl(keyRow('Q'), 'next gun (Shift+Q: previous)'),
           ctrl(keyRow('Tab', ' ', '1', '2', '3'), 'switch hero'),
           ctrl(keyRow('Z', ' ', 'X'), 'turn camera · drag · wheel zooms'),
           ctrl(keyRow('P', ' ', 'F', ' ', 'M', ' ', 'Esc'), 'pause · full screen · sound · levels')),
         h('dl', { class: 'nr-ctls nr-ctls--touch' },
           h('p', { class: 'nr-ctls-h' }, 'Touch'),
-          ctrl('left thumb', 'move'), ctrl('JUMP', 'hold for higher jumps / glide'), ctrl('ACTION', 'zap · dash · pound'),
+          ctrl('left thumb', 'move'), ctrl('JUMP', 'hold for higher jumps / glide'), ctrl('ACTION', 'zap · dash · pound · fire'), ctrl('GUN', 'next gun'),
           ctrl('SWITCH / portrait', 'change hero'), ctrl('drag · pinch', 'camera · zoom')),
         h('dl', { class: 'nr-ctls nr-ctls--pad' },
           h('p', { class: 'nr-ctls-h' }, 'Gamepad'),
-          ctrl('sticks', 'move · camera'), ctrl('A · X · B', 'jump · ability · dash'), ctrl('LB · RB', 'switch hero'), ctrl('Start', 'pause'))),
+          ctrl('sticks', 'move · camera'), ctrl('A · X · B', 'jump · ability · dash'), ctrl('Y', 'next gun'), ctrl('LB · RB', 'switch hero'), ctrl('R3', 'camera behind'), ctrl('Start', 'pause'))),
       h('div', { class: 'g-actions nr-pause-actions' }, resumeBtn, qBtn2,
         h('button', { class: 'g-btn g-btn--ghost', type: 'button', onclick: () => api.quit() }, 'All levels'))));
   pauseEl.hidden = true;
@@ -755,7 +817,8 @@ function play(api) {
   const actTxt = h('span', { class: 'nr-tb-t' }, 'ZAP');
   const actBtn = h('button', { class: 'nr-tb nr-tb--act', type: 'button', 'aria-label': 'Ability' }, actIc, actTxt);
   const swBtn = h('button', { class: 'nr-tb nr-tb--switch', type: 'button', 'aria-label': 'Switch hero' }, h('span', { class: 'nr-tb-ic' }, '⇄'), h('span', { class: 'nr-tb-t' }, 'SWITCH'));
-  const touchEl = h('div', { class: 'nr-touch' + (heroes.length === 1 ? ' nr-touch--solo' : '') }, stickZone, h('div', { class: 'nr-btns' }, swBtn, actBtn, jumpBtn));
+  const gunBtn = h('button', { class: 'nr-tb nr-tb--gun', type: 'button', 'aria-label': 'Next gun' }, h('span', { class: 'nr-tb-ic' }, '⟳'), h('span', { class: 'nr-tb-t' }, 'GUN'));
+  const touchEl = h('div', { class: 'nr-touch' + (heroes.length === 1 ? ' nr-touch--solo' : '') }, stickZone, h('div', { class: 'nr-btns' }, swBtn, gunBtn, actBtn, jumpBtn));
   const tips = h('p', { class: 'nr-tips' },
     h('span', { class: 'g-key' }, 'WASD'), ' move · ', h('span', { class: 'g-key' }, 'Space'), ' jump · ',
     h('span', { class: 'g-key' }, 'E'), ' ability · ', h('span', { class: 'g-key' }, 'Shift'), ' dash · ',
@@ -836,7 +899,9 @@ function play(api) {
       if (e.code === 'ShiftRight') { press2.action = true; return; }
       if (e.code === 'Slash') { press2.dash = true; return; }
       if (e.code === 'Period') { cycle2(1); return; }
+      if (e.code === 'Comma') { if (active2 >= 0) { switchGun(heroes[active2], 1); shownPowers = ''; } return; }
     }
+    if (e.code === 'KeyQ') { switchGun(heroes[active], e.shiftKey ? -1 : 1); paintHint(); return; }
     if (e.code === 'Space') press.jump = true;
     else if (e.code === 'KeyE') press.action = true;
     else if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') press.dash = true;
@@ -922,6 +987,7 @@ function play(api) {
     if (hh.S.dash && !weaponOf(hh)) press.dash = true; else { press.action = true; actTouch = true; }
   }, () => { actTouch = false; });
   holdBtn(swBtn, () => cycle(1));
+  holdBtn(gunBtn, () => { switchGun(heroes[active], 1); paintHint(); });
   stickZone.addEventListener('contextmenu', (e) => e.preventDefault());
   // the first touch on the stage switches the touch controls on (a touchscreen laptop, say)
   const onAnyPointer = (e) => { if (e.pointerType === 'touch' && !touchUI) { touchUI = true; fit(); } };
@@ -970,7 +1036,7 @@ function play(api) {
   const onTouchMove = (e) => { e.preventDefault(); };
   view.addEventListener('touchmove', onTouchMove, { passive: false });
 
-  // gamepad: left stick moves, right stick turns the camera, A jump, X ability, B dash, LB/RB switch, Start pause
+  // gamepad: left stick moves, right stick turns the camera, A jump, X ability, B dash, Y next gun, LB/RB switch, R3 recenter, Start pause
   const dz = (v, d = 0.16) => (Math.abs(v) < d ? 0 : (v - Math.sign(v) * d) / (1 - d));
   function pollPad() {
     let pads = [];
@@ -1009,7 +1075,8 @@ function play(api) {
         else if (i === 0) press.jump = true;
         else if (i === 1) press.dash = true;
         else if (i === 2) press.action = true;
-        else if (i === 3) recenter();
+        else if (i === 3) { switchGun(heroes[active], 1); paintHint(); }
+        else if (i === 11) recenter();
         else if (i === 4) cycle(-1);
         else if (i === 5) cycle(1);
       }
@@ -1034,6 +1101,7 @@ function play(api) {
         else if (i === 0) press2.jump = true;
         else if (i === 1) press2.dash = true;
         else if (i === 2) press2.action = true;
+        else if (i === 3 && active2 >= 0) switchGun(heroes[active2], 1);
         else if (i === 4) cycle2(-1);
         else if (i === 5) cycle2(1);
       }
@@ -1472,12 +1540,15 @@ function play(api) {
     hh.root.position.copy(b.pos);
     hh.root.updateMatrixWorld(true);
     const hand = hh.model.anchors && hh.model.anchors.hand;
-    if (hand) hand.getWorldPosition(zapFrom); else zapFrom.copy(tA).add(tB.set(Math.sin(yaw) * 0.4, 0, Math.cos(yaw) * 0.4));
+    const held = wk && hh.guns.get(wk);
+    if (held && held.visible && held.userData.muzzle) held.userData.muzzle.getWorldPosition(zapFrom);
+    else if (hand) hand.getWorldPosition(zapFrom); else zapFrom.copy(tA).add(tB.set(Math.sin(yaw) * 0.4, 0, Math.cos(yaw) * 0.4));
     const dir = new THREE.Vector3();
     if (found) dir.copy(aimBest).sub(zapFrom).normalize();
     else dir.set(Math.sin(yaw), 0, Math.cos(yaw));
+    shot.dir.copy(dir); shot.t = clock;
     if (gun) spendRound(hh, wk);
-    if (gun && (gun.rays > 1 || gun.pierce || gun.boom || gun.stun)) { fireGun(hh, wk, gun, col, dir, range); return; }
+    if (gun && (gun.rays > 1 || gun.pierce || gun.boom || gun.stun || gun.chain)) { fireGun(hh, wk, gun, col, dir, range); return; }
     let hit = null;
     try { hit = W.zap(zapFrom.clone(), dir.clone(), range, { dmg: 1 }); } catch { hit = null; }
     const end = hit && hit.point ? hit.point.clone() : zapFrom.clone().addScaledVector(dir, range);
@@ -1516,6 +1587,7 @@ function play(api) {
         o = end.clone().addScaledVector(dir, 0.8);
       }
       fx.beam?.(from.clone(), end, col, gun.width);
+      if (gun.chain) chainArc(end, gun, col, hitFx);
       if (gun.boom) {
         let n = 0;
         try { n = W.blast(end, gun.boom, gun.dmg); } catch { n = 0; }
@@ -1530,6 +1602,34 @@ function play(api) {
     else if (wk === 'scatter') sfx.noise(0.18, 0.09, 1800);
     else if (wk === 'frost') sfx.tone(1700, 0.12, 'sine', 0.035, 900);
     else if (wk === 'nova') sfx.tone(90, 0.3, 'square', 0.05, 40);
+    else if (wk === 'arc') { sfx.noise(0.12, 0.06, 4200); sfx.tone(2400, 0.08, 'sawtooth', 0.02, 600); }
+  }
+  // arc caster: from where the bolt landed, lightning jumps to the nearest enemies it has not hit yet
+  function chainArc(start, gun, col, hitFx) {
+    if (typeof W.near !== 'function') return;
+    const hit = [start.clone()];
+    let from = start.clone();
+    for (let j = 0; j < gun.chain; j++) {
+      let list = [];
+      try { list = W.near(from, gun.chainR) || []; } catch { list = []; }
+      const next = list.find((o) => hit.every((p) => p.distanceTo(o.point) > 0.9));
+      if (!next) break;
+      const d = next.point.clone().sub(from);
+      const len = d.length();
+      d.normalize();
+      const o = from.clone().addScaledVector(d, Math.min(len * 0.5, 0.7));
+      let h = null;
+      try { h = W.zap(o, d.clone(), len + 0.8, { dmg: gun.dmg }); } catch { h = null; }
+      const end = h && h.point ? h.point.clone() : next.point.clone();
+      // a jagged bolt: three short beams through jittered midpoints
+      const m1 = from.clone().lerp(end, 0.33).add(new THREE.Vector3((Math.random() - 0.5) * 0.6, (Math.random() - 0.5) * 0.5, (Math.random() - 0.5) * 0.6));
+      const m2 = from.clone().lerp(end, 0.66).add(new THREE.Vector3((Math.random() - 0.5) * 0.6, (Math.random() - 0.5) * 0.5, (Math.random() - 0.5) * 0.6));
+      fx.beam?.(from.clone(), m1, col, 0.05); fx.beam?.(m1, m2.clone(), col, 0.05); fx.beam?.(m2, end.clone(), col, 0.05);
+      fx.sparkle?.(end.clone(), col);
+      hitFx(h, end);
+      hit.push(next.point.clone());
+      from = next.point.clone();
+    }
   }
   function sniff(hh) {
     if (hh.sniffCd > 0) return;
@@ -1999,7 +2099,7 @@ function play(api) {
         if (P.weapon) { giveWeapon(hh, ev.kind); say = `${P.say} ${hh.ammo} rounds.`; }
         else if (ev.kind === 'ammo') {
           const w = weaponOf(hh);
-          if (w) { const add = Math.ceil(GUNS[w].ammo * 0.6); hh.ammo = Math.min(GUNS[w].ammo * 3, hh.ammo + add); say = `+${add} rounds for the ${POWER[w].name.toLowerCase()} (${hh.ammo}).`; }
+          if (w) { const add = Math.ceil(GUNS[w].ammo * 0.6); hh.ammo = Math.min(GUNS[w].ammo * 3, hh.ammo + add); hh.bag[w] = hh.ammo; say = `+${add} rounds for the ${POWER[w].name.toLowerCase()} (${hh.ammo}).`; }
           else { giveWeapon(hh, 'blaster', 40); say = 'Ammo — and a blaster to use it with: 40 rounds.'; }
         } else hh.pw[ev.kind] = P.time;
         st.powers = (st.powers || 0) + 1;
@@ -2020,20 +2120,26 @@ function play(api) {
       shownFire = fire;
       paintHint();
     }
-    const list = Object.keys(POWER).filter((k) => hh.pw[k] > 0);
-    const key = list.map((k) => k + (POWER[k].weapon ? 'a' + hh.ammo : Math.ceil(hh.pw[k]))).join('|');
+    const guns = owned(hh);
+    const list = Object.keys(POWER).filter((k) => !POWER[k].weapon && hh.pw[k] > 0);
+    const key = list.map((k) => k + Math.ceil(hh.pw[k])).join('|') + '#' + guns.map((k) => k + (hh.bag[k] || 0)).join('|') + '@' + (weaponOf(hh) || '');
+    touchEl.classList.toggle('nr-touch--guns', guns.length > 1);
     if (key === shownPowers) return;
     shownPowers = key;
     powersEl.textContent = '';
+    const cur = weaponOf(hh);
+    for (const k of guns) {
+      const n = hh.bag[k] || 0;
+      const low = n <= Math.max(2, Math.ceil(GUNS[k].ammo * 0.15));
+      powersEl.append(h('span', { class: 'nr-pw nr-pw--' + k + (k === cur ? ' cur' : ' off') + (low ? ' low' : '') }, h('b', null, POWER[k].name), ' ', `${n} ⁍`,
+        k === cur ? (touchUI ? ' · hold FIRE' : ' · hold E') : ''));
+    }
+    if (guns.length > 1) powersEl.append(h('span', { class: 'nr-pw nr-pw--hint' }, touchUI ? '⟳ GUN' : 'Q next gun'));
     for (const k of list) {
       const left = hh.pw[k];
-      const wpn = POWER[k].weapon;
-      const low = wpn ? hh.ammo <= Math.max(2, Math.ceil(GUNS[k].ammo * 0.15)) : left < 3;
-      const chip = h('span', { class: 'nr-pw nr-pw--' + k + (low ? ' low' : '') }, h('b', null, POWER[k].name), ' ', wpn ? `${hh.ammo} ⁍` : String(Math.ceil(left)),
-        POWER[k].weapon ? (touchUI ? ' · hold FIRE' : ' · hold E') : '');
-      powersEl.append(chip);
+      powersEl.append(h('span', { class: 'nr-pw nr-pw--' + k + (left < 3 ? ' low' : '') }, h('b', null, POWER[k].name), ' ', String(Math.ceil(left))));
     }
-    powersEl.classList.toggle('on', list.length > 0);
+    powersEl.classList.toggle('on', list.length + guns.length > 0);
   }
 
   function onGate(ev) {
@@ -2100,7 +2206,7 @@ function play(api) {
           break;
         case 'enemyDown': {
           st.enemies++;
-          if (debris) { try { debris.kill(toV3(ev.feet || ev.pos, new THREE.Vector3()), ev.kind, ev.variant, ev.boss); } catch { /* ignore */ } }
+          if (debris) { try { debris.kill(toV3(ev.feet || ev.pos, new THREE.Vector3()), ev.kind, ev.variant, ev.boss, clock - shot.t < 0.5 ? shot.dir : null); } catch { /* ignore */ } }
           // enemies sometimes drop ammo
           if (pk && !ev.boss && ev.how !== 'fall' && Math.random() < (def.arena ? 0.3 : 0.18)) { try { pk.spawn('ammo', toV3(ev.feet || ev.pos, new THREE.Vector3())); } catch { /* ignore */ } }
           if (arena) arena.frag(ev);
@@ -2230,9 +2336,10 @@ function play(api) {
       brick: [K('Space'), ' + ', K('E'), ' ', h('b', null, 'ground-pound'), ' · pushes crates · heavy · laser-proof'],
     }[hh.id] || [];
     const fire = !!(hh.pw && weaponOf(hh));
-    hintEl.append(h('span', { class: 'nr-hint-n' }, coop ? 'P1 ' + hh.S.name : hh.S.name), ...parts, ...(fire ? [' · ', K('E'), ' hold to ', h('b', null, 'fire')] : []));
+    const many = hh.bag && GUN_ORDER.filter((k) => (k === hh.weapon ? hh.ammo : hh.bag[k] || 0) > 0).length > 1;
+    hintEl.append(h('span', { class: 'nr-hint-n' }, coop ? 'P1 ' + hh.S.name : hh.S.name), ...parts, ...(fire ? [' · ', K('E'), ' hold to ', h('b', null, 'fire')] : []), ...(many ? [' · ', K('Q'), ' next gun'] : []));
     if (coop && active2 >= 0) {
-      hintEl.append(h('br'), h('span', { class: 'nr-hint-n nr-hint-p2' }, 'P2 ' + heroes[active2].S.name), K('←↑↓→'), ' move · ', K('Enter'), ' jump · ', K('R-Shift'), ' ability · ', K('/'), ' dash · ', K('.'), ' switch — or a gamepad');
+      hintEl.append(h('br'), h('span', { class: 'nr-hint-n nr-hint-p2' }, 'P2 ' + heroes[active2].S.name), K('←↑↓→'), ' move · ', K('Enter'), ' jump · ', K('R-Shift'), ' ability · ', K('/'), ' dash · ', K('.'), ' switch · ', K(','), ' gun — or a gamepad');
     }
     actIc.textContent = hh.S.glide ? '⚡' : hh.S.dash ? '»' : '▼';
     actTxt.textContent = hh.S.glide ? 'ZAP' : hh.S.dash ? 'DASH' : 'POUND';
@@ -2476,9 +2583,11 @@ function play(api) {
     else a = hh.speedSm > 0.4 ? 'run' : 'idle';
     const s = hh.s;
     s.speed = hh.speedSm; s.vy = b.vel.y; s.grounded = !!b.grounded; s.action = a; s.active = hh.active; s.blink = hh.inv > 0;
+    s.gun = !!weaponOf(hh); s.firing = hh.zapT > 0;
     hh.root.position.copy(b.pos);
     hh.root.rotation.y = hh.yawVis;
     try { hh.model.update(clock, dt, s); } catch (err) { if (debug) console.warn(err); }
+    try { paintGun(hh, dt); } catch (err) { if (debug) console.warn(err); }
   }
 
   // ---------- start ----------
@@ -2506,6 +2615,7 @@ function play(api) {
       culler,
       coop: (on) => { if (on !== undefined) setCoop(!!on); return { coop, p1: heroes[active].id, p2: active2 >= 0 ? heroes[active2].id : null }; },
       decor: () => decor,
+      debris: () => debris,
       coins: () => coinState.got,
       power: (kind, t = 10) => { heroes[active].pw[kind] = t; },
       fire: () => { const hh = heroes[active]; hh.zapCd = 0; zap(hh, !!weaponOf(hh)); },
@@ -2513,6 +2623,8 @@ function play(api) {
       hold: (i) => { keys.delete('KeyW'); keys.delete('ArrowUp'); if (i % 8 < 6) { keys.add('KeyW'); keys.add('ArrowUp'); keys.add(i % 16 < 8 ? 'KeyA' : 'KeyD'); keys.add(i % 16 < 8 ? 'ArrowRight' : 'ArrowLeft'); } else { keys.delete('KeyA'); keys.delete('KeyD'); keys.delete('ArrowLeft'); keys.delete('ArrowRight'); } if (i % 8 === 3) { press.jump = true; press2.jump = true; } },
       weapon: (kind, rounds) => { const hh = heroes[active]; giveWeapon(hh, kind, rounds); hh.zapCd = 0; },
       ammo: () => heroes[active].ammo,
+      swap: (dir = 1) => switchGun(heroes[active], dir),
+      bag: () => { const hh = heroes[active]; stow(hh); return { hand: weaponOf(hh), ...hh.bag }; },
       pw: () => ({ ...heroes[active].pw }),
       get R() { return R; },
       THREE,

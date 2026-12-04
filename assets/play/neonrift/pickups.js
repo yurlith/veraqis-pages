@@ -5,6 +5,7 @@
 // Data comes from the level (`def.coins` = [[x, y, z], …], `def.powers` = [{ kind, p }]); levels.js
 // generates both. This module only draws, animates and detects pick-ups; game.js decides what they do.
 import * as THREE from '../vendor/three.min.js';
+import { makeGun } from './guns.js';
 
 export const POWER = {
   shield: { name: 'Shield', color: '#5ee7ff', time: 15, say: 'Shield up — nothing can hurt you for 15 s.' },
@@ -15,6 +16,7 @@ export const POWER = {
   rail: { name: 'Rail', color: '#a78bfa', time: 9999, say: 'Rail gun — one heavy shot that pierces everything in a line.', weapon: true },
   frost: { name: 'Frost', color: '#7dd3fc', time: 9999, say: 'Frost ray — freezes enemies solid for 6 s.', weapon: true },
   nova: { name: 'Nova', color: '#fb7185', time: 9999, say: 'Nova launcher — explodes where it lands and hits everything around.', weapon: true },
+  arc: { name: 'Arc', color: '#c4f542', time: 9999, say: 'Arc caster — lightning that jumps from one enemy to the next.', weapon: true },
   ammo: { name: 'Ammo', color: '#e5e7eb', time: 0, say: 'Ammo — more rounds for the weapon you hold.' },
 };
 export const WEAPONS = Object.keys(POWER).filter((k) => POWER[k].weapon);
@@ -51,7 +53,10 @@ export function createPickups({ scene, def }) {
   const makePower = (p) => {
     const P0 = POWER[p.kind];
     const root = new THREE.Group();
-    const core = new THREE.Mesh(orbG, keep(new THREE.MeshStandardMaterial({ color: P0.color, emissive: P0.color, emissiveIntensity: 1.6, roughness: 0.3, metalness: 0.2 })));
+    // a weapon floats as the gun itself (so you see what you are about to pick up); the rest are glowing gems
+    let core;
+    if (P0.weapon) { core = new THREE.Group(); const gun = makeGun(p.kind); gun.scale.setScalar(1.7); gun.position.set(0, 0.05, -0.3); core.add(gun); }
+    else core = new THREE.Mesh(orbG, keep(new THREE.MeshStandardMaterial({ color: P0.color, emissive: P0.color, emissiveIntensity: 1.6, roughness: 0.3, metalness: 0.2 })));
     const ring = new THREE.Mesh(ringG, keep(new THREE.MeshBasicMaterial({ color: P0.color, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false })));
     const ring2 = ring.clone(); ring2.rotation.y = Math.PI / 2;
     root.add(core, ring, ring2);
@@ -124,7 +129,7 @@ export function createPickups({ scene, def }) {
           continue;
         }
         p.root.position.y = p.y + Math.sin(t * 1.8 + p.x) * 0.15;
-        p.core.rotation.y = t * 1.6; p.core.rotation.x = t * 0.7;
+        p.core.rotation.y = t * 1.6; p.core.rotation.x = POWER[p.kind].weapon ? 0.25 * Math.sin(t * 1.3) : t * 0.7;
         p.ring.rotation.x = t * 1.2; p.ring2.rotation.z = t * 0.9;
         for (const hh of heroes) {
           if (!hh.alive) continue;
