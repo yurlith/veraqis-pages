@@ -14,10 +14,15 @@ import { rimify, HERO_SPEC, makeHeroRing } from './models.js';
 
 const BASE = new URL('./heroes/', import.meta.url).href;
 const IDS = ['vera', 'pix', 'brick'];
+// each hero's file: a .glb, or a .gltf with its .bin and textures next to it (plain files: the CSP has no blob:)
+const FILES = { vera: 'vera.glb', pix: 'pix.glb', brick: 'brick.glb' };
 const files = new Map();
+export function heroFile(id, url) { FILES[id] = url; files.delete(id); }
 function fetchHero(id) {
   if (!files.has(id)) {
-    files.set(id, fetch(BASE + id + '.glb').then((r) => (r.ok ? r.arrayBuffer() : null)).catch(() => null));
+    const url = new URL(FILES[id] || id + '.glb', BASE).href;
+    const gltf = /\.gltf(\?|$)/.test(url);
+    files.set(id, fetch(url).then((r) => (r.ok ? (gltf ? r.text() : r.arrayBuffer()) : null)).then((data) => (data ? { data, base: url.slice(0, url.lastIndexOf('/') + 1) } : null)).catch(() => null));
   }
   return files.get(id);
 }
@@ -60,10 +65,10 @@ export function makeRigHero(id, makeFallback) {
   let disposed = false;
   let built = null;
   if (off) return model;
-  fetchHero(id).then((buf) => {
-    if (!buf || disposed) return;
+  fetchHero(id).then((file) => {
+    if (!file || disposed) return;
     const loader = new THREE.GLTFLoader();
-    loader.parse(buf, BASE, (gltf) => {
+    loader.parse(file.data, file.base, (gltf) => {
       if (disposed) return;
       try {
         built = build(id, spec, gltf, root);
