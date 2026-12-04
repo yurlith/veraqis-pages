@@ -99,6 +99,9 @@ function ring(cx, cz, r, n, a0, step, fn) {
 
 // ---------- item helpers ----------
 const SH = 0.8;   // shards hover this far above the floor they belong to
+const RK = 'rock';           // chapter 5 materials
+const GR = 'grass';
+const FG = 'glow:#5eead4';
 const shard = (x, y, z) => ({ type: 'shard', p: [q(x), q(y), q(z)] });
 const checkpoint = (x, y, z, tag) => ({ type: 'checkpoint', p: [x, y, z], ...(tag ? { tag } : {}) });
 const sign = (x, y, z, text) => ({ type: 'sign', p: [x, y, z], text });
@@ -2355,7 +2358,413 @@ export const LEVELS = [
   relayStation(),
   avalancheRun(),
   theFrostWyrm(),
+  cascadeRidge(),
+  riddleFalls(),
+  stormPass(),
+  theRunaway(),
 ];
+
+// =====================================================================================================
+// CHAPTER 5 · THE CASCADE HIGHLANDS (21–24, theme 'falls'): mountains, waterfalls, rain and wind.
+// New: wind (def.wind m/s, def.windDir rad) pushes heroes in the air; waterfalls (def.falls) push you down
+// and off; storms (def.storm) throw lightning; riddles (def.rebus) open gates when glyph switches are pressed
+// in the right order, with hints after each wrong try; ambushes (def.ambush) spring when you walk in; and a
+// boss that runs away (def.runner) — chase it from perch to perch to its nest, then fight it there.
+// =====================================================================================================
+
+// ---------- 21 · CASCADE RIDGE ----------
+function cascadeRidge() {
+  const blocks = [
+    span(-6, -6, 6, 8, -4, 0, GR),                                          // the start meadow
+    post(-4.5, 4, 1.2, 0, 0.9, RK), post(4, 2, 1, 0, 0.7, RK),
+    ...stairs(-3, 8, 3, 11, '+z', 3, 0, 1.4, RK),
+    span(-3, 11, 3, 36, -2, 1.4, RK),                                       // the ledge under the cliff
+    span(3, 11, 5, 36, 1.4, 7.4, RK),                                       // the cliff (a waterfall pours off it)
+    span(-6, 36, 6, 48, -2, 1.4, GR),                                       // the outcrop (ambush)
+    post(-5, 46, 1.2, 1.4, 2.2, RK),
+    span(-1.3, 48, 1.3, 58, 0.9, 1.4, 'wood'),                              // the rope bridge
+    post(-1.5, 48.2, 0.2, 1.4, 2.4, 'wood'), post(1.5, 48.2, 0.2, 1.4, 2.4, 'wood'), post(-1.5, 57.8, 0.2, 1.4, 2.4, 'wood'), post(1.5, 57.8, 0.2, 1.4, 2.4, 'wood'),
+    span(-8, 58, 8, 80, -2, 1.4, GR),                                       // the high meadow
+    post(-5, 64, 1.6, 1.4, 2.6, RK), post(5, 70, 1.4, 1.4, 2.0, RK),
+    ...stairs(-3, 76, 3, 80, '+z', 3, 1.4, 2.6, 'stone'),
+    span(-5, 80, 5, 88, -2, 2.6, 'stone'),                                  // the portal terrace
+    span(-8, 88, 8, 90, 2.6, 12, RK),                                       // the falls behind it
+    post(-4.5, 80.5, 0.5, 2.6, 6, FG), post(4.5, 80.5, 0.5, 2.6, 6, FG),
+  ];
+  return {
+    chapter: 'Chapter 5 · The Cascade Highlands',
+    name: 'Cascade Ridge',
+    blurb: 'Wind, rain and falling water',
+    title: 'Cascade Ridge',
+    say: 'The shard trail leads into the mountains. Hold on to something — it’s windy up here.',
+    intro: 'The Wyrm is asleep again, but the last shard is not where it fell. Echo traces it south, into the Cascade Highlands: grey mountains under a sky that never stops raining, where a hundred waterfalls pour off the ridges and the wind can push a fox right off a ledge.',
+    brief: [
+      ['NEW · WIND', 'The gauge top-left shows the wind. It pushes you while you are in the air — Pix the most, Brick barely.', true],
+      ['WATERFALLS', 'Falling water is heavy: it pushes you down and away. Do not jump through one at the edge.', true],
+      ['AMBUSH', 'Something waits on the outcrop. Have a gun ready.', true],
+      ['MISSION', 'Hard: never fall off the mountain.', true],
+    ],
+    mission: { kind: 'nofall', text: 'never fall off the mountain' },
+    lesson: 'wind is a current you can read: jump with it, land against it.',
+    story: {
+      intro: [['echo', 'The last shard is moving. Something carried it up here.'], ['pix', 'My tail is soaked. I want that on the record.']],
+      at: [{ p: [0, 1.4, 18], r: 4, lines: [['brick', 'Water falls. Brick does not.']] }],
+      outro: [['echo', 'Fresh tracks by the falls. Three toes. Feathers.'], ['vera', 'Feathers?']],
+    },
+    def: {
+      theme: 'falls', wind: 3.6, windDir: Math.PI / 2,
+      heroes: ['vera', 'pix', 'brick'],
+      start: { p: [0, 0, 0], yaw: 0 },
+      killY: -15,
+      par: 150,
+      blocks,
+      falls: [
+        { p: [2.95, 1.4, 22], w: 4, h: 6, yaw: -Math.PI / 2 },
+        { p: [0, 2.6, 87.95], w: 5, h: 9.4, yaw: Math.PI },
+      ],
+      items: [
+        shard(0, 0 + SH, -4.5),                  // behind the start
+        shard(-4.5, 0.9 + SH, 4),                // on the boulder
+        shard(0, 1.4 + SH, 17),                  // on the ledge
+        shard(-2.3, 1.4 + SH, 30),               // ledge edge
+        shard(5, 1.4 + SH, 44),                  // outcrop
+        shard(-5, 2.2 + SH, 46),                 // on the outcrop rock
+        shard(0, 2.6, 53),                       // over the bridge (jump)
+        shard(-5, 2.6 + SH, 64),                 // on the meadow rock
+        shard(6.5, 1.4 + SH, 78),                // meadow corner
+        shard(-3, 2.6 + SH, 86),                 // by the falls
+        checkpoint(0, 1.4, 14, 'ledge'),
+        checkpoint(0, 1.4, 38, 'outcrop'),
+        checkpoint(0, 1.4, 61, 'meadow'),
+        { type: 'portal', p: [0, 2.6, 84] },
+        sign(3, 0, -3, 'CASCADE HIGHLANDS · mind the wind'),
+      ],
+      ambush: [
+        { p: [0, 1.4, 42], r: 4.5, say: 'Crawlers out of the rocks!', spawn: [
+          { type: 'crawler', p: [-4.5, 1.4, 45], range: 8 }, { type: 'crawler', p: [4.5, 1.4, 45], range: 8 },
+          { type: 'crawler', p: [0, 1.4, 47], range: 8, variant: 'swift' }, { type: 'crawler', p: [-4, 1.4, 38.5], range: 8 },
+        ] },
+      ],
+      enemies: [
+        { type: 'crawler', p: [3, 1.4, 66], range: 5 },
+        { type: 'sentry', p: [0, 4.6, 70], path: [[-6, 4.6, 70], [6, 4.6, 70]], speed: 1.5, range: 9 },
+      ],
+      tips: [
+        tip(0, 0, 5, 3, 'Wind! The gauge top-left shows it. In the air it pushes you — Brick barely notices.'),
+        tip(0, 1.4, 16, 3, 'A waterfall: the water pushes you down and off the ledge. Walk under it, don’t jump.'),
+        tip(0, 1.4, 49, 3, 'Rope bridge in a crosswind: walk it, or make short hops.'),
+      ],
+    },
+    solve: [
+      ['go', 'all', 'ledge'],
+      ['go', 'all', 'outcrop'],
+      ['go', 'all', 'meadow'],
+      ['go', 'all', 'portal'],
+    ],
+  };
+}
+
+// ---------- 22 · RIDDLE FALLS ----------
+// A basin under a rock with a waterfall. Four glyph stones — SUN, RAIN, MOON, STAR — and a riddle on the gate:
+// “First the day, then the pour, then the night, then a wish.” Step on them in that order.
+function riddleFalls() {
+  const blocks = [
+    span(-6, -6, 6, 6, -4, 0, 'stone'),                                     // start
+    span(-2.5, 6, 2.5, 16, -4, 0, 'stone'),                                 // the path
+    span(-12, 16, 12, 40, -4, 0, GR),                                       // the basin
+    span(-12.6, 16, -12, 40, 0, 6, RK), span(12, 16, 12.6, 40, 0, 6, RK),   // its walls
+    post(0, 28, 3, 0, 6, RK),                                               // the falls rock
+    post(-8, 20, 2, 0, 0.4, 'stone'), post(8, 20, 2, 0, 0.4, 'stone'),      // glyph stones
+    post(-8, 36, 2, 0, 0.4, 'stone'), post(8, 36, 2, 0, 0.4, 'stone'),
+    span(-12, 40, -2, 40.6, 0, 4, RK), span(2, 40, 12, 40.6, 0, 4, RK),     // the riddle gate
+    span(-6, 40, 6, 54, -4, 0, 'stone'),
+    ...stairs(-3, 54, 3, 58, '+z', 3, 0, 1.4, 'stone'),
+    span(-4, 58, 4, 64, -2, 1.4, 'stone'),
+    post(-3.5, 58.5, 0.5, 1.4, 5, FG), post(3.5, 58.5, 0.5, 1.4, 5, FG),
+  ];
+  const at = { sun: [-8, 0.4, 20], rain: [8, 0.4, 20], moon: [-8, 0.4, 36], star: [8, 0.4, 36] };
+  return {
+    name: 'Riddle Falls',
+    blurb: 'A gate that only opens to a riddle',
+    title: 'Riddle Falls',
+    say: 'Old glyph stones round a waterfall. Echo says it’s a lock.',
+    intro: 'The tracks end at a basin under a waterfall, closed by a gate of living rock. Four glyph stones stand in the grass — a sun, a rain cloud, a moon and a star — and words are carved into the gate. The Highlands keep their secrets the old way: with riddles.',
+    brief: [
+      ['NEW · RIDDLES', 'Read the riddle, then step on the glyph stones in that order. A wrong step resets them — and you get a hint.', true],
+      ['HINTS', 'Each wrong try gives a clearer hint. The third one just tells you.', true],
+      ['MISSION', 'Clear it in under 2:30.', true],
+    ],
+    mission: { kind: 'time', t: 150, text: 'clear it in under 2:30' },
+    lesson: 'riddles reward reading twice: the order was in the sentence all along.',
+    story: {
+      intro: [['echo', 'The gate says: “First the day, then the pour, then the night, then a wish.”'], ['vera', 'Sun, rain, moon, star?'], ['brick', 'Brick prefers pounding gates.']],
+      outro: [['pix', 'Feathers again! And — is that a gold one?']],
+    },
+    def: {
+      theme: 'falls', wind: 2.2,
+      heroes: ['vera', 'pix', 'brick'],
+      start: { p: [0, 0, 0], yaw: 0 },
+      killY: -15,
+      par: 150,
+      blocks,
+      falls: [
+        { p: [0, 0, 26.45], w: 2.4, h: 6, yaw: Math.PI },
+        { p: [-11.95, 0, 28], w: 4, h: 6, yaw: Math.PI / 2 },
+        { p: [11.95, 0, 28], w: 4, h: 6, yaw: -Math.PI / 2 },
+      ],
+      rebus: {
+        ids: ['sun', 'rain', 'moon', 'star'], order: ['sun', 'rain', 'moon', 'star'], open: 'rebus', at,
+        hints: ['The day comes first: start with the SUN.', 'Day… then what pours from the clouds… then the night’s lamp…', 'SUN → RAIN → MOON → STAR.'],
+        helper: ['pix', 'Psst — after the rain comes the night. And you wish on the last one!'],
+        solved: 'The rock gate grinds open.',
+        outro: [['echo', 'The old order of the Highlands. Nicely read.']],
+      },
+      items: [
+        shard(0, 0 + SH, -4.5),
+        shard(0, 0 + SH, 11),
+        shard(-10.5, 0 + SH, 24), shard(10.5, 0 + SH, 24), shard(-10.5, 0 + SH, 32), shard(10.5, 0 + SH, 32),
+        shard(0, 1.6, 23.5),                     // in front of the falls
+        shard(-5, 0 + SH, 51), shard(5, 0 + SH, 51),
+        shard(3, 1.4 + SH, 62),
+        checkpoint(0, 0, 14, 'basin'),
+        checkpoint(0, 0, 43, 'beyond'),
+        { type: 'switch', id: 'sun', p: at.sun }, { type: 'switch', id: 'rain', p: at.rain },
+        { type: 'switch', id: 'moon', p: at.moon }, { type: 'switch', id: 'star', p: at.star },
+        sign(-9.6, 0, 21.8, 'SUN'), sign(9.6, 0, 21.8, 'RAIN'), sign(-9.6, 0, 37.8, 'MOON'), sign(9.6, 0, 37.8, 'STAR'),
+        sign(3, 0, 39, 'Day · pour · night · wish'),
+        { type: 'door', p: [0, 1.75, 40.3], s: [4, 3.5, 0.6], when: 'rebus', tag: 'gate' },
+        { type: 'portal', p: [0, 1.4, 61] },
+      ],
+      ambush: [
+        { p: [0, 0, 46], r: 4, say: 'The gate was the bait!', spawn: [
+          { type: 'crawler', p: [-4.5, 0, 50], range: 8 }, { type: 'crawler', p: [4.5, 0, 50], range: 8 }, { type: 'crawler', p: [0, 0, 52], range: 8, variant: 'brute' },
+        ] },
+      ],
+      enemies: [
+        { type: 'sentry', p: [0, 4.2, 33], path: [[-8, 4.2, 33], [8, 4.2, 33]], speed: 1.3, range: 8 },
+      ],
+      tips: [
+        tip(0, 0, 15, 3, 'The riddle: “First the day, then the pour, then the night, then a wish.” Step on the glyph stones in order.'),
+        tip(0, 0, 30, 2.5, 'Wrong order? The stones reset and you get a hint.'),
+      ],
+    },
+    solve: [
+      ['go', 'all', 'basin'],
+      ['go', 'vera', 'sun'], ['go', 'vera', 'rain'], ['go', 'vera', 'moon'], ['go', 'vera', 'star'],
+      ['set', 'rebus'],
+      ['go', 'all', 'beyond'],
+      ['go', 'all', 'portal'],
+    ],
+  };
+}
+
+// ---------- 23 · STORM PASS ----------
+function stormPass() {
+  const blocks = [
+    span(-5, -5, 5, 6, -4, 0, RK),                                          // start
+    span(-2, 6, 2, 20, -4, 0, RK),                                          // the first ridge
+    span(-2, 21.4, 2, 34, -4, 0, RK),                                       // the second ridge
+    span(-6, 44, 6, 58, -4, 0, GR),                                         // the shelter plateau
+    post(-4.5, 47, 1.4, 0, 1.6, RK), post(4.5, 47, 1.4, 0, 1.6, RK),
+    span(-6, 58, -2, 58.6, 0, 4, RK), span(2, 58, 6, 58.6, 0, 4, RK),       // the storm gate
+    ...stairs(-2, 58.6, 2, 63, '+z', 3, 0, 1.4, RK),
+    span(-6, 63, 6, 72, -2, 1.4, RK),
+    span(6, 63, 8, 72, 1.4, 8, RK),                                         // a cliff with a waterfall
+    ...stairs(-2, 72, 2, 76, '+z', 3, 1.4, 2.8, RK),
+    span(-5, 76, 5, 90, -2, 2.8, 'stone'),
+    post(-4.5, 76.5, 0.5, 2.8, 6.4, FG), post(4.5, 76.5, 0.5, 2.8, 6.4, FG),
+  ];
+  // the crumbling stones over the chasm: they drop a moment after you land, and come back
+  const crumbles = [35.5, 38, 40.5, 43].map((z, i) => ({ p: [i % 2 ? 0.5 : -0.5, -0.25, z], s: [3, 0.5, 2.2], m: RK, delay: 0.8, back: 3 }));
+  return {
+    name: 'Storm Pass',
+    blurb: 'Lightning on the ridge',
+    title: 'Storm Pass',
+    say: 'The pass is the only way over. Of course there’s a storm.',
+    intro: 'The feather trail climbs over a narrow pass just as the storm breaks. Lightning walks the hills, the wind howls across the ridge, and the stones over the chasm are loose. At the top, another riddle gate — the storm’s own.',
+    brief: [
+      ['STORM', 'Lightning strikes the hills around you — loud, bright, harmless. The wind is the real danger: it is strong here.', true],
+      ['LOOSE STONES', 'They drop a moment after you land. Keep moving; they come back.', true],
+      ['RIDDLE', '“First you see it, then you hear it, then you get wet.”', true],
+      ['MISSION', 'Expert: reach the portal without a hit.', true],
+    ],
+    mission: { kind: 'nohit', text: 'reach the portal without a hit' },
+    lesson: 'in a crosswind, aim your jumps upwind and let the wind bring you in.',
+    story: {
+      intro: [['vera', 'Crosswind from the right. Aim your jumps into it.'], ['pix', 'Into it? I weigh nothing!']],
+      outro: [['echo', 'The trail ends at a mesa ahead. Something shiny up there.'], ['brick', 'Brick sees a bird. A big bird.']],
+    },
+    def: {
+      theme: 'falls', wind: 5.2, windDir: -Math.PI / 2,
+      storm: { every: [5, 10] },
+      heroes: ['vera', 'pix', 'brick'],
+      start: { p: [0, 0, 0], yaw: 0 },
+      killY: -15,
+      par: 170,
+      blocks,
+      crumbles,
+      falls: [{ p: [5.95, 1.4, 67.5], w: 3, h: 6.6, yaw: -Math.PI / 2 }],
+      rebus: {
+        ids: ['flash', 'boom', 'rain'], order: ['flash', 'boom', 'rain'], open: 'storm',
+        at: { flash: [-4, 0, 54], boom: [0, 0, 55.5], rain: [4, 0, 54] },
+        hints: ['Light is faster than sound.', 'The flash, then the thunder… then?', 'LIGHTNING → THUNDER → RAIN.'],
+        helper: ['vera', 'You see a flash before you hear the thunder. Then the rain comes.'],
+        solved: 'The storm gate opens.',
+      },
+      items: [
+        shard(0, 0 + SH, -4),
+        shard(0, 1.2, 20.7),                     // over the first gap (jump)
+        shard(1.4, 0 + SH, 30),
+        shard(0, 1.4, 41),                       // over the loose stones
+        shard(-4.5, 1.6 + SH, 47), shard(4.5, 1.6 + SH, 47),
+        shard(-5, 1.4 + SH, 70),
+        shard(0, 2.8, 66),                       // in front of the falls cliff
+        shard(-4, 2.8 + SH, 88), shard(4, 2.8 + SH, 88),
+        checkpoint(0, 0, 8, 'ridge'),
+        checkpoint(0, 0, 46, 'plateau'),
+        checkpoint(0, 1.4, 66, 'switchback'),
+        { type: 'switch', id: 'flash', p: [-4, 0, 54] }, { type: 'switch', id: 'boom', p: [0, 0, 55.5] }, { type: 'switch', id: 'rain', p: [4, 0, 54] },
+        sign(-4, 0, 52.4, 'LIGHTNING'), sign(0, 0, 53.9, 'THUNDER'), sign(4, 0, 52.4, 'RAIN'),
+        sign(-3, 0, 45, 'See it · hear it · get wet'),
+        { type: 'door', p: [0, 1.75, 58.3], s: [4, 3.5, 0.6], when: 'storm', tag: 'gate' },
+        { type: 'portal', p: [0, 2.8, 86] },
+      ],
+      ambush: [
+        { p: [0, 0, 49], r: 4, say: 'Out of the rain!', spawn: [
+          { type: 'crawler', p: [-5, 0, 56], range: 8 }, { type: 'crawler', p: [5, 0, 56], range: 8, variant: 'swift' }, { type: 'crawler', p: [0, 0, 45], range: 8 },
+        ] },
+        { p: [0, 1.4, 68], r: 4, say: 'Drones in the storm!', spawn: [
+          { type: 'sentry', p: [-4, 4.4, 70], range: 9 }, { type: 'sentry', p: [4, 4.4, 66], range: 9 },
+        ] },
+      ],
+      enemies: [
+        { type: 'sentry', p: [0, 3.6, 39], path: [[-4, 3.6, 39], [4, 3.6, 39]], speed: 1.2, range: 8 },
+        { type: 'crawler', p: [0, 2.8, 82], range: 5 },
+      ],
+      tips: [
+        tip(0, 0, 4, 3, 'Strong crosswind from the right. In the air, steer into it.'),
+        tip(0, 0, 32, 3, 'Loose stones: they drop a moment after you land.'),
+        tip(0, 0, 50, 3, 'The storm gate: “First you see it, then you hear it, then you get wet.”'),
+      ],
+    },
+    solve: [
+      ['go', 'all', 'ridge'],
+      ['go', 'all', 'plateau'],
+      ['go', 'vera', 'flash'], ['go', 'vera', 'boom'], ['go', 'vera', 'rain'],
+      ['set', 'storm'],
+      ['go', 'all', 'switchback'],
+      ['go', 'all', 'portal'],
+    ],
+  };
+}
+
+// ---------- 24 · THE RUNAWAY (boss) ----------
+// The Magpie stole the last shard. It flees from perch to perch along the ridge, dropping crawlers to slow
+// you down; corner it at its nest on the mesa, then fight: plates, then the pylon nodes, then its drones.
+function theRunaway() {
+  const blocks = [
+    span(-6, -6, 6, 8, -4, 0, GR),                                          // start
+    span(-3, 8, 3, 30, -4, 0, GR),
+    post(5, 22, 1.6, 0, 3.5, RK),                                           // perch 1
+    ...stairs(-3, 30, 3, 34, '+z', 3, 0, 1.4, RK),
+    span(-3, 34, 3, 60, -2, 1.4, RK),
+    post(-5, 48, 1.6, 1.4, 5, RK),                                          // perch 2
+    span(-1.3, 60, 1.3, 70, 0.9, 1.4, 'wood'),                              // bridge
+    span(-6, 70, 6, 90, -2, 1.4, GR),
+    post(4.5, 76, 1.4, 1.4, 5.5, RK),                                       // perch 3
+    ...stairs(-3, 90, 3, 94, '+z', 3, 1.4, 2.8, 'stone'),
+    // the nest: a mesa with cover, two plates and three node pylons
+    span(-16, 94, 16, 130, -2, 2.8, 'stone'),
+    post(-9, 102, 1.4, 2.8, 5, RK), post(9, 102, 1.4, 2.8, 5, RK), post(-9, 122, 1.4, 2.8, 5, RK), post(9, 122, 1.4, 2.8, 5, RK),
+    post(-14, 112, 1.2, 2.8, 5, 'stone'), post(14, 112, 1.2, 2.8, 5, 'stone'), post(0, 127, 1.2, 2.8, 5, 'stone'),
+    span(-4, 130, 4, 138, -2, 2.8, 'stone'),
+    post(-3.5, 137.5, 0.5, 2.8, 7, FG), post(3.5, 137.5, 0.5, 2.8, 7, FG),
+  ];
+  const crawl = (x, y, z, variant) => ({ type: 'crawler', p: [x, y, z], range: 9, ...(variant ? { variant } : {}) });
+  return {
+    name: 'The Runaway',
+    blurb: 'Catch the thief with the shard',
+    title: 'The Runaway',
+    say: 'There! The bird has the shard! After it!',
+    intro: 'It was never the storm. A thief — the Magpie, a clockwork bird of gold and black glass — has been snatching the brightest shards for its nest. It has the last one in its beak, and it is not going to make this easy: it runs.',
+    brief: [
+      ['THE CHASE', 'The Magpie flees from perch to perch when you get close — and drops crawlers on the way. Keep up!', true],
+      ['PHASE 1', 'At the nest: Brick on the heavy plate, Pix on the light one — then zap it three times.', true],
+      ['PHASE 2', 'Vera lights the three pylon nodes, then zap it. PHASE 3: Brick pounds its drones.', true],
+      ['MISSION', 'Catch it and win in under 5:00.', true],
+    ],
+    mission: { kind: 'time', t: 300, text: 'catch it and win in under 5:00' },
+    lesson: 'a runner always runs somewhere. Follow it home and it has nowhere left to go.',
+    story: {
+      intro: [['magpie', 'Ooh! Shiny! Mine now!'], ['vera', 'Hey — give that back!'], ['magpie', 'Catch me first, slowpokes!'], ['brick', 'Brick does not run. …Brick runs.']],
+      on: {
+        'magpie:start': [['magpie', 'My nest! My shinies! Get out!'], ['echo', 'The plates power its shield — Brick and Pix!']],
+        'magpie:1': [['magpie', 'Ow! That was my best feather!'], ['vera', 'The pylons — I’m on it!']],
+        'magpie:2': [['magpie', 'Drones! Defend the nest!'], ['brick', 'Brick defends nothing. Brick pounds.']],
+        magpie: [['magpie', 'Fine! FINE! Take your shiny! …Can I keep the gold one?'], ['pix', 'No.']],
+      },
+      outro: [['echo', 'The last shard. The rift is whole again — every light is home.'], ['pix', 'And the bird?'], ['vera', 'It can keep the gold one.']],
+    },
+    def: {
+      theme: 'falls', wind: 3.0, windDir: 0.6,
+      heroes: ['vera', 'pix', 'brick'],
+      start: { p: [0, 0, 0], yaw: 0 },
+      killY: -15,
+      par: 300,
+      blocks,
+      falls: [{ p: [-15.95, 2.8, 112], w: 5, h: 7, yaw: Math.PI / 2 }],
+      runner: {
+        kind: 'architect', scale: 0.7, speaker: 'magpie', flee: 10, speed: 13,
+        path: [[5, 5.2, 22], [-5, 6.6, 48], [4.5, 7.1, 76], [0, 5.5, 92], [0, 8, 112]],
+        taunts: ['Finders keepers!', 'Too slow, too slow!', 'Is that a fox? Cute. Bye!', 'Catch me at my nest — if you can!'],
+        drop: { 1: [crawl(-2, 1.4, 50), crawl(2, 1.4, 52, 'swift')], 2: [crawl(-3, 1.4, 78), crawl(3, 1.4, 80), crawl(0, 1.4, 82, 'swift')], 3: [crawl(-6, 2.8, 98), crawl(6, 2.8, 98, 'brute')] },
+        end: [['magpie', 'Fine! You want your shiny? Come and take it!'], ['pix', 'Finally. My legs hurt.']],
+      },
+      items: [
+        shard(0, 0 + SH, -4.5),
+        shard(-2, 0 + SH, 18), shard(2, 0 + SH, 26),
+        shard(0, 1.4 + SH, 44),
+        shard(0, 2.6, 65),                       // over the bridge
+        shard(-5, 1.4 + SH, 86),
+        shard(-15, 2.8 + SH, 96), shard(15, 2.8 + SH, 128),
+        shard(0, 4.2, 112),                      // the centre — after the fight
+        shard(3, 2.8 + SH, 136),
+        checkpoint(0, 0, 10, 'chase'),
+        checkpoint(0, 1.4, 72, 'meadow'),
+        checkpoint(-12, 2.8, 97, 'nest'),
+        { type: 'plate', id: 'mp1', p: [-10, 2.8, 112], heavy: true },
+        { type: 'plate', id: 'mp2', p: [10, 2.8, 112] },
+        { type: 'node', id: 'mn1', p: [-14, 5, 112], time: 12 },
+        { type: 'node', id: 'mn2', p: [14, 5, 112], time: 12 },
+        { type: 'node', id: 'mn3', p: [0, 5, 127], time: 12 },
+        { type: 'portal', p: [0, 2.8, 134], when: 'magpie' },
+        sign(3, 0, -3, 'THIEF! · it went that way'),
+      ],
+      enemies: [
+        { type: 'boss', kind: 'architect', id: 'magpie', name: 'The Magpie', p: [0, 8, 112], floor: 2.8, wake: 14, reach: 30, phases: [
+          { need: 'plates', ids: ['mp1', 'mp2'], window: 7, hits: 3, attacks: ['volley', 'sweep'] },
+          { need: 'nodes', ids: ['mn1', 'mn2', 'mn3'], window: 6, hits: 3, attacks: ['volley', 'ring', 'sweep'], rate: 1.15 },
+          { need: 'minions', minions: 3, window: 6, hits: 3, attacks: ['volley', 'ring', 'sweep', 'rain'], rate: 1.3 },
+        ] },
+      ],
+      tips: [
+        tip(0, 0, 14, 3, 'The Magpie flees when you get close. Chase it — it drops crawlers as it goes.'),
+        tip(-12, 2.8, 100, 3, 'Its nest. Brick: the heavy plate (left). Pix: the light plate (right). Vera: the pylon nodes.'),
+      ],
+      powers: [{ kind: 'blaster', p: [-14, 3.8, 100] }, { kind: 'arc', p: [14, 3.8, 100] }, { kind: 'ammo', p: [14, 3.8, 124] }, { kind: 'shield', p: [-14, 3.8, 124] }],
+    },
+    solve: [
+      ['go', 'all', 'chase'],
+      ['go', 'all', 'meadow'],
+      ['go', 'all', 'nest'],
+      ['go', 'brick', 'mp1'], ['go', 'pix', 'mp2'],
+      ['zap', 'mn1'], ['zap', 'mn2'], ['zap', 'mn3'],
+      ['set', 'magpie', 60],
+      ['expire', 'mn1'], ['expire', 'mn2'], ['expire', 'mn3'],
+      ['go', 'all', 'portal'],
+    ],
+  };
+}
 
 // ---------- Chapter 1 story beats and missions (merged into levels 1–8) ----------
 const CH1 = [
@@ -2408,7 +2817,7 @@ CH1.forEach((x, i) => {
 // near the places a level already proves reachable (shards, checkpoints, plates, the portal); power-ups wait
 // next to checkpoints and in the cavern. All of it is generated, deterministic and data-only.
 // =====================================================================================================
-const POWERS = ['shield', 'blaster', 'ammo', 'speed', 'scatter', 'magnet', 'frost', 'ammo', 'rail', 'nova'];
+const POWERS = ['shield', 'blaster', 'ammo', 'speed', 'scatter', 'magnet', 'frost', 'ammo', 'rail', 'arc', 'nova'];
 function rng(seed) { let s = seed >>> 0 || 1; return () => { s ^= s << 13; s ^= s >>> 17; s ^= s << 5; return ((s >>> 0) % 100000) / 100000; }; }
 const top = (b) => b.p[1] + b.s[1] / 2;
 const bot = (b) => b.p[1] - b.s[1] / 2;

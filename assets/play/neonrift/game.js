@@ -15,6 +15,9 @@ import { LEVELS, ARENA } from './levels.js';
 import { createPickups, POWER, WEAPONS } from './pickups.js';
 import { buildDecor } from './decor.js';
 import { createDebris } from './debris.js';
+import { makeGun } from './guns.js';
+import { makeRigHero } from './rig.js';
+import { createFalls } from './falls.js';
 
 // ---------- physics and hero tuning (level design depends on the contract's numbers) ----------
 const G = 26;                 // gravity, m/s²
@@ -45,7 +48,9 @@ const GUNS = {
   rail: { range: 30, cd: 0.9, dmg: 3, rays: 1, fan: 0, pierce: 3, stun: 0, boom: 0, width: 0.16, ammo: 8 },
   frost: { range: 16, cd: 0.35, dmg: 1, rays: 1, fan: 0, pierce: 0, stun: 6, boom: 0, width: 0.1, ammo: 36 },
   nova: { range: 20, cd: 1.0, dmg: 2, rays: 1, fan: 0, pierce: 0, stun: 0, boom: 3.2, width: 0.13, ammo: 6 },
+  arc: { range: 15, cd: 0.5, dmg: 1, rays: 1, fan: 0, pierce: 0, stun: 0, boom: 0, width: 0.08, ammo: 24, chain: 3, chainR: 6.5 },
 };
+const GUN_ORDER = ['blaster', 'scatter', 'rail', 'frost', 'arc', 'nova'];
 const POUND_RADIUS = 2;
 const POUND_SPEED = 24;
 const AIR_DRAG = 3;           // m/s² — momentum is kept in the air when the stick is let go
@@ -66,6 +71,7 @@ const CAST = {
   echo: { name: 'Echo', color: '#5ef2c0' }, queen: { name: 'The Null Queen', color: '#e879f9' }, maw: { name: 'The Maw', color: '#ff8a3d' },
   architect: { name: 'The Architect', color: '#5eead4' },
   wyrm: { name: 'The Frost Wyrm', color: '#7dd3fc' },
+  magpie: { name: 'The Magpie', color: '#fbbf24' },
 };
 const MKEY = 'veraqis.neonrift.missions';
 function missionsDone() { try { const v = JSON.parse(window.localStorage.getItem(MKEY) || '[]'); return Array.isArray(v) ? v : []; } catch { return []; } }
@@ -94,7 +100,7 @@ const CAM = {
 };
 const ZAPPABLE = new Set(['enemy', 'node', 'switch', 'turret', 'sentry', 'crawler', 'warden', 'target']);
 const GAME_CODES = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'ShiftLeft', 'ShiftRight', 'KeyE', 'KeyZ', 'KeyX', 'KeyP', 'Tab',
-  'KeyC', 'Enter', 'Slash', 'Period', 'NumpadEnter', 'Numpad0',
+  'KeyC', 'Enter', 'Slash', 'Period', 'NumpadEnter', 'Numpad0', 'KeyQ', 'Comma',
   'Digit1', 'Digit2', 'Digit3', 'Numpad1', 'Numpad2', 'Numpad3']);
 const QKEY = 'veraqis.neonrift.quality';
 const QUALITIES = ['auto', 'high', 'medium', 'low'];
@@ -203,6 +209,19 @@ function drawFace(c, id, s) {
     c.strokeStyle = 'rgba(192,132,252,.8)'; c.lineWidth = 1.6;
     c.beginPath(); c.moveTo(-6, 16); c.quadraticCurveTo(0, 19, 6, 16); c.stroke();
     c.beginPath(); c.moveTo(0, -24); c.lineTo(0, -10); c.stroke();
+  } else if (id === 'magpie') {
+    // the Magpie: a black-and-gold bird mask, a hooked beak and a stolen shard on its crest
+    c.fillStyle = '#5ee7ff'; glow('#5ee7ff', 1.6);
+    c.beginPath(); c.moveTo(0, -52); c.lineTo(7, -40); c.lineTo(0, -30); c.lineTo(-7, -40); c.closePath(); c.fill(); c.shadowBlur = 0;
+    const mg = c.createLinearGradient(0, -30, 0, 40);
+    mg.addColorStop(0, '#1f2330'); mg.addColorStop(1, '#07080c');
+    c.fillStyle = mg; c.beginPath(); c.ellipse(0, 2, 32, 34, 0, 0, TAU); c.fill();
+    c.fillStyle = '#e8edf5'; c.beginPath(); c.ellipse(0, 22, 18, 14, 0, 0, TAU); c.fill();
+    c.fillStyle = '#fbbf24'; glow('#fbbf24', 1.2);
+    c.beginPath(); c.moveTo(-6, 4); c.lineTo(6, 4); c.lineTo(0, 24); c.closePath(); c.fill(); c.shadowBlur = 0;
+    c.fillStyle = '#fde68a'; glow('#fbbf24', 1.8);
+    for (const sx of [-1, 1]) { c.beginPath(); c.ellipse(sx * 13, -6, 6, 4, sx * 0.3, 0, TAU); c.fill(); }
+    c.shadowBlur = 0;
   } else if (id === 'architect') {
     // the Architect: a white helmet with a glowing visor slit and an antenna
     c.strokeStyle = '#5eead4'; c.lineWidth = 3; glow('#3cffd0', 1.4);
@@ -365,7 +384,7 @@ function play(api) {
   const ids = (W.heroes && W.heroes.length ? W.heroes : def.heroes || ['vera']).filter((id) => HEROES[id]);
   const heroes = ids.map((id) => {
     const S = HEROES[id];
-    const model = models.makeHero(id);
+    const model = makeRigHero(id, models.makeHero);   // the Blender hero (the procedural one until it loads)
     const root = model.root;              // ours: position (feet) and rotation.y; the model animates its children
     root.name = 'hero-' + id;
     scene.add(root);
@@ -377,7 +396,7 @@ function play(api) {
       airJumps: S.airJumps, dashReady: true, dashT: 0, dashCd: 0, dashDir: new THREE.Vector3(), dashGround: false, trail: null,
       dashFrom: new THREE.Vector3(), lastDash: 0,
       glideFuel: GLIDE_TIME, gliding: false, pound: null, poundT: 0, zapT: 0, zapCd: 0, sniffCd: 0,
-      speedSm: 0, prev: new THREE.Vector3(), hintShown: false, pw: { shield: 0, speed: 0, magnet: 0, blaster: 0, scatter: 0, rail: 0, frost: 0, nova: 0 }, ammo: 0,
+      speedSm: 0, prev: new THREE.Vector3(), hintShown: false, pw: { shield: 0, speed: 0, magnet: 0, blaster: 0, scatter: 0, rail: 0, frost: 0, nova: 0, arc: 0 }, ammo: 0, bag: {}, guns: new Map(), recoil: 0, swapT: 0,
       s: { speed: 0, vy: 0, grounded: true, action: 'idle', active: false, blink: false },
     };
   });
@@ -388,23 +407,194 @@ function play(api) {
   const pwLeft = (hh, kind) => (hh.pw && hh.pw[kind]) || 0;
   // the weapon a hero holds (the last one picked up that still has time), or null
   const weaponOf = (hh) => (hh.weapon && hh.ammo > 0 && pwLeft(hh, hh.weapon) > 0 ? hh.weapon : null);
-  // a weapon: a full magazine, or more rounds for the same gun; another gun replaces the one in hand
+  // the arsenal: every gun a hero picks up stays in the bag with its own rounds; one is in hand.
+  // A new gun goes straight into the hand; more of the same gun just adds rounds (up to three magazines).
+  const stow = (hh) => { if (hh.weapon) hh.bag[hh.weapon] = hh.ammo; };
+  const owned = (hh) => { stow(hh); return GUN_ORDER.filter((k) => (hh.bag[k] || 0) > 0); };
+  function draw(hh, kind, quiet) {
+    for (const w of WEAPONS) hh.pw[w] = 0;
+    hh.weapon = kind; hh.ammo = hh.bag[kind] || 0;
+    if (hh.ammo > 0) hh.pw[kind] = POWER[kind].time;
+    hh.swapT = 0.28; hh.zapCd = Math.max(hh.zapCd, 0.2);
+    if (!quiet) { sfx.tone(520, 0.05, 'square', 0.025); sfx.tone(780, 0.06, 'square', 0.02, 0, 0.06); }
+  }
   function giveWeapon(hh, kind, rounds) {
     const g = GUNS[kind];
     if (!g) return;
-    const same = weaponOf(hh) === kind;
-    for (const w of WEAPONS) hh.pw[w] = 0;
-    hh.weapon = kind; hh.pw[kind] = POWER[kind].time;
-    hh.ammo = Math.min(g.ammo * 3, (same ? hh.ammo : 0) + (rounds || g.ammo));
+    stow(hh);
+    hh.bag[kind] = Math.min(g.ammo * 3, (hh.bag[kind] || 0) + (rounds || g.ammo));
+    draw(hh, kind, true);
+  }
+  // next (or previous) gun that still has rounds
+  function switchGun(hh, dir = 1) {
+    if (!hh || !hh.alive) return false;
+    const list = owned(hh);
+    if (!list.length) { toast(api.toasts, `${hh.S.name} has no guns yet — they float on the level, glowing.`, 'info', 1800); return false; }
+    if (list.length === 1 && hh.weapon === list[0] && hh.ammo > 0) { toast(api.toasts, `Only the ${POWER[list[0]].name.toLowerCase()} in the bag.`, 'info', 1400); return false; }
+    const i = list.indexOf(hh.weapon);
+    const next = list[(i < 0 ? 0 : i + (dir < 0 ? list.length - 1 : 1)) % list.length];
+    draw(hh, next);
+    toast(api.toasts, `${hh.S.name}: ${POWER[next].name} — ${hh.ammo} rounds.`, 'info', 1200);
+    shownPowers = '';
+    return true;
   }
   function spendRound(hh, wk) {
     hh.ammo = Math.max(0, hh.ammo - 1);
+    hh.bag[wk] = hh.ammo;
+    hh.recoil = Math.min(1, hh.recoil + (wk === 'rail' || wk === 'nova' ? 1 : wk === 'scatter' ? 0.8 : 0.45));
     if (hh.ammo > 0) return;
     hh.pw[wk] = 0;
+    const left = owned(hh);
+    if (left.length) {
+      draw(hh, left[0]);
+      toast(api.toasts, `${hh.S.name}: ${POWER[wk].name} empty — switched to the ${POWER[left[0]].name.toLowerCase()}.`, 'info', 1800);
+      return;
+    }
     toast(api.toasts, `${hh.S.name}: out of ammo — find more, or another gun.`, 'bad', 2000);
     sfx.tone(220, 0.12, 'square', 0.03); sfx.tone(160, 0.12, 'square', 0.03, 0, 0.1);
   }
+  // the gun in a hero's hand: one model per gun kind, placed at the hand every frame and kicked back on a shot
+  const gunQ = new THREE.Quaternion(); const gunE = new THREE.Euler(0, 0, 0, 'YXZ'); const gunP = new THREE.Vector3();
+  function paintGun(hh, dt) {
+    const wk = hh.alive ? weaponOf(hh) : null;
+    for (const [k, g] of hh.guns) g.visible = k === wk;
+    if (!wk) return;
+    let g = hh.guns.get(wk);
+    if (!g) { g = makeGun(wk); g.scale.setScalar(hh.id === 'brick' ? 1.4 : hh.id === 'pix' ? 0.8 : 1.0); scene.add(g); hh.guns.set(wk, g); }
+    g.visible = true;
+    hh.recoil = Math.max(0, hh.recoil - dt * 6);
+    hh.swapT = Math.max(0, hh.swapT - dt);
+    const hand = hh.model.anchors && hh.model.anchors.hand;
+    const yaw = hh.yawVis;
+    if (hand) hand.getWorldPosition(gunP);
+    else gunP.set(hh.body.pos.x + Math.cos(yaw) * 0.3, hh.body.pos.y + hh.S.height * 0.55, hh.body.pos.z - Math.sin(yaw) * 0.3);
+    // swap: the new gun swings up from the hip; recoil: back along the barrel and the muzzle kicks up
+    const swing = hh.swapT / 0.28;
+    gunE.set(-0.18 * hh.recoil + swing * 0.9, yaw, 0);
+    gunQ.setFromEuler(gunE);
+    g.quaternion.copy(gunQ);
+    g.position.copy(gunP);
+    g.position.x -= Math.sin(yaw) * (0.07 * hh.recoil);
+    g.position.z -= Math.cos(yaw) * (0.07 * hh.recoil);
+    g.position.y -= swing * 0.15;
+  }
   const coinState = { got: 0, life: 0 };
+  // wind: a steady direction with gusts; strength by theme unless the level says otherwise (def.wind m/s,
+  // def.windDir rad). It bends tails and cloth, drifts rain and snow, and pushes airborne heroes a little.
+  const WIND_BY_THEME = { neon: 1.2, crystal: 0.8, sky: 3.0, lava: 1.4, abyss: 0.6, lab: 0.3, ice: 3.4, falls: 4.2 };
+  const wind = { x: 0, z: 0, y: 0, speed: 0, t: (api.index || 0) * 13.7,
+    base: Number.isFinite(def.wind) ? def.wind : (WIND_BY_THEME[def.theme || 'neon'] ?? 1),
+    dir: Number.isFinite(def.windDir) ? def.windDir : ((api.index || 0) * 2.39) % (Math.PI * 2) };
+  // ---------- chapter 5: waterfalls and storms, riddles, ambushes, a boss that runs away ----------
+  let falls = null;
+  const boltFlash = () => { if (!motion) return; flash.classList.remove('on', 'bolt'); void flash.offsetWidth; flash.classList.add('on', 'bolt'); shakeCam(0.12); };
+  try { if (def.falls || def.storm) falls = createFalls({ scene, fx, sfx, def, onBolt: boltFlash }); } catch (err) { if (debug) console.warn('Neon Rift: falls off', err); }
+  const ch5 = (() => {
+    // riddle: step on the glyph switches in the order the riddle describes; a wrong step resets them and
+    // brings a stronger hint (the third hint names the order outright)
+    const rb = def.rebus ? { ...def.rebus, seq: [], prev: {}, fails: 0, done: false, resetT: 0 } : null;
+    const ambush = (Array.isArray(def.ambush) ? def.ambush : []).map((a) => ({ ...a, done: false }));
+    const rn = def.runner ? { ...def.runner, i: 0, pos: toV3(def.runner.path[0], new THREE.Vector3()), from: new THREE.Vector3(), t: 1, model: null, gone: false, said: 0, yaw: 0 } : null;
+    if (rn) {
+      try { rn.model = models.makeEnemy(rn.kind || 'architect'); scene.add(rn.model.root); rn.model.root.position.copy(rn.pos); rn.model.root.scale.setScalar(rn.scale || 0.8); } catch (err) { rn.model = null; if (debug) console.warn(err); }
+    }
+    const nearest = (p, r, dyMax = 4) => heroes.some((hh) => hh.alive && Math.hypot(hh.body.pos.x - p.x, hh.body.pos.z - p.z) < r && Math.abs(hh.body.pos.y - p.y) < dyMax);
+    const tmp = new THREE.Vector3();
+    return {
+      rb, ambush, rn,
+      update(dt) {
+        if (mode !== 'play' || over) return;
+        if (rb && !rb.done) {
+          if (rb.resetT > 0) { rb.resetT -= dt; if (rb.resetT <= 0) { for (const id of rb.ids) { try { W.setSwitch(id, false); } catch { /* ignore */ } rb.prev[id] = false; } rb.seq = []; } }
+          else for (const id of rb.ids) {
+            const on = !!W.signal(id);
+            if (on && !rb.prev[id]) {
+              rb.seq.push(id);
+              const k = rb.seq.length - 1;
+              if (rb.order[k] !== id) {
+                rb.fails++;
+                rb.resetT = 0.7;
+                sfx.tone(180, 0.25, 'square', 0.04); sfx.tone(140, 0.3, 'square', 0.04, 0, 0.18);
+                const hint = rb.hints[Math.min(rb.hints.length - 1, rb.fails - 1)];
+                toast(api.toasts, `Wrong order — the glyphs reset. Hint: ${hint}`, 'bad', 5200);
+                api.say(`Wrong order. Hint: ${hint}`);
+                if (rb.fails === 2 && rb.helper) speak([rb.helper]);
+              } else {
+                sfx.tone(520 + k * 140, 0.12, 'triangle', 0.04);
+                fx.text?.(toV3(rb.at && rb.at[id] ? rb.at[id] : [0, 0, 0], new THREE.Vector3()).setY(((rb.at && rb.at[id]) || [0, 0, 0])[1] + 1.6), String(k + 1), '#5eead4');
+                if (rb.seq.length === rb.order.length) {
+                  rb.done = true;
+                  try { W.latch(rb.open); } catch { /* ignore */ }
+                  sfx.power(); shakeCam(0.2);
+                  showBanner('Riddle solved', rb.solved || 'The way is open.');
+                  api.say('Riddle solved. The way is open.');
+                  if (rb.outro) speak(rb.outro);
+                }
+              }
+            }
+            rb.prev[id] = on;
+          }
+        }
+        for (const a of ambush) {
+          if (a.done) continue;
+          if (!nearest(tmp.set(a.p[0], a.p[1], a.p[2]), a.r || 4)) continue;
+          a.done = true;
+          (a.spawn || []).forEach((src, n) => later(() => { if (!over) { try { W.spawnEnemy(src); } catch (err) { if (debug) console.warn(err); } } }, 120 + n * 220));
+          showBanner('Ambush!', a.say || 'They were waiting for you.');
+          shakeCam(0.35);
+          sfx.tone(160, 0.3, 'sawtooth', 0.05); sfx.tone(120, 0.4, 'sawtooth', 0.05, 0, 0.2);
+          api.say('Ambush!');
+          if (a.lines) speak(a.lines);
+        }
+        if (rn && !rn.gone && rn.model) {
+          const last = rn.i >= rn.path.length - 1;
+          if (rn.t < 1) {
+            // flying to the next perch: a hop with a high arc
+            rn.t = Math.min(1, rn.t + dt * (rn.speed || 9) / Math.max(1, rn.from.distanceTo(tmp.fromArray(rn.path[rn.i]))));
+            const to = tmp.fromArray(rn.path[rn.i]);
+            rn.pos.lerpVectors(rn.from, to, rn.t);
+            rn.pos.y += Math.sin(rn.t * Math.PI) * 4;
+            rn.yaw = Math.atan2(to.x - rn.from.x, to.z - rn.from.z);
+            if (rn.t >= 1 && rn.drop && rn.drop[rn.i]) {
+              for (const src of rn.drop[rn.i]) { try { W.spawnEnemy(src); } catch { /* ignore */ } }
+              fx.shockwave?.(rn.pos.clone(), '#fbbf24', 2);
+            }
+          } else if (!last && nearest(rn.pos, rn.flee || 9, 8)) {
+            rn.from.copy(rn.pos); rn.i++; rn.t = 0;
+            const line = (rn.taunts || [])[rn.said++ % Math.max(1, (rn.taunts || []).length)];
+            if (line) speak([[rn.speaker || 'magpie', line]]);
+            sfx.tone(980, 0.08, 'triangle', 0.03); sfx.tone(1320, 0.1, 'triangle', 0.03, 0, 0.08);
+          } else if (last && nearest(rn.pos, rn.flee || 9, 8)) {
+            // the chase is over: it dives into its nest, where the real fight waits
+            rn.gone = true;
+            fx.shockwave?.(rn.pos.clone(), '#fbbf24', 3);
+            fx.burst?.(rn.pos.clone(), '#fbbf24', 40, 6);
+            rn.model.root.visible = false;
+            if (rn.end) speak(rn.end);
+            if (rn.open) { try { W.latch(rn.open); } catch { /* ignore */ } }
+          }
+          if (!rn.gone) {
+            rn.model.root.position.copy(rn.pos);
+            // it faces the heroes while it waits, away from them while it flees
+            const hh = heroes[active];
+            const face = rn.t < 1 ? rn.yaw : Math.atan2(hh.body.pos.x - rn.pos.x, hh.body.pos.z - rn.pos.z);
+            rn.model.root.rotation.y = face;
+            try { rn.model.update(clock, dt, { state: rn.t < 1 ? 'chase' : 'alert', hp01: 1, phase: 1 }); } catch { /* ignore */ }
+          }
+        }
+      },
+      dispose() { if (rn && rn.model) { try { rn.model.dispose?.(); } catch { /* ignore */ } rn.model.root.removeFromParent(); } },
+    };
+  })();
+  function updWind(dt) {
+    wind.t += dt;
+    const t = wind.t;
+    const gust = 0.62 + 0.3 * Math.sin(t * 0.37) * Math.sin(t * 1.13 + 1.0) + 0.25 * Math.max(0, Math.sin(t * 0.21 + 2.0)) ** 6;
+    const d = wind.dir + 0.35 * Math.sin(t * 0.11) + 0.12 * Math.sin(t * 0.53);
+    wind.speed = wind.base * gust;
+    wind.x = Math.sin(d) * wind.speed; wind.z = Math.cos(d) * wind.speed;
+    try { R.setWind?.(wind.x, wind.z, dt); } catch { /* ignore */ }
+  }
   // set dressing along the floor edges (visual only); its density follows the quality tier
   let decor = null;
   try { decor = buildDecor({ scene, def, theme: def.theme || 'neon', seed: (api.index || 0) + 1, quality: R.quality }); } catch (err) { if (debug) console.warn('Neon Rift: decor off', err); }
@@ -416,7 +606,7 @@ function play(api) {
   const arena = def.arena ? (() => {
     const A = def.arena;
     const s = { wave: 0, state: 'prep', t: 6, queue: [], spawnT: 0, live: [], frags: 0, picked: false };
-    const WEAP = ['scatter', 'rail', 'frost', 'nova', 'blaster'];
+    const WEAP = ['scatter', 'rail', 'arc', 'frost', 'nova', 'blaster'];
     const pickEl = h('div', { class: 'nr-arena-pick', role: 'group', 'aria-label': 'Choose your fighter' },
       h('p', null, 'Choose your fighter'),
       ...['vera', 'pix', 'brick'].map((id, i) => {
@@ -518,7 +708,9 @@ function play(api) {
     };
     return arenaApi;
   })() : null;
-  const hitBits = (h, end) => { if (debris && h && h.kind === 'enemy' && h.ref && (h.effect === 'stun' || h.effect === 'damage')) debris.hit(end, h.ref.type, h.ref.variant); };
+  // the last shot's direction: blood and debris fly the way the shot went
+  const shot = { dir: new THREE.Vector3(0, 0, 1), t: -9 };
+  const hitBits = (h, end) => { if (debris && h && h.kind === 'enemy' && h.ref && (h.effect === 'stun' || h.effect === 'damage')) debris.hit(end, h.ref.type, h.ref.variant, shot.dir); };
   // the target reticle: a ring over whatever the next shot would hit (Vera, or anyone with a blaster)
   const reticle = (() => {
     const cv = document.createElement('canvas'); cv.width = cv.height = 128;
@@ -732,16 +924,17 @@ function play(api) {
           ctrl(keyRow('Space'), 'jump · hold: higher, Vera glides'),
           ctrl(keyRow('E'), 'ability: zap · pound · sniff'),
           ctrl(keyRow('Shift'), 'Pix dashes'),
+          ctrl(keyRow('Q'), 'next gun (Shift+Q: previous)'),
           ctrl(keyRow('Tab', ' ', '1', '2', '3'), 'switch hero'),
           ctrl(keyRow('Z', ' ', 'X'), 'turn camera · drag · wheel zooms'),
           ctrl(keyRow('P', ' ', 'F', ' ', 'M', ' ', 'Esc'), 'pause · full screen · sound · levels')),
         h('dl', { class: 'nr-ctls nr-ctls--touch' },
           h('p', { class: 'nr-ctls-h' }, 'Touch'),
-          ctrl('left thumb', 'move'), ctrl('JUMP', 'hold for higher jumps / glide'), ctrl('ACTION', 'zap · dash · pound'),
+          ctrl('left thumb', 'move'), ctrl('JUMP', 'hold for higher jumps / glide'), ctrl('ACTION', 'zap · dash · pound · fire'), ctrl('GUN', 'next gun'),
           ctrl('SWITCH / portrait', 'change hero'), ctrl('drag · pinch', 'camera · zoom')),
         h('dl', { class: 'nr-ctls nr-ctls--pad' },
           h('p', { class: 'nr-ctls-h' }, 'Gamepad'),
-          ctrl('sticks', 'move · camera'), ctrl('A · X · B', 'jump · ability · dash'), ctrl('LB · RB', 'switch hero'), ctrl('Start', 'pause'))),
+          ctrl('sticks', 'move · camera'), ctrl('A · X · B', 'jump · ability · dash'), ctrl('Y', 'next gun'), ctrl('LB · RB', 'switch hero'), ctrl('R3', 'camera behind'), ctrl('Start', 'pause'))),
       h('div', { class: 'g-actions nr-pause-actions' }, resumeBtn, qBtn2,
         h('button', { class: 'g-btn g-btn--ghost', type: 'button', onclick: () => api.quit() }, 'All levels'))));
   pauseEl.hidden = true;
@@ -755,7 +948,8 @@ function play(api) {
   const actTxt = h('span', { class: 'nr-tb-t' }, 'ZAP');
   const actBtn = h('button', { class: 'nr-tb nr-tb--act', type: 'button', 'aria-label': 'Ability' }, actIc, actTxt);
   const swBtn = h('button', { class: 'nr-tb nr-tb--switch', type: 'button', 'aria-label': 'Switch hero' }, h('span', { class: 'nr-tb-ic' }, '⇄'), h('span', { class: 'nr-tb-t' }, 'SWITCH'));
-  const touchEl = h('div', { class: 'nr-touch' + (heroes.length === 1 ? ' nr-touch--solo' : '') }, stickZone, h('div', { class: 'nr-btns' }, swBtn, actBtn, jumpBtn));
+  const gunBtn = h('button', { class: 'nr-tb nr-tb--gun', type: 'button', 'aria-label': 'Next gun' }, h('span', { class: 'nr-tb-ic' }, '⟳'), h('span', { class: 'nr-tb-t' }, 'GUN'));
+  const touchEl = h('div', { class: 'nr-touch' + (heroes.length === 1 ? ' nr-touch--solo' : '') }, stickZone, h('div', { class: 'nr-btns' }, swBtn, gunBtn, actBtn, jumpBtn));
   const tips = h('p', { class: 'nr-tips' },
     h('span', { class: 'g-key' }, 'WASD'), ' move · ', h('span', { class: 'g-key' }, 'Space'), ' jump · ',
     h('span', { class: 'g-key' }, 'E'), ' ability · ', h('span', { class: 'g-key' }, 'Shift'), ' dash · ',
@@ -773,8 +967,12 @@ function play(api) {
   const bossFill = h('i', { class: 'nr-boss-fill' });
   const bossEl = h('div', { class: 'nr-boss', 'aria-hidden': 'true' }, h('span', { class: 'nr-boss-top' }, bossName, bossPips), h('span', { class: 'nr-boss-bar' }, bossFill));
   const powersEl = h('div', { class: 'nr-powers', 'aria-hidden': 'true' });
+  // wind gauge: an arrow turned to where the wind blows (relative to the camera) and its speed
+  const windArrow = h('b', { class: 'nr-wind-a' }, '➤');
+  const windTxt = h('span', null, '');
+  const windEl = h('div', { class: 'nr-wind', 'aria-hidden': 'true', title: 'Wind' }, windArrow, windTxt);
   const waveEl = h('div', { class: 'nr-wave', 'aria-hidden': 'true' });
-  view.append(cine, flash, teamEl, hintEl, portalEl, powersEl, banner, touchEl, pauseEl, talkEl, bossEl, waveEl);
+  view.append(cine, flash, teamEl, hintEl, portalEl, powersEl, windEl, banner, touchEl, pauseEl, talkEl, bossEl, waveEl);
   if (arena) { arena.el.hidden = true; view.append(arena.el); }
   api.area.append(tips);
 
@@ -836,7 +1034,9 @@ function play(api) {
       if (e.code === 'ShiftRight') { press2.action = true; return; }
       if (e.code === 'Slash') { press2.dash = true; return; }
       if (e.code === 'Period') { cycle2(1); return; }
+      if (e.code === 'Comma') { if (active2 >= 0) { switchGun(heroes[active2], 1); shownPowers = ''; } return; }
     }
+    if (e.code === 'KeyQ') { switchGun(heroes[active], e.shiftKey ? -1 : 1); paintHint(); return; }
     if (e.code === 'Space') press.jump = true;
     else if (e.code === 'KeyE') press.action = true;
     else if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') press.dash = true;
@@ -922,6 +1122,7 @@ function play(api) {
     if (hh.S.dash && !weaponOf(hh)) press.dash = true; else { press.action = true; actTouch = true; }
   }, () => { actTouch = false; });
   holdBtn(swBtn, () => cycle(1));
+  holdBtn(gunBtn, () => { switchGun(heroes[active], 1); paintHint(); });
   stickZone.addEventListener('contextmenu', (e) => e.preventDefault());
   // the first touch on the stage switches the touch controls on (a touchscreen laptop, say)
   const onAnyPointer = (e) => { if (e.pointerType === 'touch' && !touchUI) { touchUI = true; fit(); } };
@@ -970,7 +1171,7 @@ function play(api) {
   const onTouchMove = (e) => { e.preventDefault(); };
   view.addEventListener('touchmove', onTouchMove, { passive: false });
 
-  // gamepad: left stick moves, right stick turns the camera, A jump, X ability, B dash, LB/RB switch, Start pause
+  // gamepad: left stick moves, right stick turns the camera, A jump, X ability, B dash, Y next gun, LB/RB switch, R3 recenter, Start pause
   const dz = (v, d = 0.16) => (Math.abs(v) < d ? 0 : (v - Math.sign(v) * d) / (1 - d));
   function pollPad() {
     let pads = [];
@@ -1009,7 +1210,8 @@ function play(api) {
         else if (i === 0) press.jump = true;
         else if (i === 1) press.dash = true;
         else if (i === 2) press.action = true;
-        else if (i === 3) recenter();
+        else if (i === 3) { switchGun(heroes[active], 1); paintHint(); }
+        else if (i === 11) recenter();
         else if (i === 4) cycle(-1);
         else if (i === 5) cycle(1);
       }
@@ -1034,6 +1236,7 @@ function play(api) {
         else if (i === 0) press2.jump = true;
         else if (i === 1) press2.dash = true;
         else if (i === 2) press2.action = true;
+        else if (i === 3 && active2 >= 0) switchGun(heroes[active2], 1);
         else if (i === 4) cycle2(-1);
         else if (i === 5) cycle2(1);
       }
@@ -1472,12 +1675,21 @@ function play(api) {
     hh.root.position.copy(b.pos);
     hh.root.updateMatrixWorld(true);
     const hand = hh.model.anchors && hh.model.anchors.hand;
-    if (hand) hand.getWorldPosition(zapFrom); else zapFrom.copy(tA).add(tB.set(Math.sin(yaw) * 0.4, 0, Math.cos(yaw) * 0.4));
+    const held = wk && hh.guns.get(wk);
+    if (held && held.visible && held.userData.muzzle) held.userData.muzzle.getWorldPosition(zapFrom);
+    else if (hand) hand.getWorldPosition(zapFrom); else zapFrom.copy(tA).add(tB.set(Math.sin(yaw) * 0.4, 0, Math.cos(yaw) * 0.4));
     const dir = new THREE.Vector3();
     if (found) dir.copy(aimBest).sub(zapFrom).normalize();
     else dir.set(Math.sin(yaw), 0, Math.cos(yaw));
-    if (gun) spendRound(hh, wk);
-    if (gun && (gun.rays > 1 || gun.pierce || gun.boom || gun.stun)) { fireGun(hh, wk, gun, col, dir, range); return; }
+    shot.dir.copy(dir); shot.t = clock;
+    if (gun) {
+      spendRound(hh, wk);
+      // muzzle flash and a spent casing (the energy guns vent a puff instead)
+      fx.burst?.(zapFrom.clone(), col, 6, 1.6);
+      if (debris && (wk === 'blaster' || wk === 'scatter' || wk === 'rail')) { try { debris.casing(zapFrom.clone(), yaw, wk === 'rail' ? '#b9c2d0' : '#d4a24a'); } catch { /* ignore */ } }
+      else fx.smoke?.(zapFrom.clone(), 1);
+    }
+    if (gun && (gun.rays > 1 || gun.pierce || gun.boom || gun.stun || gun.chain)) { fireGun(hh, wk, gun, col, dir, range); return; }
     let hit = null;
     try { hit = W.zap(zapFrom.clone(), dir.clone(), range, { dmg: 1 }); } catch { hit = null; }
     const end = hit && hit.point ? hit.point.clone() : zapFrom.clone().addScaledVector(dir, range);
@@ -1516,6 +1728,7 @@ function play(api) {
         o = end.clone().addScaledVector(dir, 0.8);
       }
       fx.beam?.(from.clone(), end, col, gun.width);
+      if (gun.chain) chainArc(end, gun, col, hitFx);
       if (gun.boom) {
         let n = 0;
         try { n = W.blast(end, gun.boom, gun.dmg); } catch { n = 0; }
@@ -1530,6 +1743,34 @@ function play(api) {
     else if (wk === 'scatter') sfx.noise(0.18, 0.09, 1800);
     else if (wk === 'frost') sfx.tone(1700, 0.12, 'sine', 0.035, 900);
     else if (wk === 'nova') sfx.tone(90, 0.3, 'square', 0.05, 40);
+    else if (wk === 'arc') { sfx.noise(0.12, 0.06, 4200); sfx.tone(2400, 0.08, 'sawtooth', 0.02, 600); }
+  }
+  // arc caster: from where the bolt landed, lightning jumps to the nearest enemies it has not hit yet
+  function chainArc(start, gun, col, hitFx) {
+    if (typeof W.near !== 'function') return;
+    const hit = [start.clone()];
+    let from = start.clone();
+    for (let j = 0; j < gun.chain; j++) {
+      let list = [];
+      try { list = W.near(from, gun.chainR) || []; } catch { list = []; }
+      const next = list.find((o) => hit.every((p) => p.distanceTo(o.point) > 0.9));
+      if (!next) break;
+      const d = next.point.clone().sub(from);
+      const len = d.length();
+      d.normalize();
+      const o = from.clone().addScaledVector(d, Math.min(len * 0.5, 0.7));
+      let h = null;
+      try { h = W.zap(o, d.clone(), len + 0.8, { dmg: gun.dmg }); } catch { h = null; }
+      const end = h && h.point ? h.point.clone() : next.point.clone();
+      // a jagged bolt: three short beams through jittered midpoints
+      const m1 = from.clone().lerp(end, 0.33).add(new THREE.Vector3((Math.random() - 0.5) * 0.6, (Math.random() - 0.5) * 0.5, (Math.random() - 0.5) * 0.6));
+      const m2 = from.clone().lerp(end, 0.66).add(new THREE.Vector3((Math.random() - 0.5) * 0.6, (Math.random() - 0.5) * 0.5, (Math.random() - 0.5) * 0.6));
+      fx.beam?.(from.clone(), m1, col, 0.05); fx.beam?.(m1, m2.clone(), col, 0.05); fx.beam?.(m2, end.clone(), col, 0.05);
+      fx.sparkle?.(end.clone(), col);
+      hitFx(h, end);
+      hit.push(next.point.clone());
+      from = next.point.clone();
+    }
   }
   function sniff(hh) {
     if (hh.sniffCd > 0) return;
@@ -1637,6 +1878,12 @@ function play(api) {
       const step = a * dt;
       if (dl <= step) { b.vel.x = tx; b.vel.z = tz; }
       else { b.vel.x += (dvx / dl) * step; b.vel.z += (dvz / dl) * step; }
+    }
+    // ---- wind: airborne heroes drift with it — the fox most, a glider a lot, Brick barely ----
+    if (!onGround && !dashing && hh.pound !== 'slam' && wind.speed > 0.05) {
+      const k = (S.heavy ? 0.06 : S.dash ? 0.42 : 0.3) * (hh.gliding ? 2.6 : 1);
+      b.vel.x += (wind.x - b.vel.x * 0.15) * k * dt;
+      b.vel.z += (wind.z - b.vel.z * 0.15) * k * dt;
     }
     // ---- vertical: v0 → v1 over the step; the body moves with the average, so a jump peaks at exactly
     // v²/2g whatever the frame rate (plain Euler would come up short by v·dt/2) ----
@@ -1999,7 +2246,7 @@ function play(api) {
         if (P.weapon) { giveWeapon(hh, ev.kind); say = `${P.say} ${hh.ammo} rounds.`; }
         else if (ev.kind === 'ammo') {
           const w = weaponOf(hh);
-          if (w) { const add = Math.ceil(GUNS[w].ammo * 0.6); hh.ammo = Math.min(GUNS[w].ammo * 3, hh.ammo + add); say = `+${add} rounds for the ${POWER[w].name.toLowerCase()} (${hh.ammo}).`; }
+          if (w) { const add = Math.ceil(GUNS[w].ammo * 0.6); hh.ammo = Math.min(GUNS[w].ammo * 3, hh.ammo + add); hh.bag[w] = hh.ammo; say = `+${add} rounds for the ${POWER[w].name.toLowerCase()} (${hh.ammo}).`; }
           else { giveWeapon(hh, 'blaster', 40); say = 'Ammo — and a blaster to use it with: 40 rounds.'; }
         } else hh.pw[ev.kind] = P.time;
         st.powers = (st.powers || 0) + 1;
@@ -2020,20 +2267,26 @@ function play(api) {
       shownFire = fire;
       paintHint();
     }
-    const list = Object.keys(POWER).filter((k) => hh.pw[k] > 0);
-    const key = list.map((k) => k + (POWER[k].weapon ? 'a' + hh.ammo : Math.ceil(hh.pw[k]))).join('|');
+    const guns = owned(hh);
+    const list = Object.keys(POWER).filter((k) => !POWER[k].weapon && hh.pw[k] > 0);
+    const key = list.map((k) => k + Math.ceil(hh.pw[k])).join('|') + '#' + guns.map((k) => k + (hh.bag[k] || 0)).join('|') + '@' + (weaponOf(hh) || '');
+    touchEl.classList.toggle('nr-touch--guns', guns.length > 1);
     if (key === shownPowers) return;
     shownPowers = key;
     powersEl.textContent = '';
+    const cur = weaponOf(hh);
+    for (const k of guns) {
+      const n = hh.bag[k] || 0;
+      const low = n <= Math.max(2, Math.ceil(GUNS[k].ammo * 0.15));
+      powersEl.append(h('span', { class: 'nr-pw nr-pw--' + k + (k === cur ? ' cur' : ' off') + (low ? ' low' : '') }, h('b', null, POWER[k].name), ' ', `${n} ⁍`,
+        k === cur ? (touchUI ? ' · hold FIRE' : ' · hold E') : ''));
+    }
+    if (guns.length > 1) powersEl.append(h('span', { class: 'nr-pw nr-pw--hint' }, touchUI ? '⟳ GUN' : 'Q next gun'));
     for (const k of list) {
       const left = hh.pw[k];
-      const wpn = POWER[k].weapon;
-      const low = wpn ? hh.ammo <= Math.max(2, Math.ceil(GUNS[k].ammo * 0.15)) : left < 3;
-      const chip = h('span', { class: 'nr-pw nr-pw--' + k + (low ? ' low' : '') }, h('b', null, POWER[k].name), ' ', wpn ? `${hh.ammo} ⁍` : String(Math.ceil(left)),
-        POWER[k].weapon ? (touchUI ? ' · hold FIRE' : ' · hold E') : '');
-      powersEl.append(chip);
+      powersEl.append(h('span', { class: 'nr-pw nr-pw--' + k + (left < 3 ? ' low' : '') }, h('b', null, POWER[k].name), ' ', String(Math.ceil(left))));
     }
-    powersEl.classList.toggle('on', list.length > 0);
+    powersEl.classList.toggle('on', list.length + guns.length > 0);
   }
 
   function onGate(ev) {
@@ -2100,7 +2353,7 @@ function play(api) {
           break;
         case 'enemyDown': {
           st.enemies++;
-          if (debris) { try { debris.kill(toV3(ev.feet || ev.pos, new THREE.Vector3()), ev.kind, ev.variant, ev.boss); } catch { /* ignore */ } }
+          if (debris) { try { debris.kill(toV3(ev.feet || ev.pos, new THREE.Vector3()), ev.kind, ev.variant, ev.boss, clock - shot.t < 0.5 ? shot.dir : null); } catch { /* ignore */ } }
           // enemies sometimes drop ammo
           if (pk && !ev.boss && ev.how !== 'fall' && Math.random() < (def.arena ? 0.3 : 0.18)) { try { pk.spawn('ammo', toV3(ev.feet || ev.pos, new THREE.Vector3())); } catch { /* ignore */ } }
           if (arena) arena.frag(ev);
@@ -2230,9 +2483,10 @@ function play(api) {
       brick: [K('Space'), ' + ', K('E'), ' ', h('b', null, 'ground-pound'), ' · pushes crates · heavy · laser-proof'],
     }[hh.id] || [];
     const fire = !!(hh.pw && weaponOf(hh));
-    hintEl.append(h('span', { class: 'nr-hint-n' }, coop ? 'P1 ' + hh.S.name : hh.S.name), ...parts, ...(fire ? [' · ', K('E'), ' hold to ', h('b', null, 'fire')] : []));
+    const many = hh.bag && GUN_ORDER.filter((k) => (k === hh.weapon ? hh.ammo : hh.bag[k] || 0) > 0).length > 1;
+    hintEl.append(h('span', { class: 'nr-hint-n' }, coop ? 'P1 ' + hh.S.name : hh.S.name), ...parts, ...(fire ? [' · ', K('E'), ' hold to ', h('b', null, 'fire')] : []), ...(many ? [' · ', K('Q'), ' next gun'] : []));
     if (coop && active2 >= 0) {
-      hintEl.append(h('br'), h('span', { class: 'nr-hint-n nr-hint-p2' }, 'P2 ' + heroes[active2].S.name), K('←↑↓→'), ' move · ', K('Enter'), ' jump · ', K('R-Shift'), ' ability · ', K('/'), ' dash · ', K('.'), ' switch — or a gamepad');
+      hintEl.append(h('br'), h('span', { class: 'nr-hint-n nr-hint-p2' }, 'P2 ' + heroes[active2].S.name), K('←↑↓→'), ' move · ', K('Enter'), ' jump · ', K('R-Shift'), ' ability · ', K('/'), ' dash · ', K('.'), ' switch · ', K(','), ' gun — or a gamepad');
     }
     actIc.textContent = hh.S.glide ? '⚡' : hh.S.dash ? '»' : '▼';
     actTxt.textContent = hh.S.glide ? 'ZAP' : hh.S.dash ? 'DASH' : 'POUND';
@@ -2426,6 +2680,17 @@ function play(api) {
     clock += dt;
     if (mode === 'play' && !over) st.time += dt;
     shardT = Math.max(0, shardT - dt);
+    updWind(dt);
+    if ((windEl.dataset.t = (+windEl.dataset.t || 0) + dt) > 0.25) {
+      windEl.dataset.t = 0;
+      const show = wind.base >= 1.5 && mode === 'play';
+      windEl.classList.toggle('on', show);
+      if (show) {
+        const ang = Math.atan2(wind.x, wind.z) - cam.yaw;          // 0 = blowing away from the camera
+        windArrow.style.transform = `rotate(${(-ang * 180 / Math.PI - 90).toFixed(0)}deg)`;
+        windTxt.textContent = ` ${wind.speed.toFixed(1)} m/s`;
+      }
+    }
     const input = mode === 'play' && !over ? readInput() : null;
     press.jump = press.action = press.dash = false;
     const input2 = coop && active2 >= 0 && mode === 'play' && !over ? readInput2() : null;
@@ -2441,6 +2706,8 @@ function play(api) {
     let evs = null;
     try { evs = W.update(clock, dt, heroes); } catch (err) { if (debug) console.warn(err); }
     onEvents(evs);
+    try { ch5.update(dt); } catch (err) { if (debug) console.warn(err); }
+    if (falls) { try { falls.update(dt, heroes, heroes[active].body.pos); } catch (err) { if (debug) console.warn(err); } }
     try { paintReticle(clock); } catch { reticle.sp.visible = false; }
     try { culler.update(dt); } catch { /* ignore */ }
     if (debris) { try { debris.update(dt); } catch (err) { if (debug) console.warn(err); } }
@@ -2476,9 +2743,11 @@ function play(api) {
     else a = hh.speedSm > 0.4 ? 'run' : 'idle';
     const s = hh.s;
     s.speed = hh.speedSm; s.vy = b.vel.y; s.grounded = !!b.grounded; s.action = a; s.active = hh.active; s.blink = hh.inv > 0;
+    s.gun = !!weaponOf(hh); s.firing = hh.zapT > 0; s.wind = wind;
     hh.root.position.copy(b.pos);
     hh.root.rotation.y = hh.yawVis;
     try { hh.model.update(clock, dt, s); } catch (err) { if (debug) console.warn(err); }
+    try { paintGun(hh, dt); } catch (err) { if (debug) console.warn(err); }
   }
 
   // ---------- start ----------
@@ -2506,6 +2775,9 @@ function play(api) {
       culler,
       coop: (on) => { if (on !== undefined) setCoop(!!on); return { coop, p1: heroes[active].id, p2: active2 >= 0 ? heroes[active2].id : null }; },
       decor: () => decor,
+      debris: () => debris,
+      ch5: () => ch5,
+      wind: (speed, dir) => { if (speed !== undefined) wind.base = speed; if (dir !== undefined) wind.dir = dir; return { x: +wind.x.toFixed(2), z: +wind.z.toFixed(2), speed: +wind.speed.toFixed(2) }; },
       coins: () => coinState.got,
       power: (kind, t = 10) => { heroes[active].pw[kind] = t; },
       fire: () => { const hh = heroes[active]; hh.zapCd = 0; zap(hh, !!weaponOf(hh)); },
@@ -2513,6 +2785,8 @@ function play(api) {
       hold: (i) => { keys.delete('KeyW'); keys.delete('ArrowUp'); if (i % 8 < 6) { keys.add('KeyW'); keys.add('ArrowUp'); keys.add(i % 16 < 8 ? 'KeyA' : 'KeyD'); keys.add(i % 16 < 8 ? 'ArrowRight' : 'ArrowLeft'); } else { keys.delete('KeyA'); keys.delete('KeyD'); keys.delete('ArrowLeft'); keys.delete('ArrowRight'); } if (i % 8 === 3) { press.jump = true; press2.jump = true; } },
       weapon: (kind, rounds) => { const hh = heroes[active]; giveWeapon(hh, kind, rounds); hh.zapCd = 0; },
       ammo: () => heroes[active].ammo,
+      swap: (dir = 1) => switchGun(heroes[active], dir),
+      bag: () => { const hh = heroes[active]; stow(hh); return { hand: weaponOf(hh), ...hh.bag }; },
       pw: () => ({ ...heroes[active].pw }),
       get R() { return R; },
       THREE,
@@ -2595,6 +2869,8 @@ function play(api) {
     try { pk?.dispose(); } catch { /* ignore */ }
     try { decor?.dispose(); } catch { /* ignore */ }
     try { debris?.dispose(); } catch { /* ignore */ }
+    try { falls?.dispose(); } catch { /* ignore */ }
+    try { ch5.dispose(); } catch { /* ignore */ }
     try { scene.remove(reticle.sp); reticle.mat.dispose(); reticle.tex.dispose(); } catch { /* ignore */ }
     try { W.dispose(); } catch (err) { console.warn('Neon Rift: world cleanup failed', err); }
     for (const hh of heroes) {

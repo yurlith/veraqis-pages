@@ -2529,6 +2529,20 @@ export function buildWorld(def, { R = null, models = null, render = null } = {})
     }
     return n;
   }
+  // live enemies within r of pos, nearest first: [{ point, dist, r }] (the arc caster's chain)
+  function near(pos, r = 6) {
+    const out = [];
+    if (disposed || !pos) return out;
+    for (let i = 0; i < enemies.length; i++) {
+      const o = enemies[i];
+      if (!targetOf(o)) continue;
+      const cy = (TG.y0 + TG.y1) / 2;
+      const d = Math.hypot(TG.x - pos.x, cy - pos.y, TG.z - pos.z);
+      if (d <= r) out.push({ point: V(TG.x, cy, TG.z), dist: d, r: TG.r });
+    }
+    out.sort((a, b) => a.dist - b.dist);
+    return out;
+  }
   // aim assist for the game: the best zap target within coneDeg of dir (clear line), or null
   const AIM = { point: V(0, 0, 0), kind: '', ref: null, dist: 0 };
   function aim(origin, dir, range = 14, coneDeg = 25) {
@@ -2630,6 +2644,9 @@ export function buildWorld(def, { R = null, models = null, render = null } = {})
     killY, bounds, group, warnings,
     moveBody, raycast, zap, pound, update, dispose,
     blast,                         // blast(pos, radius?, dmg?) -> enemies hit (an explosion)
+    near,                          // near(pos, r?) -> [{ point, dist, r }] live enemies, nearest first
+    latch: (id) => { sig(id).latch = true; },                     // a signal on for good (a riddle solved, a gate)
+    setSwitch: (id, on) => { for (const sw of switches) if (String(sw.id) === String(id)) { sw.on = !!on; sw.timer = 0; sw.touch = true; } },
     spawnEnemy,                    // spawnEnemy(src) -> record | null (crawler / sentry / turret, during play)
     aim,                           // aim(origin, dir, range?, coneDeg?) -> { point, kind, ref, dist } | null
     placeTeam: (pos, yaw) => placeTeam(pos.x, pos.y, pos.z, num(yaw, 0), false),
