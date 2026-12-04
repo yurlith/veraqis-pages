@@ -37,12 +37,12 @@ const ONCE = new Set(['jump', 'land', 'hurt', 'dead']);
 // secondary motion: chains of bones that lag behind the body and stream in the wind
 // k: stiffness toward the animated pose, damp, g: gravity, wind: how much the wind pushes it
 const CHAINS = [
-  { names: ['tail1', 'tail2', 'tail3', 'tail4'], k: 70, damp: 7, g: 1.5, wind: 5 },
+  { names: ['tail1', 'tail2', 'tail3', 'tail4'], k: 70, damp: 7, g: 1.5, wind: 2.2 },
   { names: ['earL'], k: 160, damp: 12, g: 0, wind: 1.5 },
   { names: ['earR'], k: 160, damp: 12, g: 0, wind: 1.5 },
-  { names: ['sash1L', 'sash2L', 'sash3L'], k: 22, damp: 4, g: 6, wind: 9 },
-  { names: ['sash1R', 'sash2R', 'sash3R'], k: 22, damp: 4, g: 6, wind: 9 },
-  { names: ['scarf1', 'scarf2'], k: 18, damp: 3.5, g: 5, wind: 11 },
+  { names: ['sash1L', 'sash2L', 'sash3L'], k: 26, damp: 4.5, g: 8, wind: 2.6 },
+  { names: ['sash1R', 'sash2R', 'sash3R'], k: 26, damp: 4.5, g: 8, wind: 2.6 },
+  { names: ['scarf1', 'scarf2'], k: 20, damp: 3.5, g: 6, wind: 3.2 },
 ];
 
 export function makeRigHero(id, makeFallback) {
