@@ -2377,7 +2377,7 @@ function cascadeRidge() {
   const blocks = [
     span(-6, -6, 6, 8, -4, 0, GR),                                          // the start meadow
     post(-4.5, 4, 1.2, 0, 0.9, RK), post(4, 2, 1, 0, 0.7, RK),
-    ...stairs(-3, 8, 3, 11, '+z', 2, 0, 1.4, RK),
+    ...stairs(-3, 8, 3, 11, '+z', 3, 0, 1.4, RK),
     span(-3, 11, 3, 36, -2, 1.4, RK),                                       // the ledge under the cliff
     span(3, 11, 5, 36, 1.4, 7.4, RK),                                       // the cliff (a waterfall pours off it)
     span(-6, 36, 6, 48, -2, 1.4, GR),                                       // the outcrop (ambush)
@@ -2386,7 +2386,7 @@ function cascadeRidge() {
     post(-1.5, 48.2, 0.2, 1.4, 2.4, 'wood'), post(1.5, 48.2, 0.2, 1.4, 2.4, 'wood'), post(-1.5, 57.8, 0.2, 1.4, 2.4, 'wood'), post(1.5, 57.8, 0.2, 1.4, 2.4, 'wood'),
     span(-8, 58, 8, 80, -2, 1.4, GR),                                       // the high meadow
     post(-5, 64, 1.6, 1.4, 2.6, RK), post(5, 70, 1.4, 1.4, 2.0, RK),
-    ...stairs(-3, 76, 3, 80, '+z', 2, 1.4, 2.6, 'stone'),
+    ...stairs(-3, 76, 3, 80, '+z', 3, 1.4, 2.6, 'stone'),
     span(-5, 80, 5, 88, -2, 2.6, 'stone'),                                  // the portal terrace
     span(-8, 88, 8, 90, 2.6, 12, RK),                                       // the falls behind it
     post(-4.5, 80.5, 0.5, 2.6, 6, FG), post(4.5, 80.5, 0.5, 2.6, 6, FG),
@@ -2455,6 +2455,12 @@ function cascadeRidge() {
         tip(0, 1.4, 49, 3, 'Rope bridge in a crosswind: walk it, or make short hops.'),
       ],
     },
+    solve: [
+      ['go', 'all', 'ledge'],
+      ['go', 'all', 'outcrop'],
+      ['go', 'all', 'meadow'],
+      ['go', 'all', 'portal'],
+    ],
   };
 }
 
@@ -2471,8 +2477,8 @@ function riddleFalls() {
     post(-8, 20, 2, 0, 0.4, 'stone'), post(8, 20, 2, 0, 0.4, 'stone'),      // glyph stones
     post(-8, 36, 2, 0, 0.4, 'stone'), post(8, 36, 2, 0, 0.4, 'stone'),
     span(-12, 40, -2, 40.6, 0, 4, RK), span(2, 40, 12, 40.6, 0, 4, RK),     // the riddle gate
-    span(-6, 40.6, 6, 54, -4, 0, 'stone'),
-    ...stairs(-3, 54, 3, 58, '+z', 2, 0, 1.4, 'stone'),
+    span(-6, 40, 6, 54, -4, 0, 'stone'),
+    ...stairs(-3, 54, 3, 58, '+z', 3, 0, 1.4, 'stone'),
     span(-4, 58, 4, 64, -2, 1.4, 'stone'),
     post(-3.5, 58.5, 0.5, 1.4, 5, FG), post(3.5, 58.5, 0.5, 1.4, 5, FG),
   ];
@@ -2521,7 +2527,7 @@ function riddleFalls() {
         shard(-5, 0 + SH, 51), shard(5, 0 + SH, 51),
         shard(3, 1.4 + SH, 62),
         checkpoint(0, 0, 14, 'basin'),
-        checkpoint(0, 0, 43, 'gate'),
+        checkpoint(0, 0, 43, 'beyond'),
         { type: 'switch', id: 'sun', p: at.sun }, { type: 'switch', id: 'rain', p: at.rain },
         { type: 'switch', id: 'moon', p: at.moon }, { type: 'switch', id: 'star', p: at.star },
         sign(-9.6, 0, 21.8, 'SUN'), sign(9.6, 0, 21.8, 'RAIN'), sign(-9.6, 0, 37.8, 'MOON'), sign(9.6, 0, 37.8, 'STAR'),
@@ -2542,6 +2548,13 @@ function riddleFalls() {
         tip(0, 0, 30, 2.5, 'Wrong order? The stones reset and you get a hint.'),
       ],
     },
+    solve: [
+      ['go', 'all', 'basin'],
+      ['go', 'vera', 'sun'], ['go', 'vera', 'rain'], ['go', 'vera', 'moon'], ['go', 'vera', 'star'],
+      ['set', 'rebus'],
+      ['go', 'all', 'beyond'],
+      ['go', 'all', 'portal'],
+    ],
   };
 }
 
@@ -2554,10 +2567,10 @@ function stormPass() {
     span(-6, 44, 6, 58, -4, 0, GR),                                         // the shelter plateau
     post(-4.5, 47, 1.4, 0, 1.6, RK), post(4.5, 47, 1.4, 0, 1.6, RK),
     span(-6, 58, -2, 58.6, 0, 4, RK), span(2, 58, 6, 58.6, 0, 4, RK),       // the storm gate
-    ...stairs(-2, 58.6, 2, 63, '+z', 2, 0, 1.4, RK),
+    ...stairs(-2, 58.6, 2, 63, '+z', 3, 0, 1.4, RK),
     span(-6, 63, 6, 72, -2, 1.4, RK),
     span(6, 63, 8, 72, 1.4, 8, RK),                                         // a cliff with a waterfall
-    ...stairs(-2, 72, 2, 76, '+z', 2, 1.4, 2.8, RK),
+    ...stairs(-2, 72, 2, 76, '+z', 3, 1.4, 2.8, RK),
     span(-5, 76, 5, 90, -2, 2.8, 'stone'),
     post(-4.5, 76.5, 0.5, 2.8, 6.4, FG), post(4.5, 76.5, 0.5, 2.8, 6.4, FG),
   ];
@@ -2634,6 +2647,14 @@ function stormPass() {
         tip(0, 0, 50, 3, 'The storm gate: “First you see it, then you hear it, then you get wet.”'),
       ],
     },
+    solve: [
+      ['go', 'all', 'ridge'],
+      ['go', 'all', 'plateau'],
+      ['go', 'vera', 'flash'], ['go', 'vera', 'boom'], ['go', 'vera', 'rain'],
+      ['set', 'storm'],
+      ['go', 'all', 'switchback'],
+      ['go', 'all', 'portal'],
+    ],
   };
 }
 
@@ -2645,13 +2666,13 @@ function theRunaway() {
     span(-6, -6, 6, 8, -4, 0, GR),                                          // start
     span(-3, 8, 3, 30, -4, 0, GR),
     post(5, 22, 1.6, 0, 3.5, RK),                                           // perch 1
-    ...stairs(-3, 30, 3, 34, '+z', 2, 0, 1.4, RK),
+    ...stairs(-3, 30, 3, 34, '+z', 3, 0, 1.4, RK),
     span(-3, 34, 3, 60, -2, 1.4, RK),
     post(-5, 48, 1.6, 1.4, 5, RK),                                          // perch 2
     span(-1.3, 60, 1.3, 70, 0.9, 1.4, 'wood'),                              // bridge
     span(-6, 70, 6, 90, -2, 1.4, GR),
     post(4.5, 76, 1.4, 1.4, 5.5, RK),                                       // perch 3
-    ...stairs(-3, 90, 3, 94, '+z', 2, 1.4, 2.8, 'stone'),
+    ...stairs(-3, 90, 3, 94, '+z', 3, 1.4, 2.8, 'stone'),
     // the nest: a mesa with cover, two plates and three node pylons
     span(-16, 94, 16, 130, -2, 2.8, 'stone'),
     post(-9, 102, 1.4, 2.8, 5, RK), post(9, 102, 1.4, 2.8, 5, RK), post(-9, 122, 1.4, 2.8, 5, RK), post(9, 122, 1.4, 2.8, 5, RK),
@@ -2662,7 +2683,7 @@ function theRunaway() {
   const crawl = (x, y, z, variant) => ({ type: 'crawler', p: [x, y, z], range: 9, ...(variant ? { variant } : {}) });
   return {
     name: 'The Runaway',
-    blurb: 'Catch the thief with the last shard',
+    blurb: 'Catch the thief with the shard',
     title: 'The Runaway',
     say: 'There! The bird has the shard! After it!',
     intro: 'It was never the storm. A thief — the Magpie, a clockwork bird of gold and black glass — has been snatching the brightest shards for its nest. It has the last one in its beak, and it is not going to make this easy: it runs.',
@@ -2732,6 +2753,16 @@ function theRunaway() {
       ],
       powers: [{ kind: 'blaster', p: [-14, 3.8, 100] }, { kind: 'arc', p: [14, 3.8, 100] }, { kind: 'ammo', p: [14, 3.8, 124] }, { kind: 'shield', p: [-14, 3.8, 124] }],
     },
+    solve: [
+      ['go', 'all', 'chase'],
+      ['go', 'all', 'meadow'],
+      ['go', 'all', 'nest'],
+      ['go', 'brick', 'mp1'], ['go', 'pix', 'mp2'],
+      ['zap', 'mn1'], ['zap', 'mn2'], ['zap', 'mn3'],
+      ['set', 'magpie', 60],
+      ['expire', 'mn1'], ['expire', 'mn2'], ['expire', 'mn3'],
+      ['go', 'all', 'portal'],
+    ],
   };
 }
 
