@@ -322,3 +322,10 @@
 .nr-tb--gun{display:none;right:110px;bottom:96px;width:54px;height:54px;font-size:8px;background:radial-gradient(circle at 35% 30%,#fff3c4,#b45309 70%);border-color:#facc15;box-shadow:0 0 16px rgba(250,204,21,.45)}
 .nr-tb--gun .nr-tb-ic{font-size:18px}
 .nr-touch--guns .nr-tb--gun{display:flex}
+/* wind gauge */
+.nr-wind{position:absolute;left:14px;top:64px;display:none;align-items:center;gap:2px;font:700 12px var(--mono);color:#cfe9ff;background:rgba(10,8,26,.6);border:1px solid rgba(160,200,255,.35);border-radius:999px;padding:3px 9px;pointer-events:none}
+.nr-wind.on{display:flex}
+.nr-wind-a{display:inline-block;transition:transform .25s linear;color:#7dd3fc}
+@media (max-width:640px){.nr-wind{top:58px;left:10px;font-size:11px}}
+/* lightning */
+.nr-flash.bolt{background:radial-gradient(ellipse at 50% 20%,rgba(235,245,255,.75),rgba(200,225,255,.3) 70%)!important}

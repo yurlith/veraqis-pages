@@ -147,6 +147,16 @@ export function createDebris({ scene, fx, raycast }) {
         fx.smoke?.(pos.clone().setY(pos.y + 0.4), boss ? 14 : 6);
       } else { fx.burst?.(pos.clone().setY(pos.y + 0.4), '#9b1016', 18, 3.2); fx.burst?.(pos.clone().setY(pos.y + 0.6), '#5a0608', 10, 1.6); }
     },
+    // a spent casing thrown out of the gun's right side (yaw: the way the gun points)
+    casing(pos, yaw, hex = '#d4a24a') {
+      const c = CH[ci]; const i = ci; ci = (ci + 1) % MAX_CHUNKS;
+      const rx = -Math.cos(yaw); const rz = Math.sin(yaw);       // the shooter's right
+      const sp = 1.6 + rnd() * 1.2;
+      Object.assign(c, { on: true, x: pos.x, y: pos.y, z: pos.z, vx: rx * sp - Math.sin(yaw) * 0.6, vy: 2.2 + rnd() * 1.4, vz: rz * sp - Math.cos(yaw) * 0.6,
+        floor: floorAt(pos.x, pos.y, pos.z), t: 0, life: 2.2 + rnd(), s: 0.32, rx: rnd() * 6, ry: rnd() * 6, rz: rnd() * 6, wx: (rnd() - 0.5) * 30, wy: (rnd() - 0.5) * 30, wz: (rnd() - 0.5) * 30 });
+      chunks.setColorAt(i, C.set(hex));
+      chunks.instanceColor.needsUpdate = true;
+    },
     // a hit that does not kill
     hit(pos, type, variant, dir) {
       const L = lookOf(type, variant, false);

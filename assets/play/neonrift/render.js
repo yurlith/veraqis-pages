@@ -113,6 +113,18 @@ const THEMES = {
       [0, 1, 0, 40, 40, '#cfe8ff', 1.2], [0.2, -0.4, 0.8, 30, 10, '#2563eb', 0.8]],
     scenery: 'glacier', ambient: 'snow',
   },
+  falls: {
+    sky: { top: '#0b1522', mid: '#203545', hor: '#62818c', bot: '#0f1b22', glow: '#bfe9ff', glowK: 3, glowI: 0.14 },
+    body: { type: 'moon', dir: [0.25, 0.42, 0.87], size: 0.05, col: '#e2efff', int: 0.7 },
+    stars: 0.25, starCol: '#dbeafe', neb: { a: '#1e3a5f', b: '#334155', amt: 0.12 },
+    fog: ['#2c4250', 0.014], hemi: ['#c2dbe8', '#2f3b2b', 1.2], key: ['#eef5ff', 2.4, [0.32, 0.84, 0.42]], rim: ['#a5e8ff', 1.8],
+    env: 0.85, envSky: 0.55, exposure: 1.0, bloom: [0.55, 0.5, 1.0], accent: ['#5eead4', '#93c5fd'], crystal: '#67e8f9',
+    haze: '#3a5563', hazeK: 0.005, vig: 0.3, sat: 1.0, heat: 0, dust: '#cbd5e1',
+    tint: { stone: '#d9ddd2', rock: '#b9bcaa', metal: '#cfd8e0', wood: '#a88a6a', sand: '#dcd4bf', grass: '#9fca86', ice: '#d6f0ff', soil: '#b49d81' },
+    cards: [[0.25, 0.42, 0.87, 7, 7, '#e2efff', 1.6], [0.1, 0.4, 0.9, 90, 16, '#5eead4', 1.0], [-0.6, 0.4, 0.6, 70, 12, '#93c5fd', 1.0],
+      [0, 1, 0, 40, 40, '#d4e6f0', 1.3], [0.2, -0.4, 0.8, 30, 10, '#1e40af', 0.6]],
+    scenery: 'cascades', ambient: 'rain',
+  },
 };
 
 // The Underside mood that setDepth() blends any theme toward (a hero who fell below the level).
@@ -2074,7 +2086,71 @@ function sceneryGlacier(c) {
   const nP = peaks.length;
   return { lod(k) { pm.count = Math.max(1, Math.round(nP * Math.max(0.5, k))); sm.count = Math.round(SN * k); curtains.forEach((m, i) => { m.visible = i < Math.max(2, Math.round(5 * k)); }); } };
 }
-const SCENERY = { skyline: sceneryNeon, spires: sceneryCrystal, islands: scenerySky, cliffs: sceneryLava, labs: sceneryLab, glacier: sceneryGlacier };
+// Cascade Highlands: green-grey mountains under storm cloud, with waterfalls pouring off the near ridges
+const CASCADE_VS = `varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
+const CASCADE_FS = `uniform float uTime; varying vec2 vUv;
+float h(float x) { return fract(sin(x * 127.1) * 43758.5453); }
+void main() {
+  float col = floor(vUv.x * 28.0);
+  float y = vUv.y * 4.0 + uTime * (0.9 + h(col) * 0.7) + h(col + 3.0) * 9.0;
+  float streak = smoothstep(0.35, 1.0, 0.5 + 0.5 * sin(y * 6.2831));
+  float edge = smoothstep(0.0, 0.18, vUv.x) * smoothstep(1.0, 0.82, vUv.x) * smoothstep(1.0, 0.92, vUv.y);
+  float mist = smoothstep(0.2, 0.0, vUv.y);
+  gl_FragColor = vec4(mix(vec3(0.62, 0.78, 0.86), vec3(1.0), streak * 0.5 + mist * 0.6), (0.25 + 0.5 * streak) * edge + mist * 0.55 * edge);
+}`;
+function sceneryCascades(c) {
+  const { A, bag, U, th, group } = c;
+  const r = rng(1801);
+  const cone = bag.add(new THREE.ConeGeometry(1, 1, 9, 3));
+  cone.translate(0, 0.5, 0);
+  { const pa = cone.attributes.position; for (let i = 0; i < pa.count; i++) { const y = pa.getY(i); if (y > 0.02 && y < 0.98) { const k = 1 + (Math.sin(i * 12.9898) * 43758.5453 % 1) * 0.22; pa.setX(i, pa.getX(i) * k); pa.setZ(i, pa.getZ(i) * k); } } cone.computeVertexNormals(); }
+  const pmat = bag.add(litMaterial(U, th, { base: '#7f8f7a', rim: '#a5e8ff', rimK: 0.25, keyK: 0.6, ambK: 0.45, glow: '#203040', glowK2: 0.2, glowY: A.minY - 40, glowK: 0.02 }));
+  const peaks = [];
+  const pt = { x: 0, z: 0 };
+  for (let tries = 0; peaks.length < 64 && tries < 1800; tries++) {
+    const ring = peaks.length < 24 ? 0 : 1;
+    const d = ring ? 170 + r() * 180 : 80 + r() * 90;
+    ringPoint(A, r() * TAU, d, pt);
+    const rad = (ring ? 45 : 12) + r() * (ring ? 55 : 16);
+    if (peaks.some((o) => (o.x - pt.x) ** 2 + (o.z - pt.z) ** 2 < (o.rad * 0.6 + rad * 0.6) ** 2)) continue;
+    const base = A.minY - 90;
+    const top = ring ? A.minY + 50 + r() * 150 : A.minY + 5 + r() * 45;
+    peaks.push({ x: pt.x, z: pt.z, rad, base, top, rot: r() * TAU });
+  }
+  const pm = new THREE.InstancedMesh(cone, pmat, peaks.length);
+  peaks.forEach((p, i) => { _e.set(0, p.rot, 0); _m4.compose(_p.set(p.x, p.base, p.z), _q.setFromEuler(_e), _s.set(p.rad, p.top - p.base, p.rad)); pm.setMatrixAt(i, _m4); });
+  pm.frustumCulled = false;
+  group.add(pm);
+  // snow caps on the far ring
+  const capM = bag.add(litMaterial(U, th, { base: '#eef4f8', rim: '#ffffff', rimK: 0.2, keyK: 0.6, ambK: 0.55 }));
+  const far = peaks.filter((p) => p.rad > 40);
+  const caps = new THREE.InstancedMesh(cone, capM, Math.max(1, far.length));
+  far.forEach((p, i) => { const hgt = p.top - p.base; _e.set(0, p.rot, 0); _m4.compose(_p.set(p.x, p.top - hgt * 0.22, p.z), _q.setFromEuler(_e), _s.set(p.rad * 0.24, hgt * 0.22 + 0.5, p.rad * 0.24)); caps.setMatrixAt(i, _m4); });
+  caps.count = far.length;
+  caps.frustumCulled = false;
+  group.add(caps);
+  // waterfalls down the near peaks, facing the level
+  const wm = bag.add(new THREE.ShaderMaterial({ vertexShader: CASCADE_VS, fragmentShader: CASCADE_FS, uniforms: { uTime: U.time }, transparent: true, depthWrite: false, side: THREE.DoubleSide }));
+  const near = peaks.filter((p) => p.rad <= 40).slice(0, 9);
+  const falls = [];
+  for (const p of near) {
+    const hgt = (p.top - A.minY) * (0.6 + r() * 0.3) + 20;
+    const w = 4 + r() * 7;
+    const g = bag.add(new THREE.PlaneGeometry(w, hgt, 1, 1));
+    g.translate(0, hgt / 2, 0);
+    const m = new THREE.Mesh(g, wm);
+    const dx = A.cx - p.x; const dz = A.cz - p.z; const dl = Math.hypot(dx, dz) || 1;
+    m.position.set(p.x + (dx / dl) * p.rad * 0.55, A.minY - 20, p.z + (dz / dl) * p.rad * 0.55);
+    m.lookAt(A.cx, m.position.y, A.cz);
+    m.frustumCulled = false;
+    m.renderOrder = -1;
+    group.add(m);
+    falls.push(m);
+  }
+  const nP = peaks.length;
+  return { lod(k) { pm.count = Math.max(1, Math.round(nP * Math.max(0.5, k))); falls.forEach((m, i) => { m.visible = i < Math.max(3, Math.round(falls.length * k)); }); } };
+}
+const SCENERY = { skyline: sceneryNeon, spires: sceneryCrystal, islands: scenerySky, cliffs: sceneryLava, labs: sceneryLab, glacier: sceneryGlacier, cascades: sceneryCascades };
 
 // ---------- ambient particles per theme ----------
 function ambientParticles(c, kind) {

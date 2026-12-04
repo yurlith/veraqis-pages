@@ -5,6 +5,35 @@
 // the grip is at the origin.
 import * as THREE from '../vendor/three.min.js';
 
+// the modelled guns (Blender, _dev/blender/guns.py): swapped in for the primitive ones once loaded
+const GLB = new URL('./heroes/guns.glb', import.meta.url).href;
+let models = null;
+const waiting = new Set();
+const MUZZLE = { blaster: [0.04, 0.33], scatter: [0.05, 0.51], rail: [0.045, 0.72], frost: [0.04, 0.32], nova: [0.07, 0.4], arc: [0.045, 0.4] };
+function swapIn(g) {
+  const src = models && models[g.userData.kind];
+  if (!src) return;
+  for (const c of [...g.children]) if (c !== g.userData.muzzle) g.remove(c);
+  const m = src.clone(true);
+  m.position.set(0, 0, 0);
+  m.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.frustumCulled = true; } });
+  g.add(m);
+  const mz = MUZZLE[g.userData.kind];
+  if (mz) g.userData.muzzle.position.set(0, mz[0], mz[1]);
+}
+try {
+  if (!new URLSearchParams(location.search).has('classic')) {
+    fetch(GLB).then((r) => (r.ok ? r.arrayBuffer() : null)).then((buf) => {
+      if (!buf) return;
+      new THREE.GLTFLoader().parse(buf, '', (gltf) => {
+        models = {};
+        for (const k of Object.keys(MUZZLE)) { const o = gltf.scene.getObjectByName('gun_' + k); if (o) models[k] = o; }
+        for (const g of waiting) swapIn(g);
+        waiting.clear();
+      }, () => {});
+    }).catch(() => {});
+  }
+} catch { /* no fetch: the primitive guns stay */ }
 const COLORS = { blaster: '#ff7a3d', scatter: '#facc15', rail: '#a78bfa', frost: '#7dd3fc', nova: '#fb7185', arc: '#c4f542' };
 const cache = new Map();
 function mats(kind) {
@@ -80,6 +109,8 @@ export function makeGun(kind) {
   muzzle.position.set(0, 0.05, { scatter: 0.53, rail: 0.74, frost: 0.38, nova: 0.39, arc: 0.43 }[kind] || 0.34);
   g.add(muzzle);
   g.userData.muzzle = muzzle;
+  g.userData.kind = kind;
+  if (models) swapIn(g); else waiting.add(g);
   return g;
 }
 export const GUN_COLORS = COLORS;

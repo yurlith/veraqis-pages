@@ -17,6 +17,7 @@ import { buildDecor } from './decor.js';
 import { createDebris } from './debris.js';
 import { makeGun } from './guns.js';
 import { makeRigHero } from './rig.js';
+import { createFalls } from './falls.js';
 
 // ---------- physics and hero tuning (level design depends on the contract's numbers) ----------
 const G = 26;                 // gravity, m/s²
@@ -70,6 +71,7 @@ const CAST = {
   echo: { name: 'Echo', color: '#5ef2c0' }, queen: { name: 'The Null Queen', color: '#e879f9' }, maw: { name: 'The Maw', color: '#ff8a3d' },
   architect: { name: 'The Architect', color: '#5eead4' },
   wyrm: { name: 'The Frost Wyrm', color: '#7dd3fc' },
+  magpie: { name: 'The Magpie', color: '#fbbf24' },
 };
 const MKEY = 'veraqis.neonrift.missions';
 function missionsDone() { try { const v = JSON.parse(window.localStorage.getItem(MKEY) || '[]'); return Array.isArray(v) ? v : []; } catch { return []; } }
@@ -207,6 +209,19 @@ function drawFace(c, id, s) {
     c.strokeStyle = 'rgba(192,132,252,.8)'; c.lineWidth = 1.6;
     c.beginPath(); c.moveTo(-6, 16); c.quadraticCurveTo(0, 19, 6, 16); c.stroke();
     c.beginPath(); c.moveTo(0, -24); c.lineTo(0, -10); c.stroke();
+  } else if (id === 'magpie') {
+    // the Magpie: a black-and-gold bird mask, a hooked beak and a stolen shard on its crest
+    c.fillStyle = '#5ee7ff'; glow('#5ee7ff', 1.6);
+    c.beginPath(); c.moveTo(0, -52); c.lineTo(7, -40); c.lineTo(0, -30); c.lineTo(-7, -40); c.closePath(); c.fill(); c.shadowBlur = 0;
+    const mg = c.createLinearGradient(0, -30, 0, 40);
+    mg.addColorStop(0, '#1f2330'); mg.addColorStop(1, '#07080c');
+    c.fillStyle = mg; c.beginPath(); c.ellipse(0, 2, 32, 34, 0, 0, TAU); c.fill();
+    c.fillStyle = '#e8edf5'; c.beginPath(); c.ellipse(0, 22, 18, 14, 0, 0, TAU); c.fill();
+    c.fillStyle = '#fbbf24'; glow('#fbbf24', 1.2);
+    c.beginPath(); c.moveTo(-6, 4); c.lineTo(6, 4); c.lineTo(0, 24); c.closePath(); c.fill(); c.shadowBlur = 0;
+    c.fillStyle = '#fde68a'; glow('#fbbf24', 1.8);
+    for (const sx of [-1, 1]) { c.beginPath(); c.ellipse(sx * 13, -6, 6, 4, sx * 0.3, 0, TAU); c.fill(); }
+    c.shadowBlur = 0;
   } else if (id === 'architect') {
     // the Architect: a white helmet with a glowing visor slit and an antenna
     c.strokeStyle = '#5eead4'; c.lineWidth = 3; glow('#3cffd0', 1.4);
@@ -470,6 +485,107 @@ function play(api) {
   const wind = { x: 0, z: 0, y: 0, speed: 0, t: (api.index || 0) * 13.7,
     base: Number.isFinite(def.wind) ? def.wind : (WIND_BY_THEME[def.theme || 'neon'] ?? 1),
     dir: Number.isFinite(def.windDir) ? def.windDir : ((api.index || 0) * 2.39) % (Math.PI * 2) };
+  // ---------- chapter 5: waterfalls and storms, riddles, ambushes, a boss that runs away ----------
+  let falls = null;
+  const boltFlash = () => { if (!motion) return; flash.classList.remove('on', 'bolt'); void flash.offsetWidth; flash.classList.add('on', 'bolt'); shakeCam(0.12); };
+  try { if (def.falls || def.storm) falls = createFalls({ scene, fx, sfx, def, onBolt: boltFlash }); } catch (err) { if (debug) console.warn('Neon Rift: falls off', err); }
+  const ch5 = (() => {
+    // riddle: step on the glyph switches in the order the riddle describes; a wrong step resets them and
+    // brings a stronger hint (the third hint names the order outright)
+    const rb = def.rebus ? { ...def.rebus, seq: [], prev: {}, fails: 0, done: false, resetT: 0 } : null;
+    const ambush = (Array.isArray(def.ambush) ? def.ambush : []).map((a) => ({ ...a, done: false }));
+    const rn = def.runner ? { ...def.runner, i: 0, pos: toV3(def.runner.path[0], new THREE.Vector3()), from: new THREE.Vector3(), t: 1, model: null, gone: false, said: 0, yaw: 0 } : null;
+    if (rn) {
+      try { rn.model = models.makeEnemy(rn.kind || 'architect'); scene.add(rn.model.root); rn.model.root.position.copy(rn.pos); rn.model.root.scale.setScalar(rn.scale || 0.8); } catch (err) { rn.model = null; if (debug) console.warn(err); }
+    }
+    const nearest = (p, r, dyMax = 4) => heroes.some((hh) => hh.alive && Math.hypot(hh.body.pos.x - p.x, hh.body.pos.z - p.z) < r && Math.abs(hh.body.pos.y - p.y) < dyMax);
+    const tmp = new THREE.Vector3();
+    return {
+      rb, ambush, rn,
+      update(dt) {
+        if (mode !== 'play' || over) return;
+        if (rb && !rb.done) {
+          if (rb.resetT > 0) { rb.resetT -= dt; if (rb.resetT <= 0) { for (const id of rb.ids) { try { W.setSwitch(id, false); } catch { /* ignore */ } rb.prev[id] = false; } rb.seq = []; } }
+          else for (const id of rb.ids) {
+            const on = !!W.signal(id);
+            if (on && !rb.prev[id]) {
+              rb.seq.push(id);
+              const k = rb.seq.length - 1;
+              if (rb.order[k] !== id) {
+                rb.fails++;
+                rb.resetT = 0.7;
+                sfx.tone(180, 0.25, 'square', 0.04); sfx.tone(140, 0.3, 'square', 0.04, 0, 0.18);
+                const hint = rb.hints[Math.min(rb.hints.length - 1, rb.fails - 1)];
+                toast(api.toasts, `Wrong order — the glyphs reset. Hint: ${hint}`, 'bad', 5200);
+                api.say(`Wrong order. Hint: ${hint}`);
+                if (rb.fails === 2 && rb.helper) speak([rb.helper]);
+              } else {
+                sfx.tone(520 + k * 140, 0.12, 'triangle', 0.04);
+                fx.text?.(toV3(rb.at && rb.at[id] ? rb.at[id] : [0, 0, 0], new THREE.Vector3()).setY(((rb.at && rb.at[id]) || [0, 0, 0])[1] + 1.6), String(k + 1), '#5eead4');
+                if (rb.seq.length === rb.order.length) {
+                  rb.done = true;
+                  try { W.latch(rb.open); } catch { /* ignore */ }
+                  sfx.power(); shakeCam(0.2);
+                  showBanner('Riddle solved', rb.solved || 'The way is open.');
+                  api.say('Riddle solved. The way is open.');
+                  if (rb.outro) speak(rb.outro);
+                }
+              }
+            }
+            rb.prev[id] = on;
+          }
+        }
+        for (const a of ambush) {
+          if (a.done) continue;
+          if (!nearest(tmp.set(a.p[0], a.p[1], a.p[2]), a.r || 4)) continue;
+          a.done = true;
+          (a.spawn || []).forEach((src, n) => later(() => { if (!over) { try { W.spawnEnemy(src); } catch (err) { if (debug) console.warn(err); } } }, 120 + n * 220));
+          showBanner('Ambush!', a.say || 'They were waiting for you.');
+          shakeCam(0.35);
+          sfx.tone(160, 0.3, 'sawtooth', 0.05); sfx.tone(120, 0.4, 'sawtooth', 0.05, 0, 0.2);
+          api.say('Ambush!');
+          if (a.lines) speak(a.lines);
+        }
+        if (rn && !rn.gone && rn.model) {
+          const last = rn.i >= rn.path.length - 1;
+          if (rn.t < 1) {
+            // flying to the next perch: a hop with a high arc
+            rn.t = Math.min(1, rn.t + dt * (rn.speed || 9) / Math.max(1, rn.from.distanceTo(tmp.fromArray(rn.path[rn.i]))));
+            const to = tmp.fromArray(rn.path[rn.i]);
+            rn.pos.lerpVectors(rn.from, to, rn.t);
+            rn.pos.y += Math.sin(rn.t * Math.PI) * 4;
+            rn.yaw = Math.atan2(to.x - rn.from.x, to.z - rn.from.z);
+            if (rn.t >= 1 && rn.drop && rn.drop[rn.i]) {
+              for (const src of rn.drop[rn.i]) { try { W.spawnEnemy(src); } catch { /* ignore */ } }
+              fx.shockwave?.(rn.pos.clone(), '#fbbf24', 2);
+            }
+          } else if (!last && nearest(rn.pos, rn.flee || 9, 8)) {
+            rn.from.copy(rn.pos); rn.i++; rn.t = 0;
+            const line = (rn.taunts || [])[rn.said++ % Math.max(1, (rn.taunts || []).length)];
+            if (line) speak([[rn.speaker || 'magpie', line]]);
+            sfx.tone(980, 0.08, 'triangle', 0.03); sfx.tone(1320, 0.1, 'triangle', 0.03, 0, 0.08);
+          } else if (last && nearest(rn.pos, rn.flee || 9, 8)) {
+            // the chase is over: it dives into its nest, where the real fight waits
+            rn.gone = true;
+            fx.shockwave?.(rn.pos.clone(), '#fbbf24', 3);
+            fx.burst?.(rn.pos.clone(), '#fbbf24', 40, 6);
+            rn.model.root.visible = false;
+            if (rn.end) speak(rn.end);
+            if (rn.open) { try { W.latch(rn.open); } catch { /* ignore */ } }
+          }
+          if (!rn.gone) {
+            rn.model.root.position.copy(rn.pos);
+            // it faces the heroes while it waits, away from them while it flees
+            const hh = heroes[active];
+            const face = rn.t < 1 ? rn.yaw : Math.atan2(hh.body.pos.x - rn.pos.x, hh.body.pos.z - rn.pos.z);
+            rn.model.root.rotation.y = face;
+            try { rn.model.update(clock, dt, { state: rn.t < 1 ? 'chase' : 'alert', hp01: 1, phase: 1 }); } catch { /* ignore */ }
+          }
+        }
+      },
+      dispose() { if (rn && rn.model) { try { rn.model.dispose?.(); } catch { /* ignore */ } rn.model.root.removeFromParent(); } },
+    };
+  })();
   function updWind(dt) {
     wind.t += dt;
     const t = wind.t;
@@ -851,8 +967,12 @@ function play(api) {
   const bossFill = h('i', { class: 'nr-boss-fill' });
   const bossEl = h('div', { class: 'nr-boss', 'aria-hidden': 'true' }, h('span', { class: 'nr-boss-top' }, bossName, bossPips), h('span', { class: 'nr-boss-bar' }, bossFill));
   const powersEl = h('div', { class: 'nr-powers', 'aria-hidden': 'true' });
+  // wind gauge: an arrow turned to where the wind blows (relative to the camera) and its speed
+  const windArrow = h('b', { class: 'nr-wind-a' }, '➤');
+  const windTxt = h('span', null, '');
+  const windEl = h('div', { class: 'nr-wind', 'aria-hidden': 'true', title: 'Wind' }, windArrow, windTxt);
   const waveEl = h('div', { class: 'nr-wave', 'aria-hidden': 'true' });
-  view.append(cine, flash, teamEl, hintEl, portalEl, powersEl, banner, touchEl, pauseEl, talkEl, bossEl, waveEl);
+  view.append(cine, flash, teamEl, hintEl, portalEl, powersEl, windEl, banner, touchEl, pauseEl, talkEl, bossEl, waveEl);
   if (arena) { arena.el.hidden = true; view.append(arena.el); }
   api.area.append(tips);
 
@@ -1562,7 +1682,13 @@ function play(api) {
     if (found) dir.copy(aimBest).sub(zapFrom).normalize();
     else dir.set(Math.sin(yaw), 0, Math.cos(yaw));
     shot.dir.copy(dir); shot.t = clock;
-    if (gun) spendRound(hh, wk);
+    if (gun) {
+      spendRound(hh, wk);
+      // muzzle flash and a spent casing (the energy guns vent a puff instead)
+      fx.burst?.(zapFrom.clone(), col, 6, 1.6);
+      if (debris && (wk === 'blaster' || wk === 'scatter' || wk === 'rail')) { try { debris.casing(zapFrom.clone(), yaw, wk === 'rail' ? '#b9c2d0' : '#d4a24a'); } catch { /* ignore */ } }
+      else fx.smoke?.(zapFrom.clone(), 1);
+    }
     if (gun && (gun.rays > 1 || gun.pierce || gun.boom || gun.stun || gun.chain)) { fireGun(hh, wk, gun, col, dir, range); return; }
     let hit = null;
     try { hit = W.zap(zapFrom.clone(), dir.clone(), range, { dmg: 1 }); } catch { hit = null; }
@@ -2555,6 +2681,16 @@ function play(api) {
     if (mode === 'play' && !over) st.time += dt;
     shardT = Math.max(0, shardT - dt);
     updWind(dt);
+    if ((windEl.dataset.t = (+windEl.dataset.t || 0) + dt) > 0.25) {
+      windEl.dataset.t = 0;
+      const show = wind.base >= 1.5 && mode === 'play';
+      windEl.classList.toggle('on', show);
+      if (show) {
+        const ang = Math.atan2(wind.x, wind.z) - cam.yaw;          // 0 = blowing away from the camera
+        windArrow.style.transform = `rotate(${(-ang * 180 / Math.PI - 90).toFixed(0)}deg)`;
+        windTxt.textContent = ` ${wind.speed.toFixed(1)} m/s`;
+      }
+    }
     const input = mode === 'play' && !over ? readInput() : null;
     press.jump = press.action = press.dash = false;
     const input2 = coop && active2 >= 0 && mode === 'play' && !over ? readInput2() : null;
@@ -2570,6 +2706,8 @@ function play(api) {
     let evs = null;
     try { evs = W.update(clock, dt, heroes); } catch (err) { if (debug) console.warn(err); }
     onEvents(evs);
+    try { ch5.update(dt); } catch (err) { if (debug) console.warn(err); }
+    if (falls) { try { falls.update(dt, heroes, heroes[active].body.pos); } catch (err) { if (debug) console.warn(err); } }
     try { paintReticle(clock); } catch { reticle.sp.visible = false; }
     try { culler.update(dt); } catch { /* ignore */ }
     if (debris) { try { debris.update(dt); } catch (err) { if (debug) console.warn(err); } }
@@ -2638,6 +2776,7 @@ function play(api) {
       coop: (on) => { if (on !== undefined) setCoop(!!on); return { coop, p1: heroes[active].id, p2: active2 >= 0 ? heroes[active2].id : null }; },
       decor: () => decor,
       debris: () => debris,
+      ch5: () => ch5,
       wind: (speed, dir) => { if (speed !== undefined) wind.base = speed; if (dir !== undefined) wind.dir = dir; return { x: +wind.x.toFixed(2), z: +wind.z.toFixed(2), speed: +wind.speed.toFixed(2) }; },
       coins: () => coinState.got,
       power: (kind, t = 10) => { heroes[active].pw[kind] = t; },
@@ -2730,6 +2869,8 @@ function play(api) {
     try { pk?.dispose(); } catch { /* ignore */ }
     try { decor?.dispose(); } catch { /* ignore */ }
     try { debris?.dispose(); } catch { /* ignore */ }
+    try { falls?.dispose(); } catch { /* ignore */ }
+    try { ch5.dispose(); } catch { /* ignore */ }
     try { scene.remove(reticle.sp); reticle.mat.dispose(); reticle.tex.dispose(); } catch { /* ignore */ }
     try { W.dispose(); } catch (err) { console.warn('Neon Rift: world cleanup failed', err); }
     for (const hh of heroes) {

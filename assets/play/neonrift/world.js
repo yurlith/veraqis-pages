@@ -2645,6 +2645,8 @@ export function buildWorld(def, { R = null, models = null, render = null } = {})
     moveBody, raycast, zap, pound, update, dispose,
     blast,                         // blast(pos, radius?, dmg?) -> enemies hit (an explosion)
     near,                          // near(pos, r?) -> [{ point, dist, r }] live enemies, nearest first
+    latch: (id) => { sig(id).latch = true; },                     // a signal on for good (a riddle solved, a gate)
+    setSwitch: (id, on) => { for (const sw of switches) if (String(sw.id) === String(id)) { sw.on = !!on; sw.timer = 0; sw.touch = true; } },
     spawnEnemy,                    // spawnEnemy(src) -> record | null (crawler / sentry / turret, during play)
     aim,                           // aim(origin, dir, range?, coneDeg?) -> { point, kind, ref, dist } | null
     placeTeam: (pos, yaw) => placeTeam(pos.x, pos.y, pos.z, num(yaw, 0), false),
