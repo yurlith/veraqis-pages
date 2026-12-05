@@ -150,6 +150,18 @@
         a planned model and are not on sale.</li>
     </ul>
 
+    <h2>VERAQIS Archiver Mobile 2.19.0 — post-quantum private files and reader polish <span class="tag t-beta">beta APK</span></h2>
+    <p class="note">5 December 2026 · versionCode 35 · package <code>tech.veraqis.archiver.mobile</code></p>
+    <ul class="checks">
+      <li>Private files use ML-KEM-768 post-quantum key encapsulation to establish per-file key material, AES-256-GCM for authenticated encryption, and Android Keystore protection for the private key. The implementation is offline and does not claim quantum-secure communications.</li>
+      <li>Legacy private-file records are migrated atomically to the current protected format; tamper and migration checks are included in the test suite.</li>
+      <li>Reader page turns use a softened easing curve. Text selection, copy, page-edge navigation, landscape reflow and bookmark retention passed dedicated emulator checks.</li>
+      <li>PDF reader exposes Original layout and text-focused Book view. Text-based PDFs reflow in Book view; Original keeps the source page geometry.</li>
+      <li>All 14 shipped languages have matching 1,540-key tables, including 613 mobile interface strings per language. Machine-assisted translations received manual QA for terminology and placeholder integrity.</li>
+      <li>Release checks: 258 instrumented checks passed, 11 UI suites passed, and four reader gesture checks passed on an Android 15 (API 35) emulator with networking disabled.</li>
+      <li>Distributed as a beta-signed side-by-side APK. It cannot update Archiver Pro 1.8.0 because the original Pro release key is unavailable.</li>
+    </ul>
+
     <h2>VERAQIS Archiver Mobile 2.10.0 — everyday file operations <span class="tag t-exact">published</span></h2>
     <p class="note">20 November 2026 · published on this site 21 November 2026 · versionCode 25 ·
       package <code>tech.veraqis.archiver.mobile</code></p>

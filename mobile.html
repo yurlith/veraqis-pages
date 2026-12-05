@@ -64,7 +64,7 @@
         "width": 1200,
         "height": 630
       },
-      "dateModified": "2026-11-21",
+      "dateModified": "2026-12-05",
       "inLanguage": "en"
     },
     {
@@ -91,14 +91,14 @@
       "name": "VERAQIS Archiver Mobile",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Android 8.0 or later",
-      "softwareVersion": "2.10.0",
+      "softwareVersion": "2.19.0",
       "isAccessibleForFree": true,
       "offers": {
         "@type": "Offer",
         "price": "0",
         "priceCurrency": "EUR"
       },
-      "downloadUrl": "https://veraqis.tech/downloads/VERAQIS-Archiver-Mobile-Android-2.10.0.apk",
+      "downloadUrl": "https://veraqis.tech/downloads/VERAQIS-Archiver-Mobile-Android-2.19.0.apk",
       "description": "Offline Android file manager, archiver and reader. It scans archives before opening, extracts safe entries into a folder you choose, verifies copies with SHA-256, reads books and PDFs, keeps private files behind the device lock, and recovers SQLite rows on-device.",
       "publisher": {
         "@id": "https://veraqis.tech/#organization"
@@ -202,9 +202,9 @@
     <p class="lead">Files, archives and a reader in one offline app. An archive is checked
       <em>before</em> you open it, and a copy is read back and verified with SHA-256 before it is
       committed.</p>
-    <p class="note mt-14">Android 8.0+ · version 2.10.0 · offline · no network permission · beta</p>
+    <p class="note mt-14">Android 8.0+ · version 2.19.0 · offline · no network permission · beta</p>
     <div class="cta mt-22">
-      <a class="btn primary" href="downloads/VERAQIS-Archiver-Mobile-Android-2.10.0.apk" download>Download signed APK (31 MB)</a>
+      <a class="btn primary" href="downloads/VERAQIS-Archiver-Mobile-Android-2.19.0.apk" download>Download beta APK (59.6 MiB)</a>
       <a class="btn ghost" href="downloads/SHA256SUMS.txt" download>Verify SHA-256</a>
     </div>
     <p class="note mt-14">No account and no telemetry. The app declares no <code>INTERNET</code>
@@ -230,7 +230,7 @@
 <section>
   <div class="wrap">
     <h2>What it does today</h2>
-    <p class="sub">Implemented in the 2.10.0 build and covered by its release checks. Recovery on the
+    <p class="sub">Implemented in Mobile 2.19.0 and covered by its release checks. Recovery on the
       phone is deliberately narrow — see the limits further down.</p>
     <div class="grid g2">
       <div class="card">
@@ -252,9 +252,8 @@
         <figure class="evidence-shot mw-320">
           <img src="assets/mobile-safety-scan-suspicious.png" width="320" height="640"
             alt="VERAQIS report dialog showing a Suspicious verdict, with the risk count and a recommendation to extract only trusted entries" loading="lazy" decoding="async" />
-          <figcaption>Captured from Archiver Pro 1.8.0, whose scan and report Mobile 2.10.0 carries
-            over; the 2.x restyle changed buttons and spacing. A bundled native-library entry (.so) is
-            enough to flag an archive Suspicious.</figcaption>
+          <figcaption>Legacy scan screen from Archiver Pro 1.8.0; the scan remains in Mobile 2.19.0 with
+            updated controls. A bundled native-library entry (.so) is enough to flag an archive Suspicious.</figcaption>
         </figure>
       </div>
       <div class="card">
@@ -269,14 +268,17 @@
       <div class="card">
         <div class="ic">READ</div><h3>Books and PDFs</h3>
         <p>A library with import from ZIP and RAR, continue-where-you-left-off, highlights and notes
-        with export, reading themes, and read-aloud. PDFs get margin cropping, a two-column mode,
-        zoom, bookmarks and a remembered position.</p>
+        with export, reading themes, and read-aloud. PDFs offer a reflowable Book view for text-based
+        documents plus an Original page view for fixed layouts, with crop, zoom, bookmarks and a
+        remembered position.</p>
       </div>
       <div class="card">
         <div class="ic">LOCK</div><h3>Private files</h3>
         <p>A private section behind the device PIN or biometrics, which locks again when you leave the
-        app. A private PDF opens with screenshots blocked. In the release checks a private PDF moved
-        back out came back byte-for-byte identical.</p>
+        app. A private PDF opens with screenshots blocked. Private files use ML-KEM-768 post-quantum key
+        encapsulation to establish per-file key material and AES-256-GCM for authenticated encryption;
+        Android Keystore protects the private key. This is offline file protection, not a claim of
+        quantum-secure communications.</p>
       </div>
       <div class="card">
         <div class="ic">DB</div><h3>SQLite row recovery, on-device</h3>
@@ -287,7 +289,7 @@
         <figure class="evidence-shot mw-320">
           <img src="assets/mobile-sqlite-recovery.png" width="320" height="640"
             alt="SQLite recovery result screen showing recovered rows, a freshness verdict, and structural row-identity findings for deleted rows" loading="lazy" decoding="async" />
-          <figcaption>Captured from Archiver Pro 1.8.0; the same recovery ships in Mobile 2.10.0.</figcaption>
+          <figcaption>Legacy Pro 1.8.0 result screen; SQLite row recovery is carried forward in Mobile 2.19.0.</figcaption>
         </figure>
       </div>
     </div>
@@ -296,30 +298,24 @@
 
 <section>
   <div class="wrap">
-    <h2>Screens from the 2.10.0 release checks</h2>
-    <p class="sub">Captured on an Android emulator while the 2.10.0 release was being tested, with the
-      interface set to Russian. Folder and file names are test fixtures. These are real screens, not
-      mockups.</p>
+    <h2>Screens from Mobile 2.19.0</h2>
+    <p class="sub">Captured from the release candidate on an Android 15 emulator. The book and file names
+      are synthetic demo content; these are app screens, not mockups.</p>
     <div class="grid g2">
       <figure class="evidence-shot mw-320">
-        <img src="assets/mobile-2.10-selection.png" width="443" height="960"
-          alt="Archiver Mobile file list with two files selected and the selection bar showing the count and total size" loading="lazy" decoding="async" />
-        <figcaption>Selection: two files chosen; the bar shows the count and size, with actions one tap away.</figcaption>
+        <img src="assets/mobile-2.19-library.png" width="1080" height="2340"
+          alt="VERAQIS Archiver Mobile 2.19 library with a continue-reading card, PDF and text book entries, and the bottom navigation" loading="lazy" decoding="async" />
+        <figcaption>Library: resume reading or open a book from the standard library.</figcaption>
       </figure>
       <figure class="evidence-shot mw-320">
-        <img src="assets/mobile-2.10-name-conflict.png" width="443" height="960"
-          alt="Name conflict dialog offering skip, replace or keep both copies, with an apply-to-all option and a cancel action" loading="lazy" decoding="async" />
-        <figcaption>Name conflict: skip, replace or keep both, optionally for every match.</figcaption>
+        <img src="assets/mobile-2.19-reader-text.png" width="1080" height="2340"
+          alt="Text book open in the VERAQIS reader with reflowed page text, title and page navigation" loading="lazy" decoding="async" />
+        <figcaption>Text reading: font size changes reflow the page while keeping reading controls in reach.</figcaption>
       </figure>
       <figure class="evidence-shot mw-320">
-        <img src="assets/mobile-2.10-copy-destination.png" width="443" height="960"
-          alt="Copy destination picker showing the target path, parent, favourites and new-folder buttons, other storage, and a Copy here button" loading="lazy" decoding="async" />
-        <figcaption>Destination picker: the button names the operation it will run.</figcaption>
-      </figure>
-      <figure class="evidence-shot mw-320">
-        <img src="assets/mobile-2.10-reader-library.png" width="443" height="960"
-          alt="Reader library listing TXT and PDF books with reading progress and buttons to open a book or import one from an archive" loading="lazy" decoding="async" />
-        <figcaption>Reader library: books opened directly or imported from an archive, with progress kept.</figcaption>
+        <img src="assets/mobile-2.19-reader-pdf.png" width="1080" height="2340"
+          alt="PDF in Original view with document page rendered, Original and Book view controls, zoom controls and page navigation" loading="lazy" decoding="async" />
+        <figcaption>PDF: switch between the source page layout and the text-focused Book view.</figcaption>
       </figure>
     </div>
   </div>
@@ -351,9 +347,7 @@
         instead of continuing unsafely.</li>
     </ul>
     <div class="callout warn">
-      <strong>Tested on emulators, not on your phone.</strong> 2.10.0 was checked on Android 8, 14 and
-      15 emulators, with ARM64 run through translation on Android 14. Physical phones, manufacturer
-      skins and third-party cloud storage providers were not tested.
+      <strong>Tested in an emulator, not on your phone.</strong> Mobile 2.19.0 was checked on Android 15 (API 35), x86_64, with networking disabled. Physical phones, manufacturer skins and third-party cloud storage providers were not tested.
     </div>
   </div>
 </section>
@@ -361,21 +355,19 @@
 <section>
   <div class="wrap">
     <h2>Languages</h2>
-    <p class="sub">The archive and safety screens ship in 14 languages: complete in seven, core
-      strings only in the other seven. The file manager and reader screens added in 2.x are in
-      English and Russian.</p>
+    <p class="sub">All 14 app languages include the same 1,540 translation keys, including 613
+      file-manager, privacy and reader interface strings. Key parity, blank values, placeholders and
+      line breaks were checked in the packaged APK.</p>
     <div class="chips">
-      <span class="chip">English</span>
-      <span class="chip">Русский</span>
-      <span class="chip">Español</span>
-      <span class="chip">中文</span>
-      <span class="chip">हिन्दी</span>
-      <span class="chip">العربية <span class="x">RTL</span></span>
-      <span class="chip">Português</span>
+      <span class="chip">English</span><span class="chip">Русский</span>
+      <span class="chip">Español</span><span class="chip">中文</span><span class="chip">हिन्दी</span>
+      <span class="chip">العربية <span class="x">RTL</span></span><span class="chip">Português</span>
+      <span class="chip">Deutsch</span><span class="chip">Français</span><span class="chip">日本語</span>
+      <span class="chip">한국어</span><span class="chip">Türkçe</span><span class="chip">Tiếng Việt</span>
+      <span class="chip">Bahasa Indonesia</span>
     </div>
-    <p class="note mt-16">Core strings only: Deutsch, Français, 日本語, 한국어, Türkçe, Tiếng Việt,
-      Bahasa Indonesia. Translations are reviewed for key parity and placeholder safety;
-      native-speaker polish is ongoing during beta.</p>
+    <p class="note mt-16">Translations are machine-assisted and manually reviewed for completeness,
+      terminology, placeholders and display issues. Native-speaker editorial review remains ongoing.</p>
   </div>
 </section>
 
@@ -424,26 +416,23 @@
 
 <section class="band">
   <div class="wrap">
-    <h2>How 2.10.0 was checked</h2>
-    <p class="sub">From the release report for this exact APK. Full figures are in the
-      <a href="/testing.html#android-release">test record</a>.</p>
+    <h2>How 2.19.0 was checked</h2>
+    <p class="sub">Release checks for this APK ran in an isolated Android 15 (API 35) emulator with
+      network connectivity disabled. The <a href="/testing.html#android-release">test record</a> lists
+      the exact coverage and limits.</p>
     <div class="grid g3">
-      <div class="card"><h3 class="fs-17">764 instrumented checks, 0 failures</h3><p>238 functional
-        checks on each of Android 8.0, 14 and 15, plus 50 layout checks — including a 320 dp screen
-        at 150% font size with animations off.</p></div>
-      <div class="card"><h3 class="fs-17">71 UI check groups</h3><p>Real taps through 19 scenarios and
-        Android's own document provider. A cancelled recursive move kept all 400 source files and
-        left no partial folder or temporary files behind.</p></div>
-      <div class="card"><h3 class="fs-17">Reproducible package</h3><p>A rebuild from the build kit
-        matched the tested APK in all 205 ZIP entries, byte for byte. APK signature schemes v2/v3 and
-        16 KiB alignment were verified.</p></div>
+      <div class="card"><h3 class="fs-17">258 instrumented checks, 0 failures</h3><p>APK tests passed
+        on the dedicated Android 15 emulator.</p></div>
+      <div class="card"><h3 class="fs-17">11 UI suites passed</h3><p>File operations, library and reader,
+        private-file protection, audit history, restore and redesigned screens were exercised.</p></div>
+      <div class="card"><h3 class="fs-17">Reader gestures passed</h3><p>Four checks covered text selection,
+        copy, page-edge turning and landscape reflow with bookmark preservation.</p></div>
     </div>
-    <p class="note mt-16">Out-of-space, corrupted-write and failed-delete cases were produced by
-      injecting those failures through a test storage adapter, not by filling a real disk. The APK
-      contains native libraries for arm64-v8a and x86_64 (the VERAQIS engine, RAR and e-book
-      support); the licences of bundled third-party components ship inside the app.</p>
+    <p class="note mt-16">These are emulator results, not physical-device certification. The APK
+      includes third-party licenses and notices. It remains a beta build and is signed with the
+      published local beta certificate.</p>
     <div class="cta">
-      <a class="btn primary" href="downloads/VERAQIS-Archiver-Mobile-Android-2.10.0.apk" download>Download signed APK →</a>
+      <a class="btn primary" href="downloads/VERAQIS-Archiver-Mobile-Android-2.19.0.apk" download>Download beta APK →</a>
       <a class="btn ghost" href="/studio/new/">Recover in your browser</a>
     </div>
   </div>
@@ -497,7 +486,7 @@
       </div>
     </div>
     <hr>
-    <p class="note">© 2026 VERAQIS · <span class="mono">Site v0.2.1 · App v2.10.0</span></p>
+    <p class="note">© 2026 VERAQIS · <span class="mono">Site v0.2.1 · App v2.19.0</span></p>
   </div>
 </footer>
 
