@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <title>Download VERAQIS — signed Android APK + checksum</title>
-<meta name="description" content="Download the signed VERAQIS Archiver Mobile 2.10.0 APK for Android with its SHA-256, or run verified ZIP recovery in your browser with VERAQIS Studio." />
+<meta name="description" content="Download the signed VERAQIS Archiver Mobile 2.19.0 APK for Android with its SHA-256, or run verified ZIP recovery in your browser with VERAQIS Studio." />
 <link rel="canonical" href="https://veraqis.tech/download.html" />
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 <link rel="stylesheet" href="assets/veraqis.css" />
@@ -64,7 +64,7 @@
         "width": 1200,
         "height": 630
       },
-      "dateModified": "2026-11-21",
+      "dateModified": "2026-12-05",
       "inLanguage": "en"
     },
     {
@@ -98,10 +98,10 @@
             "name": "VERAQIS Archiver Mobile",
             "applicationCategory": "UtilitiesApplication",
             "operatingSystem": "Android 8.0 or later",
-            "softwareVersion": "2.10.0",
+            "softwareVersion": "2.19.0",
             "isAccessibleForFree": true,
-            "downloadUrl": "https://veraqis.tech/downloads/VERAQIS-Archiver-Mobile-Android-2.10.0.apk",
-            "description": "Offline Android file manager, archiver and reader, signed with the VERAQIS Archiver Mobile certificate. This is the only publicly downloadable VERAQIS artifact."
+            "downloadUrl": "https://veraqis.tech/downloads/VERAQIS-Archiver-Mobile-Android-2.19.0.apk",
+            "description": "Offline Android file manager, archiver and reader. The current beta APK is signed with its local build certificate. This is the only publicly downloadable VERAQIS artifact."
           }
         }
       ]
@@ -115,7 +115,7 @@
           "name": "What can be downloaded today?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "One file: the signed VERAQIS Archiver Mobile 2.10.0 APK for Android. Verified ZIP recovery does not need a download at all — VERAQIS Studio runs in the browser."
+            "text": "One file: the signed VERAQIS Archiver Mobile 2.19.0 APK for Android. Verified ZIP recovery does not need a download at all — VERAQIS Studio runs in the browser."
           }
         },
         {
@@ -123,7 +123,7 @@
           "name": "Are these production-signed releases?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The Android APK is signed (APK signature schemes v2 and v3) with the VERAQIS Archiver Mobile certificate, whose SHA-256 is published on this page. It is a different certificate from the release key that signed Archiver Pro 1.8.0."
+            "text": "The Android APK is signed (APK signature schemes v2 and v3) with the VERAQIS Archiver Mobile certificate, whose SHA-256 is published on this page. It is signed with the local beta build key, not the unavailable original Archiver Pro 1.8.0 release key."
           }
         },
         {
@@ -202,13 +202,13 @@
     <p class="sub">One public download: the signed VERAQIS Archiver Mobile for Android. Everything else runs
       in your browser, where there is nothing to install and nothing to sign.</p>
     <div class="card">
-      <p class="mb-10"><span class="status status--available">Available — signed APK</span></p>
+      <p class="mb-10"><span class="status status--available">Available — beta-signed APK</span></p>
       <h3 class="mb-6">VERAQIS Archiver Mobile <span class="mut fw-400">· Android APK</span></h3>
       <p>A file manager, archiver and reader in one offline app: archives are scanned before you open
         them, copies are verified with SHA-256, and books and PDFs open in the built-in reader.
-        Android 8.0+ · version <span class="mono">2.10.0</span> · 31 MB · offline · no telemetry.</p>
+        Android 8.0+ · version <span class="mono">2.19.0</span> · 59.6 MiB · offline · no telemetry.</p>
       <div class="cta cta-start">
-        <a class="btn primary" href="downloads/VERAQIS-Archiver-Mobile-Android-2.10.0.apk" download>Download signed Android APK (.apk)</a>
+        <a class="btn primary" href="downloads/VERAQIS-Archiver-Mobile-Android-2.19.0.apk" download>Download beta-signed Android APK (.apk)</a>
         <a class="btn ghost" href="downloads/SHA256SUMS.txt" download>Checksums (SHA-256)</a>
       </div>
     </div>
@@ -246,20 +246,20 @@
     <h2>Verify the Android download</h2>
     <p class="sub">Check the APK against its published SHA-256 before you install it.</p>
     <pre><span class="p">sha256sum</span> -c SHA256SUMS.txt
-<span class="p">CertUtil</span> -hashfile VERAQIS-Archiver-Mobile-Android-2.10.0.apk SHA256
-<span class="p">apksigner</span> verify --print-certs VERAQIS-Archiver-Mobile-Android-2.10.0.apk
+<span class="p">CertUtil</span> -hashfile VERAQIS-Archiver-Mobile-Android-2.19.0.apk SHA256
+<span class="p">apksigner</span> verify --print-certs VERAQIS-Archiver-Mobile-Android-2.19.0.apk
 </pre>
-    <p class="note">The signed APK is paired with a SHA-256 checksum in
+    <p class="note">The beta-signed APK is paired with a SHA-256 checksum in
       <a href="downloads/SHA256SUMS.txt">SHA256SUMS.txt</a>. A checksum proves file integrity; it is not
       a publisher signature. The APK is additionally signed (schemes v2 and v3) with the VERAQIS
       Archiver Mobile certificate, subject <code>CN=VERAQIS Archiver Mobile Local Build</code>, certificate
       SHA-256 <code class="mono">fd8106cbcd6529754a228f4acd4b4e4746331fc91e5c47439af1e518c7236cbe</code>.
-      That is a different certificate from the release key that signed Archiver Pro 1.8.0.</p>
+      This APK uses the local beta build key, not the unavailable original Archiver Pro 1.8.0 release key.</p>
     <table class="mt-12">
       <tbody>
-        <tr><th scope="row">File</th><td><code>VERAQIS-Archiver-Mobile-Android-2.10.0.apk</code> · 31,370,187 bytes</td></tr>
-        <tr><th scope="row">SHA-256</th><td><code class="mono">beafeb1a130383f2619bf1e7e004ba24f076925a44c24b0b0fdd4708aead4587</code></td></tr>
-        <tr><th scope="row">Version</th><td>2.10.0 (versionCode 25) · package <code>tech.veraqis.archiver.mobile</code></td></tr>
+        <tr><th scope="row">File</th><td><code>VERAQIS-Archiver-Mobile-Android-2.19.0.apk</code> · 62,533,479 bytes</td></tr>
+        <tr><th scope="row">SHA-256</th><td><code class="mono">f0cbb97275dbbd511cc65740f3212b5a8586bb990a3720d494b72e23777460cc</code></td></tr>
+        <tr><th scope="row">Version</th><td>2.19.0 (versionCode 35) · package <code>tech.veraqis.archiver.mobile</code></td></tr>
       </tbody>
     </table>
   </div>
@@ -282,15 +282,14 @@
     <div class="faq">
       <div class="qa">
         <h3>What can be downloaded today?</h3>
-        <p>The current public-beta download set contains only the signed VERAQIS Archiver Mobile
-          2.10.0 APK. Verified ZIP recovery runs in VERAQIS Studio, in your browser, with nothing to
+        <p>The current public-beta download set contains only the beta-signed VERAQIS Archiver Mobile
+          2.19.0 APK. Verified ZIP recovery runs in VERAQIS Studio, in your browser, with nothing to
           install.</p>
       </div>
       <div class="qa">
         <h3>Are these production-signed releases?</h3>
         <p>The Android APK is signed (schemes v2 and v3) with the VERAQIS Archiver Mobile certificate,
-          whose SHA-256 is published above. It is a different certificate from the release key that
-          signed Archiver Pro 1.8.0. No desktop artifact is offered.</p>
+          whose SHA-256 is published above. It is signed with the local beta build key, not the unavailable original Archiver Pro 1.8.0 release key, and cannot update Pro. No desktop artifact is offered.</p>
       </div>
       <div class="qa">
         <h3>Is there a desktop or CLI download?</h3>

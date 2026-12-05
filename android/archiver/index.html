@@ -64,7 +64,7 @@
         "width": 1200,
         "height": 630
       },
-      "dateModified": "2026-11-23",
+      "dateModified": "2026-12-05",
       "inLanguage": "en"
     },
     {
@@ -134,10 +134,10 @@
       with SHA-256 before it is committed.</p>
     <p class="note mt-14">Android 8.0+ · offline · no telemetry · no network permission</p>
     <div class="cta mt-22">
-      <a class="btn primary" href="/downloads/VERAQIS-Archiver-Mobile-Android-2.10.0.apk" download>Download signed APK</a>
+      <a class="btn primary" href="/downloads/VERAQIS-Archiver-Mobile-Android-2.19.0.apk" download>Download beta-signed APK</a>
       <a class="btn ghost" href="/downloads/SHA256SUMS.txt" download>Verify SHA-256</a>
     </div>
-    <p class="note mt-14">Version 2.10.0 · signed with the VERAQIS Archiver Mobile certificate
+    <p class="note mt-14">Version 2.19.0 · signed with the local beta build certificate
       (<a href="/download.html">details</a>) · no account or network permission required.</p>
   </div>
 </div>
@@ -145,10 +145,9 @@
 <section class="band">
   <div class="wrap">
     <div class="callout">
-      <strong>One Android download.</strong> Archiver Mobile 2.10.0 replaced Archiver Pro 1.8.0 on
-      2026-11-21. It is a separate app with its own package name and signing certificate, so it
-      installs next to Pro instead of updating it. See <a href="/mobile.html">the full Android product
-      page</a> for screenshots of the current build.
+      <strong>Latest beta build: Mobile 2.19.0.</strong> It installs alongside Archiver Pro 1.8.0
+      and cannot update that app because the original Pro signing key is unavailable. See
+      <a href="/mobile.html">the full Android product page</a> for current screenshots and test scope.
     </div>
   </div>
 </section>
@@ -168,7 +167,8 @@
         picker. A copy is read back and its SHA-256 checked before it is committed, a move checks the
         source before deleting it, and name conflicts are yours to decide.</li>
       <li><strong>Reader and private files.</strong> Books and PDFs open in a built-in reader with
-        notes and bookmarks; a private section stays behind the device PIN or biometrics.</li>
+        notes and bookmarks; a private section stays behind the device PIN or biometrics and uses
+        ML-KEM-768 key encapsulation with AES-256-GCM file encryption.</li>
       <li><strong>SQLite row recovery, on-device.</strong> Recovers rows from a damaged SQLite
         database in an isolated process, states whether the current state is provably fresh, and can
         bound or prove a deleted row's original row ID from the database's own structure — never
@@ -190,7 +190,7 @@
       <li class="no"><strong>Deep archive repair is not on mobile.</strong> For a damaged ZIP the app
         recovers only the entries whose CRC-32 still matches, or recovers from a backup copy you
         select. For more, start at <a href="/recovery.html">verified ZIP recovery</a>.</li>
-      <li class="no"><strong>Tested on emulators only.</strong> Android 8, 14 and 15 emulators; no
+      <li class="no"><strong>Tested on an emulator only.</strong> Android 15 API 35; no
         physical phones, manufacturer skins or third-party cloud providers.</li>
       <li>Passwords, when supplied, are handled as transient character data and are not written to
         models or logs.</li>
@@ -203,7 +203,7 @@
     <h2>Privacy and permissions</h2>
     <p class="sub">What the app can reach on your device, stated plainly.</p>
     <ul class="checks mw-760">
-      <li>No <code>INTERNET</code> permission is declared in the 2.10.0 manifest, so the app cannot
+      <li>No <code>INTERNET</code> permission is declared in the 2.19.0 manifest, so the app cannot
         send anything anywhere.</li>
       <li>No account, no sign-in, no analytics, no advertising identifier.</li>
       <li>To work as a file manager the app requests Android's all-files access. Folders on other
@@ -278,7 +278,7 @@
       </div>
     </div>
     <hr>
-    <p class="note">© 2026 VERAQIS · <span class="mono">Site v0.2.1 · App v2.10.0</span></p>
+    <p class="note">© 2026 VERAQIS · <span class="mono">Site v0.2.1 · App v2.19.0</span></p>
   </div>
 </footer>
 
