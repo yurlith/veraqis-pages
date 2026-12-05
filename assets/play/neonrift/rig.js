@@ -27,6 +27,9 @@ function fetchHero(id) {
   return files.get(id);
 }
 export function preloadHeroes(ids = IDS) { return Promise.all(ids.map(fetchHero)); }
+// HUD portraits rendered from the Blender heroes (only while those are in use)
+const PORTRAITS = { vera: '/assets/play/neonrift/heroes/vera_face.jpg' };
+export function rigPortrait(id) { return off ? null : PORTRAITS[id] || null; }
 // the Blender heroes are opt-in for now (?heroes=new): the game ships with the hand-built ones until the
 // final character models are in
 let off = true;

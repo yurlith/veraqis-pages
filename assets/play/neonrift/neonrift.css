@@ -322,6 +322,14 @@
 .nr-tb--gun{display:none;right:110px;bottom:96px;width:54px;height:54px;font-size:8px;background:radial-gradient(circle at 35% 30%,#fff3c4,#b45309 70%);border-color:#facc15;box-shadow:0 0 16px rgba(250,204,21,.45)}
 .nr-tb--gun .nr-tb-ic{font-size:18px}
 .nr-touch--guns .nr-tb--gun{display:flex}
+/* Vera's moves: ROLL above ACTION, GUARD above it; the gun button moves up over SWITCH to make room */
+.nr-tb--roll,.nr-tb--guard{display:none;font-size:8px;letter-spacing:.6px}
+.nr-tb--roll{right:108px;bottom:92px;width:58px;height:58px;background:radial-gradient(circle at 35% 30%,#e9d5ff,#7e22ce 70%);border-color:#d8b4fe;box-shadow:0 0 16px rgba(216,180,254,.45)}
+.nr-tb--guard{right:116px;bottom:158px;width:52px;height:52px;background:radial-gradient(circle at 35% 30%,#dbeafe,#1d4ed8 70%);border-color:#93c5fd;box-shadow:0 0 16px rgba(147,197,253,.45)}
+.nr-tb--roll .nr-tb-ic,.nr-tb--guard .nr-tb-ic{font-size:18px}
+.nr-touch--moves .nr-tb--roll,.nr-touch--moves .nr-tb--guard{display:flex}
+.nr-touch--moves .nr-tb--gun{right:40px;bottom:176px}
+.nr-touch--moves.nr-touch--solo .nr-tb--gun{right:20px;bottom:110px}
 /* wind gauge */
 .nr-wind{position:absolute;left:14px;top:64px;display:none;align-items:center;gap:2px;font:700 12px var(--mono);color:#cfe9ff;background:rgba(10,8,26,.6);border:1px solid rgba(160,200,255,.35);border-radius:999px;padding:3px 9px;pointer-events:none}
 .nr-wind.on{display:flex}

@@ -17,7 +17,7 @@ import { createPickups, POWER, WEAPONS } from './pickups.js';
 import { buildDecor } from './decor.js';
 import { createDebris, fxSettingsButtons } from './debris.js';
 import { makeGun } from './guns.js';
-import { makeRigHero } from './rig.js';
+import { makeRigHero, rigPortrait } from './rig.js';
 import { createFalls } from './falls.js';
 import { prepLevel, heroStats, createLiving, withEconomy } from './living.js';
 
@@ -327,6 +327,17 @@ function faceCanvas(id, size) {
   cv.width = Math.round(size * dpr); cv.height = Math.round(size * dpr);
   const c = cv.getContext('2d');
   if (c) { c.scale(dpr, dpr); drawFace(c, id, size); }
+  // the motion-captured hero's own face, once its picture has loaded (the drawn one stays until then)
+  const url = c && rigPortrait(id);
+  if (url) {
+    const img = new Image();
+    img.onload = () => {
+      c.clearRect(0, 0, size, size);
+      c.save(); c.beginPath(); c.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2); c.clip();
+      c.drawImage(img, 0, 0, size, size); c.restore();
+    };
+    img.src = url;
+  }
   return cv;
 }
 
@@ -1002,7 +1013,10 @@ function play(api) {
   const actBtn = h('button', { class: 'nr-tb nr-tb--act', type: 'button', 'aria-label': L('Ability', 'Умение') }, actIc, actTxt);
   const swBtn = h('button', { class: 'nr-tb nr-tb--switch', type: 'button', 'aria-label': L('Switch hero', 'Сменить героя') }, h('span', { class: 'nr-tb-ic' }, '⇄'), h('span', { class: 'nr-tb-t' }, lbl({ en: 'SWITCH', ru: 'СМЕНА' })));
   const gunBtn = h('button', { class: 'nr-tb nr-tb--gun', type: 'button', 'aria-label': L('Next gun', 'Следующее оружие') }, h('span', { class: 'nr-tb-ic' }, '⟳'), h('span', { class: 'nr-tb-t' }, lbl({ en: 'GUN', ru: 'ОРУЖИЕ' })));
-  const touchEl = h('div', { class: 'nr-touch' + (heroes.length === 1 ? ' nr-touch--solo' : '') }, stickZone, h('div', { class: 'nr-btns' }, swBtn, gunBtn, actBtn, jumpBtn));
+  // Vera's moves on touch (shown only while a hero with the moves is active): roll / slide, and guard while held
+  const rollBtn = h('button', { class: 'nr-tb nr-tb--roll', type: 'button', 'aria-label': L('Roll, or slide at a run', 'Кувырок, на бегу — скольжение') }, h('span', { class: 'nr-tb-ic' }, '↻'), h('span', { class: 'nr-tb-t' }, lbl({ en: 'ROLL', ru: 'КУВЫРОК' })));
+  const guardBtn = h('button', { class: 'nr-tb nr-tb--guard', type: 'button', 'aria-label': L('Guard (hold)', 'Блок (удерживать)') }, h('span', { class: 'nr-tb-ic' }, '🛡'), h('span', { class: 'nr-tb-t' }, lbl({ en: 'GUARD', ru: 'БЛОК' })));
+  const touchEl = h('div', { class: 'nr-touch' + (heroes.length === 1 ? ' nr-touch--solo' : '') }, stickZone, h('div', { class: 'nr-btns' }, swBtn, gunBtn, guardBtn, rollBtn, actBtn, jumpBtn));
   const tips = h('p', { class: 'nr-tips' });
   function paintTips() {
     tips.textContent = '';
@@ -1063,7 +1077,7 @@ function play(api) {
     keys.clear(); jumpTouch = false; restStick(); touches.clear(); pinch = 0; mouse = null;
     press.jump = press.action = press.dash = press.kick = false;
     press2.jump = press2.action = press2.dash = false;
-    jumpBtn.classList.remove('on'); actBtn.classList.remove('on'); actTouch = false;
+    jumpBtn.classList.remove('on'); actBtn.classList.remove('on'); actTouch = false; guardTouch = false;
   }
   function onDown(e) {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
@@ -1174,6 +1188,7 @@ function play(api) {
   };
   holdBtn(jumpBtn, () => { press.jump = true; jumpTouch = true; }, () => { jumpTouch = false; });
   let actTouch = false;
+  let guardTouch = false;
   // with a blaster the button fires (and keeps firing while held) — for Pix too, whose button normally dashes
   holdBtn(actBtn, () => {
     const hh = heroes[active];
@@ -1181,6 +1196,8 @@ function play(api) {
   }, () => { actTouch = false; });
   holdBtn(swBtn, () => cycle(1));
   holdBtn(gunBtn, () => { switchGun(heroes[active], 1); paintHint(); });
+  holdBtn(rollBtn, () => { press.dash = true; });
+  holdBtn(guardBtn, () => { guardTouch = true; }, () => { guardTouch = false; });
   stickZone.addEventListener('contextmenu', (e) => e.preventDefault());
   // the first touch on the stage switches the touch controls on (a touchscreen laptop, say)
   const onAnyPointer = (e) => { if (e.pointerType === 'touch' && !touchUI) { touchUI = true; fit(); } };
@@ -1352,7 +1369,7 @@ function play(api) {
     inp.actionHeld = keys.has('KeyE') || actTouch || pad.act;
     inp.dashPressed = press.dash;
     inp.kickPressed = press.kick;
-    inp.guardHeld = keys.has('KeyG');
+    inp.guardHeld = keys.has('KeyG') || guardTouch;
     inp.camYaw = ((keys.has('KeyZ') ? 1 : 0) - (keys.has('KeyX') ? 1 : 0)) * CAM.keyYaw - pad.cx * CAM.padYaw;
     inp.camPitch = pad.cy * CAM.padPitch;
     return inp;
@@ -2444,6 +2461,7 @@ function play(api) {
     const list = Object.keys(POWER).filter((k) => !POWER[k].weapon && hh.pw[k] > 0);
     const key = list.map((k) => k + Math.ceil(hh.pw[k])).join('|') + '#' + guns.map((k) => k + (hh.bag[k] || 0)).join('|') + '@' + (weaponOf(hh) || '');
     touchEl.classList.toggle('nr-touch--guns', guns.length > 1);
+    touchEl.classList.toggle('nr-touch--moves', movesOf(hh));
     if (key === shownPowers) return;
     shownPowers = key;
     powersEl.textContent = '';
