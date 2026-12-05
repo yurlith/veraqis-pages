@@ -52,6 +52,57 @@ export function totalStars(game) {
 function getPref(k, d) { const p = readAll()._prefs || {}; return k in p ? p[k] : d; }
 function setPref(k, v) { const all = readAll(); all._prefs = { ...(all._prefs || {}), [k]: v }; writeAll(all); }
 
+// ---------- shell texts ----------
+// English by default. A game can translate the shell with cfg.ui = { key: string | (...args) => string } (any key
+// it leaves out stays English) and its own level texts with cfg.tr (e.g. { en, ru } objects → one string).
+const UI = {
+  vera: 'Vera: ',
+  starsOf: (n, max) => `${n} of ${max} stars`,
+  soundOn: 'Sound on', soundOff: 'Sound off', sound: 'Sound', soundTitle: 'Sound on/off (M)',
+  full: 'Full screen', fullOff: 'Exit full screen',
+  levels: 'Levels ', levelsTitle: 'Back to levels (Esc)',
+  choose: 'Choose a level',
+  levelAria: (n, name, open, stars) => `Level ${n}: ${name}${open ? '' : ' (locked)'}${stars != null ? `, ${stars} stars` : ''}`,
+  levelTag: (n) => `LEVEL ${String(n).padStart(2, '0')}`,
+  locked: '🔒 clear the level before',
+  best: (s) => `best ${s}`,
+  noScore: 'no score yet',
+  endless: 'ENDLESS', endlessLabel: 'Endless',
+  unlockAfter: (n) => `🔒 unlocks after level ${n}`,
+  unlockAll: (n) => `🔒 unlocks after all ${n} levels`,
+  level: (n) => `Level ${n}`,
+  isNew: (tag) => `NEW · ${tag}`,
+  start: '▶ Start ',
+  allLevels: 'All levels',
+  briefSay: (label, name) => `${label}: ${name}. Press Enter to start.`,
+  next: 'Next level ▶ ',
+  unlocked: (name) => `${name} unlocked ▶`,
+  again: '↻ Play again', retry: '↻ Try again',
+  lineEndless: 'Nice run! Your best score stays in this browser.',
+  lineLost: 'That one got past us. Read the note below, then let’s try again.',
+  line3: 'Perfect — proof first, every time.',
+  line2: 'Cleared! One more star to earn on this one.',
+  line1: 'Cleared! Two more stars are waiting here.',
+  runOver: 'Run over', cleared: 'Level cleared', failed: 'Level failed',
+  newBest: 'NEW BEST',
+  upFrom: (n) => `Up from ${n} ★`,
+  whatThisWas: 'What this was: ',
+  resultSay: (title, score, stars) => `${title}. Score ${score}.${stars != null ? ` ${stars} stars.` : ''}`,
+  int: (n) => fmtInt(n),
+};
+function ui(k, ...a) {
+  const o = activeGame && activeGame.cfg && activeGame.cfg.ui;
+  const v = o && o[k] != null ? o[k] : UI[k];
+  return typeof v === 'function' ? v(...a) : v;
+}
+// a level text in the game's language: cfg.tr if the game has one, else plain strings or the English of { en }
+function txt(v) {
+  if (typeof Node !== 'undefined' && v instanceof Node) return v;
+  const f = activeGame && activeGame.cfg && activeGame.cfg.tr;
+  if (f) return f(v);
+  return v && typeof v === 'object' && !(v instanceof Node) && !Array.isArray(v) ? v.en : v;
+}
+
 // ---------- tiny DOM helper (never sets a style attribute) ----------
 export function h(tag, props, ...kids) {
   const el = document.createElement(tag);
@@ -73,10 +124,10 @@ export function h(tag, props, ...kids) {
 // Vera, the guide of every game, with a speech bubble.
 export function veraSays(text, mood = 'ok') {
   return h('div', { class: 'vera-says' + (mood === 'sad' ? ' vera-says--sad' : '') }, veraPortrait(72, mood),
-    h('p', { class: 'vera-bubble' }, h('b', null, 'Vera: '), text));
+    h('p', { class: 'vera-bubble' }, h('b', null, ui('vera')), text));
 }
 export function starsEl(n, max = 3, big = false) {
-  const s = h('span', { class: 'stars' + (big ? ' stars--big' : ''), role: 'img', 'aria-label': `${n} of ${max} stars` });
+  const s = h('span', { class: 'stars' + (big ? ' stars--big' : ''), role: 'img', 'aria-label': ui('starsOf', n, max) });
   for (let i = 0; i < max; i++) s.append(h('span', { class: 'star' + (i < n ? ' on' : ''), 'aria-hidden': 'true' }, '★'));
   return s;
 }
@@ -136,7 +187,7 @@ export function loop(step) {
   return () => { alive = false; cancelAnimationFrame(id); };
 }
 export function toast(host, text, kind = 'info', ms = 2400) {
-  const t = h('div', { class: `toast toast--${kind}` }, text);
+  const t = h('div', { class: `toast toast--${kind}` }, txt(text));
   host.append(t);
   while (host.children.length > 2) host.firstChild.remove();
   const out = setTimeout(() => t.classList.add('out'), Math.max(200, ms - 260));
@@ -353,7 +404,7 @@ export function hud(host, items, onQuit) {
     bar.append(h('div', { class: 'hud-quit' },
       fullToggle(),
       soundToggle(),
-      h('button', { class: 'g-btn g-btn--ghost', type: 'button', onclick: onQuit, title: 'Back to levels (Esc)' }, 'Levels ', h('span', { class: 'g-key' }, 'Esc'))));
+      h('button', { class: 'g-btn g-btn--ghost g-levels', type: 'button', onclick: onQuit, title: ui('levelsTitle') }, h('span', { class: 'g-levels-t' }, ui('levels')), h('span', { class: 'g-key' }, 'Esc'))));
   }
   host.append(bar);
   return {
@@ -370,12 +421,13 @@ export function hud(host, items, onQuit) {
 }
 export function paintSound(b) {
   b.textContent = '';
-  b.append(h('span', { class: 'g-sound-ic', 'aria-hidden': 'true' }, sfx.muted ? '🔇' : '🔊'), h('span', { class: 'g-sound-txt' }, sfx.muted ? 'Sound off' : 'Sound on'));
+  b.append(h('span', { class: 'g-sound-ic', 'aria-hidden': 'true' }, sfx.muted ? '🔇' : '🔊'), h('span', { class: 'g-sound-txt' }, sfx.muted ? ui('soundOff') : ui('soundOn')));
   b.setAttribute('aria-pressed', String(!sfx.muted));
-  b.setAttribute('aria-label', 'Sound');
+  b.setAttribute('aria-label', ui('sound'));
+  b.title = ui('soundTitle');
 }
 export function soundToggle() {
-  const b = h('button', { class: 'g-btn g-btn--ghost g-sound', type: 'button', title: 'Sound on/off (M)' });
+  const b = h('button', { class: 'g-btn g-btn--ghost g-sound', type: 'button', title: ui('soundTitle') });
   b.addEventListener('click', () => { sfx.setMuted(!sfx.muted); paintSound(b); if (!sfx.muted) sfx.click(); });
   paintSound(b);
   return b;
@@ -404,10 +456,22 @@ export const touchFirst = () => {
 export function paintFull(b) {
   const on = !!(activeGame && activeGame.immersive);
   b.textContent = '';
-  b.append(svgIcon(on ? FS_OFF : FS_ON), h('span', { class: 'g-full-txt' }, on ? 'Exit full screen' : 'Full screen'));
+  const t = on ? ui('fullOff') : ui('full');
+  b.append(svgIcon(on ? FS_OFF : FS_ON), h('span', { class: 'g-full-txt' }, t));
   b.setAttribute('aria-pressed', String(on));
-  b.setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen');
-  b.title = `${on ? 'Exit full screen' : 'Full screen'} (F)`;
+  b.setAttribute('aria-label', t);
+  b.title = `${t} (F)`;
+}
+// repaint the shell's own buttons inside `host` after a game changed its language
+export function relabelShell(host) {
+  if (!host) return;
+  host.querySelectorAll('.g-sound').forEach((b) => paintSound(b));
+  host.querySelectorAll('.g-full').forEach((b) => paintFull(b));
+  host.querySelectorAll('.g-levels').forEach((b) => {
+    b.title = ui('levelsTitle');
+    const t = b.querySelector('.g-levels-t');
+    if (t) t.textContent = ui('levels');
+  });
 }
 export function fullToggle() {
   const b = h('button', { class: 'g-btn g-btn--ghost g-full', type: 'button' });
@@ -491,7 +555,7 @@ export class Game {
 
   say(text) {
     this.live.textContent = '';
-    window.setTimeout(() => { this.live.textContent = text; }, 40);
+    window.setTimeout(() => { this.live.textContent = txt(text); }, 40);
   }
 
   reset(mode) {
@@ -521,8 +585,8 @@ export class Game {
     const max = this.cfg.levels.length * 3;
     const got = totalStars(this.cfg.id);
     this.view.append(h('div', { class: 'lv-head' },
-      h('div', null, h('p', { class: 'g-kicker' }, this.cfg.title), h('h2', null, 'Choose a level')),
-      h('div', { class: 'lv-head-r' }, h('span', { class: 'g-muted lv-total' }, '★ ', h('b', null, String(got)), ` / ${max}`), fullToggle(), soundToggle())));
+      h('div', null, h('p', { class: 'g-kicker' }, txt(this.cfg.title)), h('h2', null, ui('choose'))),
+      h('div', { class: 'lv-head-r' }, h('span', { class: 'g-muted lv-total' }, '★ ', h('b', null, String(got)), ` / ${max}`), this.cfg.menuExtra ? this.cfg.menuExtra() : null, fullToggle(), soundToggle())));
     const grid = h('div', { class: 'lv-grid' });
     let firstOpen = null;
     this.cfg.levels.forEach((lv, i) => {
@@ -530,17 +594,17 @@ export class Game {
       const rec = p.levels[i + 1];
       const btn = h('button', {
         class: 'lv' + (rec && rec.stars === 3 ? ' lv--perfect' : ''), type: 'button', disabled: !open,
-        'aria-label': `Level ${i + 1}: ${lv.name}${open ? '' : ' (locked)'}${rec ? `, ${rec.stars} stars` : ''}`,
+        'aria-label': ui('levelAria', i + 1, txt(lv.name), open, rec ? rec.stars : null),
         onclick: () => { sfx.click(); this.brief(i); },
       },
-      h('span', { class: 'lv-num' }, `LEVEL ${String(i + 1).padStart(2, '0')}`),
-      h('span', { class: 'lv-name' }, lv.name),
-      h('span', { class: 'lv-blurb' }, lv.blurb),
+      h('span', { class: 'lv-num' }, ui('levelTag', i + 1)),
+      h('span', { class: 'lv-name' }, txt(lv.name)),
+      h('span', { class: 'lv-blurb' }, txt(lv.blurb)),
       h('span', { class: 'lv-foot' },
-        open ? starsEl(rec ? rec.stars : 0) : h('span', { class: 'lv-lock' }, '🔒 clear the level before'),
-        rec && rec.best ? h('span', { class: 'lv-best' }, `best ${fmtInt(rec.best)}`) : null));
+        open ? starsEl(rec ? rec.stars : 0) : h('span', { class: 'lv-lock' }, ui('locked')),
+        rec && rec.best ? h('span', { class: 'lv-best' }, ui('best', ui('int', rec.best))) : null));
       if (open && !rec && !firstOpen) firstOpen = btn;
-      if (lv.chapter) grid.append(h('h3', { class: 'lv-chapter' }, lv.chapter));
+      if (lv.chapter) grid.append(h('h3', { class: 'lv-chapter' }, txt(lv.chapter)));
       grid.append(btn);
     });
     if (this.cfg.endless) {
@@ -549,46 +613,48 @@ export class Game {
         class: 'lv lv--endless', type: 'button', disabled: !open,
         onclick: () => { sfx.click(); this.brief('endless'); },
       },
-      h('span', { class: 'lv-num' }, this.cfg.endless.tag || 'ENDLESS'),
-      h('span', { class: 'lv-name' }, this.cfg.endless.name),
-      h('span', { class: 'lv-blurb' }, this.cfg.endless.blurb),
+      h('span', { class: 'lv-num' }, txt(this.cfg.endless.tag) || ui('endless')),
+      h('span', { class: 'lv-name' }, txt(this.cfg.endless.name)),
+      h('span', { class: 'lv-blurb' }, txt(this.cfg.endless.blurb)),
       h('span', { class: 'lv-foot' },
-        open ? h('span', { class: 'lv-best' }, p.endless ? `best ${fmtInt(p.endless)}` : 'no score yet') : h('span', { class: 'lv-lock' }, Number.isFinite(this.cfg.endless.unlockAfter) && this.cfg.endless.unlockAfter < this.cfg.levels.length ? `🔒 unlocks after level ${this.cfg.endless.unlockAfter}` : `🔒 unlocks after all ${this.cfg.levels.length} levels`))));
+        open ? h('span', { class: 'lv-best' }, p.endless ? ui('best', ui('int', p.endless)) : ui('noScore')) : h('span', { class: 'lv-lock' }, Number.isFinite(this.cfg.endless.unlockAfter) && this.cfg.endless.unlockAfter < this.cfg.levels.length ? ui('unlockAfter', this.cfg.endless.unlockAfter) : ui('unlockAll', this.cfg.levels.length)))));
     }
     this.view.append(grid);
-    if (this.cfg.howto) this.view.append(h('p', { class: 'g-dim lv-howto' }, this.cfg.howto));
+    if (this.cfg.howto) this.view.append(h('p', { class: 'g-dim lv-howto' }, txt(this.cfg.howto)));
     (firstOpen || grid.querySelector('.lv:not([disabled])'))?.focus({ preventScroll: true });
   }
 
   levelOf(i) { return i === 'endless' ? this.cfg.endless : this.cfg.levels[i]; }
-  labelOf(i) { return i === 'endless' ? (this.cfg.endless.tag || 'Endless') : `Level ${i + 1}`; }
+  labelOf(i) { return i === 'endless' ? (txt(this.cfg.endless.tag) || ui('endlessLabel')) : ui('level', i + 1); }
 
   brief(i) {
     this.reset('brief');
+    this.cur = i;
     const lv = this.levelOf(i);
     const list = h('ul', { class: 'brief' });
     for (const [tag, text, isNew] of lv.brief || []) {
-      list.append(h('li', null, h('span', { class: 'tag' + (isNew ? ' tag--new' : '') }, isNew ? `NEW · ${tag}` : tag), h('span', null, text)));
+      list.append(h('li', null, h('span', { class: 'tag' + (isNew ? ' tag--new' : '') }, isNew ? ui('isNew', txt(tag)) : txt(tag)), h('span', null, txt(text))));
     }
     const start = h('button', { class: 'g-btn g-btn--primary g-btn--big g-btn--glow', type: 'button', onclick: () => {
       sfx.power();
       if (this.cfg.immersive && touchFirst() && !this.immersive) this.toggleFull(true);
       this.run(i);
-    } }, '▶ Start ', h('span', { class: 'g-key' }, 'Enter'));
+    } }, ui('start'), h('span', { class: 'g-key' }, 'Enter'));
     this.view.append(h('div', { class: 'brief-wrap' },
-      h('p', { class: 'g-kicker' }, `${this.labelOf(i)} · ${lv.name}`),
-      h('h2', null, lv.title || lv.name),
-      lv.say ? veraSays(lv.say) : null,
-      lv.intro ? h('p', null, lv.intro) : null,
+      h('p', { class: 'g-kicker' }, `${this.labelOf(i)} · ${txt(lv.name)}`),
+      h('h2', null, txt(lv.title || lv.name)),
+      lv.say ? veraSays(txt(lv.say)) : null,
+      lv.intro ? h('p', null, txt(lv.intro)) : null,
       list,
-      this.cfg.controls ? h('p', { class: 'g-dim' }, this.cfg.controls) : null,
-      h('div', { class: 'g-actions' }, start, h('button', { class: 'g-btn g-btn--ghost', type: 'button', onclick: () => this.menu() }, 'All levels'))));
+      this.cfg.controls ? h('p', { class: 'g-dim' }, txt(this.cfg.controls)) : null,
+      h('div', { class: 'g-actions' }, start, h('button', { class: 'g-btn g-btn--ghost', type: 'button', onclick: () => this.menu() }, ui('allLevels')))));
     start.focus({ preventScroll: true });
-    this.say(`${this.labelOf(i)}: ${lv.name}. Press Enter to start.`);
+    this.say(ui('briefSay', this.labelOf(i), txt(lv.name)));
   }
 
   run(i) {
     this.reset('play');
+    this.cur = i;
     const lv = this.levelOf(i);
     const area = h('div', { class: 'play-area' });
     this.view.append(area);
@@ -647,43 +713,45 @@ export class Game {
     for (const [k, v] of r.stats || []) stats.append(h('div', null, h('dt', null, k), h('dd', null, v)));
     const nextOpen = !endless && r.won && i + 1 < this.cfg.levels.length;
     const buttons = [];
-    if (nextOpen) buttons.push(h('button', { class: 'g-btn g-btn--primary g-btn--big g-btn--glow', type: 'button', onclick: () => { sfx.click(); this.brief(i + 1); } }, 'Next level ▶ ', h('span', { class: 'g-key' }, 'Enter')));
-    else if (!endless && r.won && this.cfg.endless && this.endlessUnlocked()) buttons.push(h('button', { class: 'g-btn g-btn--primary g-btn--big g-btn--glow', type: 'button', onclick: () => this.brief('endless') }, `${this.cfg.endless.name} unlocked ▶`));
-    buttons.push(h('button', { class: 'g-btn' + (buttons.length ? '' : ' g-btn--primary g-btn--big'), type: 'button', onclick: () => { sfx.click(); this.run(i); } }, r.won || endless ? '↻ Play again' : '↻ Try again'));
-    buttons.push(h('button', { class: 'g-btn g-btn--ghost', type: 'button', onclick: () => this.menu() }, 'All levels'));
+    if (nextOpen) buttons.push(h('button', { class: 'g-btn g-btn--primary g-btn--big g-btn--glow', type: 'button', onclick: () => { sfx.click(); this.brief(i + 1); } }, ui('next'), h('span', { class: 'g-key' }, 'Enter')));
+    else if (!endless && r.won && this.cfg.endless && this.endlessUnlocked()) buttons.push(h('button', { class: 'g-btn g-btn--primary g-btn--big g-btn--glow', type: 'button', onclick: () => this.brief('endless') }, ui('unlocked', txt(this.cfg.endless.name))));
+    buttons.push(h('button', { class: 'g-btn' + (buttons.length ? '' : ' g-btn--primary g-btn--big'), type: 'button', onclick: () => { sfx.click(); this.run(i); } }, r.won || endless ? ui('again') : ui('retry')));
+    buttons.push(h('button', { class: 'g-btn g-btn--ghost', type: 'button', onclick: () => this.menu() }, ui('allLevels')));
     const lesson = r.lesson || lv.lesson;
-    const line = r.say || (endless ? 'Nice run! Your best score stays in this browser.'
-      : !r.won ? 'That one got past us. Read the note below, then let’s try again.'
-        : r.stars === 3 ? 'Perfect — proof first, every time.'
-          : r.stars === 2 ? 'Cleared! One more star to earn on this one.' : 'Cleared! Two more stars are waiting here.');
+    const line = r.say || (endless ? ui('lineEndless')
+      : !r.won ? ui('lineLost')
+        : r.stars === 3 ? ui('line3')
+          : r.stars === 2 ? ui('line2') : ui('line1'));
     const score = h('div', { class: 'score' }, '0');
+    const title = r.title || (endless ? ui('runOver') : r.won ? ui('cleared') : ui('failed'));
     this.view.append(h('div', { class: 'result' + (r.won || endless ? ' result--won' : ' result--lost') },
-      h('p', { class: 'g-kicker' }, `${this.labelOf(i)} · ${lv.name}`),
-      h('h2', null, r.title || (endless ? 'Run over' : r.won ? 'Level cleared' : 'Level failed')),
+      h('p', { class: 'g-kicker' }, `${this.labelOf(i)} · ${txt(lv.name)}`),
+      h('h2', null, title),
       !endless ? starsEl(r.won ? r.stars : 0, 3, true) : null,
       veraSays(line, r.won || endless ? 'happy' : 'sad'),
       score,
-      newBest ? h('span', { class: 'best' }, 'NEW BEST') : null,
-      r.won && !endless && r.stars > prevStars && prevStars > 0 ? h('p', { class: 'g-dim' }, `Up from ${prevStars} ★`) : null,
+      newBest ? h('span', { class: 'best' }, ui('newBest')) : null,
+      r.won && !endless && r.stars > prevStars && prevStars > 0 ? h('p', { class: 'g-dim' }, ui('upFrom', prevStars)) : null,
       stats,
-      lesson ? h('div', { class: 'lesson' }, h('strong', null, 'What this was: '), ...(Array.isArray(lesson) ? lesson : [lesson]),
-        lv.learn ? [' ', h('a', { href: lv.learn.href }, lv.learn.text + ' →')] : null) : null,
+      lesson ? h('div', { class: 'lesson' }, h('strong', null, ui('whatThisWas')), ...(Array.isArray(lesson) ? lesson.map(txt) : [txt(lesson)]),
+        lv.learn ? [' ', h('a', { href: lv.learn.href }, txt(lv.learn.text) + ' →')] : null) : null,
       h('div', { class: 'g-actions' }, ...buttons)));
     // count the score up
     const target = r.score || 0;
-    if (reducedMotion() || target === 0) score.textContent = fmtInt(target);
+    const num = (n) => ui('int', n);
+    if (reducedMotion() || target === 0) score.textContent = num(target);
     else {
       let shown = 0;
       const stop = loop((dt) => {
         shown = Math.min(target, shown + Math.max(1, target * dt * 1.6));
-        score.textContent = fmtInt(shown);
-        if (shown >= target) { score.textContent = fmtInt(target); return false; }
+        score.textContent = num(shown);
+        if (shown >= target) { score.textContent = num(target); return false; }
         return true;
       });
       this.cleanup = stop;
     }
     if (r.won && !endless) for (let s = 0; s < r.stars; s++) window.setTimeout(() => sfx.tone(784 + s * 196, 0.12, 'triangle', 0.06), 200 + s * 180);
     buttons[0].focus({ preventScroll: true });
-    this.say(`${r.title || (r.won ? 'Level cleared' : 'Level failed')}. Score ${fmtInt(target)}.${r.won && !endless ? ` ${r.stars} stars.` : ''}`);
+    this.say(ui('resultSay', title, num(target), r.won && !endless ? r.stars : null));
   }
 }

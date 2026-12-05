@@ -6,6 +6,8 @@
 // climb Vera 1.35 · Pix 2.3 (double jump) · Brick 0.75 · step 0.35; flat gaps Vera 3.4 · Pix 4.5 (7 with double jump)
 // · Brick 1.7; tunnels 1.1 m high (Pix only); crates 1.4 m (Brick pushes them).
 
+import { mapText, tr, plural } from './i18n.js';
+
 // ---------- geometry helpers ----------
 const q = (v) => Math.round(v * 1000) / 1000;
 
@@ -110,6 +112,9 @@ const deg = Math.PI / 180;
 
 // Controls as the briefs name them (keyboard first; touch and gamepad show the same actions on screen).
 const KEY = { jump: 'Space', act: 'E', dash: 'Shift', swap: 'Tab' };
+const KEY_RU = { jump: 'Пробел', act: 'E', dash: 'Shift', swap: 'Tab' };
+// player-visible texts are { en, ru } (see i18n.js); a coin count in Russian needs its word form
+const COINS = { en: ['coin', 'coins'], ru: ['монету', 'монеты', 'монет'] };
 
 // =====================================================================================================
 // 1 · ROOFTOP RUN (neon) — Vera alone: run, jump, glide, zap a node, dodge a sentry.
@@ -155,16 +160,16 @@ function rooftopRun() {
     ...ring(0, 112, 7.6, 7, -62 * deg, 41 * deg, (x, z, a, i) => pad(x, z, 3.4, 3.4, 2 + i, 'neon', 0.6)),
   ];
   return {
-    name: 'Rooftop Run',
-    blurb: 'Run, jump, glide, zap',
-    title: 'Rooftop Run',
-    say: 'Hi, I’m Vera! Our portal waits on the tallest tower past these rooftops — pink ring, can’t miss it. Let’s go roof-hopping.',
+    name: { en: 'Rooftop Run', ru: 'Бег по крышам' },
+    blurb: { en: 'Run, jump, glide, zap', ru: 'Бег, прыжок, полёт, разряд' },
+    title: { en: 'Rooftop Run', ru: 'Бег по крышам' },
+    say: { en: 'Hi, I’m Vera! Our portal waits on the tallest tower past these rooftops — pink ring, can’t miss it. Let’s go roof-hopping.', ru: 'Привет, я Вера! Наш портал ждёт на самой высокой башне за этими крышами — розовое кольцо, не промахнёшься. Поскакали по крышам!' },
     brief: [
-      ['MOVE', 'WASD or the left stick runs. Drag the mouse (or the right stick) to look around.', true],
-      ['JUMP', `${KEY.jump} jumps — hold it for full height. Keep holding while I fall and I glide a long way.`, true],
-      ['ZAP', `${KEY.act} fires my zap beam: it wakes energy nodes and stuns sentries for 5 seconds.`, true],
+      [{ en: 'MOVE', ru: 'ДВИЖЕНИЕ' }, { en: 'WASD or the left stick runs. Drag the mouse (or the right stick) to look around.', ru: 'WASD или левый стик — бег. Тяни мышью (или правым стиком), чтобы осмотреться.' }, true],
+      [{ en: 'JUMP', ru: 'ПРЫЖОК' }, { en: `${KEY.jump} jumps — hold it for full height. Keep holding while I fall and I glide a long way.`, ru: `${KEY_RU.jump} — прыжок, держи для полной высоты. Если держать, пока я падаю, я планирую очень далеко.` }, true],
+      [{ en: 'ZAP', ru: 'РАЗРЯД' }, { en: `${KEY.act} fires my zap beam: it wakes energy nodes and stuns sentries for 5 seconds.`, ru: `${KEY_RU.act} — мой разряд: он будит энергоузлы и оглушает часовых на 5 секунд.` }, true],
     ],
-    lesson: 'a crash course in being a robot. A glide is just a fall you get to steer — jump first, then hold.',
+    lesson: { en: 'a crash course in being a robot. A glide is just a fall you get to steer — jump first, then hold.', ru: 'ускоренный курс для робота. Планирование — это просто падение, которым можно рулить: сначала прыжок, потом держи кнопку.' },
     def: {
       theme: 'neon',
       heroes: ['vera'],
@@ -192,20 +197,20 @@ function rooftopRun() {
         checkpoint(0, 1, 86.5, 'c3'),
         { type: 'node', id: 'n1', p: [7, 2.5, 76] },
         { type: 'portal', p: [0, 9, 112] },
-        sign(2.5, 0, 1, 'Rooftop Run → tallest tower, pink ring'),
-        sign(-3, 3, 42.6, 'Mind the gap. Glide it.'),
+        sign(2.5, 0, 1, { en: 'Rooftop Run → tallest tower, pink ring', ru: 'Бег по крышам → самая высокая башня, розовое кольцо' }),
+        sign(-3, 3, 42.6, { en: 'Mind the gap. Glide it.', ru: 'Осторожно, пропасть. Планируй!' }),
       ],
       enemies: [
         { type: 'sentry', p: [-6, 3.6, 92], path: [[-6, 3.6, 92], [6, 3.6, 92], [6, 3.6, 99], [-6, 3.6, 99]], speed: 2, fov: 70, range: 11 },
       ],
       tips: [
-        tip(0, 0, -1, 3, 'Run with WASD or the left stick. The camera follows — drag to look around.'),
-        tip(-4.25, 0, 1, 2.5, `Hop up with ${KEY.jump}. Shards are worth a star if you find them all.`),
-        tip(0, 0, 11, 2.5, `Jump the gap — run and press ${KEY.jump} at the edge.`),
-        tip(0, 3, 42, 3, `Too far to jump. Jump, then hold ${KEY.jump} to glide down to the next roof.`),
-        tip(0, 0, 67.5, 4, `That hover-pad is asleep. Aim at the node on the pylon and press ${KEY.act} to zap it.`),
-        tip(0, 1, 87.5, 3, 'A sentry! Stay out of its light cone — or zap it to stun it for 5 seconds.'),
-        tip(5, 1, 103, 3, 'Climb the pads around the tower. The portal is on top.'),
+        tip(0, 0, -1, 3, { en: 'Run with WASD or the left stick. The camera follows — drag to look around.', ru: 'Бегай на WASD или левым стиком. Камера следует за тобой — тяни, чтобы осмотреться.' }),
+        tip(-4.25, 0, 1, 2.5, { en: `Hop up with ${KEY.jump}. Shards are worth a star if you find them all.`, ru: `Запрыгивай: ${KEY_RU.jump}. Соберёшь все осколки — получишь звезду.` }),
+        tip(0, 0, 11, 2.5, { en: `Jump the gap — run and press ${KEY.jump} at the edge.`, ru: `Перепрыгни пропасть — разбегись и нажми ${KEY_RU.jump} у края.` }),
+        tip(0, 3, 42, 3, { en: `Too far to jump. Jump, then hold ${KEY.jump} to glide down to the next roof.`, ru: `Слишком далеко для прыжка. Прыгни и держи ${KEY_RU.jump}, чтобы спланировать на следующую крышу.` }),
+        tip(0, 0, 67.5, 4, { en: `That hover-pad is asleep. Aim at the node on the pylon and press ${KEY.act} to zap it.`, ru: `Эта платформа спит. Наведись на узел на опоре и нажми ${KEY_RU.act}, чтобы ударить разрядом.` }),
+        tip(0, 1, 87.5, 3, { en: 'A sentry! Stay out of its light cone — or zap it to stun it for 5 seconds.', ru: 'Часовой! Не попадай в его луч — или оглуши его разрядом на 5 секунд.' }),
+        tip(5, 1, 103, 3, { en: 'Climb the pads around the tower. The portal is on top.', ru: 'Забирайся по площадкам вокруг башни. Портал на самом верху.' }),
       ],
     },
     solve: [
@@ -258,17 +263,17 @@ function foxInTheWires() {
     span(-9, 76, -8.6, 80, 6, 9.5, 'glow:#a855f7'),
   ];
   return {
-    name: 'Fox in the Wires',
-    blurb: 'Pix joins: vents and double jumps',
-    title: 'Fox in the Wires',
-    say: 'This is Pix! She’s small, quick, and fits through vents I can’t. I zap, she squeezes — together we’re unstoppable.',
+    name: { en: 'Fox in the Wires', ru: 'Лиса в проводах' },
+    blurb: { en: 'Pix joins: vents and double jumps', ru: 'Пикс в деле: лазы и двойной прыжок' },
+    title: { en: 'Fox in the Wires', ru: 'Лиса в проводах' },
+    say: { en: 'This is Pix! She’s small, quick, and fits through vents I can’t. I zap, she squeezes — together we’re unstoppable.', ru: 'Это Пикс! Она маленькая, быстрая и пролезает в лазы, куда мне не протиснуться. Я бью разрядом, она пролезает — вместе нас не остановить.' },
     brief: [
-      ['SWITCH', `${KEY.swap}, 1·2 or a tap on a portrait switches heroes. The other one waits right where you left her.`, true],
-      ['PIX', `Pix double-jumps (${KEY.jump} again in the air) and fits through low vents.`, true],
-      ['DASH', `${KEY.dash} makes Pix dash 4 m — once per jump, even in mid-air. ${KEY.act} makes her sniff out shards.`, true],
-      ['PORTAL', 'The portal only opens when the whole team stands in it.', true],
+      [{ en: 'SWITCH', ru: 'СМЕНА' }, { en: `${KEY.swap}, 1·2 or a tap on a portrait switches heroes. The other one waits right where you left her.`, ru: `${KEY_RU.swap}, 1·2 или касание портрета — смена героя. Вторая героиня ждёт там же, где осталась.` }, true],
+      [{ en: 'PIX', ru: 'ПИКС' }, { en: `Pix double-jumps (${KEY.jump} again in the air) and fits through low vents.`, ru: `Пикс умеет двойной прыжок (${KEY_RU.jump} ещё раз в воздухе) и пролезает в низкие лазы.` }, true],
+      [{ en: 'DASH', ru: 'РЫВОК' }, { en: `${KEY.dash} makes Pix dash 4 m — once per jump, even in mid-air. ${KEY.act} makes her sniff out shards.`, ru: `${KEY_RU.dash} — рывок Пикс на 4 м, один раз за прыжок, даже в воздухе. ${KEY_RU.act} — она вынюхивает осколки.` }, true],
+      [{ en: 'PORTAL', ru: 'ПОРТАЛ' }, { en: 'The portal only opens when the whole team stands in it.', ru: 'Портал откроется, только когда в нём встанет вся команда.' }, true],
     ],
-    lesson: 'a two-hero relay. Every gate here was opened by the other hero — park one where she’ll be needed, then play the other.',
+    lesson: { en: 'a two-hero relay. Every gate here was opened by the other hero — park one where she’ll be needed, then play the other.', ru: 'эстафета на двоих. Каждые ворота здесь открывала другая героиня: оставь одну там, где она понадобится, и играй второй.' },
     def: {
       theme: 'neon',
       heroes: ['vera', 'pix'],
@@ -306,19 +311,19 @@ function foxInTheWires() {
         { type: 'door', p: [0, 6.25, 70.3], s: [4, 3.5, 0.6], when: 'sw4', tag: 'gate' },
         { type: 'switch', id: 'sw4', p: [2.75, 6.6, 73], mode: 'timed', time: 7 },
         { type: 'portal', p: [0, 5.5, 80.5] },
-        sign(-3.5, 0, 10.5, 'WIREWORKS · authorised foxes only'),
-        sign(4, 4.5, 68.8, 'Gate switch inside. Timed!'),
+        sign(-3.5, 0, 10.5, { en: 'WIREWORKS · authorised foxes only', ru: 'ПРОВОДНОЙ ЦЕХ · только для лис' }),
+        sign(4, 4.5, 68.8, { en: 'Gate switch inside. Timed!', ru: 'Внутри переключатель ворот. С таймером!' }),
       ],
       enemies: [],
       tips: [
-        tip(0, 0, -3, 3, `The door switch is on the far side. Press ${KEY.swap} to switch to Pix — she fits through the vent.`),
-        tip(5.2, 0, 10, 2.5, 'Only Pix fits through low vents.'),
-        tip(3.5, 0, 19.6, 2.5, 'Touch a switch to flip it.'),
-        tip(0, 0, 24.5, 3, `Too high for me. Pix double-jumps: ${KEY.jump}, then ${KEY.jump} again in the air.`),
-        tip(-8, 4.5, 44, 2.5, `Pix: jump, double-jump, then ${KEY.dash} to dash over to that pad.`),
-        tip(1, 4.5, 46.5, 3.5, 'The hover-pad needs power. I can zap the node on the pylon.'),
-        tip(0, 4.5, 67.5, 3.5, 'Zap the node on the junction box: it opens Pix’s flap. Then park me here at the gate.'),
-        tip(2.75, 4.5, 75.5, 2.5, 'That switch holds the gate open for 7 seconds. Is Vera waiting at it?'),
+        tip(0, 0, -3, 3, { en: `The door switch is on the far side. Press ${KEY.swap} to switch to Pix — she fits through the vent.`, ru: `Переключатель двери на той стороне. Нажми ${KEY_RU.swap}, чтобы играть за Пикс, — она пролезет в лаз.` }),
+        tip(5.2, 0, 10, 2.5, { en: 'Only Pix fits through low vents.', ru: 'В низкие лазы пролезает только Пикс.' }),
+        tip(3.5, 0, 19.6, 2.5, { en: 'Touch a switch to flip it.', ru: 'Коснись переключателя, чтобы щёлкнуть им.' }),
+        tip(0, 0, 24.5, 3, { en: `Too high for me. Pix double-jumps: ${KEY.jump}, then ${KEY.jump} again in the air.`, ru: `Слишком высоко для меня. Пикс делает двойной прыжок: ${KEY_RU.jump}, потом ещё раз ${KEY_RU.jump} в воздухе.` }),
+        tip(-8, 4.5, 44, 2.5, { en: `Pix: jump, double-jump, then ${KEY.dash} to dash over to that pad.`, ru: `Пикс: прыжок, двойной прыжок, потом ${KEY_RU.dash} — рывком на ту площадку.` }),
+        tip(1, 4.5, 46.5, 3.5, { en: 'The hover-pad needs power. I can zap the node on the pylon.', ru: 'Парящей платформе нужна энергия. Я могу ударить разрядом по узлу на опоре.' }),
+        tip(0, 4.5, 67.5, 3.5, { en: 'Zap the node on the junction box: it opens Pix’s flap. Then park me here at the gate.', ru: 'Ударь разрядом по узлу на щитке — он откроет заслонку для Пикс. Потом оставь меня здесь, у ворот.' }),
+        tip(2.75, 4.5, 75.5, 2.5, { en: 'That switch holds the gate open for 7 seconds. Is Vera waiting at it?', ru: 'Этот переключатель открывает ворота на 7 секунд. Вера уже ждёт у них?' }),
       ],
     },
     solve: [
@@ -385,17 +390,17 @@ function heavyLifting() {
     span(-9.5, 61, -7, 64, -1.4, 0.8, 'crystal'),                              // crystal ledge (Pix)
   ];
   return {
-    name: 'Heavy Lifting',
-    blurb: 'Brick: plates, crates and cracks',
-    title: 'Heavy Lifting',
-    say: 'Meet Brick — a gentle golem with a heavy heart. Literally: he weighs a ton. Let’s put that to work.',
+    name: { en: 'Heavy Lifting', ru: 'Тяжёлая работа' },
+    blurb: { en: 'Brick: plates, crates and cracks', ru: 'Брик: плиты, ящики, трещины' },
+    title: { en: 'Heavy Lifting', ru: 'Тяжёлая работа' },
+    say: { en: 'Meet Brick — a gentle golem with a heavy heart. Literally: he weighs a ton. Let’s put that to work.', ru: 'Знакомьтесь: Брик — добрый голем с тяжёлым сердцем. В буквальном смысле: он весит целую тонну. Пустим это в дело.' },
     brief: [
-      ['BRICK', 'Brick is heavy: he holds down big plates and shoves crates. He can’t jump high — the team helps him up.', true],
-      ['POUND', `${KEY.act}: Brick hops and slams the ground — cracked floors and walls within 2 m shatter.`, true],
-      ['LASERS', 'Lasers sting Vera and Pix. Brick walks right through them.', true],
-      ['CRATES', 'Walk Brick into a crate to push it. Crates hold plates down and make handy steps.', true],
+      [{ en: 'BRICK', ru: 'БРИК' }, { en: 'Brick is heavy: he holds down big plates and shoves crates. He can’t jump high — the team helps him up.', ru: 'Брик тяжёлый: он удерживает большие плиты и толкает ящики. Высоко прыгать он не умеет — команда помогает ему забраться.' }, true],
+      [{ en: 'POUND', ru: 'УДАР' }, { en: `${KEY.act}: Brick hops and slams the ground — cracked floors and walls within 2 m shatter.`, ru: `${KEY_RU.act}: Брик подпрыгивает и бьёт о землю — треснувшие полы и стены в радиусе 2 м разлетаются.` }, true],
+      [{ en: 'LASERS', ru: 'ЛАЗЕРЫ' }, { en: 'Lasers sting Vera and Pix. Brick walks right through them.', ru: 'Лазеры жалят Веру и Пикс. Брик проходит сквозь них.' }, true],
+      [{ en: 'CRATES', ru: 'ЯЩИКИ' }, { en: 'Walk Brick into a crate to push it. Crates hold plates down and make handy steps.', ru: 'Чтобы толкнуть ящик, просто иди на него Бриком. Ящики прижимают плиты и служат удобными ступеньками.' }, true],
     ],
-    lesson: 'a crash course in weight. Brick barely jumps — he makes the world come to him: plates, crates, cracks and lasers.',
+    lesson: { en: 'a crash course in weight. Brick barely jumps — he makes the world come to him: plates, crates, cracks and lasers.', ru: 'ускоренный курс тяжести. Брик почти не прыгает — зато мир подстраивается под него: плиты, ящики, трещины и лазеры.' },
     def: {
       theme: 'crystal',
       heroes: ['vera', 'pix', 'brick'],
@@ -435,19 +440,19 @@ function heavyLifting() {
         { type: 'crate', p: [-5, -3.3, 51.8], s: [1.4, 1.4, 1.4], tag: 'box2' },
         { type: 'node', id: 'n4', p: [3.5, -1.4, 68.6] },
         { type: 'portal', p: [-3, -1.4, 64.5] },
-        sign(2, 0, 7.5, 'HEAVY PLATE · golems only'),
-        sign(3.5, -4, 46.5, 'Laser gate · plate beyond'),
+        sign(2, 0, 7.5, { en: 'HEAVY PLATE · golems only', ru: 'ТЯЖЁЛАЯ ПЛИТА · только для големов' }),
+        sign(3.5, -4, 46.5, { en: 'Laser gate · plate beyond', ru: 'Лазерные ворота · плита за ними' }),
       ],
       enemies: [],
       tips: [
-        tip(5, 0, 6, 2.2, 'Too light! This plate needs Brick — switch to him.'),
-        tip(2, 0, 8.5, 3, 'Brick can’t hold the plate and walk through. Push the crate onto it instead!'),
-        tip(5, 0, -4.6, 1.8, 'Walk Brick into the crate to push it.'),
-        tip(0, 0, 31.5, 3.5, `Hollow floor. Brick: press ${KEY.act} to ground-pound it.`),
-        tip(12.5, 0, 19.5, 2.5, 'This wall looks cracked…'),
-        tip(0, -4, 46, 3, 'Lasers! Brick barely feels them. Walk him through to the plate.'),
-        tip(-5, -4, 57.5, 3, 'Too high for me. Brick, shove that crate against the cliff — I’ll climb it.'),
-        tip(0, -1.4, 63, 3, 'A node behind the crystals runs the lift. Zap it for Brick!'),
+        tip(5, 0, 6, 2.2, { en: 'Too light! This plate needs Brick — switch to him.', ru: 'Слишком легко! Этой плите нужен Брик — переключись на него.' }),
+        tip(2, 0, 8.5, 3, { en: 'Brick can’t hold the plate and walk through. Push the crate onto it instead!', ru: 'Брик не может одновременно держать плиту и пройти дальше. Лучше задвинь на неё ящик!' }),
+        tip(5, 0, -4.6, 1.8, { en: 'Walk Brick into the crate to push it.', ru: 'Иди Бриком на ящик, чтобы его толкнуть.' }),
+        tip(0, 0, 31.5, 3.5, { en: `Hollow floor. Brick: press ${KEY.act} to ground-pound it.`, ru: `Под полом пустота. Брик: нажми ${KEY_RU.act}, чтобы ударить о землю.` }),
+        tip(12.5, 0, 19.5, 2.5, { en: 'This wall looks cracked…', ru: 'По этой стене идут трещины…' }),
+        tip(0, -4, 46, 3, { en: 'Lasers! Brick barely feels them. Walk him through to the plate.', ru: 'Лазеры! Брик их почти не чувствует. Проведи его к плите.' }),
+        tip(-5, -4, 57.5, 3, { en: 'Too high for me. Brick, shove that crate against the cliff — I’ll climb it.', ru: 'Слишком высоко для меня. Брик, придвинь ящик к скале — я по нему заберусь.' }),
+        tip(0, -1.4, 63, 3, { en: 'A node behind the crystals runs the lift. Zap it for Brick!', ru: 'Узел за кристаллами запускает подъёмник. Ударь по нему разрядом — для Брика!' }),
       ],
     },
     solve: [
@@ -511,16 +516,16 @@ function echoChamber() {
     span(-4.2, 35.8, 4.2, 44.2, -0.1, 0.02, 'glow:#7dd3fc'),                    // glowing vault floor
   ];
   return {
-    name: 'Echo Chamber',
-    blurb: 'Three locks, three heroes',
-    title: 'Echo Chamber',
-    say: 'An echo chamber: whatever one of us does, the room answers. Brick holds, Pix runs, I zap — and we all get in.',
+    name: { en: 'Echo Chamber', ru: 'Зал эха' },
+    blurb: { en: 'Three locks, three heroes', ru: 'Три замка, три героя' },
+    title: { en: 'Echo Chamber', ru: 'Зал эха' },
+    say: { en: 'An echo chamber: whatever one of us does, the room answers. Brick holds, Pix runs, I zap — and we all get in.', ru: 'Зал эха: что бы ни сделал один из нас, комната отвечает. Брик держит, Пикс бегает, я бью разрядом — и проходим все вместе.' },
     brief: [
-      ['CRAWLERS', 'Crawlers chase whoever is closest. Pix stomps them, Brick pounds them, a zap stuns them.', true],
-      ['RELAY', 'Three locks, three heroes. Park each hero where they’ll be needed before you switch.', true],
-      ['SNIFF', `${KEY.act} as Pix: she sniffs out the nearest shard.`, false],
+      [{ en: 'CRAWLERS', ru: 'ПОЛЗУНЫ' }, { en: 'Crawlers chase whoever is closest. Pix stomps them, Brick pounds them, a zap stuns them.', ru: 'Ползуны гонятся за тем, кто ближе. Пикс прыгает на них, Брик бьёт о землю, разряд их оглушает.' }, true],
+      [{ en: 'RELAY', ru: 'ЭСТАФЕТА' }, { en: 'Three locks, three heroes. Park each hero where they’ll be needed before you switch.', ru: 'Три замка, три героя. Прежде чем переключаться, оставь каждого там, где он понадобится.' }, true],
+      [{ en: 'SNIFF', ru: 'НЮХ' }, { en: `${KEY.act} as Pix: she sniffs out the nearest shard.`, ru: `${KEY_RU.act} за Пикс: она чует ближайший осколок.` }, false],
     ],
-    lesson: 'a three-way relay. Each lock wanted a different hero, and each hero opened the way for the next.',
+    lesson: { en: 'a three-way relay. Each lock wanted a different hero, and each hero opened the way for the next.', ru: 'эстафета на троих. Каждому замку нужен был свой герой, и каждый открывал путь следующему.' },
     def: {
       theme: 'crystal',
       heroes: ['vera', 'pix', 'brick'],
@@ -552,7 +557,7 @@ function echoChamber() {
         { type: 'door', p: [0, 1.6, 35.4], s: [3, 3.2, 0.8], when: 'n', tag: 'vault' },
         { type: 'cracked', p: [-22.5, 1.3, 25.5], s: [1, 2.6, 3], tag: 'crackwall' },
         { type: 'portal', p: [-1.5, 0, 40] },
-        sign(2.5, 0, 15, 'THE ECHO · three keys inside'),
+        sign(2.5, 0, 15, { en: 'THE ECHO · three keys inside', ru: 'ЗАЛ ЭХА · внутри три ключа' }),
       ],
       enemies: [
         { type: 'crawler', p: [15, 0, 30], range: 9 },
@@ -560,12 +565,12 @@ function echoChamber() {
         { type: 'crawler', p: [7, 0, 49], range: 8 },
       ],
       tips: [
-        tip(0, 0, 18.5, 3, 'Crawlers! Jump on them as Pix, pound them as Brick — or stun them with a zap.'),
-        tip(-6.5, 0, 24, 2.5, 'Brick holds this door open. Bring the others through while he stands here.'),
-        tip(-9.4, 0, 43, 2.5, 'A vent: Pix only. The switch in there opens the west door — for 8 seconds.'),
-        tip(-15, 0, 38, 3, 'Brick, wait here. When Pix flips the switch, this door opens for a few seconds.'),
-        tip(9, 0, 42.5, 3, 'A crate under the ledge would make a fine step. The node is over the vault wall.'),
-        tip(-23.5, 0, 25.5, 2.5, 'That wall sounds hollow…'),
+        tip(0, 0, 18.5, 3, { en: 'Crawlers! Jump on them as Pix, pound them as Brick — or stun them with a zap.', ru: 'Ползуны! Прыгай на них за Пикс, бей о землю за Брика — или оглуши разрядом.' }),
+        tip(-6.5, 0, 24, 2.5, { en: 'Brick holds this door open. Bring the others through while he stands here.', ru: 'Брик держит эту дверь открытой. Проведи остальных, пока он стоит здесь.' }),
+        tip(-9.4, 0, 43, 2.5, { en: 'A vent: Pix only. The switch in there opens the west door — for 8 seconds.', ru: 'Лаз — только для Пикс. Переключатель внутри открывает западную дверь на 8 секунд.' }),
+        tip(-15, 0, 38, 3, { en: 'Brick, wait here. When Pix flips the switch, this door opens for a few seconds.', ru: 'Брик, жди здесь. Когда Пикс щёлкнет переключателем, эта дверь откроется на несколько секунд.' }),
+        tip(9, 0, 42.5, 3, { en: 'A crate under the ledge would make a fine step. The node is over the vault wall.', ru: 'Ящик под уступом станет отличной ступенькой. Узел — за стеной хранилища.' }),
+        tip(-23.5, 0, 25.5, 2.5, { en: 'That wall sounds hollow…', ru: 'За этой стеной пустота…' }),
       ],
     },
     solve: [
@@ -625,16 +630,16 @@ function updraft() {
   for (let z = 30; z < 44; z += 2) crumbles.push({ p: [0, 1.75, z + 1], s: [2.4, 0.5, 2], m: 'wood', delay: 0.6, back: 3 });
   crumbles.push({ p: [3.4, 1.75, 37], s: [2, 0.5, 2], m: 'wood', delay: 0.6, back: 3 });     // side tile with a shard
   return {
-    name: 'Updraft',
-    blurb: 'Bounce pads and crumbling bridges',
-    title: 'Updraft',
-    say: 'Sky islands! No floor down there — only clouds. Brick, don’t worry: the pads will lift you.',
+    name: { en: 'Updraft', ru: 'Восходящий поток' },
+    blurb: { en: 'Bounce pads and crumbling bridges', ru: 'Батуты и рушащиеся мосты' },
+    title: { en: 'Updraft', ru: 'Восходящий поток' },
+    say: { en: 'Sky islands! No floor down there — only clouds. Brick, don’t worry: the pads will lift you.', ru: 'Небесные острова! Внизу нет земли — только облака. Брик, не бойся: батуты тебя подбросят.' },
     brief: [
-      ['BOUNCE', 'Glowing pads fling anyone sky-high — even Brick. Steer while you fly.', true],
-      ['CRUMBLE', 'Wooden tiles drop away a moment after you step on them. Keep moving and they come back.', true],
-      ['MOVERS', 'Platforms carry you along. Some only run while their signal is on — and one signal can stand in for another.', true],
+      [{ en: 'BOUNCE', ru: 'БАТУТЫ' }, { en: 'Glowing pads fling anyone sky-high — even Brick. Steer while you fly.', ru: 'Светящиеся батуты подбрасывают кого угодно до небес — даже Брика. В полёте можно рулить.' }, true],
+      [{ en: 'CRUMBLE', ru: 'ОБВАЛ' }, { en: 'Wooden tiles drop away a moment after you step on them. Keep moving and they come back.', ru: 'Деревянные плитки проваливаются через мгновение после того, как на них встанешь. Не останавливайся — потом они вернутся.' }, true],
+      [{ en: 'MOVERS', ru: 'ПЛАТФОРМЫ' }, { en: 'Platforms carry you along. Some only run while their signal is on — and one signal can stand in for another.', ru: 'Платформы везут тебя с собой. Некоторые едут, только пока включён их сигнал, — а один сигнал может заменить другой.' }, true],
     ],
-    lesson: 'air traffic control. Pads lift the heavy, glides carry the light — and either signal could keep the shuttle running.',
+    lesson: { en: 'air traffic control. Pads lift the heavy, glides carry the light — and either signal could keep the shuttle running.', ru: 'управление воздушным движением. Батуты поднимают тяжёлых, планирование несёт лёгких, а челнок мог запустить любой из двух сигналов.' },
     def: {
       theme: 'sky',
       heroes: ['vera', 'pix', 'brick'],
@@ -673,16 +678,16 @@ function updraft() {
         { type: 'plate', id: 'hp', p: [5, 2, 57], heavy: true },
         { type: 'node', id: 'n2', p: [0, 4, 83.5] },
         { type: 'portal', p: [-5.5, 16, 89.5] },
-        sign(-3, 0, 7, 'UPDRAFT · mind the clouds'),
+        sign(-3, 0, 7, { en: 'UPDRAFT · mind the clouds', ru: 'ВОСХОДЯЩИЙ ПОТОК · осторожно, облака' }),
       ],
       enemies: [],
       tips: [
-        tip(0, 0, 7.5, 2.5, 'Step on the bounce pad and steer toward the next island.'),
-        tip(0, 2, 29, 3, 'Crumbling bridge! Cross in one go — the tiles come back a few seconds later.'),
-        tip(5, 2, 57, 2.5, 'Brick on the plate starts the shuttle. But then who brings Brick?'),
-        tip(0, 4, 76, 3, 'The node behind that rock also runs the shuttle. Zap it, then Brick can come over.'),
-        tip(5, 4, 84, 2.5, 'Pads all the way up! Bounce, steer onto the ledge, bounce again.'),
-        tip(-5.5, 16, 86.5, 2.5, 'See that island far below? Only a long glide reaches it.'),
+        tip(0, 0, 7.5, 2.5, { en: 'Step on the bounce pad and steer toward the next island.', ru: 'Встань на батут и рули к следующему острову.' }),
+        tip(0, 2, 29, 3, { en: 'Crumbling bridge! Cross in one go — the tiles come back a few seconds later.', ru: 'Рушащийся мост! Перебеги за один раз — плитки вернутся через несколько секунд.' }),
+        tip(5, 2, 57, 2.5, { en: 'Brick on the plate starts the shuttle. But then who brings Brick?', ru: 'Брик на плите запускает челнок. Но кто тогда перевезёт Брика?' }),
+        tip(0, 4, 76, 3, { en: 'The node behind that rock also runs the shuttle. Zap it, then Brick can come over.', ru: 'Узел за той скалой тоже запускает челнок. Ударь по нему разрядом — и Брик сможет переправиться.' }),
+        tip(5, 4, 84, 2.5, { en: 'Pads all the way up! Bounce, steer onto the ledge, bounce again.', ru: 'Батуты до самого верха! Прыжок, рули на уступ, снова прыжок.' }),
+        tip(-5.5, 16, 86.5, 2.5, { en: 'See that island far below? Only a long glide reaches it.', ru: 'Видишь остров далеко внизу? Туда долетишь только долгим планированием.' }),
       ],
     },
     solve: [
@@ -734,16 +739,16 @@ function sentrySkies() {
     ...island(-18, 106.5, -14, 111.5, -1),
   ];
   return {
-    name: 'Sentry Skies',
-    blurb: 'Sneak past drones and turrets',
-    title: 'Sentry Skies',
-    say: 'Drones on patrol and turrets on the walls. Let’s be clever, not loud — Brick, you’re allowed to be a little loud.',
+    name: { en: 'Sentry Skies', ru: 'Небо под надзором' },
+    blurb: { en: 'Sneak past drones and turrets', ru: 'Прокрадись мимо дронов и турелей' },
+    title: { en: 'Sentry Skies', ru: 'Небо под надзором' },
+    say: { en: 'Drones on patrol and turrets on the walls. Let’s be clever, not loud — Brick, you’re allowed to be a little loud.', ru: 'Дроны в патруле, турели на стенах. Будем хитрыми, а не шумными. Брик, тебе можно чуть-чуть пошуметь.' },
     brief: [
-      ['SENTRIES', 'Drones see in a cone of light. Stay out of it, sneak behind them, or zap one to stun it for 5 s.', true],
-      ['TURRETS', 'Turrets fire laser bolts. Crates and walls block their aim, Brick shrugs bolts off, three zaps scrap one.', true],
-      ['STEALTH', 'Pix is small: inside a duct nobody can see her.', true],
+      [{ en: 'SENTRIES', ru: 'ЧАСОВЫЕ' }, { en: 'Drones see in a cone of light. Stay out of it, sneak behind them, or zap one to stun it for 5 s.', ru: 'Дроны видят конусом света. Не попадай в него, обходи их сзади или оглуши разрядом на 5 с.' }, true],
+      [{ en: 'TURRETS', ru: 'ТУРЕЛИ' }, { en: 'Turrets fire laser bolts. Crates and walls block their aim, Brick shrugs bolts off, three zaps scrap one.', ru: 'Турели стреляют лазерными зарядами. Ящики и стены мешают им целиться, Брику заряды нипочём, а три разряда разносят турель.' }, true],
+      [{ en: 'STEALTH', ru: 'СКРЫТНОСТЬ' }, { en: 'Pix is small: inside a duct nobody can see her.', ru: 'Пикс маленькая: в вентиляции её никто не видит.' }, true],
     ],
-    lesson: 'a lesson in being unseen. Cones have edges, ducts have roofs, and a golem makes an excellent umbrella.',
+    lesson: { en: 'a lesson in being unseen. Cones have edges, ducts have roofs, and a golem makes an excellent umbrella.', ru: 'урок невидимости. У конусов есть края, у вентиляции — крыша, а голем — отличный зонтик.' },
     def: {
       theme: 'sky',
       heroes: ['vera', 'pix', 'brick'],
@@ -779,7 +784,7 @@ function sentrySkies() {
         { type: 'switch', id: 'sw3', p: [0, 0, 75.5] },
         { type: 'crate', p: [-4, 1, 107.5], s: [1.4, 1.4, 1.4], tag: 'cover' },
         { type: 'portal', p: [-3, 0.3, 112.5] },
-        sign(3, 0, 7.5, 'PATROL ZONE · smile for the drones'),
+        sign(3, 0, 7.5, { en: 'PATROL ZONE · smile for the drones', ru: 'ЗОНА ПАТРУЛЯ · улыбнитесь дронам' }),
       ],
       enemies: [
         { type: 'sentry', p: [0, 3.2, 12.5], path: [[0, 3.2, 12.5], [0, 3.2, 23.5]], speed: 2, fov: 70, range: 11 },
@@ -790,12 +795,12 @@ function sentrySkies() {
         { type: 'turret', p: [7.5, 4, 115], range: 16, rate: 1.0 },
       ],
       tips: [
-        tip(0, 0, 8, 3, 'A sentry sweeps the bridge. Cross behind it — or stun it with a zap and run.'),
-        tip(0, 0, 28.5, 3, 'Turret! Brick shrugs off its bolts. Vera and Pix: stay behind cover.'),
-        tip(5, 0, 33, 2.5, 'The heavy plate opens the gate. Brick can stand here all day.'),
-        tip(1.2, 0, 55, 2.5, 'This switch keeps the gate open for Brick.'),
-        tip(0, 0, 61, 3, 'Three drones guard the switch. Pix can sneak through the duct on the left.'),
-        tip(0, 0.3, 103, 3, 'Last turret. Push the crate into its line of fire, or scrap it with three zaps.'),
+        tip(0, 0, 8, 3, { en: 'A sentry sweeps the bridge. Cross behind it — or stun it with a zap and run.', ru: 'Часовой следит за мостом. Проходи у него за спиной — или оглуши разрядом и беги.' }),
+        tip(0, 0, 28.5, 3, { en: 'Turret! Brick shrugs off its bolts. Vera and Pix: stay behind cover.', ru: 'Турель! Брику её заряды нипочём. Вера и Пикс — держитесь за укрытием.' }),
+        tip(5, 0, 33, 2.5, { en: 'The heavy plate opens the gate. Brick can stand here all day.', ru: 'Тяжёлая плита открывает ворота. Брик может стоять тут хоть весь день.' }),
+        tip(1.2, 0, 55, 2.5, { en: 'This switch keeps the gate open for Brick.', ru: 'Этот переключатель держит ворота открытыми для Брика.' }),
+        tip(0, 0, 61, 3, { en: 'Three drones guard the switch. Pix can sneak through the duct on the left.', ru: 'Переключатель охраняют три дрона. Пикс может пробраться по вентиляции слева.' }),
+        tip(0, 0.3, 103, 3, { en: 'Last turret. Push the crate into its line of fire, or scrap it with three zaps.', ru: 'Последняя турель. Задвинь ящик ей на линию огня или разнеси её тремя разрядами.' }),
       ],
     },
     solve: [
@@ -854,16 +859,16 @@ function magmaWorks() {
   // stepping stones: the first two stand 1 m proud of the bank — a step Brick can never make
   const crumbles = [[39.4, 1], [43.8, 1], [48.2, 0.5], [52.6, 0]].map(([z, top]) => ({ p: [-5, top - 0.25, z], s: [2, 0.5, 2], m: L, delay: 0.6, back: 3 }));
   return {
-    name: 'Magma Works',
-    blurb: 'Lava, lasers and a ticking gate',
-    title: 'Magma Works',
-    say: 'Magma Works. It’s hot, it’s loud, and everything runs on a timer. Let’s be quick — and quick together.',
+    name: { en: 'Magma Works', ru: 'Магмовый завод' },
+    blurb: { en: 'Lava, lasers and a ticking gate', ru: 'Лава, лазеры и ворота на таймере' },
+    title: { en: 'Magma Works', ru: 'Магмовый завод' },
+    say: { en: 'Magma Works. It’s hot, it’s loud, and everything runs on a timer. Let’s be quick — and quick together.', ru: 'Магмовый завод. Тут жарко, шумно, и всё работает по таймеру. Действуем быстро — и быстро вместе.' },
     brief: [
-      ['RHYTHM', 'Lasers and spikes here blink on a beat. Watch the rhythm, then go.', true],
-      ['LAVA', 'Lava is a hard no: a hero who falls in pops back at the last checkpoint.', true],
-      ['SYNC', 'The last gate wants two timed signals at once. Line everyone up before you start the clock.', true],
+      [{ en: 'RHYTHM', ru: 'РИТМ' }, { en: 'Lasers and spikes here blink on a beat. Watch the rhythm, then go.', ru: 'Лазеры и шипы здесь мигают в такт. Поймай ритм — и вперёд.' }, true],
+      [{ en: 'LAVA', ru: 'ЛАВА' }, { en: 'Lava is a hard no: a hero who falls in pops back at the last checkpoint.', ru: 'В лаву — ни в коем случае: упавший герой появится на последнем чекпоинте.' }, true],
+      [{ en: 'SYNC', ru: 'СИНХРОН' }, { en: 'The last gate wants two timed signals at once. Line everyone up before you start the clock.', ru: 'Последним воротам нужны сразу два сигнала с таймером. Расставь всех по местам, прежде чем запускать отсчёт.' }, true],
     ],
-    lesson: 'teamwork at speed. Line everyone up first, start the clocks second — the gate only waits a few seconds.',
+    lesson: { en: 'teamwork at speed. Line everyone up first, start the clocks second — the gate only waits a few seconds.', ru: 'командная работа на скорость. Сначала расставь всех, потом запускай таймеры — ворота ждут всего несколько секунд.' },
     def: {
       theme: 'lava',
       heroes: ['vera', 'pix', 'brick'],
@@ -907,16 +912,16 @@ function magmaWorks() {
         { type: 'node', id: 'n4', p: [13, 4, 88], time: 8 },
         { type: 'door', p: [0, 1.7, 92.5], s: [4, 3.4, 1], when: ['sw4', 'n4'], tag: 'sync' },
         { type: 'portal', p: [0, 0, 99] },
-        sign(3.5, 0, 4, 'MAGMA WORKS · mind the beat'),
+        sign(3.5, 0, 4, { en: 'MAGMA WORKS · mind the beat', ru: 'МАГМОВЫЙ ЗАВОД · держи ритм' }),
       ],
       enemies: [],
       tips: [
-        tip(0, 0, 9, 2.5, 'Spikes blink up and down. Wait for them to drop, then go!'),
-        tip(0, 0, 17, 2.5, 'Timed lasers. Brick walks straight through; Vera and Pix wait for the gap.'),
-        tip(0, 0, 35, 3, 'Brick can’t jump the stones. Someone light, stand on the plate across the river — it runs the raft.'),
-        tip(0, 0, 63.5, 3, 'Laser curtains! Brick strolls through and holds the switch at the far end.'),
-        tip(-7, 0, 84.5, 2.5, 'The gate needs this timed switch AND the node on the pillar. Line up first!'),
-        tip(0, 0, 90.5, 3, 'Park Brick here. Vera, find a spot that sees the node. Then send Pix in.'),
+        tip(0, 0, 9, 2.5, { en: 'Spikes blink up and down. Wait for them to drop, then go!', ru: 'Шипы то выдвигаются, то прячутся. Дождись, пока опустятся, — и вперёд!' }),
+        tip(0, 0, 17, 2.5, { en: 'Timed lasers. Brick walks straight through; Vera and Pix wait for the gap.', ru: 'Лазеры с таймером. Брик проходит насквозь, а Вера и Пикс ждут просвета.' }),
+        tip(0, 0, 35, 3, { en: 'Brick can’t jump the stones. Someone light, stand on the plate across the river — it runs the raft.', ru: 'Брику по камням не перепрыгнуть. Кто-нибудь лёгкий — встань на плиту за рекой: она запускает плот.' }),
+        tip(0, 0, 63.5, 3, { en: 'Laser curtains! Brick strolls through and holds the switch at the far end.', ru: 'Лазерные завесы! Брик спокойно проходит и держит переключатель в дальнем конце.' }),
+        tip(-7, 0, 84.5, 2.5, { en: 'The gate needs this timed switch AND the node on the pillar. Line up first!', ru: 'Воротам нужен этот переключатель с таймером И узел на колонне. Сначала встаньте по местам!' }),
+        tip(0, 0, 90.5, 3, { en: 'Park Brick here. Vera, find a spot that sees the node. Then send Pix in.', ru: 'Оставь Брика здесь. Вера, найди место, откуда видно узел. Потом отправляй Пикс.' }),
       ],
     },
     solve: [
@@ -972,17 +977,17 @@ function theWarden() {
     post(-3.5, 71.5, 0.9, 0, 6, 'glow:#ff6a00'), post(3.5, 71.5, 0.9, 0, 6, 'glow:#ff6a00'),
   ];
   return {
-    name: 'The Warden',
-    blurb: 'Face the guardian of the rift',
-    title: 'The Warden',
-    say: 'That’s the Warden — the thing holding the rift shut. Three shields, three of us. Ready, team?',
+    name: { en: 'The Warden', ru: 'Страж' },
+    blurb: { en: 'Face the guardian of the rift', ru: 'Встреча с хранителем разлома' },
+    title: { en: 'The Warden', ru: 'Страж' },
+    say: { en: 'That’s the Warden — the thing holding the rift shut. Three shields, three of us. Ready, team?', ru: 'Это Страж — то, что держит разлом закрытым. Три щита, нас трое. Готовы, команда?' },
     brief: [
-      ['SHIELD 1', 'Brick on the heavy plate, Pix on the light one: the shield drops. Then I zap — three hits.', true],
-      ['SHIELD 2', 'Light every node on the rim, then zap fast: the window is short.', true],
-      ['SHIELD 3', 'Armoured crawlers! Only Brick’s pound breaks them. Then I finish the job.', true],
-      ['DODGE', 'It shoots at whoever you control. Jump its rings of orbs, duck behind pillars.', false],
+      [{ en: 'SHIELD 1', ru: 'ЩИТ 1' }, { en: 'Brick on the heavy plate, Pix on the light one: the shield drops. Then I zap — three hits.', ru: 'Брик на тяжёлую плиту, Пикс на лёгкую — и щит падает. Потом я бью разрядом: три попадания.' }, true],
+      [{ en: 'SHIELD 2', ru: 'ЩИТ 2' }, { en: 'Light every node on the rim, then zap fast: the window is short.', ru: 'Зажги все узлы по краю, потом быстро бей разрядом: окно короткое.' }, true],
+      [{ en: 'SHIELD 3', ru: 'ЩИТ 3' }, { en: 'Armoured crawlers! Only Brick’s pound breaks them. Then I finish the job.', ru: 'Бронированные ползуны! Их разбивает только удар Брика. А я доделаю остальное.' }, true],
+      [{ en: 'DODGE', ru: 'УВОРОТ' }, { en: 'It shoots at whoever you control. Jump its rings of orbs, duck behind pillars.', ru: 'Он стреляет в того, кем ты управляешь. Перепрыгивай кольца сфер, прячься за колоннами.' }, false],
     ],
-    lesson: 'the whole team, one fight. Every shield wanted a different hero — and you switched like a pro.',
+    lesson: { en: 'the whole team, one fight. Every shield wanted a different hero — and you switched like a pro.', ru: 'вся команда в одном бою. Каждому щиту нужен был свой герой — а переключаться ты уже умеешь как профи.' },
     def: {
       theme: 'lava',
       heroes: ['vera', 'pix', 'brick'],
@@ -1018,16 +1023,16 @@ function theWarden() {
         { type: 'node', id: 'bn2', p: [9, 2.2, 61] },
         { type: 'node', id: 'bn3', p: [0, 2.2, 37.5] },
         { type: 'portal', p: [0, 0, 68.5], when: 'warden' },
-        sign(3, 0, 1, 'THE RIFT · authorised heroes only'),
+        sign(3, 0, 1, { en: 'THE RIFT · authorised heroes only', ru: 'РАЗЛОМ · только для героев' }),
       ],
       enemies: [
         { type: 'warden', p: [0, 5, 50], plates: ['bp1', 'bp2'], nodes: ['bn1', 'bn2', 'bn3'] },
       ],
       tips: [
-        tip(0, 0, 18.5, 3, 'Ride the shuttles over the lava. Brick too!'),
-        tip(0, 0, 33.5, 3, 'Here it comes. Brick to the heavy plate (left), Pix to the light one (right).'),
-        tip(0, 0, 41, 3, 'Shield down? Zap it! Then light the three nodes on the pillars.'),
-        tip(-16, 0, 50, 3, 'A niche behind lasers — Brick can stroll in.'),
+        tip(0, 0, 18.5, 3, { en: 'Ride the shuttles over the lava. Brick too!', ru: 'Переправляйся над лавой на челноках. Брик тоже!' }),
+        tip(0, 0, 33.5, 3, { en: 'Here it comes. Brick to the heavy plate (left), Pix to the light one (right).', ru: 'Начинается. Брик — на тяжёлую плиту (слева), Пикс — на лёгкую (справа).' }),
+        tip(0, 0, 41, 3, { en: 'Shield down? Zap it! Then light the three nodes on the pillars.', ru: 'Щит упал? Бей разрядом! Потом зажги три узла на колоннах.' }),
+        tip(-16, 0, 50, 3, { en: 'A niche behind lasers — Brick can stroll in.', ru: 'Ниша за лазерами — Брик может спокойно туда зайти.' }),
       ],
     },
     solve: [
@@ -1088,31 +1093,31 @@ function freefall() {
   const crumbles = [];
   for (let i = 0; i < 14; i++) crumbles.push({ p: [0, -0.3, 13 + i * 2], s: [5, 0.6, 2], m: 'metal', when: 'quake', once: true, delay: 0.35 + Math.abs(i - 6) * 0.09 });
   return {
-    chapter: 'Chapter 2 · The Underside',
-    name: 'Freefall',
-    blurb: 'The bridge gives way — welcome to the world below',
-    title: 'Freefall',
-    say: 'The Warden is gone, but the city keeps shaking. Something under the streets is waking up. Careful on that bridge…',
-    intro: 'With the Warden down, Neon City should be safe. It isn’t. Every night another street cracks open and its lights drain away — down, into the dark under the city. The team heads for Sector 9, where the cracks began.',
+    chapter: { en: 'Chapter 2 · The Underside', ru: 'Глава 2 · Изнанка' },
+    name: { en: 'Freefall', ru: 'Свободное падение' },
+    blurb: { en: 'The bridge gives way — welcome to the world below', ru: 'Мост рушится — добро пожаловать вниз' },
+    title: { en: 'Freefall', ru: 'Свободное падение' },
+    say: { en: 'The Warden is gone, but the city keeps shaking. Something under the streets is waking up. Careful on that bridge…', ru: 'Стража больше нет, а город всё трясёт. Под улицами что-то просыпается. Осторожно на мосту…' },
+    intro: { en: 'With the Warden down, Neon City should be safe. It isn’t. Every night another street cracks open and its lights drain away — down, into the dark under the city. The team heads for Sector 9, where the cracks began.', ru: 'Страж повержен, и Неон-Сити должен быть в безопасности. Но нет. Каждую ночь трескается ещё одна улица, и её огни утекают вниз — во тьму под городом. Команда отправляется в Сектор 9, где начались трещины.' },
     brief: [
-      ['UNDERSIDE', 'Fall off the level here and you don’t die — you drop into the Underside, a whole world below.', true],
-      ['GEYSER', 'A rift geyser ⇧ throws a hero back up. Every hero has to ride one to reach the portal.', true],
-      ['MISSION', 'Find all four deep shards in the Underside.', true],
+      [{ en: 'UNDERSIDE', ru: 'ИЗНАНКА' }, { en: 'Fall off the level here and you don’t die — you drop into the Underside, a whole world below.', ru: 'Упадёшь с уровня — и не погибнешь, а провалишься в Изнанку, целый мир внизу.' }, true],
+      [{ en: 'GEYSER', ru: 'ГЕЙЗЕР' }, { en: 'A rift geyser ⇧ throws a hero back up. Every hero has to ride one to reach the portal.', ru: 'Гейзер разлома ⇧ подбрасывает героя обратно наверх. Чтобы добраться до портала, прокатиться на нём придётся каждому.' }, true],
+      [{ en: 'MISSION', ru: 'МИССИЯ' }, { en: 'Find all four deep shards in the Underside.', ru: 'Найди все четыре глубинных осколка в Изнанке.' }, true],
     ],
-    mission: { kind: 'deep', text: 'find all 4 deep shards in the Underside' },
-    lesson: 'falling is not the end here. The Underside is part of the level — explore it, then ride a geyser home.',
+    mission: { kind: 'deep', text: { en: 'find all 4 deep shards in the Underside', ru: 'найти все 4 глубинных осколка в Изнанке' } },
+    lesson: { en: 'falling is not the end here. The Underside is part of the level — explore it, then ride a geyser home.', ru: 'падение здесь — не конец. Изнанка — часть уровня: исследуй её, а потом возвращайся на гейзере.' },
     story: {
-      intro: [['vera', 'Sector 9. This is where the cracks started.'], ['pix', 'The bridge looks… fine? Mostly fine. Kind of fine.'], ['brick', 'Brick goes last. Brick is heavy.']],
+      intro: [['vera', { en: 'Sector 9. This is where the cracks started.', ru: 'Сектор 9. Здесь начались трещины.' }], ['pix', { en: 'The bridge looks… fine? Mostly fine. Kind of fine.', ru: 'Мост выглядит… нормально? В основном нормально. Ну, почти.' }], ['brick', { en: 'Brick goes last. Brick is heavy.', ru: 'Брик идёт последним. Брик тяжёлый.' }]],
       at: [
-        { p: [0, U, 20], r: 7, lines: [['echo', '…you fell too. Everyone falls, sooner or later.'], ['vera', 'Who said that?'], ['echo', 'Call me Echo. Follow the light roots — the geyser beyond the chasm will carry you up.']] },
-        { p: [0, U, 58], r: 5, lines: [['echo', 'She is drinking the city’s light. The shards you gather are pieces of the Rift Heart.'], ['pix', 'She who? …I hate when voices say “she”.']] },
-        { p: [0, 0, 70], r: 5, lines: [['brick', 'Up again. Brick likes up.']] },
+        { p: [0, U, 20], r: 7, lines: [['echo', { en: '…you fell too. Everyone falls, sooner or later.', ru: '…вы тоже упали. Все падают — рано или поздно.' }], ['vera', { en: 'Who said that?', ru: 'Кто это сказал?' }], ['echo', { en: 'Call me Echo. Follow the light roots — the geyser beyond the chasm will carry you up.', ru: 'Зовите меня Эхо. Идите вдоль светящихся корней — гейзер за пропастью поднимет вас наверх.' }]] },
+        { p: [0, U, 58], r: 5, lines: [['echo', { en: 'She is drinking the city’s light. The shards you gather are pieces of the Rift Heart.', ru: 'Она пьёт свет города. Осколки, которые вы собираете, — части Сердца Разлома.' }], ['pix', { en: 'She who? …I hate when voices say “she”.', ru: 'Кто «она»? …Терпеть не могу, когда голоса говорят «она».' }]] },
+        { p: [0, 0, 70], r: 5, lines: [['brick', { en: 'Up again. Brick likes up.', ru: 'Снова наверх. Брик любит наверх.' }]] },
       ],
       on: {
-        quake: [['pix', 'Uh-oh. UH-OH!'], ['vera', 'Hold on — we’re going down!']],
-        under: [['vera', 'We’re alive… and we’re under the city.']],
+        quake: [['pix', { en: 'Uh-oh. UH-OH!', ru: 'Ой-ой. ОЙ-ОЙ!' }], ['vera', { en: 'Hold on — we’re going down!', ru: 'Держитесь — мы падаем!' }]],
+        under: [['vera', { en: 'We’re alive… and we’re under the city.', ru: 'Мы живы… и мы под городом.' }]],
       },
-      outro: [['echo', 'Go deeper when you are ready. Her foundry is below. I will be waiting.']],
+      outro: [['echo', { en: 'Go deeper when you are ready. Her foundry is below. I will be waiting.', ru: 'Спускайтесь глубже, когда будете готовы. Её литейная внизу. Я буду ждать.' }]],
     },
     def: {
       theme: 'neon',
@@ -1145,8 +1150,8 @@ function freefall() {
         checkpoint(0, 0, 71, 'roof'),
         gate(0, U, 68, [0, 0, 70.3], { yaw: 0 }),
         { type: 'portal', p: [0, 0, 80] },
-        sign(3, 0, -3, 'SECTOR 9 · GROUND UNSTABLE'),
-        sign(-3, U, 50, 'NO WAY UP · except the light'),
+        sign(3, 0, -3, { en: 'SECTOR 9 · GROUND UNSTABLE', ru: 'СЕКТОР 9 · ГРУНТ НЕУСТОЙЧИВ' }),
+        sign(-3, U, 50, { en: 'NO WAY UP · except the light', ru: 'ПУТИ НАВЕРХ НЕТ · кроме света' }),
       ],
       enemies: [
         { type: 'crawler', p: [-6, U, 12], range: 8 },
@@ -1155,12 +1160,12 @@ function freefall() {
         { type: 'sentry', p: [0, 3, 75], path: [[-5, 3, 75], [5, 3, 75]], speed: 1.8, range: 9 },
       ],
       tips: [
-        tip(0, 0, 9, 3, 'The skybridge leads to the far roof. Looks solid. Probably.'),
-        tip(0, U, 14, 4, 'You landed in the Underside! Everyone has to come down here — the only way up is a rift geyser.'),
-        tip(-9, U, 37, 3, 'A niche behind lasers — Brick strolls in.'),
-        tip(9, U, 7, 3, 'A low duct in the wall: only Pix fits.'),
-        tip(0, U, 44, 3, 'Ride the shuttle over the chasm. Down there it really is the end.'),
-        tip(0, U, 64, 3, 'The rift geyser! Step in to fly back up to the far roof.'),
+        tip(0, 0, 9, 3, { en: 'The skybridge leads to the far roof. Looks solid. Probably.', ru: 'Небесный мост ведёт на дальнюю крышу. Выглядит надёжно. Наверное.' }),
+        tip(0, U, 14, 4, { en: 'You landed in the Underside! Everyone has to come down here — the only way up is a rift geyser.', ru: 'Ты в Изнанке! Сюда придётся спуститься всем — наверх ведёт только гейзер разлома.' }),
+        tip(-9, U, 37, 3, { en: 'A niche behind lasers — Brick strolls in.', ru: 'Ниша за лазерами — Брик заходит туда как ни в чём не бывало.' }),
+        tip(9, U, 7, 3, { en: 'A low duct in the wall: only Pix fits.', ru: 'Низкий лаз в стене: пролезет только Пикс.' }),
+        tip(0, U, 44, 3, { en: 'Ride the shuttle over the chasm. Down there it really is the end.', ru: 'Переправься через пропасть на челноке. Вот там, внизу, уже правда конец.' }),
+        tip(0, U, 64, 3, { en: 'The rift geyser! Step in to fly back up to the far roof.', ru: 'Гейзер разлома! Встань в него, чтобы взлететь на дальнюю крышу.' }),
       ],
     },
   };
@@ -1193,27 +1198,27 @@ function sunkenFoundry() {
   ];
   const crumbles = [8, 11.2, 14.4, 17.6, 20.8].map((z, i) => ({ p: [i % 2 ? 1 : -1, -0.25, z], s: [2.6, 0.5, 2.4], m: R, delay: 0.55, back: 2.5 }));
   return {
-    name: 'The Sunken Foundry',
-    blurb: 'The Queen’s machines melt the city’s light',
-    title: 'The Sunken Foundry',
-    say: 'Echo says the Queen melts down whatever falls into a dark she calls “null”. Her foundry is right below us.',
-    intro: 'Echo leads the team down the Underside’s roots to a foundry built from fallen streetlights. Turrets guard it; shuttles cross the abyss; a geyser at the far end only flows while its node is lit.',
+    name: { en: 'The Sunken Foundry', ru: 'Затонувшая литейная' },
+    blurb: { en: 'The Queen’s machines melt the city’s light', ru: 'Машины Королевы плавят свет города' },
+    title: { en: 'The Sunken Foundry', ru: 'Затонувшая литейная' },
+    say: { en: 'Echo says the Queen melts down whatever falls into a dark she calls “null”. Her foundry is right below us.', ru: 'Эхо говорит, что Королева переплавляет всё, что падает, во тьму, которую она зовёт «пустотой». Её литейная прямо под нами.' },
+    intro: { en: 'Echo leads the team down the Underside’s roots to a foundry built from fallen streetlights. Turrets guard it; shuttles cross the abyss; a geyser at the far end only flows while its node is lit.', ru: 'Эхо ведёт команду вниз по корням Изнанки — к литейной, собранной из упавших фонарей. Её охраняют турели, над бездной ходят челноки, а гейзер в дальнем конце бьёт, только пока горит его узел.' },
     brief: [
-      ['ABYSS', 'There is no world below this one. Fall here and you are back at the checkpoint.', false],
-      ['COVER', 'Turrets shoot bolts — Brick shrugs them off. Push the crate onto the heavy plate to keep the gate open.', true],
-      ['GEYSER', 'The last geyser runs only while its node is lit. Vera keeps it lit; everyone rides up.', true],
-      ['MISSION', 'Hard: reach the portal without a single hit.', true],
+      [{ en: 'ABYSS', ru: 'БЕЗДНА' }, { en: 'There is no world below this one. Fall here and you are back at the checkpoint.', ru: 'Ниже этого мира ничего нет. Упадёшь здесь — вернёшься на чекпоинт.' }, false],
+      [{ en: 'COVER', ru: 'УКРЫТИЕ' }, { en: 'Turrets shoot bolts — Brick shrugs them off. Push the crate onto the heavy plate to keep the gate open.', ru: 'Турели стреляют зарядами — Брику они нипочём. Задвинь ящик на тяжёлую плиту, чтобы ворота не закрывались.' }, true],
+      [{ en: 'GEYSER', ru: 'ГЕЙЗЕР' }, { en: 'The last geyser runs only while its node is lit. Vera keeps it lit; everyone rides up.', ru: 'Последний гейзер работает, только пока горит его узел. Вера не даёт ему погаснуть, а все поднимаются наверх.' }, true],
+      [{ en: 'MISSION', ru: 'МИССИЯ' }, { en: 'Hard: reach the portal without a single hit.', ru: 'Сложно: доберись до портала, не получив ни одного попадания.' }, true],
     ],
-    mission: { kind: 'nohit', text: 'no hero gets hit or falls' },
-    lesson: 'cover and timing. Brick soaks the bolts, crates block the turrets’ view — and nobody has to get hit at all.',
+    mission: { kind: 'nohit', text: { en: 'no hero gets hit or falls', ru: 'никто не получает урона и не падает' } },
+    lesson: { en: 'cover and timing. Brick soaks the bolts, crates block the turrets’ view — and nobody has to get hit at all.', ru: 'укрытия и расчёт. Брик принимает заряды на себя, ящики закрывают турелям обзор — и получать урон вообще никому не обязательно.' },
     story: {
-      intro: [['echo', 'Her foundry. Everything that falls is melted here into null.'], ['pix', 'Null. Great name for a place. Super welcoming.'], ['vera', 'Stay together. Brick in front.']],
+      intro: [['echo', { en: 'Her foundry. Everything that falls is melted here into null.', ru: 'Её литейная. Всё, что падает, здесь переплавляют в пустоту.' }], ['pix', { en: 'Null. Great name for a place. Super welcoming.', ru: 'Пустота. Отличное название. Очень гостеприимно.' }], ['vera', { en: 'Stay together. Brick in front.', ru: 'Держимся вместе. Брик впереди.' }]],
       at: [
-        { p: [0, 0, 34], r: 4, lines: [['brick', 'Bolts tickle. Brick goes first.']] },
-        { p: [0, 0, 61], r: 4, lines: [['echo', 'Beyond the shuttles lies the road to the Maw. Her beast. Her jailer.']] },
-        { p: [0, 0, 92], r: 4, lines: [['vera', 'The geyser is dead. If I light that node, it should run.']] },
+        { p: [0, 0, 34], r: 4, lines: [['brick', { en: 'Bolts tickle. Brick goes first.', ru: 'Заряды щекочут. Брик идёт первым.' }]] },
+        { p: [0, 0, 61], r: 4, lines: [['echo', { en: 'Beyond the shuttles lies the road to the Maw. Her beast. Her jailer.', ru: 'За челноками — дорога к Пасти. Её зверю. Её тюремщику.' }]] },
+        { p: [0, 0, 92], r: 4, lines: [['vera', { en: 'The geyser is dead. If I light that node, it should run.', ru: 'Гейзер заглох. Если я зажгу тот узел, он должен заработать.' }]] },
       ],
-      outro: [['echo', 'You are strong. Good. The Maw will not let you pass gently.'], ['brick', 'Brick does not pass gently either.']],
+      outro: [['echo', { en: 'You are strong. Good. The Maw will not let you pass gently.', ru: 'Вы сильны. Хорошо. Пасть так просто не пропустит.' }], ['brick', { en: 'Brick does not pass gently either.', ru: 'Брик тоже так просто не проходит.' }]],
     },
     def: {
       theme: 'abyss',
@@ -1251,7 +1256,7 @@ function sunkenFoundry() {
         { type: 'node', id: 'fn', p: [6.2, 2.6, 96], time: 14 },
         gate(0, 0, 97, [0, 4, 103], { when: 'fn', yaw: 0 }),
         { type: 'portal', p: [0, 4, 106] },
-        sign(3, 0, -3, 'FOUNDRY · all light becomes null'),
+        sign(3, 0, -3, { en: 'FOUNDRY · all light becomes null', ru: 'ЛИТЕЙНАЯ · весь свет станет пустотой' }),
       ],
       enemies: [
         { type: 'turret', p: [-4.5, 0, 55], range: 17, rate: 1.2 },
@@ -1261,11 +1266,11 @@ function sunkenFoundry() {
         { type: 'turret', p: [5, 4, 110], range: 15, rate: 1 },
       ],
       tips: [
-        tip(0, 0, 5, 3, 'Catwalk tiles crumble under you — keep moving. The lasers blink: watch the beat.'),
-        tip(0, 0, 31, 3, 'Two turrets. Brick walks through bolts; the others hide behind pillars and crates. Vera can zap them — three hits each.'),
-        tip(4.5, 0, 46, 3, 'Brick: push this crate onto the heavy plate. The gate stays open while it sits there.'),
-        tip(0, 0, 63, 3, 'Shuttles over the abyss, a drone above them. Time your hops.'),
-        tip(0, 0, 93, 3, 'Vera: zap the node on the pillar. The geyser runs for 14 seconds — get everyone in!'),
+        tip(0, 0, 5, 3, { en: 'Catwalk tiles crumble under you — keep moving. The lasers blink: watch the beat.', ru: 'Плитки мостков осыпаются под ногами — не останавливайся. Лазеры мигают: следи за ритмом.' }),
+        tip(0, 0, 31, 3, { en: 'Two turrets. Brick walks through bolts; the others hide behind pillars and crates. Vera can zap them — three hits each.', ru: 'Две турели. Брик идёт сквозь заряды, остальные прячутся за колоннами и ящиками. Вера может бить их разрядом — по три попадания на каждую.' }),
+        tip(4.5, 0, 46, 3, { en: 'Brick: push this crate onto the heavy plate. The gate stays open while it sits there.', ru: 'Брик, задвинь этот ящик на тяжёлую плиту. Пока он там стоит, ворота открыты.' }),
+        tip(0, 0, 63, 3, { en: 'Shuttles over the abyss, a drone above them. Time your hops.', ru: 'Челноки над бездной, над ними дрон. Рассчитывай прыжки.' }),
+        tip(0, 0, 93, 3, { en: 'Vera: zap the node on the pillar. The geyser runs for 14 seconds — get everyone in!', ru: 'Вера, ударь разрядом по узлу на колонне. Гейзер работает 14 секунд — заводи всех!' }),
       ],
     },
   };
@@ -1300,28 +1305,28 @@ function theMaw() {
     span(-18.6, 32, -18, 68, 0, 3, R), span(18, 32, 18.6, 68, 0, 3, R),
   ];
   return {
-    name: 'The Maw',
-    blurb: 'The Queen’s beast guards the deep road',
-    title: 'The Maw',
-    say: 'Something huge is moving in that pit. Three of us, three tricks. Let’s make it count.',
-    intro: 'The deep road ends in a pit, and in the pit lives the Maw — the Null Queen’s jailer, chained to the arena by three anchors. It sweeps the floor with a beam of null and spits fire at whoever moves.',
+    name: { en: 'The Maw', ru: 'Пасть' },
+    blurb: { en: 'The Queen’s beast guards the deep road', ru: 'Зверь Королевы стережёт глубинный путь' },
+    title: { en: 'The Maw', ru: 'Пасть' },
+    say: { en: 'Something huge is moving in that pit. Three of us, three tricks. Let’s make it count.', ru: 'В той яме шевелится что-то огромное. Нас трое, и приёмов у нас три. Не подведём.' },
+    intro: { en: 'The deep road ends in a pit, and in the pit lives the Maw — the Null Queen’s jailer, chained to the arena by three anchors. It sweeps the floor with a beam of null and spits fire at whoever moves.', ru: 'Глубинный путь кончается ямой, а в яме живёт Пасть — тюремщица Королевы Пустоты, прикованная к арене тремя якорями. Она метёт пол лучом пустоты и плюётся огнём во всякого, кто шевельнётся.' },
     brief: [
-      ['PHASE 1', 'Brick: ground-pound the three chain anchors. The Maw slumps — Vera, zap its heart three times.', true],
-      ['PHASE 2 · 3', 'Light the three perch switches (Pix climbs, Vera can zap them), then pound its armoured brood. Zap after each.', true],
-      ['BEAM', 'It sweeps a beam along the floor: jump it, hide behind a pillar — Brick just walks through.', true],
-      ['MISSION', 'Hard: defeat the Maw and reach the portal in under 4:00.', true],
+      [{ en: 'PHASE 1', ru: 'ФАЗА 1' }, { en: 'Brick: ground-pound the three chain anchors. The Maw slumps — Vera, zap its heart three times.', ru: 'Брик: удар о землю по трём якорям цепей. Пасть обмякнет — Вера, трижды ударь разрядом ей в сердце.' }, true],
+      [{ en: 'PHASE 2 · 3', ru: 'ФАЗА 2 · 3' }, { en: 'Light the three perch switches (Pix climbs, Vera can zap them), then pound its armoured brood. Zap after each.', ru: 'Включи три переключателя на насестах (Пикс забирается, Вера может ударить разрядом), потом разбей её бронированный выводок. После каждого — разряд.' }, true],
+      [{ en: 'BEAM', ru: 'ЛУЧ' }, { en: 'It sweeps a beam along the floor: jump it, hide behind a pillar — Brick just walks through.', ru: 'Она ведёт лучом по полу: перепрыгни его, спрячься за колонну — а Брик просто проходит насквозь.' }, true],
+      [{ en: 'MISSION', ru: 'МИССИЯ' }, { en: 'Hard: defeat the Maw and reach the portal in under 4:00.', ru: 'Сложно: победи Пасть и доберись до портала быстрее чем за 4:00.' }, true],
     ],
-    mission: { kind: 'time', t: 240, text: 'clear it in under 4:00' },
-    lesson: 'three phases, three heroes. The Maw punished standing still — and every pillar was a place to breathe.',
+    mission: { kind: 'time', t: 240, text: { en: 'clear it in under 4:00', ru: 'пройти быстрее чем за 4:00' } },
+    lesson: { en: 'three phases, three heroes. The Maw punished standing still — and every pillar was a place to breathe.', ru: 'три фазы, три героя. Пасть наказывала за промедление, а каждая колонна давала передышку.' },
     story: {
-      intro: [['echo', 'The Maw. It holds the deep road closed for her.'], ['pix', 'That’s not a road. That’s a mouth.'], ['vera', 'Then we close it.']],
+      intro: [['echo', { en: 'The Maw. It holds the deep road closed for her.', ru: 'Пасть. Она держит для неё глубинный путь закрытым.' }], ['pix', { en: 'That’s not a road. That’s a mouth.', ru: 'Это не дорога. Это глотка.' }], ['vera', { en: 'Then we close it.', ru: 'Значит, мы её заткнём.' }]],
       on: {
-        'maw:start': [['maw', 'GRRRAAAH…'], ['echo', 'The chains! Break its anchors!']],
-        'maw:1': [['vera', 'The chains are down! Pix — the switches on the perches!']],
-        'maw:2': [['echo', 'It calls its brood. Brick, they fear your fists.']],
-        maw: [['echo', 'The road is open. Beyond it… her throne. And the Heart.']],
+        'maw:start': [['maw', { en: 'GRRRAAAH…', ru: 'ГРРРАААХ…' }], ['echo', { en: 'The chains! Break its anchors!', ru: 'Цепи! Разбейте её якоря!' }]],
+        'maw:1': [['vera', { en: 'The chains are down! Pix — the switches on the perches!', ru: 'Цепи сброшены! Пикс — переключатели на насестах!' }]],
+        'maw:2': [['echo', { en: 'It calls its brood. Brick, they fear your fists.', ru: 'Она зовёт выводок. Брик, они боятся твоих кулаков.' }]],
+        maw: [['echo', { en: 'The road is open. Beyond it… her throne. And the Heart.', ru: 'Путь открыт. За ним… её трон. И Сердце.' }]],
       },
-      outro: [['pix', 'Who’s a good giant eel? Not you. You were bad.'], ['echo', 'Rest. Then come to the Heart. She is waiting for you.']],
+      outro: [['pix', { en: 'Who’s a good giant eel? Not you. You were bad.', ru: 'Кто тут хороший гигантский угорь? Не ты. Ты был плохой.' }], ['echo', { en: 'Rest. Then come to the Heart. She is waiting for you.', ru: 'Отдохните. Потом идите к Сердцу. Она ждёт вас.' }]],
     },
     def: {
       theme: 'abyss',
@@ -1348,18 +1353,18 @@ function theMaw() {
         { type: 'switch', id: 'm2', p: [15.5, 2.2, 34.5], mode: 'timed', time: 12 },
         { type: 'switch', id: 'm3', p: [0, 2.2, 65.5], mode: 'timed', time: 12 },
         { type: 'portal', p: [0, 0, 73], when: 'maw' },
-        sign(3, 0, -3, 'THE DEEP ROAD · closed'),
+        sign(3, 0, -3, { en: 'THE DEEP ROAD · closed', ru: 'ГЛУБИННЫЙ ПУТЬ · закрыто' }),
       ],
       enemies: [
-        { type: 'boss', kind: 'maw', id: 'maw', name: 'The Maw', p: [0, 4.6, 50], floor: 0, wake: 19, phases: [
+        { type: 'boss', kind: 'maw', id: 'maw', name: { en: 'The Maw', ru: 'Пасть' }, p: [0, 4.6, 50], floor: 0, wake: 19, phases: [
           { need: 'cracked', ids: ['a1', 'a2', 'a3'], window: 7, hits: 3, attacks: ['volley', 'sweep'] },
           { need: 'switches', ids: ['m1', 'm2', 'm3'], window: 6, hits: 3, attacks: ['volley', 'ring', 'sweep'], rate: 1.1 },
           { need: 'minions', minions: 3, window: 6, hits: 3, attacks: ['volley', 'ring', 'sweep'], rate: 1.25 },
         ] },
       ],
       tips: [
-        tip(0, 0, 29, 3, 'The arena. Brick: pound the three glowing anchors. Everyone else: keep moving!'),
-        tip(-14, 0, 37, 3, 'Perch switches: Pix double-jumps up, Vera can zap them from the floor.'),
+        tip(0, 0, 29, 3, { en: 'The arena. Brick: pound the three glowing anchors. Everyone else: keep moving!', ru: 'Арена. Брик: бей о землю по трём светящимся якорям. Остальные — не стойте на месте!' }),
+        tip(-14, 0, 37, 3, { en: 'Perch switches: Pix double-jumps up, Vera can zap them from the floor.', ru: 'Переключатели на насестах: Пикс забирается двойным прыжком, Вера может бить по ним разрядом с пола.' }),
       ],
     },
   };
@@ -1397,29 +1402,29 @@ function heartOfTheRift() {
     crumbles.push({ p: [-8.25 + ix * 5.5, -0.5, 41.75 + iz * 5.5], s: [5.5, 1, 5.5], m: C, when: 'queen:1', once: true, delay: 0.4 + d * 0.25 });
   }
   return {
-    name: 'Heart of the Rift',
-    blurb: 'The Null Queen, two worlds, one last fight',
-    title: 'Heart of the Rift',
-    say: 'This is it. The Heart is under her throne. Everyone we’ve met down here is counting on us.',
-    intro: 'Above the Underside floats the Null Queen’s throne, and beneath it beats the Rift Heart — the light of the whole city, stolen shard by shard. Echo has one last secret: it was the Warden. It never held the rift shut to trap the city. It held it shut to keep her out.',
+    name: { en: 'Heart of the Rift', ru: 'Сердце Разлома' },
+    blurb: { en: 'The Null Queen, two worlds, one last fight', ru: 'Королева Пустоты: два мира, последний бой' },
+    title: { en: 'Heart of the Rift', ru: 'Сердце Разлома' },
+    say: { en: 'This is it. The Heart is under her throne. Everyone we’ve met down here is counting on us.', ru: 'Вот и всё. Сердце под её троном. Все, кого мы встретили здесь, внизу, рассчитывают на нас.' },
+    intro: { en: 'Above the Underside floats the Null Queen’s throne, and beneath it beats the Rift Heart — the light of the whole city, stolen shard by shard. Echo has one last secret: it was the Warden. It never held the rift shut to trap the city. It held it shut to keep her out.', ru: 'Над Изнанкой парит трон Королевы Пустоты, а под ним бьётся Сердце Разлома — свет всего города, украденный осколок за осколком. У Эхо осталась последняя тайна: Эхо и было Стражем. Страж держал разлом закрытым не для того, чтобы запереть город. Он не пускал её.' },
     brief: [
-      ['PHASE 1', 'Rim plates: Brick on the heavy one, Pix on the light one. Vera zaps — and the floor will not hold.', true],
-      ['PHASE 2 · 3', 'Below, Brick pounds her three crystal anchors. Then up the geysers: light the three rim nodes. Zap after each.', true],
-      ['DODGE', 'A glowing ring on the ground means something is about to fall there.', true],
-      ['MISSION', 'Hard: defeat the Queen without a single hit or fall.', true],
+      [{ en: 'PHASE 1', ru: 'ФАЗА 1' }, { en: 'Rim plates: Brick on the heavy one, Pix on the light one. Vera zaps — and the floor will not hold.', ru: 'Плиты по краю: Брик на тяжёлую, Пикс на лёгкую. Вера бьёт разрядом — и пол не выдержит.' }, true],
+      [{ en: 'PHASE 2 · 3', ru: 'ФАЗА 2 · 3' }, { en: 'Below, Brick pounds her three crystal anchors. Then up the geysers: light the three rim nodes. Zap after each.', ru: 'Внизу Брик разбивает три её кристальных якоря. Потом наверх на гейзерах: зажги три узла на краю. После каждого — разряд.' }, true],
+      [{ en: 'DODGE', ru: 'УВОРОТ' }, { en: 'A glowing ring on the ground means something is about to fall there.', ru: 'Светящееся кольцо на земле значит, что туда сейчас что-то упадёт.' }, true],
+      [{ en: 'MISSION', ru: 'МИССИЯ' }, { en: 'Hard: defeat the Queen without a single hit or fall.', ru: 'Сложно: победи Королеву, ни разу не получив урона и не упав.' }, true],
     ],
-    mission: { kind: 'nohit', text: 'defeat the Queen without a single hit' },
-    lesson: 'the whole adventure in one fight: plates, pounds, zaps and two worlds. The city’s lights are back — thanks to all three of you.',
+    mission: { kind: 'nohit', text: { en: 'defeat the Queen without a single hit', ru: 'победить Королеву без единого попадания' } },
+    lesson: { en: 'the whole adventure in one fight: plates, pounds, zaps and two worlds. The city’s lights are back — thanks to all three of you.', ru: 'всё приключение в одном бою: плиты, удары, разряды и два мира. Огни города вернулись — благодаря всем троим.' },
     story: {
-      intro: [['queen', 'Little lights. You came all the way down to give me the last of your shards?'], ['vera', 'We came to take the Heart back.'], ['queen', 'Then fall, like everything else.']],
-      at: [{ p: [0, 0, 30], r: 4, lines: [['echo', 'I was the Warden. I held the rift shut — against her. Finish what I could not.'], ['pix', 'Wait, WHAT? We punched you!'], ['echo', 'You set me free. Now set the city free.']] }],
+      intro: [['queen', { en: 'Little lights. You came all the way down to give me the last of your shards?', ru: 'Маленькие огоньки. Вы проделали такой путь, чтобы отдать мне последние осколки?' }], ['vera', { en: 'We came to take the Heart back.', ru: 'Мы пришли забрать Сердце.' }], ['queen', { en: 'Then fall, like everything else.', ru: 'Тогда падайте, как и всё остальное.' }]],
+      at: [{ p: [0, 0, 30], r: 4, lines: [['echo', { en: 'I was the Warden. I held the rift shut — against her. Finish what I could not.', ru: 'Страж — это я. Разлом был заперт от неё. Закончите то, что не удалось мне.' }], ['pix', { en: 'Wait, WHAT? We punched you!', ru: 'Стоп, ЧТО? Мы же тебя побили!' }], ['echo', { en: 'You set me free. Now set the city free.', ru: 'Вы меня освободили. Теперь освободите город.' }]] }],
       on: {
-        'queen:start': [['queen', 'Kneel, and I will make it quick.']],
-        'queen:1': [['queen', 'Enough! Let the floor take you!'], ['brick', 'Brick knows falling. Brick is not scared.']],
-        'queen:2': [['echo', 'She flees upward! Ride the geysers!'], ['vera', 'Everyone up — finish it on the rim!']],
-        queen: [['queen', 'The light… it burns…'], ['echo', 'The Heart beats again. Look — the city is waking.']],
+        'queen:start': [['queen', { en: 'Kneel, and I will make it quick.', ru: 'На колени — и всё закончится быстро.' }]],
+        'queen:1': [['queen', { en: 'Enough! Let the floor take you!', ru: 'Довольно! Пусть пол поглотит вас!' }], ['brick', { en: 'Brick knows falling. Brick is not scared.', ru: 'Брик знает, как падать. Брику не страшно.' }]],
+        'queen:2': [['echo', { en: 'She flees upward! Ride the geysers!', ru: 'Она бежит наверх! На гейзеры!' }], ['vera', { en: 'Everyone up — finish it on the rim!', ru: 'Все наверх — добьём её на краю!' }]],
+        queen: [['queen', { en: 'The light… it burns…', ru: 'Свет… он жжётся…' }], ['echo', { en: 'The Heart beats again. Look — the city is waking.', ru: 'Сердце снова бьётся. Смотрите — город просыпается.' }]],
       },
-      outro: [['vera', 'Every light in Neon City, back where it belongs.'], ['pix', 'Best. Team. Ever.'], ['brick', 'Brick agrees.'], ['echo', 'Thank you, heroes. The rift is quiet — for now.']],
+      outro: [['vera', { en: 'Every light in Neon City, back where it belongs.', ru: 'Все огни Неон-Сити снова на своих местах.' }], ['pix', { en: 'Best. Team. Ever.', ru: 'Лучшая. Команда. На свете.' }], ['brick', { en: 'Brick agrees.', ru: 'Брик согласен.' }], ['echo', { en: 'Thank you, heroes. The rift is quiet — for now.', ru: 'Спасибо, герои. Разлом затих — пока.' }]],
     },
     def: {
       theme: 'crystal',
@@ -1453,20 +1458,20 @@ function heartOfTheRift() {
         gate(-15, U, 36, [-13.5, 0, 42], { yaw: Math.PI / 2 }),
         gate(15, U, 64, [13.5, 0, 58], { yaw: -Math.PI / 2 }),
         { type: 'portal', p: [0, 0, 71.5], when: 'queen' },
-        sign(3, 0, -3, 'THE HEART · beneath the throne'),
+        sign(3, 0, -3, { en: 'THE HEART · beneath the throne', ru: 'СЕРДЦЕ · под троном' }),
       ],
       enemies: [
         { type: 'sentry', p: [0, 3, 18], path: [[-4, 3, 12], [4, 3, 22]], speed: 1.8, range: 9 },
-        { type: 'boss', kind: 'queen', id: 'queen', name: 'The Null Queen', p: [0, 6, 50], floor: 0, wake: 16, reach: 24, phases: [
+        { type: 'boss', kind: 'queen', id: 'queen', name: { en: 'The Null Queen', ru: 'Королева Пустоты' }, p: [0, 6, 50], floor: 0, wake: 16, reach: 24, phases: [
           { need: 'plates', ids: ['qp1', 'qp2'], hits: 3, attacks: ['volley', 'rain'] },
           { need: 'cracked', ids: ['qa1', 'qa2', 'qa3'], at: [0, U + 6, 50], floor: U, window: 7, hits: 3, attacks: ['volley', 'sweep'], rate: 1.1 },
           { need: 'nodes', ids: ['qn1', 'qn2', 'qn3'], at: [0, 6, 50], floor: 0, window: 6, hits: 3, attacks: ['volley', 'rain', 'ring'], rate: 1.2 },
         ] },
       ],
       tips: [
-        tip(0, 0, 31, 3, 'The throne. Brick to the heavy plate on the left rim, Pix to the light one on the right.'),
-        tip(0, U, 40, 5, 'The Underside! Brick: pound her three crystal anchors. Vera: zap her when the cage opens.'),
-        tip(-14, U, 38, 3, 'A geyser back up to the rim.'),
+        tip(0, 0, 31, 3, { en: 'The throne. Brick to the heavy plate on the left rim, Pix to the light one on the right.', ru: 'Трон. Брик — на тяжёлую плиту на левом краю, Пикс — на лёгкую справа.' }),
+        tip(0, U, 40, 5, { en: 'The Underside! Brick: pound her three crystal anchors. Vera: zap her when the cage opens.', ru: 'Изнанка! Брик: разбей три её кристальных якоря. Вера: бей её разрядом, когда клетка откроется.' }),
+        tip(-14, U, 38, 3, { en: 'A geyser back up to the rim.', ru: 'Гейзер обратно наверх, к краю.' }),
       ],
     },
   };
@@ -1521,28 +1526,28 @@ function prismLabs() {
     span(-6.5, 108, -4.5, 110, 6, 7.4, LAB),                               // a crate stack (shard, Pix / Vera)
   ];
   return {
-    chapter: 'Chapter 3 · The Prism Labs',
-    name: 'Prism Labs',
-    blurb: 'Above the clouds, where the rift was made',
-    title: 'Prism Labs',
-    say: 'The Heart’s light points up — above the clouds. There’s a lab up there that isn’t on any map.',
-    intro: 'With the Rift Heart back, Neon City glows again — but its light still bends toward the sky. The team follows it above the clouds to the Prism Labs, where someone built the Warden, opened the rift, and is still taking notes.',
+    chapter: { en: 'Chapter 3 · The Prism Labs', ru: 'Глава 3 · Лаборатории «Призма»' },
+    name: { en: 'Prism Labs', ru: 'Лаборатории «Призма»' },
+    blurb: { en: 'Above the clouds, where the rift was made', ru: 'Над облаками, где создали разлом' },
+    title: { en: 'Prism Labs', ru: 'Лаборатории «Призма»' },
+    say: { en: 'The Heart’s light points up — above the clouds. There’s a lab up there that isn’t on any map.', ru: 'Свет Сердца указывает вверх — за облака. Там лаборатория, которой нет ни на одной карте.' },
+    intro: { en: 'With the Rift Heart back, Neon City glows again — but its light still bends toward the sky. The team follows it above the clouds to the Prism Labs, where someone built the Warden, opened the rift, and is still taking notes.', ru: 'Сердце Разлома вернулось, и Неон-Сити снова сияет — но его свет всё ещё тянется к небу. Команда идёт за ним над облаками в Лаборатории «Призма», где кто-то построил Стража, открыл разлом и до сих пор делает заметки.' },
     brief: [
-      ['LOBBY', 'Brick: push the crate onto the heavy plate — the lab door opens while it sits there.', true],
-      ['LASERS', 'The laser grids blink: go between pulses. Brick walks straight through.', true],
-      ['TELEPORTER', 'The teleporter throws a hero up to the upper deck. Everyone has to ride it.', true],
-      ['MISSION', 'Collect {n} coins.', true],
+      [{ en: 'LOBBY', ru: 'ВЕСТИБЮЛЬ' }, { en: 'Brick: push the crate onto the heavy plate — the lab door opens while it sits there.', ru: 'Брик: задвинь ящик на тяжёлую плиту — пока он там, дверь лаборатории открыта.' }, true],
+      [{ en: 'LASERS', ru: 'ЛАЗЕРЫ' }, { en: 'The laser grids blink: go between pulses. Brick walks straight through.', ru: 'Лазерные сетки мигают: проходи между импульсами. Брик идёт прямо насквозь.' }, true],
+      [{ en: 'TELEPORTER', ru: 'ТЕЛЕПОРТ' }, { en: 'The teleporter throws a hero up to the upper deck. Everyone has to ride it.', ru: 'Телепорт забрасывает героя на верхнюю палубу. Пройти через него должны все.' }, true],
+      [{ en: 'MISSION', ru: 'МИССИЯ' }, { en: 'Collect {n} coins.', ru: 'Собери {n} {coins}.' }, true],
     ],
-    mission: { kind: 'coins', share: 0.6, text: 'collect {n} coins' },
-    lesson: 'labs reward the curious: coins in every corner, a niche only Brick reaches, a shelf only Pix climbs.',
+    mission: { kind: 'coins', share: 0.6, text: { en: 'collect {n} coins', ru: 'собрать {n} {coins}' } },
+    lesson: { en: 'labs reward the curious: coins in every corner, a niche only Brick reaches, a shelf only Pix climbs.', ru: 'лаборатории награждают любопытных: монеты в каждом углу, ниша, куда доберётся только Брик, и полка, на которую залезет только Пикс.' },
     story: {
-      intro: [['vera', 'A lab… above the clouds. Who builds a lab up here?'], ['echo', 'Someone who wanted to watch the city from very far away.'], ['pix', 'Creepy. Shiny. Mostly creepy.']],
+      intro: [['vera', { en: 'A lab… above the clouds. Who builds a lab up here?', ru: 'Лаборатория… над облаками. Кто строит лаборатории здесь?' }], ['echo', { en: 'Someone who wanted to watch the city from very far away.', ru: 'Тот, кто хотел смотреть на город издалека.' }], ['pix', { en: 'Creepy. Shiny. Mostly creepy.', ru: 'Жутко. Блестяще. В основном жутко.' }]],
       at: [
-        { p: [0, 0, 36], r: 4, lines: [['brick', 'Lasers. Brick goes first. Lasers tickle.']] },
-        { p: [0, 0, 56], r: 4, lines: [['architect', 'Visitors. How… unscheduled.'], ['vera', 'Who’s there?'], ['architect', 'Keep walking. I am taking notes.']] },
-        { p: [0, 6, 80], r: 4, lines: [['vera', 'A node. If I light it, that shuttle should run.']] },
+        { p: [0, 0, 36], r: 4, lines: [['brick', { en: 'Lasers. Brick goes first. Lasers tickle.', ru: 'Лазеры. Брик идёт первым. Лазеры щекочут.' }]] },
+        { p: [0, 0, 56], r: 4, lines: [['architect', { en: 'Visitors. How… unscheduled.', ru: 'Гости. Как… внепланово.' }], ['vera', { en: 'Who’s there?', ru: 'Кто здесь?' }], ['architect', { en: 'Keep walking. I am taking notes.', ru: 'Идите дальше. Я делаю заметки.' }]] },
+        { p: [0, 6, 80], r: 4, lines: [['vera', { en: 'A node. If I light it, that shuttle should run.', ru: 'Узел. Если я его зажгу, челнок должен поехать.' }]] },
       ],
-      outro: [['architect', 'Fascinating. Three variables I did not plan for.'], ['echo', 'That voice… I know it. He built the Warden.']],
+      outro: [['architect', { en: 'Fascinating. Three variables I did not plan for.', ru: 'Восхитительно. Три переменные, которых я не учёл.' }], ['echo', { en: 'That voice… I know it. He built the Warden.', ru: 'Этот голос… Я его знаю. Это он построил Стража.' }]],
     },
     def: {
       theme: 'lab',
@@ -1583,8 +1588,8 @@ function prismLabs() {
         { ...gate(0, 0, 60, [0, 6, 79], { yaw: 0, color: '#3cffd0' }), tag: 'g1' },
         { type: 'node', id: 'n1', p: [4.5, 7.2, 86] },
         { type: 'portal', p: [0, 6, 113] },
-        sign(3, 0, -3, 'PRISM LABS · visitors not expected'),
-        sign(-3, 0, 57, 'TELEPORTER ⇧ · upper deck'),
+        sign(3, 0, -3, { en: 'PRISM LABS · visitors not expected', ru: 'ЛАБОРАТОРИИ «ПРИЗМА» · посетителей не ждём' }),
+        sign(-3, 0, 57, { en: 'TELEPORTER ⇧ · upper deck', ru: 'ТЕЛЕПОРТ ⇧ · верхняя палуба' }),
       ],
       enemies: [
         { type: 'crawler', p: [6, 0, 28], range: 6 },
@@ -1593,11 +1598,11 @@ function prismLabs() {
         { type: 'turret', p: [5, 6, 111], range: 14, rate: 1 },
       ],
       tips: [
-        tip(0, 0, 12, 3, 'Coins everywhere in the labs! Collect them — every 25 gives a heart back.'),
-        tip(-5, 0, 19, 3, 'Brick: push this crate onto the heavy plate by the door.'),
-        tip(0, 0, 36, 3, 'Laser grids blink — wait for the gap. Brick can walk right through.'),
-        tip(0, 0, 58, 3, 'The teleporter! Each hero steps in to fly up to the upper deck.'),
-        tip(0, 6, 82, 3, 'Vera: zap the node on the pedestal to start the shuttle.'),
+        tip(0, 0, 12, 3, { en: 'Coins everywhere in the labs! Collect them — every 25 gives a heart back.', ru: 'В лабораториях повсюду монеты! Собирай — каждые 25 возвращают сердце.' }),
+        tip(-5, 0, 19, 3, { en: 'Brick: push this crate onto the heavy plate by the door.', ru: 'Брик: задвинь этот ящик на тяжёлую плиту у двери.' }),
+        tip(0, 0, 36, 3, { en: 'Laser grids blink — wait for the gap. Brick can walk right through.', ru: 'Лазерные сетки мигают — дождись просвета. Брик может пройти прямо насквозь.' }),
+        tip(0, 0, 58, 3, { en: 'The teleporter! Each hero steps in to fly up to the upper deck.', ru: 'Телепорт! Каждый герой встаёт в него и взлетает на верхнюю палубу.' }),
+        tip(0, 6, 82, 3, { en: 'Vera: zap the node on the pedestal to start the shuttle.', ru: 'Вера: ударь разрядом по узлу на постаменте, чтобы запустить челнок.' }),
       ],
     },
     solve: [
@@ -1644,26 +1649,26 @@ function containment() {
     post(-7, 84, 1.4, 0, 2.2, LAB), post(7, 84, 1.4, 0, 2.2, LAB),
   ];
   return {
-    name: 'Containment Breach',
-    blurb: 'The cells are open. Grab a blaster.',
-    title: 'Containment Breach',
-    say: 'Alarms everywhere. Whatever he kept in those cells is out — and it’s angry.',
-    intro: 'The Architect does not like visitors. He opens every containment cell in the Prism Labs at once. The team has blasters now — and a lot of crawlers, drones and turrets between them and the next deck.',
+    name: { en: 'Containment Breach', ru: 'Прорыв изоляции' },
+    blurb: { en: 'The cells are open. Grab a blaster.', ru: 'Камеры открыты. Хватай бластер.' },
+    title: { en: 'Containment Breach', ru: 'Прорыв изоляции' },
+    say: { en: 'Alarms everywhere. Whatever he kept in those cells is out — and it’s angry.', ru: 'Повсюду тревога. Всё, что он держал в этих камерах, вырвалось наружу — и оно злое.' },
+    intro: { en: 'The Architect does not like visitors. He opens every containment cell in the Prism Labs at once. The team has blasters now — and a lot of crawlers, drones and turrets between them and the next deck.', ru: 'Архитектор не любит гостей. Он разом открывает все изоляционные камеры Лабораторий «Призма». Теперь у команды есть бластеры — а между ней и следующей палубой куча ползунов, дронов и турелей.' },
     brief: [
-      ['BLASTER', 'Orange orbs are blasters: for 15 s every hero shoots with the ability button.', true],
-      ['BULKHEAD 1', 'Pix crawls through the low vent and throws the cell switch; Vera zaps the node on the wall.', true],
-      ['BULKHEAD 2', 'Brick: push the crate round the tanks onto the heavy plate.', true],
-      ['MISSION', 'Hard: frag every crawler, drone and turret.', true],
+      [{ en: 'BLASTER', ru: 'БЛАСТЕР' }, { en: 'Orange orbs are blasters: for 15 s every hero shoots with the ability button.', ru: 'Оранжевые сферы — это бластеры: 15 с любой герой стреляет кнопкой умения.' }, true],
+      [{ en: 'BULKHEAD 1', ru: 'ПЕРЕБОРКА 1' }, { en: 'Pix crawls through the low vent and throws the cell switch; Vera zaps the node on the wall.', ru: 'Пикс пролезает в низкий лаз и щёлкает переключателем камеры, а Вера бьёт разрядом по узлу на стене.' }, true],
+      [{ en: 'BULKHEAD 2', ru: 'ПЕРЕБОРКА 2' }, { en: 'Brick: push the crate round the tanks onto the heavy plate.', ru: 'Брик: обведи ящик вокруг баков и задвинь на тяжёлую плиту.' }, true],
+      [{ en: 'MISSION', ru: 'МИССИЯ' }, { en: 'Hard: frag every crawler, drone and turret.', ru: 'Сложно: уничтожь всех ползунов, дронов и турели.' }, true],
     ],
-    mission: { kind: 'hunter', text: 'frag every crawler, drone and turret' },
-    lesson: 'frags win fights, cover wins frags. Blasters turn the whole team into shooters — Brick still soaks the bolts.',
+    mission: { kind: 'hunter', text: { en: 'frag every crawler, drone and turret', ru: 'уничтожить всех ползунов, дронов и турели' } },
+    lesson: { en: 'frags win fights, cover wins frags. Blasters turn the whole team into shooters — Brick still soaks the bolts.', ru: 'фраги выигрывают бои, а укрытия выигрывают фраги. С бластерами стреляет вся команда — а Брик по-прежнему принимает заряды на себя.' },
     story: {
-      intro: [['architect', 'Specimens, meet the specimens.'], ['pix', 'Did he just call US specimens?'], ['vera', 'Blasters on. Stay behind cover.']],
+      intro: [['architect', { en: 'Specimens, meet the specimens.', ru: 'Образцы, знакомьтесь с образцами.' }], ['pix', { en: 'Did he just call US specimens?', ru: 'Он что, назвал НАС образцами?' }], ['vera', { en: 'Blasters on. Stay behind cover.', ru: 'Бластеры к бою. Держимся за укрытием.' }]],
       at: [
-        { p: [0, 0, 43], r: 4, lines: [['brick', 'Brick pushes. Everyone else shoots.']] },
-        { p: [0, 0, 79], r: 4, lines: [['architect', 'Remarkable. You cooperate. The Warden never did.'], ['echo', 'Because you built it to be alone.']] },
+        { p: [0, 0, 43], r: 4, lines: [['brick', { en: 'Brick pushes. Everyone else shoots.', ru: 'Брик толкает. Остальные стреляют.' }]] },
+        { p: [0, 0, 79], r: 4, lines: [['architect', { en: 'Remarkable. You cooperate. The Warden never did.', ru: 'Поразительно. Вы сотрудничаете. Страж так не умел.' }], ['echo', { en: 'Because you built it to be alone.', ru: 'Потому что ты создал его одиноким.' }]] },
       ],
-      outro: [['vera', 'All clear. Every last one.'], ['architect', 'Then come up to the reactor. I will show you what the light is for.']],
+      outro: [['vera', { en: 'All clear. Every last one.', ru: 'Чисто. Все до последнего.' }], ['architect', { en: 'Then come up to the reactor. I will show you what the light is for.', ru: 'Тогда поднимайтесь к реактору. Я покажу вам, для чего нужен свет.' }]],
     },
     def: {
       theme: 'lab',
@@ -1695,8 +1700,8 @@ function containment() {
         { type: 'plate', id: 'h1', p: [0, 0, 70], heavy: true },
         { type: 'door', p: [0, 0, 76.3], s: [4, 3.4, 0.6], when: 'h1' },
         { type: 'portal', p: [0, 1.2, 95] },
-        sign(3, 0, -3, 'CONTAINMENT · all cells open'),
-        sign(-4.5, 0, 22, 'CELL 3 · vent ⇢'),
+        sign(3, 0, -3, { en: 'CONTAINMENT · all cells open', ru: 'ИЗОЛЯТОР · все камеры открыты' }),
+        sign(-4.5, 0, 22, { en: 'CELL 3 · vent ⇢', ru: 'КАМЕРА 3 · лаз ⇢' }),
       ],
       enemies: [
         { type: 'crawler', p: [-5, 0, 24], range: 9 },
@@ -1712,9 +1717,9 @@ function containment() {
         { type: 'turret', p: [8, 0, 100], range: 15, rate: 1.1 },
       ],
       tips: [
-        tip(0, 0, 8, 3, 'Grab the orange blaster — then anyone can shoot with the ability button (E / ACTION).'),
-        tip(-5, 0, 16, 3, 'A low vent into the sealed cell — only Pix fits. The switch is inside.'),
-        tip(6, 0, 46, 3, 'Brick: push the crate left past the tanks, then up the corridor onto the heavy plate.'),
+        tip(0, 0, 8, 3, { en: 'Grab the orange blaster — then anyone can shoot with the ability button (E / ACTION).', ru: 'Хватай оранжевый бластер — тогда стрелять может любой герой кнопкой умения (E / ОГОНЬ).' }),
+        tip(-5, 0, 16, 3, { en: 'A low vent into the sealed cell — only Pix fits. The switch is inside.', ru: 'Низкий лаз в запертую камеру — пролезет только Пикс. Переключатель внутри.' }),
+        tip(6, 0, 46, 3, { en: 'Brick: push the crate left past the tanks, then up the corridor onto the heavy plate.', ru: 'Брик: толкни ящик влево мимо баков, потом по коридору — на тяжёлую плиту.' }),
       ],
       powers: [{ kind: 'blaster', p: [0, 1, 8] }, { kind: 'blaster', p: [-6, 1, 44] }, { kind: 'shield', p: [6, 1, 44] }, { kind: 'blaster', p: [0, 1, 79] }, { kind: 'speed', p: [-8, 1, 80] }],
     },
@@ -1752,26 +1757,26 @@ function reactorSpire() {
   ];
   const crumbles = [25.2, 27.6, 30, 32.4, 34.8].map((z, i) => ({ p: [i % 2 ? 0.6 : -0.6, 2.15, z], s: [3, 0.5, 2.2], m: LAB, delay: 0.6, back: 2.5 }));
   return {
-    name: 'The Reactor Spire',
-    blurb: 'Up the spire before the reactor wakes',
-    title: 'The Reactor Spire',
-    say: 'He said “come up”. So we go up. Fast.',
-    intro: 'The Prism Labs run on a reactor that drinks the city’s light. Its spire climbs past crumbling catwalks, lifts and launch pads to the top terrace, where the Architect’s chamber waits. The higher you go, the further the fall — but the Underside always catches you.',
+    name: { en: 'The Reactor Spire', ru: 'Шпиль реактора' },
+    blurb: { en: 'Up the spire before the reactor wakes', ru: 'Наверх, пока реактор спит' },
+    title: { en: 'The Reactor Spire', ru: 'Шпиль реактора' },
+    say: { en: 'He said “come up”. So we go up. Fast.', ru: 'Он сказал «поднимайтесь». Значит, поднимаемся. Быстро.' },
+    intro: { en: 'The Prism Labs run on a reactor that drinks the city’s light. Its spire climbs past crumbling catwalks, lifts and launch pads to the top terrace, where the Architect’s chamber waits. The higher you go, the further the fall — but the Underside always catches you.', ru: 'Лаборатории «Призма» работают на реакторе, который пьёт свет города. Его шпиль поднимается мимо осыпающихся мостков, лифтов и катапульт к верхней террасе, где ждёт зал Архитектора. Чем выше, тем дольше падать — но Изнанка всегда тебя поймает.' },
     brief: [
-      ['CATWALK', 'The catwalk tiles crumble a moment after you step on them. Keep moving.', true],
-      ['LAUNCH PAD', 'Nobody can jump to terrace 4 — the launch pad throws you up. Steer forward in the air.', true],
-      ['SHUTTLE', 'Vera: zap the node on terrace 3 to start the shuttles.', true],
-      ['MISSION', 'Hard: reach the top in under 2:30.', true],
+      [{ en: 'CATWALK', ru: 'МОСТКИ' }, { en: 'The catwalk tiles crumble a moment after you step on them. Keep moving.', ru: 'Плитки мостков осыпаются через мгновение после шага. Не останавливайся.' }, true],
+      [{ en: 'LAUNCH PAD', ru: 'КАТАПУЛЬТА' }, { en: 'Nobody can jump to terrace 4 — the launch pad throws you up. Steer forward in the air.', ru: 'На террасу 4 не запрыгнуть — туда забрасывает катапульта. В воздухе рули вперёд.' }, true],
+      [{ en: 'SHUTTLE', ru: 'ЧЕЛНОК' }, { en: 'Vera: zap the node on terrace 3 to start the shuttles.', ru: 'Вера: ударь разрядом по узлу на террасе 3, чтобы запустить челноки.' }, true],
+      [{ en: 'MISSION', ru: 'МИССИЯ' }, { en: 'Hard: reach the top in under 2:30.', ru: 'Сложно: доберись до вершины быстрее чем за 2:30.' }, true],
     ],
-    mission: { kind: 'time', t: 150, text: 'clear it in under 2:30' },
-    lesson: 'momentum. Crumbling tiles, lifts and pads all punish waiting — the fastest route is the one you planned.',
+    mission: { kind: 'time', t: 150, text: { en: 'clear it in under 2:30', ru: 'пройти быстрее чем за 2:30' } },
+    lesson: { en: 'momentum. Crumbling tiles, lifts and pads all punish waiting — the fastest route is the one you planned.', ru: 'инерция. Осыпающиеся плитки, лифты и катапульты наказывают за ожидание — самый быстрый путь тот, что продуман заранее.' },
     story: {
-      intro: [['pix', 'Up? How far up?'], ['vera', 'All of it.'], ['brick', 'Brick does not like up. Brick will do up.']],
+      intro: [['pix', { en: 'Up? How far up?', ru: 'Наверх? А насколько наверх?' }], ['vera', { en: 'All of it.', ru: 'До самого конца.' }], ['brick', { en: 'Brick does not like up. Brick will do up.', ru: 'Брик не любит наверх. Но Брик пойдёт наверх.' }]],
       at: [
-        { p: [0, 7.4, 53], r: 4, lines: [['architect', 'Do you know what the Rift Heart is? A battery. The best I ever built.']] },
-        { p: [0, 11.4, 70], r: 4, lines: [['echo', 'He made the rift to fill it. The Queen was his first experiment.'], ['vera', 'And the city was his power plant.']] },
+        { p: [0, 7.4, 53], r: 4, lines: [['architect', { en: 'Do you know what the Rift Heart is? A battery. The best I ever built.', ru: 'Знаете, что такое Сердце Разлома? Батарейка. Лучшая из всех, что я построил.' }]] },
+        { p: [0, 11.4, 70], r: 4, lines: [['echo', { en: 'He made the rift to fill it. The Queen was his first experiment.', ru: 'Он создал разлом, чтобы её заряжать. Королева была его первым экспериментом.' }], ['vera', { en: 'And the city was his power plant.', ru: 'А город был его электростанцией.' }]] },
       ],
-      outro: [['architect', 'Come in, then. Let us see how your little team does against its designer.']],
+      outro: [['architect', { en: 'Come in, then. Let us see how your little team does against its designer.', ru: 'Что ж, входите. Посмотрим, как ваша маленькая команда справится с тем, кто всё это сконструировал.' }]],
     },
     def: {
       theme: 'lab',
@@ -1807,7 +1812,7 @@ function reactorSpire() {
         { type: 'bounce', p: [0, 7.4, 59], power: 16 },
         { type: 'node', id: 'n3', p: [5, 8.6, 57.5] },
         { type: 'portal', p: [0, 11.4, 95] },
-        sign(3, 0, -3, 'REACTOR SPIRE · authorised staff only'),
+        sign(3, 0, -3, { en: 'REACTOR SPIRE · authorised staff only', ru: 'ШПИЛЬ РЕАКТОРА · только для персонала' }),
       ],
       enemies: [
         { type: 'crawler', p: [3, 2.4, 40], range: 6 },
@@ -1815,9 +1820,9 @@ function reactorSpire() {
         { type: 'turret', p: [-5, 11.4, 92], range: 14, rate: 1 },
       ],
       tips: [
-        tip(0, 2.4, 22, 3, 'The catwalk crumbles — keep running. Fall and the Underside catches you.'),
-        tip(0, 2.4, 44, 3, 'The lift rises to terrace 3. Hop on.'),
-        tip(0, 7.4, 56, 3, 'Launch pad! It throws you up — steer forward onto terrace 4. Vera: zap the node first.'),
+        tip(0, 2.4, 22, 3, { en: 'The catwalk crumbles — keep running. Fall and the Underside catches you.', ru: 'Мостки осыпаются — беги не останавливаясь. Упадёшь — поймает Изнанка.' }),
+        tip(0, 2.4, 44, 3, { en: 'The lift rises to terrace 3. Hop on.', ru: 'Лифт поднимается на террасу 3. Запрыгивай.' }),
+        tip(0, 7.4, 56, 3, { en: 'Launch pad! It throws you up — steer forward onto terrace 4. Vera: zap the node first.', ru: 'Катапульта! Она подбрасывает вверх — рули вперёд на террасу 4. Вера: сначала ударь разрядом по узлу.' }),
       ],
     },
     solve: [
@@ -1855,28 +1860,28 @@ function theArchitect() {
     post(-3.5, 79.5, 0.6, 0, 6, LG), post(3.5, 79.5, 0.6, 0, 6, LG), span(-3.5, 79.3, 3.5, 79.7, 5.6, 6, LG),
   ];
   return {
-    name: 'The Architect',
-    blurb: 'Its designer wants the Heart back',
-    title: 'The Architect',
-    say: 'This is him. He made the rift, the Warden, the Queen — all of it. Let’s end it together.',
-    intro: 'At the top of the spire, in a round lab above the clouds, the Architect waits in a white shell of his own design. He wants the Rift Heart back in his reactor — and the city dark for good. He has planned for everything except three heroes who work as one.',
+    name: { en: 'The Architect', ru: 'Архитектор' },
+    blurb: { en: 'Its designer wants the Heart back', ru: 'Создатель хочет вернуть Сердце' },
+    title: { en: 'The Architect', ru: 'Архитектор' },
+    say: { en: 'This is him. He made the rift, the Warden, the Queen — all of it. Let’s end it together.', ru: 'Это он. Он создал разлом, Стража, Королеву — всё это. Покончим с этим вместе.' },
+    intro: { en: 'At the top of the spire, in a round lab above the clouds, the Architect waits in a white shell of his own design. He wants the Rift Heart back in his reactor — and the city dark for good. He has planned for everything except three heroes who work as one.', ru: 'На вершине шпиля, в круглой лаборатории над облаками, Архитектор ждёт в белом панцире собственной конструкции. Он хочет вернуть Сердце Разлома в свой реактор — и навсегда погрузить город во тьму. Он предусмотрел всё, кроме трёх героев, действующих как один.' },
     brief: [
-      ['PHASE 1', 'Brick holds the heavy plate, Pix the light one: its prism shield drops — zap it three times.', true],
-      ['PHASE 2', 'Vera: light the three timed nodes on the pylons, then zap it three times.', true],
-      ['PHASE 3', 'Brick pounds its armoured drones; zap after. Blasters let everyone shoot it when it is open.', true],
-      ['MISSION', 'Expert: win without a single power-up.', true],
+      [{ en: 'PHASE 1', ru: 'ФАЗА 1' }, { en: 'Brick holds the heavy plate, Pix the light one: its prism shield drops — zap it three times.', ru: 'Брик держит тяжёлую плиту, Пикс — лёгкую: призменный щит падает — трижды ударь разрядом.' }, true],
+      [{ en: 'PHASE 2', ru: 'ФАЗА 2' }, { en: 'Vera: light the three timed nodes on the pylons, then zap it three times.', ru: 'Вера: зажги три узла с таймером на опорах, потом трижды ударь разрядом.' }, true],
+      [{ en: 'PHASE 3', ru: 'ФАЗА 3' }, { en: 'Brick pounds its armoured drones; zap after. Blasters let everyone shoot it when it is open.', ru: 'Брик разбивает бронированных дронов, после — разряд. С бластерами стрелять в него, когда он открыт, может каждый.' }, true],
+      [{ en: 'MISSION', ru: 'МИССИЯ' }, { en: 'Expert: win without a single power-up.', ru: 'Эксперт: победи без единого бонуса.' }, true],
     ],
-    mission: { kind: 'nopower', text: 'win without a single power-up' },
-    lesson: 'no plan survives three heroes. The Architect counted on you being alone — together, every phase had an answer.',
+    mission: { kind: 'nopower', text: { en: 'win without a single power-up', ru: 'победить без единого бонуса' } },
+    lesson: { en: 'no plan survives three heroes. The Architect counted on you being alone — together, every phase had an answer.', ru: 'ни один план не выдерживает встречи с тремя героями. Архитектор рассчитывал на одиночку — а вместе у вас нашёлся ответ на каждую фазу.' },
     story: {
-      intro: [['architect', 'Welcome to my lab. Return the Heart, and I will let you watch the city go dark from up here.'], ['vera', 'No deal.'], ['architect', 'Then I shall take you apart and see how you work.']],
+      intro: [['architect', { en: 'Welcome to my lab. Return the Heart, and I will let you watch the city go dark from up here.', ru: 'Добро пожаловать в мою лабораторию. Верните Сердце — и я позволю вам смотреть отсюда, как гаснет город.' }], ['vera', { en: 'No deal.', ru: 'Не договоримся.' }], ['architect', { en: 'Then I shall take you apart and see how you work.', ru: 'Тогда я разберу вас и посмотрю, как вы устроены.' }]],
       on: {
-        'architect:start': [['architect', 'Begin the experiment.'], ['echo', 'The plates! Its shield draws power through them!']],
-        'architect:1': [['architect', 'Interesting. Again.'], ['vera', 'The pylons — I’ll light them!']],
-        'architect:2': [['architect', 'Drones! Restrain them!'], ['brick', 'Brick restrains. Brick pounds.']],
-        architect: [['architect', 'Impossible… three variables… I did not…'], ['echo', 'It’s over. The light goes home.']],
+        'architect:start': [['architect', { en: 'Begin the experiment.', ru: 'Начинаем эксперимент.' }], ['echo', { en: 'The plates! Its shield draws power through them!', ru: 'Плиты! Через них его щит берёт энергию!' }]],
+        'architect:1': [['architect', { en: 'Interesting. Again.', ru: 'Интересно. Ещё раз.' }], ['vera', { en: 'The pylons — I’ll light them!', ru: 'Опоры — я их зажгу!' }]],
+        'architect:2': [['architect', { en: 'Drones! Restrain them!', ru: 'Дроны! Задержать их!' }], ['brick', { en: 'Brick restrains. Brick pounds.', ru: 'Брик задерживает. Брик бьёт.' }]],
+        architect: [['architect', { en: 'Impossible… three variables… I did not…', ru: 'Невозможно… три переменные… я не…' }], ['echo', { en: 'It’s over. The light goes home.', ru: 'Всё кончено. Свет возвращается домой.' }]],
       },
-      outro: [['echo', 'The rift is closing. Every shard you carried is going home.'], ['pix', 'So… what do we do tomorrow?'], ['vera', 'Same as always. Look after the city — together.']],
+      outro: [['echo', { en: 'The rift is closing. Every shard you carried is going home.', ru: 'Разлом закрывается. Каждый осколок, что вы несли, возвращается домой.' }], ['pix', { en: 'So… what do we do tomorrow?', ru: 'И… что будем делать завтра?' }], ['vera', { en: 'Same as always. Look after the city — together.', ru: 'То же, что всегда. Присматривать за городом — вместе.' }]],
     },
     def: {
       theme: 'lab',
@@ -1904,18 +1909,18 @@ function theArchitect() {
         { type: 'node', id: 'an2', p: [15, 2.2, 50], time: 12 },
         { type: 'node', id: 'an3', p: [0, 2.2, 66], time: 12 },
         { type: 'portal', p: [0, 0, 75], when: 'architect' },
-        sign(3, 0, -3, 'THE ARCHITECT · do not disturb'),
+        sign(3, 0, -3, { en: 'THE ARCHITECT · do not disturb', ru: 'АРХИТЕКТОР · не беспокоить' }),
       ],
       enemies: [
-        { type: 'boss', kind: 'architect', id: 'architect', name: 'The Architect', p: [0, 5.2, 50], floor: 0, wake: 18, reach: 30, phases: [
+        { type: 'boss', kind: 'architect', id: 'architect', name: { en: 'The Architect', ru: 'Архитектор' }, p: [0, 5.2, 50], floor: 0, wake: 18, reach: 30, phases: [
           { need: 'plates', ids: ['ap1', 'ap2'], window: 7, hits: 3, attacks: ['volley', 'sweep'] },
           { need: 'nodes', ids: ['an1', 'an2', 'an3'], window: 6, hits: 3, attacks: ['volley', 'ring', 'sweep'], rate: 1.15 },
           { need: 'minions', minions: 3, window: 6, hits: 3, attacks: ['volley', 'ring', 'sweep', 'rain'], rate: 1.3 },
         ] },
       ],
       tips: [
-        tip(0, 0, 27, 3, 'The Architect’s lab. Brick: the heavy plate on the left. Pix: the light plate on the right.'),
-        tip(-14, 0, 46, 3, 'Node pylons: Vera zaps all three — they stay lit for 12 s.'),
+        tip(0, 0, 27, 3, { en: 'The Architect’s lab. Brick: the heavy plate on the left. Pix: the light plate on the right.', ru: 'Лаборатория Архитектора. Брик — тяжёлая плита слева. Пикс — лёгкая плита справа.' }),
+        tip(-14, 0, 46, 3, { en: 'Node pylons: Vera zaps all three — they stay lit for 12 s.', ru: 'Опоры с узлами: Вера бьёт разрядом по всем трём — они горят 12 с.' }),
       ],
       powers: [{ kind: 'blaster', p: [-16, 1, 36] }, { kind: 'shield', p: [16, 1, 36] }, { kind: 'blaster', p: [16, 1, 64] }, { kind: 'speed', p: [-16, 1, 64] }],
     },
@@ -1963,27 +1968,27 @@ function auroraGlacier() {
   // the thin-ice bridge: cracks a moment after you step on it, re-freezes after a few seconds
   const crumbles = [51.2, 53.6, 56, 58.4, 60.8].map((z, i) => ({ p: [i % 2 ? 0.5 : -0.5, 1.25, z], s: [3, 0.5, 2.2], m: ICE, delay: 0.7, back: 3 }));
   return {
-    chapter: 'Chapter 4 · The Aurora Glacier',
-    name: 'Aurora Glacier',
-    blurb: 'Polar night, and the ice is moving',
-    title: 'Aurora Glacier',
-    say: 'Echo picked up a cold signal from the north. The last shard of the rift — frozen in a glacier.',
-    intro: 'The rift is closed, but one shard flew north when the Architect fell. Now the aurora over the glacier glows the wrong colour, and something huge sleeps under the ice. The team follows the signal across a frozen lake where nothing stops sliding.',
+    chapter: { en: 'Chapter 4 · The Aurora Glacier', ru: 'Глава 4 · Ледник Сияния' },
+    name: { en: 'Aurora Glacier', ru: 'Ледник Сияния' },
+    blurb: { en: 'Polar night, and the ice is moving', ru: 'Полярная ночь, и лёд в движении' },
+    title: { en: 'Aurora Glacier', ru: 'Ледник Сияния' },
+    say: { en: 'Echo picked up a cold signal from the north. The last shard of the rift — frozen in a glacier.', ru: 'Эхо поймало холодный сигнал с севера. Последний осколок разлома — вмёрз в ледник.' },
+    intro: { en: 'The rift is closed, but one shard flew north when the Architect fell. Now the aurora over the glacier glows the wrong colour, and something huge sleeps under the ice. The team follows the signal across a frozen lake where nothing stops sliding.', ru: 'Разлом закрыт, но когда Архитектор пал, один осколок улетел на север. Теперь сияние над ледником горит не тем цветом, а подо льдом спит что-то огромное. Команда идёт за сигналом через замёрзшее озеро, где ничто не перестаёт скользить.' },
     brief: [
-      ['NEW · ICE', 'Ice floors are slippery: you speed up slowly and slide when you let go. Plan your stops.', true],
-      ['THIN ICE', 'The ice bridge cracks a moment after you step on it — keep moving, it re-freezes.', true],
-      ['GATE', 'Get everyone to the gate, then Vera zaps the node on the rock — it stays open for 20 s.', true],
-      ['MISSION', 'Expert: get through without a single frag.', true],
+      [{ en: 'NEW · ICE', ru: 'НОВОЕ · ЛЁД' }, { en: 'Ice floors are slippery: you speed up slowly and slide when you let go. Plan your stops.', ru: 'Ледяной пол скользкий: разгоняешься медленно, а отпустишь — скользишь дальше. Продумывай остановки.' }, true],
+      [{ en: 'THIN ICE', ru: 'ТОНКИЙ ЛЁД' }, { en: 'The ice bridge cracks a moment after you step on it — keep moving, it re-freezes.', ru: 'Ледяной мост трескается через мгновение после шага — не останавливайся, он снова замёрзнет.' }, true],
+      [{ en: 'GATE', ru: 'ВОРОТА' }, { en: 'Get everyone to the gate, then Vera zaps the node on the rock — it stays open for 20 s.', ru: 'Собери всех у ворот, потом Вера бьёт разрядом по узлу на скале — ворота открыты 20 с.' }, true],
+      [{ en: 'MISSION', ru: 'МИССИЯ' }, { en: 'Expert: get through without a single frag.', ru: 'Эксперт: пройди, никого не уничтожив.' }, true],
     ],
-    mission: { kind: 'pacifist', text: 'no frags — sneak past everything' },
-    lesson: 'not every fight is worth it. Sliding past a crawler takes timing; fragging it costs you the mission.',
+    mission: { kind: 'pacifist', text: { en: 'no frags — sneak past everything', ru: 'без фрагов — прокрасться мимо всех' } },
+    lesson: { en: 'not every fight is worth it. Sliding past a crawler takes timing; fragging it costs you the mission.', ru: 'не каждый бой того стоит. Проскользнуть мимо ползуна — дело расчёта, а уничтожить его — значит провалить миссию.' },
     story: {
-      intro: [['pix', 'Cold. Cold cold cold.'], ['brick', 'Brick likes cold. Brick does not slide. Brick… slides.'], ['echo', 'Don’t hurt the creatures here. They’re only frozen and scared.']],
+      intro: [['pix', { en: 'Cold. Cold cold cold.', ru: 'Холодно. Холодно-холодно-холодно.' }], ['brick', { en: 'Brick likes cold. Brick does not slide. Brick… slides.', ru: 'Брик любит холод. Брик не скользит. Брик… скользит.' }], ['echo', { en: 'Don’t hurt the creatures here. They’re only frozen and scared.', ru: 'Не трогайте здешних созданий. Они просто замёрзли и напуганы.' }]],
       at: [
-        { p: [0, 1.5, 44], r: 4, lines: [['vera', 'That bridge is thin ice. One at a time — and don’t stop.']] },
-        { p: [0, 1.5, 70], r: 4, lines: [['echo', 'Under the glacier… something is breathing.']] },
+        { p: [0, 1.5, 44], r: 4, lines: [['vera', { en: 'That bridge is thin ice. One at a time — and don’t stop.', ru: 'Этот мост — тонкий лёд. По одному — и не останавливаться.' }]] },
+        { p: [0, 1.5, 70], r: 4, lines: [['echo', { en: 'Under the glacier… something is breathing.', ru: 'Под ледником… что-то дышит.' }]] },
       ],
-      outro: [['vera', 'Not a single shot fired.'], ['echo', 'Good. Save your strength. The shard is guarded.']],
+      outro: [['vera', { en: 'Not a single shot fired.', ru: 'Ни одного выстрела.' }], ['echo', { en: 'Good. Save your strength. The shard is guarded.', ru: 'Хорошо. Берегите силы. Осколок охраняют.' }]],
     },
     def: {
       theme: 'ice',
@@ -2013,7 +2018,7 @@ function auroraGlacier() {
         { type: 'node', id: 'gn', p: [5.5, 3, 74], time: 20 },
         { type: 'door', p: [0, 1.5, 80.3], s: [4, 3.4, 0.6], when: 'gn' },
         { type: 'portal', p: [0, 1.5, 89] },
-        sign(3, 0, -3, 'AURORA GLACIER · thin ice'),
+        sign(3, 0, -3, { en: 'AURORA GLACIER · thin ice', ru: 'ЛЕДНИК СИЯНИЯ · тонкий лёд' }),
       ],
       enemies: [
         { type: 'crawler', p: [-4, 0, 20], range: 6 },
@@ -2022,9 +2027,9 @@ function auroraGlacier() {
         { type: 'crawler', p: [-4, 1.5, 76], range: 4 },
       ],
       tips: [
-        tip(0, 0, 9, 3, 'Ice! You slide when you let go — start turning early.'),
-        tip(0, 1.5, 47, 3, 'Thin ice ahead: it cracks under you. Don’t stop on it.'),
-        tip(0, 1.5, 70, 3, 'Everyone to the gate first — then Vera zaps the node: it opens for 20 seconds.'),
+        tip(0, 0, 9, 3, { en: 'Ice! You slide when you let go — start turning early.', ru: 'Лёд! Отпустишь — заскользишь. Начинай поворачивать заранее.' }),
+        tip(0, 1.5, 47, 3, { en: 'Thin ice ahead: it cracks under you. Don’t stop on it.', ru: 'Впереди тонкий лёд: он трескается под ногами. Не останавливайся на нём.' }),
+        tip(0, 1.5, 70, 3, { en: 'Everyone to the gate first — then Vera zaps the node: it opens for 20 seconds.', ru: 'Сначала все к воротам — потом Вера бьёт разрядом по узлу: ворота откроются на 20 секунд.' }),
       ],
     },
     solve: [
@@ -2064,26 +2069,26 @@ function relayStation() {
     span(11.4, 64, 12, 82, 4.5, 5.5, 'stone'),
   ];
   return {
-    name: 'The Relay Station',
-    blurb: 'A weather station, frozen solid',
-    title: 'The Relay Station',
-    say: 'A weather station. If we power its antenna, we can track the shard.',
-    intro: 'Halfway up the glacier stands an abandoned relay station, frozen shut. Its antenna could pinpoint the shard — if the team can thaw the doors, restart the generator and climb to the roof before the aurora fades.',
+    name: { en: 'The Relay Station', ru: 'Станция связи' },
+    blurb: { en: 'A weather station, frozen solid', ru: 'Метеостанция, замёрзшая насквозь' },
+    title: { en: 'The Relay Station', ru: 'Станция связи' },
+    say: { en: 'A weather station. If we power its antenna, we can track the shard.', ru: 'Метеостанция. Если запитать её антенну, мы сможем отследить осколок.' },
+    intro: { en: 'Halfway up the glacier stands an abandoned relay station, frozen shut. Its antenna could pinpoint the shard — if the team can thaw the doors, restart the generator and climb to the roof before the aurora fades.', ru: 'На полпути к вершине ледника стоит заброшенная станция связи, вся вмёрзшая в лёд. Её антенна может точно найти осколок — если команда успеет оттаять двери, перезапустить генератор и забраться на крышу, пока не погасло сияние.' },
     brief: [
-      ['HEATER', 'Brick: push the crate onto the heater plate — the ice wall melts while it sits there.', true],
-      ['GENERATOR', 'Pix crawls through the frozen vent and throws the generator switch: the lift runs.', true],
-      ['ANTENNA', 'Vera zaps both antenna nodes — a shuttle starts running to the far ledge.', true],
-      ['MISSION', 'Collect {n} coins.', true],
+      [{ en: 'HEATER', ru: 'НАГРЕВ' }, { en: 'Brick: push the crate onto the heater plate — the ice wall melts while it sits there.', ru: 'Брик: задвинь ящик на плиту обогрева — пока он там стоит, ледяная стена тает.' }, true],
+      [{ en: 'GENERATOR', ru: 'ГЕНЕРАТОР' }, { en: 'Pix crawls through the frozen vent and throws the generator switch: the lift runs.', ru: 'Пикс пролезает в замёрзший лаз и включает генератор — и лифт заработает.' }, true],
+      [{ en: 'ANTENNA', ru: 'АНТЕННА' }, { en: 'Vera zaps both antenna nodes — a shuttle starts running to the far ledge.', ru: 'Вера бьёт разрядом по обоим узлам антенны — и к дальнему уступу пойдёт челнок.' }, true],
+      [{ en: 'MISSION', ru: 'МИССИЯ' }, { en: 'Collect {n} coins.', ru: 'Собери {n} {coins}.' }, true],
     ],
-    mission: { kind: 'coins', share: 0.75, text: 'collect {n} coins' },
-    lesson: 'a station is a machine: heat, power, signal — each hero runs one part of it.',
+    mission: { kind: 'coins', share: 0.75, text: { en: 'collect {n} coins', ru: 'собрать {n} {coins}' } },
+    lesson: { en: 'a station is a machine: heat, power, signal — each hero runs one part of it.', ru: 'станция — это машина: тепло, энергия, сигнал, и каждый герой отвечает за свою часть.' },
     story: {
-      intro: [['vera', 'Heat first, then power, then the antenna.'], ['pix', 'I call the vent!'], ['brick', 'Brick calls the crate.']],
+      intro: [['vera', { en: 'Heat first, then power, then the antenna.', ru: 'Сначала тепло, потом энергия, потом антенна.' }], ['pix', { en: 'I call the vent!', ru: 'Чур, лаз мой!' }], ['brick', { en: 'Brick calls the crate.', ru: 'Чур, ящик — Брика.' }]],
       at: [
-        { p: [0, 0, 34], r: 4, lines: [['echo', 'The generator is behind that wall. Only Pix will fit.']] },
-        { p: [-7, 4.5, 60], r: 4, lines: [['vera', 'Two nodes on the antenna. Light both.']] },
+        { p: [0, 0, 34], r: 4, lines: [['echo', { en: 'The generator is behind that wall. Only Pix will fit.', ru: 'Генератор за той стеной. Пролезет только Пикс.' }]] },
+        { p: [-7, 4.5, 60], r: 4, lines: [['vera', { en: 'Two nodes on the antenna. Light both.', ru: 'Два узла на антенне. Зажигаем оба.' }]] },
       ],
-      outro: [['echo', 'Signal locked. The shard is in the Wyrm’s nest, at the top of the glacier.'], ['brick', 'Wyrm. Big?'], ['echo', 'Very.']],
+      outro: [['echo', { en: 'Signal locked. The shard is in the Wyrm’s nest, at the top of the glacier.', ru: 'Сигнал пойман. Осколок в гнезде Змея, на вершине ледника.' }], ['brick', { en: 'Wyrm. Big?', ru: 'Змей. Большой?' }], ['echo', { en: 'Very.', ru: 'Очень.' }]],
     },
     def: {
       theme: 'ice',
@@ -2120,7 +2125,7 @@ function relayStation() {
         { type: 'node', id: 'an1', p: [-9, 6.5, 64] },
         { type: 'node', id: 'an2', p: [-5, 6.5, 64] },
         { type: 'portal', p: [9, 4.5, 75] },
-        sign(3, 0, -3, 'RELAY STATION 7 · out of service'),
+        sign(3, 0, -3, { en: 'RELAY STATION 7 · out of service', ru: 'СТАНЦИЯ СВЯЗИ 7 · не работает' }),
       ],
       enemies: [
         { type: 'crawler', p: [5, 0, 24], range: 6 },
@@ -2128,9 +2133,9 @@ function relayStation() {
         { type: 'sentry', p: [9, 7, 72], path: [[8, 7, 68], [10, 7, 79]], speed: 1.3, range: 9 },
       ],
       tips: [
-        tip(-6, 0, 18, 3, 'Brick: push the crate onto the heater plate by the frozen door.'),
-        tip(4, 0, 36, 3, 'A frozen vent — only Pix fits. The generator switch is inside.'),
-        tip(-1, 0, 49, 3, 'The lift runs once the generator is on.'),
+        tip(-6, 0, 18, 3, { en: 'Brick: push the crate onto the heater plate by the frozen door.', ru: 'Брик: задвинь ящик на плиту обогрева у замёрзшей двери.' }),
+        tip(4, 0, 36, 3, { en: 'A frozen vent — only Pix fits. The generator switch is inside.', ru: 'Замёрзший лаз — пролезет только Пикс. Переключатель генератора внутри.' }),
+        tip(-1, 0, 49, 3, { en: 'The lift runs once the generator is on.', ru: 'Лифт заработает, когда включится генератор.' }),
       ],
     },
     solve: [
@@ -2161,26 +2166,26 @@ function avalancheRun() {
   ];
   const crumbles = [51.2, 53.6, 56, 58.4, 60.8].map((z, i) => ({ p: [i % 2 ? -0.6 : 0.6, 3.15, z], s: [3, 0.5, 2.2], m: ICE, delay: 0.6, back: 2.5 }));
   return {
-    name: 'Avalanche Run',
-    blurb: 'The glacier is waking — run',
-    title: 'Avalanche Run',
-    say: 'The whole glacier is shaking. Whatever’s up there knows we’re coming.',
-    intro: 'The signal leads straight up the glacier, and the glacier is not happy about it. Ice floes drift over a crevasse, frost beams pulse across the shelves and the thin ice cracks behind you. There is no time to be careful — only time to be fast.',
+    name: { en: 'Avalanche Run', ru: 'Лавинный забег' },
+    blurb: { en: 'The glacier is waking — run', ru: 'Ледник просыпается — беги' },
+    title: { en: 'Avalanche Run', ru: 'Лавинный забег' },
+    say: { en: 'The whole glacier is shaking. Whatever’s up there knows we’re coming.', ru: 'Весь ледник трясётся. Тот, кто наверху, знает, что мы идём.' },
+    intro: { en: 'The signal leads straight up the glacier, and the glacier is not happy about it. Ice floes drift over a crevasse, frost beams pulse across the shelves and the thin ice cracks behind you. There is no time to be careful — only time to be fast.', ru: 'Сигнал ведёт прямо вверх по леднику, и леднику это не нравится. Над трещиной дрейфуют льдины, по уступам пульсируют морозные лучи, а за спиной трескается тонкий лёд. Осторожничать некогда — только спешить.' },
     brief: [
-      ['ICE FLOES', 'The floes drift across the crevasse. They are ice too — land and stop gently.', true],
-      ['LAUNCH PAD', 'The pad throws you up the ice wall. Steer forward in the air.', true],
-      ['FROST BEAMS', 'They pulse — cross between pulses. Brick walks straight through.', true],
-      ['MISSION', 'Hard: reach the nest gate in under 2:00.', true],
+      [{ en: 'ICE FLOES', ru: 'ЛЬДИНЫ' }, { en: 'The floes drift across the crevasse. They are ice too — land and stop gently.', ru: 'Льдины дрейфуют над трещиной. Они тоже ледяные — приземляйся и тормози мягко.' }, true],
+      [{ en: 'LAUNCH PAD', ru: 'КАТАПУЛЬТА' }, { en: 'The pad throws you up the ice wall. Steer forward in the air.', ru: 'Катапульта забрасывает тебя на ледяную стену. В воздухе рули вперёд.' }, true],
+      [{ en: 'FROST BEAMS', ru: 'МОРОЗНЫЕ ЛУЧИ' }, { en: 'They pulse — cross between pulses. Brick walks straight through.', ru: 'Они пульсируют — проходи между импульсами. Брик идёт прямо насквозь.' }, true],
+      [{ en: 'MISSION', ru: 'МИССИЯ' }, { en: 'Hard: reach the nest gate in under 2:00.', ru: 'Сложно: доберись до ворот гнезда быстрее чем за 2:00.' }, true],
     ],
-    mission: { kind: 'time', t: 120, text: 'clear it in under 2:00' },
-    lesson: 'speed on ice is a plan, not a reflex: line up each jump before you need it.',
+    mission: { kind: 'time', t: 120, text: { en: 'clear it in under 2:00', ru: 'пройти быстрее чем за 2:00' } },
+    lesson: { en: 'speed on ice is a plan, not a reflex: line up each jump before you need it.', ru: 'скорость на льду — это план, а не рефлекс: готовь каждый прыжок заранее.' },
     story: {
-      intro: [['vera', 'Up. Fast. Don’t stop on the ice.'], ['pix', 'Finally, a level that wants me to run!']],
+      intro: [['vera', { en: 'Up. Fast. Don’t stop on the ice.', ru: 'Наверх. Быстро. На льду не останавливаемся.' }], ['pix', { en: 'Finally, a level that wants me to run!', ru: 'Наконец-то уровень, где надо бегать!' }]],
       at: [
-        { p: [0, 3.4, 40], r: 4, lines: [['echo', 'Frost beams. Its breath is in the ice itself.']] },
-        { p: [0, 3.4, 66], r: 4, lines: [['brick', 'Brick hears it. Under the ice. Breathing.']] },
+        { p: [0, 3.4, 40], r: 4, lines: [['echo', { en: 'Frost beams. Its breath is in the ice itself.', ru: 'Морозные лучи. Его дыхание — в самом льду.' }]] },
+        { p: [0, 3.4, 66], r: 4, lines: [['brick', { en: 'Brick hears it. Under the ice. Breathing.', ru: 'Брик слышит. Подо льдом. Дышит.' }]] },
       ],
-      outro: [['echo', 'The nest. The shard is inside — and so is the Wyrm.']],
+      outro: [['echo', { en: 'The nest. The shard is inside — and so is the Wyrm.', ru: 'Гнездо. Осколок внутри — и Змей тоже.' }]],
     },
     def: {
       theme: 'ice',
@@ -2217,16 +2222,16 @@ function avalancheRun() {
         checkpoint(0, 3.4, 64, 'ridge'),
         { type: 'bounce', p: [0, 0, 33.2], power: 15 },
         { type: 'portal', p: [0, 4.6, 79] },
-        sign(3, 0, -3, 'AVALANCHE RUN · do not stop'),
+        sign(3, 0, -3, { en: 'AVALANCHE RUN · do not stop', ru: 'ЛАВИННЫЙ ЗАБЕГ · не останавливаться' }),
       ],
       enemies: [
         { type: 'crawler', p: [4, 0, 30], range: 5 },
         { type: 'sentry', p: [0, 6.5, 66], path: [[-5, 6.5, 66], [5, 6.5, 66]], speed: 1.6, range: 9 },
       ],
       tips: [
-        tip(0, 0, 6, 3, 'Ice floes! Hop on as one drifts close — they are slippery too.'),
-        tip(0, 0, 31, 3, 'Launch pad: it throws you up the ice wall. Steer forward.'),
-        tip(0, 3.4, 47, 3, 'Thin ice — keep running.'),
+        tip(0, 0, 6, 3, { en: 'Ice floes! Hop on as one drifts close — they are slippery too.', ru: 'Льдины! Запрыгивай, когда какая-нибудь подплывёт, — они тоже скользкие.' }),
+        tip(0, 0, 31, 3, { en: 'Launch pad: it throws you up the ice wall. Steer forward.', ru: 'Катапульта забросит тебя на ледяную стену. Рули вперёд.' }),
+        tip(0, 3.4, 47, 3, { en: 'Thin ice — keep running.', ru: 'Тонкий лёд — не останавливайся.' }),
       ],
     },
     solve: [
@@ -2261,28 +2266,28 @@ function theFrostWyrm() {
     post(-3.4, 77.4, 0.6, 0, 6, AG), post(3.4, 77.4, 0.6, 0, 6, AG), span(-3.4, 77.2, 3.4, 77.6, 5.6, 6, AG),
   ];
   return {
-    name: 'The Frost Wyrm',
-    blurb: 'The last shard has a guardian',
-    title: 'The Frost Wyrm',
-    say: 'There it is. The shard is in its chest. We take it back — together.',
-    intro: 'At the top of the glacier the ice is smooth as glass and open to the sky. Coiled above it, the Frost Wyrm — born from the rift’s last flare — guards the final shard inside its chest. Its breath freezes the floor into a rink. Keep your footing, keep your team, and do not fall.',
+    name: { en: 'The Frost Wyrm', ru: 'Ледяной Змей' },
+    blurb: { en: 'The last shard has a guardian', ru: 'У последнего осколка есть хранитель' },
+    title: { en: 'The Frost Wyrm', ru: 'Ледяной Змей' },
+    say: { en: 'There it is. The shard is in its chest. We take it back — together.', ru: 'Вот он. Осколок у него в груди. Забираем его — вместе.' },
+    intro: { en: 'At the top of the glacier the ice is smooth as glass and open to the sky. Coiled above it, the Frost Wyrm — born from the rift’s last flare — guards the final shard inside its chest. Its breath freezes the floor into a rink. Keep your footing, keep your team, and do not fall.', ru: 'На вершине ледника лёд гладкий, как стекло, а над ним — открытое небо. Свернувшись кольцами, над ним парит Ледяной Змей, рождённый последней вспышкой разлома, и хранит последний осколок у себя в груди. Его дыхание превращает пол в каток. Держись на ногах, держись команды и не падай.' },
     brief: [
-      ['PHASE 1', 'Brick holds the heavy plate, Pix the light one: its armour cracks — zap it three times.', true],
-      ['PHASE 2', 'Vera: light the three timed nodes on the pillars, then zap it three times.', true],
-      ['PHASE 3', 'Ice crawlers hatch: Brick pounds them, then zap. The whole floor is ice — mind the edges.', true],
-      ['MISSION', 'Expert: win without anybody falling off.', true],
+      [{ en: 'PHASE 1', ru: 'ФАЗА 1' }, { en: 'Brick holds the heavy plate, Pix the light one: its armour cracks — zap it three times.', ru: 'Брик держит тяжёлую плиту, Пикс — лёгкую: его броня трескается — трижды ударь разрядом.' }, true],
+      [{ en: 'PHASE 2', ru: 'ФАЗА 2' }, { en: 'Vera: light the three timed nodes on the pillars, then zap it three times.', ru: 'Вера: зажги три узла с таймером на колоннах, потом трижды ударь разрядом.' }, true],
+      [{ en: 'PHASE 3', ru: 'ФАЗА 3' }, { en: 'Ice crawlers hatch: Brick pounds them, then zap. The whole floor is ice — mind the edges.', ru: 'Вылупляются ледяные ползуны: Брик их разбивает, потом разряд. Весь пол — лёд, берегись краёв.' }, true],
+      [{ en: 'MISSION', ru: 'МИССИЯ' }, { en: 'Expert: win without anybody falling off.', ru: 'Эксперт: победи так, чтобы никто не упал.' }, true],
     ],
-    mission: { kind: 'nofall', text: 'nobody falls off the ice' },
-    lesson: 'footing is a resource. On ice the team that moves less — and together — wins.',
+    mission: { kind: 'nofall', text: { en: 'nobody falls off the ice', ru: 'никто не падает со льда' } },
+    lesson: { en: 'footing is a resource. On ice the team that moves less — and together — wins.', ru: 'устойчивость — это ресурс. На льду побеждает команда, которая двигается меньше — и вместе.' },
     story: {
-      intro: [['echo', 'The Frost Wyrm. The rift’s last flare gave it life.'], ['vera', 'And the shard gives it power. We take it back.'], ['pix', 'On ICE? Of course it’s on ice.']],
+      intro: [['echo', { en: 'The Frost Wyrm. The rift’s last flare gave it life.', ru: 'Ледяной Змей. Последняя вспышка разлома дала ему жизнь.' }], ['vera', { en: 'And the shard gives it power. We take it back.', ru: 'А осколок даёт ему силу. Мы его заберём.' }], ['pix', { en: 'On ICE? Of course it’s on ice.', ru: 'На ЛЬДУ? Ну конечно, на льду.' }]],
       on: {
-        'wyrm:start': [['echo', 'The plates! Its armour draws cold through them!']],
-        'wyrm:1': [['vera', 'It’s cracking! The pillars next — I’ll light them!']],
-        'wyrm:2': [['brick', 'Little ice things. Brick pounds little ice things.']],
-        wyrm: [['echo', 'The shard is free. The glacier is just ice again.'], ['pix', 'Can we go somewhere warm now?']],
+        'wyrm:start': [['echo', { en: 'The plates! Its armour draws cold through them!', ru: 'Плиты! Через них его броня тянет холод!' }]],
+        'wyrm:1': [['vera', { en: 'It’s cracking! The pillars next — I’ll light them!', ru: 'Трескается! Теперь колонны — я их зажгу!' }]],
+        'wyrm:2': [['brick', { en: 'Little ice things. Brick pounds little ice things.', ru: 'Маленькие ледяшки. Брик бьёт маленьких ледяшек.' }]],
+        wyrm: [['echo', { en: 'The shard is free. The glacier is just ice again.', ru: 'Осколок свободен. Ледник снова просто лёд.' }], ['pix', { en: 'Can we go somewhere warm now?', ru: 'А теперь можно туда, где тепло?' }]],
       },
-      outro: [['echo', 'Every shard is home. The city glows all the way to the north.'], ['vera', 'Then we’re done?'], ['echo', 'For now. There are always other worlds.']],
+      outro: [['echo', { en: 'Every shard is home. The city glows all the way to the north.', ru: 'Все осколки дома. Город светится до самого севера.' }], ['vera', { en: 'Then we’re done?', ru: 'Значит, всё?' }], ['echo', { en: 'For now. There are always other worlds.', ru: 'Пока да. Но всегда есть другие миры.' }]],
     },
     def: {
       theme: 'ice',
@@ -2311,18 +2316,18 @@ function theFrostWyrm() {
         { type: 'node', id: 'wn2', p: [15, 2.2, 48], time: 12 },
         { type: 'node', id: 'wn3', p: [0, 2.2, 63], time: 12 },
         { type: 'portal', p: [0, 0, 72], when: 'wyrm' },
-        sign(3, 0, -3, 'THE NEST · turn back'),
+        sign(3, 0, -3, { en: 'THE NEST · turn back', ru: 'ГНЕЗДО · поворачивай назад' }),
       ],
       enemies: [
-        { type: 'boss', kind: 'wyrm', id: 'wyrm', name: 'The Frost Wyrm', p: [0, 5.4, 48], floor: 0, wake: 18, reach: 30, phases: [
+        { type: 'boss', kind: 'wyrm', id: 'wyrm', name: { en: 'The Frost Wyrm', ru: 'Ледяной Змей' }, p: [0, 5.4, 48], floor: 0, wake: 18, reach: 30, phases: [
           { need: 'plates', ids: ['wp1', 'wp2'], window: 7, hits: 3, attacks: ['volley', 'rain'] },
           { need: 'nodes', ids: ['wn1', 'wn2', 'wn3'], window: 6, hits: 3, attacks: ['volley', 'ring', 'rain'], rate: 1.15 },
           { need: 'minions', minions: 3, window: 6, hits: 3, attacks: ['volley', 'ring', 'sweep', 'rain'], rate: 1.3 },
         ] },
       ],
       tips: [
-        tip(0, 0, 27, 3, 'The Wyrm’s nest. Brick: heavy plate on the left. Pix: light plate on the right. The floor is ice!'),
-        tip(-13, 0, 44, 3, 'Node pillars: Vera lights all three — they stay lit for 12 s.'),
+        tip(0, 0, 27, 3, { en: 'The Wyrm’s nest. Brick: heavy plate on the left. Pix: light plate on the right. The floor is ice!', ru: 'Гнездо Змея. Брик — тяжёлая плита слева. Пикс — лёгкая справа. Пол ледяной!' }),
+        tip(-13, 0, 44, 3, { en: 'Node pillars: Vera lights all three — they stay lit for 12 s.', ru: 'Колонны с узлами: Вера зажигает все три — они горят 12 с.' }),
       ],
       powers: [{ kind: 'blaster', p: [-15, 1, 34] }, { kind: 'shield', p: [15, 1, 34] }, { kind: 'blaster', p: [15, 1, 62] }, { kind: 'magnet', p: [-15, 1, 62] }],
     },
@@ -2392,24 +2397,24 @@ function cascadeRidge() {
     post(-4.5, 80.5, 0.5, 2.6, 6, FG), post(4.5, 80.5, 0.5, 2.6, 6, FG),
   ];
   return {
-    chapter: 'Chapter 5 · The Cascade Highlands',
-    name: 'Cascade Ridge',
-    blurb: 'Wind, rain and falling water',
-    title: 'Cascade Ridge',
-    say: 'The shard trail leads into the mountains. Hold on to something — it’s windy up here.',
-    intro: 'The Wyrm is asleep again, but the last shard is not where it fell. Echo traces it south, into the Cascade Highlands: grey mountains under a sky that never stops raining, where a hundred waterfalls pour off the ridges and the wind can push a fox right off a ledge.',
+    chapter: { en: 'Chapter 5 · The Cascade Highlands', ru: 'Глава 5 · Каскадное нагорье' },
+    name: { en: 'Cascade Ridge', ru: 'Каскадный хребет' },
+    blurb: { en: 'Wind, rain and falling water', ru: 'Ветер, дождь и водопады' },
+    title: { en: 'Cascade Ridge', ru: 'Каскадный хребет' },
+    say: { en: 'The shard trail leads into the mountains. Hold on to something — it’s windy up here.', ru: 'След осколка ведёт в горы. Держитесь за что-нибудь — здесь ветрено.' },
+    intro: { en: 'The Wyrm is asleep again, but the last shard is not where it fell. Echo traces it south, into the Cascade Highlands: grey mountains under a sky that never stops raining, where a hundred waterfalls pour off the ridges and the wind can push a fox right off a ledge.', ru: 'Змей снова спит, но последнего осколка нет там, где он упал. Эхо прослеживает его на юг, в Каскадное нагорье: серые горы под небом, из которого не перестаёт лить дождь, где с хребтов срываются сотни водопадов, а ветер может сдуть лису прямо с уступа.' },
     brief: [
-      ['NEW · WIND', 'The gauge top-left shows the wind. It pushes you while you are in the air — Pix the most, Brick barely.', true],
-      ['WATERFALLS', 'Falling water is heavy: it pushes you down and away. Do not jump through one at the edge.', true],
-      ['AMBUSH', 'Something waits on the outcrop. Have a gun ready.', true],
-      ['MISSION', 'Hard: never fall off the mountain.', true],
+      [{ en: 'NEW · WIND', ru: 'НОВОЕ · ВЕТЕР' }, { en: 'The gauge top-left shows the wind. It pushes you while you are in the air — Pix the most, Brick barely.', ru: 'Индикатор слева вверху показывает ветер. Он сносит тебя в воздухе — Пикс сильнее всех, Брика почти нет.' }, true],
+      [{ en: 'WATERFALLS', ru: 'ВОДОПАДЫ' }, { en: 'Falling water is heavy: it pushes you down and away. Do not jump through one at the edge.', ru: 'Падающая вода тяжёлая: она прижимает вниз и сталкивает. Не прыгай сквозь водопад у края.' }, true],
+      [{ en: 'AMBUSH', ru: 'ЗАСАДА' }, { en: 'Something waits on the outcrop. Have a gun ready.', ru: 'На выступе что-то поджидает. Держи оружие наготове.' }, true],
+      [{ en: 'MISSION', ru: 'МИССИЯ' }, { en: 'Hard: never fall off the mountain.', ru: 'Сложно: ни разу не сорвись с горы.' }, true],
     ],
-    mission: { kind: 'nofall', text: 'never fall off the mountain' },
-    lesson: 'wind is a current you can read: jump with it, land against it.',
+    mission: { kind: 'nofall', text: { en: 'never fall off the mountain', ru: 'ни разу не сорваться с горы' } },
+    lesson: { en: 'wind is a current you can read: jump with it, land against it.', ru: 'ветер — это течение, которое можно читать: прыгай по ветру, приземляйся против него.' },
     story: {
-      intro: [['echo', 'The last shard is moving. Something carried it up here.'], ['pix', 'My tail is soaked. I want that on the record.']],
-      at: [{ p: [0, 1.4, 18], r: 4, lines: [['brick', 'Water falls. Brick does not.']] }],
-      outro: [['echo', 'Fresh tracks by the falls. Three toes. Feathers.'], ['vera', 'Feathers?']],
+      intro: [['echo', { en: 'The last shard is moving. Something carried it up here.', ru: 'Последний осколок движется. Что-то принесло его сюда.' }], ['pix', { en: 'My tail is soaked. I want that on the record.', ru: 'У меня промок хвост. Прошу занести в протокол.' }]],
+      at: [{ p: [0, 1.4, 18], r: 4, lines: [['brick', { en: 'Water falls. Brick does not.', ru: 'Вода падает. Брик — нет.' }]] }],
+      outro: [['echo', { en: 'Fresh tracks by the falls. Three toes. Feathers.', ru: 'Свежие следы у водопада. Три пальца. Перья.' }], ['vera', { en: 'Feathers?', ru: 'Перья?' }]],
     },
     def: {
       theme: 'falls', wind: 3.6, windDir: Math.PI / 2,
@@ -2437,10 +2442,10 @@ function cascadeRidge() {
         checkpoint(0, 1.4, 38, 'outcrop'),
         checkpoint(0, 1.4, 61, 'meadow'),
         { type: 'portal', p: [0, 2.6, 84] },
-        sign(3, 0, -3, 'CASCADE HIGHLANDS · mind the wind'),
+        sign(3, 0, -3, { en: 'CASCADE HIGHLANDS · mind the wind', ru: 'КАСКАДНОЕ НАГОРЬЕ · берегись ветра' }),
       ],
       ambush: [
-        { p: [0, 1.4, 42], r: 4.5, say: 'Crawlers out of the rocks!', spawn: [
+        { p: [0, 1.4, 42], r: 4.5, say: { en: 'Crawlers out of the rocks!', ru: 'Ползуны лезут из скал!' }, spawn: [
           { type: 'crawler', p: [-4.5, 1.4, 45], range: 8 }, { type: 'crawler', p: [4.5, 1.4, 45], range: 8 },
           { type: 'crawler', p: [0, 1.4, 47], range: 8, variant: 'swift' }, { type: 'crawler', p: [-4, 1.4, 38.5], range: 8 },
         ] },
@@ -2450,9 +2455,9 @@ function cascadeRidge() {
         { type: 'sentry', p: [0, 4.6, 70], path: [[-6, 4.6, 70], [6, 4.6, 70]], speed: 1.5, range: 9 },
       ],
       tips: [
-        tip(0, 0, 5, 3, 'Wind! The gauge top-left shows it. In the air it pushes you — Brick barely notices.'),
-        tip(0, 1.4, 16, 3, 'A waterfall: the water pushes you down and off the ledge. Walk under it, don’t jump.'),
-        tip(0, 1.4, 49, 3, 'Rope bridge in a crosswind: walk it, or make short hops.'),
+        tip(0, 0, 5, 3, { en: 'Wind! The gauge top-left shows it. In the air it pushes you — Brick barely notices.', ru: 'Ветер! Индикатор слева вверху его показывает. В воздухе он тебя сносит — Брик почти не замечает.' }),
+        tip(0, 1.4, 16, 3, { en: 'A waterfall: the water pushes you down and off the ledge. Walk under it, don’t jump.', ru: 'Водопад: вода прижимает вниз и сталкивает с уступа. Проходи под ним пешком, не прыгай.' }),
+        tip(0, 1.4, 49, 3, { en: 'Rope bridge in a crosswind: walk it, or make short hops.', ru: 'Верёвочный мост при боковом ветре: иди пешком или делай короткие прыжки.' }),
       ],
     },
     solve: [
@@ -2484,21 +2489,21 @@ function riddleFalls() {
   ];
   const at = { sun: [-8, 0.4, 20], rain: [8, 0.4, 20], moon: [-8, 0.4, 36], star: [8, 0.4, 36] };
   return {
-    name: 'Riddle Falls',
-    blurb: 'A gate that only opens to a riddle',
-    title: 'Riddle Falls',
-    say: 'Old glyph stones round a waterfall. Echo says it’s a lock.',
-    intro: 'The tracks end at a basin under a waterfall, closed by a gate of living rock. Four glyph stones stand in the grass — a sun, a rain cloud, a moon and a star — and words are carved into the gate. The Highlands keep their secrets the old way: with riddles.',
+    name: { en: 'Riddle Falls', ru: 'Водопад загадок' },
+    blurb: { en: 'A gate that only opens to a riddle', ru: 'Ворота, что открывает загадка' },
+    title: { en: 'Riddle Falls', ru: 'Водопад загадок' },
+    say: { en: 'Old glyph stones round a waterfall. Echo says it’s a lock.', ru: 'Старые камни с глифами вокруг водопада. Эхо говорит, что это замок.' },
+    intro: { en: 'The tracks end at a basin under a waterfall, closed by a gate of living rock. Four glyph stones stand in the grass — a sun, a rain cloud, a moon and a star — and words are carved into the gate. The Highlands keep their secrets the old way: with riddles.', ru: 'Следы обрываются у чаши под водопадом, закрытой воротами из живого камня. В траве стоят четыре камня с глифами — солнце, дождевая туча, луна и звезда, — а на воротах высечены слова. Нагорье хранит тайны по-старому: загадками.' },
     brief: [
-      ['NEW · RIDDLES', 'Read the riddle, then step on the glyph stones in that order. A wrong step resets them — and you get a hint.', true],
-      ['HINTS', 'Each wrong try gives a clearer hint. The third one just tells you.', true],
-      ['MISSION', 'Clear it in under 2:30.', true],
+      [{ en: 'NEW · RIDDLES', ru: 'НОВОЕ · ЗАГАДКИ' }, { en: 'Read the riddle, then step on the glyph stones in that order. A wrong step resets them — and you get a hint.', ru: 'Прочитай загадку и наступи на камни с глифами в этом порядке. Неверный шаг сбрасывает их — и ты получаешь подсказку.' }, true],
+      [{ en: 'HINTS', ru: 'ПОДСКАЗКИ' }, { en: 'Each wrong try gives a clearer hint. The third one just tells you.', ru: 'Каждая ошибка даёт подсказку яснее. Третья просто называет ответ.' }, true],
+      [{ en: 'MISSION', ru: 'МИССИЯ' }, { en: 'Clear it in under 2:30.', ru: 'Пройди быстрее чем за 2:30.' }, true],
     ],
-    mission: { kind: 'time', t: 150, text: 'clear it in under 2:30' },
-    lesson: 'riddles reward reading twice: the order was in the sentence all along.',
+    mission: { kind: 'time', t: 150, text: { en: 'clear it in under 2:30', ru: 'пройти быстрее чем за 2:30' } },
+    lesson: { en: 'riddles reward reading twice: the order was in the sentence all along.', ru: 'загадки любят, когда их читают дважды: порядок всё время был в самой фразе.' },
     story: {
-      intro: [['echo', 'The gate says: “First the day, then the pour, then the night, then a wish.”'], ['vera', 'Sun, rain, moon, star?'], ['brick', 'Brick prefers pounding gates.']],
-      outro: [['pix', 'Feathers again! And — is that a gold one?']],
+      intro: [['echo', { en: 'The gate says: “First the day, then the pour, then the night, then a wish.”', ru: 'На воротах написано: «Сначала день, потом ливень, потом ночь, потом желание».' }], ['vera', { en: 'Sun, rain, moon, star?', ru: 'Солнце, дождь, луна, звезда?' }], ['brick', { en: 'Brick prefers pounding gates.', ru: 'Брик предпочитает выбивать ворота.' }]],
+      outro: [['pix', { en: 'Feathers again! And — is that a gold one?', ru: 'Опять перья! А это… золотое?' }]],
     },
     def: {
       theme: 'falls', wind: 2.2,
@@ -2514,10 +2519,10 @@ function riddleFalls() {
       ],
       rebus: {
         ids: ['sun', 'rain', 'moon', 'star'], order: ['sun', 'rain', 'moon', 'star'], open: 'rebus', at,
-        hints: ['The day comes first: start with the SUN.', 'Day… then what pours from the clouds… then the night’s lamp…', 'SUN → RAIN → MOON → STAR.'],
-        helper: ['pix', 'Psst — after the rain comes the night. And you wish on the last one!'],
-        solved: 'The rock gate grinds open.',
-        outro: [['echo', 'The old order of the Highlands. Nicely read.']],
+        hints: [{ en: 'The day comes first: start with the SUN.', ru: 'Первым идёт день: начни с СОЛНЦА.' }, { en: 'Day… then what pours from the clouds… then the night’s lamp…', ru: 'День… потом то, что льётся из туч… потом ночной фонарь…' }, { en: 'SUN → RAIN → MOON → STAR.', ru: 'СОЛНЦЕ → ДОЖДЬ → ЛУНА → ЗВЕЗДА.' }],
+        helper: ['pix', { en: 'Psst — after the rain comes the night. And you wish on the last one!', ru: 'Пс-с — после дождя приходит ночь. А желание загадывают на последнюю!' }],
+        solved: { en: 'The rock gate grinds open.', ru: 'Каменные ворота со скрежетом открываются.' },
+        outro: [['echo', { en: 'The old order of the Highlands. Nicely read.', ru: 'Древний порядок нагорья. Хорошо прочитано.' }]],
       },
       items: [
         shard(0, 0 + SH, -4.5),
@@ -2530,13 +2535,13 @@ function riddleFalls() {
         checkpoint(0, 0, 43, 'beyond'),
         { type: 'switch', id: 'sun', p: at.sun }, { type: 'switch', id: 'rain', p: at.rain },
         { type: 'switch', id: 'moon', p: at.moon }, { type: 'switch', id: 'star', p: at.star },
-        sign(-9.6, 0, 21.8, 'SUN'), sign(9.6, 0, 21.8, 'RAIN'), sign(-9.6, 0, 37.8, 'MOON'), sign(9.6, 0, 37.8, 'STAR'),
-        sign(3, 0, 39, 'Day · pour · night · wish'),
+        sign(-9.6, 0, 21.8, { en: 'SUN', ru: 'СОЛНЦЕ' }), sign(9.6, 0, 21.8, { en: 'RAIN', ru: 'ДОЖДЬ' }), sign(-9.6, 0, 37.8, { en: 'MOON', ru: 'ЛУНА' }), sign(9.6, 0, 37.8, { en: 'STAR', ru: 'ЗВЕЗДА' }),
+        sign(3, 0, 39, { en: 'Day · pour · night · wish', ru: 'День · ливень · ночь · желание' }),
         { type: 'door', p: [0, 1.75, 40.3], s: [4, 3.5, 0.6], when: 'rebus', tag: 'gate' },
         { type: 'portal', p: [0, 1.4, 61] },
       ],
       ambush: [
-        { p: [0, 0, 46], r: 4, say: 'The gate was the bait!', spawn: [
+        { p: [0, 0, 46], r: 4, say: { en: 'The gate was the bait!', ru: 'Ворота были приманкой!' }, spawn: [
           { type: 'crawler', p: [-4.5, 0, 50], range: 8 }, { type: 'crawler', p: [4.5, 0, 50], range: 8 }, { type: 'crawler', p: [0, 0, 52], range: 8, variant: 'brute' },
         ] },
       ],
@@ -2544,8 +2549,8 @@ function riddleFalls() {
         { type: 'sentry', p: [0, 4.2, 33], path: [[-8, 4.2, 33], [8, 4.2, 33]], speed: 1.3, range: 8 },
       ],
       tips: [
-        tip(0, 0, 15, 3, 'The riddle: “First the day, then the pour, then the night, then a wish.” Step on the glyph stones in order.'),
-        tip(0, 0, 30, 2.5, 'Wrong order? The stones reset and you get a hint.'),
+        tip(0, 0, 15, 3, { en: 'The riddle: “First the day, then the pour, then the night, then a wish.” Step on the glyph stones in order.', ru: 'Загадка: «Сначала день, потом ливень, потом ночь, потом желание». Наступай на камни с глифами по порядку.' }),
+        tip(0, 0, 30, 2.5, { en: 'Wrong order? The stones reset and you get a hint.', ru: 'Неверный порядок? Камни сбросятся, и ты получишь подсказку.' }),
       ],
     },
     solve: [
@@ -2577,22 +2582,22 @@ function stormPass() {
   // the crumbling stones over the chasm: they drop a moment after you land, and come back
   const crumbles = [35.5, 38, 40.5, 43].map((z, i) => ({ p: [i % 2 ? 0.5 : -0.5, -0.25, z], s: [3, 0.5, 2.2], m: RK, delay: 0.8, back: 3 }));
   return {
-    name: 'Storm Pass',
-    blurb: 'Lightning on the ridge',
-    title: 'Storm Pass',
-    say: 'The pass is the only way over. Of course there’s a storm.',
-    intro: 'The feather trail climbs over a narrow pass just as the storm breaks. Lightning walks the hills, the wind howls across the ridge, and the stones over the chasm are loose. At the top, another riddle gate — the storm’s own.',
+    name: { en: 'Storm Pass', ru: 'Штормовой перевал' },
+    blurb: { en: 'Lightning on the ridge', ru: 'Молнии над хребтом' },
+    title: { en: 'Storm Pass', ru: 'Штормовой перевал' },
+    say: { en: 'The pass is the only way over. Of course there’s a storm.', ru: 'Перевал — единственный путь. Конечно же, там гроза.' },
+    intro: { en: 'The feather trail climbs over a narrow pass just as the storm breaks. Lightning walks the hills, the wind howls across the ridge, and the stones over the chasm are loose. At the top, another riddle gate — the storm’s own.', ru: 'След из перьев уводит через узкий перевал — как раз когда начинается гроза. Молнии бродят по холмам, ветер воет над хребтом, а камни над пропастью шатаются. Наверху — ещё одни ворота с загадкой, загадкой самой грозы.' },
     brief: [
-      ['STORM', 'Lightning strikes the hills around you — loud, bright, harmless. The wind is the real danger: it is strong here.', true],
-      ['LOOSE STONES', 'They drop a moment after you land. Keep moving; they come back.', true],
-      ['RIDDLE', '“First you see it, then you hear it, then you get wet.”', true],
-      ['MISSION', 'Expert: reach the portal without a hit.', true],
+      [{ en: 'STORM', ru: 'ГРОЗА' }, { en: 'Lightning strikes the hills around you — loud, bright, harmless. The wind is the real danger: it is strong here.', ru: 'Молнии бьют в холмы вокруг — громко, ярко, безопасно. Настоящая опасность — ветер: здесь он сильный.' }, true],
+      [{ en: 'LOOSE STONES', ru: 'ШАТКИЕ КАМНИ' }, { en: 'They drop a moment after you land. Keep moving; they come back.', ru: 'Они проваливаются через мгновение после приземления. Не останавливайся — они вернутся.' }, true],
+      [{ en: 'RIDDLE', ru: 'ЗАГАДКА' }, { en: '“First you see it, then you hear it, then you get wet.”', ru: '«Сначала видишь, потом слышишь, потом мокнешь».' }, true],
+      [{ en: 'MISSION', ru: 'МИССИЯ' }, { en: 'Expert: reach the portal without a hit.', ru: 'Эксперт: доберись до портала без единого попадания.' }, true],
     ],
-    mission: { kind: 'nohit', text: 'reach the portal without a hit' },
-    lesson: 'in a crosswind, aim your jumps upwind and let the wind bring you in.',
+    mission: { kind: 'nohit', text: { en: 'reach the portal without a hit', ru: 'дойти до портала без единого попадания' } },
+    lesson: { en: 'in a crosswind, aim your jumps upwind and let the wind bring you in.', ru: 'при боковом ветре целься прыжком против ветра — и пусть ветер сам донесёт тебя куда надо.' },
     story: {
-      intro: [['vera', 'Crosswind from the right. Aim your jumps into it.'], ['pix', 'Into it? I weigh nothing!']],
-      outro: [['echo', 'The trail ends at a mesa ahead. Something shiny up there.'], ['brick', 'Brick sees a bird. A big bird.']],
+      intro: [['vera', { en: 'Crosswind from the right. Aim your jumps into it.', ru: 'Боковой ветер справа. Прыгайте против ветра.' }], ['pix', { en: 'Into it? I weigh nothing!', ru: 'Против ветра? Да я ничего не вешу!' }]],
+      outro: [['echo', { en: 'The trail ends at a mesa ahead. Something shiny up there.', ru: 'След обрывается у столовой горы впереди. Там наверху что-то блестит.' }], ['brick', { en: 'Brick sees a bird. A big bird.', ru: 'Брик видит птицу. Большую птицу.' }]],
     },
     def: {
       theme: 'falls', wind: 5.2, windDir: -Math.PI / 2,
@@ -2607,9 +2612,9 @@ function stormPass() {
       rebus: {
         ids: ['flash', 'boom', 'rain'], order: ['flash', 'boom', 'rain'], open: 'storm',
         at: { flash: [-4, 0, 54], boom: [0, 0, 55.5], rain: [4, 0, 54] },
-        hints: ['Light is faster than sound.', 'The flash, then the thunder… then?', 'LIGHTNING → THUNDER → RAIN.'],
-        helper: ['vera', 'You see a flash before you hear the thunder. Then the rain comes.'],
-        solved: 'The storm gate opens.',
+        hints: [{ en: 'Light is faster than sound.', ru: 'Свет быстрее звука.' }, { en: 'The flash, then the thunder… then?', ru: 'Вспышка, потом гром… а потом?' }, { en: 'LIGHTNING → THUNDER → RAIN.', ru: 'МОЛНИЯ → ГРОМ → ДОЖДЬ.' }],
+        helper: ['vera', { en: 'You see a flash before you hear the thunder. Then the rain comes.', ru: 'Вспышку видишь раньше, чем слышишь гром. А потом приходит дождь.' }],
+        solved: { en: 'The storm gate opens.', ru: 'Грозовые ворота открываются.' },
       },
       items: [
         shard(0, 0 + SH, -4),
@@ -2624,16 +2629,16 @@ function stormPass() {
         checkpoint(0, 0, 46, 'plateau'),
         checkpoint(0, 1.4, 66, 'switchback'),
         { type: 'switch', id: 'flash', p: [-4, 0, 54] }, { type: 'switch', id: 'boom', p: [0, 0, 55.5] }, { type: 'switch', id: 'rain', p: [4, 0, 54] },
-        sign(-4, 0, 52.4, 'LIGHTNING'), sign(0, 0, 53.9, 'THUNDER'), sign(4, 0, 52.4, 'RAIN'),
-        sign(-3, 0, 45, 'See it · hear it · get wet'),
+        sign(-4, 0, 52.4, { en: 'LIGHTNING', ru: 'МОЛНИЯ' }), sign(0, 0, 53.9, { en: 'THUNDER', ru: 'ГРОМ' }), sign(4, 0, 52.4, { en: 'RAIN', ru: 'ДОЖДЬ' }),
+        sign(-3, 0, 45, { en: 'See it · hear it · get wet', ru: 'Видишь · слышишь · мокнешь' }),
         { type: 'door', p: [0, 1.75, 58.3], s: [4, 3.5, 0.6], when: 'storm', tag: 'gate' },
         { type: 'portal', p: [0, 2.8, 86] },
       ],
       ambush: [
-        { p: [0, 0, 49], r: 4, say: 'Out of the rain!', spawn: [
+        { p: [0, 0, 49], r: 4, say: { en: 'Out of the rain!', ru: 'Прямо из дождя!' }, spawn: [
           { type: 'crawler', p: [-5, 0, 56], range: 8 }, { type: 'crawler', p: [5, 0, 56], range: 8, variant: 'swift' }, { type: 'crawler', p: [0, 0, 45], range: 8 },
         ] },
-        { p: [0, 1.4, 68], r: 4, say: 'Drones in the storm!', spawn: [
+        { p: [0, 1.4, 68], r: 4, say: { en: 'Drones in the storm!', ru: 'Дроны в грозе!' }, spawn: [
           { type: 'sentry', p: [-4, 4.4, 70], range: 9 }, { type: 'sentry', p: [4, 4.4, 66], range: 9 },
         ] },
       ],
@@ -2642,9 +2647,9 @@ function stormPass() {
         { type: 'crawler', p: [0, 2.8, 82], range: 5 },
       ],
       tips: [
-        tip(0, 0, 4, 3, 'Strong crosswind from the right. In the air, steer into it.'),
-        tip(0, 0, 32, 3, 'Loose stones: they drop a moment after you land.'),
-        tip(0, 0, 50, 3, 'The storm gate: “First you see it, then you hear it, then you get wet.”'),
+        tip(0, 0, 4, 3, { en: 'Strong crosswind from the right. In the air, steer into it.', ru: 'Сильный боковой ветер справа. В воздухе рули против него.' }),
+        tip(0, 0, 32, 3, { en: 'Loose stones: they drop a moment after you land.', ru: 'Шаткие камни: проваливаются через мгновение после приземления.' }),
+        tip(0, 0, 50, 3, { en: 'The storm gate: “First you see it, then you hear it, then you get wet.”', ru: 'Грозовые ворота: «Сначала видишь, потом слышишь, потом мокнешь».' }),
       ],
     },
     solve: [
@@ -2682,28 +2687,28 @@ function theRunaway() {
   ];
   const crawl = (x, y, z, variant) => ({ type: 'crawler', p: [x, y, z], range: 9, ...(variant ? { variant } : {}) });
   return {
-    name: 'The Runaway',
-    blurb: 'Catch the thief with the shard',
-    title: 'The Runaway',
-    say: 'There! The bird has the shard! After it!',
-    intro: 'It was never the storm. A thief — the Magpie, a clockwork bird of gold and black glass — has been snatching the brightest shards for its nest. It has the last one in its beak, and it is not going to make this easy: it runs.',
+    name: { en: 'The Runaway', ru: 'Беглянка' },
+    blurb: { en: 'Catch the thief with the shard', ru: 'Поймай воровку с осколком' },
+    title: { en: 'The Runaway', ru: 'Беглянка' },
+    say: { en: 'There! The bird has the shard! After it!', ru: 'Вон там! Осколок у птицы! За ней!' },
+    intro: { en: 'It was never the storm. A thief — the Magpie, a clockwork bird of gold and black glass — has been snatching the brightest shards for its nest. It has the last one in its beak, and it is not going to make this easy: it runs.', ru: 'Дело было вовсе не в грозе. Воровка — Сорока, заводная птица из золота и чёрного стекла, — таскала самые яркие осколки в своё гнездо. Последний у неё в клюве, и сдаваться она не собирается: она удирает.' },
     brief: [
-      ['THE CHASE', 'The Magpie flees from perch to perch when you get close — and drops crawlers on the way. Keep up!', true],
-      ['PHASE 1', 'At the nest: Brick on the heavy plate, Pix on the light one — then zap it three times.', true],
-      ['PHASE 2', 'Vera lights the three pylon nodes, then zap it. PHASE 3: Brick pounds its drones.', true],
-      ['MISSION', 'Catch it and win in under 5:00.', true],
+      [{ en: 'THE CHASE', ru: 'ПОГОНЯ' }, { en: 'The Magpie flees from perch to perch when you get close — and drops crawlers on the way. Keep up!', ru: 'Стоит подойти ближе, Сорока перелетает с насеста на насест — и сбрасывает по пути ползунов. Не отставай!' }, true],
+      [{ en: 'PHASE 1', ru: 'ФАЗА 1' }, { en: 'At the nest: Brick on the heavy plate, Pix on the light one — then zap it three times.', ru: 'У гнезда: Брик на тяжёлую плиту, Пикс на лёгкую — потом трижды ударь разрядом.' }, true],
+      [{ en: 'PHASE 2', ru: 'ФАЗА 2' }, { en: 'Vera lights the three pylon nodes, then zap it. PHASE 3: Brick pounds its drones.', ru: 'Вера зажигает три узла на опорах, потом разряд. ФАЗА 3: Брик разбивает её дронов.' }, true],
+      [{ en: 'MISSION', ru: 'МИССИЯ' }, { en: 'Catch it and win in under 5:00.', ru: 'Поймай её и победи быстрее чем за 5:00.' }, true],
     ],
-    mission: { kind: 'time', t: 300, text: 'catch it and win in under 5:00' },
-    lesson: 'a runner always runs somewhere. Follow it home and it has nowhere left to go.',
+    mission: { kind: 'time', t: 300, text: { en: 'catch it and win in under 5:00', ru: 'поймать и победить быстрее чем за 5:00' } },
+    lesson: { en: 'a runner always runs somewhere. Follow it home and it has nowhere left to go.', ru: 'беглец всегда куда-то бежит. Проследи за ним до дома — и бежать ему будет некуда.' },
     story: {
-      intro: [['magpie', 'Ooh! Shiny! Mine now!'], ['vera', 'Hey — give that back!'], ['magpie', 'Catch me first, slowpokes!'], ['brick', 'Brick does not run. …Brick runs.']],
+      intro: [['magpie', { en: 'Ooh! Shiny! Mine now!', ru: 'Ой! Блестяшка! Теперь моя!' }], ['vera', { en: 'Hey — give that back!', ru: 'Эй — отдай!' }], ['magpie', { en: 'Catch me first, slowpokes!', ru: 'Сначала поймайте, копуши!' }], ['brick', { en: 'Brick does not run. …Brick runs.', ru: 'Брик не бегает. …Брик бежит.' }]],
       on: {
-        'magpie:start': [['magpie', 'My nest! My shinies! Get out!'], ['echo', 'The plates power its shield — Brick and Pix!']],
-        'magpie:1': [['magpie', 'Ow! That was my best feather!'], ['vera', 'The pylons — I’m on it!']],
-        'magpie:2': [['magpie', 'Drones! Defend the nest!'], ['brick', 'Brick defends nothing. Brick pounds.']],
-        magpie: [['magpie', 'Fine! FINE! Take your shiny! …Can I keep the gold one?'], ['pix', 'No.']],
+        'magpie:start': [['magpie', { en: 'My nest! My shinies! Get out!', ru: 'Моё гнездо! Мои блестяшки! Вон отсюда!' }], ['echo', { en: 'The plates power its shield — Brick and Pix!', ru: 'Плиты питают её щит — Брик и Пикс!' }]],
+        'magpie:1': [['magpie', { en: 'Ow! That was my best feather!', ru: 'Ай! Это было моё лучшее перо!' }], ['vera', { en: 'The pylons — I’m on it!', ru: 'Опоры — беру на себя!' }]],
+        'magpie:2': [['magpie', { en: 'Drones! Defend the nest!', ru: 'Дроны! Защищайте гнездо!' }], ['brick', { en: 'Brick defends nothing. Brick pounds.', ru: 'Брик ничего не защищает. Брик бьёт.' }]],
+        magpie: [['magpie', { en: 'Fine! FINE! Take your shiny! …Can I keep the gold one?', ru: 'Ладно! ЛАДНО! Забирайте свою блестяшку! …А золотую можно оставить?' }], ['pix', { en: 'No.', ru: 'Нет.' }]],
       },
-      outro: [['echo', 'The last shard. The rift is whole again — every light is home.'], ['pix', 'And the bird?'], ['vera', 'It can keep the gold one.']],
+      outro: [['echo', { en: 'The last shard. The rift is whole again — every light is home.', ru: 'Последний осколок. Разлом снова цел — все огни дома.' }], ['pix', { en: 'And the bird?', ru: 'А птица?' }], ['vera', { en: 'It can keep the gold one.', ru: 'Золотую пусть оставит.' }]],
     },
     def: {
       theme: 'falls', wind: 3.0, windDir: 0.6,
@@ -2716,9 +2721,9 @@ function theRunaway() {
       runner: {
         kind: 'architect', scale: 0.7, speaker: 'magpie', flee: 10, speed: 13,
         path: [[5, 5.2, 22], [-5, 6.6, 48], [4.5, 7.1, 76], [0, 5.5, 92], [0, 8, 112]],
-        taunts: ['Finders keepers!', 'Too slow, too slow!', 'Is that a fox? Cute. Bye!', 'Catch me at my nest — if you can!'],
+        taunts: [{ en: 'Finders keepers!', ru: 'Что упало, то пропало!' }, { en: 'Too slow, too slow!', ru: 'Медленно, медленно!' }, { en: 'Is that a fox? Cute. Bye!', ru: 'Это что, лиса? Мило. Пока!' }, { en: 'Catch me at my nest — if you can!', ru: 'Ловите меня у гнезда — если сможете!' }],
         drop: { 1: [crawl(-2, 1.4, 50), crawl(2, 1.4, 52, 'swift')], 2: [crawl(-3, 1.4, 78), crawl(3, 1.4, 80), crawl(0, 1.4, 82, 'swift')], 3: [crawl(-6, 2.8, 98), crawl(6, 2.8, 98, 'brute')] },
-        end: [['magpie', 'Fine! You want your shiny? Come and take it!'], ['pix', 'Finally. My legs hurt.']],
+        end: [['magpie', { en: 'Fine! You want your shiny? Come and take it!', ru: 'Ладно! Хотите свою блестяшку? Придите и возьмите!' }], ['pix', { en: 'Finally. My legs hurt.', ru: 'Наконец-то. У меня лапы болят.' }]],
       },
       items: [
         shard(0, 0 + SH, -4.5),
@@ -2738,18 +2743,18 @@ function theRunaway() {
         { type: 'node', id: 'mn2', p: [14, 5, 112], time: 12 },
         { type: 'node', id: 'mn3', p: [0, 5, 127], time: 12 },
         { type: 'portal', p: [0, 2.8, 134], when: 'magpie' },
-        sign(3, 0, -3, 'THIEF! · it went that way'),
+        sign(3, 0, -3, { en: 'THIEF! · it went that way', ru: 'ВОРОВКА! · она полетела туда' }),
       ],
       enemies: [
-        { type: 'boss', kind: 'architect', id: 'magpie', name: 'The Magpie', p: [0, 8, 112], floor: 2.8, wake: 14, reach: 30, phases: [
+        { type: 'boss', kind: 'architect', id: 'magpie', name: { en: 'The Magpie', ru: 'Сорока' }, p: [0, 8, 112], floor: 2.8, wake: 14, reach: 30, phases: [
           { need: 'plates', ids: ['mp1', 'mp2'], window: 7, hits: 3, attacks: ['volley', 'sweep'] },
           { need: 'nodes', ids: ['mn1', 'mn2', 'mn3'], window: 6, hits: 3, attacks: ['volley', 'ring', 'sweep'], rate: 1.15 },
           { need: 'minions', minions: 3, window: 6, hits: 3, attacks: ['volley', 'ring', 'sweep', 'rain'], rate: 1.3 },
         ] },
       ],
       tips: [
-        tip(0, 0, 14, 3, 'The Magpie flees when you get close. Chase it — it drops crawlers as it goes.'),
-        tip(-12, 2.8, 100, 3, 'Its nest. Brick: the heavy plate (left). Pix: the light plate (right). Vera: the pylon nodes.'),
+        tip(0, 0, 14, 3, { en: 'The Magpie flees when you get close. Chase it — it drops crawlers as it goes.', ru: 'Сорока улетает, когда подходишь ближе. Гонись за ней — по пути она сбрасывает ползунов.' }),
+        tip(-12, 2.8, 100, 3, { en: 'Its nest. Brick: the heavy plate (left). Pix: the light plate (right). Vera: the pylon nodes.', ru: 'Её гнездо. Брик — тяжёлая плита (слева). Пикс — лёгкая (справа). Вера — узлы на опорах.' }),
       ],
       powers: [{ kind: 'blaster', p: [-14, 3.8, 100] }, { kind: 'arc', p: [14, 3.8, 100] }, { kind: 'ammo', p: [14, 3.8, 124] }, { kind: 'shield', p: [-14, 3.8, 124] }],
     },
@@ -2768,34 +2773,34 @@ function theRunaway() {
 
 // ---------- Chapter 1 story beats and missions (merged into levels 1–8) ----------
 const CH1 = [
-  { chapter: 'Chapter 1 · The City Above',
-    intro: 'Neon City runs on light, and the light is leaking away. Every night more of it gathers as glowing shards on the rooftops — and something pulls them toward a rift in the sky. Vera, a small maintenance robot with a big zapper, decides to bring the light home.',
-    mission: { kind: 'nohit', text: 'reach the portal without a hit' },
-    story: { intro: [['vera', 'Shards everywhere… pieces of the city’s light. Let’s bring them home.']], outro: [['vera', 'One tower down. I’m going to need friends for this.']] } },
-  { intro: 'In the wire-tangled alleys, Vera finds Pix — a neon fox who has been collecting shards on her own. She is fast, she is small, and she is not about to share. Until she sees what they can do together.',
-    mission: { kind: 'time', t: 95, text: 'clear it in under 1:35' },
-    story: { intro: [['pix', 'Those are MY shards. …Okay, fine. OUR shards. You zap, I squeeze.']], outro: [['pix', 'We’re a team now, right? Teams share the shiny stuff.']] } },
-  { intro: 'Under the crystal caves sits Brick, a golem who has guarded the same cracked floor for a hundred years. Nobody ever asked him to come along. Vera asks.',
-    mission: { kind: 'nofall', text: 'nobody falls' },
-    story: { intro: [['brick', 'Brick guards the floor. …Brick could guard you instead.'], ['vera', 'Welcome to the team, Brick.']], outro: [['brick', 'Brick likes teams.']] } },
-  { intro: 'The Echo Chamber answers every move: a plate here opens a door there. Crawlers nest in its corners. A voice whispers through the crystals — too faint to understand. Yet.',
-    mission: { kind: 'hunter', text: 'defeat every crawler' },
-    story: { intro: [['pix', 'Did anyone else hear that? Like… a whisper?'], ['vera', 'Just the echo. Probably.']], outro: [['vera', 'There it is again. Something is calling from below.']] } },
-  { intro: 'Above the clouds, the rift has torn the sky islands loose. They drift on updrafts; bridges crumble behind you. There is no floor down there. Not yet.',
-    mission: { kind: 'nofall', text: 'nobody falls' },
-    story: { intro: [['brick', 'Brick does not fly.'], ['pix', 'Brick does now! Bounce pads, big guy!']], outro: [['pix', 'Still not as fun as falling. Kidding. KIDDING.']] } },
-  { intro: 'The rift’s guardians patrol the high islands: drones that see in cones and turrets that never miss twice. The quiet way through is the clever way.',
-    mission: { kind: 'nohit', text: 'sneak through without a hit' },
-    story: { intro: [['vera', 'Drones on patrol. Stay out of their cones.'], ['brick', 'Brick can be quiet. Brick is mostly quiet.']], outro: [['vera', 'Not a sound. Well — mostly.']] } },
-  { intro: 'The Magma Works feed the rift with heat. Lasers blink on a beat, the raft only runs while someone stands on the plate, and the last gate waits for no one.',
-    mission: { kind: 'time', t: 120, text: 'clear it in under 2:00' },
-    story: { intro: [['pix', 'Hot hot hot hot—'], ['vera', 'Timers everywhere. Line up first, then go.']], outro: [['brick', 'Warm. Brick likes warm.']] } },
-  { intro: 'At the heart of the Magma Works waits the Warden, a floating core in rotating shields, holding the rift shut. Everyone says it is the reason the light is disappearing. Everyone is wrong.',
-    mission: { kind: 'nohit', text: 'beat the Warden without a hit' },
+  { chapter: { en: 'Chapter 1 · The City Above', ru: 'Глава 1 · Город наверху' },
+    intro: { en: 'Neon City runs on light, and the light is leaking away. Every night more of it gathers as glowing shards on the rooftops — and something pulls them toward a rift in the sky. Vera, a small maintenance robot with a big zapper, decides to bring the light home.', ru: 'Неон-Сити живёт светом, а свет утекает. Каждую ночь всё больше его оседает светящимися осколками на крышах — и что-то тянет их к разлому в небе. Вера, маленький робот-ремонтник с большим разрядником, решает вернуть свет домой.' },
+    mission: { kind: 'nohit', text: { en: 'reach the portal without a hit', ru: 'дойти до портала без единого попадания' } },
+    story: { intro: [['vera', { en: 'Shards everywhere… pieces of the city’s light. Let’s bring them home.', ru: 'Повсюду осколки… кусочки света города. Вернём их домой.' }]], outro: [['vera', { en: 'One tower down. I’m going to need friends for this.', ru: 'Одна башня позади. Мне понадобятся друзья.' }]] } },
+  { intro: { en: 'In the wire-tangled alleys, Vera finds Pix — a neon fox who has been collecting shards on her own. She is fast, she is small, and she is not about to share. Until she sees what they can do together.', ru: 'В опутанных проводами переулках Вера встречает Пикс — неоновую лису, которая в одиночку собирает осколки. Она быстрая, маленькая и делиться не собирается. Пока не видит, на что они способны вместе.' },
+    mission: { kind: 'time', t: 95, text: { en: 'clear it in under 1:35', ru: 'пройти быстрее чем за 1:35' } },
+    story: { intro: [['pix', { en: 'Those are MY shards. …Okay, fine. OUR shards. You zap, I squeeze.', ru: 'Это МОИ осколки. …Ладно, хорошо. НАШИ осколки. Ты бьёшь разрядом, я пролезаю.' }]], outro: [['pix', { en: 'We’re a team now, right? Teams share the shiny stuff.', ru: 'Мы теперь команда, да? А команда делится блестяшками.' }]] } },
+  { intro: { en: 'Under the crystal caves sits Brick, a golem who has guarded the same cracked floor for a hundred years. Nobody ever asked him to come along. Vera asks.', ru: 'Под хрустальными пещерами сидит Брик — голем, который сто лет сторожит один и тот же треснувший пол. Никто никогда не звал его с собой. Вера зовёт.' },
+    mission: { kind: 'nofall', text: { en: 'nobody falls', ru: 'никто не падает' } },
+    story: { intro: [['brick', { en: 'Brick guards the floor. …Brick could guard you instead.', ru: 'Брик сторожит пол. …Брик мог бы сторожить вас.' }], ['vera', { en: 'Welcome to the team, Brick.', ru: 'Добро пожаловать в команду, Брик.' }]], outro: [['brick', { en: 'Brick likes teams.', ru: 'Брик любит команды.' }]] } },
+  { intro: { en: 'The Echo Chamber answers every move: a plate here opens a door there. Crawlers nest in its corners. A voice whispers through the crystals — too faint to understand. Yet.', ru: 'Зал эха отвечает на каждое движение: плита здесь открывает дверь там. По углам гнездятся ползуны. Сквозь кристаллы шепчет голос — слишком тихо, чтобы разобрать. Пока.' },
+    mission: { kind: 'hunter', text: { en: 'defeat every crawler', ru: 'победить всех ползунов' } },
+    story: { intro: [['pix', { en: 'Did anyone else hear that? Like… a whisper?', ru: 'Кто-нибудь ещё это слышал? Будто… шёпот?' }], ['vera', { en: 'Just the echo. Probably.', ru: 'Просто эхо. Наверное.' }]], outro: [['vera', { en: 'There it is again. Something is calling from below.', ru: 'Опять. Что-то зовёт снизу.' }]] } },
+  { intro: { en: 'Above the clouds, the rift has torn the sky islands loose. They drift on updrafts; bridges crumble behind you. There is no floor down there. Not yet.', ru: 'Над облаками разлом сорвал небесные острова с мест. Они дрейфуют в восходящих потоках, мосты рушатся за спиной. Внизу нет земли. Пока нет.' },
+    mission: { kind: 'nofall', text: { en: 'nobody falls', ru: 'никто не падает' } },
+    story: { intro: [['brick', { en: 'Brick does not fly.', ru: 'Брик не летает.' }], ['pix', { en: 'Brick does now! Bounce pads, big guy!', ru: 'Теперь летает! Батуты, здоровяк!' }]], outro: [['pix', { en: 'Still not as fun as falling. Kidding. KIDDING.', ru: 'Всё равно не так весело, как падать. Шучу. ШУЧУ.' }]] } },
+  { intro: { en: 'The rift’s guardians patrol the high islands: drones that see in cones and turrets that never miss twice. The quiet way through is the clever way.', ru: 'Высокие острова патрулируют стражи разлома: дроны, видящие конусом, и турели, которые не промахиваются дважды. Тихий путь — самый умный.' },
+    mission: { kind: 'nohit', text: { en: 'sneak through without a hit', ru: 'прокрасться без единого попадания' } },
+    story: { intro: [['vera', { en: 'Drones on patrol. Stay out of their cones.', ru: 'Дроны в патруле. Не попадайте в их конусы.' }], ['brick', { en: 'Brick can be quiet. Brick is mostly quiet.', ru: 'Брик умеет тихо. Брик почти всегда тихий.' }]], outro: [['vera', { en: 'Not a sound. Well — mostly.', ru: 'Ни звука. Ну — почти.' }]] } },
+  { intro: { en: 'The Magma Works feed the rift with heat. Lasers blink on a beat, the raft only runs while someone stands on the plate, and the last gate waits for no one.', ru: 'Магмовый завод кормит разлом жаром. Лазеры мигают в такт, плот плывёт, только пока кто-то стоит на плите, а последние ворота никого не ждут.' },
+    mission: { kind: 'time', t: 120, text: { en: 'clear it in under 2:00', ru: 'пройти быстрее чем за 2:00' } },
+    story: { intro: [['pix', { en: 'Hot hot hot hot—', ru: 'Горячо-горячо-горячо—' }], ['vera', { en: 'Timers everywhere. Line up first, then go.', ru: 'Кругом таймеры. Сначала встаём по местам, потом вперёд.' }]], outro: [['brick', { en: 'Warm. Brick likes warm.', ru: 'Тепло. Брик любит тепло.' }]] } },
+  { intro: { en: 'At the heart of the Magma Works waits the Warden, a floating core in rotating shields, holding the rift shut. Everyone says it is the reason the light is disappearing. Everyone is wrong.', ru: 'В сердце Магмового завода ждёт Страж — парящее ядро во вращающихся щитах, которое держит разлом закрытым. Все говорят, что свет исчезает из-за него. Все ошибаются.' },
+    mission: { kind: 'nohit', text: { en: 'beat the Warden without a hit', ru: 'победить Стража без единого попадания' } },
     story: {
-      intro: [['vera', 'The Warden. It’s holding the rift shut — we end this here.']],
-      on: { warden: [['pix', 'It’s going down! We did it!'], ['echo', '…free… at last… but she… is free… too…']] },
-      outro: [['vera', 'Did that thing just… speak?'], ['brick', 'The floor is shaking. Brick does not like it.']] } },
+      intro: [['vera', { en: 'The Warden. It’s holding the rift shut — we end this here.', ru: 'Страж. Он держит разлом закрытым — здесь мы с этим и покончим.' }]],
+      on: { warden: [['pix', { en: 'It’s going down! We did it!', ru: 'Он падает! У нас получилось!' }], ['echo', { en: '…free… at last… but she… is free… too…', ru: '…свободен… наконец… но и она… тоже… свободна…' }]] },
+      outro: [['vera', { en: 'Did that thing just… speak?', ru: 'Эта штука сейчас… заговорила?' }], ['brick', { en: 'The floor is shaking. Brick does not like it.', ru: 'Пол трясётся. Брику это не нравится.' }]] } },
 ];
 CH1.forEach((x, i) => {
   const lv = LEVELS[i];
@@ -2804,10 +2809,10 @@ CH1.forEach((x, i) => {
   lv.intro = x.intro;
   lv.mission = x.mission;
   lv.story = x.story;
-  const m = x.mission.text[0].toUpperCase() + x.mission.text.slice(1) + '.';
+  const m = mapText(x.mission.text, (t) => t[0].toUpperCase() + t.slice(1) + '.');
   // briefs stay at four lines at most: a full one carries the mission in the story paragraph instead
-  if ((lv.brief || []).length < 4) lv.brief = [...(lv.brief || []), ['MISSION', m, false]];
-  else lv.intro += ` Mission: ${m}`;
+  if ((lv.brief || []).length < 4) lv.brief = [...(lv.brief || []), [{ en: 'MISSION', ru: 'МИССИЯ' }, m, false]];
+  else lv.intro = mapText(lv.intro, (t, l) => `${t} ${l === 'ru' ? 'Миссия' : 'Mission'}: ${tr(m, l)}`);
 });
 
 // =====================================================================================================
@@ -2864,7 +2869,7 @@ function underside(def, seed) {
     const x = q(cx + (i % 2 ? 1 : -1) * Math.min(4, (x1 - x0) / 5));
     geysers.push([x, z]);
     items.push(gate(x, Y, z, undefined, { color: '#5ef2c0' }));
-    items.push(sign(x + 2.2, Y, z, 'RIFT GEYSER ⇧ · back up'));
+    items.push(sign(x + 2.2, Y, z, { en: 'RIFT GEYSER ⇧ · back up', ru: 'ГЕЙЗЕР РАЗЛОМА ⇧ · наверх' }));
   }
   const near = (x, z, d) => geysers.some(([gx, gz]) => Math.hypot(gx - x, gz - z) < d);
   // crystals, rock pillars and glowing roots
@@ -3006,8 +3011,9 @@ LEVELS.forEach((lv, i) => {
   if (lv.mission && lv.mission.kind === 'coins') {
     const n = Math.max(5, Math.round(d.coins.length * (lv.mission.share || 0.6)));
     lv.mission.n = n;
-    lv.mission.text = lv.mission.text.replace('{n}', n);
-    for (const b of lv.brief || []) b[1] = b[1].replace('{n}', n);
+    const fill = (t, l) => t.replace('{n}', n).replace('{coins}', plural(n, COINS, l));
+    lv.mission.text = mapText(lv.mission.text, fill);
+    for (const b of lv.brief || []) b[1] = mapText(b[1], fill);
   }
 });
 
@@ -3032,22 +3038,22 @@ function crucible() {
     span(-13, -0.1, 13, 0.1, 0, 0.02, 'glow:#ff6a1a'), span(-0.1, -13, 0.1, 13, 0, 0.02, 'glow:#ff6a1a'),
   ];
   return {
-    tag: 'ARENA',
-    name: 'The Crucible',
-    blurb: 'One hero. Wave after wave.',
+    tag: { en: 'ARENA', ru: 'АРЕНА' },
+    name: { en: 'The Crucible', ru: 'Горнило' },
+    blurb: { en: 'One hero. Wave after wave.', ru: 'Один герой. Волна за волной.' },
     unlockAfter: 2,
-    title: 'The Crucible',
-    say: 'One of us against all of them. Pick your fighter.',
-    intro: 'Deep in the lava core lies the Crucible: a basalt plate in a lake of flowing fire. Whatever the rift left behind comes here in waves. One hero goes in — and stays as long as they can.',
+    title: { en: 'The Crucible', ru: 'Горнило' },
+    say: { en: 'One of us against all of them. Pick your fighter.', ru: 'Один из нас против всех. Выбирай бойца.' },
+    intro: { en: 'Deep in the lava core lies the Crucible: a basalt plate in a lake of flowing fire. Whatever the rift left behind comes here in waves. One hero goes in — and stays as long as they can.', ru: 'Глубоко в лавовом ядре лежит Горнило: базальтовая плита посреди озера текучего огня. Всё, что оставил после себя разлом, приходит сюда волнами. Один герой входит — и держится, сколько сможет.' },
     brief: [
-      ['ONE HERO', 'Pick Vera, Pix or Brick: press 1, 2 or 3 (or tap a portrait) before the first wave.', true],
-      ['WAVES', 'Each wave is bigger: crawlers, swift ones, brutes, then drones and turrets.', true],
-      ['REWARDS', 'After every wave: a heart back, a new weapon and ammo. Enemies drop ammo too.', true],
-      ['LAVA', 'The lava flows around the plate. Knock enemies in — and keep out yourself.', true],
+      [{ en: 'ONE HERO', ru: 'ОДИН ГЕРОЙ' }, { en: 'Pick Vera, Pix or Brick: press 1, 2 or 3 (or tap a portrait) before the first wave.', ru: 'Выбери Веру, Пикс или Брика: нажми 1, 2 или 3 (или коснись портрета) до первой волны.' }, true],
+      [{ en: 'WAVES', ru: 'ВОЛНЫ' }, { en: 'Each wave is bigger: crawlers, swift ones, brutes, then drones and turrets.', ru: 'Каждая волна больше прежней: ползуны, быстрые ползуны, громилы, потом дроны и турели.' }, true],
+      [{ en: 'REWARDS', ru: 'НАГРАДЫ' }, { en: 'After every wave: a heart back, a new weapon and ammo. Enemies drop ammo too.', ru: 'После каждой волны: сердце назад, новое оружие и патроны. Враги тоже роняют патроны.' }, true],
+      [{ en: 'LAVA', ru: 'ЛАВА' }, { en: 'The lava flows around the plate. Knock enemies in — and keep out yourself.', ru: 'Вокруг плиты течёт лава. Сталкивай туда врагов — и не падай сам.' }, true],
     ],
-    lesson: 'keep moving, use the pillars, and save the big guns for the brutes.',
+    lesson: { en: 'keep moving, use the pillars, and save the big guns for the brutes.', ru: 'двигайся, прячься за колоннами и береги тяжёлые пушки для громил.' },
     story: {
-      intro: [['echo', 'The Crucible. Everything the rift left behind ends up here.'], ['vera', 'Then let’s clean it up.']],
+      intro: [['echo', { en: 'The Crucible. Everything the rift left behind ends up here.', ru: 'Горнило. Всё, что оставил разлом, попадает сюда.' }], ['vera', { en: 'Then let’s clean it up.', ru: 'Тогда наведём порядок.' }]],
     },
     def: {
       theme: 'lava',
@@ -3062,7 +3068,7 @@ function crucible() {
       par: 600,
       blocks,
       surfaces: [{ type: 'lava', p: [0, -1.5, 0], s: [150, 150], flow: [0.55, 0.35] }],
-      items: [sign(3, 0, -5, 'THE CRUCIBLE · one against all')],
+      items: [sign(3, 0, -5, { en: 'THE CRUCIBLE · one against all', ru: 'ГОРНИЛО · один против всех' })],
       enemies: [],
       powers: [{ kind: 'blaster', p: [4, 1, 4] }, { kind: 'ammo', p: [-4, 1, -4] }],
       coins: [],

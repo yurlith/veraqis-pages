@@ -6,8 +6,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <title>Neon Rift — a free 3D puzzle platformer in your browser | VERAQIS</title>
-<meta name="description" content="Free 3D browser adventure: Vera, Pix and Brick fight through 24 story levels and six bosses — labs, glaciers and storm-swept highlands, wind, riddles and six guns. No install." />
+<meta name="description" content="Free 3D puzzle platformer in your browser: switch between Vera, Pix and Brick across 24 levels, six bosses and riddle gates. English and Russian, no install." />
 <link rel="canonical" href="https://veraqis.tech/play/neon-rift/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/play/neon-rift/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/play/neon-rift/ru/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/play/neon-rift/" />
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
 <link rel="stylesheet" href="/assets/veraqis.css" />
 <link rel="stylesheet" href="/assets/play/play.css" />
@@ -15,18 +18,21 @@
 <link rel="modulepreload" href="/assets/play/vendor/three.min.js" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="VERAQIS" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="ru_RU" />
 <meta property="og:title" content="Neon Rift — a free 3D puzzle platformer" />
-<meta property="og:description" content="A free 3D story adventure in your browser. Switch between three heroes — Vera the gliding robot, Pix the dashing neon fox and Brick the laser-proof golem — across neon rooftops, crystal caves, sky islands, a lava core, the Underside below the city, the Prism Labs above the clouds and the Aurora Glacier in the polar night and the stormy Cascade Highlands. Twenty-four levels in five chapters, six bosses, an arsenal of six guns, coins and power-ups, slippery ice, wind, waterfalls and riddles, a hard mission on every level; fall off and the Underside catches you. Keyboard, touch and gamepad, nothing to install." />
-<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:description" content="Three heroes, 24 levels in five chapters, six bosses, wind, waterfalls and riddles. Keyboard, touch and gamepad, nothing to install — right in your browser." />
+<meta property="og:image" content="https://veraqis.tech/assets/play/neonrift/media/neon-rift-card.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:type" content="image/png" />
-<meta property="og:image:alt" content="VERAQIS" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:alt" content="Neon Rift: Vera on the neon rooftops of the night city" />
 <meta property="og:url" content="https://veraqis.tech/play/neon-rift/" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Neon Rift — a free 3D puzzle platformer" />
-<meta name="twitter:description" content="A free 3D story adventure in your browser. Switch between three heroes — Vera the gliding robot, Pix the dashing neon fox and Brick the laser-proof golem — across neon rooftops, crystal caves, sky islands, a lava core, the Underside below the city, the Prism Labs above the clouds and the Aurora Glacier in the polar night and the stormy Cascade Highlands. Twenty-four levels in five chapters, six bosses, an arsenal of six guns, coins and power-ups, slippery ice, wind, waterfalls and riddles, a hard mission on every level; fall off and the Underside catches you. Keyboard, touch and gamepad, nothing to install." />
-<meta name="twitter:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta name="twitter:description" content="Three heroes, 24 levels in five chapters, six bosses, wind, waterfalls and riddles. Keyboard, touch and gamepad, nothing to install — right in your browser." />
+<meta name="twitter:image" content="https://veraqis.tech/assets/play/neonrift/media/neon-rift-card.jpg" />
+<meta name="twitter:image:alt" content="Neon Rift: Vera on the neon rooftops of the night city" />
 <script type="application/ld+json" data-veraqis-schema="page">
 {
   "@context": "https://schema.org",
@@ -54,64 +60,217 @@
       "@id": "https://veraqis.tech/play/neon-rift/#webpage",
       "url": "https://veraqis.tech/play/neon-rift/",
       "name": "Neon Rift — a free 3D puzzle platformer in your browser | VERAQIS",
-      "description": "A free 3D story adventure in your browser. Switch between three heroes — Vera the gliding robot, Pix the dashing neon fox and Brick the laser-proof golem — across neon rooftops, crystal caves, sky islands, a lava core, the Underside below the city, the Prism Labs above the clouds and the Aurora Glacier in the polar night and the stormy Cascade Highlands. Twenty-four levels in five chapters, six bosses, an arsenal of six guns, coins and power-ups, slippery ice, wind, waterfalls and riddles, a hard mission on every level; fall off and the Underside catches you. Keyboard, touch and gamepad, nothing to install.",
+      "description": "Free 3D puzzle platformer in your browser: switch between Vera, Pix and Brick across 24 levels, six bosses and riddle gates. English and Russian, no install.",
       "datePublished": "2026-11-24",
-      "dateModified": "2026-12-03",
+      "dateModified": "2026-12-04",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://veraqis.tech/#website"
       },
       "about": {
         "@id": "https://veraqis.tech/play/neon-rift/#game"
+      },
+      "mainEntity": {
+        "@id": "https://veraqis.tech/play/neon-rift/#game"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://veraqis.tech/assets/play/neonrift/media/neon-rift-card.jpg",
+        "contentUrl": "https://veraqis.tech/assets/play/neonrift/media/neon-rift-card.jpg",
+        "width": 1200,
+        "height": 630,
+        "caption": "Neon Rift: Vera on the neon rooftops of the night city"
+      },
+      "breadcrumb": {
+        "@id": "https://veraqis.tech/play/neon-rift/#breadcrumbs"
+      },
+      "workTranslation": {
+        "@id": "https://veraqis.tech/play/neon-rift/ru/#webpage"
       }
     },
     {
       "@type": "VideoGame",
       "@id": "https://veraqis.tech/play/neon-rift/#game",
       "name": "Neon Rift",
-      "image": "https://veraqis.tech/assets/play/neonrift/media/labs.webp",
-      "screenshot": [
-        "https://veraqis.tech/assets/play/neonrift/media/rooftops.webp",
-        "https://veraqis.tech/assets/play/neonrift/media/crystal.webp",
-        "https://veraqis.tech/assets/play/neonrift/media/sky.webp",
-        "https://veraqis.tech/assets/play/neonrift/media/lava.webp",
-        "https://veraqis.tech/assets/play/neonrift/media/underside.webp",
-        "https://veraqis.tech/assets/play/neonrift/media/labs.webp",
-        "https://veraqis.tech/assets/play/neonrift/media/architect.webp",
-        "https://veraqis.tech/assets/play/neonrift/media/glacier.webp",
-        "https://veraqis.tech/assets/play/neonrift/media/wyrm.webp"
-      ],
       "url": "https://veraqis.tech/play/neon-rift/",
-      "description": "A free 3D story adventure in your browser. Switch between three heroes — Vera the gliding robot, Pix the dashing neon fox and Brick the laser-proof golem — across neon rooftops, crystal caves, sky islands, a lava core, the Underside below the city, the Prism Labs above the clouds and the Aurora Glacier in the polar night and the stormy Cascade Highlands. Twenty-four levels in five chapters, six bosses, an arsenal of six guns, coins and power-ups, slippery ice, wind, waterfalls and riddles, a hard mission on every level; fall off and the Underside catches you. Keyboard, touch and gamepad, nothing to install.",
-      "genre": [
-        "Puzzle",
-        "Platformer",
-        "Adventure"
+      "description": "Neon Rift is a free 3D puzzle-platformer and story adventure that runs in the browser on computers, phones and tablets. Switch between three heroes — Vera the gliding robot, Pix the dashing neon fox and Brick the laser-proof golem — across 24 levels in five chapters, beat six bosses, solve riddle gates and bring every shard home. In English and Russian, nothing to install.",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://veraqis.tech/assets/play/neonrift/media/neon-rift-card.jpg",
+        "contentUrl": "https://veraqis.tech/assets/play/neonrift/media/neon-rift-card.jpg",
+        "width": 1200,
+        "height": 630,
+        "caption": "Neon Rift: Vera on the neon rooftops of the night city"
+      },
+      "screenshot": [
+        {
+          "@type": "ImageObject",
+          "url": "https://veraqis.tech/assets/play/neonrift/media/rooftops.jpg",
+          "contentUrl": "https://veraqis.tech/assets/play/neonrift/media/rooftops.jpg",
+          "width": 1280,
+          "height": 720,
+          "caption": "Neon rooftops — Level 1 · night roofs in the rain"
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://veraqis.tech/assets/play/neonrift/media/crystal.jpg",
+          "contentUrl": "https://veraqis.tech/assets/play/neonrift/media/crystal.jpg",
+          "width": 1280,
+          "height": 720,
+          "caption": "Crystal caves — Level 4 · Vera, Pix and Brick in the caves"
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://veraqis.tech/assets/play/neonrift/media/sky.jpg",
+          "contentUrl": "https://veraqis.tech/assets/play/neonrift/media/sky.jpg",
+          "width": 1280,
+          "height": 720,
+          "caption": "Sky islands — Level 5 · floating islands above the clouds"
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://veraqis.tech/assets/play/neonrift/media/lava.jpg",
+          "contentUrl": "https://veraqis.tech/assets/play/neonrift/media/lava.jpg",
+          "width": 1280,
+          "height": 720,
+          "caption": "Lava core — Level 7 · laser grids over the magma"
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://veraqis.tech/assets/play/neonrift/media/underside.jpg",
+          "contentUrl": "https://veraqis.tech/assets/play/neonrift/media/underside.jpg",
+          "width": 1280,
+          "height": 720,
+          "caption": "The Underside — Level 10 · the Sunken Foundry"
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://veraqis.tech/assets/play/neonrift/media/labs.jpg",
+          "contentUrl": "https://veraqis.tech/assets/play/neonrift/media/labs.jpg",
+          "width": 1280,
+          "height": 720,
+          "caption": "Prism Labs — Level 13 · white decks over the clouds"
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://veraqis.tech/assets/play/neonrift/media/glacier.jpg",
+          "contentUrl": "https://veraqis.tech/assets/play/neonrift/media/glacier.jpg",
+          "width": 1280,
+          "height": 720,
+          "caption": "Aurora Glacier — Level 17 · polar night and slippery ice"
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://veraqis.tech/assets/play/neonrift/media/highlands.jpg",
+          "contentUrl": "https://veraqis.tech/assets/play/neonrift/media/highlands.jpg",
+          "width": 1280,
+          "height": 720,
+          "caption": "Cascade Ridge — Level 21 · a waterfall pours onto the ledge"
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://veraqis.tech/assets/play/neonrift/media/magpie.jpg",
+          "contentUrl": "https://veraqis.tech/assets/play/neonrift/media/magpie.jpg",
+          "width": 1280,
+          "height": 720,
+          "caption": "The Runaway — Level 24 · the Magpie’s nest on the mesa"
+        }
       ],
-      "gamePlatform": "Web browser",
+      "genre": [
+        "Puzzle platformer",
+        "3D platformer",
+        "Adventure",
+        "Action"
+      ],
+      "gamePlatform": [
+        "Web browser",
+        "Desktop computer",
+        "Mobile phone",
+        "Tablet"
+      ],
       "applicationCategory": "Game",
-      "operatingSystem": "Any",
-      "playMode": "SinglePlayer",
+      "applicationSubCategory": "Puzzle platformer",
+      "operatingSystem": "Windows, macOS, Linux, ChromeOS, Android, iOS — any modern browser with WebGL 2",
+      "softwareRequirements": "A web browser with WebGL 2 and JavaScript",
+      "playMode": [
+        "SinglePlayer",
+        "CoOp"
+      ],
+      "numberOfPlayers": {
+        "@type": "QuantitativeValue",
+        "minValue": 1,
+        "maxValue": 2
+      },
+      "inLanguage": [
+        "en",
+        "ru"
+      ],
       "isAccessibleForFree": true,
-      "inLanguage": "en",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://veraqis.tech/play/neon-rift/",
+        "category": "free"
+      },
+      "author": {
+        "@id": "https://veraqis.tech/#organization"
+      },
       "publisher": {
         "@id": "https://veraqis.tech/#organization"
       },
+      "datePublished": "2026-11-24",
+      "dateModified": "2026-12-04",
+      "gameLocation": [
+        {
+          "@type": "Place",
+          "name": "Neon City rooftops"
+        },
+        {
+          "@type": "Place",
+          "name": "Crystal caves"
+        },
+        {
+          "@type": "Place",
+          "name": "Sky islands"
+        },
+        {
+          "@type": "Place",
+          "name": "Lava core"
+        },
+        {
+          "@type": "Place",
+          "name": "The Underside"
+        },
+        {
+          "@type": "Place",
+          "name": "Prism Labs"
+        },
+        {
+          "@type": "Place",
+          "name": "Aurora Glacier"
+        },
+        {
+          "@type": "Place",
+          "name": "Cascade Highlands"
+        }
+      ],
       "character": [
         {
           "@type": "Person",
           "name": "Vera",
-          "description": "The team leader. Zaps drones and far-away energy nodes, and glides across gaps nobody else can cross."
+          "description": "The team leader, a small maintenance robot. Zaps drones and far-away energy nodes, and glides across gaps nobody else can cross."
         },
         {
           "@type": "Person",
           "name": "Pix",
-          "description": "The fastest of the three. Double-jumps, dashes through the air, and slips through tunnels too low for the others."
+          "description": "A neon fox and the fastest of the three. Double-jumps, dashes through the air, and slips through tunnels too low for the others."
         },
         {
           "@type": "Person",
           "name": "Brick",
-          "description": "Slow and unstoppable. Pushes heavy crates, holds down heavy plates, smashes cracked floors and walks straight through lasers."
+          "description": "A golem, slow and unstoppable. Pushes heavy crates, holds down heavy plates, smashes cracked floors and walks straight through lasers."
         },
         {
           "@type": "Person",
@@ -120,23 +279,33 @@
         },
         {
           "@type": "Person",
+          "name": "The Warden",
+          "description": "The boss of chapter 1: a floating core in rotating shields that holds the rift shut."
+        },
+        {
+          "@type": "Person",
           "name": "The Null Queen",
-          "description": "The boss of chapter 2. She rules the Underside and drinks the city's light."
+          "description": "The boss of chapter 2. She rules the Underside and drinks the city’s light."
         },
         {
           "@type": "Person",
           "name": "The Architect",
-          "description": "The boss of chapter 3. The scientist in a white lab mecha who built the Warden, opened the rift and wants the city dark."
+          "description": "The boss of chapter 3: the scientist in a white lab mecha who built the Warden and opened the rift."
         },
         {
           "@type": "Person",
           "name": "The Frost Wyrm",
-          "description": "The final boss. An ice dragon born from the rift's last flare, coiled over a glacier with the last shard in its chest."
+          "description": "The boss of chapter 4: an ice dragon born from the rift’s last flare."
+        },
+        {
+          "@type": "Person",
+          "name": "The Magpie",
+          "description": "The final boss: a clockwork thief that runs away with the last shard."
         }
       ],
-      "numberOfPlayers": {
-        "@type": "QuantitativeValue",
-        "value": 1
+      "keywords": "3D platformer, browser game, free game, puzzle platformer, local co-op, WebGL",
+      "workTranslation": {
+        "@id": "https://veraqis.tech/play/neon-rift/ru/#game"
       }
     },
     {
@@ -166,6 +335,7 @@
     {
       "@type": "FAQPage",
       "@id": "https://veraqis.tech/play/neon-rift/#faq",
+      "inLanguage": "en",
       "mainEntity": [
         {
           "@type": "Question",
@@ -173,6 +343,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "No. Neon Rift runs in your browser with WebGL on a computer, a phone or a tablet. There is no sign-up and nothing is uploaded; your progress stays in this browser."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I play Neon Rift in Russian?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The menus, the story and dialogue, missions, riddles, hints and result screens are all translated into Russian. Switch with EN / RU in the main menu or on the pause screen — even in the middle of a level, without losing progress. There is a Russian version of this page too."
           }
         },
         {
@@ -283,8 +461,9 @@
   <div class="wrap">
     <div class="crumb"><a href="/">VERAQIS</a> / <a href="/play/">Play</a> / Neon Rift</div>
     <h1>Neon Rift</h1>
-    <p class="lead">A 3D story adventure for three heroes. Switch between Vera, Pix and Brick, leave one holding a door while another runs ahead, grab a blaster and clear the labs, slide across the glacier, beat five bosses — and when you fall, the Underside, the world below the city, catches you.</p>
+    <p class="lead">A 3D story adventure for three heroes. Switch between Vera, Pix and Brick, leave one holding a door while another runs ahead, grab a blaster and clear the labs, slide across the glacier, beat six bosses — and when you fall, the Underside, the world below the city, catches you.</p>
     <p class="note mt-8">Free · 24 levels · arena mode · 6 bosses · 6 guns · wind and weather · 2 players on one screen · hard missions · keyboard, touch and gamepad · progress stays in this browser</p>
+    <p class="note mt-8"><a href="/play/neon-rift/ru/" hreflang="ru" lang="ru">Русская версия</a> · the game speaks English and Russian: switch with EN / RU in the menu or the pause screen</p>
   </div>
 </div>
 <section class="play-section">
@@ -298,21 +477,21 @@
 <section>
   <div class="wrap">
     <h2>Screenshots and clips</h2>
-    <p class="sub">Straight from the game in a browser, at High quality. Four worlds above, the Underside below, five bosses.</p>
-    <div class="nr-gallery">
-      <figure class="nr-shot"><img src="/assets/play/neonrift/media/rooftops.webp" width="960" height="624" loading="lazy" decoding="async" alt="Neon Rift screenshot: Neon rooftops — Level 1 · night roofs in the rain" /><figcaption><b>Neon rooftops</b> · Level 1 · night roofs in the rain</figcaption></figure>
-      <figure class="nr-shot"><img src="/assets/play/neonrift/media/crystal.webp" width="960" height="624" loading="lazy" decoding="async" alt="Neon Rift screenshot: Crystal caves — Level 4 · Vera, Pix and Brick in the caves" /><figcaption><b>Crystal caves</b> · Level 4 · Vera, Pix and Brick in the caves</figcaption></figure>
-      <figure class="nr-shot"><img src="/assets/play/neonrift/media/sky.webp" width="960" height="624" loading="lazy" decoding="async" alt="Neon Rift screenshot: Sky islands — Level 5 · floating islands above the clouds" /><figcaption><b>Sky islands</b> · Level 5 · floating islands above the clouds</figcaption></figure>
-      <figure class="nr-shot"><img src="/assets/play/neonrift/media/lava.webp" width="960" height="624" loading="lazy" decoding="async" alt="Neon Rift screenshot: Lava core — Level 7 · laser grids over the magma" /><figcaption><b>Lava core</b> · Level 7 · laser grids over the magma</figcaption></figure>
-      <figure class="nr-shot"><img src="/assets/play/neonrift/media/underside.webp" width="960" height="624" loading="lazy" decoding="async" alt="Neon Rift screenshot: The Underside — Level 10 · the Sunken Foundry" /><figcaption><b>The Underside</b> · Level 10 · the Sunken Foundry</figcaption></figure>
-      <figure class="nr-shot"><img src="/assets/play/neonrift/media/labs.webp" width="960" height="624" loading="lazy" decoding="async" alt="Neon Rift screenshot: Prism Labs — Level 13 · white towers over the clouds" /><figcaption><b>Prism Labs</b> · Level 13 · white towers over the clouds</figcaption></figure>
+    <p class="sub">Straight from the game in a browser, at High quality. Four worlds above, the Underside below, the labs, the glacier and the highlands — and the bosses.</p>
+    <div class="nr-gallery nr-gallery--wide">
+      <figure class="nr-shot"><img src="/assets/play/neonrift/media/rooftops-640.jpg" srcset="/assets/play/neonrift/media/rooftops-640.jpg 640w, /assets/play/neonrift/media/rooftops.jpg 1280w" sizes="(max-width: 520px) 100vw, (max-width: 840px) 50vw, 360px" width="1280" height="720" loading="lazy" decoding="async" alt="Neon Rift screenshot: Neon rooftops — Level 1 · night roofs in the rain" /><figcaption><b>Neon rooftops</b> · Level 1 · night roofs in the rain</figcaption></figure>
+      <figure class="nr-shot"><img src="/assets/play/neonrift/media/crystal-640.jpg" srcset="/assets/play/neonrift/media/crystal-640.jpg 640w, /assets/play/neonrift/media/crystal.jpg 1280w" sizes="(max-width: 520px) 100vw, (max-width: 840px) 50vw, 360px" width="1280" height="720" loading="lazy" decoding="async" alt="Neon Rift screenshot: Crystal caves — Level 4 · Vera, Pix and Brick in the caves" /><figcaption><b>Crystal caves</b> · Level 4 · Vera, Pix and Brick in the caves</figcaption></figure>
+      <figure class="nr-shot"><img src="/assets/play/neonrift/media/sky-640.jpg" srcset="/assets/play/neonrift/media/sky-640.jpg 640w, /assets/play/neonrift/media/sky.jpg 1280w" sizes="(max-width: 520px) 100vw, (max-width: 840px) 50vw, 360px" width="1280" height="720" loading="lazy" decoding="async" alt="Neon Rift screenshot: Sky islands — Level 5 · floating islands above the clouds" /><figcaption><b>Sky islands</b> · Level 5 · floating islands above the clouds</figcaption></figure>
+      <figure class="nr-shot"><img src="/assets/play/neonrift/media/lava-640.jpg" srcset="/assets/play/neonrift/media/lava-640.jpg 640w, /assets/play/neonrift/media/lava.jpg 1280w" sizes="(max-width: 520px) 100vw, (max-width: 840px) 50vw, 360px" width="1280" height="720" loading="lazy" decoding="async" alt="Neon Rift screenshot: Lava core — Level 7 · laser grids over the magma" /><figcaption><b>Lava core</b> · Level 7 · laser grids over the magma</figcaption></figure>
+      <figure class="nr-shot"><img src="/assets/play/neonrift/media/underside-640.jpg" srcset="/assets/play/neonrift/media/underside-640.jpg 640w, /assets/play/neonrift/media/underside.jpg 1280w" sizes="(max-width: 520px) 100vw, (max-width: 840px) 50vw, 360px" width="1280" height="720" loading="lazy" decoding="async" alt="Neon Rift screenshot: The Underside — Level 10 · the Sunken Foundry" /><figcaption><b>The Underside</b> · Level 10 · the Sunken Foundry</figcaption></figure>
+      <figure class="nr-shot"><img src="/assets/play/neonrift/media/labs-640.jpg" srcset="/assets/play/neonrift/media/labs-640.jpg 640w, /assets/play/neonrift/media/labs.jpg 1280w" sizes="(max-width: 520px) 100vw, (max-width: 840px) 50vw, 360px" width="1280" height="720" loading="lazy" decoding="async" alt="Neon Rift screenshot: Prism Labs — Level 13 · white decks over the clouds" /><figcaption><b>Prism Labs</b> · Level 13 · white decks over the clouds</figcaption></figure>
       <figure class="nr-shot"><img src="/assets/play/neonrift/media/architect.webp" width="960" height="624" loading="lazy" decoding="async" alt="Neon Rift screenshot: The Architect — Level 16 · the lab boss and his prism rings" /><figcaption><b>The Architect</b> · Level 16 · the lab boss and his prism rings</figcaption></figure>
-      <figure class="nr-shot"><img src="/assets/play/neonrift/media/glacier.webp" width="960" height="624" loading="lazy" decoding="async" alt="Neon Rift screenshot: Aurora Glacier — Level 17 · polar night and slippery ice" /><figcaption><b>Aurora Glacier</b> · Level 17 · polar night and slippery ice</figcaption></figure>
-      <figure class="nr-shot"><img src="/assets/play/neonrift/media/wyrm.webp" width="960" height="624" loading="lazy" decoding="async" alt="Neon Rift screenshot: The Frost Wyrm — Level 20 · the final boss on a sheet of ice" /><figcaption><b>The Frost Wyrm</b> · Level 20 · the final boss on a sheet of ice</figcaption></figure>
-      <figure class="nr-shot"><img src="/assets/play/neonrift/media/highlands.webp" width="960" height="624" loading="lazy" decoding="async" alt="Neon Rift screenshot: Cascade Ridge — Level 21 · a waterfall pours onto the ledge in the rain" /><figcaption><b>Cascade Ridge</b> · Level 21 · a waterfall pours onto the ledge</figcaption></figure>
-      <figure class="nr-shot"><img src="/assets/play/neonrift/media/riddle.webp" width="960" height="624" loading="lazy" decoding="async" alt="Neon Rift screenshot: Riddle Falls — Level 22 · the glyph stones of the riddle gate" /><figcaption><b>Riddle Falls</b> · Level 22 · glyph stones and a riddle gate</figcaption></figure>
-      <figure class="nr-shot"><img src="/assets/play/neonrift/media/storm.webp" width="960" height="624" loading="lazy" decoding="async" alt="Neon Rift screenshot: Storm Pass — Level 23 · lightning, thunder, rain — in that order" /><figcaption><b>Storm Pass</b> · Level 23 · lightning, thunder, rain</figcaption></figure>
-      <figure class="nr-shot"><img src="/assets/play/neonrift/media/magpie.webp" width="960" height="624" loading="lazy" decoding="async" alt="Neon Rift screenshot: The Runaway — Level 24 · the Magpie in its nest on the mesa" /><figcaption><b>The Runaway</b> · Level 24 · the Magpie in its nest</figcaption></figure>
+      <figure class="nr-shot"><img src="/assets/play/neonrift/media/glacier-640.jpg" srcset="/assets/play/neonrift/media/glacier-640.jpg 640w, /assets/play/neonrift/media/glacier.jpg 1280w" sizes="(max-width: 520px) 100vw, (max-width: 840px) 50vw, 360px" width="1280" height="720" loading="lazy" decoding="async" alt="Neon Rift screenshot: Aurora Glacier — Level 17 · polar night and slippery ice" /><figcaption><b>Aurora Glacier</b> · Level 17 · polar night and slippery ice</figcaption></figure>
+      <figure class="nr-shot"><img src="/assets/play/neonrift/media/wyrm.webp" width="960" height="624" loading="lazy" decoding="async" alt="Neon Rift screenshot: The Frost Wyrm — Level 20 · the ice dragon over a sheet of ice" /><figcaption><b>The Frost Wyrm</b> · Level 20 · the ice dragon over a sheet of ice</figcaption></figure>
+      <figure class="nr-shot"><img src="/assets/play/neonrift/media/highlands-640.jpg" srcset="/assets/play/neonrift/media/highlands-640.jpg 640w, /assets/play/neonrift/media/highlands.jpg 1280w" sizes="(max-width: 520px) 100vw, (max-width: 840px) 50vw, 360px" width="1280" height="720" loading="lazy" decoding="async" alt="Neon Rift screenshot: Cascade Ridge — Level 21 · a waterfall pours onto the ledge" /><figcaption><b>Cascade Ridge</b> · Level 21 · a waterfall pours onto the ledge</figcaption></figure>
+      <figure class="nr-shot"><img src="/assets/play/neonrift/media/riddle.webp" width="960" height="624" loading="lazy" decoding="async" alt="Neon Rift screenshot: Riddle Falls — Level 22 · glyph stones and a riddle gate" /><figcaption><b>Riddle Falls</b> · Level 22 · glyph stones and a riddle gate</figcaption></figure>
+      <figure class="nr-shot"><img src="/assets/play/neonrift/media/storm.webp" width="960" height="624" loading="lazy" decoding="async" alt="Neon Rift screenshot: Storm Pass — Level 23 · lightning, thunder, rain" /><figcaption><b>Storm Pass</b> · Level 23 · lightning, thunder, rain</figcaption></figure>
+      <figure class="nr-shot"><img src="/assets/play/neonrift/media/magpie-640.jpg" srcset="/assets/play/neonrift/media/magpie-640.jpg 640w, /assets/play/neonrift/media/magpie.jpg 1280w" sizes="(max-width: 520px) 100vw, (max-width: 840px) 50vw, 360px" width="1280" height="720" loading="lazy" decoding="async" alt="Neon Rift screenshot: The Runaway — Level 24 · the Magpie’s nest on the mesa" /><figcaption><b>The Runaway</b> · Level 24 · the Magpie’s nest on the mesa</figcaption></figure>
     </div>
     <div class="nr-gallery nr-gallery--clips mt-14">
       <figure class="nr-shot nr-clip"><img src="/assets/play/neonrift/media/clip-labs.webp" width="640" height="416" loading="lazy" decoding="async" alt="Short Neon Rift clip: Prism Labs, level 13" /><figcaption><b>Clip</b> · Prism Labs, level 13</figcaption></figure>
@@ -435,6 +614,7 @@
     <h2>Questions</h2>
     <div class="faq">
       <div class="qa"><h3>Do I need to install anything?</h3><p>No. Neon Rift runs in your browser with WebGL on a computer, a phone or a tablet. There is no sign-up and nothing is uploaded; your progress stays in this browser.</p></div>
+      <div class="qa"><h3>Can I play Neon Rift in Russian?</h3><p>Yes. The menus, the story and dialogue, missions, riddles, hints and result screens are all translated into Russian. Switch with EN / RU in the main menu or on the pause screen — even in the middle of a level, without losing progress. There is a Russian version of this page too.</p></div>
       <div class="qa"><h3>How do the three heroes work together?</h3><p>Switch between them at any time. A hero you leave behind stays where you left them — still standing on a pressure plate, still holding a door open. Most puzzles need two or three of them, and the exit portal opens only when the whole team stands in it.</p></div>
       <div class="qa"><h3>How do I play on a phone?</h3><p>Start a level and the game opens full screen. The thumb stick on the left walks, drag anywhere else to turn the camera, pinch to zoom, and the buttons on the right jump, use the hero’s ability and switch heroes.</p></div>
       <div class="qa"><h3>What is the Underside?</h3><p>The world below the city. Falling off a level does not end your run: the hero drops into the Underside, a glowing cavern with coins, power-ups and its own enemies, and rides a rift geyser back up to the last checkpoint. In chapter 2 the Underside is part of the levels themselves, with hidden deep shards.</p></div>
@@ -451,6 +631,7 @@
   <div class="wrap">
     <h2>Updates</h2>
     <div class="nr-updates">
+      <article class="nr-update"><p class="nr-update-d"><time datetime="2026-12-04">4 Dec 2026</time></p><h3>Neon Rift in Russian</h3><p>The whole game — menus, story, missions, riddles and hints — now speaks English and Russian. Switch in the menu or on the pause screen; your progress stays.</p></article>
       <article class="nr-update"><p class="nr-update-d"><time datetime="2026-12-04">4 Dec 2026</time></p><h3>Chapter 5 · The Cascade Highlands</h3><p>Four new levels in the rain: wind that pushes you in the air, waterfalls, a lightning storm, riddle gates with hints, ambushes — and the Magpie, a boss that runs away.</p></article>
       <article class="nr-update"><p class="nr-update-d"><time datetime="2026-12-04">4 Dec 2026</time></p><h3>An arsenal, and guns you can see</h3><p>Keep every gun you find and switch with Q. The new arc caster chains lightning. Guns are modelled, sit in the hero’s hands, kick back and eject casings; hits now bleed and splash the walls.</p></article>
       <article class="nr-update"><p class="nr-update-d"><time datetime="2026-12-03">3 Dec 2026</time></p><h3>The Crucible, ammo and flowing lava</h3><p>A new arena: one hero against endless waves. Guns now have magazines and enemies drop ammo; enemies burst into shell, ichor, plates and smoke; the lava in the core flows.</p></article>

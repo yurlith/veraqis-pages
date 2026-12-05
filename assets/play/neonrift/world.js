@@ -20,6 +20,7 @@
 //   Extra events: { type: 'break', pos } · { type: 'shot', pos, kind } · { type: 'crumble', pos }; extra fields: hurt.kind,
 //   shard.hero, checkpoint.yaw, bounce.pos/power, enemyDown.how, alarm.kind. The warden's defeat turns signal 'warden' on.
 import * as THREE from '../vendor/three.min.js';
+import { tr } from './i18n.js';
 
 const GRAVITY = 26;           // the game applies it to heroes; the world to crates and crawlers
 const MAX_FALL = 30;
@@ -387,6 +388,7 @@ export function buildWorld(def, { R = null, models = null, render = null } = {})
     return j < 0 || j >= n ? m.i - m.dir : j;
   }
   function stepMover(m, dt) {
+    if (m.sagY) { m.y -= m.sagY; m.sagY = 0; }    // physprops.js adds a weight sag after this step: take it off first
     const ox = m.x; const oy = m.y; const oz = m.z;
     const pts = m.route; const n = pts.length;
     const run = n > 1 && dt > 0 && (!m.sigs || cond(m));
@@ -523,7 +525,7 @@ export function buildWorld(def, { R = null, models = null, render = null } = {})
       }
       case 'sign': {
         const r = { kind: 'sign', src: it, x, y, z, s: {} };
-        r.prop = newProp('sign', { text: it.text || '' }); r.prop.root.position.set(x, y, z);
+        r.prop = newProp('sign', { text: tr(it.text) }); r.prop.root.position.set(x, y, z);
         r.prop.root.rotation.y = num(it.yaw, 0);
         signs.push(r);
         break;
@@ -1164,7 +1166,7 @@ export function buildWorld(def, { R = null, models = null, render = null } = {})
     const kind = ['queen', 'architect', 'wyrm'].includes(src.kind) ? src.kind : 'maw';
     const e = newEnemy(src, kind, x, y, z);
     e.boss = true; e.id = String(src.id || kind);   // e.type is 'maw' | 'queen' | 'architect'
-    e.name = src.name || (kind === 'queen' ? 'The Null Queen' : kind === 'architect' ? 'The Architect' : kind === 'wyrm' ? 'The Frost Wyrm' : 'The Maw');
+    e.name = src.name || (kind === 'queen' ? { en: 'The Null Queen', ru: 'Королева Пустоты' } : kind === 'architect' ? { en: 'The Architect', ru: 'Архитектор' } : kind === 'wyrm' ? { en: 'The Frost Wyrm', ru: 'Ледяной Змей' } : { en: 'The Maw', ru: 'Пасть' });
     e.wake = num(src.wake, 20); e.reach = num(src.reach, 30); e.sinkBy = num(src.sink, kind === 'maw' ? 2.4 : 1.8);
     const ph = Array.isArray(src.phases) && src.phases.length ? src.phases : [{ need: 'timer' }];
     e.phases = ph.map((P) => {
@@ -1493,7 +1495,7 @@ export function buildWorld(def, { R = null, models = null, render = null } = {})
     }
   }
   function evalSignals() {
-    for (let i = 0; i < sigList.length; i++) sigList[i].next = sigList[i].latch;
+    for (let i = 0; i < sigList.length; i++) sigList[i].next = sigList[i].latch || sigList[i].ext === true;
     for (let i = 0; i < switches.length; i++) if (switches[i].on) switches[i].sig.next = true;
     for (let i = 0; i < nodes.length; i++) if (nodes[i].on) nodes[i].sig.next = true;
     for (let i = 0; i < plates.length; i++) if (plates[i].pressed) plates[i].sig.next = true;
@@ -2295,7 +2297,7 @@ export function buildWorld(def, { R = null, models = null, render = null } = {})
       if (e.started && (e.alive || e.deadT < 2)) return { name: e.name, hp01: Math.max(0, e.hp) / e.maxHp, phase: e.phase, phases: e.phases.length, open: !!e.vulnerable && e.alive, alive: e.alive, kind: e.type };
     }
     const w = warden.rec;
-    if (w && w.started && (w.alive || w.deadT < 2)) return { name: 'The Warden', hp01: Math.max(0, w.hp) / w.maxHp, phase: w.phase, phases: 3, open: !!w.vulnerable && w.alive, alive: w.alive, kind: 'warden' };
+    if (w && w.started && (w.alive || w.deadT < 2)) return { name: { en: 'The Warden', ru: 'Страж' }, hp01: Math.max(0, w.hp) / w.maxHp, phase: w.phase, phases: 3, open: !!w.vulnerable && w.alive, alive: w.alive, kind: 'warden' };
     return null;
   }
   function updEnemies(dt) {
@@ -2579,7 +2581,7 @@ export function buildWorld(def, { R = null, models = null, render = null } = {})
       const qx = clamp(px, c.minX, c.maxX) - px; const qy = clamp(py, c.minY, c.maxY) - py; const qz = clamp(pz, c.minZ, c.maxZ) - pz;
       if (qx * qx + qy * qy + qz * qz > rad * rad) continue;
       c.solid = false; n++;
-      emit({ type: 'break', pos: V(c.x, c.y, c.z) });
+      emit({ type: 'break', pos: V(c.x, c.y, c.z), size: V(c.hx * 2, c.hy * 2, c.hz * 2) });
       fx('burst', V(c.x, c.maxY, c.z), '#c8bfa8', 30, 5);
     }
     for (let i = 0; i < crawlers.length; i++) {
@@ -2604,6 +2606,7 @@ export function buildWorld(def, { R = null, models = null, render = null } = {})
     sense(dt);
     evalSignals();
     for (let i = 0; i < movers.length; i++) stepMover(movers[i], dt);
+    for (let i = 0; i < extSteps.length; i++) extSteps[i](dt, CLK.now);
     carryTeam();
     updateCrumbles(dt);
     updateDoors(dt);
@@ -2634,6 +2637,22 @@ export function buildWorld(def, { R = null, models = null, render = null } = {})
     pending.length = 0;
   }
 
+  // solids owned by other modules (physprops.js: sagging platforms, bridges, floats, lifts). A record is shaped like
+  // a mover — { kind: 'mover', x, y, z, hx, hy, hz, minX…maxZ, vel } — so riders are carried; `step(dt, t)` runs
+  // inside update() right after the movers, before the team is carried along.
+  const extSteps = [];
+  function addSolid(rec, step) {
+    if (typeof step === 'function' && !extSteps.includes(step)) extSteps.push(step);
+    if (!rec) return rec;
+    rec.stamp = 0;
+    if (rec.solid === undefined) rec.solid = true;
+    if (!rec.vel) rec.vel = new THREE.Vector3();
+    syncBox(rec);
+    dyn.push(rec);
+    return rec;
+  }
+  function removeSolid(rec) { const i = dyn.indexOf(rec); if (i >= 0) dyn.splice(i, 1); }
+
   // static parts of the laser beams (crates and doors are checked every frame)
   for (const L of lasers) L.staticLen = castSolid(L.fx, L.fy, L.fz, L.dx, L.dy, L.dz, L.length, null, true) ? RC.t : L.length;
   if (!fin(bounds.minX)) { bounds.minX = bounds.minY = bounds.minZ = -1; bounds.maxX = bounds.maxY = bounds.maxZ = 1; }
@@ -2651,6 +2670,9 @@ export function buildWorld(def, { R = null, models = null, render = null } = {})
     aim,                           // aim(origin, dir, range?, coneDeg?) -> { point, kind, ref, dist } | null
     placeTeam: (pos, yaw) => placeTeam(pos.x, pos.y, pos.z, num(yaw, 0), false),
     signal: (id) => !!(signals.get(String(id)) && signals.get(String(id)).on),
+    setSignal: (id, on) => { sig(id).ext = !!on; },               // a signal driven from outside (a sunk scale, a beam)
+    addSolid, removeSolid,         // extra dynamic solids (physprops.js); see addSolid above
+    syncBox,
     clearShots,
     boss: bossInfo,                // the boss fight under way: { name, hp01, phase, phases, open, alive, kind } | null
     stats: () => ({ statics: statics.length, dynamic: dyn.length, cells: grid.nx * grid.nz, cell: grid.cell, movers: movers.length, crates: crates.length,
