@@ -7,17 +7,18 @@
 import * as THREE from '../vendor/three.min.js';
 import { makeGun } from './guns.js';
 
+// name and say are { en, ru } texts (i18n.js)
 export const POWER = {
-  shield: { name: 'Shield', color: '#5ee7ff', time: 15, say: 'Shield up — nothing can hurt you for 15 s.' },
-  speed: { name: 'Speed', color: '#ffd166', time: 12, say: 'Speed boots — run 45 % faster for 12 s.' },
-  magnet: { name: 'Magnet', color: '#ff4fd8', time: 15, say: 'Coin magnet — coins fly to you for 15 s.' },
-  blaster: { name: 'Blaster', color: '#ff7a3d', time: 9999, say: 'Blaster — rapid fire. Hold the ability button.', weapon: true },
-  scatter: { name: 'Scatter', color: '#facc15', time: 9999, say: 'Scatter gun — five shots in a fan, short range. Great up close.', weapon: true },
-  rail: { name: 'Rail', color: '#a78bfa', time: 9999, say: 'Rail gun — one heavy shot that pierces everything in a line.', weapon: true },
-  frost: { name: 'Frost', color: '#7dd3fc', time: 9999, say: 'Frost ray — freezes enemies solid for 6 s.', weapon: true },
-  nova: { name: 'Nova', color: '#fb7185', time: 9999, say: 'Nova launcher — explodes where it lands and hits everything around.', weapon: true },
-  arc: { name: 'Arc', color: '#c4f542', time: 9999, say: 'Arc caster — lightning that jumps from one enemy to the next.', weapon: true },
-  ammo: { name: 'Ammo', color: '#e5e7eb', time: 0, say: 'Ammo — more rounds for the weapon you hold.' },
+  shield: { name: { en: 'Shield', ru: 'Щит' }, color: '#5ee7ff', time: 15, say: { en: 'Shield up — nothing can hurt you for 15 s.', ru: 'Щит включён — 15 с тебя ничто не ранит.' } },
+  speed: { name: { en: 'Speed', ru: 'Скорость' }, color: '#ffd166', time: 12, say: { en: 'Speed boots — run 45 % faster for 12 s.', ru: 'Сапоги-скороходы — 12 с бежишь на 45 % быстрее.' } },
+  magnet: { name: { en: 'Magnet', ru: 'Магнит' }, color: '#ff4fd8', time: 15, say: { en: 'Coin magnet — coins fly to you for 15 s.', ru: 'Магнит для монет — 15 с монеты летят к тебе сами.' } },
+  blaster: { name: { en: 'Blaster', ru: 'Бластер' }, color: '#ff7a3d', time: 9999, say: { en: 'Blaster — rapid fire. Hold the ability button.', ru: 'Бластер — скорострельный. Держи кнопку умения.' }, weapon: true },
+  scatter: { name: { en: 'Scatter', ru: 'Дробовик' }, color: '#facc15', time: 9999, say: { en: 'Scatter gun — five shots in a fan, short range. Great up close.', ru: 'Дробовик — пять зарядов веером, бьёт недалеко. Хорош вблизи.' }, weapon: true },
+  rail: { name: { en: 'Rail', ru: 'Рельсотрон' }, color: '#a78bfa', time: 9999, say: { en: 'Rail gun — one heavy shot that pierces everything in a line.', ru: 'Рельсотрон — один мощный выстрел, пробивает всё на линии огня.' }, weapon: true },
+  frost: { name: { en: 'Frost', ru: 'Мороз' }, color: '#7dd3fc', time: 9999, say: { en: 'Frost ray — freezes enemies solid for 6 s.', ru: 'Морозный луч — замораживает врагов на 6 с.' }, weapon: true },
+  nova: { name: { en: 'Nova', ru: 'Нова' }, color: '#fb7185', time: 9999, say: { en: 'Nova launcher — explodes where it lands and hits everything around.', ru: 'Нова-пушка — снаряд взрывается и задевает всех вокруг.' }, weapon: true },
+  arc: { name: { en: 'Arc', ru: 'Дуга' }, color: '#c4f542', time: 9999, say: { en: 'Arc caster — lightning that jumps from one enemy to the next.', ru: 'Дуговой разрядник — молния перескакивает с врага на врага.' }, weapon: true },
+  ammo: { name: { en: 'Ammo', ru: 'Патроны' }, color: '#e5e7eb', time: 0, say: { en: 'Ammo — more rounds for the weapon you hold.', ru: 'Патроны — ещё заряды для оружия в руках.' } },
 };
 export const WEAPONS = Object.keys(POWER).filter((k) => POWER[k].weapon);
 const COIN_R = 0.85;         // m, pick-up radius
@@ -55,7 +56,11 @@ export function createPickups({ scene, def }) {
     const root = new THREE.Group();
     // a weapon floats as the gun itself (so you see what you are about to pick up); the rest are glowing gems
     let core;
-    if (P0.weapon) { core = new THREE.Group(); const gun = makeGun(p.kind); gun.scale.setScalar(1.7); gun.position.set(0, 0.05, -0.3); core.add(gun); }
+    if (P0.weapon) {
+      core = new THREE.Group(); const gun = makeGun(p.kind); gun.scale.setScalar(1.7); gun.position.set(0, 0.05, -0.3); core.add(gun);
+      // its own materials: the pick-up fades out when taken, the guns in the heroes' hands share the cached ones
+      gun.traverse((o) => { if (o.isMesh) o.material = keep(o.material.clone()); });
+    }
     else core = new THREE.Mesh(orbG, keep(new THREE.MeshStandardMaterial({ color: P0.color, emissive: P0.color, emissiveIntensity: 1.6, roughness: 0.3, metalness: 0.2 })));
     const ring = new THREE.Mesh(ringG, keep(new THREE.MeshBasicMaterial({ color: P0.color, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false })));
     const ring2 = ring.clone(); ring2.rotation.y = Math.PI / 2;
@@ -137,7 +142,7 @@ export function createPickups({ scene, def }) {
           const dx = p.x - b.pos.x; const dz = p.z - b.pos.z;
           if (dx * dx + dz * dz > POWER_R * POWER_R || p.y < b.pos.y - 0.6 || p.y > b.pos.y + b.height + 0.8) continue;
           p.taken = true;
-          p.core.material.transparent = true;
+          p.root.traverse((o) => { if (o.material) o.material.transparent = true; });   // a gun pick-up's core is a group
           evs.push({ type: 'power', hero: hh.id, kind: p.kind, pos: new THREE.Vector3(p.x, p.y, p.z) });
           break;
         }

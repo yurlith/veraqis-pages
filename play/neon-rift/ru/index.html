@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Neon Rift — бесплатный 3D-платформер с головоломками в браузере | VERAQIS</title>
+<meta name="description" content="Бесплатная 3D-игра в браузере: Вера, Пикс и Брик, 24 уровня, шесть боссов, загадки и игра вдвоём на одном экране. Полностью на русском, без установки." />
+<link rel="canonical" href="https://veraqis.tech/play/neon-rift/ru/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/play/neon-rift/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/play/neon-rift/ru/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/play/neon-rift/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/play/play.css" />
+<link rel="stylesheet" href="/assets/play/neonrift/neonrift.css" />
+<link rel="modulepreload" href="/assets/play/vendor/three.min.js" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:locale" content="ru_RU" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="Neon Rift — бесплатный 3D-платформер с головоломками" />
+<meta property="og:description" content="Три героя, 24 уровня в пяти главах, шесть боссов, ветер, водопады и загадки. Клавиатура, сенсор и геймпад, без установки — прямо в браузере, на русском." />
+<meta property="og:image" content="https://veraqis.tech/assets/play/neonrift/media/neon-rift-card.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:alt" content="Neon Rift: Вера на неоновых крышах ночного города" />
+<meta property="og:url" content="https://veraqis.tech/play/neon-rift/ru/" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Neon Rift — бесплатный 3D-платформер с головоломками" />
+<meta name="twitter:description" content="Три героя, 24 уровня в пяти главах, шесть боссов, ветер, водопады и загадки. Клавиатура, сенсор и геймпад, без установки — прямо в браузере, на русском." />
+<meta name="twitter:image" content="https://veraqis.tech/assets/play/neonrift/media/neon-rift-card.jpg" />
+<meta name="twitter:image:alt" content="Neon Rift: Вера на неоновых крышах ночного города" />
+<script type="application/ld+json" data-veraqis-schema="page">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://veraqis.tech/#organization",
+      "name": "VERAQIS",
+      "url": "https://veraqis.tech/",
+      "logo": "https://veraqis.tech/assets/favicon.svg",
+      "description": "VERAQIS builds proof-first, offline-first safety tools for archives and damaged files."
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://veraqis.tech/#website",
+      "name": "VERAQIS",
+      "url": "https://veraqis.tech/",
+      "publisher": {
+        "@id": "https://veraqis.tech/#organization"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://veraqis.tech/play/neon-rift/ru/#webpage",
+      "url": "https://veraqis.tech/play/neon-rift/ru/",
+      "name": "Neon Rift — бесплатный 3D-платформер с головоломками в браузере | VERAQIS",
+      "description": "Бесплатная 3D-игра в браузере: Вера, Пикс и Брик, 24 уровня, шесть боссов, загадки и игра вдвоём на одном экране. Полностью на русском, без установки.",
+      "datePublished": "2026-12-04",
+      "dateModified": "2026-12-04",
+      "inLanguage": "ru",
+      "isPartOf": {
+        "@id": "https://veraqis.tech/#website"
+      },
+      "about": {
+        "@id": "https://veraqis.tech/play/neon-rift/ru/#game"
+      },
+      "mainEntity": {
+        "@id": "https://veraqis.tech/play/neon-rift/ru/#game"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://veraqis.tech/assets/play/neonrift/media/neon-rift-card.jpg",
+        "contentUrl": "https://veraqis.tech/assets/play/neonrift/media/neon-rift-card.jpg",
+        "width": 1200,
+        "height": 630,
+        "caption": "Neon Rift: Вера на неоновых крышах ночного города"
+      },
+      "breadcrumb": {
+        "@id": "https://veraqis.tech/play/neon-rift/ru/#breadcrumbs"
+      },
+      "translationOfWork": {
+        "@id": "https://veraqis.tech/play/neon-rift/#webpage"
+      }
+    },
+    {
+      "@type": "VideoGame",
+      "@id": "https://veraqis.tech/play/neon-rift/ru/#game",
+      "name": "Neon Rift",
+      "url": "https://veraqis.tech/play/neon-rift/ru/",
+      "description": "Neon Rift — бесплатный 3D-платформер с головоломками и сюжетное приключение прямо в браузере, на компьютере, телефоне и планшете. Переключайся между тремя героями — Верой, планирующим роботом, Пикс, неоновой лисой с рывком, и Бриком, големом, которому нипочём лазеры, — на 24 уровнях в пяти главах, побеждай шесть боссов, разгадывай ворота-загадки и собирай осколки. На русском и английском, без установки.",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://veraqis.tech/assets/play/neonrift/media/neon-rift-card.jpg",
+        "contentUrl": "https://veraqis.tech/assets/play/neonrift/media/neon-rift-card.jpg",
+        "width": 1200,
+        "height": 630,
+        "caption": "Neon Rift: Вера на неоновых крышах ночного города"
+      },
+      "screenshot": [
+        {
+          "@type": "ImageObject",
+          "url": "https://veraqis.tech/assets/play/neonrift/media/rooftops.jpg",
+          "contentUrl": "https://veraqis.tech/assets/play/neonrift/media/rooftops.jpg",
+          "width": 1280,
+          "height": 720,
+          "caption": "Неоновые крыши — Уровень 1 · ночные крыши под дождём"
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://veraqis.tech/assets/play/neonrift/media/crystal.jpg",
+          "contentUrl": "https://veraqis.tech/assets/play/neonrift/media/crystal.jpg",
+          "width": 1280,
+          "height": 720,
+          "caption": "Хрустальные пещеры — Уровень 4 · Вера, Пикс и Брик в пещерах"
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://veraqis.tech/assets/play/neonrift/media/sky.jpg",
+          "contentUrl": "https://veraqis.tech/assets/play/neonrift/media/sky.jpg",
+          "width": 1280,
+          "height": 720,
+          "caption": "Небесные острова — Уровень 5 · парящие острова над облаками"
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://veraqis.tech/assets/play/neonrift/media/lava.jpg",
+          "contentUrl": "https://veraqis.tech/assets/play/neonrift/media/lava.jpg",
+          "width": 1280,
+          "height": 720,
+          "caption": "Лавовое ядро — Уровень 7 · лазерные сетки над магмой"
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://veraqis.tech/assets/play/neonrift/media/underside.jpg",
+          "contentUrl": "https://veraqis.tech/assets/play/neonrift/media/underside.jpg",
+          "width": 1280,
+          "height": 720,
+          "caption": "Изнанка — Уровень 10 · Затонувшая литейная"
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://veraqis.tech/assets/play/neonrift/media/labs.jpg",
+          "contentUrl": "https://veraqis.tech/assets/play/neonrift/media/labs.jpg",
+          "width": 1280,
+          "height": 720,
+          "caption": "Лаборатории «Призма» — Уровень 13 · белые палубы над облаками"
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://veraqis.tech/assets/play/neonrift/media/glacier.jpg",
+          "contentUrl": "https://veraqis.tech/assets/play/neonrift/media/glacier.jpg",
+          "width": 1280,
+          "height": 720,
+          "caption": "Ледник Сияния — Уровень 17 · полярная ночь и скользкий лёд"
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://veraqis.tech/assets/play/neonrift/media/highlands.jpg",
+          "contentUrl": "https://veraqis.tech/assets/play/neonrift/media/highlands.jpg",
+          "width": 1280,
+          "height": 720,
+          "caption": "Каскадный хребет — Уровень 21 · водопад обрушивается на уступ"
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://veraqis.tech/assets/play/neonrift/media/magpie.jpg",
+          "contentUrl": "https://veraqis.tech/assets/play/neonrift/media/magpie.jpg",
+          "width": 1280,
+          "height": 720,
+          "caption": "Беглянка — Уровень 24 · гнездо Сороки на столовой горе"
+        }
+      ],
+      "genre": [
+        "Пазл-платформер",
+        "3D-платформер",
+        "Приключения",
+        "Экшен"
+      ],
+      "gamePlatform": [
+        "Web browser",
+        "Desktop computer",
+        "Mobile phone",
+        "Tablet"
+      ],
+      "applicationCategory": "Game",
+      "applicationSubCategory": "Puzzle platformer",
+      "operatingSystem": "Windows, macOS, Linux, ChromeOS, Android, iOS — any modern browser with WebGL 2",
+      "softwareRequirements": "A web browser with WebGL 2 and JavaScript",
+      "playMode": [
+        "SinglePlayer",
+        "CoOp"
+      ],
+      "numberOfPlayers": {
+        "@type": "QuantitativeValue",
+        "minValue": 1,
+        "maxValue": 2
+      },
+      "inLanguage": [
+        "ru",
+        "en"
+      ],
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://veraqis.tech/play/neon-rift/ru/",
+        "category": "free"
+      },
+      "author": {
+        "@id": "https://veraqis.tech/#organization"
+      },
+      "publisher": {
+        "@id": "https://veraqis.tech/#organization"
+      },
+      "datePublished": "2026-11-24",
+      "dateModified": "2026-12-04",
+      "gameLocation": [
+        {
+          "@type": "Place",
+          "name": "Крыши Неон-Сити"
+        },
+        {
+          "@type": "Place",
+          "name": "Хрустальные пещеры"
+        },
+        {
+          "@type": "Place",
+          "name": "Небесные острова"
+        },
+        {
+          "@type": "Place",
+          "name": "Лавовое ядро"
+        },
+        {
+          "@type": "Place",
+          "name": "Изнанка"
+        },
+        {
+          "@type": "Place",
+          "name": "Лаборатории «Призма»"
+        },
+        {
+          "@type": "Place",
+          "name": "Ледник Сияния"
+        },
+        {
+          "@type": "Place",
+          "name": "Каскадное нагорье"
+        }
+      ],
+      "character": [
+        {
+          "@type": "Person",
+          "name": "Вера",
+          "description": "Лидер команды, маленький робот-ремонтник. Бьёт разрядом по дронам и далёким энергоузлам и перелетает пропасти, которые больше никому не одолеть."
+        },
+        {
+          "@type": "Person",
+          "name": "Пикс",
+          "description": "Неоновая лиса, самая быстрая из троих. Делает двойной прыжок, рывок в воздухе и пролезает в лазы, слишком низкие для остальных."
+        },
+        {
+          "@type": "Person",
+          "name": "Брик",
+          "description": "Голем, медленный и неудержимый. Толкает тяжёлые ящики, удерживает тяжёлые плиты, разбивает треснувший пол и проходит сквозь лазеры."
+        },
+        {
+          "@type": "Person",
+          "name": "Эхо",
+          "description": "Голос в Изнанке, который ведёт команду, — и последняя искра Стража."
+        },
+        {
+          "@type": "Person",
+          "name": "Страж",
+          "description": "Босс 1-й главы: парящее ядро во вращающихся щитах, которое держит разлом закрытым."
+        },
+        {
+          "@type": "Person",
+          "name": "Королева Пустоты",
+          "description": "Босс 2-й главы. Правит Изнанкой и пьёт свет города."
+        },
+        {
+          "@type": "Person",
+          "name": "Архитектор",
+          "description": "Босс 3-й главы: учёный в белом лабораторном мехе, который построил Стража и открыл разлом."
+        },
+        {
+          "@type": "Person",
+          "name": "Ледяной Змей",
+          "description": "Босс 4-й главы: ледяной дракон, рождённый последней вспышкой разлома."
+        },
+        {
+          "@type": "Person",
+          "name": "Сорока",
+          "description": "Финальный босс: заводная воровка, которая удирает с последним осколком."
+        }
+      ],
+      "keywords": "3D-платформер, игра в браузере, бесплатная игра, головоломки, кооператив, WebGL",
+      "translationOfWork": {
+        "@id": "https://veraqis.tech/play/neon-rift/#game"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://veraqis.tech/play/neon-rift/ru/#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "VERAQIS",
+          "item": "https://veraqis.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Игры",
+          "item": "https://veraqis.tech/play/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Neon Rift",
+          "item": "https://veraqis.tech/play/neon-rift/ru/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://veraqis.tech/play/neon-rift/ru/#faq",
+      "inLanguage": "ru",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Нужно что-нибудь устанавливать?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Нет. Neon Rift работает в браузере с WebGL на компьютере, телефоне или планшете. Регистрация не нужна, ничего никуда не загружается; прогресс хранится в этом браузере."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Игра полностью на русском?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да. Меню, сюжет и диалоги, миссии, загадки, подсказки и экраны итогов переведены на русский. Язык переключается кнопками EN / RU в главном меню и на паузе — прямо во время уровня, прогресс не теряется."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Как три героя работают вместе?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Переключаться между ними можно в любой момент. Герой, которого ты оставил, остаётся на месте — всё так же стоит на нажимной плите, всё так же держит дверь открытой. Для большинства головоломок нужны двое или трое, а выходной портал открывается, только когда в нём стоит вся команда."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Как играть на телефоне?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Начни уровень, и игра откроется на весь экран. Стик слева — ходьба, тяни в любом другом месте, чтобы повернуть камеру, щипок — зум, а кнопки справа — прыжок, умение героя и смена героя."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Что такое Изнанка?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Мир под городом. Падение с уровня не обрывает забег: герой проваливается в Изнанку — светящуюся пещеру со своими монетами, бонусами и врагами — и возвращается к последнему чекпоинту на гейзере разлома. Во 2-й главе Изнанка — часть самих уровней, и там спрятаны глубинные осколки."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Что такое миссии?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "На каждом уровне, кроме трёх звёзд, есть одна необязательная сложная миссия — без попаданий, на время, чтобы никто не упал, уничтожить всех врагов или никого, собрать часть монет, найти все глубинные осколки или победить босса без бонусов. Выполненная миссия даёт 1500 очков и запоминается в браузере."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Что делает ветер?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "В Каскадном нагорье — и понемногу везде — дует порывистый ветер, а индикатор в левом верхнем углу показывает его силу и направление. Он сносит героев, пока они в воздухе: Пикс сильнее всех, Веру заметно, когда она планирует, Брика почти нет. Прыгай против ветра — и пусть он донесёт тебя сам."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Зачем монеты и бонусы?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Монеты разбросаны по всем уровням и по Изнанке; каждые 25 возвращают сердце тому герою, которому оно нужнее, и каждая добавляет очков. Бонусы парят в кольцах: щит, который блокирует любой урон, сапоги-скороходы, магнит для монет и шесть видов оружия — бластер, дробовик, рельсотрон, морозный луч, дуговой разрядник и нова-пушка, — из которого любой герой стреляет кнопкой умения. Каждое подобранное оружие остаётся в сумке со своими патронами; Q или кнопка ОРУЖИЕ переключает их."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Есть арена или режим выживания?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да: Горнило. Выбери Веру, Пикс или Брика и держись против всё более крупных волн ползунов, громил, дронов и турелей. После каждой волны — сердце, новое оружие и патроны. Арена открывается после 2-го уровня и хранит твой лучший результат в этом браузере."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Можно играть вдвоём?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да, на одном экране. Нажми C или кнопку 2P: первый игрок остаётся на WASD, Пробеле, E и левом Shift, второй играет стрелками, Enter, правым Shift, / и . — или геймпадом. Каждый управляет своим героем, а камера держит в кадре обоих."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Пойдёт ли игра на моём устройстве?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Она сама выбирает качество графики, понемногу снижает разрешение, когда частота кадров падает, и возвращает его, когда запас появляется, а мелкие детали вдали просто не рисует. Качество можно выбрать и вручную: Авто, Высокое, Среднее или Низкое."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#content">Перейти к содержимому</a>
+<header>
+  <div class="wrap">
+    <nav aria-label="Основное меню">
+      <a class="brand" href="/">
+        <svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        VERAQIS
+      </a>
+      <span class="pill beta">beta</span>
+      <div class="links">
+        <a href="/recovery.html">Восстановление</a>
+        <a href="/studio/engine/">Движок</a>
+        <a href="/mobile.html">Android</a>
+        <a href="/play/">Игры</a>
+        <a href="/guides/">Руководства</a>
+        <a href="/research/">Исследования</a>
+        <a href="/sqlite/">SQLite</a>
+        <a href="/archives/">Архивы</a>
+        <a href="/docs.html">Документация</a>
+        <a href="/download.html">Скачать</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="content">
+<div class="page-head page-head--game">
+  <div class="wrap">
+    <div class="crumb"><a href="/">VERAQIS</a> / <a href="/play/">Игры</a> / Neon Rift</div>
+    <h1>Neon Rift</h1>
+    <p class="lead">3D-приключение для трёх героев. Переключайся между Верой, Пикс и Бриком: оставь одного держать дверь, пока другой бежит вперёд, хватай бластер и зачищай лаборатории, скользи по леднику, победи шесть боссов — а если сорвёшься, тебя поймает Изнанка, мир под городом.</p>
+    <p class="note mt-8">Бесплатно · 24 уровня · режим арены · 6 боссов · 6 видов оружия · ветер и непогода · 2 игрока на одном экране · сложные миссии · клавиатура, сенсор и геймпад · прогресс хранится в этом браузере</p>
+    <p class="note mt-8"><a href="/play/neon-rift/" hreflang="en" lang="en">English version</a> · язык игры переключается кнопками EN / RU в меню и на паузе</p>
+  </div>
+</div>
+<section class="play-section">
+  <div class="wrap">
+    <div id="game" class="game-root" data-lang="ru" lang="ru">
+      <noscript><div class="callout warn"><strong>Для Neon Rift нужны JavaScript и WebGL.</strong> Всё работает в браузере, ничего никуда не загружается.</div></noscript>
+      <div class="stage stage--loading"><div class="stage-view"><p class="g-kicker">VERAQIS Play · 3D</p><h2>Загрузка…</h2></div></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <h2>Скриншоты и клипы</h2>
+    <p class="sub">Прямо из игры в браузере, на высоком качестве графики. Четыре мира наверху, Изнанка внизу, лаборатории, ледник и нагорье — и боссы.</p>
+    <div class="nr-gallery nr-gallery--wide">
+      <figure class="nr-shot"><img src="/assets/play/neonrift/media/rooftops-640.jpg" srcset="/assets/play/neonrift/media/rooftops-640.jpg 640w, /assets/play/neonrift/media/rooftops.jpg 1280w" sizes="(max-width: 520px) 100vw, (max-width: 840px) 50vw, 360px" width="1280" height="720" loading="lazy" decoding="async" alt="Скриншот Neon Rift: Неоновые крыши — Уровень 1 · ночные крыши под дождём" /><figcaption><b>Неоновые крыши</b> · Уровень 1 · ночные крыши под дождём</figcaption></figure>
+      <figure class="nr-shot"><img src="/assets/play/neonrift/media/crystal-640.jpg" srcset="/assets/play/neonrift/media/crystal-640.jpg 640w, /assets/play/neonrift/media/crystal.jpg 1280w" sizes="(max-width: 520px) 100vw, (max-width: 840px) 50vw, 360px" width="1280" height="720" loading="lazy" decoding="async" alt="Скриншот Neon Rift: Хрустальные пещеры — Уровень 4 · Вера, Пикс и Брик в пещерах" /><figcaption><b>Хрустальные пещеры</b> · Уровень 4 · Вера, Пикс и Брик в пещерах</figcaption></figure>
+      <figure class="nr-shot"><img src="/assets/play/neonrift/media/sky-640.jpg" srcset="/assets/play/neonrift/media/sky-640.jpg 640w, /assets/play/neonrift/media/sky.jpg 1280w" sizes="(max-width: 520px) 100vw, (max-width: 840px) 50vw, 360px" width="1280" height="720" loading="lazy" decoding="async" alt="Скриншот Neon Rift: Небесные острова — Уровень 5 · парящие острова над облаками" /><figcaption><b>Небесные острова</b> · Уровень 5 · парящие острова над облаками</figcaption></figure>
+      <figure class="nr-shot"><img src="/assets/play/neonrift/media/lava-640.jpg" srcset="/assets/play/neonrift/media/lava-640.jpg 640w, /assets/play/neonrift/media/lava.jpg 1280w" sizes="(max-width: 520px) 100vw, (max-width: 840px) 50vw, 360px" width="1280" height="720" loading="lazy" decoding="async" alt="Скриншот Neon Rift: Лавовое ядро — Уровень 7 · лазерные сетки над магмой" /><figcaption><b>Лавовое ядро</b> · Уровень 7 · лазерные сетки над магмой</figcaption></figure>
+      <figure class="nr-shot"><img src="/assets/play/neonrift/media/underside-640.jpg" srcset="/assets/play/neonrift/media/underside-640.jpg 640w, /assets/play/neonrift/media/underside.jpg 1280w" sizes="(max-width: 520px) 100vw, (max-width: 840px) 50vw, 360px" width="1280" height="720" loading="lazy" decoding="async" alt="Скриншот Neon Rift: Изнанка — Уровень 10 · Затонувшая литейная" /><figcaption><b>Изнанка</b> · Уровень 10 · Затонувшая литейная</figcaption></figure>
+      <figure class="nr-shot"><img src="/assets/play/neonrift/media/labs-640.jpg" srcset="/assets/play/neonrift/media/labs-640.jpg 640w, /assets/play/neonrift/media/labs.jpg 1280w" sizes="(max-width: 520px) 100vw, (max-width: 840px) 50vw, 360px" width="1280" height="720" loading="lazy" decoding="async" alt="Скриншот Neon Rift: Лаборатории «Призма» — Уровень 13 · белые палубы над облаками" /><figcaption><b>Лаборатории «Призма»</b> · Уровень 13 · белые палубы над облаками</figcaption></figure>
+      <figure class="nr-shot"><img src="/assets/play/neonrift/media/architect.webp" width="960" height="624" loading="lazy" decoding="async" alt="Скриншот Neon Rift: Архитектор — Уровень 16 · босс лабораторий и его призменные кольца" /><figcaption><b>Архитектор</b> · Уровень 16 · босс лабораторий и его призменные кольца</figcaption></figure>
+      <figure class="nr-shot"><img src="/assets/play/neonrift/media/glacier-640.jpg" srcset="/assets/play/neonrift/media/glacier-640.jpg 640w, /assets/play/neonrift/media/glacier.jpg 1280w" sizes="(max-width: 520px) 100vw, (max-width: 840px) 50vw, 360px" width="1280" height="720" loading="lazy" decoding="async" alt="Скриншот Neon Rift: Ледник Сияния — Уровень 17 · полярная ночь и скользкий лёд" /><figcaption><b>Ледник Сияния</b> · Уровень 17 · полярная ночь и скользкий лёд</figcaption></figure>
+      <figure class="nr-shot"><img src="/assets/play/neonrift/media/wyrm.webp" width="960" height="624" loading="lazy" decoding="async" alt="Скриншот Neon Rift: Ледяной Змей — Уровень 20 · ледяной дракон над катком" /><figcaption><b>Ледяной Змей</b> · Уровень 20 · ледяной дракон над катком</figcaption></figure>
+      <figure class="nr-shot"><img src="/assets/play/neonrift/media/highlands-640.jpg" srcset="/assets/play/neonrift/media/highlands-640.jpg 640w, /assets/play/neonrift/media/highlands.jpg 1280w" sizes="(max-width: 520px) 100vw, (max-width: 840px) 50vw, 360px" width="1280" height="720" loading="lazy" decoding="async" alt="Скриншот Neon Rift: Каскадный хребет — Уровень 21 · водопад обрушивается на уступ" /><figcaption><b>Каскадный хребет</b> · Уровень 21 · водопад обрушивается на уступ</figcaption></figure>
+      <figure class="nr-shot"><img src="/assets/play/neonrift/media/riddle.webp" width="960" height="624" loading="lazy" decoding="async" alt="Скриншот Neon Rift: Водопад загадок — Уровень 22 · камни с глифами и ворота-загадка" /><figcaption><b>Водопад загадок</b> · Уровень 22 · камни с глифами и ворота-загадка</figcaption></figure>
+      <figure class="nr-shot"><img src="/assets/play/neonrift/media/storm.webp" width="960" height="624" loading="lazy" decoding="async" alt="Скриншот Neon Rift: Штормовой перевал — Уровень 23 · молния, гром, дождь" /><figcaption><b>Штормовой перевал</b> · Уровень 23 · молния, гром, дождь</figcaption></figure>
+      <figure class="nr-shot"><img src="/assets/play/neonrift/media/magpie-640.jpg" srcset="/assets/play/neonrift/media/magpie-640.jpg 640w, /assets/play/neonrift/media/magpie.jpg 1280w" sizes="(max-width: 520px) 100vw, (max-width: 840px) 50vw, 360px" width="1280" height="720" loading="lazy" decoding="async" alt="Скриншот Neon Rift: Беглянка — Уровень 24 · гнездо Сороки на столовой горе" /><figcaption><b>Беглянка</b> · Уровень 24 · гнездо Сороки на столовой горе</figcaption></figure>
+    </div>
+    <div class="nr-gallery nr-gallery--clips mt-14">
+      <figure class="nr-shot nr-clip"><img src="/assets/play/neonrift/media/clip-labs.webp" width="640" height="416" loading="lazy" decoding="async" alt="Короткий клип Neon Rift: Лаборатории «Призма», уровень 13" /><figcaption><b>Клип</b> · Лаборатории «Призма», уровень 13</figcaption></figure>
+      <figure class="nr-shot nr-clip"><img src="/assets/play/neonrift/media/clip-glacier.webp" width="640" height="416" loading="lazy" decoding="async" alt="Короткий клип Neon Rift: Ледник Сияния, уровень 17" /><figcaption><b>Клип</b> · Ледник Сияния, уровень 17</figcaption></figure>
+      <figure class="nr-shot nr-clip"><img src="/assets/play/neonrift/media/clip-wyrm.webp" width="640" height="416" loading="lazy" decoding="async" alt="Короткий клип Neon Rift: Ледяной Змей, уровень 20" /><figcaption><b>Клип</b> · Ледяной Змей, уровень 20</figcaption></figure>
+    </div>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    <h2>Миссии</h2>
+    <p class="sub">На каждом уровне, кроме трёх звёзд, есть одна необязательная сложная миссия. За неё — +1500 очков, и игра её запоминает.</p>
+    <div class="nr-missions-wrap">
+      <table class="nr-missions">
+        <thead><tr><th>№</th><th>Уровень</th><th>Мир</th><th>Миссия</th></tr></thead>
+        <tbody>
+        <tr><td>1</td><td>Бег по крышам</td><td>Неоновые крыши</td><td>дойти до портала без единого попадания</td></tr>
+        <tr><td>2</td><td>Лиса в проводах</td><td>Неоновые крыши</td><td>пройти быстрее чем за 1:35</td></tr>
+        <tr><td>3</td><td>Тяжёлая работа</td><td>Хрустальные пещеры</td><td>никто не падает</td></tr>
+        <tr><td>4</td><td>Зал эха</td><td>Хрустальные пещеры</td><td>победить всех ползунов</td></tr>
+        <tr><td>5</td><td>Восходящий поток</td><td>Небесные острова</td><td>никто не падает</td></tr>
+        <tr><td>6</td><td>Небо под надзором</td><td>Небесные острова</td><td>прокрасться без единого попадания</td></tr>
+        <tr><td>7</td><td>Магмовый завод</td><td>Лавовое ядро</td><td>пройти быстрее чем за 2:00</td></tr>
+        <tr><td>8</td><td>Страж</td><td>Лавовое ядро</td><td>победить Стража без единого попадания</td></tr>
+        <tr><td>9</td><td>Свободное падение</td><td>Неоновые крыши</td><td>найти все 4 глубинных осколка в Изнанке</td></tr>
+        <tr><td>10</td><td>Затонувшая литейная</td><td>Изнанка</td><td>никто не получает урона и не падает</td></tr>
+        <tr><td>11</td><td>Пасть</td><td>Изнанка</td><td>пройти быстрее чем за 4:00</td></tr>
+        <tr><td>12</td><td>Сердце Разлома</td><td>Хрустальные пещеры</td><td>победить Королеву без единого попадания</td></tr>
+        <tr><td>13</td><td>Лаборатории «Призма»</td><td>Лаборатории «Призма»</td><td>собрать 49 монет</td></tr>
+        <tr><td>14</td><td>Прорыв изоляции</td><td>Лаборатории «Призма»</td><td>уничтожить всех ползунов, дронов и турели</td></tr>
+        <tr><td>15</td><td>Шпиль реактора</td><td>Лаборатории «Призма»</td><td>пройти быстрее чем за 2:30</td></tr>
+        <tr><td>16</td><td>Архитектор</td><td>Лаборатории «Призма»</td><td>победить без единого бонуса</td></tr>
+        <tr><td>17</td><td>Ледник Сияния</td><td>Ледник Сияния</td><td>без фрагов — прокрасться мимо всех</td></tr>
+        <tr><td>18</td><td>Станция связи</td><td>Ледник Сияния</td><td>собрать 51 монету</td></tr>
+        <tr><td>19</td><td>Лавинный забег</td><td>Ледник Сияния</td><td>пройти быстрее чем за 2:00</td></tr>
+        <tr><td>20</td><td>Ледяной Змей</td><td>Ледник Сияния</td><td>никто не падает со льда</td></tr>
+        <tr><td>21</td><td>Каскадный хребет</td><td>Каскадное нагорье</td><td>ни разу не сорваться с горы</td></tr>
+        <tr><td>22</td><td>Водопад загадок</td><td>Каскадное нагорье</td><td>пройти быстрее чем за 2:30</td></tr>
+        <tr><td>23</td><td>Штормовой перевал</td><td>Каскадное нагорье</td><td>дойти до портала без единого попадания</td></tr>
+        <tr><td>24</td><td>Беглянка</td><td>Каскадное нагорье</td><td>поймать и победить быстрее чем за 5:00</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <h2>Три героя, одна команда</h2>
+    <p class="sub">Каждый герой умеет то, чего не умеют другие. Почти в каждой комнате нужны хотя бы двое — а портал открывается только для всей команды.</p>
+    <div class="grid g3">
+      <div class="card nr-hero-card nr-hero-card--vera"><p class="nr-hero-tag">Робот · разряд и планирование</p><h3>Вера</h3><p>Лидер команды. Бьёт разрядом по дронам и далёким энергоузлам и перелетает пропасти, которые больше никому не одолеть.</p></div>
+      <div class="card nr-hero-card nr-hero-card--pix"><p class="nr-hero-tag">Неоновая лиса · двойной прыжок и рывок</p><h3>Пикс</h3><p>Самая быстрая из троих. Делает двойной прыжок, рывок в воздухе и пролезает в лазы, слишком низкие для остальных.</p></div>
+      <div class="card nr-hero-card nr-hero-card--brick"><p class="nr-hero-tag">Голем · толчок, удар, лазеры нипочём</p><h3>Брик</h3><p>Медленный и неудержимый. Толкает тяжёлые ящики, удерживает тяжёлые плиты, разбивает треснувший пол и спокойно проходит сквозь лазеры.</p></div>
+    </div>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    <h2>Пять глав, двадцать четыре уровня</h2>
+    <p class="sub">Глава 1 · Город наверху — свет Неон-Сити утекает, и три очень непохожих героя отправляются за ним.</p>
+    <div class="grid g4">
+      <div class="card"><div class="ic">NEON</div><h3>Неоновые крыши</h3><p>Ночные крыши города под дождём. Научись планировать — и встреться с Пикс среди проводов.</p></div>
+      <div class="card"><div class="ic">CRYSTAL</div><h3>Хрустальные пещеры</h3><p>Светящиеся пещеры, тяжёлые ящики и лазерные сетки — в команду приходит Брик.</p></div>
+      <div class="card"><div class="ic">SKY</div><h3>Небесные острова</h3><p>Движущиеся платформы, батуты, рушащиеся мосты и дроны, которые всё видят.</p></div>
+      <div class="card"><div class="ic">LAVA</div><h3>Лавовое ядро</h3><p>Лазеры с таймером над магмой — и Страж, который ждёт на самом дне.</p></div>
+    </div>
+    <p class="sub mt-26">Глава 2 · Изнанка — Страж повержен, улицы трескаются, и команда проваливается в мир внизу.</p>
+    <div class="grid g4">
+      <div class="card"><div class="ic">9</div><h3>Свободное падение</h3><p>Небесный мост обрушивается. Приземлись в светящейся пещере на 40 метров ниже и вернись наверх на гейзере разлома.</p></div>
+      <div class="card"><div class="ic">10</div><h3>Затонувшая литейная</h3><p>Турели, осыпающиеся мостки над бездной и гейзер, который работает, только пока Вера поддерживает его узел.</p></div>
+      <div class="card"><div class="ic">BOSS</div><h3>Пасть</h3><p>Гигантский бронированный угорь в яме. Разбей цепи, зажги насесты, разбей её выводок.</p></div>
+      <div class="card"><div class="ic">BOSS</div><h3>Сердце Разлома</h3><p>Королева Пустоты. Посреди боя её трон рушится, и схватка проваливается в Изнанку — а потом возвращается наверх.</p></div>
+    </div>
+    <p class="sub mt-26">Глава 3 · Лаборатории «Призма» — свет указывает вверх, на лабораторию над облаками, где и создали разлом.</p>
+    <div class="grid g4">
+      <div class="card"><div class="ic">13</div><h3>Лаборатории «Призма»</h3><p>Белые палубы над облаками, мигающие лазерные сетки, телепорт и челнок, которому Вера должна дать энергию.</p></div>
+      <div class="card"><div class="ic">14</div><h3>Прорыв изоляции</h3><p>Все камеры открыты. Хватай бластер — стреляет вся команда — и уничтожь всех ползунов, дронов и турели.</p></div>
+      <div class="card"><div class="ic">15</div><h3>Шпиль реактора</h3><p>Подъём на время: осыпающиеся мостки, лифт, катапульта и челноки вокруг реактора.</p></div>
+      <div class="card"><div class="ic">BOSS</div><h3>Архитектор</h3><p>Учёный, построивший Стража, — в белом лабораторном мехе. Плиты, узлы, дроны — и луч, который метёт пол.</p></div>
+    </div>
+    <p class="sub mt-26">Глава 4 · Ледник Сияния — последний осколок улетел на север и вмёрз в лёд. Полярная ночь, северное сияние и лёд, который никогда не перестаёт скользить.</p>
+    <div class="grid g4">
+      <div class="card"><div class="ic">17</div><h3>Ледник Сияния</h3><p>Замёрзшее озеро, где скользит каждый шаг, и мост из тонкого льда. Миссия: прокрасться мимо всех — без фрагов.</p></div>
+      <div class="card"><div class="ic">18</div><h3>Станция связи</h3><p>Оттай дверь, запусти генератор через замёрзший лаз, зажги антенну и доберись до дальнего уступа.</p></div>
+      <div class="card"><div class="ic">19</div><h3>Лавинный забег</h3><p>Льдины над трещиной, катапульта, морозные лучи и тонкий лёд — на время.</p></div>
+      <div class="card"><div class="ic">BOSS</div><h3>Ледяной Змей</h3><p>Ледяной дракон над гладким, как стекло, катком. Плиты, колонны, детёныши — и никто не должен упасть.</p></div>
+    </div>
+    <p class="sub mt-26">Глава 5 · Каскадное нагорье — последний осколок украли. Серые горы под бесконечным дождём, сотни водопадов и ветер, способный унести лису.</p>
+    <div class="grid g4">
+      <div class="card"><div class="ic">21</div><h3>Каскадный хребет</h3><p>Уступ под водопадом, засада на выступе, верёвочный мост при боковом ветре. Миссия: ни разу не сорваться.</p></div>
+      <div class="card"><div class="ic">22</div><h3>Водопад загадок</h3><p>Каменные ворота и четыре камня с глифами — солнце, дождь, луна, звезда. Прочитай загадку: после каждой ошибки подсказка становится яснее.</p></div>
+      <div class="card"><div class="ic">23</div><h3>Штормовой перевал</h3><p>Молнии бродят по холмам, камни уходят из-под ног, а грозовые ворота спрашивают, что бывает сначала.</p></div>
+      <div class="card"><div class="ic">FINAL</div><h3>Беглянка</h3><p>Сорока, заводная воровка, перелетает с насеста на насест с последним осколком. Догони её до гнезда — и забери своё.</p></div>
+    </div>
+    <h2 class="mt-36">Сюжет, боссы и миссии</h2>
+    <div class="grid g4">
+      <div class="card"><h3>Сюжет с голосами</h3><p>Герои переговариваются прямо во время игры, а таинственный голос по имени Эхо ведёт их сквозь тьму. И то, кто такое Эхо на самом деле, меняет всё.</p></div>
+      <div class="card"><h3>Арсенал из шести стволов</h3><p>Бластер, дробовик, рельсотрон, морозный луч, нова-пушка и новый дуговой разрядник, чья молния перескакивает с врага на врага. Каждое найденное оружие остаётся в сумке со своим магазином; переключение — Q, Y на геймпаде или кнопка ОРУЖИЕ. Оружие видно в руках героя, у него есть отдача и вылетают гильзы.</p></div>
+      <div class="card"><h3>Ветер, дождь и водопады</h3><p>У ветра есть направление и порывы, их показывает индикатор. В воздухе он сносит тебя — лёгкую лису сильнее всех, планирующую Веру заметно, Брика почти нет — и гонит дождь и снег вбок. Водопады прижимают вниз и сталкивают с уступов, грозы бьют молниями в холмы.</p></div>
+      <div class="card"><h3>Загадки и засады</h3><p>Некоторые ворота открывает только загадка: наступи на камни с глифами в правильном порядке, а после каждой ошибки получишь подсказку яснее. А некоторые тихие поляны — ловушки: стоит войти, и из скал вылезают ползуны.</p></div>
+      <div class="card"><h3>Арена Горнило</h3><p>Один герой против волны за волной на базальтовой плите посреди озера текучей лавы. После каждой волны — сердце, новое оружие и патроны; лучший результат хранится в этом браузере. Открывается после 2-го уровня.</p></div>
+      <div class="card"><h3>Быстрые ползуны и громилы</h3><p>Маленькие пурпурные ползуны бегают вдвое быстрее и падают с одного выстрела. Оранжевым громилам нужно пять попаданий, бьют они вдвое сильнее, и раздавить их может только Брик. Они есть в каждом мире — а громила стережёт пещеру внизу.</p></div>
+      <div class="card"><h3>Шесть боссов</h3><p>Страж, Пасть, Королева Пустоты, Архитектор, Ледяной Змей и Сорока, которая сперва удирает, а потом дерётся. В каждом бою три фазы, и для каждой нужен другой герой — плиты, удары о землю, насесты, узлы и разряды.</p></div>
+      <div class="card"><h3>Сложные миссии</h3><p>На каждом уровне, кроме трёх звёзд, есть необязательная миссия: без попаданий, на время, чтобы никто не упал, уничтожить всех врагов — или никого, собрать монеты, найти все глубинные осколки или победить босса без единого бонуса.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <h2>Управление</h2>
+    <div class="gd-keys">
+      <div class="card"><h3>Клавиатура и мышь</h3><p>WASD или стрелки — ходьба, вперёд — туда, куда смотрит камера. Пробел — прыжок; держи для прыжка повыше, а за Веру держи дальше, чтобы планировать. E — умение героя: Вера бьёт разрядом (два разряда уничтожают ползуна, три — дрона или турель), Брик бьёт о землю в прыжке, Пикс вынюхивает осколки. С оружием любой герой стреляет на E — держи для автоматического огня, цель отмечает кольцо. C включает второго игрока: P2 играет стрелками, Enter (прыжок), правым Shift (умение), / (рывок) и . (смена героя) — или геймпадом. Shift — рывок Пикс. Q — следующее оружие в сумке. Tab или 1, 2, 3 — смена героя. Тяни мышью или жми Z и X, чтобы повернуть камеру, колесо — зум. P — пауза, F — весь экран, M — звук, Esc — к уровням.</p></div>
+      <div class="card"><h3>Телефон и планшет</h3><p>Игра открывается на весь экран. Стик слева — ходьба, тяни в любом другом месте, чтобы повернуть камеру, щипок — зум; кнопки справа — прыжок, умение и смена героя. С оружием кнопка умения превращается в ОГОНЬ — держи, чтобы стрелять без остановки, а если оружия два и больше, появляется кнопка ОРУЖИЕ.</p></div>
+      <div class="card"><h3>Геймпад и два игрока</h3><p>Левый стик — ходьба, правый — камера, курки — зум. A — прыжок, X — умение, B — рывок, Y — смена оружия, LB и RB — смена героя, R3 — камера за спину, Start — пауза. Подойдёт любой стандартный контроллер, подключённый к браузеру. Два игрока на одном экране: нажми C (или кнопку 2P). С одним геймпадом он достаётся второму игроку, а первый остаётся на клавиатуре; с двумя у каждого свой. Камера держит в кадре обоих героев.</p></div>
+    </div>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    <h2>Вопросы</h2>
+    <div class="faq">
+      <div class="qa"><h3>Нужно что-нибудь устанавливать?</h3><p>Нет. Neon Rift работает в браузере с WebGL на компьютере, телефоне или планшете. Регистрация не нужна, ничего никуда не загружается; прогресс хранится в этом браузере.</p></div>
+      <div class="qa"><h3>Игра полностью на русском?</h3><p>Да. Меню, сюжет и диалоги, миссии, загадки, подсказки и экраны итогов переведены на русский. Язык переключается кнопками EN / RU в главном меню и на паузе — прямо во время уровня, прогресс не теряется.</p></div>
+      <div class="qa"><h3>Как три героя работают вместе?</h3><p>Переключаться между ними можно в любой момент. Герой, которого ты оставил, остаётся на месте — всё так же стоит на нажимной плите, всё так же держит дверь открытой. Для большинства головоломок нужны двое или трое, а выходной портал открывается, только когда в нём стоит вся команда.</p></div>
+      <div class="qa"><h3>Как играть на телефоне?</h3><p>Начни уровень, и игра откроется на весь экран. Стик слева — ходьба, тяни в любом другом месте, чтобы повернуть камеру, щипок — зум, а кнопки справа — прыжок, умение героя и смена героя.</p></div>
+      <div class="qa"><h3>Что такое Изнанка?</h3><p>Мир под городом. Падение с уровня не обрывает забег: герой проваливается в Изнанку — светящуюся пещеру со своими монетами, бонусами и врагами — и возвращается к последнему чекпоинту на гейзере разлома. Во 2-й главе Изнанка — часть самих уровней, и там спрятаны глубинные осколки.</p></div>
+      <div class="qa"><h3>Что такое миссии?</h3><p>На каждом уровне, кроме трёх звёзд, есть одна необязательная сложная миссия — без попаданий, на время, чтобы никто не упал, уничтожить всех врагов или никого, собрать часть монет, найти все глубинные осколки или победить босса без бонусов. Выполненная миссия даёт 1500 очков и запоминается в браузере.</p></div>
+      <div class="qa"><h3>Что делает ветер?</h3><p>В Каскадном нагорье — и понемногу везде — дует порывистый ветер, а индикатор в левом верхнем углу показывает его силу и направление. Он сносит героев, пока они в воздухе: Пикс сильнее всех, Веру заметно, когда она планирует, Брика почти нет. Прыгай против ветра — и пусть он донесёт тебя сам.</p></div>
+      <div class="qa"><h3>Зачем монеты и бонусы?</h3><p>Монеты разбросаны по всем уровням и по Изнанке; каждые 25 возвращают сердце тому герою, которому оно нужнее, и каждая добавляет очков. Бонусы парят в кольцах: щит, который блокирует любой урон, сапоги-скороходы, магнит для монет и шесть видов оружия — бластер, дробовик, рельсотрон, морозный луч, дуговой разрядник и нова-пушка, — из которого любой герой стреляет кнопкой умения. Каждое подобранное оружие остаётся в сумке со своими патронами; Q или кнопка ОРУЖИЕ переключает их.</p></div>
+      <div class="qa"><h3>Есть арена или режим выживания?</h3><p>Да: Горнило. Выбери Веру, Пикс или Брика и держись против всё более крупных волн ползунов, громил, дронов и турелей. После каждой волны — сердце, новое оружие и патроны. Арена открывается после 2-го уровня и хранит твой лучший результат в этом браузере.</p></div>
+      <div class="qa"><h3>Можно играть вдвоём?</h3><p>Да, на одном экране. Нажми C или кнопку 2P: первый игрок остаётся на WASD, Пробеле, E и левом Shift, второй играет стрелками, Enter, правым Shift, / и . — или геймпадом. Каждый управляет своим героем, а камера держит в кадре обоих.</p></div>
+      <div class="qa"><h3>Пойдёт ли игра на моём устройстве?</h3><p>Она сама выбирает качество графики, понемногу снижает разрешение, когда частота кадров падает, и возвращает его, когда запас появляется, а мелкие детали вдали просто не рисует. Качество можно выбрать и вручную: Авто, Высокое, Среднее или Низкое.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <h2>Обновления</h2>
+    <div class="nr-updates">
+      <article class="nr-update"><p class="nr-update-d"><time datetime="2026-12-04">4 дек. 2026</time></p><h3>Neon Rift на русском</h3><p>Вся игра — меню, сюжет, миссии, загадки и подсказки — теперь на английском и русском. Язык переключается в меню и на паузе, прогресс сохраняется.</p></article>
+      <article class="nr-update"><p class="nr-update-d"><time datetime="2026-12-04">4 дек. 2026</time></p><h3>Глава 5 · Каскадное нагорье</h3><p>Четыре новых уровня под дождём: ветер, который сносит в воздухе, водопады, гроза с молниями, ворота-загадки с подсказками, засады — и Сорока, босс, который удирает.</p></article>
+      <article class="nr-update"><p class="nr-update-d"><time datetime="2026-12-04">4 дек. 2026</time></p><h3>Арсенал и оружие, которое видно</h3><p>Каждое найденное оружие остаётся при тебе, переключение — Q. Новый дуговой разрядник бьёт цепной молнией. Оружие смоделировано, сидит в руках героя, даёт отдачу и выбрасывает гильзы; попадания теперь оставляют следы на стенах.</p></article>
+      <article class="nr-update"><p class="nr-update-d"><time datetime="2026-12-03">3 дек. 2026</time></p><h3>Горнило, патроны и текучая лава</h3><p>Новая арена: один герой против бесконечных волн. У оружия теперь есть магазины, враги роняют патроны и разлетаются на панцири, слизь, пластины и дым; лава в ядре течёт.</p></article>
+      <article class="nr-update"><p class="nr-update-d"><time datetime="2026-12-03">3 дек. 2026</time></p><h3>Два игрока, пять видов оружия</h3><p>Нажми C — и друг присоединится на том же экране, со стрелками или геймпадом. Новое оружие: дробовик, рельсотрон, морозный луч и нова-пушка в дополнение к бластеру.</p></article>
+      <article class="nr-update"><p class="nr-update-d"><time datetime="2026-12-03">3 дек. 2026</time></p><h3>Больше врагов, деталей и fps</h3><p>Быстрые ползуны и бронированные громилы в каждом мире, декорации вдоль каждого пола, а игра теперь жертвует частью разрешения ради ровной частоты кадров.</p></article>
+      <article class="nr-update"><p class="nr-update-d"><time datetime="2026-12-03">3 дек. 2026</time></p><h3>Стрельба, которая добивает</h3><p>Разряды теперь добивают врагов, бластер стреляет сам, пока держишь кнопку, а цель отмечает кольцо.</p></article>
+      <article class="nr-update"><p class="nr-update-d"><time datetime="2026-12-03">3 дек. 2026</time></p><h3>Глава 4 · Ледник Сияния</h3><p>Полярная ночь, северное сияние и лёд, который никогда не перестаёт скользить, — четыре уровня и Ледяной Змей.</p></article>
+      <article class="nr-update"><p class="nr-update-d"><time datetime="2026-11-27">27 нояб. 2026</time></p><h3>Глава 3 · Лаборатории «Призма»</h3><p>Лаборатории над облаками, телепорты, боевой уровень, Архитектор — а ещё монеты, бонусы и Изнанка под каждым уровнем.</p></article>
+      <article class="nr-update"><p class="nr-update-d"><time datetime="2026-11-26">26 нояб. 2026</time></p><h3>Глава 2 · Изнанка</h3><p>Мир под городом: четыре уровня, Пасть и Королева Пустоты, сюжет с голосами.</p></article>
+    </div>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    <h2>Другие игры</h2>
+    <p class="sub">Эти игры пока только на английском.</p>
+    <div class="grid g4">
+      <a class="card link-card" href="/play/guardian/" hreflang="en"><div class="ic">VERA</div><h3>Archive Guardian</h3><p>2D-боевик про Веру: восемь уровней, бесконечный режим и босс.</p></a>
+      <a class="card link-card" href="/play/gatekeeper/" hreflang="en"><div class="ic">GATE</div><h3>Gatekeeper</h3><p>Быстрая аркада о том, что можно пропускать, а что нельзя.</p></a>
+      <a class="card link-card" href="/play/magic-bytes/" hreflang="en"><div class="ic">HEX</div><h3>Magic Bytes</h3><p>Угадай тип файла по первым байтам — на время.</p></a>
+      <a class="card link-card" href="/play/" hreflang="en"><div class="ic">ALL</div><h3>Все игры</h3><p>Прогресс, звания и все игры в одном месте.</p></a>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Инструменты безопасности, где всё доказуемо.</p>
+      </div>
+            <div>
+        <div class="colhead">Исправить ошибку</div>
+        <a href="/guides/repair-corrupted-zip/">Повреждённый ZIP-файл</a>
+        <a href="/guides/zip-file-wont-open/">ZIP не открывается</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/tools/zip-checker/">Проверить ZIP в браузере</a>
+        <a href="/guides/">Все руководства</a>
+      </div>
+      <div>
+        <div class="colhead">Продукты</div>
+        <a href="/studio/engine/">Полный движок — бесплатно в браузере</a>
+        <a href="/engine/">Как работает движок</a>
+        <a href="/recovery.html">Проверяемое восстановление ZIP</a>
+        <a href="/mobile.html">VERAQIS Archiver для Android</a>
+        <a href="/studio/">VERAQIS Studio (в браузере)</a>
+        <a href="/download.html">Загрузки и статус релизов</a>
+        <a href="/pricing.html">Цены</a>
+      </div>
+      <div>
+        <div class="colhead">Доказательства</div>
+        <a href="/reference/evidence-model/">Модель доказательств</a>
+        <a href="/testing.html">Журнал тестов</a>
+        <a href="/research/">Исследования</a>
+        <a href="/formats/zip/">Справочник по формату ZIP</a>
+        <a href="/formats/">Все справочники форматов</a>
+        <a href="/play/">Игры о безопасности архивов</a>
+        <a href="/reference/">Справочник и глоссарий</a>
+        <a href="/reports.html">Отчёты и проверка</a>
+      </div>
+      <div>
+        <div class="colhead">Компания</div>
+        <a href="/about.html">О VERAQIS</a>
+        <a href="/contact.html">Контакты и поддержка</a>
+        <a href="/security.html">Безопасность</a>
+        <a href="/changelog.html">Журнал изменений</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · <span class="mono">v0.2.1 beta</span></p>
+  </div>
+</footer>
+<script src="/assets/play/neonrift/game.js" type="module"></script>
+</body>
+</html>

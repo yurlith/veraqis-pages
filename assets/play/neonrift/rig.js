@@ -15,7 +15,7 @@ import { rimify, HERO_SPEC, makeHeroRing } from './models.js';
 const BASE = new URL('./heroes/', import.meta.url).href;
 const IDS = ['vera', 'pix', 'brick'];
 // each hero's file: a .glb, or a .gltf with its .bin and textures next to it (plain files: the CSP has no blob:)
-const FILES = { vera: 'vera.glb', pix: 'pix.glb', brick: 'brick.glb' };
+const FILES = { vera: 'vera.gltf', pix: 'pix.glb', brick: 'brick.glb' };
 const files = new Map();
 export function heroFile(id, url) { FILES[id] = url; files.delete(id); }
 function fetchHero(id) {
@@ -38,9 +38,11 @@ const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const approach = (cur, target, rate, dt) => cur + (target - cur) * (1 - Math.exp(-rate * dt));
 const sstep = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 const wrap = (a) => { while (a > Math.PI) a -= Math.PI * 2; while (a < -Math.PI) a += Math.PI * 2; return a; };
-// bones whose pose the aim / zap overlay replaces (upper body only)
+// bones whose pose the aim / zap / guard overlay replaces (upper body only)
 const AIM_BONES = ['spine', 'chest', 'neck', 'head', 'upper_armR', 'forearmR', 'handR', 'upper_armL', 'forearmL', 'handL'];
-const ONCE = new Set(['jump', 'land', 'hurt', 'dead']);
+const ONCE = new Set(['jump', 'land', 'jumpS', 'landS', 'hurt', 'dead', 'kick', 'roll']);
+// per rigged hero: metres one cycle of its run and walk clips covers; real = motion capture on a realistic body
+const RIG_SPEC = { vera: { stride: 3.05, walk: 1.49, real: true } };
 // secondary motion: chains of bones that lag behind the body and stream in the wind
 // k: stiffness toward the animated pose, damp, g: gravity, wind: how much the wind pushes it
 const CHAINS = [
@@ -50,10 +52,14 @@ const CHAINS = [
   { names: ['sash1L', 'sash2L', 'sash3L'], k: 26, damp: 4.5, g: 8, wind: 2.6 },
   { names: ['sash1R', 'sash2R', 'sash3R'], k: 26, damp: 4.5, g: 8, wind: 2.6 },
   { names: ['scarf1', 'scarf2'], k: 20, damp: 3.5, g: 6, wind: 3.2 },
+  { names: ['pony1', 'pony2', 'pony3', 'pony4', 'pony5'], k: 90, damp: 3.2, g: 26, wind: 2.0 },
 ];
 
+// dev: try a hero's clip metrics without editing this file (the viewer's ?spec=id:stride=3,walk=1.5,real=1)
+export function rigSpec(id, o) { RIG_SPEC[id] = { ...(RIG_SPEC[id] || {}), ...o }; }
+
 export function makeRigHero(id, makeFallback) {
-  const spec = HERO_SPEC[id] || HERO_SPEC.vera;
+  const spec = { ...(HERO_SPEC[id] || HERO_SPEC.vera), ...(RIG_SPEC[id] || {}) };
   const fallback = makeFallback(id);
   const root = new THREE.Group();
   root.name = 'rig-' + id;
@@ -142,7 +148,10 @@ function build(id, spec, gltf, root) {
   };
   const AIM = pose('aim');
   const ZAP = pose('zap');
+  const GUARD = pose('guard');
   const runDur = clips.run ? clips.run.duration : 0.667;
+  const walkDur = clips.walk ? clips.walk.duration : 1;
+  const real = !!spec.real;      // motion capture on a realistic body: no cartoon squash, the clips carry the weight
   // spring chains: per bone a simulated tail point (world), its velocity, and the bone's length
   scene.updateMatrixWorld(true);
   const springs = [];
@@ -197,7 +206,7 @@ function build(id, spec, gltf, root) {
   root.add(ring);
 
   const d = {
-    cur: null, curName: '', act: '', actT: 0, grounded: true, minVy: 0, landT: 9, landK: 0, aimW: 0, zapW: 0,
+    cur: null, curName: '', act: '', actT: 0, grounded: true, minVy: 0, landT: 9, landK: 0, aimW: 0, zapW: 0, guardW: 0,
     px: 0, pz: 0, vx: 0, vz: 0, ax: 0, az: 0, yaw: 0, yawRate: 0, bank: 0, lean: 0, ready: false,
     flipT: 9, deadT: 9, spawnT: 9, hurtT: 9, activeK: 0, dip: 0, dipV: 0,
   };
@@ -245,25 +254,38 @@ function build(id, spec, gltf, root) {
     else if (act === 'hurt') want = 'hurt';
     else if (act === 'glide') want = 'glide';
     else if (act === 'dash') want = 'dash';
+    else if (act === 'kick' || act === 'roll' || act === 'slide') want = act;
     else if (act === 'pound') want = g ? 'land' : 'pound';
     else if (act === 'double') want = 'tuck';
-    else if (act === 'jump') want = 'jump';
-    else if (act === 'fall') want = d.curName === 'jump' && d.actT < 0.12 ? 'jump' : 'fall';
+    else if (act === 'jump') want = d.curName === 'jumpS' || (d.curName !== 'jump' && acts.jumpS && speed < 1.5) ? 'jumpS' : 'jump';
+    else if (act === 'fall') want = (d.curName === 'jump' || d.curName === 'jumpS') && d.actT < 0.12 ? d.curName : 'fall';
     else if (act === 'push') want = 'push';
     else if (act === 'run') want = 'run';
     else if (act === 'zap') want = !g ? 'fall' : speed > 0.5 ? 'run' : 'idle';
-    if ((want === 'idle' || want === 'run') && d.landT < 0.22 && d.landK > 0.25) want = 'land';
-    if (want !== d.curName) play(want, want === 'dead' || want === 'hurt' ? 0.08 : want === 'land' ? 0.06 : want === 'jump' ? 0.08 : 0.2);
-    if (d.curName === 'run') d.cur.setEffectiveTimeScale(clamp(speed / spec.stride * runDur, 0.55, 2.6));
+    // a motion-captured hero walks below a jog (its run clip slowed down would float)
+    if (want === 'run' && acts.walk && spec.walk) {
+      const lim = spec.walk / walkDur * 1.55;
+      if (speed < (d.curName === 'walk' ? lim * 1.12 : lim)) want = 'walk';
+    }
+    if ((want === 'idle' || want === 'run' || want === 'walk') && d.landT < (real ? 0.3 : 0.22) && d.landK > 0.25) {
+      want = d.curName === 'landS' || (d.curName !== 'land' && acts.landS && speed < 1.5) ? 'landS' : 'land';
+    }
+    if (want !== d.curName) play(want, want === 'roll' ? 0.06 : want === 'kick' ? 0.08 : want === 'slide' ? 0.1 : want === 'dead' || want === 'hurt' ? 0.08 : want === 'land' || want === 'landS' ? (real ? 0.1 : 0.06) : want === 'jump' || want === 'jumpS' ? 0.08 : want === 'run' && d.curName === 'walk' ? 0.3 : 0.2);
+    if (d.curName === 'run') d.cur.setEffectiveTimeScale(real ? clamp(speed / spec.stride * runDur, 0.8, 1.3) : clamp(speed / spec.stride * runDur, 0.55, 2.6));
+    else if (d.curName === 'walk') d.cur.setEffectiveTimeScale(clamp(speed / spec.walk * walkDur, 0.5, 1.6));
     else if (d.curName === 'push') d.cur.setEffectiveTimeScale(clamp(speed * 0.9, 0.4, 1.4));
     mixer.update(dt);
 
     // gun held / zap: the upper body takes the aiming pose over whatever the legs do
-    const busy = want === 'dead' || want === 'hurt' || want === 'cheer' || want === 'glide' || want === 'tuck' || want === 'pound' || want === 'dash';
+    const busy = want === 'dead' || want === 'hurt' || want === 'cheer' || want === 'glide' || want === 'tuck' || want === 'pound' || want === 'dash'
+      || want === 'kick' || want === 'roll' || want === 'slide';
     d.aimW = approach(d.aimW, s.gun && !busy ? (s.firing ? 1 : 0.8) : 0, 12, dt);
     d.zapW = approach(d.zapW, act === 'zap' && !s.gun ? 1 : 0, 18, dt);
     if (d.aimW > 0.01) for (const bn in AIM) if (bones[bn]) bones[bn].quaternion.slerp(AIM[bn], d.aimW);
     if (d.zapW > 0.01) for (const bn in ZAP) if (bones[bn]) bones[bn].quaternion.slerp(ZAP[bn], d.zapW);
+    // guard: fists up in front of the face over whatever the legs do
+    d.guardW = approach(d.guardW, s.guard && !busy && !s.gun ? 1 : 0, 16, dt);
+    if (d.guardW > 0.01) for (const bn in GUARD) if (bones[bn]) bones[bn].quaternion.slerp(GUARD[bn], d.guardW);
 
     // measured motion: lean into acceleration, bank into turns
     root.updateWorldMatrix(true, false);
@@ -287,7 +309,7 @@ function build(id, spec, gltf, root) {
     d.dipV += (-d.dip * 140 - d.dipV * 13) * dt;
     d.dip += d.dipV * dt;
     tilt.rotation.set(d.lean, 0, d.bank);
-    const sq = clamp(1 + d.dip * 0.08, 0.86, 1.06);
+    const sq = real ? 1 : clamp(1 + d.dip * 0.08, 0.86, 1.06);
     tilt.scale.set(1 / Math.sqrt(sq), sq, 1 / Math.sqrt(sq));
     // double jump: one forward flip
     spin.rotation.x = d.flipT < 0.46 ? sstep(0, 0.46, d.flipT) * Math.PI * 2 : 0;

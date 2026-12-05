@@ -7,17 +7,19 @@
 // models, the world and the levels are their own modules (contract: _dev/NEONRIFT.md); world.js
 // gets render.js and models.js passed in, so every module can be tested with stubs.
 import * as THREE from '../vendor/three.min.js';
-import { Game, h, hud, loop, toast, reducedMotion, touchFirst } from '../core.js';
+import { Game, h, hud, loop, toast, reducedMotion, touchFirst, relabelShell } from '../core.js';
+import { LANG, tr, plural, setLang, fmtNum } from './i18n.js';
 import * as render from './render.js';
 import * as models from './models.js';
 import { buildWorld } from './world.js';
 import { LEVELS, ARENA } from './levels.js';
 import { createPickups, POWER, WEAPONS } from './pickups.js';
 import { buildDecor } from './decor.js';
-import { createDebris } from './debris.js';
+import { createDebris, fxSettingsButtons } from './debris.js';
 import { makeGun } from './guns.js';
 import { makeRigHero } from './rig.js';
 import { createFalls } from './falls.js';
+import { prepLevel, heroStats, createLiving, withEconomy } from './living.js';
 
 // ---------- physics and hero tuning (level design depends on the contract's numbers) ----------
 const G = 26;                 // gravity, m/s²
@@ -36,6 +38,16 @@ const GLIDE_BRAKE = 60;       // m/s² — how fast a glide catches a fall
 const DASH_DIST = 4;          // m — Pix's dash
 const DASH_TIME = 0.2;
 const DASH_SPEED = DASH_DIST / DASH_TIME;
+// Vera's close-quarters moves (with the motion-captured hero only): a kick, a guard, a roll and a slide
+const KICK_TIME = 0.57;        // s, the length of the kick clip
+const KICK_HIT = [0.17, 0.34]; // s into the kick while the foot can connect
+const KICK_REACH = 2.2;        // m from her middle
+const ROLL_TIME = 0.6;
+const ROLL_SPEED = 7.2;        // m/s at the start, easing to 45 % (about 3.3 m)
+const ROLL_SAFE = 0.45;        // s at the start of a roll when nothing can hit her
+const SLIDE_TIME = 0.9;
+const SLIDE_FRICTION = 7.5;    // m/s² (an eighth of that on ice)
+const GUARD_SPEED = 0.38;      // of the run speed while guarding
 const ZAP_RANGE = 14;
 const ZAP_CD = 0.45;
 const UP = new THREE.Vector3(0, 1, 0);
@@ -58,21 +70,40 @@ const MAX_STEP = 1 / 50;      // s — longer frames are split so fast falls nev
 const jv = (m) => Math.sqrt(2 * G * (m + APEX));
 const POUND_HOP = Math.sqrt(2 * G * 0.55);
 const HEROES = {
-  vera: { name: 'Vera', kind: 'robot', radius: 0.40, height: 1.50, run: 6.0, jump: jv(1.6), airJumps: 0, hearts: 3, heavy: false,
-    accel: 62, decel: 58, airAccel: 30, turn: 15, eye: 1.15, cam: 1, color: '#a78bfa', glide: true },
-  pix: { name: 'Pix', kind: 'fox', radius: 0.32, height: 0.90, run: 7.5, jump: jv(1.4), double: jv(1.4), airJumps: 1, hearts: 2, heavy: false,
+  vera: { name: { en: 'Vera', ru: 'Вера' }, acc: { en: 'Vera', ru: 'Веру' }, kind: 'robot', radius: 0.40, height: 1.50, run: 6.0, jump: jv(1.6), airJumps: 0, hearts: 3, heavy: false,
+    accel: 62, decel: 58, airAccel: 30, turn: 15, eye: 1.15, cam: 1, color: '#a78bfa', glide: true, moves: true },
+  pix: { name: { en: 'Pix', ru: 'Пикс' }, acc: { en: 'Pix', ru: 'Пикс' }, kind: 'fox', radius: 0.32, height: 0.90, run: 7.5, jump: jv(1.4), double: jv(1.4), airJumps: 1, hearts: 2, heavy: false,
     accel: 82, decel: 74, airAccel: 40, turn: 19, eye: 0.72, cam: 0.88, color: '#5ee7ff', dash: true },
-  brick: { name: 'Brick', kind: 'golem', radius: 0.55, height: 1.80, run: 4.2, jump: jv(0.9), airJumps: 0, hearts: 4, heavy: true,
+  brick: { name: { en: 'Brick', ru: 'Брик' }, acc: { en: 'Brick', ru: 'Брика' }, kind: 'golem', radius: 0.55, height: 1.80, run: 4.2, jump: jv(0.9), airJumps: 0, hearts: 4, heavy: true,
     accel: 30, decel: 36, airAccel: 15, turn: 9, eye: 1.45, cam: 1.12, color: '#ffb347', pound: true },
 };
 // who can speak in the story, with the colour of their name
 const CAST = {
-  vera: { name: 'Vera', color: '#c4b5fd' }, pix: { name: 'Pix', color: '#5ee7ff' }, brick: { name: 'Brick', color: '#ffb347' },
-  echo: { name: 'Echo', color: '#5ef2c0' }, queen: { name: 'The Null Queen', color: '#e879f9' }, maw: { name: 'The Maw', color: '#ff8a3d' },
-  architect: { name: 'The Architect', color: '#5eead4' },
-  wyrm: { name: 'The Frost Wyrm', color: '#7dd3fc' },
-  magpie: { name: 'The Magpie', color: '#fbbf24' },
+  vera: { name: { en: 'Vera', ru: 'Вера' }, color: '#c4b5fd' }, pix: { name: { en: 'Pix', ru: 'Пикс' }, color: '#5ee7ff' }, brick: { name: { en: 'Brick', ru: 'Брик' }, color: '#ffb347' },
+  echo: { name: { en: 'Echo', ru: 'Эхо' }, color: '#5ef2c0' }, queen: { name: { en: 'The Null Queen', ru: 'Королева Пустоты' }, color: '#e879f9' }, maw: { name: { en: 'The Maw', ru: 'Пасть' }, color: '#ff8a3d' },
+  architect: { name: { en: 'The Architect', ru: 'Архитектор' }, color: '#5eead4' },
+  wyrm: { name: { en: 'The Frost Wyrm', ru: 'Ледяной Змей' }, color: '#7dd3fc' },
+  magpie: { name: { en: 'The Magpie', ru: 'Сорока' }, color: '#fbbf24' },
 };
+// ---------- language (i18n.js): every player-visible text is { en, ru } or built by L() ----------
+const L = (en, ru) => tr({ en, ru });
+const nm = (hh) => tr(hh.S.name);                        // a hero's name
+const acc = (hh) => tr(hh.S.acc || hh.S.name);           // … as an object ("play as Brick" → «за Брика»)
+const gx = (hh, he, she) => (hh.id === 'brick' ? he : she); // Russian past tense: Brick is he, Vera and Pix are she
+const ROUNDS = { en: ['round', 'rounds'], ru: ['заряд', 'заряда', 'зарядов'] };
+const FRAGS = { en: ['frag', 'frags'], ru: ['фраг', 'фрага', 'фрагов'] };
+const ENEMIES = { en: ['enemy', 'enemies'], ru: ['враг', 'врага', 'врагов'] };
+const QNAME = { auto: { en: 'Auto', ru: 'Авто' }, high: { en: 'High', ru: 'Высокое' }, medium: { en: 'Medium', ru: 'Среднее' }, low: { en: 'Low', ru: 'Низкое' } };
+// the EN / RU switch (main menu and pause); switching keeps everything (progress, the running level)
+function langSwitch() {
+  const wrap = h('div', { class: 'nr-lang', role: 'group', 'aria-label': L('Language', 'Язык') });
+  for (const [code, label, full] of [['en', 'EN', 'English'], ['ru', 'RU', 'Русский']]) {
+    const b = h('button', { class: 'g-btn g-btn--ghost nr-lang-b', type: 'button', lang: code, title: full, 'aria-label': full, 'aria-pressed': String(LANG === code) }, label);
+    b.addEventListener('click', (e) => { e.stopPropagation(); if (LANG !== code) setLang(code); });
+    wrap.append(b);
+  }
+  return wrap;
+}
 const MKEY = 'veraqis.neonrift.missions';
 function missionsDone() { try { const v = JSON.parse(window.localStorage.getItem(MKEY) || '[]'); return Array.isArray(v) ? v : []; } catch { return []; } }
 const CKEY = 'veraqis.neonrift.coins';
@@ -100,7 +131,7 @@ const CAM = {
 };
 const ZAPPABLE = new Set(['enemy', 'node', 'switch', 'turret', 'sentry', 'crawler', 'warden', 'target']);
 const GAME_CODES = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'ShiftLeft', 'ShiftRight', 'KeyE', 'KeyZ', 'KeyX', 'KeyP', 'Tab',
-  'KeyC', 'Enter', 'Slash', 'Period', 'NumpadEnter', 'Numpad0', 'KeyQ', 'Comma',
+  'KeyC', 'Enter', 'Slash', 'Period', 'NumpadEnter', 'Numpad0', 'KeyQ', 'Comma', 'KeyV', 'KeyG',
   'Digit1', 'Digit2', 'Digit3', 'Numpad1', 'Numpad2', 'Numpad3']);
 const QKEY = 'veraqis.neonrift.quality';
 const QUALITIES = ['auto', 'high', 'medium', 'low'];
@@ -327,13 +358,13 @@ function nearFade(root) {
 function noGL(api, why) {
   api.area.append(h('div', { class: 'nr-nogl', role: 'alert' },
     h('p', { class: 'g-kicker' }, 'Neon Rift · 3D'),
-    h('h2', null, '3D graphics are not available here'),
-    h('p', null, why, ' Updating the browser or switching on hardware acceleration usually helps. ',
-      'Meanwhile, ', h('a', { href: '/play/guardian/' }, 'Vera: Archive Guardian'), ' — the 2D game — runs everywhere.'),
+    h('h2', null, L('3D graphics are not available here', '3D-графика здесь недоступна')),
+    h('p', null, why, L(' Updating the browser or switching on hardware acceleration usually helps. ', ' Обычно помогает обновить браузер или включить аппаратное ускорение. '),
+      L('Meanwhile, ', 'А пока '), h('a', { href: '/play/guardian/' }, 'Vera: Archive Guardian'), L(' — the 2D game — runs everywhere.', ' — 2D-игра — работает везде.')),
     h('div', { class: 'g-actions' },
-      h('a', { class: 'g-btn g-btn--primary', href: '/play/guardian/' }, 'Play the 2D game ▶'),
-      h('button', { class: 'g-btn g-btn--ghost', type: 'button', onclick: () => api.quit() }, 'All levels'))));
-  api.say('3D graphics are not available in this browser.');
+      h('a', { class: 'g-btn g-btn--primary', href: '/play/guardian/' }, L('Play the 2D game ▶', 'Играть в 2D-игру ▶')),
+      h('button', { class: 'g-btn g-btn--ghost', type: 'button', onclick: () => api.quit() }, L('All levels', 'Все уровни')))));
+  api.say(L('3D graphics are not available in this browser.', '3D-графика в этом браузере недоступна.'));
   return () => {};
 }
 
@@ -341,11 +372,15 @@ function noGL(api, why) {
 function play(api) {
   const { sfx } = api;
   const lv = api.level;
+  // texts that stay on screen while the level runs follow a language switch (pause → EN / RU)
+  const liveText = [];
+  const lbl = (t) => { const n = document.createTextNode(tr(t)); liveText.push([n, t]); return n; };
   // the arena: one hero, the one picked last time (1 / 2 / 3 before the first wave changes it)
   const ARENA_KEY = 'veraqis.neonrift.arena';
   const arenaPick = () => { try { const v = window.localStorage.getItem(ARENA_KEY); return ['vera', 'pix', 'brick'].includes(v) ? v : 'brick'; } catch { return 'brick'; } };
-  const def = lv.def && lv.def.arena ? { ...lv.def, heroes: [arenaPick()] } : lv.def || {};
-  const lvLabel = def.arena ? 'Arena' : `Level ${api.index + 1}`;
+  // prepLevel (living.js): puzzle props added, free-floating blocks handed to the physics (a copy of the level data)
+  const def = prepLevel(lv.def && lv.def.arena ? { ...lv.def, heroes: [arenaPick()] } : lv.def || {}, api.index);
+  const lvLabel = () => (def.arena ? L('Arena', 'Арена') : L(`Level ${api.index + 1}`, `Уровень ${api.index + 1}`));
   const motion = !reducedMotion();
   const q = query();
   const debug = q.has('debug');
@@ -353,11 +388,11 @@ function play(api) {
   const par = Number(def.par) || 120;
   api.area.classList.add('nr-area');
   api.stage.classList.add('stage--nr');
-  if (!hasWebGL2() || (debug && q.has('nogl'))) return noGL(api, 'This browser or device has WebGL 2 switched off or does not support it.');
+  if (!hasWebGL2() || (debug && q.has('nogl'))) return noGL(api, L('This browser or device has WebGL 2 switched off or does not support it.', 'В этом браузере или на этом устройстве WebGL 2 выключен или не поддерживается.'));
 
   // ---------- renderer and world ----------
   const view = h('div', { class: 'nr-view' });
-  const canvas = h('canvas', { class: 'nr-canvas', role: 'img', 'aria-label': `3D view of ${lv.name}` });
+  const canvas = h('canvas', { class: 'nr-canvas', role: 'img', 'aria-label': L(`3D view of ${tr(lv.name)}`, `3D-вид: ${tr(lv.name)}`) });
   view.append(canvas);
   api.area.append(view);
   let R = null;
@@ -374,7 +409,7 @@ function play(api) {
     try { R?.dispose(); } catch { /* ignore */ }
     try { if (gl0 && !gl0.isContextLost()) gl0.getExtension('WEBGL_lose_context')?.loseContext(); } catch { /* ignore */ }
     view.remove();
-    return noGL(api, R ? 'The level could not be built in this browser.' : 'This browser could not start WebGL 2.');
+    return noGL(api, R ? L('The level could not be built in this browser.', 'В этом браузере не удалось построить уровень.') : L('This browser could not start WebGL 2.', 'Этот браузер не смог запустить WebGL 2.'));
   }
   const fx = R.fx || {};
   const scene = R.scene;
@@ -383,7 +418,7 @@ function play(api) {
   // ---------- heroes ----------
   const ids = (W.heroes && W.heroes.length ? W.heroes : def.heroes || ['vera']).filter((id) => HEROES[id]);
   const heroes = ids.map((id) => {
-    const S = HEROES[id];
+    const S = heroStats(id, HEROES[id]);   // with the equipment the player wears (economy.js)
     const model = makeRigHero(id, models.makeHero);   // the Blender hero (the procedural one until it loads)
     const root = model.root;              // ours: position (feet) and rotation.y; the model animates its children
     root.name = 'hero-' + id;
@@ -395,14 +430,16 @@ function play(api) {
       yaw: 0, yawVis: 0, inv: 0, hurtT: 0, sinceGround: 0, jumpBuf: 0, jumped: false, cut: false, doubleT: 0,
       airJumps: S.airJumps, dashReady: true, dashT: 0, dashCd: 0, dashDir: new THREE.Vector3(), dashGround: false, trail: null,
       dashFrom: new THREE.Vector3(), lastDash: 0,
+      kickT: 0, kickCd: 0, kickHit: false, rollT: 0, slideT: 0, slideV: 0, slideHit: 0, moveDir: new THREE.Vector3(), guard: false,
       glideFuel: GLIDE_TIME, gliding: false, pound: null, poundT: 0, zapT: 0, zapCd: 0, sniffCd: 0,
       speedSm: 0, prev: new THREE.Vector3(), hintShown: false, pw: { shield: 0, speed: 0, magnet: 0, blaster: 0, scatter: 0, rail: 0, frost: 0, nova: 0, arc: 0 }, ammo: 0, bag: {}, guns: new Map(), recoil: 0, swapT: 0,
-      s: { speed: 0, vy: 0, grounded: true, action: 'idle', active: false, blink: false },
+      s: { speed: 0, vy: 0, grounded: true, action: 'idle', active: false, blink: false, guard: false },
     };
   });
   nearFade(scene);
   // coins and power-ups (levels.js places them; pickups.js draws them and reports pick-ups)
   let pk = null;
+  let live = null;              // living.js: physics props, critters, depth, puzzles, economy (created below)
   try { pk = createPickups({ scene, def }); } catch (err) { console.warn('Neon Rift: pick-ups off', err); }
   const pwLeft = (hh, kind) => (hh.pw && hh.pw[kind]) || 0;
   // the weapon a hero holds (the last one picked up that still has time), or null
@@ -429,12 +466,12 @@ function play(api) {
   function switchGun(hh, dir = 1) {
     if (!hh || !hh.alive) return false;
     const list = owned(hh);
-    if (!list.length) { toast(api.toasts, `${hh.S.name} has no guns yet — they float on the level, glowing.`, 'info', 1800); return false; }
-    if (list.length === 1 && hh.weapon === list[0] && hh.ammo > 0) { toast(api.toasts, `Only the ${POWER[list[0]].name.toLowerCase()} in the bag.`, 'info', 1400); return false; }
+    if (!list.length) { toast(api.toasts, L(`${nm(hh)} has no guns yet — they float on the level, glowing.`, `${nm(hh)}: оружия пока нет — оно парит и светится на уровне.`), 'info', 1800); return false; }
+    if (list.length === 1 && hh.weapon === list[0] && hh.ammo > 0) { toast(api.toasts, L(`Only the ${tr(POWER[list[0]].name).toLowerCase()} in the bag.`, `В сумке только одно оружие: ${tr(POWER[list[0]].name)}.`), 'info', 1400); return false; }
     const i = list.indexOf(hh.weapon);
     const next = list[(i < 0 ? 0 : i + (dir < 0 ? list.length - 1 : 1)) % list.length];
     draw(hh, next);
-    toast(api.toasts, `${hh.S.name}: ${POWER[next].name} — ${hh.ammo} rounds.`, 'info', 1200);
+    toast(api.toasts, `${nm(hh)}: ${tr(POWER[next].name)} — ${hh.ammo} ${plural(hh.ammo, ROUNDS)}.`, 'info', 1200);
     shownPowers = '';
     return true;
   }
@@ -447,10 +484,10 @@ function play(api) {
     const left = owned(hh);
     if (left.length) {
       draw(hh, left[0]);
-      toast(api.toasts, `${hh.S.name}: ${POWER[wk].name} empty — switched to the ${POWER[left[0]].name.toLowerCase()}.`, 'info', 1800);
+      toast(api.toasts, L(`${nm(hh)}: ${tr(POWER[wk].name)} empty — switched to the ${tr(POWER[left[0]].name).toLowerCase()}.`, `${nm(hh)}: ${tr(POWER[wk].name)} — пусто. Теперь в руках: ${tr(POWER[left[0]].name)}.`), 'info', 1800);
       return;
     }
-    toast(api.toasts, `${hh.S.name}: out of ammo — find more, or another gun.`, 'bad', 2000);
+    toast(api.toasts, L(`${nm(hh)}: out of ammo — find more, or another gun.`, `${nm(hh)}: заряды кончились — найди ещё или другое оружие.`), 'bad', 2000);
     sfx.tone(220, 0.12, 'square', 0.03); sfx.tone(160, 0.12, 'square', 0.03, 0, 0.1);
   }
   // the gun in a hero's hand: one model per gun kind, placed at the hand every frame and kicked back on a shot
@@ -515,9 +552,9 @@ function play(api) {
                 rb.fails++;
                 rb.resetT = 0.7;
                 sfx.tone(180, 0.25, 'square', 0.04); sfx.tone(140, 0.3, 'square', 0.04, 0, 0.18);
-                const hint = rb.hints[Math.min(rb.hints.length - 1, rb.fails - 1)];
-                toast(api.toasts, `Wrong order — the glyphs reset. Hint: ${hint}`, 'bad', 5200);
-                api.say(`Wrong order. Hint: ${hint}`);
+                const hint = tr(rb.hints[Math.min(rb.hints.length - 1, rb.fails - 1)]);
+                toast(api.toasts, L(`Wrong order — the glyphs reset. Hint: ${hint}`, `Не тот порядок — глифы сброшены. Подсказка: ${hint}`), 'bad', 5200);
+                api.say(L(`Wrong order. Hint: ${hint}`, `Не тот порядок. Подсказка: ${hint}`));
                 if (rb.fails === 2 && rb.helper) speak([rb.helper]);
               } else {
                 sfx.tone(520 + k * 140, 0.12, 'triangle', 0.04);
@@ -526,8 +563,8 @@ function play(api) {
                   rb.done = true;
                   try { W.latch(rb.open); } catch { /* ignore */ }
                   sfx.power(); shakeCam(0.2);
-                  showBanner('Riddle solved', rb.solved || 'The way is open.');
-                  api.say('Riddle solved. The way is open.');
+                  showBanner(L('Riddle solved', 'Загадка разгадана'), tr(rb.solved) || L('The way is open.', 'Путь открыт.'));
+                  api.say(L('Riddle solved. The way is open.', 'Загадка разгадана. Путь открыт.'));
                   if (rb.outro) speak(rb.outro);
                 }
               }
@@ -540,10 +577,10 @@ function play(api) {
           if (!nearest(tmp.set(a.p[0], a.p[1], a.p[2]), a.r || 4)) continue;
           a.done = true;
           (a.spawn || []).forEach((src, n) => later(() => { if (!over) { try { W.spawnEnemy(src); } catch (err) { if (debug) console.warn(err); } } }, 120 + n * 220));
-          showBanner('Ambush!', a.say || 'They were waiting for you.');
+          showBanner(L('Ambush!', 'Засада!'), tr(a.say) || L('They were waiting for you.', 'Вас тут ждали.'));
           shakeCam(0.35);
           sfx.tone(160, 0.3, 'sawtooth', 0.05); sfx.tone(120, 0.4, 'sawtooth', 0.05, 0, 0.2);
-          api.say('Ambush!');
+          api.say(L('Ambush!', 'Засада!'));
           if (a.lines) speak(a.lines);
         }
         if (rn && !rn.gone && rn.model) {
@@ -601,16 +638,19 @@ function play(api) {
   let decorQ = R.quality;
   // what is left of enemies: ichor, shell chunks, plates, oil, smoke
   let debris = null;
-  try { debris = createDebris({ scene, fx, raycast: (o, d, m) => W.raycast(o, d, m) }); } catch (err) { if (debug) console.warn('Neon Rift: debris off', err); }
+  try {
+    debris = createDebris({ scene, fx, raycast: (o, d, m) => W.raycast(o, d, m), world: W, camera, sfx, def, falls, tier: R.quality, touch: touchFirst(),
+      dust: R._dust, wind, heroes: () => heroes });
+  } catch (err) { if (debug) console.warn('Neon Rift: debris off', err); }
   // ---------- the arena: one hero against wave after wave ----------
   const arena = def.arena ? (() => {
     const A = def.arena;
     const s = { wave: 0, state: 'prep', t: 6, queue: [], spawnT: 0, live: [], frags: 0, picked: false };
     const WEAP = ['scatter', 'rail', 'arc', 'frost', 'nova', 'blaster'];
-    const pickEl = h('div', { class: 'nr-arena-pick', role: 'group', 'aria-label': 'Choose your fighter' },
-      h('p', null, 'Choose your fighter'),
+    const pickEl = h('div', { class: 'nr-arena-pick', role: 'group', 'aria-label': L('Choose your fighter', 'Выбери бойца') },
+      h('p', null, lbl({ en: 'Choose your fighter', ru: 'Выбери бойца' })),
       ...['vera', 'pix', 'brick'].map((id, i) => {
-        const b = h('button', { class: 'g-btn nr-arena-hero nr-arena-hero--' + id + (def.heroes[0] === id ? ' on' : ''), type: 'button' }, h('span', { class: 'g-key' }, String(i + 1)), ' ', HEROES[id].name);
+        const b = h('button', { class: 'g-btn nr-arena-hero nr-arena-hero--' + id + (def.heroes[0] === id ? ' on' : ''), type: 'button' }, h('span', { class: 'g-key' }, String(i + 1)), ' ', lbl(HEROES[id].name));
         b.addEventListener('click', () => arenaApi.pick(id));
         return b;
       }));
@@ -650,10 +690,10 @@ function play(api) {
       s.wave++; s.state = 'fight';
       s.queue = waveList(s.wave); s.spawnT = 0;
       bar.set('wave', String(s.wave), 'bump');
-      showBanner(`Wave ${s.wave}`, s.wave === 1 ? 'Here they come.' : `${s.queue.length} enemies`);
+      showBanner(L(`Wave ${s.wave}`, `Волна ${s.wave}`), s.wave === 1 ? L('Here they come.', 'Начинается.') : `${s.queue.length} ${plural(s.queue.length, ENEMIES)}`);
       sfx.tone(196, 0.3, 'sawtooth', 0.05); sfx.tone(294, 0.4, 'sawtooth', 0.05, 0, 0.18);
       shakeCam(0.35);
-      api.say(`Wave ${s.wave}.`);
+      api.say(L(`Wave ${s.wave}.`, `Волна ${s.wave}.`));
     }
     function reward() {
       const hh = heroes[0];
@@ -664,7 +704,7 @@ function play(api) {
         pk?.spawn('ammo', toV3(drops[1], new THREE.Vector3()));
         if (s.wave % 3 === 0) pk?.spawn('shield', toV3(drops[2], new THREE.Vector3()));
       } catch { /* ignore */ }
-      toast(api.toasts, `Wave ${s.wave} cleared! +1 ♥, a new weapon and ammo on the plate.`, 'good', 2600);
+      toast(api.toasts, L(`Wave ${s.wave} cleared! +1 ♥, a new weapon and ammo on the plate.`, `Волна ${s.wave} отбита! +1 ♥, новое оружие и патроны на плите.`), 'good', 2600);
       sfx.power();
     }
     const arenaApi = {
@@ -697,20 +737,22 @@ function play(api) {
         const score = arenaApi.score();
         const hh = heroes[0];
         try { W.clearShots?.(); } catch { /* ignore */ }
-        showBanner('Run over', `${hh.S.name} held out until wave ${s.wave}`);
+        showBanner(L('Run over', 'Забег окончен'), L(`${nm(hh)} held out until wave ${s.wave}`, `${nm(hh)} ${gx(hh, 'продержался', 'продержалась')} до волны ${s.wave}`));
         api.finish({
           endlessDone: true, score, delay: 2200,
-          title: `Wave ${s.wave}`,
-          say: `${hh.S.name} held out until wave ${s.wave} with ${s.frags} frags. Your best score stays in this browser.`,
-          stats: [['Wave', String(s.wave)], ['Frags', String(s.frags)], ['Fighter', hh.S.name], ['Time', fmtTime(st.time)], ['Coins', String(coinState.got)]],
+          title: L(`Wave ${s.wave}`, `Волна ${s.wave}`),
+          say: L(`${nm(hh)} held out until wave ${s.wave} with ${s.frags} ${plural(s.frags, FRAGS)}. Your best score stays in this browser.`,
+            `${nm(hh)} ${gx(hh, 'продержался', 'продержалась')} до волны ${s.wave}: ${s.frags} ${plural(s.frags, FRAGS)}. Лучший результат сохранится в этом браузере.`),
+          stats: [[L('Wave', 'Волна'), String(s.wave)], [L('Frags', 'Фраги'), String(s.frags)], [L('Fighter', 'Боец'), nm(hh)], [L('Time', 'Время'), fmtTime(st.time)], [L('Coins', 'Монеты'), String(coinState.got)]],
         });
       },
     };
     return arenaApi;
   })() : null;
   // the last shot's direction: blood and debris fly the way the shot went
-  const shot = { dir: new THREE.Vector3(0, 0, 1), t: -9 };
-  const hitBits = (h, end) => { if (debris && h && h.kind === 'enemy' && h.ref && (h.effect === 'stun' || h.effect === 'damage')) debris.hit(end, h.ref.type, h.ref.variant, shot.dir); };
+  // (wk: the gun, or 'zap'; at: where the last explosion went off)
+  const shot = { dir: new THREE.Vector3(0, 0, 1), t: -9, wk: '', at: null };
+  const hitBits = (h, end) => { if (debris && h && h.kind === 'enemy' && h.ref && (h.effect === 'stun' || h.effect === 'damage')) debris.hit(end, h.ref.type, h.ref.variant, shot.dir, shot.wk); };
   // the target reticle: a ring over whatever the next shot would hit (Vera, or anyone with a blaster)
   const reticle = (() => {
     const cv = document.createElement('canvas'); cv.width = cv.height = 128;
@@ -859,23 +901,23 @@ function play(api) {
 
   // ---------- DOM: HUD over the 3D view ----------
   const timeEl = h('span', null, '0:00');
-  const parEl = h('span', { class: 'nr-par' }, `par ${fmtTime(par)}`);
+  const parEl = h('span', { class: 'nr-par' }, lbl({ en: `par ${fmtTime(par)}`, ru: `норма ${fmtTime(par)}` }));
   const bar = hud(view, def.arena ? [
-    ['wave', 'Wave', '—'],
-    ['frags', 'Frags', '0'],
+    ['wave', lbl({ en: 'Wave', ru: 'Волна' }), '—'],
+    ['frags', lbl({ en: 'Frags', ru: 'Фраги' }), '0'],
   ] : [
-    ['lv', 'Level', String(api.index + 1)],
-    ['shards', 'Shards', `0/${W.shardsTotal || 0}`],
-    ...(pk && pk.total ? [['coins', 'Coins', `0/${pk.total}`]] : []),
-    ['time', 'Time', h('span', { class: 'nr-time' }, timeEl, parEl)],
+    ['lv', lbl({ en: 'Level', ru: 'Уровень' }), String(api.index + 1)],
+    ['shards', lbl({ en: 'Shards', ru: 'Осколки' }), `0/${W.shardsTotal || 0}`],
+    ...(pk && pk.total ? [['coins', lbl({ en: 'Coins', ru: 'Монеты' }), `0/${pk.total}`]] : []),
+    ['time', lbl({ en: 'Time', ru: 'Время' }), h('span', { class: 'nr-time' }, timeEl, parEl)],
   ], () => api.quit());
   const pauseIc = h('span', { class: 'nr-pause-ic', 'aria-hidden': 'true' }, '❚❚');
-  const pauseTxt = h('span', { class: 'nr-pause-t' }, 'Pause');
-  const pauseBtn = h('button', { class: 'g-btn g-btn--ghost nr-pausebtn', type: 'button', 'aria-label': 'Pause', title: 'Pause (P)' }, pauseIc, pauseTxt, h('span', { class: 'g-key' }, 'P'));
+  const pauseTxt = h('span', { class: 'nr-pause-t' }, L('Pause', 'Пауза'));
+  const pauseBtn = h('button', { class: 'g-btn g-btn--ghost nr-pausebtn', type: 'button', 'aria-label': L('Pause', 'Пауза'), title: L('Pause (P)', 'Пауза (P)') }, pauseIc, pauseTxt, h('span', { class: 'g-key' }, 'P'));
   pauseBtn.addEventListener('click', () => { togglePause(); if (!paused) api.stage.focus({ preventScroll: true }); });
-  const qBtn = h('button', { class: 'g-btn g-btn--ghost nr-qbtn', type: 'button', title: 'Graphics quality' });
+  const qBtn = h('button', { class: 'g-btn g-btn--ghost nr-qbtn', type: 'button', title: L('Graphics quality', 'Качество графики') });
   qBtn.addEventListener('click', () => { cycleQuality(); api.stage.focus({ preventScroll: true }); });
-  const coopBtn = h('button', { class: 'g-btn g-btn--ghost nr-coopbtn', type: 'button', title: 'Two players on one screen (C)', 'aria-pressed': 'false' }, '2P ', h('span', { class: 'g-key' }, 'C'));
+  const coopBtn = h('button', { class: 'g-btn g-btn--ghost nr-coopbtn', type: 'button', title: L('Two players on one screen (C)', 'Два игрока на одном экране (C)'), 'aria-pressed': 'false' }, '2P ', h('span', { class: 'g-key' }, 'C'));
   coopBtn.addEventListener('click', () => { setCoop(!coop); api.stage.focus({ preventScroll: true }); });
   if (heroes.length < 2) coopBtn.hidden = true;
   bar.el.querySelector('.hud-quit')?.prepend(pauseBtn, qBtn, coopBtn);
@@ -884,77 +926,92 @@ function play(api) {
   const cards = heroes.map((hh, i) => {
     const hearts = h('span', { class: 'nr-hearts', 'aria-hidden': 'true' });
     for (let k = 0; k < hh.S.hearts; k++) hearts.append(h('i', { class: 'nr-heart' }, '♥'));
-    const el = h('button', { class: `nr-card nr-card--${hh.id}`, type: 'button', title: `${hh.S.name} (${i + 1})` },
+    const el = h('button', { class: `nr-card nr-card--${hh.id}`, type: 'button', title: `${nm(hh)} (${i + 1})` },
       faceCanvas(hh.id, 44),
-      h('span', { class: 'nr-card-t' }, h('span', { class: 'nr-card-n' }, hh.S.name), hearts),
+      h('span', { class: 'nr-card-t' }, h('span', { class: 'nr-card-n' }, lbl(hh.S.name)), hearts),
       h('span', { class: 'g-key nr-card-k' }, String(i + 1)));
     el.addEventListener('click', () => { select(i); api.stage.focus({ preventScroll: true }); });
     el.addEventListener('contextmenu', (e) => e.preventDefault());
     return { el, hearts };
   });
-  const teamEl = h('div', { class: 'nr-team' + (heroes.length === 1 ? ' nr-team--solo' : ''), role: 'group', 'aria-label': 'Heroes' }, cards.map((c) => c.el));
+  const teamEl = h('div', { class: 'nr-team' + (heroes.length === 1 ? ' nr-team--solo' : ''), role: 'group', 'aria-label': L('Heroes', 'Герои') }, cards.map((c) => c.el));
   const hintEl = h('div', { class: 'nr-hint', 'aria-hidden': 'true' });
   const meter = h('i', { class: 'nr-meter-fill' });
   const meterEl = h('span', { class: 'nr-meter' }, meter);
   const portalN = h('b', null, '0');
-  const portalEl = h('div', { class: 'nr-portal', 'aria-hidden': 'true' }, h('span', { class: 'nr-portal-ic' }, '◎'), ' portal ', portalN, `/${heroes.length}`);
+  const portalEl = h('div', { class: 'nr-portal', 'aria-hidden': 'true' }, h('span', { class: 'nr-portal-ic' }, '◎'), ' ', lbl({ en: 'portal', ru: 'портал' }), ' ', portalN, `/${heroes.length}`);
   const banner = h('div', { class: 'nr-banner', 'aria-hidden': 'true' },
-    h('p', { class: 'g-kicker' }, lvLabel),
-    h('h3', null, lv.title || lv.name),
-    lv.blurb ? h('p', { class: 'nr-banner-sub' }, lv.blurb) : null,
-    h('p', { class: 'nr-skip' }, touchFirst() ? 'tap to skip' : 'press any key to skip'));
+    h('p', { class: 'g-kicker' }, lvLabel()),
+    h('h3', null, tr(lv.title || lv.name)),
+    lv.blurb ? h('p', { class: 'nr-banner-sub' }, tr(lv.blurb)) : null,
+    h('p', { class: 'nr-skip' }, touchFirst() ? L('tap to skip', 'коснись, чтобы пропустить') : L('press any key to skip', 'нажми любую клавишу, чтобы пропустить')));
   const flash = h('div', { class: 'nr-flash', 'aria-hidden': 'true' });
   const cine = h('div', { class: 'nr-cine', 'aria-hidden': 'true' });
 
   // pause overlay with every control
-  const resumeBtn = h('button', { class: 'g-btn g-btn--primary', type: 'button' }, '▶ Resume ', h('span', { class: 'g-key' }, 'P'));
+  const resumeBtn = h('button', { class: 'g-btn g-btn--primary', type: 'button' });
   resumeBtn.addEventListener('click', () => togglePause(false));
   const qBtn2 = h('button', { class: 'g-btn nr-qbtn2', type: 'button' });
   qBtn2.addEventListener('click', () => cycleQuality());
   const ctrl = (k, v) => h('div', { class: 'nr-ctl' }, h('dt', null, k), h('dd', null, v));
   const keyRow = (...ks) => ks.map((k) => (typeof k === 'string' && k.length <= 6 && !k.includes(' ') ? h('span', { class: 'g-key' }, k) : k));
-  const pauseEl = h('div', { class: 'nr-pause', role: 'dialog', 'aria-modal': 'false', 'aria-label': 'Paused' },
-    h('div', { class: 'nr-pause-card' },
-      h('p', { class: 'g-kicker' }, 'Paused'),
-      h('h3', null, lv.name),
+  const fxUi = fxSettingsButtons(debris, { onClick: () => sfx.click() });   // blood on/off, effects quality
+  const pauseEl = h('div', { class: 'nr-pause', role: 'dialog', 'aria-modal': 'false' });
+  function paintPause() {
+    resumeBtn.textContent = '';
+    resumeBtn.append(L('▶ Resume ', '▶ Продолжить '), h('span', { class: 'g-key' }, 'P'));
+    pauseEl.setAttribute('aria-label', L('Paused', 'Пауза'));
+    pauseEl.textContent = '';
+    pauseEl.append(h('div', { class: 'nr-pause-card' },
+      h('p', { class: 'g-kicker' }, L('Paused', 'Пауза')),
+      h('h3', null, tr(lv.name)),
       h('div', { class: 'nr-pause-cols' },
         h('dl', { class: 'nr-ctls nr-ctls--keys' },
-          h('p', { class: 'nr-ctls-h' }, 'Keyboard + mouse'),
-          ctrl(keyRow('WASD', ' / ', '←↑↓→'), 'move'),
-          ctrl(keyRow('Space'), 'jump · hold: higher, Vera glides'),
-          ctrl(keyRow('E'), 'ability: zap · pound · sniff'),
-          ctrl(keyRow('Shift'), 'Pix dashes'),
-          ctrl(keyRow('Q'), 'next gun (Shift+Q: previous)'),
-          ctrl(keyRow('Tab', ' ', '1', '2', '3'), 'switch hero'),
-          ctrl(keyRow('Z', ' ', 'X'), 'turn camera · drag · wheel zooms'),
-          ctrl(keyRow('P', ' ', 'F', ' ', 'M', ' ', 'Esc'), 'pause · full screen · sound · levels')),
+          h('p', { class: 'nr-ctls-h' }, L('Keyboard + mouse', 'Клавиатура и мышь')),
+          ctrl(keyRow('WASD', ' / ', '←↑↓→'), L('move', 'ходьба')),
+          ctrl(keyRow(L('Space', 'Пробел')), L('jump · hold: higher, Vera glides', 'прыжок · держи: выше, Вера планирует')),
+          ctrl(keyRow('E'), L('ability: zap · pound · sniff', 'умение: разряд · удар · нюх')),
+          ctrl(keyRow('Shift'), L('Pix dashes', 'рывок Пикс')),
+          ctrl(keyRow('V', ' ', 'G', ' ', 'Shift'), L('Vera (new hero): kick · hold to guard · roll, slide at a run', 'Вера (новая): удар ногой · держи — блок · на бегу — кувырок, подкат')),
+          ctrl(keyRow('Q'), L('next gun (Shift+Q: previous)', 'след. оружие (Shift+Q: пред.)')),
+          ctrl(keyRow('Tab', ' ', '1', '2', '3'), L('switch hero', 'смена героя')),
+          ctrl(keyRow('Z', ' ', 'X'), L('turn camera · drag · wheel zooms', 'поворот камеры · тяни · колесо — зум')),
+          ctrl(keyRow('P', ' ', 'F', ' ', 'M', ' ', 'Esc'), L('pause · full screen · sound · levels', 'пауза · весь экран · звук · уровни'))),
         h('dl', { class: 'nr-ctls nr-ctls--touch' },
-          h('p', { class: 'nr-ctls-h' }, 'Touch'),
-          ctrl('left thumb', 'move'), ctrl('JUMP', 'hold for higher jumps / glide'), ctrl('ACTION', 'zap · dash · pound · fire'), ctrl('GUN', 'next gun'),
-          ctrl('SWITCH / portrait', 'change hero'), ctrl('drag · pinch', 'camera · zoom')),
+          h('p', { class: 'nr-ctls-h' }, L('Touch', 'Сенсор')),
+          ctrl(L('left thumb', 'левый палец'), L('move', 'ходьба')), ctrl(L('JUMP', 'ПРЫЖОК'), L('hold for higher jumps / glide', 'держи — выше / планирование')),
+          ctrl(L('ACTION', 'УМЕНИЕ'), L('zap · dash · pound · fire', 'разряд · рывок · удар · огонь')), ctrl(L('GUN', 'ОРУЖИЕ'), L('next gun', 'след. оружие')),
+          ctrl(L('SWITCH / portrait', 'СМЕНА / портрет'), L('change hero', 'сменить героя')), ctrl(L('drag · pinch', 'тяни · щипок'), L('camera · zoom', 'камера · зум'))),
         h('dl', { class: 'nr-ctls nr-ctls--pad' },
-          h('p', { class: 'nr-ctls-h' }, 'Gamepad'),
-          ctrl('sticks', 'move · camera'), ctrl('A · X · B', 'jump · ability · dash'), ctrl('Y', 'next gun'), ctrl('LB · RB', 'switch hero'), ctrl('R3', 'camera behind'), ctrl('Start', 'pause'))),
-      h('div', { class: 'g-actions nr-pause-actions' }, resumeBtn, qBtn2,
-        h('button', { class: 'g-btn g-btn--ghost', type: 'button', onclick: () => api.quit() }, 'All levels'))));
+          h('p', { class: 'nr-ctls-h' }, L('Gamepad', 'Геймпад')),
+          ctrl(L('sticks', 'стики'), L('move · camera', 'ходьба · камера')), ctrl('A · X · B', L('jump · ability · dash', 'прыжок · умение · рывок')), ctrl('Y', L('next gun', 'след. оружие')),
+          ctrl('LB · RB', L('switch hero', 'смена героя')), ctrl('R3', L('camera behind', 'камера сзади')), ctrl('Start', L('pause', 'пауза')))),
+      h('div', { class: 'g-actions nr-pause-actions' }, resumeBtn, qBtn2, ...fxUi.els, langSwitch(),
+        h('button', { class: 'g-btn g-btn--ghost', type: 'button', onclick: () => api.quit() }, L('All levels', 'Все уровни')))));
+  }
+  paintPause();
   pauseEl.hidden = true;
 
   // touch controls: a floating thumb stick on the left, JUMP / ACTION / SWITCH on the right
   const knob = h('div', { class: 'nr-knob' });
   const base = h('div', { class: 'nr-base' }, knob);
-  const stickZone = h('div', { class: 'nr-stick', 'aria-hidden': 'true' }, base, h('span', { class: 'nr-stick-hint' }, 'move'));
-  const jumpBtn = h('button', { class: 'nr-tb nr-tb--jump', type: 'button', 'aria-label': 'Jump' }, h('span', { class: 'nr-tb-ic' }, '▲'), h('span', { class: 'nr-tb-t' }, 'JUMP'));
+  const stickZone = h('div', { class: 'nr-stick', 'aria-hidden': 'true' }, base, h('span', { class: 'nr-stick-hint' }, lbl({ en: 'move', ru: 'ходьба' })));
+  const jumpBtn = h('button', { class: 'nr-tb nr-tb--jump', type: 'button', 'aria-label': L('Jump', 'Прыжок') }, h('span', { class: 'nr-tb-ic' }, '▲'), h('span', { class: 'nr-tb-t' }, lbl({ en: 'JUMP', ru: 'ПРЫЖОК' })));
   const actIc = h('span', { class: 'nr-tb-ic' }, '⚡');
-  const actTxt = h('span', { class: 'nr-tb-t' }, 'ZAP');
-  const actBtn = h('button', { class: 'nr-tb nr-tb--act', type: 'button', 'aria-label': 'Ability' }, actIc, actTxt);
-  const swBtn = h('button', { class: 'nr-tb nr-tb--switch', type: 'button', 'aria-label': 'Switch hero' }, h('span', { class: 'nr-tb-ic' }, '⇄'), h('span', { class: 'nr-tb-t' }, 'SWITCH'));
-  const gunBtn = h('button', { class: 'nr-tb nr-tb--gun', type: 'button', 'aria-label': 'Next gun' }, h('span', { class: 'nr-tb-ic' }, '⟳'), h('span', { class: 'nr-tb-t' }, 'GUN'));
+  const actTxt = h('span', { class: 'nr-tb-t' }, L('ZAP', 'РАЗРЯД'));
+  const actBtn = h('button', { class: 'nr-tb nr-tb--act', type: 'button', 'aria-label': L('Ability', 'Умение') }, actIc, actTxt);
+  const swBtn = h('button', { class: 'nr-tb nr-tb--switch', type: 'button', 'aria-label': L('Switch hero', 'Сменить героя') }, h('span', { class: 'nr-tb-ic' }, '⇄'), h('span', { class: 'nr-tb-t' }, lbl({ en: 'SWITCH', ru: 'СМЕНА' })));
+  const gunBtn = h('button', { class: 'nr-tb nr-tb--gun', type: 'button', 'aria-label': L('Next gun', 'Следующее оружие') }, h('span', { class: 'nr-tb-ic' }, '⟳'), h('span', { class: 'nr-tb-t' }, lbl({ en: 'GUN', ru: 'ОРУЖИЕ' })));
   const touchEl = h('div', { class: 'nr-touch' + (heroes.length === 1 ? ' nr-touch--solo' : '') }, stickZone, h('div', { class: 'nr-btns' }, swBtn, gunBtn, actBtn, jumpBtn));
-  const tips = h('p', { class: 'nr-tips' },
-    h('span', { class: 'g-key' }, 'WASD'), ' move · ', h('span', { class: 'g-key' }, 'Space'), ' jump · ',
-    h('span', { class: 'g-key' }, 'E'), ' ability · ', h('span', { class: 'g-key' }, 'Shift'), ' dash · ',
-    h('span', { class: 'g-key' }, 'Tab'), ' switch · drag or ', h('span', { class: 'g-key' }, 'Z'), h('span', { class: 'g-key' }, 'X'), ' camera · ',
-    h('span', { class: 'g-key' }, 'P'), ' pause · ', h('span', { class: 'g-key' }, 'F'), ' full screen');
+  const tips = h('p', { class: 'nr-tips' });
+  function paintTips() {
+    tips.textContent = '';
+    tips.append(h('span', { class: 'g-key' }, 'WASD'), L(' move · ', ' ходьба · '), h('span', { class: 'g-key' }, L('Space', 'Пробел')), L(' jump · ', ' прыжок · '),
+      h('span', { class: 'g-key' }, 'E'), L(' ability · ', ' умение · '), h('span', { class: 'g-key' }, 'Shift'), L(' dash · ', ' рывок · '),
+      h('span', { class: 'g-key' }, 'Tab'), L(' switch · drag or ', ' смена · тяни или '), h('span', { class: 'g-key' }, 'Z'), h('span', { class: 'g-key' }, 'X'), L(' camera · ', ' камера · '),
+      h('span', { class: 'g-key' }, 'P'), L(' pause · ', ' пауза · '), h('span', { class: 'g-key' }, 'F'), L(' full screen', ' весь экран'));
+  }
+  paintTips();
   // story: one line of dialogue at a time, with a portrait (click or tap it to move on)
   const talkFace = h('span', { class: 'nr-talk-face' });
   const talkName = h('b', { class: 'nr-talk-n' });
@@ -970,7 +1027,7 @@ function play(api) {
   // wind gauge: an arrow turned to where the wind blows (relative to the camera) and its speed
   const windArrow = h('b', { class: 'nr-wind-a' }, '➤');
   const windTxt = h('span', null, '');
-  const windEl = h('div', { class: 'nr-wind', 'aria-hidden': 'true', title: 'Wind' }, windArrow, windTxt);
+  const windEl = h('div', { class: 'nr-wind', 'aria-hidden': 'true', title: L('Wind', 'Ветер') }, windArrow, windTxt);
   const waveEl = h('div', { class: 'nr-wave', 'aria-hidden': 'true' });
   view.append(cine, flash, teamEl, hintEl, portalEl, powersEl, windEl, banner, touchEl, pauseEl, talkEl, bossEl, waveEl);
   if (arena) { arena.el.hidden = true; view.append(arena.el); }
@@ -978,7 +1035,7 @@ function play(api) {
 
   // ---------- input ----------
   const keys = new Set();
-  const press = { jump: false, action: false, dash: false };
+  const press = { jump: false, action: false, dash: false, kick: false };
   // ---------- two players on one screen ----------
   // P1: WASD · Space · E · Left Shift · Tab (+ the first gamepad when there are two).
   // P2: arrows · Enter · Right Shift · / · . — or a gamepad (the only one, or the second).
@@ -999,12 +1056,12 @@ function play(api) {
   const gpPrev = [];
   const virt = { on: false, x: 0, y: 0, world: false, jump: false, until: 0 };
   let touchUI = touchFirst();
-  const inp = { wx: 0, wz: 0, mag: 0, jumpHeld: false, jumpPressed: false, actionPressed: false, dashPressed: false, camYaw: 0, camPitch: 0 };
+  const inp = { wx: 0, wz: 0, mag: 0, jumpHeld: false, jumpPressed: false, actionPressed: false, dashPressed: false, kickPressed: false, guardHeld: false, camYaw: 0, camPitch: 0 };
 
   const playing = () => mode === 'play' && !paused && !over;
   function clearInput() {
     keys.clear(); jumpTouch = false; restStick(); touches.clear(); pinch = 0; mouse = null;
-    press.jump = press.action = press.dash = false;
+    press.jump = press.action = press.dash = press.kick = false;
     press2.jump = press2.action = press2.dash = false;
     jumpBtn.classList.remove('on'); actBtn.classList.remove('on'); actTouch = false;
   }
@@ -1039,6 +1096,7 @@ function play(api) {
     if (e.code === 'KeyQ') { switchGun(heroes[active], e.shiftKey ? -1 : 1); paintHint(); return; }
     if (e.code === 'Space') press.jump = true;
     else if (e.code === 'KeyE') press.action = true;
+    else if (e.code === 'KeyV') press.kick = true;
     else if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') press.dash = true;
     else if (e.code === 'Tab') cycle(e.shiftKey ? -1 : 1);
     else if (/^(Digit|Numpad)[123]$/.test(e.code)) { if (arena && arena.canPick()) arena.pick(['vera', 'pix', 'brick'][Number(e.code.slice(-1)) - 1]); else select(Number(e.code.slice(-1)) - 1); }
@@ -1293,6 +1351,8 @@ function play(api) {
     inp.actionPressed = press.action;
     inp.actionHeld = keys.has('KeyE') || actTouch || pad.act;
     inp.dashPressed = press.dash;
+    inp.kickPressed = press.kick;
+    inp.guardHeld = keys.has('KeyG');
     inp.camYaw = ((keys.has('KeyZ') ? 1 : 0) - (keys.has('KeyX') ? 1 : 0)) * CAM.keyYaw - pad.cx * CAM.padYaw;
     inp.camPitch = pad.cy * CAM.padPitch;
     return inp;
@@ -1442,8 +1502,9 @@ function play(api) {
     camera.position.copy(cam.disp).addScaledVector(camDir, cam.cur);
     cam.lookAt.copy(cam.disp);
     if (cam.dip || cam.dipV) {
-      cam.dipV += (-150 * cam.dip - 15 * cam.dipV) * dt;
-      cam.dip += cam.dipV * dt;
+      // the landing dip is a stiff spring: integrated in ≤ 1/60 s steps, or a slow frame (dt ≥ 0.08) blows it up
+      const nDip = Math.max(1, Math.ceil(dt * 60)); const hDip = dt / nDip;
+      for (let k = 0; k < nDip; k++) { cam.dipV += (-150 * cam.dip - 15 * cam.dipV) * hDip; cam.dip += cam.dipV * hDip; }
       if (Math.abs(cam.dip) < 1e-3 && Math.abs(cam.dipV) < 1e-2) { cam.dip = 0; cam.dipV = 0; }
       camera.position.y += cam.dip; cam.lookAt.y += cam.dip * 0.6;
     }
@@ -1545,11 +1606,12 @@ function play(api) {
     if (heroes.length > 1) {
       later(() => {
         if (over) return;
-        toast(api.toasts, touchUI ? `${heroes.length} heroes: tap a portrait or SWITCH to change. Everyone has to reach the portal.`
-          : `${heroes.length} heroes: Tab or 1–${heroes.length} to switch. Everyone has to reach the portal.`, 'info', 4200);
+        toast(api.toasts, touchUI ? L(`${heroes.length} heroes: tap a portrait or SWITCH to change. Everyone has to reach the portal.`, `Героев: ${heroes.length}. Коснись портрета или кнопки СМЕНА, чтобы переключиться. До портала должны дойти все.`)
+          : L(`${heroes.length} heroes: Tab or 1–${heroes.length} to switch. Everyone has to reach the portal.`, `Героев: ${heroes.length}. Tab или 1–${heroes.length} — смена героя. До портала должны дойти все.`), 'info', 4200);
       }, 700);
     }
-    api.say(`${lv.name}. ${heroes.map((x) => x.S.name).join(', ')}. Get ${heroes.length > 1 ? 'every hero' : 'Vera'} into the portal.`);
+    api.say(L(`${tr(lv.name)}. ${heroes.map(nm).join(', ')}. Get ${heroes.length > 1 ? 'every hero' : 'Vera'} into the portal.`,
+      `${tr(lv.name)}. ${heroes.map(nm).join(', ')}. Доведи до портала ${heroes.length > 1 ? 'всех героев' : 'Веру'}.`));
   }
 
   // ---------- hero actions ----------
@@ -1560,7 +1622,7 @@ function play(api) {
     // a jump from a moving platform keeps its speed
     const g = b.ground;
     if (!dbl && g && g.vel && g.vel.isVector3) { b.vel.x += g.vel.x; b.vel.z += g.vel.z; }
-    b.vel.y = v;
+    b.vel.y = live ? live.jumpBoost(b, v, dbl) : v;   // a sunk platform gives its sag back
     b.grounded = false;
     hh.jumped = true; hh.cut = true; hh.jumpBuf = 0; hh.sinceGround = COYOTE + 1;
     hh.gliding = false;
@@ -1570,6 +1632,57 @@ function play(api) {
     } else if (near(hh)) {
       sfx.tone(hh.S.heavy ? 240 : 400, 0.09, 'square', 0.03, hh.S.heavy ? 380 : 660);
       if (hh.S.heavy) fx.dust?.(b.pos.clone());
+    }
+  }
+  // ---------- Vera's moves (only with a hero model that has the clips: the motion-captured ASTRA) ----------
+  const movesOf = (hh) => !!(hh.S.moves && hh.model && hh.model.rig && hh.model.rig.acts && hh.model.rig.acts.kick);
+  const movingMove = (hh) => hh.kickT > 0 || hh.rollT > 0 || hh.slideT > 0;
+  function foeNear(hh, reach) {
+    if (typeof W.aim !== 'function') return null;
+    const b = hh.body;
+    tA.set(b.pos.x, b.pos.y + hh.S.height * 0.5, b.pos.z);
+    aimDir.set(Math.sin(hh.yawVis), 0, Math.cos(hh.yawVis));
+    let a = null;
+    try { a = W.aim(tA, aimDir, reach, 70); } catch { a = null; }
+    return a && a.kind === 'enemy' ? a : null;
+  }
+  function startKick(hh) {
+    hh.kickT = KICK_TIME; hh.kickHit = false; hh.kickCd = KICK_TIME + 0.12; hh.guard = false;
+    const f = foeNear(hh, KICK_REACH + 0.6);
+    if (f) hh.yaw = hh.yawVis = Math.atan2(f.point.x - hh.body.pos.x, f.point.z - hh.body.pos.z);
+    sfx.noise(0.12, 0.04, 3000);
+  }
+  function kickStrike(hh) {
+    const b = hh.body;
+    const from = new THREE.Vector3(b.pos.x, b.pos.y + hh.S.height * 0.45, b.pos.z);
+    const f = foeNear(hh, KICK_REACH + 0.4);
+    const dir = f ? f.point.clone().sub(from).normalize() : new THREE.Vector3(Math.sin(hh.yawVis), 0, Math.cos(hh.yawVis));
+    let hit = null;
+    try { hit = W.zap(from, dir, KICK_REACH, { dmg: 2, stun: 2 }); } catch { hit = null; }
+    if (!hit || !ZAPPABLE.has(hit.kind)) return;
+    hh.kickHit = true;
+    // blood, sparks or shards fly the way the kick went (a kill picks the direction up from `shot`)
+    shot.dir.copy(dir).setY(Math.max(dir.y, 0) + 0.25).normalize(); shot.t = clock; shot.wk = 'kick'; shot.at = null;
+    hitBits(hit, hit.point.clone());
+    fx.burst?.(hit.point.clone(), '#ffd9a8', 12, 3.2);
+    sfx.tone(140, 0.09, 'square', 0.05, 60); sfx.noise(0.1, 0.06, 1800);
+    if (hh.active) { shakeCam(0.22); buzz(35); }
+    st.kicks = (st.kicks || 0) + 1;
+  }
+  function startRoll(hh, input) {
+    const b = hh.body;
+    if (input && input.mag > 0.2) hh.moveDir.set(input.wx, 0, input.wz);
+    else hh.moveDir.set(Math.sin(hh.yawVis), 0, Math.cos(hh.yawVis));
+    hh.moveDir.normalize();
+    hh.yaw = hh.yawVis = Math.atan2(hh.moveDir.x, hh.moveDir.z);
+    hh.guard = false;
+    const sp = Math.hypot(b.vel.x, b.vel.z);
+    if (sp > hh.S.run * 0.8) {        // at a run: a slide that carries the momentum
+      hh.slideT = SLIDE_TIME; hh.slideV = Math.max(sp * 1.15, hh.S.run * 1.2); hh.slideHit = 0.05;
+      sfx.noise(0.35, 0.05, 1600); fx.dust?.(b.pos.clone());
+    } else {
+      hh.rollT = ROLL_TIME;
+      sfx.noise(0.18, 0.05, 2400);
     }
   }
   function startDash(hh, input) {
@@ -1620,11 +1733,11 @@ function play(api) {
     try { n = W.pound(b.pos.clone(), POUND_RADIUS) || 0; } catch { n = 0; }
     if (hh.active) dipCam(1);
     fx.shockwave?.(b.pos.clone().setY(b.pos.y + 0.05), '#ffb347', 3);
-    fx.dust?.(b.pos.clone());
+    if (debris) { try { debris.pound(b.pos, POUND_RADIUS, n); } catch { /* ignore */ } } else fx.dust?.(b.pos.clone());
     sfx.boom();
     if (hh.active) shakeCam(n ? 0.75 : 0.5);
     buzz(n ? [40, 30, 60] : 40);
-    if (n) { fx.burst?.(b.pos.clone().setY(b.pos.y + 0.4), '#ffd166', 30, 6); api.say('Crack!'); }
+    if (n) { fx.burst?.(b.pos.clone().setY(b.pos.y + 0.4), '#ffd166', 30, 6); api.say(L('Crack!', 'Трах!')); }
   }
   const aimDir = new THREE.Vector3();
   const aimBest = new THREE.Vector3();
@@ -1681,7 +1794,7 @@ function play(api) {
     const dir = new THREE.Vector3();
     if (found) dir.copy(aimBest).sub(zapFrom).normalize();
     else dir.set(Math.sin(yaw), 0, Math.cos(yaw));
-    shot.dir.copy(dir); shot.t = clock;
+    shot.dir.copy(dir); shot.t = clock; shot.wk = wk || 'zap'; shot.at = null;
     if (gun) {
       spendRound(hh, wk);
       // muzzle flash and a spent casing (the energy guns vent a puff instead)
@@ -1731,7 +1844,9 @@ function play(api) {
       if (gun.chain) chainArc(end, gun, col, hitFx);
       if (gun.boom) {
         let n = 0;
+        shot.at = end.clone();
         try { n = W.blast(end, gun.boom, gun.dmg); } catch { n = 0; }
+        if (debris) { try { debris.blast(end, gun.boom); } catch { /* ignore */ } }
         fx.shockwave?.(end.clone(), col, gun.boom * 0.6);
         fx.burst?.(end.clone(), col, 30, 6);
         shakeCam(0.3);
@@ -1785,17 +1900,23 @@ function play(api) {
     }
     sfx.tone(880, 0.06, 'sine', 0.03); sfx.tone(1180, 0.08, 'sine', 0.03, 0, 0.08);
     const head = b.pos.clone().setY(b.pos.y + hh.S.height + 0.3);
-    if (!best) { fx.text?.(head, '✓', '#3ddc97'); toast(api.toasts, 'Pix sniffs… no shards left here.', 'info', 2200); return; }
+    if (!best) { fx.text?.(head, '✓', '#3ddc97'); toast(api.toasts, L('Pix sniffs… no shards left here.', 'Пикс принюхивается… осколков здесь больше нет.'), 'info', 2200); return; }
     fx.sparkle?.(best.pos.clone(), '#ffd166');
     fx.text?.(best.pos.clone().setY(best.pos.y + 0.8), '✦', '#ffd166');
     fx.text?.(head, '?!', '#ffd166');
     const rel = angleDiff(Math.atan2(best.pos.x - b.pos.x, best.pos.z - b.pos.z), cam.yaw);
-    const where = Math.abs(rel) < 0.7 ? 'ahead' : Math.abs(rel) > 2.4 ? 'behind you' : rel > 0 ? 'to the left' : 'to the right';
+    const where = Math.abs(rel) < 0.7 ? L('ahead', 'впереди') : Math.abs(rel) > 2.4 ? L('behind you', 'позади') : rel > 0 ? L('to the left', 'слева') : L('to the right', 'справа');
     const dy = best.pos.y - b.pos.y;
-    const up = dy > 1.6 ? ', up high' : dy < -1.6 ? ', down below' : '';
-    toast(api.toasts, `Pix smells a shard ${Math.round(bd)} m ${where}${up}.`, 'info', 2600);
+    const up = dy > 1.6 ? L(', up high', ', наверху') : dy < -1.6 ? L(', down below', ', внизу') : '';
+    toast(api.toasts, L(`Pix smells a shard ${Math.round(bd)} m ${where}${up}.`, `Пикс чует осколок: ${Math.round(bd)} м ${where}${up}.`), 'info', 2600);
   }
   function action(hh, input, onGround) {
+    // Vera with a foe in reach and no gun: a kick instead of a zap
+    if (movesOf(hh) && onGround && !weaponOf(hh) && !movingMove(hh) && hh.kickCd <= 0 && foeNear(hh, KICK_REACH)) {
+      startKick(hh);
+      if (input) input.actionPressed = false;
+      return;
+    }
     // the blaster: everyone shoots (Brick still pounds in the air)
     if (weaponOf(hh) && !(hh.S.pound && !onGround)) zap(hh, true);
     else if (hh.S.glide) zap(hh);
@@ -1821,6 +1942,7 @@ function play(api) {
     hh.jumpBuf = Math.max(0, hh.jumpBuf - dt);
     hh.dashCd = Math.max(0, hh.dashCd - dt);
     hh.doubleT = Math.max(0, hh.doubleT - dt);
+    hh.kickCd = Math.max(0, hh.kickCd - dt);
     for (const k in hh.pw) if (hh.pw[k] > 0) hh.pw[k] = Math.max(0, hh.pw[k] - dt);
     const onGround = b.grounded && b.vel.y <= 0.01;
     if (onGround) {
@@ -1843,26 +1965,57 @@ function play(api) {
         input.jumpPressed = false;
       }
       if (input.dashPressed && S.dash && hh.dashReady && hh.dashT <= 0 && free) { startDash(hh, input); input.dashPressed = false; }
+      if (movesOf(hh) && onGround && free && !movingMove(hh)) {
+        if (input.dashPressed) { startRoll(hh, input); input.dashPressed = false; }
+        else if (input.kickPressed && hh.kickCd <= 0) { startKick(hh); input.kickPressed = false; }
+      }
       if (input.actionPressed && hh.hurtT <= 0) action(hh, input, onGround);
       else if (input.actionHeld && hh.hurtT <= 0 && weaponOf(hh) && hh.zapCd <= 0 && !(hh.S.pound && !onGround)) zap(hh, true);   // autofire
     }
     // ---- glide: hold jump while falling ----
     hh.gliding = !!(S.glide && input && input.jumpHeld && !b.grounded && b.vel.y < 0 && hh.glideFuel > 0 && free && hh.dashT <= 0);
     if (hh.gliding) hh.glideFuel = Math.max(0, hh.glideFuel - dt);
+    // ---- Vera's moves: guard while held, the kick's strike window, a roll or slide ends off a ledge ----
+    hh.guard = !!(input && input.guardHeld && movesOf(hh) && onGround && free && !movingMove(hh) && !hh.gliding);
+    if (hh.kickT > 0) {
+      const e0 = KICK_TIME - hh.kickT;
+      hh.kickT = Math.max(0, hh.kickT - dt);
+      const e1 = KICK_TIME - hh.kickT;
+      if (!hh.kickHit && e1 >= KICK_HIT[0] && e0 <= KICK_HIT[1]) kickStrike(hh);
+    }
+    if ((hh.rollT > 0 || hh.slideT > 0) && !b.grounded && hh.sinceGround > 0.12) { hh.rollT = 0; hh.slideT = 0; }
     // ---- horizontal ----
     const dashing = hh.dashT > 0;
     if (dashing) {
       const k = Math.min(1, hh.dashT / Math.max(1e-6, dt));   // the last step covers only what is left: 4 m exactly
-      b.vel.x = hh.dashDir.x * DASH_SPEED * k; b.vel.z = hh.dashDir.z * DASH_SPEED * k;
+      b.vel.x = hh.dashDir.x * DASH_SPEED * (S.dashK || 1) * k; b.vel.z = hh.dashDir.z * DASH_SPEED * (S.dashK || 1) * k;
       hh.dashT -= dt;
+    } else if (hh.rollT > 0) {
+      const v = ROLL_SPEED * (0.45 + 0.55 * hh.rollT / ROLL_TIME);
+      b.vel.x = hh.moveDir.x * v; b.vel.z = hh.moveDir.z * v;
+      hh.rollT = Math.max(0, hh.rollT - dt);
+    } else if (hh.slideT > 0) {
+      const icy = def.slippery && onGround && b.ground && b.ground.src && b.ground.src.m === 'ice';
+      hh.slideV = Math.max(0, hh.slideV - SLIDE_FRICTION * (icy ? 0.125 : 1) * dt);
+      b.vel.x = hh.moveDir.x * hh.slideV; b.vel.z = hh.moveDir.z * hh.slideV;
+      hh.slideT = Math.max(0, hh.slideT - dt);
+      if (hh.slideV < 2.2) hh.slideT = 0;
+      // a slide tackle: whatever stands in the way gets swept (a low strike every tenth of a second)
+      hh.slideHit -= dt;
+      if (hh.slideHit <= 0 && typeof W.zap === 'function') {
+        hh.slideHit = 0.1;
+        let hit = null;
+        try { hit = W.zap(new THREE.Vector3(b.pos.x, b.pos.y + 0.35, b.pos.z), hh.moveDir.clone(), 1.1, { dmg: 1, stun: 2.5 }); } catch { hit = null; }
+        if (hit && hit.kind === 'enemy') { hh.slideHit = 0.45; shot.dir.copy(hh.moveDir).setY(0.35).normalize(); shot.t = clock; shot.wk = 'slide'; shot.at = null; hitBits(hit, hit.point.clone()); fx.burst?.(hit.point.clone(), '#ffd9a8', 10, 2.6); sfx.tone(160, 0.08, 'square', 0.045, 70); if (hh.active) shakeCam(0.15); }
+      }
     } else if (hh.pound && hh.pound !== 'hop') {
       b.vel.x *= Math.exp(-dt * 20); b.vel.z *= Math.exp(-dt * 20);
     } else {
-      const ctrl = !input ? 0 : hh.hurtT > 0 ? 0.25 : 1;
+      const ctrl = !input ? 0 : hh.hurtT > 0 ? 0.25 : hh.kickT > 0 ? 0.15 : 1;
       const mag = input ? input.mag * ctrl : 0;
       // ice: on levels marked slippery, 'ice' floors keep your momentum (slow to start, slow to stop)
       const icy = def.slippery && onGround && b.ground && b.ground.src && b.ground.src.m === 'ice';
-      const run = S.run * (hh.pw.speed > 0 ? 1.45 : 1) * (icy ? 1.12 : 1);
+      const run = S.run * (hh.pw.speed > 0 ? 1.45 : 1) * (icy ? 1.12 : 1) * (hh.guard ? GUARD_SPEED : 1);
       const tx = input ? input.wx * run * mag : 0;
       const tz = input ? input.wz * run * mag : 0;
       let a;
@@ -1871,7 +2024,7 @@ function play(api) {
         if (onGround && b.vel.x * tx + b.vel.z * tz < 0) a *= 1.7;   // reversing: extra grip
       } else a = onGround ? S.decel * (hh.hurtT > 0 ? 0.3 : 1) : AIR_DRAG;
       if (hh.gliding) a *= 0.8;
-      if (icy) a *= 0.2;
+      if (icy) a *= S.iceGrip || 0.2;
       const dvx = tx - b.vel.x;
       const dvz = tz - b.vel.z;
       const dl = Math.hypot(dvx, dvz);
@@ -1918,6 +2071,7 @@ function play(api) {
     const n = b.wall;
     if (n && typeof n.x === 'number') {
       if (hh.dashT > 0 && hh.dashDir.x * n.x + hh.dashDir.z * n.z < -0.6) endDash(hh, true);
+      if ((hh.rollT > 0 || hh.slideT > 0) && hh.moveDir.x * n.x + hh.moveDir.z * n.z < -0.6) { hh.rollT = 0; hh.slideT = 0; }
       const vn = b.vel.x * n.x + b.vel.z * n.z;
       if (vn < 0) { b.vel.x -= n.x * vn; b.vel.z -= n.z * vn; }
     }
@@ -1939,10 +2093,11 @@ function play(api) {
   function land(hh, vy) {
     const b = hh.body;
     if (hh.pound === 'slam' || hh.pound === 'windup') { poundImpact(hh); return; }
+    if (debris) { try { debris.land(b.pos, -vy, hh.id); } catch { /* ignore */ } }   // dust, snow, puddle water, a splash
     const impact = clamp(-vy / 22, 0, 1);
     if (impact < 0.12) return;
     if (hh.active && impact > 0.3) dipCam(impact * (hh.S.heavy ? 1 : 0.6));
-    if (impact > 0.32) fx.dust?.(b.pos.clone());
+    if (impact > 0.32 && !debris) fx.dust?.(b.pos.clone());
     if (near(hh)) { sfx.noise(0.07, 0.03 + impact * 0.06, hh.S.heavy ? 450 : 900); sfx.tone(hh.S.heavy ? 80 : 130, 0.07, 'sine', 0.03 + impact * 0.04); }
     if (hh.S.heavy && impact > 0.45 && hh.active) shakeCam(0.18 * impact);
   }
@@ -1953,6 +2108,21 @@ function play(api) {
     if (i < 0 || over) return;
     const hh = heroes[i];
     if (hh.inv > 0 || !hh.alive) return;
+    if (hh.rollT > ROLL_TIME - ROLL_SAFE) return;      // rolled under it
+    if (hh.guard && ev.from) {
+      // blocked: a hit from in front of a guarding Vera only pushes her back
+      const from = toV3(ev.from, tA);
+      const dx = from.x - hh.body.pos.x; const dz = from.z - hh.body.pos.z; const l = Math.hypot(dx, dz) || 1;
+      if ((dx * Math.sin(hh.yawVis) + dz * Math.cos(hh.yawVis)) / l > 0.25) {
+        hh.inv = 0.35;
+        hh.body.vel.x -= (dx / l) * 2.6; hh.body.vel.z -= (dz / l) * 2.6;
+        fx.burst?.(hh.body.pos.clone().setY(hh.body.pos.y + hh.S.height * 0.7), '#9fd8ff', 16, 3);
+        sfx.tone(760, 0.07, 'triangle', 0.05, 0, 0.02);
+        if (hh.active) { shakeCam(0.2); buzz(25); }
+        st.blocks = (st.blocks || 0) + 1;
+        return;
+      }
+    }
     if (pwLeft(hh, 'shield') > 0) {
       hh.inv = 0.5;
       fx.burst?.(hh.body.pos.clone().setY(hh.body.pos.y + hh.S.height * 0.6), POWER.shield.color, 14, 3);
@@ -1961,7 +2131,7 @@ function play(api) {
     }
     const dmg = Math.max(1, Math.round(ev.dmg || 1));
     hh.hearts = Math.max(0, hh.hearts - dmg);
-    if (mission && mission.kind === 'nohit') failMission(`${hh.S.name} was hit`);
+    if (mission && mission.kind === 'nohit') failMission(L(`${nm(hh)} was hit`, `${nm(hh)} ${gx(hh, 'получил', 'получила')} урон`));
     hh.inv = IFRAMES; hh.hurtT = 0.38;
     st.hits++;
     const b = hh.body;
@@ -1981,8 +2151,8 @@ function play(api) {
     if (hh.active) { shakeCam(0.55); hitFlash(); buzz(70); }
     paintHearts(i, true);
     if (hh.hearts <= 0) { later(() => teamWipe(hh), 380); return; }
-    if (!hh.active && !(coop && heroes[active2] === hh)) toast(api.toasts, `${hh.S.name} is under attack!`, 'bad', 2000);
-    api.say(`${hh.S.name} was hit. ${hh.hearts} ${hh.hearts === 1 ? 'heart' : 'hearts'} left.`);
+    if (!hh.active && !(coop && heroes[active2] === hh)) toast(api.toasts, L(`${nm(hh)} is under attack!`, `${nm(hh)} под атакой!`), 'bad', 2000);
+    api.say(L(`${nm(hh)} was hit. ${hh.hearts} ${hh.hearts === 1 ? 'heart' : 'hearts'} left.`, `${nm(hh)} ${gx(hh, 'ранен', 'ранена')}. Осталось сердец: ${hh.hearts}.`));
   }
   // A hero that is out plays its 'dead' animation for a moment, then pops back in at the checkpoint.
   function kill(hh, delay, then) {
@@ -1999,15 +2169,15 @@ function play(api) {
     hh.hearts = Math.max(0, hh.hearts - 1);
     st.respawns++;
     ms.falls++;
-    if (mission && (mission.kind === 'nofall' || mission.kind === 'nohit')) failMission(`${hh.S.name} fell`);
+    if (mission && (mission.kind === 'nofall' || mission.kind === 'nohit')) failMission(L(`${nm(hh)} fell`, `${nm(hh)} ${gx(hh, 'упал', 'упала')}`));
     sfx.tone(520, 0.45, 'sine', 0.05, 90);
     paintHearts(i, true);
     if (hh.hearts <= 0) { teamWipe(hh); return; }
     const killY = Number.isFinite(W.killY) ? W.killY : Number(def.killY) || -15;
     kill(hh, hh.body.pos.y < killY + 1.5 ? 0.3 : 0.85, () => { respawn(hh, i); if (hh.active) startSwoop(); });
     if (hh.active) hitFlash();
-    toast(api.toasts, `${hh.S.name} fell — back at the checkpoint with one heart less.`, 'bad', 2400);
-    api.say(`${hh.S.name} fell and is back at the checkpoint.`);
+    toast(api.toasts, L(`${nm(hh)} fell — back at the checkpoint with one heart less.`, `${nm(hh)} ${gx(hh, 'упал', 'упала')} — снова на чекпоинте, на одно сердце меньше.`), 'bad', 2400);
+    api.say(L(`${nm(hh)} fell and is back at the checkpoint.`, `${nm(hh)} ${gx(hh, 'упал', 'упала')} и ${gx(hh, 'вернулся', 'вернулась')} на чекпоинт.`));
   }
   function respawn(hh, i) {
     const b = hh.body;
@@ -2048,8 +2218,9 @@ function play(api) {
     timeEl.parentElement?.classList.remove('bump');
     void timeEl.offsetWidth;
     timeEl.parentElement?.classList.add('bump');
-    toast(api.toasts, `${who ? who.S.name + ' is out of hearts — ' : ''}the team regroups at the checkpoint. +${TEAM_PENALTY} s`, 'bad', 3200);
-    api.say(`The team regroups at the checkpoint. ${TEAM_PENALTY} seconds added.`);
+    toast(api.toasts, L(`${who ? nm(who) + ' is out of hearts — the team' : 'The team'} regroups at the checkpoint. +${TEAM_PENALTY} s`,
+      `${who ? nm(who) + ': сердца кончились — команда' : 'Команда'} собирается на чекпоинте. +${TEAM_PENALTY} с`), 'bad', 3200);
+    api.say(L(`The team regroups at the checkpoint. ${TEAM_PENALTY} seconds added.`, `Команда собирается на чекпоинте. Плюс ${TEAM_PENALTY} секунд.`));
   }
   function hitFlash() {
     if (!motion) return;
@@ -2080,16 +2251,17 @@ function play(api) {
     }
     if (!talk.q.length || paused) return;
     if (talk.t > -0.25) { talk.t -= dt; return; }       // a short beat between lines
-    const [who, text] = talk.q.shift();
+    const [who, said] = talk.q.shift();
+    const text = String(tr(said));
     const c = CAST[who] || CAST.vera;
     talkFace.textContent = '';
     talkFace.append(faceOf(who));
-    talkName.textContent = c.name;
+    talkName.textContent = tr(c.name);
     talkName.style.color = c.color;
     talkText.textContent = text;
     talkEl.className = `nr-talk on nr-talk--${who}`;
     talk.t = clamp(1.6 + text.length * 0.05, 2.6, 7);
-    api.say(`${c.name}: ${text}`);
+    api.say(`${tr(c.name)}: ${text}`);
   }
   const storyAt = (Array.isArray(story.at) ? story.at : []).filter((a) => a && Array.isArray(a.p)).map((a) => ({ p: toV3(a.p), r: Number(a.r) || 3, lines: a.lines, done: false }));
   function checkStoryAt() {
@@ -2117,14 +2289,14 @@ function play(api) {
       fellUnder.add(hh.id);
       if (def.pocket) {
         ms.falls++;
-        if (mission && mission.kind === 'nofall') failMission(`${hh.S.name} fell`);
-        toast(api.toasts, `${hh.S.name} fell into the Underside! Grab the coins, then ride a rift geyser ⇧ back up.`, 'info', 3600);
+        if (mission && mission.kind === 'nofall') failMission(L(`${nm(hh)} fell`, `${nm(hh)} ${gx(hh, 'упал', 'упала')}`));
+        toast(api.toasts, L(`${nm(hh)} fell into the Underside! Grab the coins, then ride a rift geyser ⇧ back up.`, `${nm(hh)} ${gx(hh, 'провалился', 'провалилась')} в Изнанку! Собери монеты и возвращайся наверх на гейзере разлома ⇧.`), 'info', 3600);
         continue;
       }
       if (fellUnder.size === 1) {
-        toast(api.toasts, `${hh.S.name} fell into the Underside! Find a rift geyser ⇧ to get back up.`, 'info', 4200);
+        toast(api.toasts, L(`${nm(hh)} fell into the Underside! Find a rift geyser ⇧ to get back up.`, `${nm(hh)} ${gx(hh, 'провалился', 'провалилась')} в Изнанку! Найди гейзер разлома ⇧, чтобы вернуться наверх.`), 'info', 4200);
         onStory('under');
-      } else toast(api.toasts, `${hh.S.name} is in the Underside.`, 'info', 2400);
+      } else toast(api.toasts, L(`${nm(hh)} is in the Underside.`, `${nm(hh)} в Изнанке.`), 'info', 2400);
     }
   }
 
@@ -2136,7 +2308,7 @@ function play(api) {
     if (!mission || ms.failed || over) return;
     ms.failed = true;
     sfx.tone(330, 0.18, 'sawtooth', 0.03); sfx.tone(247, 0.25, 'sawtooth', 0.03, 0, 0.14);
-    toast(api.toasts, `Mission failed — ${why}. You can still clear the level.`, 'bad', 3400);
+    toast(api.toasts, L(`Mission failed — ${why}. You can still clear the level.`, `Миссия провалена: ${why}. Уровень всё ещё можно пройти.`), 'bad', 3400);
   }
   function missionMet() {
     if (!mission || ms.failed) return false;
@@ -2159,7 +2331,7 @@ function play(api) {
   }
   function updateMission() {
     if (!mission || ms.failed || over || mode !== 'play') return;
-    if (mission.kind === 'time' && st.time > (Number(mission.t) || par)) failMission('the clock ran out');
+    if (mission.kind === 'time' && st.time > (Number(mission.t) || par)) failMission(L('the clock ran out', 'время вышло'));
   }
   let bossShown = '';
   let bossT = 0;
@@ -2171,10 +2343,10 @@ function play(api) {
     try { b = W.boss ? W.boss() : null; } catch { b = null; }
     bossEl.classList.toggle('on', !!b && mode === 'play');
     if (!b) return;
-    const key = `${b.name}|${b.phase}|${b.phases}`;
+    const key = `${tr(b.name)}|${b.phase}|${b.phases}`;
     if (key !== bossShown) {
       bossShown = key;
-      bossName.textContent = b.name;
+      bossName.textContent = tr(b.name);
       bossPips.textContent = '';
       for (let i = 1; i <= b.phases; i++) bossPips.append(h('i', { class: i < b.phase ? 'done' : i === b.phase ? 'cur' : '' }));
     }
@@ -2189,7 +2361,8 @@ function play(api) {
   let shardCombo = 0;
   let shardT = 0;
   let portalIn = 0;
-  function tip(text) {
+  function tip(raw) {
+    const text = tr(raw);
     if (!text) return;
     shownTips++;
     toast(api.toasts, text, 'info', clamp(2200 + text.length * 45, 3200, 6500));
@@ -2207,8 +2380,8 @@ function play(api) {
     if (p) { fx.sparkle?.(p.clone(), '#ffd166'); fx.text?.(p.clone().setY(p.y + 0.6), '+1', '#ffd166'); }
     const total = W.shardsTotal || 0;
     if (total && W.shards >= total) {
-      later(() => { sfx.power(); toast(api.toasts, 'Every shard found! ★', 'good', 2600); }, 250);
-      api.say('Every shard found.');
+      later(() => { sfx.power(); toast(api.toasts, L('Every shard found! ★', 'Все осколки найдены! ★'), 'good', 2600); }, 250);
+      api.say(L('Every shard found.', 'Все осколки найдены.'));
     }
   }
   let gatesUsed = 0;
@@ -2235,26 +2408,26 @@ function play(api) {
           for (const o of heroes) if (o.hearts < o.S.hearts && (!best || o.hearts / o.S.hearts < best.hearts / best.S.hearts)) best = o;
           if (best) {
             best.hearts++; paintHearts(heroes.indexOf(best), false);
-            toast(api.toasts, `${COINS_PER_HEART} coins — +1 ♥ for ${best.S.name}!`, 'good', 2200);
-          } else toast(api.toasts, `${COINS_PER_HEART} coins — +250 score!`, 'good', 1800);
+            toast(api.toasts, L(`${COINS_PER_HEART} coins — +1 ♥ for ${nm(best)}!`, `${COINS_PER_HEART} монет — +1 ♥: ${nm(best)}!`), 'good', 2200);
+          } else toast(api.toasts, L(`${COINS_PER_HEART} coins — +250 score!`, `${COINS_PER_HEART} монет — +250 очков!`), 'good', 1800);
           sfx.power();
         }
       } else if (ev.type === 'power') {
         const P = POWER[ev.kind];
         if (!P) continue;
-        let say = P.say;
-        if (P.weapon) { giveWeapon(hh, ev.kind); say = `${P.say} ${hh.ammo} rounds.`; }
+        let say = tr(P.say);
+        if (P.weapon) { giveWeapon(hh, ev.kind); say = L(`${tr(P.say)} ${hh.ammo} rounds.`, `${tr(P.say)} Зарядов: ${hh.ammo}.`); }
         else if (ev.kind === 'ammo') {
           const w = weaponOf(hh);
-          if (w) { const add = Math.ceil(GUNS[w].ammo * 0.6); hh.ammo = Math.min(GUNS[w].ammo * 3, hh.ammo + add); hh.bag[w] = hh.ammo; say = `+${add} rounds for the ${POWER[w].name.toLowerCase()} (${hh.ammo}).`; }
-          else { giveWeapon(hh, 'blaster', 40); say = 'Ammo — and a blaster to use it with: 40 rounds.'; }
+          if (w) { const add = Math.ceil(GUNS[w].ammo * 0.6); hh.ammo = Math.min(GUNS[w].ammo * 3, hh.ammo + add); hh.bag[w] = hh.ammo; say = L(`+${add} rounds for the ${tr(POWER[w].name).toLowerCase()} (${hh.ammo}).`, `+${add} ${plural(add, ROUNDS)} — ${tr(POWER[w].name)} (${hh.ammo}).`); }
+          else { giveWeapon(hh, 'blaster', 40); say = L('Ammo — and a blaster to use it with: 40 rounds.', 'Патроны — и бластер к ним: 40 зарядов.'); }
         } else hh.pw[ev.kind] = P.time;
         st.powers = (st.powers || 0) + 1;
-        if (mission && mission.kind === 'nopower') failMission(`${hh.S.name} took a power-up`);
+        if (mission && mission.kind === 'nopower') failMission(L(`${nm(hh)} took a power-up`, `${nm(hh)} ${gx(hh, 'взял', 'взяла')} бонус`));
         fx.burst?.(ev.pos, P.color, 22, 4);
         sfx.power();
-        toast(api.toasts, `${hh.S.name}: ${say}`, 'good', 2600);
-        api.say(`${hh.S.name} picked up ${P.name}.`);
+        toast(api.toasts, `${nm(hh)}: ${say}`, 'good', 2600);
+        api.say(L(`${nm(hh)} picked up ${tr(P.name)}.`, `${nm(hh)} ${gx(hh, 'подобрал', 'подобрала')}: ${tr(P.name)}.`));
       }
     }
   }
@@ -2278,13 +2451,13 @@ function play(api) {
     for (const k of guns) {
       const n = hh.bag[k] || 0;
       const low = n <= Math.max(2, Math.ceil(GUNS[k].ammo * 0.15));
-      powersEl.append(h('span', { class: 'nr-pw nr-pw--' + k + (k === cur ? ' cur' : ' off') + (low ? ' low' : '') }, h('b', null, POWER[k].name), ' ', `${n} ⁍`,
-        k === cur ? (touchUI ? ' · hold FIRE' : ' · hold E') : ''));
+      powersEl.append(h('span', { class: 'nr-pw nr-pw--' + k + (k === cur ? ' cur' : ' off') + (low ? ' low' : '') }, h('b', null, tr(POWER[k].name)), ' ', `${n} ⁍`,
+        k === cur ? (touchUI ? L(' · hold FIRE', ' · держи ОГОНЬ') : L(' · hold E', ' · держи E')) : ''));
     }
-    if (guns.length > 1) powersEl.append(h('span', { class: 'nr-pw nr-pw--hint' }, touchUI ? '⟳ GUN' : 'Q next gun'));
+    if (guns.length > 1) powersEl.append(h('span', { class: 'nr-pw nr-pw--hint' }, touchUI ? L('⟳ GUN', '⟳ ОРУЖИЕ') : L('Q next gun', 'Q след. оружие')));
     for (const k of list) {
       const left = hh.pw[k];
-      powersEl.append(h('span', { class: 'nr-pw nr-pw--' + k + (left < 3 ? ' low' : '') }, h('b', null, POWER[k].name), ' ', String(Math.ceil(left))));
+      powersEl.append(h('span', { class: 'nr-pw nr-pw--' + k + (left < 3 ? ' low' : '') }, h('b', null, tr(POWER[k].name)), ' ', String(Math.ceil(left))));
     }
     powersEl.classList.toggle('on', list.length + guns.length > 0);
   }
@@ -2307,7 +2480,7 @@ function play(api) {
     fx.burst?.(b.pos.clone().setY(b.pos.y + 0.8), hh.S.color, 20, 4);
     sfx.tone(300, 0.4, 'sine', 0.06, 1200); sfx.tone(900, 0.2, 'triangle', 0.04, 0, 0.3);
     if (hh.active) { startSwoop(); buzz(40); }
-    if (!gatesUsed++) toast(api.toasts, 'Rift geyser — whoosh, back up!', 'good', 2000);
+    if (!gatesUsed++) toast(api.toasts, L('Rift geyser — whoosh, back up!', 'Гейзер разлома — вжух, и наверх!'), 'good', 2000);
     onStory('gate');
   }
   function onEvents(evs) {
@@ -2324,9 +2497,9 @@ function play(api) {
           if (moved && mode !== 'intro') {
             sfx.power();
             fx.shockwave?.(p.clone().setY(p.y + 0.05), '#3ddc97', 2.6);
-            fx.text?.(p.clone().setY(p.y + 2.2), 'CHECKPOINT', '#3ddc97');
-            toast(api.toasts, 'Checkpoint ✓', 'good', 1600);
-            api.say('Checkpoint.');
+            fx.text?.(p.clone().setY(p.y + 2.2), L('CHECKPOINT', 'ЧЕКПОИНТ'), '#3ddc97');
+            toast(api.toasts, L('Checkpoint ✓', 'Чекпоинт ✓'), 'good', 1600);
+            api.say(L('Checkpoint.', 'Чекпоинт.'));
           }
           break;
         }
@@ -2346,18 +2519,21 @@ function play(api) {
         case 'tip': if (mode === 'intro') pendingTips.push(ev.text); else tip(ev.text); break;
         case 'alarm':
           if (ev.boss && ev.phase === 1) onStory(`${ev.boss}:start`);
-          if (ev.boss && ev.open) { toast(api.toasts, 'Shield down — ZAP it now!', 'good', 2000); sfx.power(); }
-          if (ev.kind === 'sweep') { sfx.tone(180, 0.5, 'sawtooth', 0.04, 360); toast(api.toasts, 'Floor beam! Jump it — or let Brick take it.', 'bad', 1800); break; }
+          if (ev.boss && ev.open) { toast(api.toasts, L('Shield down — ZAP it now!', 'Щит снят — бей РАЗРЯДОМ!'), 'good', 2000); sfx.power(); }
+          if (ev.kind === 'sweep') { sfx.tone(180, 0.5, 'sawtooth', 0.04, 360); toast(api.toasts, L('Floor beam! Jump it — or let Brick take it.', 'Луч по полу! Перепрыгни — или подставь Брика.'), 'bad', 1800); break; }
           sfx.tone(880, 0.1, 'square', 0.04); sfx.tone(880, 0.1, 'square', 0.04, 0, 0.16);
           if (ev.pos) fx.text?.(toV3(ev.pos, new THREE.Vector3()).add(tB.set(0, 2.4, 0)), '!', '#ff5f6d');
           break;
         case 'enemyDown': {
           st.enemies++;
-          if (debris) { try { debris.kill(toV3(ev.feet || ev.pos, new THREE.Vector3()), ev.kind, ev.variant, ev.boss, clock - shot.t < 0.5 ? shot.dir : null); } catch { /* ignore */ } }
+          if (debris) {
+            const recent = clock - shot.t < 0.5;
+            try { debris.kill(toV3(ev.feet || ev.pos, new THREE.Vector3()), ev.kind, ev.variant, ev.boss, recent ? shot.dir : null, { how: ev.how, weapon: recent ? shot.wk : '', at: recent ? shot.at : null, pos: ev.pos ? toV3(ev.pos, new THREE.Vector3()) : null }); } catch { /* ignore */ }
+          }
           // enemies sometimes drop ammo
           if (pk && !ev.boss && ev.how !== 'fall' && Math.random() < (def.arena ? 0.3 : 0.18)) { try { pk.spawn('ammo', toV3(ev.feet || ev.pos, new THREE.Vector3())); } catch { /* ignore */ } }
           if (arena) arena.frag(ev);
-          if (mission && mission.kind === 'pacifist' && !ev.boss) failMission('an enemy was fragged');
+          if (mission && mission.kind === 'pacifist' && !ev.boss) failMission(L('an enemy was fragged', 'враг уничтожен'));
           sfx.good(3); sfx.noise(0.2, 0.08, 2400);
           if (ev.pos) { const p = toV3(ev.pos, new THREE.Vector3()); fx.burst?.(p.clone().setY(p.y + 0.6), '#3ddc97', 26, 5); fx.text?.(p.clone().setY(p.y + 1.6), '+50', '#3ddc97'); }
           break;
@@ -2367,7 +2543,7 @@ function play(api) {
           const need = Math.max(1, ev.need | 0 || heroes.length);
           if (inside > portalIn && inside < need) {
             sfx.tone(392 + inside * 98, 0.16, 'triangle', 0.05);
-            toast(api.toasts, `Portal: ${inside} of ${need} — bring ${need - inside === 1 ? 'the last hero' : 'the others'}!`, 'info', 2400);
+            toast(api.toasts, L(`Portal: ${inside} of ${need} — bring ${need - inside === 1 ? 'the last hero' : 'the others'}!`, `Портал: ${inside} из ${need} — ${need - inside === 1 ? 'веди последнего героя' : 'веди остальных'}!`), 'info', 2400);
           }
           portalIn = inside;
           portalN.textContent = String(inside);
@@ -2375,6 +2551,7 @@ function play(api) {
           break;
         }
         case 'break':
+          if (debris && ev.pos) { try { debris.shatter(toV3(ev.pos, new THREE.Vector3()), { size: ev.size ? [ev.size.x, ev.size.y, ev.size.z] : [1.6, 2.4, 1.6], material: 'stone', ember: 0.18 }); } catch { /* ignore */ } }
           sfx.noise(0.45, 0.16, 1100); sfx.tone(90, 0.3, 'sine', 0.08, 50);
           shakeCam(0.3);
           break;
@@ -2416,21 +2593,21 @@ function play(api) {
     if (!hh.hintShown && mode === 'play') {
       hh.hintShown = true;
       const t = touchUI ? {
-        vera: 'Vera: hold JUMP to glide. ZAP hits nodes and drones from afar.',
-        pix: 'Pix: JUMP twice for a double jump, DASH in the air — and she fits through low tunnels.',
-        brick: 'Brick: pushes crates, holds heavy plates, walks through lasers. POUND smashes cracked floors.',
+        vera: { en: 'Vera: hold JUMP to glide. ZAP hits nodes and drones from afar.', ru: 'Вера: держи ПРЫЖОК, чтобы планировать. РАЗРЯД бьёт по узлам и дронам издалека.' },
+        pix: { en: 'Pix: JUMP twice for a double jump, DASH in the air — and she fits through low tunnels.', ru: 'Пикс: ПРЫЖОК дважды — двойной прыжок, РЫВОК в воздухе. И она пролезает в низкие лазы.' },
+        brick: { en: 'Brick: pushes crates, holds heavy plates, walks through lasers. POUND smashes cracked floors.', ru: 'Брик: толкает ящики, держит тяжёлые плиты, ходит сквозь лазеры. УДАР разбивает треснувший пол.' },
       }[hh.id] : {
-        vera: 'Vera: hold Space to glide. E zaps nodes and drones from afar.',
-        pix: 'Pix: Space twice for a double jump, Shift dashes, E sniffs out shards — and she fits through low tunnels.',
-        brick: 'Brick: pushes crates, holds heavy plates, walks through lasers. Jump, then E: ground-pound.',
+        vera: { en: 'Vera: hold Space to glide. E zaps nodes and drones from afar.', ru: 'Вера: держи Пробел, чтобы планировать. E бьёт разрядом по узлам и дронам издалека.' },
+        pix: { en: 'Pix: Space twice for a double jump, Shift dashes, E sniffs out shards — and she fits through low tunnels.', ru: 'Пикс: Пробел дважды — двойной прыжок, Shift — рывок, E — нюх на осколки. И она пролезает в низкие лазы.' },
+        brick: { en: 'Brick: pushes crates, holds heavy plates, walks through lasers. Jump, then E: ground-pound.', ru: 'Брик: толкает ящики, держит тяжёлые плиты, ходит сквозь лазеры. Прыжок, потом E — удар о землю.' },
       }[hh.id];
-      if (t) toast(api.toasts, t, 'info', 3400);
+      if (t) toast(api.toasts, tr(t), 'info', 3400);
     }
-    api.say(`Now playing ${hh.S.name}.`);
+    api.say(L(`Now playing ${nm(hh)}.`, `Теперь ты играешь за ${acc(hh)}.`));
     return true;
   }
   function cycle(d) {
-    if (heroes.length < 2) { if (mode === 'play') toast(api.toasts, 'Only Vera in this level.', 'info', 1400); return; }
+    if (heroes.length < 2) { if (mode === 'play') toast(api.toasts, L('Only Vera in this level.', 'На этом уровне только Вера.'), 'info', 1400); return; }
     let i = (active + d + heroes.length) % heroes.length;
     if (coop && i === active2) i = (i + d + heroes.length) % heroes.length;
     if (i !== active2) select(i);
@@ -2448,16 +2625,16 @@ function play(api) {
     fx.sparkle?.(heroes[i].body.pos.clone().setY(heroes[i].body.pos.y + heroes[i].S.height + 0.2), heroes[i].S.color);
   }
   function setCoop(on) {
-    if (touchUI && on) { toast(api.toasts, 'Two players needs a keyboard or gamepads.', 'info', 2200); return; }
-    if (on && heroes.length < 2) { toast(api.toasts, 'Two players from level 2 on — this level has one hero.', 'info', 2400); return; }
+    if (touchUI && on) { toast(api.toasts, L('Two players needs a keyboard or gamepads.', 'Для двух игроков нужна клавиатура или геймпады.'), 'info', 2200); return; }
+    if (on && heroes.length < 2) { toast(api.toasts, L('Two players from level 2 on — this level has one hero.', 'Вдвоём можно играть со 2-го уровня — здесь только один герой.'), 'info', 2400); return; }
     coop = !!on;
     active2 = coop ? heroes.findIndex((x, i) => i !== active) : -1;
     try { window.localStorage.setItem(COOP_KEY, coop ? '1' : '0'); } catch { /* ignore */ }
     coopBtn.classList.toggle('on', coop);
     coopBtn.setAttribute('aria-pressed', String(coop));
     paintTeam(); paintHint();
-    if (coop) toast(api.toasts, `2 players! P2 plays ${heroes[active2].S.name}: arrows move · Enter jump · Right Shift ability · / dash · . switch — or a gamepad.`, 'good', 5200);
-    else toast(api.toasts, 'Back to one player.', 'info', 1600);
+    if (coop) toast(api.toasts, L(`2 players! P2 plays ${nm(heroes[active2])}: arrows move · Enter jump · Right Shift ability · / dash · . switch — or a gamepad.`, `2 игрока! P2 играет за ${acc(heroes[active2])}: стрелки — ходьба · Enter — прыжок · правый Shift — умение · / — рывок · . — смена. Или геймпад.`), 'good', 5200);
+    else toast(api.toasts, L('Back to one player.', 'Снова один игрок.'), 'info', 1600);
   }
 
   // ---------- HUD painting ----------
@@ -2465,7 +2642,7 @@ function play(api) {
     const c = cards[i];
     const hh = heroes[i];
     [...c.hearts.children].forEach((el, k) => el.classList.toggle('off', k >= hh.hearts));
-    c.el.setAttribute('aria-label', `${hh.S.name}, ${hh.hearts} of ${hh.S.hearts} hearts${hh.active ? ', playing' : ''}. Key ${i + 1}.`);
+    c.el.setAttribute('aria-label', L(`${nm(hh)}, ${hh.hearts} of ${hh.S.hearts} hearts${hh.active ? ', playing' : ''}. Key ${i + 1}.`, `${nm(hh)}, сердец: ${hh.hearts} из ${hh.S.hearts}${hh.active ? ', в игре' : ''}. Клавиша ${i + 1}.`));
     if (hit) { c.el.classList.remove('hit'); void c.el.offsetWidth; c.el.classList.add('hit'); }
     c.el.classList.toggle('low', hh.hearts <= 1);
   }
@@ -2477,22 +2654,23 @@ function play(api) {
     const hh = heroes[active];
     hintEl.textContent = '';
     hintEl.className = `nr-hint nr-hint--${hh.id}`;
+    const SP = L('Space', 'Пробел');
     const parts = {
-      vera: [K('Space'), ' jump · hold to ', h('b', null, 'glide'), ' ', meterEl, ' · ', K('E'), ' ', h('b', null, 'zap')],
-      pix: [K('Space'), '×2 ', h('b', null, 'double jump'), ' · ', K('Shift'), ' ', h('b', null, 'dash'), ' ', meterEl, ' · ', K('E'), ' sniff · low tunnels'],
-      brick: [K('Space'), ' + ', K('E'), ' ', h('b', null, 'ground-pound'), ' · pushes crates · heavy · laser-proof'],
+      vera: [K(SP), L(' jump · hold to ', ' прыжок · держи — '), h('b', null, L('glide', 'полёт')), ' ', meterEl, ' · ', K('E'), ' ', h('b', null, L('zap', 'разряд'))],
+      pix: [K(SP), '×2 ', h('b', null, L('double jump', 'двойной прыжок')), ' · ', K('Shift'), ' ', h('b', null, L('dash', 'рывок')), ' ', meterEl, ' · ', K('E'), L(' sniff · low tunnels', ' нюх · низкие лазы')],
+      brick: [K(SP), ' + ', K('E'), ' ', h('b', null, L('ground-pound', 'удар о землю')), L(' · pushes crates · heavy · laser-proof', ' · толкает ящики · тяжёлый · лазеры нипочём')],
     }[hh.id] || [];
     const fire = !!(hh.pw && weaponOf(hh));
     const many = hh.bag && GUN_ORDER.filter((k) => (k === hh.weapon ? hh.ammo : hh.bag[k] || 0) > 0).length > 1;
-    hintEl.append(h('span', { class: 'nr-hint-n' }, coop ? 'P1 ' + hh.S.name : hh.S.name), ...parts, ...(fire ? [' · ', K('E'), ' hold to ', h('b', null, 'fire')] : []), ...(many ? [' · ', K('Q'), ' next gun'] : []));
+    hintEl.append(h('span', { class: 'nr-hint-n' }, coop ? 'P1 ' + nm(hh) : nm(hh)), ...parts, ...(fire ? [' · ', K('E'), L(' hold to ', ' держи — '), h('b', null, L('fire', 'огонь'))] : []), ...(many ? [' · ', K('Q'), L(' next gun', ' след. оружие')] : []));
     if (coop && active2 >= 0) {
-      hintEl.append(h('br'), h('span', { class: 'nr-hint-n nr-hint-p2' }, 'P2 ' + heroes[active2].S.name), K('←↑↓→'), ' move · ', K('Enter'), ' jump · ', K('R-Shift'), ' ability · ', K('/'), ' dash · ', K('.'), ' switch · ', K(','), ' gun — or a gamepad');
+      hintEl.append(h('br'), h('span', { class: 'nr-hint-n nr-hint-p2' }, 'P2 ' + nm(heroes[active2])), K('←↑↓→'), L(' move · ', ' ходьба · '), K('Enter'), L(' jump · ', ' прыжок · '), K('R-Shift'), L(' ability · ', ' умение · '), K('/'), L(' dash · ', ' рывок · '), K('.'), L(' switch · ', ' смена · '), K(','), L(' gun — or a gamepad', ' оружие — или геймпад'));
     }
     actIc.textContent = hh.S.glide ? '⚡' : hh.S.dash ? '»' : '▼';
-    actTxt.textContent = hh.S.glide ? 'ZAP' : hh.S.dash ? 'DASH' : 'POUND';
-    actBtn.setAttribute('aria-label', hh.S.glide ? 'Zap' : hh.S.dash ? 'Dash' : 'Ground-pound');
+    actTxt.textContent = hh.S.glide ? L('ZAP', 'РАЗРЯД') : hh.S.dash ? L('DASH', 'РЫВОК') : L('POUND', 'УДАР');
+    actBtn.setAttribute('aria-label', hh.S.glide ? L('Zap', 'Разряд') : hh.S.dash ? L('Dash', 'Рывок') : L('Ground-pound', 'Удар о землю'));
     actBtn.className = `nr-tb nr-tb--act nr-tb--${hh.id}`;
-    if (fire) { actIc.textContent = '✸'; actTxt.textContent = 'FIRE'; actBtn.setAttribute('aria-label', 'Fire'); actBtn.classList.add('nr-tb--fire'); }
+    if (fire) { actIc.textContent = '✸'; actTxt.textContent = L('FIRE', 'ОГОНЬ'); actBtn.setAttribute('aria-label', L('Fire', 'Огонь')); actBtn.classList.add('nr-tb--fire'); }
   }
   let shownSec = -1;
   let shownShards = -1;
@@ -2540,11 +2718,12 @@ function play(api) {
   let qPref = readQuality();
   function paintQuality() {
     const tier = R.quality || 'high';
-    const label = qPref === 'auto' ? `Auto · ${tier}` : qPref[0].toUpperCase() + qPref.slice(1);
+    const label = qPref === 'auto' ? `${tr(QNAME.auto)} · ${tr(QNAME[tier] || tier).toLowerCase()}` : tr(QNAME[qPref] || qPref);
     qBtn.textContent = '';
     qBtn.append(h('span', { class: 'nr-q-ic', 'aria-hidden': 'true' }, '◈'), h('span', { class: 'nr-q-t' }, label));
-    qBtn.setAttribute('aria-label', `Graphics quality: ${label}. Click to change.`);
-    qBtn2.textContent = `Graphics: ${label}`;
+    qBtn.setAttribute('aria-label', L(`Graphics quality: ${label}. Click to change.`, `Качество графики: ${label}. Нажми, чтобы сменить.`));
+    qBtn.title = L('Graphics quality', 'Качество графики');
+    qBtn2.textContent = L(`Graphics: ${label}`, `Графика: ${label}`);
   }
   function setQuality(qv) {
     if (!QUALITIES.includes(qv)) return;
@@ -2565,15 +2744,15 @@ function play(api) {
     pauseEl.hidden = !paused;
     view.classList.toggle('nr-paused', paused);
     pauseIc.textContent = paused ? '▶' : '❚❚';
-    pauseTxt.textContent = paused ? 'Resume' : 'Pause';
-    pauseBtn.setAttribute('aria-label', paused ? 'Resume' : 'Pause');
+    pauseTxt.textContent = paused ? L('Resume', 'Продолжить') : L('Pause', 'Пауза');
+    pauseBtn.setAttribute('aria-label', paused ? L('Resume', 'Продолжить') : L('Pause', 'Пауза'));
     if (paused) {
       clearInput();
       needRender = true;
       paintQuality();
       if (!touchUI) resumeBtn.focus({ preventScroll: true });
     } else api.stage.focus({ preventScroll: true });
-    api.say(paused ? 'Paused.' : 'Resumed.');
+    api.say(paused ? L('Paused.', 'Пауза.') : L('Resumed.', 'Продолжаем.'));
   }
 
   // ---------- win ----------
@@ -2588,7 +2767,10 @@ function play(api) {
     const stars = 1 + (all ? 1 : 0) + (fast ? 1 : 0);
     const met = missionMet();
     const fresh = met ? saveMission(api.index + 1) : false;
-    const score = Math.max(100, 1000 + got * 100 + (all ? 500 : 0) + Math.max(0, Math.round((par - st.time) * 10)) + st.enemies * 50 - st.respawns * 50 + (met ? 1500 : 0) + coinState.got * 10);
+    // living.js: puzzle objectives, diamonds, the bank and the reward chest add their lines and points
+    let bonus = null;
+    try { bonus = live ? live.finish({ won: true, stars, all, fast, met, fresh, time: st.time, hits: st.hits, respawns: st.respawns, coins: coinState.got, coinsTotal: pk ? pk.total : 0, enemies: st.enemies, index: api.index }) : null; } catch (err) { if (debug) console.warn(err); }
+    const score = (bonus ? bonus.score : 0) + Math.max(100, 1000 + got * 100 + (all ? 500 : 0) + Math.max(0, Math.round((par - st.time) * 10)) + st.enemies * 50 - st.respawns * 50 + (met ? 1500 : 0) + coinState.got * 10);
     const coinBest = saveCoins(api.index + 1, coinState.got);
     talkEl.classList.remove('on'); talk.q.length = 0;
     bossEl.classList.remove('on');
@@ -2596,18 +2778,18 @@ function play(api) {
     for (const hh of heroes) fx.burst?.(hh.body.pos.clone().setY(hh.body.pos.y + 1), hh.S.color, 26, 4);
     view.classList.add('nr-won');
     cam.manualT = 0;
-    const outro = Array.isArray(story.outro) && story.outro.length ? story.outro.map(([who, text]) => `${(CAST[who] || CAST.vera).name}: “${text}”`).join(' ') : null;
-    const say = outro || (stars === 3 ? 'Every shard, under par, everyone through. That’s how a team does it!'
-      : !all && !fast ? 'We made it! There are shards left behind — and the clock beat us this time.'
-        : !all ? 'Through the rift! A few shards are still out there.' : 'Every shard! Now let’s do it under par.');
+    const outro = Array.isArray(story.outro) && story.outro.length ? story.outro.map(([who, text]) => L(`${tr((CAST[who] || CAST.vera).name)}: “${tr(text)}”`, `${tr((CAST[who] || CAST.vera).name)}: «${tr(text)}»`)).join(' ') : null;
+    const say = outro || (stars === 3 ? L('Every shard, under par, everyone through. That’s how a team does it!', 'Все осколки, быстрее нормы, все прошли. Вот как работает команда!')
+      : !all && !fast ? L('We made it! There are shards left behind — and the clock beat us this time.', 'Прошли! Но осколки остались — и время в этот раз нас обогнало.')
+        : !all ? L('Through the rift! A few shards are still out there.', 'Сквозь разлом! Несколько осколков ещё ждут.') : L('Every shard! Now let’s do it under par.', 'Все осколки! Теперь давай быстрее нормы.'));
     api.finish({
       won: true, stars, score,
-      title: stars === 3 ? 'Flawless rift run' : 'Rift cleared',
+      title: stars === 3 ? L('Flawless rift run', 'Безупречный проход') : L('Rift cleared', 'Разлом пройден'),
       say,
-      stats: [['Time', fmtTime(st.time)], ['Par', `${fmtTime(par)}${fast ? ' ✓' : ''}`], ['Shards', `${got} / ${total}`],
-        ...(pk && pk.total ? [['Coins', `${coinState.got} / ${pk.total}${coinBest > coinState.got ? ` · best ${coinBest}` : coinState.got >= pk.total ? ' ✓' : ''}`]] : []),
-        ['Respawns', String(st.respawns)], ...(st.enemies ? [['Frags', String(st.enemies)]] : []),
-        ...(mission ? [['Mission', met ? `✓ ${mission.text}${fresh ? ' · NEW +1500' : ' +1500'}` : `✗ ${mission.text}`]] : [])],
+      stats: [[L('Time', 'Время'), fmtTime(st.time)], [L('Par', 'Норма'), `${fmtTime(par)}${fast ? ' ✓' : ''}`], [L('Shards', 'Осколки'), `${got} / ${total}`],
+        ...(pk && pk.total ? [[L('Coins', 'Монеты'), `${coinState.got} / ${pk.total}${coinBest > coinState.got ? L(` · best ${coinBest}`, ` · рекорд ${coinBest}`) : coinState.got >= pk.total ? ' ✓' : ''}`]] : []),
+        [L('Respawns', 'Возрождения'), String(st.respawns)], ...(st.enemies ? [[L('Frags', 'Фраги'), String(st.enemies)]] : []),
+        ...(mission ? [[L('Mission', 'Миссия'), met ? `✓ ${tr(mission.text)}${fresh ? L(' · NEW +1500', ' · НОВОЕ +1500') : ' +1500'}` : `✗ ${tr(mission.text)}`]] : []), ...(bonus ? bonus.stats : [])],
       lesson: lv.lesson,
       delay: motion ? 1900 : 900,
     });
@@ -2666,7 +2848,7 @@ function play(api) {
     e.preventDefault();
     if (over) return;
     if (!paused) togglePause(true);
-    toast(api.toasts, 'The browser reset the 3D graphics. Choose “All levels” and start again.', 'bad', 6000);
+    toast(api.toasts, L('The browser reset the 3D graphics. Choose “All levels” and start again.', 'Браузер сбросил 3D-графику. Выбери «Все уровни» и начни заново.'), 'bad', 6000);
   };
   canvas.addEventListener('webglcontextlost', onLost);
 
@@ -2688,11 +2870,11 @@ function play(api) {
       if (show) {
         const ang = Math.atan2(wind.x, wind.z) - cam.yaw;          // 0 = blowing away from the camera
         windArrow.style.transform = `rotate(${(-ang * 180 / Math.PI - 90).toFixed(0)}deg)`;
-        windTxt.textContent = ` ${wind.speed.toFixed(1)} m/s`;
+        windTxt.textContent = L(` ${wind.speed.toFixed(1)} m/s`, ` ${wind.speed.toFixed(1).replace('.', ',')} м/с`);
       }
     }
     const input = mode === 'play' && !over ? readInput() : null;
-    press.jump = press.action = press.dash = false;
+    press.jump = press.action = press.dash = press.kick = false;
     const input2 = coop && active2 >= 0 && mode === 'play' && !over ? readInput2() : null;
     press2.jump = press2.action = press2.dash = false;
     // the heroes: the active one gets the input, the others idle where they are
@@ -2710,10 +2892,11 @@ function play(api) {
     if (falls) { try { falls.update(dt, heroes, heroes[active].body.pos); } catch (err) { if (debug) console.warn(err); } }
     try { paintReticle(clock); } catch { reticle.sp.visible = false; }
     try { culler.update(dt); } catch { /* ignore */ }
-    if (debris) { try { debris.update(dt); } catch (err) { if (debug) console.warn(err); } }
+    if (debris) { try { debris.setTier(R.quality); debris.update(dt); } catch (err) { if (debug) console.warn(err); } }
     if (arena) { try { arena.update(dt); } catch (err) { if (debug) console.warn(err); } }
     if (decor && R.quality !== decorQ) { decorQ = R.quality; decor.setQuality(decorQ); }
     if (pk) { let pe = null; try { pe = pk.update(clock, dt, heroes, pwLeft); } catch (err) { if (debug) console.warn(err); } if (pe && pe.length) onPickups(pe); }
+    if (live) { try { live.update(dt, clock, wind, mode, over); } catch (err) { if (debug) console.warn(err); } }
     for (const hh of heroes) animateHero(hh, dt);
     if (mode === 'intro' && intro) updateIntro(dt);
     else updateCamera(dt, input);
@@ -2737,21 +2920,51 @@ function play(api) {
     else if (hh.pound) a = hh.pound === 'hop' ? 'jump' : 'pound';
     else if (hh.zapT > 0) a = 'zap';
     else if (hh.dashT > 0) a = 'dash';
+    else if (hh.rollT > 0) a = 'roll';
+    else if (hh.slideT > 0) a = 'slide';
+    else if (hh.kickT > 0) a = 'kick';
     else if (hh.gliding) a = 'glide';
     else if (air) a = b.vel.y > 0 ? (hh.doubleT > 0 ? 'double' : 'jump') : 'fall';
     else if (b.pushing && hh.speedSm > 0.15) a = 'push';
     else a = hh.speedSm > 0.4 ? 'run' : 'idle';
     const s = hh.s;
     s.speed = hh.speedSm; s.vy = b.vel.y; s.grounded = !!b.grounded; s.action = a; s.active = hh.active; s.blink = hh.inv > 0;
-    s.gun = !!weaponOf(hh); s.firing = hh.zapT > 0; s.wind = wind;
+    s.gun = !!weaponOf(hh); s.firing = hh.zapT > 0; s.wind = wind; s.guard = hh.guard;
     hh.root.position.copy(b.pos);
     hh.root.rotation.y = hh.yawVis;
     try { hh.model.update(clock, dt, s); } catch (err) { if (debug) console.warn(err); }
     try { paintGun(hh, dt); } catch (err) { if (debug) console.warn(err); }
   }
 
+  // ---------- the living world: sagging platforms, wind, critters, depth, puzzles, coins and diamonds ----------
+  try {
+    live = createLiving({ api, lv, def, index: api.index, W, R, scene, camera, heroes, pk, fx, sfx, view, toast, debug,
+      say: (t) => api.say(tr(t)), banner: (a, b) => showBanner(tr(a), tr(b)), mission: () => ({ mission, failed: ms.failed }), stats: () => st, coins: () => coinState.got });
+  } catch (err) { console.warn('Neon Rift: living world off', err); live = null; }
+
+  // ---------- language switch while the level runs (from the pause menu): repaint, keep the run ----------
+  const onLang = () => {
+    for (const [n, t] of liveText) n.textContent = tr(t);
+    paintPause(); paintTips(); paintHint(); paintTeam(); paintQuality();
+    pauseTxt.textContent = paused ? L('Resume', 'Продолжить') : L('Pause', 'Пауза');
+    pauseBtn.setAttribute('aria-label', paused ? L('Resume', 'Продолжить') : L('Pause', 'Пауза'));
+    pauseBtn.title = L('Pause (P)', 'Пауза (P)');
+    coopBtn.title = L('Two players on one screen (C)', 'Два игрока на одном экране (C)');
+    windEl.title = L('Wind', 'Ветер');
+    teamEl.setAttribute('aria-label', L('Heroes', 'Герои'));
+    canvas.setAttribute('aria-label', L(`3D view of ${tr(lv.name)}`, `3D-вид: ${tr(lv.name)}`));
+    jumpBtn.setAttribute('aria-label', L('Jump', 'Прыжок'));
+    swBtn.setAttribute('aria-label', L('Switch hero', 'Сменить героя'));
+    gunBtn.setAttribute('aria-label', L('Next gun', 'Следующее оружие'));
+    shownPowers = ''; bossShown = '';
+    relabelShell(api.stage);
+    needRender = true;
+    if (paused) pauseEl.querySelector('.nr-lang [aria-pressed="true"]')?.focus({ preventScroll: true });
+  };
+  window.addEventListener('neonrift:lang', onLang);
+
   // ---------- start ----------
-  later(() => { speak(story.intro); if (mission) toast(api.toasts, `Mission: ${mission.text}`, 'info', 4200); }, motion ? 1300 : 300);
+  later(() => { speak(story.intro); if (mission) toast(api.toasts, L(`Mission: ${tr(mission.text)}`, `Миссия: ${tr(mission.text)}`), 'info', 4200); }, motion ? 1300 : 300);
   // two players: remembered from the last time (keyboard and gamepad only)
   try { if (window.localStorage.getItem(COOP_KEY) === '1' && !touchUI && heroes.length > 1) { coop = true; active2 = heroes.findIndex((x, i) => i !== active); coopBtn.classList.add('on'); coopBtn.setAttribute('aria-pressed', 'true'); } } catch { /* ignore */ }
   paintTeam(); paintHint(); paintQuality();
@@ -2761,7 +2974,7 @@ function play(api) {
   function endIntroBanner() { banner.classList.add('out'); later(() => banner.remove(), 600); }
   if (!motion) {
     for (const t of pendingTips.splice(0)) tip(t);
-    api.say(`${lv.name}. Get ${heroes.length > 1 ? 'every hero' : 'Vera'} into the portal.`);
+    api.say(L(`${tr(lv.name)}. Get ${heroes.length > 1 ? 'every hero' : 'Vera'} into the portal.`, `${tr(lv.name)}. Доведи до портала ${heroes.length > 1 ? 'всех героев' : 'Веру'}.`));
   }
   const stopLoop = loop((raw) => { frame(raw * speed); return true; });
 
@@ -2771,6 +2984,7 @@ function play(api) {
     const virtBtn = { jump: 0, action: 0, dash: 0 };
     window.__nr = {
       world: W,
+      live: () => live,
       pk,
       culler,
       coop: (on) => { if (on !== undefined) setCoop(!!on); return { coop, p1: heroes[active].id, p2: active2 >= 0 ? heroes[active2].id : null }; },
@@ -2791,7 +3005,7 @@ function play(api) {
       get R() { return R; },
       THREE,
       state: () => ({
-        level: api.index + 1, name: lv.name, mode, paused, over, time: +st.time.toFixed(2), par,
+        level: api.index + 1, name: tr(lv.name), mode, paused, over, time: +st.time.toFixed(2), par,
         shards: W.shards, shardsTotal: W.shardsTotal, active: heroes[active].id, heroes: heroes.map((x) => x.id),
         respawns: st.respawns, teamWipes: st.teamWipes, enemies: st.enemies, zaps: st.zaps, hits: st.hits, tips: shownTips,
         portal: portalIn, quality: qPref, tier: R.quality, touchUI, checkpoint: vec(cp.pos),
@@ -2858,6 +3072,7 @@ function play(api) {
     document.removeEventListener('keyup', onUp);
     window.removeEventListener('blur', onBlur);
     window.removeEventListener('resize', onResize);
+    window.removeEventListener('neonrift:lang', onLang);
     document.removeEventListener('visibilitychange', onVis);
     api.stage.removeEventListener('g-fullscreen', onFull);
     api.stage.removeEventListener('pointerdown', onAnyPointer, true);
@@ -2867,8 +3082,10 @@ function play(api) {
     ro?.disconnect();
     for (const hh of heroes) { try { hh.trail?.stop(); } catch { /* ignore */ } }
     try { pk?.dispose(); } catch { /* ignore */ }
+    try { live?.dispose(); } catch { /* ignore */ }
     try { decor?.dispose(); } catch { /* ignore */ }
     try { debris?.dispose(); } catch { /* ignore */ }
+    try { fxUi.dispose(); } catch { /* ignore */ }
     try { falls?.dispose(); } catch { /* ignore */ }
     try { ch5.dispose(); } catch { /* ignore */ }
     try { scene.remove(reticle.sp); reticle.mat.dispose(); reticle.tex.dispose(); } catch { /* ignore */ }
@@ -2889,16 +3106,69 @@ function play(api) {
   };
 }
 
+// the shell's own texts in Russian (core.js keeps the English ones)
+const SHELL_RU = {
+  vera: 'Вера: ',
+  starsOf: (n, max) => `${n} из ${max} ${plural(max, { ru: ['звезды', 'звёзд', 'звёзд'] }, 'ru')}`,
+  soundOn: 'Звук вкл.', soundOff: 'Звук выкл.', sound: 'Звук', soundTitle: 'Звук вкл./выкл. (M)',
+  full: 'Весь экран', fullOff: 'Обычный экран',
+  levels: 'Уровни ', levelsTitle: 'К уровням (Esc)',
+  choose: 'Выбери уровень',
+  levelAria: (n, name, open, stars) => `Уровень ${n}: ${name}${open ? '' : ' (закрыт)'}${stars != null ? `, звёзд: ${stars}` : ''}`,
+  levelTag: (n) => `УРОВЕНЬ ${String(n).padStart(2, '0')}`,
+  locked: '🔒 сначала пройди предыдущий',
+  best: (s) => `рекорд ${s}`,
+  noScore: 'результата пока нет',
+  endless: 'БЕЗ КОНЦА', endlessLabel: 'Без конца',
+  unlockAfter: (n) => `🔒 откроется после уровня ${n}`,
+  unlockAll: (n) => `🔒 откроется после всех ${n} уровней`,
+  level: (n) => `Уровень ${n}`,
+  isNew: (tag) => `НОВОЕ · ${tag}`,
+  start: '▶ Старт ',
+  allLevels: 'Все уровни',
+  briefSay: (label, name) => `${label}: ${name}. Нажми Enter, чтобы начать.`,
+  next: 'Следующий уровень ▶ ',
+  unlocked: (name) => `${name}: открыто ▶`,
+  again: '↻ Ещё раз', retry: '↻ Попробовать снова',
+  lineEndless: 'Отличный забег! Лучший результат сохранится в этом браузере.',
+  lineLost: 'В этот раз не вышло. Прочитай подсказку ниже — и попробуем снова.',
+  line3: 'Идеально — все три звезды!',
+  line2: 'Пройдено! Здесь осталась ещё одна звезда.',
+  line1: 'Пройдено! Здесь ждут ещё две звезды.',
+  runOver: 'Забег окончен', cleared: 'Уровень пройден', failed: 'Уровень не пройден',
+  newBest: 'НОВЫЙ РЕКОРД',
+  upFrom: (n) => `Было ${n} ★`,
+  whatThisWas: 'Что это было: ',
+  resultSay: (title, score, stars) => `${title}. Очки: ${score}.${stars != null ? ` Звёзд: ${stars}.` : ''}`,
+  int: (n) => fmtNum(n, 'ru'),
+};
 const root = document.getElementById('game');
 if (root) {
-  new Game(root, {
+  root.lang = LANG;
+  const game = new (withEconomy(Game))(root, {   // economy.js adds the wallet, quests, shop and level-end chest to the shell
     id: 'neon-rift',
     title: 'Neon Rift',
     levels: LEVELS,
     endless: ARENA,
     immersive: true,
-    controls: 'Move: WASD or arrows (the camera decides where forward is) · Jump: Space — hold for a higher jump; Vera glides while you hold it · E: ability — Vera zaps, Brick ground-pounds (in the air), Pix sniffs out shards · Shift: Pix dashes · Switch hero: Tab or 1 2 3 · Camera: drag with the mouse, Z / X, wheel zooms · P pause · F full screen · M sound · Esc levels. Phone: thumb stick, JUMP / ACTION / SWITCH, drag to look, pinch to zoom. Gamepad: sticks, A jump, X ability, B dash, LB/RB switch, Start pause.',
-    howto: 'Every hero in a level has to stand in the portal to open it. Shards and the par time earn the other two stars. Progress is saved in this browser only.',
+    controls: {
+      en: 'Move: WASD or arrows (the camera decides where forward is) · Jump: Space — hold for a higher jump; Vera glides while you hold it · E: ability — Vera zaps, Brick ground-pounds (in the air), Pix sniffs out shards · Shift: Pix dashes · Switch hero: Tab or 1 2 3 · Camera: drag with the mouse, Z / X, wheel zooms · P pause · F full screen · M sound · Esc levels. Phone: thumb stick, JUMP / ACTION / SWITCH, drag to look, pinch to zoom. Gamepad: sticks, A jump, X ability, B dash, LB/RB switch, Start pause.',
+      ru: 'Ходьба: WASD или стрелки (вперёд — туда, куда смотрит камера) · Прыжок: Пробел — держи для высокого прыжка; пока держишь, Вера планирует · E: умение — Вера бьёт разрядом, Брик бьёт о землю (в прыжке), Пикс вынюхивает осколки · Shift: рывок Пикс · Смена героя: Tab или 1 2 3 · Камера: тяни мышью, Z / X, колесо — зум · P пауза · F весь экран · M звук · Esc уровни. Телефон: стик, ПРЫЖОК / УМЕНИЕ / СМЕНА, тяни для обзора, щипок — зум. Геймпад: стики, A прыжок, X умение, B рывок, LB/RB смена, Start пауза.',
+    },
+    howto: {
+      en: 'Every hero in a level has to stand in the portal to open it. Shards and the par time earn the other two stars. Progress is saved in this browser only.',
+      ru: 'Портал откроется, только когда в нём встанут все герои уровня. Осколки и норма времени приносят ещё две звезды. Прогресс сохраняется только в этом браузере.',
+    },
+    tr,
+    get ui() { return LANG === 'ru' ? SHELL_RU : null; },
+    menuExtra: () => langSwitch(),
     play,
+  });
+  // a switch repaints the open screen in the new language; progress and a running level are kept
+  window.addEventListener('neonrift:lang', () => {
+    root.lang = LANG;
+    if (game.mode === 'menu') { game.menu(); game.view.querySelector('.nr-lang [aria-pressed="true"]')?.focus({ preventScroll: true }); }
+    else if (game.mode === 'brief' && game.cur != null) game.brief(game.cur);
+    else relabelShell(game.stage);
   });
 }
