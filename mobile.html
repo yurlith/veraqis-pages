@@ -64,7 +64,7 @@
         "width": 1200,
         "height": 630
       },
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-06",
       "inLanguage": "en"
     },
     {
@@ -91,14 +91,14 @@
       "name": "VERAQIS Archiver Mobile",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Android 8.0 or later",
-      "softwareVersion": "2.19.0",
+      "softwareVersion": "2.19.1",
       "isAccessibleForFree": true,
       "offers": {
         "@type": "Offer",
         "price": "0",
         "priceCurrency": "EUR"
       },
-      "downloadUrl": "https://veraqis.tech/downloads/VERAQIS-Archiver-Mobile-Android-2.19.0.apk",
+      "downloadUrl": "https://veraqis.tech/downloads/VERAQIS-Archiver-Mobile-Android-2.19.1.apk",
       "description": "Offline Android file manager, archiver and reader. It scans archives before opening, extracts safe entries into a folder you choose, verifies copies with SHA-256, reads books and PDFs, keeps private files behind the device lock, and recovers SQLite rows on-device.",
       "publisher": {
         "@id": "https://veraqis.tech/#organization"
@@ -202,9 +202,9 @@
     <p class="lead">Files, archives and a reader in one offline app. An archive is checked
       <em>before</em> you open it, and a copy is read back and verified with SHA-256 before it is
       committed.</p>
-    <p class="note mt-14">Android 8.0+ · version 2.19.0 · offline · no network permission · beta</p>
+    <p class="note mt-14">Android 8.0+ · version 2.19.1 · offline · no network permission · beta</p>
     <div class="cta mt-22">
-      <a class="btn primary" href="downloads/VERAQIS-Archiver-Mobile-Android-2.19.0.apk" download>Download beta APK (59.6 MiB)</a>
+      <a class="btn primary" href="downloads/VERAQIS-Archiver-Mobile-Android-2.19.1.apk" download>Download beta APK (59.6 MiB)</a>
       <a class="btn ghost" href="downloads/SHA256SUMS.txt" download>Verify SHA-256</a>
     </div>
     <p class="note mt-14">No account and no telemetry. The app declares no <code>INTERNET</code>
@@ -230,7 +230,7 @@
 <section>
   <div class="wrap">
     <h2>What it does today</h2>
-    <p class="sub">Implemented in Mobile 2.19.0 and covered by its release checks. Recovery on the
+    <p class="sub">Implemented in Mobile 2.19.1 and covered by its release checks. Recovery on the
       phone is deliberately narrow — see the limits further down.</p>
     <div class="grid g2">
       <div class="card">
@@ -252,7 +252,7 @@
         <figure class="evidence-shot mw-320">
           <img src="assets/mobile-safety-scan-suspicious.png" width="320" height="640"
             alt="VERAQIS report dialog showing a Suspicious verdict, with the risk count and a recommendation to extract only trusted entries" loading="lazy" decoding="async" />
-          <figcaption>Legacy scan screen from Archiver Pro 1.8.0; the scan remains in Mobile 2.19.0 with
+          <figcaption>Legacy scan screen from Archiver Pro 1.8.0; the scan remains in Mobile 2.19.1 with
             updated controls. A bundled native-library entry (.so) is enough to flag an archive Suspicious.</figcaption>
         </figure>
       </div>
@@ -270,7 +270,8 @@
         <p>A library with import from ZIP and RAR, continue-where-you-left-off, highlights and notes
         with export, reading themes, and read-aloud. PDFs offer a reflowable Book view for text-based
         documents plus an Original page view for fixed layouts, with crop, zoom, bookmarks and a
-        remembered position.</p>
+        remembered position. Book view groups glyphs by their baselines so punctuation stays with its
+        sentence, and keeps all-caps section headings separate from the body text.</p>
       </div>
       <div class="card">
         <div class="ic">LOCK</div><h3>Private files</h3>
@@ -289,7 +290,7 @@
         <figure class="evidence-shot mw-320">
           <img src="assets/mobile-sqlite-recovery.png" width="320" height="640"
             alt="SQLite recovery result screen showing recovered rows, a freshness verdict, and structural row-identity findings for deleted rows" loading="lazy" decoding="async" />
-          <figcaption>Legacy Pro 1.8.0 result screen; SQLite row recovery is carried forward in Mobile 2.19.0.</figcaption>
+          <figcaption>Legacy Pro 1.8.0 result screen; SQLite row recovery is carried forward in Mobile 2.19.1.</figcaption>
         </figure>
       </div>
     </div>
@@ -298,7 +299,7 @@
 
 <section>
   <div class="wrap">
-    <h2>Screens from Mobile 2.19.0</h2>
+    <h2>Screens from Mobile 2.19.1</h2>
     <p class="sub">Captured from the release candidate on an Android 15 emulator. The book and file names
       are synthetic demo content; these are app screens, not mockups.</p>
     <div class="grid g2">
@@ -316,6 +317,11 @@
         <img src="assets/mobile-2.19-reader-pdf.png" width="1080" height="2340"
           alt="PDF in Original view with document page rendered, Original and Book view controls, zoom controls and page navigation" loading="lazy" decoding="async" />
         <figcaption>PDF: switch between the source page layout and the text-focused Book view.</figcaption>
+      </figure>
+      <figure class="evidence-shot mw-320">
+        <img src="assets/mobile-2.19.1-reader-book.png" width="1080" height="2340"
+          alt="PDF text in Book view with a complete heading, readable flowing paragraphs and correctly attached punctuation" loading="lazy" decoding="async" />
+        <figcaption>PDF Book view: text reflows to the phone width without isolating punctuation or splitting heading letters.</figcaption>
       </figure>
     </div>
   </div>
@@ -347,7 +353,7 @@
         instead of continuing unsafely.</li>
     </ul>
     <div class="callout warn">
-      <strong>Tested in an emulator, not on your phone.</strong> Mobile 2.19.0 was checked on Android 15 (API 35), x86_64, with networking disabled. Physical phones, manufacturer skins and third-party cloud storage providers were not tested.
+      <strong>Tested in an emulator, not on your phone.</strong> Mobile 2.19.1 was checked on Android 15 (API 35), x86_64, with networking disabled. Physical phones, manufacturer skins and third-party cloud storage providers were not tested.
     </div>
   </div>
 </section>
@@ -416,23 +422,25 @@
 
 <section class="band">
   <div class="wrap">
-    <h2>How 2.19.0 was checked</h2>
-    <p class="sub">Release checks for this APK ran in an isolated Android 15 (API 35) emulator with
-      network connectivity disabled. The <a href="/testing.html#android-release">test record</a> lists
-      the exact coverage and limits.</p>
+    <h2>How 2.19.1 was checked</h2>
+    <p class="sub">PDF patch checks ran on an isolated Android 15 (API 35) emulator with network
+      connectivity disabled. The <a href="/testing.html#android-release">test record</a> lists the
+      exact coverage and limits.</p>
     <div class="grid g3">
-      <div class="card"><h3 class="fs-17">258 instrumented checks, 0 failures</h3><p>APK tests passed
-        on the dedicated Android 15 emulator.</p></div>
-      <div class="card"><h3 class="fs-17">11 UI suites passed</h3><p>File operations, library and reader,
-        private-file protection, audit history, restore and redesigned screens were exercised.</p></div>
-      <div class="card"><h3 class="fs-17">Reader gestures passed</h3><p>Four checks covered text selection,
-        copy, page-edge turning and landscape reflow with bookmark preservation.</p></div>
+      <div class="card"><h3 class="fs-17">259 instrumented checks, 0 failures</h3><p>The full
+        instrumented suite passed on the dedicated Android 15 emulator.</p></div>
+      <div class="card"><h3 class="fs-17">PDF reflow regression passed</h3><p>Headings, punctuation,
+        line order and paragraph labels remain readable in Book view.</p></div>
+      <div class="card"><h3 class="fs-17">PDF reader screen checked</h3><p>A real text-based PDF
+        opened in Book view and flowed to the phone width.</p></div>
     </div>
+    <p class="note mt-16">The 11 full UI suites and four gesture checks recorded for 2.19.0 were not
+      rerun for this focused PDF patch. These are emulator results, not physical-device certification.</p>
     <p class="note mt-16">These are emulator results, not physical-device certification. The APK
       includes third-party licenses and notices. It remains a beta build and is signed with the
       published local beta certificate.</p>
     <div class="cta">
-      <a class="btn primary" href="downloads/VERAQIS-Archiver-Mobile-Android-2.19.0.apk" download>Download beta APK →</a>
+      <a class="btn primary" href="downloads/VERAQIS-Archiver-Mobile-Android-2.19.1.apk" download>Download beta APK →</a>
       <a class="btn ghost" href="/studio/new/">Recover in your browser</a>
     </div>
   </div>
@@ -486,7 +494,7 @@
       </div>
     </div>
     <hr>
-    <p class="note">© 2026 VERAQIS · <span class="mono">Site v0.2.1 · App v2.19.0</span></p>
+    <p class="note">© 2026 VERAQIS · <span class="mono">Site v0.2.1 · App v2.19.1</span></p>
   </div>
 </footer>
 
