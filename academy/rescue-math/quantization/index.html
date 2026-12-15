@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Quantization: how many bits does a signal need? | VERAQIS Academy</title>
+<meta name="description" content="Sound, images and sensor readings are smooth; files are not. Quantization decides how much detail you keep — and how much you lose for ever." />
+<link rel="canonical" href="https://veraqis.tech/academy/rescue-math/quantization/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/rescue-math/quantization/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/rescue-math/quantization/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/rescue-math/quantization/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Quantization: how many bits does a signal need?" />
+<meta property="og:description" content="Sound, images and sensor readings are smooth; files are not. Quantization decides how much detail you keep — and how much you lose for ever." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/rescue-math/quantization/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Academy", "item": "https://veraqis.tech/academy/"}, {"@type": "ListItem", "position": 3, "name": "Rescue Math: the Aurora archive", "item": "https://veraqis.tech/academy/rescue-math/"}, {"@type": "ListItem", "position": 4, "name": "Quantization: how many bits does a signal need?", "item": "https://veraqis.tech/academy/rescue-math/quantization/"}]}, {"@type": "LearningResource", "name": "Quantization: how many bits does a signal need?", "description": "Sound, images and sensor readings are smooth; files are not. Quantization decides how much detail you keep — and how much you lose for ever.", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Rescue Math: the Aurora archive", "url": "https://veraqis.tech/academy/rescue-math/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        VERAQIS
+      </a>
+      <span class="pill beta">beta</span>
+      <div class="links">
+        <a href="/recovery.html">Recovery</a>
+        <a href="/studio/engine/">Engine</a>
+        <a href="/mobile.html">Android</a>
+        <a href="/play/">Play</a>
+        <a href="/academy/" class="active">Academy</a>
+        <a href="/guides/">Guides</a>
+        <a href="/research/">Research</a>
+        <a href="/sqlite/">SQLite</a>
+        <a href="/archives/">Archives</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/download.html">Download</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/rescue-math/">Rescue Math: the Aurora archive</a> · lesson 7 / 7</p>
+<h1>Quantization: how many bits does a signal need?</h1>
+<p class="lead">Sound, images and sensor readings are smooth; files are not. Quantization decides how much detail you keep — and how much you lose for ever.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="4"><span></span></div>
+<div class="ac-story"><p class="who">Recovery lab, 04:40</p><p>The last block holds the ice-core measurements. The station had to squeeze them before sending. How many bits per reading can we afford without losing the science?</p></div>
+<div class="ac-learn"><h2>Two steps: sampling and quantization</h2><p><strong>Sampling</strong> measures the signal at regular moments. <strong>Quantization</strong> rounds each measurement to one of a fixed set of levels. With b bits you get 2ᵇ levels: 8 bits give 256, 16 bits give 65,536.</p>
+<h2>The error you choose</h2><p>Rounding moves each value at most half a step. Over a full scale split into 2ᵇ steps, the worst error is <span class="ac-formula">½ · 1/2ᵇ of full scale</span>. Every extra bit halves it. A handy rule for sound: each bit adds about 6 dB of signal-to-noise ratio — <span class="ac-formula">SNR ≈ 6.02·b + 1.76 dB</span>. That is why CDs (16 bits) reach about 98 dB.</p>
+<h2>Lossy compression is quantization on purpose</h2><p>JPEG and MP3 transform the data first (into frequencies), then quantize the parts our eyes and ears notice least more coarsely. The rounding is the part that is lost for ever: no recovery tool can bring back detail that was quantized away — it can only recover the bytes that were actually stored.</p></div>
+<h2>Try it</h2>
+<div id="ac-widget"><noscript>This part needs JavaScript.</noscript></div>
+<h2>Tasks</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Archive fragment recovered: <strong>SURVIVED.</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/rescue-math/crypto-basics/">← Cryptography: XOR, remainders and a tiny RSA</a><a class="btn primary" href="/academy/rescue-math/">Read the archive →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "rescue-math", "slug": "quantization", "badge": "Signal keeper", "bonus": 50, "widget": {"name": "quant", "opts": {"tol": 0.02}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "input", "points": 10, "q": "How many levels does 8-bit quantization have?", "kind": "num", "digest": "c1d87353abee2af10179ddd1b2194de0d6673e9ea72394a0a8b65df529d5356f"}, {"id": "t2", "type": "input", "points": 15, "q": "What is the smallest number of bits that keeps the worst-case error within 2% of full scale?", "hint": "Worst error = ½ · 1/2ᵇ of full scale. Find the smallest b with ½ · 1/2ᵇ ≤ 0.02.", "kind": "num", "digest": "27295d160dee45baee2fdaa86241bf9752ae1ac3ccd1c85c4f52b400ce6ce748"}, {"id": "t3", "type": "choice", "points": 10, "q": "Roughly what signal-to-noise ratio does 16-bit audio allow?", "options": ["16 dB", "48 dB", "98 dB", "256 dB"], "digest": "d370713f3d067343e9638792c773eecbbc982f2452b3675332edbd3448379271"}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Proof-first safety tools.</p>
+      </div>
+      <div>
+        <div class="colhead">Fix an error</div>
+        <a href="/guides/repair-corrupted-zip/">Corrupted ZIP file</a>
+        <a href="/guides/zip-file-wont-open/">A ZIP that will not open</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
+        <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Products</div>
+        <a href="/studio/engine/">Full engine — free in your browser</a>
+        <a href="/engine/">How the engine works</a>
+        <a href="/recovery.html">Verified ZIP recovery</a>
+        <a href="/mobile.html">VERAQIS Archiver for Android</a>
+        <a href="/studio/">VERAQIS Studio (in-browser)</a>
+        <a href="/download.html">Downloads &amp; release status</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <div class="colhead">Evidence</div>
+        <a href="/reference/evidence-model/">Evidence model</a>
+        <a href="/testing.html">Test record</a>
+        <a href="/research/">Research</a>
+        <a href="/formats/zip/">ZIP format reference</a>
+        <a href="/formats/">All format references</a>
+        <a href="/play/">Archive safety games</a>
+        <a href="/reference/">Reference &amp; glossary</a>
+        <a href="/reports.html">Reports &amp; verification</a>
+      </div>
+      <div>
+        <div class="colhead">Company</div>
+        <a href="/about.html">About VERAQIS</a>
+        <a href="/contact.html">Contact / Support</a>
+        <a href="/security.html">Security</a>
+        <a href="/changelog.html">Changelog</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · offline-first, no telemetry · <span class="mono">v0.2.1 beta</span> ·
+      this site is statically hosted and does not upload files or send telemetry.
+      <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>

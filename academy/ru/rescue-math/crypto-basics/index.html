@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Криптография: XOR, остатки и крошечный RSA | VERAQIS Academy</title>
+<meta name="description" content="Как открытое число может запереть сообщение так, чтобы открыть его могло только одно секретное? С помощью школьной арифметики — на циферблате." />
+<link rel="canonical" href="https://veraqis.tech/academy/ru/rescue-math/crypto-basics/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/rescue-math/crypto-basics/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/rescue-math/crypto-basics/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/rescue-math/crypto-basics/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Криптография: XOR, остатки и крошечный RSA" />
+<meta property="og:description" content="Как открытое число может запереть сообщение так, чтобы открыть его могло только одно секретное? С помощью школьной арифметики — на циферблате." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/ru/rescue-math/crypto-basics/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Академия", "item": "https://veraqis.tech/academy/ru/"}, {"@type": "ListItem", "position": 3, "name": "Математика спасения: архив «Авроры»", "item": "https://veraqis.tech/academy/ru/rescue-math/"}, {"@type": "ListItem", "position": 4, "name": "Криптография: XOR, остатки и крошечный RSA", "item": "https://veraqis.tech/academy/ru/rescue-math/crypto-basics/"}]}, {"@type": "LearningResource", "name": "Криптография: XOR, остатки и крошечный RSA", "description": "Как открытое число может запереть сообщение так, чтобы открыть его могло только одно секретное? С помощью школьной арифметики — на циферблате.", "inLanguage": "ru", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Математика спасения: архив «Авроры»", "url": "https://veraqis.tech/academy/ru/rescue-math/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Перейти к содержимому</a>
+<header>
+  <div class="wrap">
+    <nav aria-label="Основное меню">
+      <a class="brand" href="/">
+        <svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        VERAQIS
+      </a>
+      <span class="pill beta">beta</span>
+      <div class="links">
+        <a href="/recovery.html">Восстановление</a>
+        <a href="/studio/engine/">Движок</a>
+        <a href="/mobile.html">Android</a>
+        <a href="/play/">Игры</a>
+        <a href="/academy/ru/" class="active">Академия</a>
+        <a href="/guides/">Руководства</a>
+        <a href="/research/">Исследования</a>
+        <a href="/sqlite/">SQLite</a>
+        <a href="/archives/">Архивы</a>
+        <a href="/docs.html">Документация</a>
+        <a href="/download.html">Скачать</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/ru/rescue-math/">Математика спасения: архив «Авроры»</a> · урок 6 / 7</p>
+<h1>Криптография: XOR, остатки и крошечный RSA</h1>
+<p class="lead">Как открытое число может запереть сообщение так, чтобы открыть его могло только одно секретное? С помощью школьной арифметики — на циферблате.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="4"><span></span></div>
+<div class="ac-story"><p class="who">Лаборатория восстановления, 04:10</p><p>Личное сообщение станции зашифровано открытым ключом лаборатории. Открыть его может только закрытый ключ из нашего сейфа. Пора понять, как устроен этот замок.</p></div>
+<div class="ac-learn"><h2>XOR как шифр</h2><p>Сделай XOR сообщения со случайным ключом той же длины — получится шум; сделай XOR шума с тем же ключом — сообщение вернётся. Если ключ по-настоящему случаен и используется один раз, такой «одноразовый блокнот» взломать невозможно. Беда практическая: нужен секретный ключ длиной во всё, что ты когда-либо отправишь.</p>
+<h2>Арифметика на циферблате</h2><p>«17 mod 5» — это остаток от деления 17 на 5, то есть 2. Представь часы на 5 делений: сделай 17 шагов — окажешься на 2. Умножение и степени тоже работают на циферблате, и степени «закручиваются» так, что вперёд их считать легко, а назад, на огромном циферблате, — очень трудно.</p>
+<h2>RSA в одном абзаце</h2><p>Возьмём два простых числа, здесь 11 и 13. Их произведение n = 143 — размер циферблата. Выберем открытую степень e = 7. Существует закрытая степень d, такая что возведение в e, а потом в d возвращает любое число на этом циферблате обратно. Зашифровать может кто угодно: <span class="ac-formula">c = mᵉ mod n</span>. Расшифровать — только владелец d: <span class="ac-formula">m = cᵈ mod n</span>. Чтобы найти d, нужны оба простых множителя, а разложить n из двух простых по 300 цифр не под силу ни одному компьютеру. Наши простые числа нарочно крошечные: всё можно проверить вручную.</p></div>
+<h2>Попробуй сам</h2>
+<div id="ac-widget"><noscript>Для этой части нужен JavaScript.</noscript></div>
+<h2>Задания</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Фрагмент архива восстановлен: <strong>ВСЕ</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/ru/rescue-math/hashes/">← Хеши: отпечаток для каждого файла</a><a class="btn primary" href="/academy/ru/rescue-math/quantization/">Квантование: сколько битов нужно сигналу? →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "rescue-math", "slug": "crypto-basics", "badge": "Хранитель ключа", "bonus": 50, "widget": {"name": "rsa", "opts": {"p": 11, "q": 13, "e": 7}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "input", "points": 10, "q": "17 mod 5 = ?", "kind": "num", "digest": "19bbd5473f964a7db0835efdc30cb64bbb4de5698d4eeb95b05c6bc321b0ae98"}, {"id": "t2", "type": "input", "points": 10, "q": "3⁴ mod 7 = ?", "hint": "3⁴ = 81. Что останется, если убрать столько семёрок, сколько поместится?", "kind": "num", "digest": "f8f8496407637fe78bbe584eab49dd85dbc660a4c3bad2c95bab3218b5d177e0"}, {"id": "t3", "type": "input", "points": 20, "q": "Станция отправила c = 20 открытым ключом (n = 143, e = 7). Какое число m она отправила?", "hint": "Воспользуйся инструментом выше: закрытый ключ d указан в его заголовке. Или шифруй числа, пока не получишь такое же c.", "kind": "num", "digest": "482b540aa387c653208693aa23428499bc34f03f25c36aebb4a99434a292e25c"}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Инструменты безопасности, где всё доказуемо.</p>
+      </div>
+            <div>
+        <div class="colhead">Исправить ошибку</div>
+        <a href="/guides/repair-corrupted-zip/">Повреждённый ZIP-файл</a>
+        <a href="/guides/zip-file-wont-open/">ZIP не открывается</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/tools/zip-checker/">Проверить ZIP в браузере</a>
+        <a href="/guides/">Все руководства</a>
+      </div>
+      <div>
+        <div class="colhead">Продукты</div>
+        <a href="/studio/engine/">Полный движок — бесплатно в браузере</a>
+        <a href="/engine/">Как работает движок</a>
+        <a href="/recovery.html">Проверяемое восстановление ZIP</a>
+        <a href="/mobile.html">VERAQIS Archiver для Android</a>
+        <a href="/studio/">VERAQIS Studio (в браузере)</a>
+        <a href="/download.html">Загрузки и статус релизов</a>
+        <a href="/pricing.html">Цены</a>
+      </div>
+      <div>
+        <div class="colhead">Доказательства</div>
+        <a href="/reference/evidence-model/">Модель доказательств</a>
+        <a href="/testing.html">Журнал тестов</a>
+        <a href="/research/">Исследования</a>
+        <a href="/formats/zip/">Справочник по формату ZIP</a>
+        <a href="/formats/">Все справочники форматов</a>
+        <a href="/play/">Игры о безопасности архивов</a>
+        <a href="/reference/">Справочник и глоссарий</a>
+        <a href="/reports.html">Отчёты и проверка</a>
+      </div>
+      <div>
+        <div class="colhead">Компания</div>
+        <a href="/about.html">О VERAQIS</a>
+        <a href="/contact.html">Контакты и поддержка</a>
+        <a href="/security.html">Безопасность</a>
+        <a href="/changelog.html">Журнал изменений</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · <span class="mono">v0.2.1 beta</span></p>
+  </div>
+</footer>
+</body>
+</html>
