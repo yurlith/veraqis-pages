@@ -27,6 +27,8 @@ const LIFE = {
   lab: { moths: 10, mothCol: ['#e0fffa', '#c8f6ff'], beetles: 6, beetleGlow: '#3cffd0' },
   ice: { birds: { n: 6, kind: 'raven', col: '#1b1d24' }, fireflies: { n: 26, col: '#dff6ff' }, moths: 6, mothCol: ['#ffffff', '#e0f2fe'] },
   falls: { fireflies: { n: 40, col: '#e9ff8a' }, butterflies: 12, dragonflies: 7, beetles: 8, ants: 2, birds: { n: 6, kind: 'raven', col: '#20242a' }, flowers: true },
+  metro: { moths: 14, mothCol: ['#ffe2b0', '#ffcf8a'], fireflies: { n: 30, col: '#7ff5e0' }, beetles: 8, beetleGlow: '#4fd1c5', birds: { n: 4, kind: 'bat', col: '#101614' } },   // ch6
+  dunes: { butterflies: 6, beetles: 10, ants: 3, dragonflies: 3, birds: { n: 6, kind: 'gull', col: '#f6ead2' } },                                                     // ch7
 };
 const BUTTERFLY_COLS = ['#ff9f1c', '#ffd23f', '#5ee7ff', '#f472b6', '#a78bfa', '#ffffff'];
 

@@ -11,20 +11,22 @@ import { h, sfx, progress, toast } from '../core.js';
 import { tr, fmtNum, LANG } from './i18n.js';
 import { LEVELS } from './levels.js';
 import { levelPuzzles } from './puzzles.js';
+import { MATS, MAT_IDS } from './buildcore.js';
 
 const T = (en, ru) => ({ en, ru });
 const KEY = 'veraqis.neonrift.bank';
 const MKEY = 'veraqis.neonrift.missions';
-const BOSS_LEVELS = [8, 11, 12, 16, 20, 24];
+const BOSS_LEVELS = [8, 11, 12, 16, 20, 24, 28, 32];
 
 // ---------------------------------------------------------------- the store
-function blank() { return { v: 1, coins: 0, gems: 0, earned: 0, found: {}, solved: {}, owned: {}, worn: { vera: {}, pix: {}, brick: {} }, claimed: {}, starsPaid: {}, missionGem: {}, nohit: {}, runs: 0, chests: 0 }; }
+function blank() { return { v: 1, coins: 0, gems: 0, earned: 0, found: {}, solved: {}, owned: {}, worn: { vera: {}, pix: {}, brick: {} }, claimed: {}, starsPaid: {}, missionGem: {}, nohit: {}, runs: 0, chests: 0, coop: {} }; }
 export function bank() {
   try {
     const v = JSON.parse(window.localStorage.getItem(KEY) || 'null');
     if (!v || typeof v !== 'object') return blank();
     const b = { ...blank(), ...v };
     for (const k of ['found', 'solved', 'owned', 'claimed', 'starsPaid', 'missionGem', 'nohit']) if (!b[k] || typeof b[k] !== 'object') b[k] = {};
+    if (!b.coop || typeof b.coop !== 'object') b.coop = {};     // online co-op record (online.js): wins, trios, missions, badges
     if (!b.worn || typeof b.worn !== 'object') b.worn = blank().worn;
     for (const id of ['vera', 'pix', 'brick']) if (!b.worn[id] || typeof b.worn[id] !== 'object') b.worn[id] = {};
     b.coins = Math.max(0, Math.floor(Number(b.coins) || 0)); b.gems = Math.max(0, Math.floor(Number(b.gems) || 0));
@@ -32,6 +34,15 @@ export function bank() {
   } catch { return blank(); }
 }
 function save(b) { try { window.localStorage.setItem(KEY, JSON.stringify(b)); } catch { /* storage unavailable */ } }
+// construction materials (build.js, buildcore.js MATS): { scrap, crystal, timber, ice, cable } in the same save
+export function mats() { const b = bank(); return b.mats && typeof b.mats === 'object' ? { ...b.mats } : {}; }
+export function addMats(delta) {
+  const b = bank();
+  const m = b.mats && typeof b.mats === 'object' ? b.mats : {};
+  for (const k of Object.keys(delta || {})) { const v = Math.floor(Number(delta[k]) || 0); if (v) m[k] = Math.max(0, (Math.floor(Number(m[k]) || 0)) + v); }
+  b.mats = m; save(b);
+  return { ...m };
+}
 const missionsDone = () => { try { const v = JSON.parse(window.localStorage.getItem(MKEY) || '[]'); return Array.isArray(v) ? v : []; } catch { return []; } };
 
 // ---------------------------------------------------------------- equipment
@@ -108,6 +119,10 @@ function questList() {
     { id: 'q_bosses', title: T('Defeat 3 bosses', 'Победи 3 боссов'), need: 3, have: (b, p) => BOSS_LEVELS.filter((n) => p.levels[n] && p.levels[n].stars > 0).length, reward: [0, 2] },
     { id: 'q_nohit5', title: T('Finish 5 levels without taking a hit', 'Пройди 5 уровней без единого удара'), need: 5, have: (b) => Object.keys(b.nohit).length, reward: [0, 2] },
     { id: 'q_puzzles_all', title: T('Solve every puzzle', 'Реши все загадки'), need: LEVELS.reduce((a, _, i) => a + levelInfo(i).puzzles.length, 0), have: (b) => Object.keys(b.solved).length, reward: [0, 5] },
+    // online co-op (counted only from team missions the server confirmed; see grant() below)
+    { id: 'q_coop1', title: T('Finish a team mission online', 'Выполни командную миссию онлайн'), need: 1, have: (b) => Number(b.coop.wins) || 0, reward: [40, 0] },
+    { id: 'q_coop_trio', title: T('Finish a team mission with three players', 'Выполни командную миссию втроём'), need: 1, have: (b) => Number(b.coop.trios) || 0, reward: [0, 1] },
+    { id: 'q_coop5', title: T('Finish 5 different team missions', 'Выполни 5 разных командных миссий'), need: 5, have: (b) => Object.keys(b.coop.missions || {}).length, reward: [0, 2] },
   ];
   ch.forEach((c, k) => {
     const ids = [];
@@ -124,6 +139,34 @@ function questState(b) {
   });
 }
 const claimable = (b) => questState(b).filter((qq) => qq.done && !qq.claimed).length;
+
+// ---------------------------------------------------------------- online rewards (online.js, teams.js)
+// Called only with amounts the server returned for a run or a team quest it verified (nr_claim_coop, nr_team_claim).
+// coop = { mission, trio } also counts the team mission for the co-op quests and badges.
+export const COOP_BADGES = [
+  { id: 'link', icon: '🤝', name: T('First Link', 'Первая связка'), test: (c) => (c.wins | 0) >= 1 },
+  { id: 'trio', icon: '🔺', name: T('Trio', 'Трио'), test: (c) => (c.trios | 0) >= 1 },
+  { id: 'ten', icon: '🎖️', name: T('Team Player', 'Командный игрок'), test: (c) => (c.wins | 0) >= 10 },
+  { id: 'tour', icon: '🧭', name: T('Globetrotter', 'Путешественник'), test: (c) => Object.keys(c.missions || {}).length >= 10 },
+];
+export function grant({ coins = 0, gems = 0, coop = null } = {}) {
+  const b = bank();
+  const c = Math.max(0, Math.floor(Number(coins) || 0));
+  const g = Math.max(0, Math.floor(Number(gems) || 0));
+  b.coins += c; b.gems += g; b.earned += c;
+  const fresh = [];
+  if (coop && coop.mission) {
+    const k = b.coop;
+    k.wins = (k.wins | 0) + 1;
+    if (coop.trio) k.trios = (k.trios | 0) + 1;
+    k.missions = k.missions && typeof k.missions === 'object' ? k.missions : {};
+    k.missions[coop.mission] = (k.missions[coop.mission] | 0) + 1;
+    k.badges = k.badges && typeof k.badges === 'object' ? k.badges : {};
+    for (const bd of COOP_BADGES) if (!k.badges[bd.id] && bd.test(k)) { k.badges[bd.id] = Date.now(); fresh.push(bd); }
+  }
+  save(b);
+  return { coins: b.coins, gems: b.gems, badges: fresh };
+}
 const priceText = (c) => [c[0] ? `◉ ${fmtNum(c[0])}` : '', c[1] ? `◆ ${c[1]}` : ''].filter(Boolean).join(' + ');
 
 // the last level's rewards, for the result screen (set in finish(), shown by withEconomy's result())
@@ -314,6 +357,12 @@ export function withEconomy(Base) {
     }
     paintInventory(body) {
       const b = bank();
+      // construction materials (gathered in levels, spent in the Hideout and at build spots)
+      const have = b.mats && typeof b.mats === 'object' ? b.mats : {};
+      body.append(h('h3', { class: 'nr-eco-sub' }, tr(T('Materials', 'Материалы'))),
+        h('div', { class: 'nr-inv-mats' }, ...MAT_IDS.map((m) => h('span', { class: 'nr-inv-mat nr-inv-mat--' + m, title: tr(MATS[m].name) },
+          h('i', { 'aria-hidden': 'true' }, MATS[m].icon), h('b', null, fmtNum(Math.floor(Number(have[m]) || 0))), h('small', null, tr(MATS[m].name))))),
+        h('p', { class: 'g-dim nr-eco-note' }, tr(T('Drones and turrets drop scrap and cable, each world its own material; salvage caches wait beside checkpoints. Build with them in the Hideout and at build spots.', 'Дроны и турели роняют лом и кабель, каждый мир — свой материал; тайники со снабжением ждут у чекпоинтов. Строй из них в Убежище и на стройплощадках.'))));
       for (const hero of ['vera', 'pix', 'brick']) {
         const slots = h('div', { class: 'nr-inv-row' });
         for (const slot of ['gear', 'charm']) {

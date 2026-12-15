@@ -265,7 +265,10 @@ export function buildWorld(def, { R = null, models = null, render = null } = {})
     r.minX = r.x - r.hx; r.maxX = r.x + r.hx; r.minY = r.y - r.hy; r.maxY = r.y + r.hy; r.minZ = r.z - r.hz; r.maxZ = r.z + r.hz;
   }
   const blocks = (Array.isArray(def.blocks) ? def.blocks : []).filter((b) => b && Array.isArray(b.p) && Array.isArray(b.s));
-  const statics = blocks.map((b) => boxRec('static', b.p, b.s, b));
+  // def.solids: static boxes drawn by someone else (buildings.js: walls, floors and furniture of the enterable
+  // buildings); camera rays pass through the ones whose source carries noCam (the cut-away while indoors)
+  const solids = (Array.isArray(def.solids) ? def.solids : []).filter((b) => b && Array.isArray(b.p) && Array.isArray(b.s));
+  const statics = blocks.map((b) => boxRec('static', b.p, b.s, b)).concat(solids.map((b) => boxRec('static', b.p, b.s, b)));
   const grid = makeGrid(statics);
   const bounds = { minX: Infinity, minY: Infinity, minZ: Infinity, maxX: -Infinity, maxY: -Infinity, maxZ: -Infinity };
   for (const c of statics) {
@@ -611,6 +614,7 @@ export function buildWorld(def, { R = null, models = null, render = null } = {})
   // ---------------------------------------------------------------- solid ray casts
   // castSolid fills RC with the nearest solid (static + dynamic) along a unit direction.
   const RC = { t: 0, rec: null, nx: 0, ny: 0, nz: 0 };
+  const CAMR = { on: false };     // a camera ray (raycast opts.cam): skips static solids flagged noCam
   function castSolid(ox, oy, oz, dx, dy, dz, maxT, skip, staticOnly) {
     let best = maxT; let rec = null; let axis = 0;
     const g = grid;
@@ -644,6 +648,7 @@ export function buildWorld(def, { R = null, models = null, render = null } = {})
           const c = cell[k];
           if (c.stamp === st) continue;
           c.stamp = st;
+          if (CAMR.on && c.src && c.src.noCam) continue;
           if (rayBox(ox, oy, oz, dx, dy, dz, c, best)) { best = RB.t; rec = c; axis = RB.axis; }
         }
         const tn = tmx < tmz ? tmx : tmz;
@@ -1172,8 +1177,8 @@ export function buildWorld(def, { R = null, models = null, render = null } = {})
     e.phases = ph.map((P) => {
       const ids = Array.isArray(P.ids) ? P.ids.map(String) : null;
       const pick = (list) => list.filter((o) => !ids || ids.includes(String(o.id ?? (o.src && o.src.id))));
-      const need = ['plates', 'nodes', 'switches', 'cracked', 'minions'].includes(P.need) ? P.need : 'timer';
-      return { need, window: num(P.window, 6), hits: Math.max(1, Math.round(num(P.hits, 3))), rate: Math.max(0.3, num(P.rate, 1)),
+      const need = ['plates', 'nodes', 'switches', 'cracked', 'minions', 'signals'].includes(P.need) ? P.need : 'timer';
+      return { need, ids, window: num(P.window, 6), hits: Math.max(1, Math.round(num(P.hits, 3))), rate: Math.max(0.3, num(P.rate, 1)),
         at: Array.isArray(P.at) ? V(at(P.at, 0), at(P.at, 1), at(P.at, 2)) : null, attacks: Array.isArray(P.attacks) ? P.attacks : ['volley'],
         minions: Math.max(0, Math.round(num(P.minions, need === 'minions' ? 3 : 0))), adds: Math.max(0, Math.round(num(P.adds, 0))),
         sweepLen: num(P.sweepLen, 16), floor: fin(P.floor) ? +P.floor : fin(src.floor) ? +src.floor : null,
@@ -1219,7 +1224,7 @@ export function buildWorld(def, { R = null, models = null, render = null } = {})
     return out.set(e.rx + off.x * c + off.z * s, e.ry + off.y, e.rz - off.x * s + off.z * c);
   }
   function newEnemy(src, type, x, y, z) {
-    const vis = newEnemyVis(type);
+    const vis = newEnemyVis(typeof src.model === 'string' && src.model ? src.model : type);   // a level can give the AI another look (ch6art.js)
     const e = { kind: 'enemy', type, src, alive: true, solid: false, stamp: 0, armoured: false,
       x, y, z, rx: x, ry: y, rz: z, yaw: num(src.yaw, 0), state: 'idle', t: 0, stun: 0, deadT: 0, gone: false,
       vis, eyeOff: null, muzOff: null, eye: V(x, y, z), muz: V(x, y, z), aimV: V(x, y, z), aimOn: false, target: null,
@@ -2149,6 +2154,7 @@ export function buildWorld(def, { R = null, models = null, render = null } = {})
       if (e.window <= 0) {
         let ready = false;
         if (P.need === 'nodes' || P.need === 'switches') ready = P.recs.length > 0 && P.recs.every((r) => r.on);
+        else if (P.need === 'signals') ready = !!P.ids && P.ids.length > 0 && P.ids.every((id) => sig(id).on);   // signals set from outside (ch6.js sunbeams)
         else if (P.need === 'cracked') ready = P.recs.length > 0 && P.recs.every((r) => !r.solid);
         else if (P.need === 'minions') { ready = e.minions.length > 0 && e.minions.every((m) => !m.alive) && !e.used; }
         else ready = e.cycle % 10 > 6.5;
@@ -2462,7 +2468,9 @@ export function buildWorld(def, { R = null, models = null, render = null } = {})
     const solidOnly = !opts || opts.solidOnly !== false;
     const maxT = num(maxDist, 100);
     const ox = origin.x; const oy = origin.y; const oz = origin.z;
+    CAMR.on = !!(opts && opts.cam);
     castSolid(ox, oy, oz, RD.x, RD.y, RD.z, maxT, null, false);
+    CAMR.on = false;
     let best = RC.rec ? RC.t : Infinity; let rec = RC.rec; let nx = RC.nx; let ny = RC.ny; let nz = RC.nz;
     if (!solidOnly && findTarget(ox, oy, oz, RD.x, RD.y, RD.z, Math.min(maxT, best), 0, best, false) && TGT.t < best) {
       best = TGT.t; rec = TGT.rec; nx = -RD.x; ny = -RD.y; nz = -RD.z;

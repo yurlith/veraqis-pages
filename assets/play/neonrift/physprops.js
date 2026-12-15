@@ -712,9 +712,11 @@ const LANTERN = {
   sky: { body: '#ffb347', light: '#ffd9a0', kind: 'paper' }, lava: { body: '#ff8a3d', light: '#ffb070', kind: 'brazier' },
   abyss: { body: '#2ee6c8', light: '#8ff7e4', kind: 'pod' }, lab: { body: '#3cffd0', light: '#b8fff0', kind: 'holo' },
   ice: { body: '#ffd166', light: '#fff0c0', kind: 'storm' }, falls: { body: '#ffc46b', light: '#ffe2a8', kind: 'paper' },
+  metro: { body: '#ffb347', light: '#ffd9a0', kind: 'storm' }, dunes: { body: '#ffd166', light: '#fff0c0', kind: 'brazier' },
 };
 const BANNER = { neon: ['#ff2e88', '#22d3ee'], crystal: ['#8b5cf6', '#22d3ee'], sky: ['#f97316', '#fde68a'], lava: ['#7f1d1d', '#f59e0b'],
-  abyss: ['#0f766e', '#a855f7'], lab: ['#e2e8f0', '#14b8a6'], ice: ['#1e3a8a', '#e0f2fe'], falls: ['#166534', '#fbbf24'] };
+  abyss: ['#0f766e', '#a855f7'], lab: ['#e2e8f0', '#14b8a6'], ice: ['#1e3a8a', '#e0f2fe'], falls: ['#166534', '#fbbf24'],
+  metro: ['#1f4a40', '#ffb347'], dunes: ['#b45309', '#fde68a'] };
 const LEAVES = {
   neon: { cols: ['#f5f3ff', '#ff7ae0', '#67e8f9'], size: [0.16, 0.12], glow: 0.2, n: 40 },
   crystal: { cols: ['#93c5fd', '#c4b5fd'], size: [0.05, 0.05], glow: 1.4, n: 36 },
@@ -724,6 +726,8 @@ const LEAVES = {
   lab: { cols: ['#a5f3fc', '#e0f2fe'], size: [0.05, 0.05], glow: 1.0, n: 20 },
   ice: { cols: ['#ffffff', '#e0f2fe'], size: [0.07, 0.07], glow: 0.15, n: 40 },
   falls: { cols: ['#84cc16', '#a3a33a', '#d6a23a', '#65a30d'], size: [0.13, 0.08], glow: 0, n: 56 },
+  metro: { cols: ['#c9b48a', '#7f8f86', '#ffcf8a'], size: [0.09, 0.07], glow: 0.15, n: 30 },
+  dunes: { cols: ['#f1d7a8', '#e2bd85', '#fff3d6'], size: [0.06, 0.05], glow: 0, n: 60 },
 };
 const QK = { high: 1, medium: 0.6, low: 0.3 };
 

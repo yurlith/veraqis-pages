@@ -7,6 +7,7 @@
 // · Brick 1.7; tunnels 1.1 m high (Pix only); crates 1.4 m (Brick pushes them).
 
 import { mapText, tr, plural } from './i18n.js';
+import { LEVELS67 } from './levels6.js';
 
 // ---------- geometry helpers ----------
 const q = (v) => Math.round(v * 1000) / 1000;
@@ -2367,6 +2368,7 @@ export const LEVELS = [
   riddleFalls(),
   stormPass(),
   theRunaway(),
+  ...LEVELS67,          // chapters 6–7: the Drowned Line and the Glass Desert (levels6.js)
 ];
 
 // =====================================================================================================
@@ -2971,7 +2973,7 @@ function addEnemies(def, i, lv) {
   const add = [];
   crawlers.forEach((c) => {
     const p = spotNear(def, c.p[0], c.p[1], c.p[2], 1.6);
-    if (p) add.push({ type: 'crawler', variant: 'swift', p, range: Math.max(c.range || 6, 6), extra: 1 });
+    if (p) add.push({ type: 'crawler', variant: 'swift', p, range: Math.max(c.range || 6, 6), extra: 1, ...(c.model ? { model: c.model } : {}) });
   });
   if (i >= 4 && crawlers.length) {
     const c = crawlers[crawlers.length - 1];

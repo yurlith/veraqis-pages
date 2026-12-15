@@ -1,0 +1,86 @@
+/* VERAQIS Play — NEON RIFT: the Online menu and the in-level room strip (online.js, account.js, teams.js).
+   Loaded by online.js as a same-origin stylesheet (the page CSP allows style-src 'self'). Touch targets ≥ 44 px. */
+.nr-on-bar{display:flex;flex-wrap:wrap;gap:8px;margin:-6px 0 14px}
+.nr-on-bar .g-btn{min-height:44px;display:inline-flex;align-items:center;gap:4px}
+.nr-on-open{border-color:rgba(94,231,255,.55);background:linear-gradient(135deg,rgba(94,231,255,.16),rgba(167,139,250,.16))}
+.nr-on-open.live{border-color:#3ddc97;box-shadow:0 0 18px rgba(61,220,151,.35)}
+.nr-on-acct{max-width:14em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nr-on-body{display:grid;gap:12px;max-width:760px}
+.nr-on-card{padding:14px 16px;border-radius:14px;background:rgba(34,24,64,.72);border:1px solid var(--g-line,rgba(255,255,255,.12))}
+.nr-on-card h3{margin:0 0 8px;font-size:17px}
+.nr-on-card p{margin:0 0 10px}
+.nr-on-card--quiet{background:rgba(20,14,40,.5)}
+.nr-on-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.nr-on-row .g-btn{min-height:44px}
+.nr-on-field{display:grid;gap:6px;margin:0 0 10px}
+.nr-on-field>span{font-size:13px;color:var(--g-mut,#bdb4e0)}
+.nr-on-input{min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid rgba(167,139,250,.45);background:rgba(10,6,24,.75);color:#fff;font:600 16px/1.2 inherit;max-width:100%;box-sizing:border-box}
+.nr-on-input:focus{outline:2px solid #5ee7ff;outline-offset:1px}
+.nr-on-code{width:9.5em;letter-spacing:.18em;text-transform:uppercase;font-family:var(--mono,monospace)}
+.nr-on-level{width:100%;margin:0 0 10px}
+.nr-on-msg{min-height:1.4em;margin:2px 0;font-weight:600}
+.nr-on-msg:empty{display:none}
+.nr-on-msg--bad{color:#ff8a94}
+.nr-on-msg--good{color:#5ef0b0}
+.nr-on-dev{margin:0;padding:6px 10px;border-radius:8px;border:1px dashed #ffd166;color:#ffd166;font:600 13px/1.35 var(--mono,monospace)}
+.nr-on-note{color:#ffd166}
+.nr-on-start{width:100%}
+.nr-on-busy{opacity:.6;cursor:progress}
+.nr-on-hero.on{border-color:currentColor;box-shadow:0 0 14px currentColor}
+.nr-on-hero--vera{color:#c4b5fd}.nr-on-hero--pix{color:#7df9ff}.nr-on-hero--brick{color:#ffc46b}
+.nr-on-existing summary{cursor:pointer;min-height:32px;font-weight:700}
+.nr-on-existing[open] summary{margin-bottom:8px}
+.nr-on-del{margin-left:auto}
+.nr-on-room{text-align:left}
+.nr-on-roomcode{font:900 34px/1.1 var(--mono,monospace);letter-spacing:.22em;color:#5ee7ff;margin:0 0 10px;text-shadow:0 0 18px rgba(94,231,255,.45)}
+.nr-on-team .nr-on-roomcode{display:inline;font-size:20px}
+.nr-on-players,.nr-on-members,.nr-on-board{list-style:none;margin:6px 0 10px;padding:0;display:grid;gap:6px}
+.nr-on-players li,.nr-on-members li,.nr-on-board li{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:rgba(10,6,24,.5)}
+.nr-on-players li.me,.nr-on-members li.me,.nr-on-board li.me{outline:1px solid rgba(94,231,255,.6)}
+.nr-on-mn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nr-on-rank{width:1.6em;text-align:center;font-weight:900;color:#ffd166}
+.nr-on-hic{width:1.4em;text-align:center}
+.nr-on-hic--vera{color:#a78bfa}.nr-on-hic--pix{color:#5ee7ff}.nr-on-hic--brick{color:#ffb347}
+.nr-on-mission{padding:8px 0}
+.nr-on-run{margin:12px 0;padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(20,14,40,.65)}
+.nr-on-run p{margin:4px 0}
+.nr-on-run--paid{border-color:#3ddc97}
+.nr-on-run--failed,.nr-on-run--error{border-color:#ff8a94}
+.nr-on-badgenew{color:#ffd166;font-weight:700}
+.nr-on-badges p{display:flex;flex-wrap:wrap;gap:6px}
+.nr-on-badge{padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.14);opacity:.45}
+.nr-on-badge.on{opacity:1;border-color:#ffd166;color:#ffd166}
+.nr-on-notice{border-color:#ffd166}
+.nr-on-soon h3{color:#5ee7ff}
+.nr-on-tq .nr-claim{min-height:40px}
+
+/* in a level: the room strip under the HUD, the emote buttons on the right */
+.nr-net{position:absolute;left:50%;top:104px;transform:translateX(-50%);z-index:6;display:grid;justify-items:center;gap:4px;pointer-events:none;max-width:min(96%,720px)}
+.nr-net-bar{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;padding:4px 8px;border-radius:999px;background:rgba(8,5,20,.62);font:600 12px/1.2 var(--mono,monospace);color:#e6defc}
+.nr-net-code{color:#5ee7ff;font-weight:800}
+.nr-net-who{display:flex;flex-wrap:wrap;gap:4px}
+.nr-net-p{padding:1px 7px;border-radius:999px;border:1px solid #fff;white-space:nowrap}
+.nr-net-p i{font-style:normal;font-weight:800}
+.nr-net-p.me{background:rgba(255,255,255,.12)}
+.nr-net-p.off{opacity:.55;border-style:dashed}
+.nr-net-st{display:none;color:#ffd166;font-weight:800}
+.nr-net-st.on{display:inline}
+.nr-net-mi{padding:3px 10px;border-radius:999px;background:rgba(8,5,20,.55);font:700 12px/1.25 inherit;color:#ffd166}
+.nr-net-mi:empty{display:none}
+.nr-net-feed{display:grid;justify-items:center;gap:2px}
+.nr-net-feed p{margin:0;padding:3px 10px;border-radius:999px;background:rgba(8,5,20,.7);color:#fff;font:700 13px/1.25 inherit;animation:nr-net-in .25s ease-out}
+.nr-net-emo{position:absolute;right:10px;top:38%;z-index:6;display:grid;gap:6px;pointer-events:auto}
+.nr-net-eb{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(8,5,20,.6);font-size:20px;line-height:1;cursor:pointer;padding:0}
+.nr-net-eb:hover,.nr-net-eb:focus-visible{border-color:#5ee7ff;outline:none}
+@keyframes nr-net-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media (max-width:640px){
+  .nr-net{top:96px}
+  .nr-net-p i{display:none}
+  .nr-net-bar{font-size:11px}
+  .nr-net-emo{top:30%;gap:4px}
+  .nr-net-eb{width:40px;height:40px;font-size:18px}
+  .nr-on-roomcode{font-size:28px}
+  .nr-on-row .g-btn{flex:1 1 auto}
+  .nr-on-del{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){.nr-net-feed p{animation:none}}

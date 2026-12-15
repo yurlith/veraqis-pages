@@ -29,6 +29,8 @@ const THEME = {
   lab: { mid: [['pylon', '#cfd9e3', 18, '#3cffd0'], ['ring', '#e6f0f7', 10, '#3cffd0']], hang: ['cable', '#8ea3b5'], floor: ['pebble', '#c6d2de'], traffic: { n: 12, cols: ['#3cffd0', '#e0f2fe', '#38bdf8'], drone: true } },
   ice: { mid: [['spire', '#b9d3e6', 34], ['pine', '#24413f', 40]], hang: ['icicle', '#bfefff'], floor: ['pebble', '#dbe7f2'] },
   falls: { mid: [['pine', '#22382c', 70], ['pillar', '#5c6156', 18]], hang: ['vine', '#3f6b34'], floor: ['pebble', '#8d8a7d'], puddles: '#22313a', plumes: { col: '#dfeaf0', glow: null, n: 10, spray: true } },
+  metro: { mid: [['pillar', '#5d6b62', 30], ['arch', '#3c4a44', 8], ['tank', '#2c3c36', 10, '#ffb347']], hang: ['cable', '#1d2a26'], floor: ['rubble', '#5e5a4e'], puddles: '#0d1f1b' },   // ch6
+  dunes: { mid: [['rock', '#d9ad78', 40], ['pillar', '#e6c08c', 22], ['arch', '#dcb27c', 5]], hang: ['chain', '#8a6a3a'], floor: ['pebble', '#e3c597'], plumes: { col: '#f1d7a8', glow: null, n: 8 } },   // ch7
 };
 
 function geoOf(kind, r) {

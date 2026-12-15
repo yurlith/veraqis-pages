@@ -20,6 +20,13 @@ import { makeGun } from './guns.js';
 import { makeRigHero, rigPortrait } from './rig.js';
 import { createFalls } from './falls.js';
 import { prepLevel, heroStats, createLiving, withEconomy } from './living.js';
+import { createAudio, voiceControls } from './audio.js';
+import { createBuild, prepBuild } from './build.js';
+import { withBuild } from './hideout.js';
+import { JOINT } from './joint.js';
+import { attachOnline, withOnline } from './online.js';
+import { createCh6, wants6, modelsWith6, CAST6, FACES6 } from './ch6.js';
+import { createEnvironment } from './environment.js';
 
 // ---------- physics and hero tuning (level design depends on the contract's numbers) ----------
 const G = 26;                 // gravity, m/s²
@@ -84,6 +91,7 @@ const CAST = {
   architect: { name: { en: 'The Architect', ru: 'Архитектор' }, color: '#5eead4' },
   wyrm: { name: { en: 'The Frost Wyrm', ru: 'Ледяной Змей' }, color: '#7dd3fc' },
   magpie: { name: { en: 'The Magpie', ru: 'Сорока' }, color: '#fbbf24' },
+  ...CAST6,                                      // chapters 6–7: the Conductor, the Astronomer (ch6art.js)
 };
 // ---------- language (i18n.js): every player-visible text is { en, ru } or built by L() ----------
 const L = (en, ru) => tr({ en, ru });
@@ -292,6 +300,8 @@ function drawFace(c, id, s) {
     c.shadowBlur = 0;
     c.fillStyle = '#4a3238';
     for (let i = -2; i <= 2; i++) { c.beginPath(); c.moveTo(i * 12 - 6, -28); c.lineTo(i * 12, -44 + Math.abs(i) * 4); c.lineTo(i * 12 + 6, -28); c.fill(); }
+  } else if (FACES6[id]) {
+    FACES6[id](c, glow);
   } else if (id === 'echo') {
     // Echo: what is left of the Warden — a small, flickering core of light
     const eg = c.createRadialGradient(0, 0, 2, 0, 0, 40);
@@ -390,8 +400,8 @@ function play(api) {
   const ARENA_KEY = 'veraqis.neonrift.arena';
   const arenaPick = () => { try { const v = window.localStorage.getItem(ARENA_KEY); return ['vera', 'pix', 'brick'].includes(v) ? v : 'brick'; } catch { return 'brick'; } };
   // prepLevel (living.js): puzzle props added, free-floating blocks handed to the physics (a copy of the level data)
-  const def = prepLevel(lv.def && lv.def.arena ? { ...lv.def, heroes: [arenaPick()] } : lv.def || {}, api.index);
-  const lvLabel = () => (def.arena ? L('Arena', 'Арена') : L(`Level ${api.index + 1}`, `Уровень ${api.index + 1}`));
+  const def = prepBuild(prepLevel(lv.def && lv.def.arena ? { ...lv.def, heroes: [arenaPick()] } : lv.def || {}, api.index), api.index);   // build.js: build spots
+  const lvLabel = () => (lv.label ? tr(lv.label) : def.arena ? L('Arena', 'Арена') : L(`Level ${api.index + 1}`, `Уровень ${api.index + 1}`));
   const motion = !reducedMotion();
   const q = query();
   const debug = q.has('debug');
@@ -411,7 +421,7 @@ function play(api) {
   try {
     R = render.createRenderer(canvas, { quality: readQuality(), reducedMotion: !motion });
     R.setTheme(def.theme || 'neon');
-    W = buildWorld(def, { R, models, render });
+    W = buildWorld(def, { R, models: wants6(def) ? modelsWith6(models) : models, render });
   } catch (err) {
     console.error('Neon Rift could not start:', err);
     let gl0 = null;
@@ -425,6 +435,8 @@ function play(api) {
   const fx = R.fx || {};
   const scene = R.scene;
   const camera = R.camera;
+  // sound (audio.js): voice-over, sampled effects, ambience per biome; the shell's synth plays until files are in
+  const au = createAudio({ sfx, lv, def, W, falls: () => falls });
 
   // ---------- heroes ----------
   const ids = (W.heroes && W.heroes.length ? W.heroes : def.heroes || ['vera']).filter((id) => HEROES[id]);
@@ -451,6 +463,7 @@ function play(api) {
   // coins and power-ups (levels.js places them; pickups.js draws them and reports pick-ups)
   let pk = null;
   let live = null;              // living.js: physics props, critters, depth, puzzles, economy (created below)
+  let build = null;             // build.js: construction — the Hideout, joint missions, build spots, materials (created below)
   try { pk = createPickups({ scene, def }); } catch (err) { console.warn('Neon Rift: pick-ups off', err); }
   const pwLeft = (hh, kind) => (hh.pw && hh.pw[kind]) || 0;
   // the weapon a hero holds (the last one picked up that still has time), or null
@@ -530,13 +543,13 @@ function play(api) {
   // wind: a steady direction with gusts; strength by theme unless the level says otherwise (def.wind m/s,
   // def.windDir rad). It bends tails and cloth, drifts rain and snow, and pushes airborne heroes a little.
   const WIND_BY_THEME = { neon: 1.2, crystal: 0.8, sky: 3.0, lava: 1.4, abyss: 0.6, lab: 0.3, ice: 3.4, falls: 4.2 };
-  const wind = { x: 0, z: 0, y: 0, speed: 0, t: (api.index || 0) * 13.7,
+  const wind = { x: 0, z: 0, y: 0, speed: 0, t: (+api.index || 0) * 13.7,
     base: Number.isFinite(def.wind) ? def.wind : (WIND_BY_THEME[def.theme || 'neon'] ?? 1),
-    dir: Number.isFinite(def.windDir) ? def.windDir : ((api.index || 0) * 2.39) % (Math.PI * 2) };
+    dir: Number.isFinite(def.windDir) ? def.windDir : ((+api.index || 0) * 2.39) % (Math.PI * 2) };
   // ---------- chapter 5: waterfalls and storms, riddles, ambushes, a boss that runs away ----------
   let falls = null;
   const boltFlash = () => { if (!motion) return; flash.classList.remove('on', 'bolt'); void flash.offsetWidth; flash.classList.add('on', 'bolt'); shakeCam(0.12); };
-  try { if (def.falls || def.storm) falls = createFalls({ scene, fx, sfx, def, onBolt: boltFlash }); } catch (err) { if (debug) console.warn('Neon Rift: falls off', err); }
+  try { if (def.falls || def.storm) falls = createFalls({ scene, fx, sfx: au.thunderSfx(sfx), def, onBolt: boltFlash }); } catch (err) { if (debug) console.warn('Neon Rift: falls off', err); }
   const ch5 = (() => {
     // riddle: step on the glyph switches in the order the riddle describes; a wrong step resets them and
     // brings a stronger hint (the third hint names the order outright)
@@ -562,18 +575,18 @@ function play(api) {
               if (rb.order[k] !== id) {
                 rb.fails++;
                 rb.resetT = 0.7;
-                sfx.tone(180, 0.25, 'square', 0.04); sfx.tone(140, 0.3, 'square', 0.04, 0, 0.18);
+                if (!au.play('riddle_wrong')) { sfx.tone(180, 0.25, 'square', 0.04); sfx.tone(140, 0.3, 'square', 0.04, 0, 0.18); }
                 const hint = tr(rb.hints[Math.min(rb.hints.length - 1, rb.fails - 1)]);
                 toast(api.toasts, L(`Wrong order — the glyphs reset. Hint: ${hint}`, `Не тот порядок — глифы сброшены. Подсказка: ${hint}`), 'bad', 5200);
                 api.say(L(`Wrong order. Hint: ${hint}`, `Не тот порядок. Подсказка: ${hint}`));
                 if (rb.fails === 2 && rb.helper) speak([rb.helper]);
               } else {
-                sfx.tone(520 + k * 140, 0.12, 'triangle', 0.04);
+                if (!au.play('riddle_step', { rate: 1 + k * 0.122, jitter: 0 })) sfx.tone(520 + k * 140, 0.12, 'triangle', 0.04);
                 fx.text?.(toV3(rb.at && rb.at[id] ? rb.at[id] : [0, 0, 0], new THREE.Vector3()).setY(((rb.at && rb.at[id]) || [0, 0, 0])[1] + 1.6), String(k + 1), '#5eead4');
                 if (rb.seq.length === rb.order.length) {
                   rb.done = true;
                   try { W.latch(rb.open); } catch { /* ignore */ }
-                  sfx.power(); shakeCam(0.2);
+                  sfx.power(); shakeCam(0.2); au.play('door', { vol: 0.9 });
                   showBanner(L('Riddle solved', 'Загадка разгадана'), tr(rb.solved) || L('The way is open.', 'Путь открыт.'));
                   api.say(L('Riddle solved. The way is open.', 'Загадка разгадана. Путь открыт.'));
                   if (rb.outro) speak(rb.outro);
@@ -590,7 +603,7 @@ function play(api) {
           (a.spawn || []).forEach((src, n) => later(() => { if (!over) { try { W.spawnEnemy(src); } catch (err) { if (debug) console.warn(err); } } }, 120 + n * 220));
           showBanner(L('Ambush!', 'Засада!'), tr(a.say) || L('They were waiting for you.', 'Вас тут ждали.'));
           shakeCam(0.35);
-          sfx.tone(160, 0.3, 'sawtooth', 0.05); sfx.tone(120, 0.4, 'sawtooth', 0.05, 0, 0.2);
+          if (!au.play('alert', { vol: 1 })) { sfx.tone(160, 0.3, 'sawtooth', 0.05); sfx.tone(120, 0.4, 'sawtooth', 0.05, 0, 0.2); }
           api.say(L('Ambush!', 'Засада!'));
           if (a.lines) speak(a.lines);
         }
@@ -611,7 +624,7 @@ function play(api) {
             rn.from.copy(rn.pos); rn.i++; rn.t = 0;
             const line = (rn.taunts || [])[rn.said++ % Math.max(1, (rn.taunts || []).length)];
             if (line) speak([[rn.speaker || 'magpie', line]]);
-            sfx.tone(980, 0.08, 'triangle', 0.03); sfx.tone(1320, 0.1, 'triangle', 0.03, 0, 0.08);
+            if (!au.play('roar_magpie', { at: rn.pos, vol: 0.8, ref: 8 })) { sfx.tone(980, 0.08, 'triangle', 0.03); sfx.tone(1320, 0.1, 'triangle', 0.03, 0, 0.08); }
           } else if (last && nearest(rn.pos, rn.flee || 9, 8)) {
             // the chase is over: it dives into its nest, where the real fight waits
             rn.gone = true;
@@ -619,7 +632,7 @@ function play(api) {
             fx.burst?.(rn.pos.clone(), '#fbbf24', 40, 6);
             rn.model.root.visible = false;
             if (rn.end) speak(rn.end);
-            if (rn.open) { try { W.latch(rn.open); } catch { /* ignore */ } }
+            if (rn.open) { try { W.latch(rn.open); } catch { /* ignore */ } au.play('door', { vol: 0.9 }); }
           }
           if (!rn.gone) {
             rn.model.root.position.copy(rn.pos);
@@ -645,7 +658,10 @@ function play(api) {
   }
   // set dressing along the floor edges (visual only); its density follows the quality tier
   let decor = null;
-  try { decor = buildDecor({ scene, def, theme: def.theme || 'neon', seed: (api.index || 0) + 1, quality: R.quality }); } catch (err) { if (debug) console.warn('Neon Rift: decor off', err); }
+  try { decor = buildDecor({ scene, def, theme: def.theme || 'neon', seed: (+api.index || 0) + 1, quality: R.quality }); } catch (err) { if (debug) console.warn('Neon Rift: decor off', err); }
+  // environment art (environment.js): Blender-baked surface materials, modelled props, mist and floor AO
+  let env = null;
+  try { env = createEnvironment({ R, W, def, scene, camera, index: api.index || 0, touch: touchFirst(), debug }); } catch (err) { console.warn('Neon Rift: environment off', err); }
   let decorQ = R.quality;
   // what is left of enemies: ichor, shell chunks, plates, oil, smoke
   let debris = null;
@@ -866,6 +882,7 @@ function play(api) {
   let paused = false;
   let over = false;
   let clock = 0;
+  let N = null;                 // online.js: this level's link to an online room (null when playing alone or on one screen)
   let needRender = true;
   const timers = new Set();
   const later = (fn, ms) => { const id = window.setTimeout(() => { timers.delete(id); fn(); }, ms); timers.add(id); return id; };
@@ -916,7 +933,7 @@ function play(api) {
   const bar = hud(view, def.arena ? [
     ['wave', lbl({ en: 'Wave', ru: 'Волна' }), '—'],
     ['frags', lbl({ en: 'Frags', ru: 'Фраги' }), '0'],
-  ] : [
+  ] : def.build ? [['lv', lbl(def.build.label || { en: 'Build', ru: 'Стройка' }), lbl(lv.name)]] : [
     ['lv', lbl({ en: 'Level', ru: 'Уровень' }), String(api.index + 1)],
     ['shards', lbl({ en: 'Shards', ru: 'Осколки' }), `0/${W.shardsTotal || 0}`],
     ...(pk && pk.total ? [['coins', lbl({ en: 'Coins', ru: 'Монеты' }), `0/${pk.total}`]] : []),
@@ -967,8 +984,10 @@ function play(api) {
   const ctrl = (k, v) => h('div', { class: 'nr-ctl' }, h('dt', null, k), h('dd', null, v));
   const keyRow = (...ks) => ks.map((k) => (typeof k === 'string' && k.length <= 6 && !k.includes(' ') ? h('span', { class: 'g-key' }, k) : k));
   const fxUi = fxSettingsButtons(debris, { onClick: () => sfx.click() });   // blood on/off, effects quality
+  const voiceUi = voiceControls();   // voices on/off and their volume (audio.js)
   const pauseEl = h('div', { class: 'nr-pause', role: 'dialog', 'aria-modal': 'false' });
   function paintPause() {
+    voiceUi.paint();
     resumeBtn.textContent = '';
     resumeBtn.append(L('▶ Resume ', '▶ Продолжить '), h('span', { class: 'g-key' }, 'P'));
     pauseEl.setAttribute('aria-label', L('Paused', 'Пауза'));
@@ -997,7 +1016,7 @@ function play(api) {
           h('p', { class: 'nr-ctls-h' }, L('Gamepad', 'Геймпад')),
           ctrl(L('sticks', 'стики'), L('move · camera', 'ходьба · камера')), ctrl('A · X · B', L('jump · ability · dash', 'прыжок · умение · рывок')), ctrl('Y', L('next gun', 'след. оружие')),
           ctrl('LB · RB', L('switch hero', 'смена героя')), ctrl('R3', L('camera behind', 'камера сзади')), ctrl('Start', L('pause', 'пауза')))),
-      h('div', { class: 'g-actions nr-pause-actions' }, resumeBtn, qBtn2, ...fxUi.els, langSwitch(),
+      h('div', { class: 'g-actions nr-pause-actions' }, resumeBtn, qBtn2, ...fxUi.els, voiceUi.el, langSwitch(),
         h('button', { class: 'g-btn g-btn--ghost', type: 'button', onclick: () => api.quit() }, L('All levels', 'Все уровни')))));
   }
   paintPause();
@@ -1031,7 +1050,7 @@ function play(api) {
   const talkName = h('b', { class: 'nr-talk-n' });
   const talkText = h('span', { class: 'nr-talk-t' });
   const talkEl = h('div', { class: 'nr-talk', 'aria-hidden': 'true' }, talkFace, h('span', { class: 'nr-talk-b' }, talkName, talkText));
-  talkEl.addEventListener('pointerdown', (e) => { e.stopPropagation(); talk.t = 0; });
+  talkEl.addEventListener('pointerdown', (e) => { e.stopPropagation(); if (talk.t > 0) talk.t = 1e-4; });   // skip: the line (and its voice) ends now
   // boss health: name, phase pips, a bar
   const bossName = h('b', { class: 'nr-boss-n' });
   const bossPips = h('span', { class: 'nr-boss-pips' });
@@ -1118,9 +1137,9 @@ function play(api) {
   function onUp(e) { keys.delete(e.code); }
   document.addEventListener('keydown', onDown);
   document.addEventListener('keyup', onUp);
-  const onBlur = () => { clearInput(); if (mode !== 'won' && !over) togglePause(true); };
+  const onBlur = () => { clearInput(); if (N) return; if (mode !== 'won' && !over) togglePause(true); };   // online the world goes on
   window.addEventListener('blur', onBlur);
-  const onVis = () => { if (document.hidden) { clearInput(); if (!over) togglePause(true); } };
+  const onVis = () => { if (document.hidden) { clearInput(); if (!over && !N) togglePause(true); } };
   document.addEventListener('visibilitychange', onVis);
 
   // thumb stick: it appears under the thumb and follows it when the thumb runs past the rim
@@ -1267,10 +1286,11 @@ function play(api) {
     let ay = gp.axes[1] || 0;
     const m = Math.hypot(ax, ay);
     if (m < 0.18) { ax = 0; ay = 0; } else { const k = Math.min(1, (m - 0.18) / 0.82) / m; ax *= k; ay *= k; }
-    if (b(14)) ax = -1;
-    if (b(15)) ax = 1;
-    if (b(12)) ay = -1;
-    if (b(13)) ay = 1;
+    const dpad = !(build && build.isOn(1));    // in build mode the d-pad turns and lifts the part (build.js)
+    if (dpad && b(14)) ax = -1;
+    if (dpad && b(15)) ax = 1;
+    if (dpad && b(12)) ay = -1;
+    if (dpad && b(13)) ay = 1;
     pad.on = true; pad.x = ax; pad.y = -ay;
     pad.cx = dz(gp.axes[2] || 0); pad.cy = dz(gp.axes[3] || 0);
     pad.zoom = ((gp.buttons[6] && gp.buttons[6].value) || 0) - ((gp.buttons[7] && gp.buttons[7].value) || 0);
@@ -1282,6 +1302,7 @@ function play(api) {
         if (mode === 'intro' && !paused) skipIntro();
         else if (i === 9) togglePause();
         else if (paused) { if (i === 0) togglePause(false); }
+        else if (build && build.padButton(i, 1)) { /* build mode (build.js) */ }
         else if (i === 0) press.jump = true;
         else if (i === 1) press.dash = true;
         else if (i === 2) press.action = true;
@@ -1300,7 +1321,8 @@ function play(api) {
     let ax = gp.axes[0] || 0; let ay = gp.axes[1] || 0;
     const m = Math.hypot(ax, ay);
     if (m < 0.18) { ax = 0; ay = 0; } else { const k = Math.min(1, (m - 0.18) / 0.82) / m; ax *= k; ay *= k; }
-    if (b(14)) ax = -1; if (b(15)) ax = 1; if (b(12)) ay = -1; if (b(13)) ay = 1;
+    const dpad2 = !(build && build.isOn(2));
+    if (dpad2 && b(14)) ax = -1; if (dpad2 && b(15)) ax = 1; if (dpad2 && b(12)) ay = -1; if (dpad2 && b(13)) ay = 1;
     pad2.on = true; pad2.x = ax; pad2.y = -ay; pad2.jump = b(0); pad2.act = b(2);
     for (let i = 0; i < 16; i++) {
       const now = b(i);
@@ -1308,6 +1330,7 @@ function play(api) {
         if (mode === 'intro' && !paused) skipIntro();
         else if (i === 9) togglePause();
         else if (paused) { if (i === 0) togglePause(false); }
+        else if (build && build.padButton(i, 2)) { /* build mode (build.js) */ }
         else if (i === 0) press2.jump = true;
         else if (i === 1) press2.dash = true;
         else if (i === 2) press2.action = true;
@@ -1421,10 +1444,12 @@ function play(api) {
   }
   function shakeCam(a) { if (motion) cam.trauma = Math.min(1, cam.trauma + a); }
   // How far the camera can sit from the focus along dir before level geometry is in the way.
+  // (camera rays pass through a building's walls while buildings.js has it cut away around the hero)
+  const CAM_RAY = { cam: true };
   function clearance(from, dir, want) {
     let best = want;
     let hit = null;
-    try { hit = W.raycast(from, dir, want + 0.3); } catch { hit = null; }
+    try { hit = W.raycast(from, dir, want + 0.3, CAM_RAY); } catch { hit = null; }
     if (hit && hit.dist < best + 0.3) best = Math.min(best, hit.dist - 0.3);
     // two more rays toward the sides of the camera so its near plane does not poke through edges
     camRight.set(-Math.cos(cam.yaw), 0, Math.sin(cam.yaw));
@@ -1434,7 +1459,7 @@ function play(api) {
       rayDir.copy(tD).sub(from);
       const len = rayDir.length();
       rayDir.divideScalar(len);
-      try { hit = W.raycast(from, rayDir, len + 0.2); } catch { hit = null; }
+      try { hit = W.raycast(from, rayDir, len + 0.2, CAM_RAY); } catch { hit = null; }
       if (hit) best = Math.min(best, (hit.dist - 0.3) * (want / len));
     }
     return Math.max(0.8, best);
@@ -1645,9 +1670,9 @@ function play(api) {
     hh.gliding = false;
     if (dbl) {
       hh.doubleT = 0.45;
-      if (near(hh)) { sfx.tone(620, 0.1, 'triangle', 0.05, 1040); fx.burst?.(b.pos.clone().setY(b.pos.y + 0.2), '#5ee7ff', 12, 2.5); }
+      if (near(hh)) { if (!au.play('jump_double', { at: b.pos, vol: 0.75 })) sfx.tone(620, 0.1, 'triangle', 0.05, 1040); fx.burst?.(b.pos.clone().setY(b.pos.y + 0.2), '#5ee7ff', 12, 2.5); }
     } else if (near(hh)) {
-      sfx.tone(hh.S.heavy ? 240 : 400, 0.09, 'square', 0.03, hh.S.heavy ? 380 : 660);
+      if (!au.play(hh.S.heavy ? 'jump_heavy' : 'jump', { at: b.pos, vol: hh.id === 'pix' ? 0.55 : 0.75, rate: hh.id === 'pix' ? 1.15 : 1 })) sfx.tone(hh.S.heavy ? 240 : 400, 0.09, 'square', 0.03, hh.S.heavy ? 380 : 660);
       if (hh.S.heavy) fx.dust?.(b.pos.clone());
     }
   }
@@ -1667,7 +1692,7 @@ function play(api) {
     hh.kickT = KICK_TIME; hh.kickHit = false; hh.kickCd = KICK_TIME + 0.12; hh.guard = false;
     const f = foeNear(hh, KICK_REACH + 0.6);
     if (f) hh.yaw = hh.yawVis = Math.atan2(f.point.x - hh.body.pos.x, f.point.z - hh.body.pos.z);
-    sfx.noise(0.12, 0.04, 3000);
+    if (!au.play('kick', { at: hh.body.pos, vol: 0.8 })) sfx.noise(0.12, 0.04, 3000);
   }
   function kickStrike(hh) {
     const b = hh.body;
@@ -1682,7 +1707,7 @@ function play(api) {
     shot.dir.copy(dir).setY(Math.max(dir.y, 0) + 0.25).normalize(); shot.t = clock; shot.wk = 'kick'; shot.at = null;
     hitBits(hit, hit.point.clone());
     fx.burst?.(hit.point.clone(), '#ffd9a8', 12, 3.2);
-    sfx.tone(140, 0.09, 'square', 0.05, 60); sfx.noise(0.1, 0.06, 1800);
+    if (!au.play('kick_hit', { at: hit.point, vol: 1 })) { sfx.tone(140, 0.09, 'square', 0.05, 60); sfx.noise(0.1, 0.06, 1800); }
     if (hh.active) { shakeCam(0.22); buzz(35); }
     st.kicks = (st.kicks || 0) + 1;
   }
@@ -1696,10 +1721,10 @@ function play(api) {
     const sp = Math.hypot(b.vel.x, b.vel.z);
     if (sp > hh.S.run * 0.8) {        // at a run: a slide that carries the momentum
       hh.slideT = SLIDE_TIME; hh.slideV = Math.max(sp * 1.15, hh.S.run * 1.2); hh.slideHit = 0.05;
-      sfx.noise(0.35, 0.05, 1600); fx.dust?.(b.pos.clone());
+      if (!au.has('slide')) sfx.noise(0.35, 0.05, 1600); fx.dust?.(b.pos.clone());
     } else {
       hh.rollT = ROLL_TIME;
-      sfx.noise(0.18, 0.05, 2400);
+      if (!au.play('roll', { at: b.pos, vol: 0.85 })) sfx.noise(0.18, 0.05, 2400);
     }
   }
   function startDash(hh, input) {
@@ -1713,7 +1738,7 @@ function play(api) {
     hh.yaw = hh.yawVis = Math.atan2(hh.dashDir.x, hh.dashDir.z);
     hh.gliding = false; hh.cut = false;
     b.vel.y = 0;
-    sfx.noise(0.16, 0.07, 4200); sfx.tone(980, 0.13, 'sawtooth', 0.03, 320);
+    if (!au.play('dash', { at: b.pos, vol: 0.8 })) { sfx.noise(0.16, 0.07, 4200); sfx.tone(980, 0.13, 'sawtooth', 0.03, 320); }
     try { hh.trail = fx.trail ? fx.trail(hh.root, '#5ee7ff') : null; } catch { hh.trail = null; }
     if (hh.dashGround) fx.dust?.(b.pos.clone());
   }
@@ -1724,7 +1749,7 @@ function play(api) {
     const sp = Math.hypot(b.vel.x, b.vel.z);
     const keep = hh.S.run * 1.1;
     if (sp > keep) { b.vel.x *= keep / sp; b.vel.z *= keep / sp; }
-    if (bonk) { b.vel.x *= -0.25; b.vel.z *= -0.25; shakeCam(0.15); sfx.tone(180, 0.08, 'square', 0.04); }
+    if (bonk) { b.vel.x *= -0.25; b.vel.z *= -0.25; shakeCam(0.15); if (!au.play('hit', { at: b.pos, vol: 0.6, rate: 0.75 })) sfx.tone(180, 0.08, 'square', 0.04); }
     const tr = hh.trail;
     hh.trail = null;
     if (tr) later(() => { try { tr.stop(); } catch { /* ignore */ } }, 140);
@@ -1737,10 +1762,10 @@ function play(api) {
       hh.pound = 'hop';
       b.vel.y = POUND_HOP; b.grounded = false;
       hh.jumped = true; hh.cut = false; hh.sinceGround = COYOTE + 1;
-      sfx.tone(200, 0.12, 'square', 0.035, 320);
+      if (!au.play('jump_heavy', { at: b.pos, vol: 0.7 })) sfx.tone(200, 0.12, 'square', 0.035, 320);
     } else {
       hh.pound = 'windup'; hh.poundT = 0.12;
-      sfx.tone(320, 0.12, 'sine', 0.04, 520);
+      if (!au.play('pound_wind', { at: b.pos, vol: 0.8 })) sfx.tone(320, 0.12, 'sine', 0.04, 520);
     }
   }
   function poundImpact(hh) {
@@ -1825,9 +1850,9 @@ function play(api) {
     const end = hit && hit.point ? hit.point.clone() : zapFrom.clone().addScaledVector(dir, range);
     fx.beam?.(zapFrom.clone(), end, col, gun ? gun.width : 0.07);
     if (hit) fx.sparkle?.(end.clone(), col);
-    if (gun) sfx.tone(300, 0.09, 'sawtooth', 0.035, 140); else sfx.zap();
+    if (gun) { if (!au.play(`gun_${wk}`, { at: zapFrom, vol: 0.8 })) sfx.tone(300, 0.09, 'sawtooth', 0.035, 140); } else sfx.zap();
     if (hit && ZAPPABLE.has(hit.kind)) {
-      sfx.tone(1320, 0.08, 'triangle', 0.04, 0, 0.05);
+      if (!au.play('hit', { at: end, vol: 0.7, delay: 0.03 })) sfx.tone(1320, 0.08, 'triangle', 0.04, 0, 0.05);
       // hit feedback: a marker where it landed and a short shake when something breaks
       if (hit.effect === 'stun' || hit.effect === 'damage') { fx.text?.(end.clone().setY(end.y + 0.6), '✕', col); hitBits(hit, end); }
       if (hit.effect === 'destroy') shakeCam(0.25);
@@ -1867,11 +1892,13 @@ function play(api) {
         fx.shockwave?.(end.clone(), col, gun.boom * 0.6);
         fx.burst?.(end.clone(), col, 30, 6);
         shakeCam(0.3);
-        if (n) sfx.noise(0.25, 0.1, 900);
+        if (!au.play('boom', { at: end, vol: 0.85, ref: 6 }) && n) sfx.noise(0.25, 0.1, 900);
       } else fx.sparkle?.(end.clone(), col);
     }
     if (frags) shakeCam(0.25);
-    if (wk === 'rail') { sfx.tone(140, 0.25, 'sawtooth', 0.05, 900); shakeCam(0.15); }
+    if (wk === 'rail') shakeCam(0.15);
+    if (au.play(`gun_${wk}`, { at: from, vol: 0.85 })) { /* sampled */ }
+    else if (wk === 'rail') sfx.tone(140, 0.25, 'sawtooth', 0.05, 900);
     else if (wk === 'scatter') sfx.noise(0.18, 0.09, 1800);
     else if (wk === 'frost') sfx.tone(1700, 0.12, 'sine', 0.035, 900);
     else if (wk === 'nova') sfx.tone(90, 0.3, 'square', 0.05, 40);
@@ -2023,7 +2050,7 @@ function play(api) {
         hh.slideHit = 0.1;
         let hit = null;
         try { hit = W.zap(new THREE.Vector3(b.pos.x, b.pos.y + 0.35, b.pos.z), hh.moveDir.clone(), 1.1, { dmg: 1, stun: 2.5 }); } catch { hit = null; }
-        if (hit && hit.kind === 'enemy') { hh.slideHit = 0.45; shot.dir.copy(hh.moveDir).setY(0.35).normalize(); shot.t = clock; shot.wk = 'slide'; shot.at = null; hitBits(hit, hit.point.clone()); fx.burst?.(hit.point.clone(), '#ffd9a8', 10, 2.6); sfx.tone(160, 0.08, 'square', 0.045, 70); if (hh.active) shakeCam(0.15); }
+        if (hit && hit.kind === 'enemy') { hh.slideHit = 0.45; shot.dir.copy(hh.moveDir).setY(0.35).normalize(); shot.t = clock; shot.wk = 'slide'; shot.at = null; hitBits(hit, hit.point.clone()); fx.burst?.(hit.point.clone(), '#ffd9a8', 10, 2.6); if (!au.play('kick_hit', { at: hit.point, vol: 0.9 })) sfx.tone(160, 0.08, 'square', 0.045, 70); if (hh.active) shakeCam(0.15); }
       }
     } else if (hh.pound && hh.pound !== 'hop') {
       b.vel.x *= Math.exp(-dt * 20); b.vel.z *= Math.exp(-dt * 20);
@@ -2063,7 +2090,7 @@ function play(api) {
     else if (hh.pound === 'windup') {
       v0 = v1 = 0;
       hh.poundT -= dt;
-      if (hh.poundT <= 0) { hh.pound = 'slam'; v1 = -POUND_SPEED; sfx.noise(0.25, 0.06, 900); }
+      if (hh.poundT <= 0) { hh.pound = 'slam'; v1 = -POUND_SPEED; if (!au.play('dash', { at: b.pos, vol: 0.6, rate: 0.6 })) sfx.noise(0.25, 0.06, 900); }
     } else if (hh.pound === 'slam') v0 = v1 = -POUND_SPEED;
     else {
       let g = G;
@@ -2115,7 +2142,7 @@ function play(api) {
     if (impact < 0.12) return;
     if (hh.active && impact > 0.3) dipCam(impact * (hh.S.heavy ? 1 : 0.6));
     if (impact > 0.32 && !debris) fx.dust?.(b.pos.clone());
-    if (near(hh)) { sfx.noise(0.07, 0.03 + impact * 0.06, hh.S.heavy ? 450 : 900); sfx.tone(hh.S.heavy ? 80 : 130, 0.07, 'sine', 0.03 + impact * 0.04); }
+    if (near(hh) && !au.land(hh, impact)) { sfx.noise(0.07, 0.03 + impact * 0.06, hh.S.heavy ? 450 : 900); sfx.tone(hh.S.heavy ? 80 : 130, 0.07, 'sine', 0.03 + impact * 0.04); }
     if (hh.S.heavy && impact > 0.45 && hh.active) shakeCam(0.18 * impact);
   }
 
@@ -2134,7 +2161,7 @@ function play(api) {
         hh.inv = 0.35;
         hh.body.vel.x -= (dx / l) * 2.6; hh.body.vel.z -= (dz / l) * 2.6;
         fx.burst?.(hh.body.pos.clone().setY(hh.body.pos.y + hh.S.height * 0.7), '#9fd8ff', 16, 3);
-        sfx.tone(760, 0.07, 'triangle', 0.05, 0, 0.02);
+        if (!au.play('guard_block', { at: hh.body.pos, vol: 0.9 })) sfx.tone(760, 0.07, 'triangle', 0.05, 0, 0.02);
         if (hh.active) { shakeCam(0.2); buzz(25); }
         st.blocks = (st.blocks || 0) + 1;
         return;
@@ -2143,7 +2170,7 @@ function play(api) {
     if (pwLeft(hh, 'shield') > 0) {
       hh.inv = 0.5;
       fx.burst?.(hh.body.pos.clone().setY(hh.body.pos.y + hh.S.height * 0.6), POWER.shield.color, 14, 3);
-      sfx.tone(980, 0.08, 'triangle', 0.04, 0, 0.02);
+      if (!au.play('guard_block', { at: hh.body.pos, vol: 0.7, rate: 1.3 })) sfx.tone(980, 0.08, 'triangle', 0.04, 0, 0.02);
       return;
     }
     const dmg = Math.max(1, Math.round(ev.dmg || 1));
@@ -2187,7 +2214,7 @@ function play(api) {
     st.respawns++;
     ms.falls++;
     if (mission && (mission.kind === 'nofall' || mission.kind === 'nohit')) failMission(L(`${nm(hh)} fell`, `${nm(hh)} ${gx(hh, 'упал', 'упала')}`));
-    sfx.tone(520, 0.45, 'sine', 0.05, 90);
+    if (!au.play('fall', { vol: 0.8 })) sfx.tone(520, 0.45, 'sine', 0.05, 90);
     paintHearts(i, true);
     if (hh.hearts <= 0) { teamWipe(hh); return; }
     const killY = Number.isFinite(W.killY) ? W.killY : Number(def.killY) || -15;
@@ -2263,7 +2290,7 @@ function play(api) {
   function updateTalk(dt) {
     if (talk.t > 0) {
       talk.t -= dt;
-      if (talk.t <= 0) talkEl.classList.remove('on');
+      if (talk.t <= 0) { talkEl.classList.remove('on'); au.stopVoice(); }
       return;
     }
     if (!talk.q.length || paused) return;
@@ -2277,7 +2304,8 @@ function play(api) {
     talkName.style.color = c.color;
     talkText.textContent = text;
     talkEl.className = `nr-talk on nr-talk--${who}`;
-    talk.t = clamp(1.6 + text.length * 0.05, 2.6, 7);
+    const vd = au.voice(who, said);            // the recorded line, in the game's language (0: none, or voices are off)
+    talk.t = Math.max(clamp(1.6 + text.length * 0.05, 2.6, 7), vd ? vd + 0.45 : 0);
     api.say(`${tr(c.name)}: ${text}`);
   }
   const storyAt = (Array.isArray(story.at) ? story.at : []).filter((a) => a && Array.isArray(a.p)).map((a) => ({ p: toV3(a.p), r: Number(a.r) || 3, lines: a.lines, done: false }));
@@ -2418,7 +2446,7 @@ function play(api) {
       if (ev.type === 'coin') {
         coinState.got++; coinState.life++;
         fx.sparkle?.(ev.pos, '#ffd35a');
-        sfx.tone(1560 + (coinState.got % 5) * 90, 0.06, 'square', 0.022, 0, 0.0);
+        if (!au.play('coin', { at: ev.pos, vol: 0.6, rate: 1 + (coinState.got % 5) * 0.03, jitter: 0.01 })) sfx.tone(1560 + (coinState.got % 5) * 90, 0.06, 'square', 0.022, 0, 0.0);
         if (coinState.life % COINS_PER_HEART === 0) {
           // a heart back for whoever is lowest (or a burst of score if nobody is hurt)
           let best = null;
@@ -2496,7 +2524,7 @@ function play(api) {
     fx.burst?.(from.setY(from.y + 1), '#5ef2c0', 26, 6);
     fx.shockwave?.(b.pos.clone().setY(b.pos.y + 0.05), '#5ef2c0', 2.4);
     fx.burst?.(b.pos.clone().setY(b.pos.y + 0.8), hh.S.color, 20, 4);
-    sfx.tone(300, 0.4, 'sine', 0.06, 1200); sfx.tone(900, 0.2, 'triangle', 0.04, 0, 0.3);
+    if (!au.play('geyser', { at: b.pos, vol: 0.9 })) { sfx.tone(300, 0.4, 'sine', 0.06, 1200); sfx.tone(900, 0.2, 'triangle', 0.04, 0, 0.3); }
     if (hh.active) { startSwoop(); buzz(40); }
     if (!gatesUsed++) toast(api.toasts, L('Rift geyser — whoosh, back up!', 'Гейзер разлома — вжух, и наверх!'), 'good', 2000);
     onStory('gate');
@@ -2513,7 +2541,7 @@ function play(api) {
           cp.pos.copy(p);
           if (typeof ev.yaw === 'number') cp.yaw = ev.yaw;
           if (moved && mode !== 'intro') {
-            sfx.power();
+            if (!au.play('checkpoint', { at: p, vol: 0.9, ref: 8 })) sfx.power();
             fx.shockwave?.(p.clone().setY(p.y + 0.05), '#3ddc97', 2.6);
             fx.text?.(p.clone().setY(p.y + 2.2), L('CHECKPOINT', 'ЧЕКПОИНТ'), '#3ddc97');
             toast(api.toasts, L('Checkpoint ✓', 'Чекпоинт ✓'), 'good', 1600);
@@ -2525,21 +2553,23 @@ function play(api) {
         case 'void': fell(ev); break;
         case 'gate': onGate(ev); break;
         case 'crumble':
-          if (ev.big && clock - quakeT > 0.6) { quakeT = clock; shakeCam(0.8); sfx.noise(0.9, 0.2, 500); sfx.tone(70, 0.7, 'sine', 0.09, 40); buzz([60, 40, 90]); }
+          if (ev.big && clock - quakeT > 0.6) { quakeT = clock; shakeCam(0.8); if (!au.play('quake', { vol: 1 })) { sfx.noise(0.9, 0.2, 500); sfx.tone(70, 0.7, 'sine', 0.09, 40); } buzz([60, 40, 90]); }
           break;
         case 'signal':
           if (ev.on) onStory(String(ev.id));
           if (mode !== 'intro') {
-            if (ev.on) { sfx.tone(660, 0.07, 'square', 0.03); sfx.tone(990, 0.1, 'square', 0.03, 0, 0.07); }
+            if (au.play(ev.on ? 'switch_on' : 'switch_off', { at: ev.pos || null, vol: 0.8, ref: 6 })) { /* sampled */ }
+            else if (ev.on) { sfx.tone(660, 0.07, 'square', 0.03); sfx.tone(990, 0.1, 'square', 0.03, 0, 0.07); }
             else { sfx.tone(700, 0.07, 'square', 0.025); sfx.tone(470, 0.1, 'square', 0.025, 0, 0.07); }
           }
           break;
         case 'tip': if (mode === 'intro') pendingTips.push(ev.text); else tip(ev.text); break;
         case 'alarm':
           if (ev.boss && ev.phase === 1) onStory(`${ev.boss}:start`);
-          if (ev.boss && ev.open) { toast(api.toasts, L('Shield down — ZAP it now!', 'Щит снят — бей РАЗРЯДОМ!'), 'good', 2000); sfx.power(); }
-          if (ev.kind === 'sweep') { sfx.tone(180, 0.5, 'sawtooth', 0.04, 360); toast(api.toasts, L('Floor beam! Jump it — or let Brick take it.', 'Луч по полу! Перепрыгни — или подставь Брика.'), 'bad', 1800); break; }
-          sfx.tone(880, 0.1, 'square', 0.04); sfx.tone(880, 0.1, 'square', 0.04, 0, 0.16);
+          if ((ev.boss || ev.kind === 'warden') && ev.phase && !ev.open) au.roar(ev.kind, ev.pos);
+          if (ev.boss && ev.open) { toast(api.toasts, L('Shield down — ZAP it now!', 'Щит снят — бей РАЗРЯДОМ!'), 'good', 2000); if (!au.play('boss_shield', { at: ev.pos || null, vol: 1, ref: 12, max: 200 })) sfx.power(); }
+          if (ev.kind === 'sweep') { if (!au.play('sweep', { at: ev.pos || null, vol: 0.9, ref: 10, max: 160 })) sfx.tone(180, 0.5, 'sawtooth', 0.04, 360); toast(api.toasts, L('Floor beam! Jump it — or let Brick take it.', 'Луч по полу! Перепрыгни — или подставь Брика.'), 'bad', 1800); break; }
+          if (!(ev.boss || ev.kind === 'warden') || !ev.phase) { if (!au.play('alert', { at: ev.pos || null, vol: 0.8, ref: 6 })) { sfx.tone(880, 0.1, 'square', 0.04); sfx.tone(880, 0.1, 'square', 0.04, 0, 0.16); } }
           if (ev.pos) fx.text?.(toV3(ev.pos, new THREE.Vector3()).add(tB.set(0, 2.4, 0)), '!', '#ff5f6d');
           break;
         case 'enemyDown': {
@@ -2552,7 +2582,7 @@ function play(api) {
           if (pk && !ev.boss && ev.how !== 'fall' && Math.random() < (def.arena ? 0.3 : 0.18)) { try { pk.spawn('ammo', toV3(ev.feet || ev.pos, new THREE.Vector3())); } catch { /* ignore */ } }
           if (arena) arena.frag(ev);
           if (mission && mission.kind === 'pacifist' && !ev.boss) failMission(L('an enemy was fragged', 'враг уничтожен'));
-          sfx.good(3); sfx.noise(0.2, 0.08, 2400);
+          if (!au.play(ev.boss ? 'boss_down' : 'enemy_down', { at: ev.pos || null, vol: 1, ref: ev.boss ? 14 : 5, max: ev.boss ? 260 : 90 })) { sfx.good(3); sfx.noise(0.2, 0.08, 2400); }
           if (ev.pos) { const p = toV3(ev.pos, new THREE.Vector3()); fx.burst?.(p.clone().setY(p.y + 0.6), '#3ddc97', 26, 5); fx.text?.(p.clone().setY(p.y + 1.6), '+50', '#3ddc97'); }
           break;
         }
@@ -2560,7 +2590,7 @@ function play(api) {
           const inside = Math.max(0, ev.inside | 0);
           const need = Math.max(1, ev.need | 0 || heroes.length);
           if (inside > portalIn && inside < need) {
-            sfx.tone(392 + inside * 98, 0.16, 'triangle', 0.05);
+            if (!au.play('portal', { vol: 0.8, rate: 1 + inside * 0.08, jitter: 0 })) sfx.tone(392 + inside * 98, 0.16, 'triangle', 0.05);
             toast(api.toasts, L(`Portal: ${inside} of ${need} — bring ${need - inside === 1 ? 'the last hero' : 'the others'}!`, `Портал: ${inside} из ${need} — ${need - inside === 1 ? 'веди последнего героя' : 'веди остальных'}!`), 'info', 2400);
           }
           portalIn = inside;
@@ -2570,10 +2600,11 @@ function play(api) {
         }
         case 'break':
           if (debris && ev.pos) { try { debris.shatter(toV3(ev.pos, new THREE.Vector3()), { size: ev.size ? [ev.size.x, ev.size.y, ev.size.z] : [1.6, 2.4, 1.6], material: 'stone', ember: 0.18 }); } catch { /* ignore */ } }
-          sfx.noise(0.45, 0.16, 1100); sfx.tone(90, 0.3, 'sine', 0.08, 50);
+          if (!au.play('crumble', { at: ev.pos || null, vol: 1, ref: 6 })) { sfx.noise(0.45, 0.16, 1100); sfx.tone(90, 0.3, 'sine', 0.08, 50); }
           shakeCam(0.3);
           break;
         case 'exit': win(); break;
+        case 'shot': if (mode !== 'intro') au.shot(ev); break;
         case 'bounce': {
           const i = heroIndex(ev.hero);
           if (i < 0) break;
@@ -2585,7 +2616,7 @@ function play(api) {
           hh.jumped = true; hh.cut = false; hh.sinceGround = COYOTE + 1; hh.jumpBuf = 0;
           hh.airJumps = hh.S.airJumps; hh.glideFuel = GLIDE_TIME; hh.dashReady = true;
           if (hh.pound) hh.pound = null;
-          sfx.tone(260, 0.28, 'sine', 0.07, 820);
+          if (!au.play('bounce', { at: b.pos, vol: 0.85 })) sfx.tone(260, 0.28, 'sine', 0.07, 820);
           fx.burst?.(b.pos.clone(), '#3ddc97', 16, 4);
           break;
         }
@@ -2595,9 +2626,10 @@ function play(api) {
   }
 
   // ---------- switching ----------
-  function select(i) {
+  function select(i, force) {
     if (mode === 'intro') skipIntro();
     if (over || mode === 'won' || i < 0 || i >= heroes.length || i === active) return false;
+    if (N && !force && !N.canSelect(i)) return false;     // online: a hero another player has is theirs
     if (coop && i === active2) active2 = active;          // P1 takes P2's hero: they swap
     const prev = heroes[active];
     prev.active = false; prev.gliding = false;
@@ -2628,6 +2660,7 @@ function play(api) {
     if (heroes.length < 2) { if (mode === 'play') toast(api.toasts, L('Only Vera in this level.', 'На этом уровне только Вера.'), 'info', 1400); return; }
     let i = (active + d + heroes.length) % heroes.length;
     if (coop && i === active2) i = (i + d + heroes.length) % heroes.length;
+    if (N) for (let k = 0; k < heroes.length && !N.selectable(i); k++) i = (i + d + heroes.length) % heroes.length;
     if (i !== active2) select(i);
   }
   // P2 switches among the heroes P1 is not playing
@@ -2643,6 +2676,7 @@ function play(api) {
     fx.sparkle?.(heroes[i].body.pos.clone().setY(heroes[i].body.pos.y + heroes[i].S.height + 0.2), heroes[i].S.color);
   }
   function setCoop(on) {
+    if (on && N) { toast(api.toasts, L('Online, every player has their own hero.', 'Онлайн у каждого игрока свой герой.'), 'info', 2000); return; }
     if (touchUI && on) { toast(api.toasts, L('Two players needs a keyboard or gamepads.', 'Для двух игроков нужна клавиатура или геймпады.'), 'info', 2200); return; }
     if (on && heroes.length < 2) { toast(api.toasts, L('Two players from level 2 on — this level has one hero.', 'Вдвоём можно играть со 2-го уровня — здесь только один герой.'), 'info', 2400); return; }
     coop = !!on;
@@ -2759,6 +2793,7 @@ function play(api) {
     const want = typeof force === 'boolean' ? force : !paused;
     if (want === paused || over || !W) return;
     paused = want;
+    au.pause(paused);
     pauseEl.hidden = !paused;
     view.classList.toggle('nr-paused', paused);
     pauseIc.textContent = paused ? '▶' : '❚❚';
@@ -2780,10 +2815,14 @@ function play(api) {
     mode = 'won';
     const total = W.shardsTotal || 0;
     const got = Math.min(total, W.shards || 0);
-    const all = got >= total;
-    const fast = st.time <= par;
-    const stars = 1 + (all ? 1 : 0) + (fast ? 1 : 0);
-    const met = missionMet();
+    let all = got >= total;
+    let fast = st.time <= par;
+    let stars = 1 + (all ? 1 : 0) + (fast ? 1 : 0);
+    let met = missionMet();
+    // online: the host's numbers count for everyone, and the team mission adds its line
+    let netWin = null;
+    if (N) { try { netWin = N.onWin({ stars, all, fast, met }); } catch (err) { if (debug) console.warn(err); } }
+    if (netWin) ({ stars, all, fast, met } = netWin);
     const fresh = met ? saveMission(api.index + 1) : false;
     // living.js: puzzle objectives, diamonds, the bank and the reward chest add their lines and points
     let bonus = null;
@@ -2791,6 +2830,7 @@ function play(api) {
     const score = (bonus ? bonus.score : 0) + Math.max(100, 1000 + got * 100 + (all ? 500 : 0) + Math.max(0, Math.round((par - st.time) * 10)) + st.enemies * 50 - st.respawns * 50 + (met ? 1500 : 0) + coinState.got * 10);
     const coinBest = saveCoins(api.index + 1, coinState.got);
     talkEl.classList.remove('on'); talk.q.length = 0;
+    au.voiceSeq(Array.isArray(story.outro) ? story.outro : []);   // the outro, spoken over the results
     bossEl.classList.remove('on');
     heroes.forEach((hh) => { hh.gliding = false; if (hh.dashT > 0) endDash(hh, false); });
     for (const hh of heroes) fx.burst?.(hh.body.pos.clone().setY(hh.body.pos.y + 1), hh.S.color, 26, 4);
@@ -2807,7 +2847,7 @@ function play(api) {
       stats: [[L('Time', 'Время'), fmtTime(st.time)], [L('Par', 'Норма'), `${fmtTime(par)}${fast ? ' ✓' : ''}`], [L('Shards', 'Осколки'), `${got} / ${total}`],
         ...(pk && pk.total ? [[L('Coins', 'Монеты'), `${coinState.got} / ${pk.total}${coinBest > coinState.got ? L(` · best ${coinBest}`, ` · рекорд ${coinBest}`) : coinState.got >= pk.total ? ' ✓' : ''}`]] : []),
         [L('Respawns', 'Возрождения'), String(st.respawns)], ...(st.enemies ? [[L('Frags', 'Фраги'), String(st.enemies)]] : []),
-        ...(mission ? [[L('Mission', 'Миссия'), met ? `✓ ${tr(mission.text)}${fresh ? L(' · NEW +1500', ' · НОВОЕ +1500') : ' +1500'}` : `✗ ${tr(mission.text)}`]] : []), ...(bonus ? bonus.stats : [])],
+        ...(mission ? [[L('Mission', 'Миссия'), met ? `✓ ${tr(mission.text)}${fresh ? L(' · NEW +1500', ' · НОВОЕ +1500') : ' +1500'}` : `✗ ${tr(mission.text)}`]] : []), ...(bonus ? bonus.stats : []), ...(netWin && netWin.stats ? netWin.stats : [])],
       lesson: lv.lesson,
       delay: motion ? 1900 : 900,
     });
@@ -2873,7 +2913,7 @@ function play(api) {
   // ---------- frame ----------
   function frame(dt) {
     pollPad();
-    if (paused) {
+    if (paused && !N) {     // online the pause menu opens but the shared world keeps running
       if (needRender) { needRender = false; try { R.render(0); } catch { /* ignore */ } }
       return;
     }
@@ -2891,35 +2931,44 @@ function play(api) {
         windTxt.textContent = L(` ${wind.speed.toFixed(1)} m/s`, ` ${wind.speed.toFixed(1).replace('.', ',')} м/с`);
       }
     }
-    const input = mode === 'play' && !over ? readInput() : null;
+    const input = mode === 'play' && !over && !paused ? readInput() : null;
     press.jump = press.action = press.dash = press.kick = false;
     const input2 = coop && active2 >= 0 && mode === 'play' && !over ? readInput2() : null;
     press2.jump = press2.action = press2.dash = false;
+    if (N) { try { N.frame(dt, input); } catch (err) { if (debug) console.warn(err); } }
     // the heroes: the active one gets the input, the others idle where they are
     const steps = Math.max(1, Math.min(4, Math.ceil(dt / MAX_STEP)));
     const h2 = dt / steps;
     for (let k = 0; k < steps; k++) {
-      for (let i = 0; i < heroes.length; i++) { const hh = heroes[i]; stepHero(hh, h2, hh.active ? input : i === active2 ? input2 : null); }
+      // online: guests' heroes get their players' inputs on the host; a guest steps only its own hero
+      for (let i = 0; i < heroes.length; i++) { const hh = heroes[i]; const ni = N ? N.input(i) : undefined; if (ni === false) continue; stepHero(hh, h2, ni !== undefined ? ni : hh.active ? input : i === active2 ? input2 : null); }
       if (input) { input.jumpPressed = false; input.actionPressed = false; input.dashPressed = false; }
       if (input2) { input2.jumpPressed = false; input2.actionPressed = false; input2.dashPressed = false; }
+      if (N) N.stepped();
     }
     let evs = null;
     try { evs = W.update(clock, dt, heroes); } catch (err) { if (debug) console.warn(err); }
+    if (N) { try { evs = N.world(evs, dt); } catch (err) { if (debug) console.warn(err); } }
     onEvents(evs);
+    if (build) { try { build.events(evs); } catch (err) { if (debug) console.warn(err); } }
     try { ch5.update(dt); } catch (err) { if (debug) console.warn(err); }
     if (falls) { try { falls.update(dt, heroes, heroes[active].body.pos); } catch (err) { if (debug) console.warn(err); } }
+    if (ch6) { try { ch6.update(dt, clock, mode, over); } catch (err) { if (debug) console.warn(err); } }
     try { paintReticle(clock); } catch { reticle.sp.visible = false; }
     try { culler.update(dt); } catch { /* ignore */ }
     if (debris) { try { debris.setTier(R.quality); debris.update(dt); } catch (err) { if (debug) console.warn(err); } }
     if (arena) { try { arena.update(dt); } catch (err) { if (debug) console.warn(err); } }
     if (decor && R.quality !== decorQ) { decorQ = R.quality; decor.setQuality(decorQ); }
+    if (env) { try { env.update(dt, clock); } catch (err) { if (debug) console.warn(err); } }
     if (pk) { let pe = null; try { pe = pk.update(clock, dt, heroes, pwLeft); } catch (err) { if (debug) console.warn(err); } if (pe && pe.length) onPickups(pe); }
     if (live) { try { live.update(dt, clock, wind, mode, over); } catch (err) { if (debug) console.warn(err); } }
+    if (build) { try { build.update(dt, clock); } catch (err) { if (debug) console.warn(err); } }
     for (const hh of heroes) animateHero(hh, dt);
     if (mode === 'intro' && intro) updateIntro(dt);
     else updateCamera(dt, input);
     paintHud(dt);
     updateTalk(dt);
+    au.frame(camera, dt, wind);
     if (mode === 'play') { checkStoryAt(); updateMission(); }
     updateDepth(dt);
     paintBoss(dt);
@@ -2952,6 +3001,7 @@ function play(api) {
     hh.root.rotation.y = hh.yawVis;
     try { hh.model.update(clock, dt, s); } catch (err) { if (debug) console.warn(err); }
     try { paintGun(hh, dt); } catch (err) { if (debug) console.warn(err); }
+    au.hero(hh, dt);
   }
 
   // ---------- the living world: sagging platforms, wind, critters, depth, puzzles, coins and diamonds ----------
@@ -2959,6 +3009,24 @@ function play(api) {
     live = createLiving({ api, lv, def, index: api.index, W, R, scene, camera, heroes, pk, fx, sfx, view, toast, debug,
       say: (t) => api.say(tr(t)), banner: (a, b) => showBanner(tr(a), tr(b)), mission: () => ({ mission, failed: ms.failed }), stats: () => st, coins: () => coinState.got });
   } catch (err) { console.warn('Neon Rift: living world off', err); live = null; }
+  // ---------- construction (build.js): the Hideout, joint missions (joint.js), build spots, materials ----------
+  try {
+    build = createBuild({ api, lv, def, W, R, scene, camera, canvas, view, heroes, fx, sfx, debris, bar, debug, later, live: () => live,
+      toast: (t, kind, ms) => toast(api.toasts, tr(t), kind, ms), say: (t) => api.say(tr(t)), banner: (a, b) => showBanner(tr(a), tr(b)),
+      p1: () => heroes[active], p2: () => (coop && active2 >= 0 ? heroes[active2] : null), camYaw: () => cam.yaw,
+      mode: () => mode, paused: () => paused, coop: () => coop, setCoop: (on) => setCoop(on), emit: (ev) => onEvents([ev]),
+      finish: (r) => { if (over) return; over = true; try { W.clearShots?.(); } catch { /* ignore */ } api.finish(r); },
+      missions: () => JOINT.map((m) => ({ key: 'joint:' + m.id, name: m.name, blurb: m.blurb })) });
+  } catch (err) { console.warn('Neon Rift: construction off', err); build = null; }
+  // ---------- chapters 6 and 7: tides, live water and rails, ghost trains, quicksand, sun mirrors, sandstorms ----------
+  let ch6 = null;
+  if (wants6(def)) {
+    try {
+      ch6 = createCh6({ def, W, R, scene, heroes, fx, sfx, index: api.index, quality: R.quality, debug, wind,
+        hurt: (id, dmg, from) => hurt({ hero: id, dmg, from }), fall: (id) => fell({ hero: id }),
+        toast: (t, kind, ms) => toast(api.toasts, tr(t), kind, ms), shake: (k) => shakeCam(k) });
+    } catch (err) { console.warn('Neon Rift: chapter 6 off', err); ch6 = null; }
+  }
 
   // ---------- language switch while the level runs (from the pause menu): repaint, keep the run ----------
   const onLang = () => {
@@ -2994,6 +3062,17 @@ function play(api) {
     for (const t of pendingTips.splice(0)) tip(t);
     api.say(L(`${tr(lv.name)}. Get ${heroes.length > 1 ? 'every hero' : 'Vera'} into the portal.`, `${tr(lv.name)}. Доведи до портала ${heroes.length > 1 ? 'всех героев' : 'Веру'}.`));
   }
+  // ---------- online: a room's level (online.js); null when playing alone or on one screen ----------
+  try {
+    N = attachOnline({
+      api, def, index: api.index, W, heroes, view, fx, sfx, st, par,
+      get clock() { return clock; }, set clock(v) { clock = v; },
+      get active() { return active; }, get mode() { return mode; }, get over() { return over; },
+      select: (i, force) => select(i, force), skip: () => skipIntro(), win: () => win(), quit: () => api.quit(),
+      paintHearts: (i, hit) => paintHearts(i, hit), hitFlash: () => hitFlash(), toast: (t, kind, ms) => toast(api.toasts, t, kind, ms),
+      coopOff: () => { coopBtn.hidden = true; if (!coop) return; coop = false; active2 = -1; coopBtn.classList.remove('on'); coopBtn.setAttribute('aria-pressed', 'false'); paintTeam(); paintHint(); },
+    });
+  } catch (err) { console.warn('Neon Rift: online off', err); N = null; }
   const stopLoop = loop((raw) => { frame(raw * speed); return true; });
 
   // ---------- debug hook (?debug only) ----------
@@ -3002,13 +3081,19 @@ function play(api) {
     const virtBtn = { jump: 0, action: 0, dash: 0 };
     window.__nr = {
       world: W,
+      net: () => N,
       live: () => live,
+      build: () => build,
       pk,
       culler,
       coop: (on) => { if (on !== undefined) setCoop(!!on); return { coop, p1: heroes[active].id, p2: active2 >= 0 ? heroes[active2].id : null }; },
       decor: () => decor,
+      env: () => env,
       debris: () => debris,
       ch5: () => ch5,
+      audio: () => au.debug(),
+      au,
+      ch6: () => ch6,
       wind: (speed, dir) => { if (speed !== undefined) wind.base = speed; if (dir !== undefined) wind.dir = dir; return { x: +wind.x.toFixed(2), z: +wind.z.toFixed(2), speed: +wind.speed.toFixed(2) }; },
       coins: () => coinState.got,
       power: (kind, t = 10) => { heroes[active].pw[kind] = t; },
@@ -3101,10 +3186,15 @@ function play(api) {
     for (const hh of heroes) { try { hh.trail?.stop(); } catch { /* ignore */ } }
     try { pk?.dispose(); } catch { /* ignore */ }
     try { live?.dispose(); } catch { /* ignore */ }
+    try { build?.dispose(); } catch { /* ignore */ }
+    try { N?.dispose(); } catch { /* ignore */ }
     try { decor?.dispose(); } catch { /* ignore */ }
+    try { env?.dispose(); } catch { /* ignore */ }
     try { debris?.dispose(); } catch { /* ignore */ }
     try { fxUi.dispose(); } catch { /* ignore */ }
     try { falls?.dispose(); } catch { /* ignore */ }
+    try { au.dispose(); } catch { /* ignore */ }
+    try { ch6?.dispose(); } catch { /* ignore */ }
     try { ch5.dispose(); } catch { /* ignore */ }
     try { scene.remove(reticle.sp); reticle.mat.dispose(); reticle.tex.dispose(); } catch { /* ignore */ }
     try { W.dispose(); } catch (err) { console.warn('Neon Rift: world cleanup failed', err); }
@@ -3163,7 +3253,7 @@ const SHELL_RU = {
 const root = document.getElementById('game');
 if (root) {
   root.lang = LANG;
-  const game = new (withEconomy(Game))(root, {   // economy.js adds the wallet, quests, shop and level-end chest to the shell
+  const game = new (withBuild(withOnline(withEconomy(Game))))(root, {   // hideout.js: the Hideout and joint missions   // economy.js adds the wallet, quests, shop and level-end chest; online.js the Online menu
     id: 'neon-rift',
     title: 'Neon Rift',
     levels: LEVELS,
