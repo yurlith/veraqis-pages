@@ -31,6 +31,8 @@ const SETS = {
   abyss: [['stem', '#cfe7e1', 0.1, 0.35, 'cap'], ['cap', '#2dd4bf', 1.8, 0], ['crystal', '#5ef2c0', 1.2, 0.15]],
   lab: [['bollard', '#e6eef5', 0, 0.22, 'lamp'], ['lamp', '#3cffd0', 2.4, 0], ['vent', '#c6d2de', 0, 0.12]],
   ice: [['mound', '#c9d6e4', 0, 0.4], ['icicle', '#bfefff', 0.5, 0.5, null, 'under'], ['crystal', '#a5f3fc', 0.8, 0.12]],
+  metro: [['bollard', '#3a5a52', 0, 0.2, 'lamp'], ['lamp', '#ffb347', 2.2, 0], ['rubble', '#6f6a5c', 0, 0.25], ['icicle', '#7fb8ac', 0.3, 0.3, null, 'under']],   // ch6: iron bollards, rubble, drips
+  dunes: [['rubble', '#d8b07a', 0, 0.4], ['crystal', '#bff3ff', 0.9, 0.18], ['tuft', '#b9a860', 0.02, 0.2]],                                                 // ch7: sandstone, glass, dry grass
 };
 const KEEP_OUT = ['portal', 'plate', 'switch', 'checkpoint', 'crate', 'door', 'gate', 'bounce', 'node', 'sign'];
 const QUALITY_SHARE = { high: 1, medium: 0.6, low: 0.3 };

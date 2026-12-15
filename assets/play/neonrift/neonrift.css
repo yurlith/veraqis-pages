@@ -235,6 +235,8 @@
 .nr-talk--maw{border-color:rgba(255,138,61,.6);box-shadow:0 0 28px rgba(255,138,61,.25),0 14px 34px rgba(0,0,0,.45)}
 .nr-talk--echo{border-color:rgba(94,242,192,.55);box-shadow:0 0 28px rgba(94,242,192,.22),0 14px 34px rgba(0,0,0,.45)}
 .nr-talk--echo .nr-talk-t{font-style:italic}
+.nr-talk--conductor{border-color:rgba(94,242,255,.55);box-shadow:0 0 28px rgba(255,210,122,.22),0 14px 34px rgba(0,0,0,.45)}
+.nr-talk--astronomer{border-color:rgba(255,196,107,.6);box-shadow:0 0 28px rgba(255,196,107,.25),0 14px 34px rgba(0,0,0,.45)}
 .nr-intro .nr-talk{bottom:calc(12% + 150px)}
 .nr-won .nr-talk,.nr-won .nr-boss{opacity:0}
 .nr-touchui .nr-talk{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 250px);max-width:min(460px,calc(100% - 20px));padding:7px 12px 7px 7px;gap:9px}
@@ -431,3 +433,9 @@
 .nr-chest-w{margin:0;color:#a5b4fc;font-size:13px}
 @media (max-width:520px){.nr-lvq-r{grid-template-columns:2em 1fr repeat(2,auto)}.nr-lvq-r .nr-lvq-c:nth-of-type(n+5){display:none}.nr-wallet{font-size:15px}.nr-eco-btn{flex:1 1 auto}.nr-eco-btns{width:100%}}
 @media (prefers-reduced-motion:reduce){.nr-chest-lid,.nr-chest-l{transition:none}}
+/* voice-over controls in the pause menu (audio.js) */
+.nr-voice{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}
+.nr-voice .nr-voice-b[aria-pressed="false"]{opacity:.75}
+.nr-voice-l{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#c7d2fe}
+.nr-voice-r{width:120px;accent-color:#a78bfa;cursor:pointer}
+.nr-voice-r:disabled{opacity:.4;cursor:default}

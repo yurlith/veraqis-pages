@@ -5,6 +5,7 @@
 //   depth.js     — background silhouettes, mid-ground props and foreground details per world
 //   puzzles.js   — puzzle objectives on every level (weights, riddles, beams, wind) with their rewards
 //   economy.js   — coins in the bank, diamonds, quests, the level-end chest and the equipment shop
+//   buildings.js — enterable buildings (Blender models): their walls as solids, the cut-away indoors, coins and notes
 // game.js calls: prepLevel(def, i) before buildWorld · heroStats(id, S) for perks · createLiving(ctx) once the level
 // is up · live.update(...) every frame · live.jumpBoost(body, v) in jump() · live.finish(r) in win() · live.dispose().
 import { prepPhys, createPhys } from './physprops.js';
@@ -12,6 +13,7 @@ import { createCritters } from './critters.js';
 import { buildDepth } from './depth.js';
 import { augmentLevel, createPuzzles } from './puzzles.js';
 import { heroPerks, createRunEconomy, withEconomy } from './economy.js';
+import { prepBuildings, createBuildings } from './buildings.js';
 
 export { withEconomy };
 
@@ -24,6 +26,7 @@ export function prepLevel(def, index) {
   if (OFF) return d;
   try { d = augmentLevel(d, index); } catch (err) { console.warn('Neon Rift: puzzles off', err); }
   try { d = prepPhys(d); } catch (err) { console.warn('Neon Rift: physics props off', err); }
+  try { d = prepBuildings(d, index); } catch (err) { console.warn('Neon Rift: buildings off', err); }
   return d;
 }
 
@@ -43,10 +46,11 @@ export function createLiving(ctx) {
   const critters = def.arena ? null : safe('critters', () => createCritters({ scene, def, theme: def.theme || 'neon', quality: quality(), seed: index + 1, W }));
   const econ = safe('economy', () => createRunEconomy({ ...ctx, phys }));
   const puzzles = def.arena ? null : safe('puzzles', () => createPuzzles({ ...ctx, phys, econ }));
+  const buildings = def.arena ? null : safe('buildings', () => createBuildings(ctx));   // buildings.js: enterable buildings
   let q = quality();
   const cam = ctx.camera;
   const live = {
-    phys, depth, critters, econ, puzzles,
+    phys, depth, critters, econ, puzzles, buildings,
     update(dt, clock, wind, mode, over) {
       if (R && R.quality !== q) { q = R.quality; for (const p of parts) { try { p.setQuality?.(q); } catch { /* ignore */ } } }
       const camPos = cam ? cam.position : null;
@@ -55,6 +59,7 @@ export function createLiving(ctx) {
       if (critters) critters.update(dt, clock, wind, camPos, heroes);
       if (puzzles) puzzles.update(dt, clock, mode, over);
       if (econ) econ.update(dt, clock, mode, over);
+      if (buildings) buildings.update(dt, clock);
     },
     jumpBoost(body, v, dbl) { return phys && !dbl ? phys.jumpBoost(body, v) : v; },
     // the level is won: puzzles and economy add their lines to the result and bank the rewards
@@ -65,7 +70,7 @@ export function createLiving(ctx) {
       return out;
     },
     state() {
-      return { phys: phys?.state(), critters: critters?.state?.(), depth: depth?.state?.(), puzzles: puzzles?.state?.(), econ: econ?.state?.() };
+      return { phys: phys?.state(), critters: critters?.state?.(), depth: depth?.state?.(), puzzles: puzzles?.state?.(), econ: econ?.state?.(), buildings: buildings?.state?.() };
     },
     dispose() { for (const p of parts.slice().reverse()) { try { p.dispose(); } catch { /* ignore */ } } parts.length = 0; },
   };

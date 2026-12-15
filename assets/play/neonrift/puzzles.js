@@ -27,6 +27,7 @@ const PLAN = {
   1: ['beam'], 2: ['scale2'], 3: ['scale'], 4: ['beam'], 5: ['sail'], 6: ['lift'], 7: ['scale'], 8: ['riddle:moon'],
   9: ['riddle:seasons'], 10: ['lift'], 11: ['beam'], 12: ['plates'], 13: ['beam'], 14: ['plates'], 15: ['lift'], 16: ['riddle:rainbow'],
   17: ['sail'], 18: ['beam'], 19: ['scale'], 20: ['riddle:sizes'], 21: ['sail'], 22: ['lift'], 23: ['sail'], 24: ['float'],
+  25: ['float'], 26: ['lift'], 27: ['riddle:tide'], 28: ['plates'], 29: ['sail'], 30: ['beam'], 31: ['riddle:stars'], 32: ['scale'],   // chapters 6–7 (levels6.js)
 };
 const SIZE = { scaleUp: [7.4, 4.6], scale: [8, 6.4], scale2: [8, 6.4], float: [8, 6.4], lift: [9, 7.4], riddle: [9.2, 7], beam: [9, 7], sail: [9, 7.2], plates: [9, 6.6] };
 
@@ -61,6 +62,11 @@ const RIDDLES = {
     hints: [T('A rainbow starts with red.', 'Радуга начинается с красного.'), T('Red, orange, green, blue.', 'Красный, оранжевый, зелёный, синий.')] },
   sizes: { glyphs: ['s1', 's2', 's3', 's4'], clue: T('From the smallest seed to the tallest tree', 'От самого маленького семечка к самому высокому дереву'),
     hints: [T('Begin with the smallest dot.', 'Начни с самой маленькой точки.'), T('Smallest first, biggest last.', 'Сначала самая маленькая, в конце — самая большая.')] },
+  // chapters 6–7: the flood gauge of the Drowned Line and the night sky of the Glass Desert
+  tide: { glyphs: ['w1', 'w2', 'w3', 'w4'], clue: T('Read the flood gauge from the dry bed to the full lock', 'Прочитай водомер от сухого дна до полного шлюза'),
+    hints: [T('Start where there is no water at all.', 'Начни там, где воды нет совсем.'), T('One wave, two waves, three waves, full.', 'Одна волна, две, три — и до краёв.')] },
+  stars: { glyphs: ['k1', 'k2', 'k3', 'k4'], clue: T('From the first star of evening to the whole night sky', 'От первой вечерней звезды до всего ночного неба'),
+    hints: [T('Evening begins with a single star.', 'Вечер начинается с одной звезды.'), T('One star, a pair, a constellation, the Milky Way.', 'Одна звезда, пара, созвездие, Млечный Путь.')] },
 };
 
 // ---------------------------------------------------------------- level data
@@ -74,8 +80,11 @@ export function augmentLevel(def, index) {
   const used = [];
   plan.forEach((spec, k) => {
     const [kind, variant] = spec.split(':');
-    let site = findSite(out, def, kind, used);
     let kk = kind;
+    // a level can reserve the spot itself (def.annex, levels6.js): outside a floor's edge, or inside a room
+    let site = k === 0 && def.annex ? givenSite(def.annex, kind) : null;
+    if (site && site.inside) kk = kind === 'scale' || kind === 'scale2' || kind === 'float' || kind === 'lift' ? 'scaleUp' : kind === 'sail' ? 'plates' : kind;
+    if (!site) site = findSite(out, def, kind, used);
     if (!site) {
       // an enclosed level (caves): a spot inside a big room, against a solid wall, with pieces that need no pit
       kk = kind === 'scale' || kind === 'scale2' || kind === 'float' || kind === 'lift' ? 'scaleUp' : kind === 'sail' ? 'plates' : kind;
@@ -218,6 +227,17 @@ function findInterior(out, def, kind, used) {
     }
   }
   return best;
+}
+// a spot the level reserved: annex = { p: [x, top, z] (the middle of the edge), side: '+x'|'-x'|'+z'|'-z' (the
+// direction the annex grows), inside: the floor is already there (a room; pit pieces become their no-pit kinds), m }
+function givenSite(a, kind) {
+  if (!a || !Array.isArray(a.p)) return null;
+  const DIRS = { '+x': [[0, 1], [1, 0]], '-x': [[0, -1], [-1, 0]], '+z': [[-1, 0], [0, 1]], '-z': [[1, 0], [0, -1]] };
+  const d = DIRS[a.side] || DIRS['+x'];
+  const k2 = a.inside ? (kind === 'scale' || kind === 'scale2' || kind === 'float' || kind === 'lift' ? 'scaleUp' : kind === 'sail' ? 'plates' : kind) : kind;
+  const [W, D] = SIZE[k2];
+  const f = { E: [a.p[0], a.p[1], a.p[2]], t: d[0], n: d[1], side: (a.side || '+x') + (a.inside ? 'in' : '') };
+  return { host: { m: a.m || 'stone', s: [W, a.th || 2, D], p: a.p }, side: f.side, f, box: rectWorld(f, -W / 2, 0, W / 2, D), t: a.p[1], score: 0, inside: !!a.inside };
 }
 // the annex frame: E = middle of the host's side at its top, t = along the side (u), n = outward (v)
 function frame(host, side) {
@@ -410,6 +430,22 @@ function glyphTex(name) {
     case 's2': circle(64, 64, 17); break;
     case 's3': circle(64, 64, 26); break;
     case 's4': circle(64, 64, 36); break;
+    case 'w1': case 'w2': case 'w3': case 'w4': {   // a flood gauge: a tank filled 0–3 waves, the last brim-full
+      const n = { w1: 0, w2: 1, w3: 2, w4: 4 }[name];
+      c.strokeStyle = '#e6fffb'; c.lineWidth = 5; c.strokeRect(30, 24, 68, 82);
+      c.fillStyle = '#38bdf8'; if (n) c.fillRect(33, 103 - n * 19, 62, n * 19);
+      c.strokeStyle = '#e0f2fe'; c.lineWidth = 4; for (let k = 0; k < Math.min(3, n); k++) { const y = 103 - (k + 1) * 19 + 6; c.beginPath(); for (let x = 36; x <= 92; x += 4) { const yy = y + Math.sin(x * 0.35) * 3; if (x === 36) c.moveTo(x, yy); else c.lineTo(x, yy); } c.stroke(); }
+      break;
+    }
+    case 'k1': case 'k2': case 'k3': case 'k4': {   // evening star, a pair, a constellation, the Milky Way
+      const star = (x, y, r) => { c.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5; const rr = i % 2 ? r * 0.45 : r; c.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } c.closePath(); c.fill(); };
+      c.fillStyle = '#fde68a';
+      if (name === 'k1') star(64, 64, 22);
+      else if (name === 'k2') { star(44, 56, 15); star(84, 74, 15); }
+      else if (name === 'k3') { const pts = [[30, 80], [50, 60], [70, 66], [90, 40], [98, 78]]; c.strokeStyle = 'rgba(253,230,138,.6)'; c.lineWidth = 2; c.beginPath(); pts.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.stroke(); for (const [x, y] of pts) star(x, y, 7); }
+      else { c.fillStyle = 'rgba(224,242,254,.35)'; c.beginPath(); c.ellipse(64, 64, 52, 16, -0.6, 0, TAU); c.fill(); c.fillStyle = '#fde68a'; for (let i = 0; i < 26; i++) { const t = i / 25; star(20 + t * 88 + Math.sin(i * 7.1) * 6, 96 - t * 64 + Math.cos(i * 3.3) * 8, 2.4 + (i % 3)); } }
+      break;
+    }
     default: break;
   }
   const tex = new THREE.CanvasTexture(cv);
@@ -655,7 +691,7 @@ export function createPuzzles({ def, W, scene, heroes, fx = {}, sfx = null, view
           if (dx * dx + dz * dz > 1.0 || d.p[1] < b.pos.y - 0.4 || d.p[1] > b.pos.y + b.height + 0.6) continue;
           d.taken = true; dirty = true;
           const fresh = econ && econ.addDiamond ? econ.addDiamond(d.id) : true;
-          try { fx.burst?.(V(d.p), '#7df9ff', 34, 5); fx.text?.(V(d.p, 0.7), '◆', '#7df9ff'); sfx?.power(); sfx?.tone(1320, 0.12, 'triangle', 0.05); sfx?.tone(1760, 0.18, 'triangle', 0.05, 0, 0.12); } catch { /* ignore */ }
+          try { fx.burst?.(V(d.p), '#7df9ff', 34, 5); fx.text?.(V(d.p, 0.7), '◆', '#7df9ff'); if (!sfx?.diamond?.()) { sfx?.power(); sfx?.tone(1320, 0.12, 'triangle', 0.05); sfx?.tone(1760, 0.18, 'triangle', 0.05, 0, 0.12); } } catch { /* ignore */ }
           if (toasts) toast(toasts, fresh ? T('A diamond! ◆ It is yours for good — spend it in the shop.', 'Алмаз! ◆ Он твой насовсем — потрать его в магазине.') : T('◆ Diamond (already counted)', '◆ Алмаз (уже был засчитан)'), 'good', 3200);
           break;
         }

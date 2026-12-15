@@ -2151,6 +2151,13 @@ function sceneryCascades(c) {
   return { lod(k) { pm.count = Math.max(1, Math.round(nP * Math.max(0.5, k))); falls.forEach((m, i) => { m.visible = i < Math.max(3, Math.round(falls.length * k)); }); } };
 }
 const SCENERY = { skyline: sceneryNeon, spires: sceneryCrystal, islands: scenerySky, cliffs: sceneryLava, labs: sceneryLab, glacier: sceneryGlacier, cascades: sceneryCascades };
+// Chapter packs (ch6.js) bring worlds of their own: a theme entry shaped like THEMES' and, optionally, a far-scenery
+// builder. The builder gets the usual context plus lit(o) (litMaterial), rng(seed) and ringPoint(A, ang, d, out).
+export function registerTheme(name, def, scenery) {
+  if (!name || !def) return;
+  THEMES[name] = def;
+  if (typeof scenery === 'function' && def.scenery) SCENERY[def.scenery] = (c) => scenery({ ...c, lit: (o) => litMaterial(c.U, c.th, o), rng, ringPoint });
+}
 
 // ---------- ambient particles per theme ----------
 function ambientParticles(c, kind) {
