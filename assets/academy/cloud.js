@@ -58,6 +58,7 @@ export function clean(s) {
     points: Number.isFinite(s.points) ? Math.max(0, Math.min(1e7, Math.floor(s.points))) : 0,
     done: cleanMap(s.done, isTime),
     pts: cleanMap(s.pts, (v) => Number.isFinite(v) && v >= 0 && v <= 1000),
+    ans: cleanMap(s.ans, (v) => typeof v === 'string' && v.length <= 40),      // mission answers: the key that opens the archive
     lessons: cleanMap(s.lessons, isTime),
     badges: cleanMap(s.badges, (v) => typeof v === 'string' && v.length <= 80),
     since: isTime(s.since) ? s.since : Date.now(),
@@ -76,7 +77,7 @@ export function merge(localState, remoteState) {
   return {
     v: 1, name: meta.name, avatar: meta.avatar, metaAt: meta.metaAt,
     points: known ? sum : Math.max(a.points, b.points, sum),     // progress saved before per-task points were recorded
-    done, pts, lessons: earliest(a.lessons, b.lessons), badges: { ...b.badges, ...a.badges },
+    done, pts, ans: { ...b.ans, ...a.ans }, lessons: earliest(a.lessons, b.lessons), badges: { ...b.badges, ...a.badges },
     since: Math.min(a.since, b.since), streak,
   };
 }
