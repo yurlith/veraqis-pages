@@ -78,3 +78,8 @@
 .ac-soon{border:1px solid var(--line);border-radius:10px;padding:14px 18px;background:#fbfbfd;color:var(--mut)}
 @media (max-width:720px){.g2,.g3{grid-template-columns:1fr}.w-bit{width:36px;height:42px;font-size:18px}}
 @media (prefers-reduced-motion:reduce){.ac-task.shake,.w-bit.fix{animation:none}.ac-toast{transition:none}}
+
+/* cloud save (profile page) and its mark on the profile chip */
+.ac-cloud{margin-top:22px}
+.ac-cloud .btn[disabled]{opacity:.55;pointer-events:none}
+[data-ac-cloud="synced"] .ac-chip-pts::after{content:" ☁"}

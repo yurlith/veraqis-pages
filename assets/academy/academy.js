@@ -1,7 +1,8 @@
 // VERAQIS Academy — lessons, tasks, points and the learner's profile (kept in this browser).
 // A lesson page carries its data in <script type="application/json" id="lesson-data">; this module renders the
-// tasks, mounts the interactive widget (assets/academy/w/<name>.js) and keeps score. No network: answers are
-// checked against SHA-256 digests in the page, progress lives in localStorage ('veraqis.academy').
+// tasks, mounts the interactive widget (assets/academy/w/<name>.js) and keeps score. Answers are checked against
+// SHA-256 digests in the page, progress lives in localStorage ('veraqis.academy'). The optional cloud save
+// (cloud.js) contacts the account service only after the learner signs in.
 
 const KEY = 'veraqis.academy';
 const LANG = (document.documentElement.lang || 'en').slice(0, 2) === 'ru' ? 'ru' : 'en';
@@ -20,11 +21,15 @@ export const RANKS = [
 function load() {
   try {
     const s = JSON.parse(localStorage.getItem(KEY) || '{}');
-    return { v: 1, name: '', avatar: '🛰️', points: 0, done: {}, lessons: {}, badges: {}, since: Date.now(), streak: { day: '', n: 0 }, ...s };
-  } catch { return { v: 1, name: '', avatar: '🛰️', points: 0, done: {}, lessons: {}, badges: {}, since: Date.now(), streak: { day: '', n: 0 } }; }
+    return { v: 1, name: '', avatar: '🛰️', points: 0, done: {}, pts: {}, lessons: {}, badges: {}, metaAt: 0, since: Date.now(), streak: { day: '', n: 0 }, ...s };
+  } catch { return { v: 1, name: '', avatar: '🛰️', points: 0, done: {}, pts: {}, lessons: {}, badges: {}, metaAt: 0, since: Date.now(), streak: { day: '', n: 0 } }; }
 }
 function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* private mode: progress lasts this visit */ } }
-export const store = { get: load, set(fn) { const s = load(); fn(s); save(s); dispatchEvent(new CustomEvent('academy:change')); return s; } };
+export const store = {
+  get: load,
+  set(fn) { const s = load(); fn(s); save(s); dispatchEvent(new CustomEvent('academy:change')); return s; },
+  replace(s) { save(s); dispatchEvent(new CustomEvent('academy:change')); },      // the merged state from cloud.js
+};
 
 export function rankOf(points) {
   let r = RANKS[0], next = null;
@@ -36,7 +41,7 @@ function award(id, pts) {
   let got = 0;
   store.set((s) => {
     if (s.done[id]) return;
-    s.done[id] = Date.now(); s.points += pts; got = pts;
+    s.done[id] = Date.now(); s.pts[id] = pts; s.points += pts; got = pts;
     const day = new Date().toISOString().slice(0, 10);
     if (s.streak.day !== day) {
       const y = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
@@ -212,9 +217,9 @@ function profilePage() {
   const draw = () => {
     const s = store.get(); const r = rankOf(s.points);
     const nameIn = h('input', { class: 'ac-input', maxlength: '24', value: s.name, placeholder: L('Nickname', 'Ник'), 'aria-label': L('Nickname', 'Ник') });
-    nameIn.addEventListener('change', () => store.set((x) => { x.name = nameIn.value.replace(/[<>]/g, '').slice(0, 24).trim(); }));
+    nameIn.addEventListener('change', () => store.set((x) => { x.name = nameIn.value.replace(/[<>]/g, '').slice(0, 24).trim(); x.metaAt = Date.now(); }));
     const avas = h('div', { class: 'ac-avas', role: 'group', 'aria-label': L('Avatar', 'Аватар') },
-      AVATARS.map((a) => h('button', { type: 'button', class: 'ac-ava-btn' + (a === s.avatar ? ' on' : ''), 'aria-pressed': String(a === s.avatar), onclick: () => store.set((x) => { x.avatar = a; }) }, a)));
+      AVATARS.map((a) => h('button', { type: 'button', class: 'ac-ava-btn' + (a === s.avatar ? ' on' : ''), 'aria-pressed': String(a === s.avatar), onclick: () => store.set((x) => { x.avatar = a; x.metaAt = Date.now(); }) }, a)));
     const toNext = r.next ? Math.round((100 * (s.points - r.at)) / (r.next.at - r.at)) : 100;
     const badges = Object.keys(s.badges);
     root.replaceChildren(
@@ -229,7 +234,7 @@ function profilePage() {
       h('h2', {}, L('Badges', 'Значки')),
       badges.length ? h('ul', { class: 'ac-badges' }, badges.map((b) => h('li', {}, '🏅 ', s.badges[b]))) : h('p', { class: 'note' }, L('Finish a lesson to earn its badge.', 'Пройди урок, чтобы получить его значок.')),
       h('h2', {}, L('Your data', 'Твои данные')),
-      h('p', { class: 'note' }, L('Progress is kept in this browser only. Export it to move it to another device.', 'Прогресс хранится только в этом браузере. Экспортируй его, чтобы перенести на другое устройство.')),
+      h('p', { class: 'note' }, L('Progress is kept in this browser. Sign in below to keep it in the cloud too, or export it to move it by hand.', 'Прогресс хранится в этом браузере. Войди ниже, чтобы он сохранялся и в облаке, или экспортируй его, чтобы перенести вручную.')),
       h('div', { class: 'ac-row' },
         h('button', { type: 'button', class: 'btn', onclick: () => {
           const blob = JSON.stringify(store.get());
@@ -240,10 +245,11 @@ function profilePage() {
           if (!t) return;
           try { const o = JSON.parse(t); if (typeof o !== 'object' || typeof o.points !== 'number') throw 0; save({ ...load(), ...o }); dispatchEvent(new CustomEvent('academy:change')); toast(L('Imported', 'Импортировано')); } catch { toast(L('That is not exported progress', 'Это не экспорт прогресса')); }
         } }, L('Import', 'Импорт')),
-        h('button', { type: 'button', class: 'btn ghost', onclick: () => { if (confirm(L('Erase all progress in this browser?', 'Стереть весь прогресс в этом браузере?'))) { localStorage.removeItem(KEY); dispatchEvent(new CustomEvent('academy:change')); } } }, L('Reset', 'Сбросить'))),
+        h('button', { type: 'button', class: 'btn ghost', onclick: () => { if (confirm(L('Erase all progress in this browser?', 'Стереть весь прогресс в этом браузере?'))) { localStorage.removeItem(KEY); dispatchEvent(new CustomEvent('academy:reset')); dispatchEvent(new CustomEvent('academy:change')); } } }, L('Reset', 'Сбросить'))),
     );
   };
   draw(); addEventListener('academy:change', draw);
+  root.after(h('div', { id: 'ac-cloud', class: 'card ac-cloud', hidden: true }));
 }
 
 function boot() {
@@ -252,5 +258,6 @@ function boot() {
   coursePages();
   profilePage();
   addEventListener('academy:change', coursePages);
+  import('./cloud.js').then((m) => m.start({ store, L, h, toast })).catch(() => { /* the cloud is optional */ });
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
