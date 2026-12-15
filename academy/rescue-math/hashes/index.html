@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Hashes: a fingerprint for every file | VERAQIS Academy</title>
+<meta name="description" content="A CRC catches accidents. A cryptographic hash also catches tampering — and changes completely when one character does." />
+<link rel="canonical" href="https://veraqis.tech/academy/rescue-math/hashes/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/rescue-math/hashes/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/rescue-math/hashes/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/rescue-math/hashes/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Hashes: a fingerprint for every file" />
+<meta property="og:description" content="A CRC catches accidents. A cryptographic hash also catches tampering — and changes completely when one character does." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/rescue-math/hashes/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Academy", "item": "https://veraqis.tech/academy/"}, {"@type": "ListItem", "position": 3, "name": "Rescue Math: the Aurora archive", "item": "https://veraqis.tech/academy/rescue-math/"}, {"@type": "ListItem", "position": 4, "name": "Hashes: a fingerprint for every file", "item": "https://veraqis.tech/academy/rescue-math/hashes/"}]}, {"@type": "LearningResource", "name": "Hashes: a fingerprint for every file", "description": "A CRC catches accidents. A cryptographic hash also catches tampering — and changes completely when one character does.", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Rescue Math: the Aurora archive", "url": "https://veraqis.tech/academy/rescue-math/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        VERAQIS
+      </a>
+      <span class="pill beta">beta</span>
+      <div class="links">
+        <a href="/recovery.html">Recovery</a>
+        <a href="/studio/engine/">Engine</a>
+        <a href="/mobile.html">Android</a>
+        <a href="/play/">Play</a>
+        <a href="/academy/" class="active">Academy</a>
+        <a href="/guides/">Guides</a>
+        <a href="/research/">Research</a>
+        <a href="/sqlite/">SQLite</a>
+        <a href="/archives/">Archives</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/download.html">Download</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/rescue-math/">Rescue Math: the Aurora archive</a> · lesson 5 / 7</p>
+<h1>Hashes: a fingerprint for every file</h1>
+<p class="lead">A CRC catches accidents. A cryptographic hash also catches tampering — and changes completely when one character does.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="4"><span></span></div>
+<div class="ac-story"><p class="who">Recovery lab, 03:45</p><p>Three copies of the core-sample index reached us through three different relays. The station’s manifest lists only the SHA-256 fingerprint of the real one. Which copy is it?</p></div>
+<div class="ac-learn"><h2>What a hash is</h2><p>A hash function turns any input — a word, a film, a disk image — into a fixed-size fingerprint. SHA-256 always gives 256 bits, written as 64 hex digits. The same input always gives the same fingerprint.</p>
+<h2>Three properties that matter</h2><ul><li><strong>Avalanche:</strong> change one bit of the input and about half of the output bits change. Similar files do not get similar hashes.</li><li><strong>One-way:</strong> from the fingerprint you cannot work back to the input.</li><li><strong>Collision resistance:</strong> nobody knows how to make two different files with the same SHA-256.</li></ul>
+<h2>What a matching hash proves — and what it does not</h2><p>If your file's SHA-256 matches the one published by the author, you have exactly their bytes, with overwhelming certainty. It does not say the file is safe or useful, and it does not say who made it — for that you need a signature from a key you trust. That is why VERAQIS reports show hashes of every recovered file: anyone can check the bytes later.</p></div>
+<h2>Try it</h2>
+<div id="ac-widget"><noscript>This part needs JavaScript.</noscript></div>
+<h2>Tasks</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Archive fragment recovered: <strong>WE</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/rescue-math/hamming-codes/">← Hamming codes: finding the flipped bit</a><a class="btn primary" href="/academy/rescue-math/crypto-basics/">Cryptography: XOR, remainders and a tiny RSA →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "rescue-math", "slug": "hashes", "badge": "Fingerprint checker", "bonus": 50, "widget": {"name": "hash", "opts": {"text": "Aurora station log"}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "input", "points": 10, "q": "How many bits long is a SHA-256 fingerprint?", "kind": "num", "digest": "c1d87353abee2af10179ddd1b2194de0d6673e9ea72394a0a8b65df529d5356f"}, {"id": "t2", "type": "choice", "points": 10, "q": "Your download’s SHA-256 matches the author’s. What do you now know?", "options": ["You have exactly the author’s bytes", "The file has no viruses", "Who wrote the file", "The file can be repaired"], "digest": "83fa9da361465a35fca7c19f0287efd09c46f75923bc1d25157fa173fb2f3360"}, {"id": "t3", "type": "choice", "points": 15, "q": "The manifest says the real copy’s SHA-256 starts with <code>2ee0d037<\/code>. Which copy is real? (Type the names into the fingerprint tool above.)", "options": ["<code>aurora-1<\/code>", "<code>aurora-2<\/code>", "<code>aurora-3<\/code>"], "digest": "bcc70488ce7758e23d4e32d47efbea2d20ca98a210cb93e8f4f58ae5c1201d91"}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Proof-first safety tools.</p>
+      </div>
+      <div>
+        <div class="colhead">Fix an error</div>
+        <a href="/guides/repair-corrupted-zip/">Corrupted ZIP file</a>
+        <a href="/guides/zip-file-wont-open/">A ZIP that will not open</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
+        <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Products</div>
+        <a href="/studio/engine/">Full engine — free in your browser</a>
+        <a href="/engine/">How the engine works</a>
+        <a href="/recovery.html">Verified ZIP recovery</a>
+        <a href="/mobile.html">VERAQIS Archiver for Android</a>
+        <a href="/studio/">VERAQIS Studio (in-browser)</a>
+        <a href="/download.html">Downloads &amp; release status</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <div class="colhead">Evidence</div>
+        <a href="/reference/evidence-model/">Evidence model</a>
+        <a href="/testing.html">Test record</a>
+        <a href="/research/">Research</a>
+        <a href="/formats/zip/">ZIP format reference</a>
+        <a href="/formats/">All format references</a>
+        <a href="/play/">Archive safety games</a>
+        <a href="/reference/">Reference &amp; glossary</a>
+        <a href="/reports.html">Reports &amp; verification</a>
+      </div>
+      <div>
+        <div class="colhead">Company</div>
+        <a href="/about.html">About VERAQIS</a>
+        <a href="/contact.html">Contact / Support</a>
+        <a href="/security.html">Security</a>
+        <a href="/changelog.html">Changelog</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · offline-first, no telemetry · <span class="mono">v0.2.1 beta</span> ·
+      this site is statically hosted and does not upload files or send telemetry.
+      <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>

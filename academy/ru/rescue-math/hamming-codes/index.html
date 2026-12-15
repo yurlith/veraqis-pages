@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Коды Хэмминга: найти перевёрнутый бит | VERAQIS Academy</title>
+<meta name="description" content="Обнаружить ошибку — хорошо. Указать точный бит и исправить его — лучше. И всего три лишних бита." />
+<link rel="canonical" href="https://veraqis.tech/academy/ru/rescue-math/hamming-codes/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/rescue-math/hamming-codes/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/rescue-math/hamming-codes/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/rescue-math/hamming-codes/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Коды Хэмминга: найти перевёрнутый бит" />
+<meta property="og:description" content="Обнаружить ошибку — хорошо. Указать точный бит и исправить его — лучше. И всего три лишних бита." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/ru/rescue-math/hamming-codes/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Академия", "item": "https://veraqis.tech/academy/ru/"}, {"@type": "ListItem", "position": 3, "name": "Математика спасения: архив «Авроры»", "item": "https://veraqis.tech/academy/ru/rescue-math/"}, {"@type": "ListItem", "position": 4, "name": "Коды Хэмминга: найти перевёрнутый бит", "item": "https://veraqis.tech/academy/ru/rescue-math/hamming-codes/"}]}, {"@type": "LearningResource", "name": "Коды Хэмминга: найти перевёрнутый бит", "description": "Обнаружить ошибку — хорошо. Указать точный бит и исправить его — лучше. И всего три лишних бита.", "inLanguage": "ru", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Математика спасения: архив «Авроры»", "url": "https://veraqis.tech/academy/ru/rescue-math/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Перейти к содержимому</a>
+<header>
+  <div class="wrap">
+    <nav aria-label="Основное меню">
+      <a class="brand" href="/">
+        <svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        VERAQIS
+      </a>
+      <span class="pill beta">beta</span>
+      <div class="links">
+        <a href="/recovery.html">Восстановление</a>
+        <a href="/studio/engine/">Движок</a>
+        <a href="/mobile.html">Android</a>
+        <a href="/play/">Игры</a>
+        <a href="/academy/ru/" class="active">Академия</a>
+        <a href="/guides/">Руководства</a>
+        <a href="/research/">Исследования</a>
+        <a href="/sqlite/">SQLite</a>
+        <a href="/archives/">Архивы</a>
+        <a href="/docs.html">Документация</a>
+        <a href="/download.html">Скачать</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/ru/rescue-math/">Математика спасения: архив «Авроры»</a> · урок 4 / 7</p>
+<h1>Коды Хэмминга: найти перевёрнутый бит</h1>
+<p class="lead">Обнаружить ошибку — хорошо. Указать точный бит и исправить его — лучше. И всего три лишних бита.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="4"><span></span></div>
+<div class="ac-story"><p class="who">Лаборатория восстановления, 03:20</p><p>Таблица датчиков защищена кодом Хэмминга. Одно показание пришло с перевёрнутым битом — и на этот раз попросить станцию переслать нельзя.</p></div>
+<div class="ac-learn"><h2>Пересекающиеся проверки</h2><p>Хэмминг (7,4) передаёт 4 бита данных в 7 битах. Позиции 1, 2 и 4 — биты чётности, позиции 3, 5, 6, 7 — данные. Каждый бит чётности охраняет свою группу:</p>
+<ul><li>p1 проверяет позиции 1, 3, 5, 7</li><li>p2 проверяет позиции 2, 3, 6, 7</li><li>p4 проверяет позиции 4, 5, 6, 7</li></ul>
+<p>Каждую позицию покрывает своя уникальная комбинация проверок — в этом вся идея.</p>
+<h2>Синдром указывает на виновника</h2><p>Получатель пересчитывает три проверки. Сложи номера проверок, которые не сошлись: сумма и есть позиция перевёрнутого бита. Если не сошлись p1 и p4, это позиция 1 + 4 = 5. Переверни её обратно — и слово снова верное. Если все проверки сошлись, синдром равен 0: ошибки нет.</p>
+<p>Например, данные <code>1011</code> передаются как <code>0110011</code>.</p>
+<h2>Где это встречается</h2><p>Так работают ECC-память серверов, контроллеры флеш-памяти и космические зонды — обычно с более сильными кодами. Предел честный: Хэмминг (7,4) исправляет одну ошибку на слово. При двух ошибках синдром укажет на невинный бит — поэтому в реальных системах добавляют ещё один бит чётности, чтобы распознать такой случай.</p></div>
+<h2>Попробуй сам</h2>
+<div id="ac-widget"><noscript>Для этой части нужен JavaScript.</noscript></div>
+<h2>Задания</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Фрагмент архива восстановлен: <strong>БУРЮ.</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/ru/rescue-math/checksums-and-crc/">← Контрольные суммы и CRC: изменились ли байты?</a><a class="btn primary" href="/academy/ru/rescue-math/hashes/">Хеши: отпечаток для каждого файла →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "rescue-math", "slug": "hamming-codes", "badge": "Исправитель битов", "bonus": 50, "widget": {"name": "hamming", "opts": {"word": "0110001"}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "input", "points": 10, "q": "Сколько битов чётности Хэмминг (7,4) добавляет к 4 битам данных?", "kind": "num", "digest": "73dc11336ae942ec77ebb293c628f8d1fd783e121547694f2db88e3d7bd73441"}, {"id": "t2", "type": "input", "points": 15, "q": "Принято <code>1100010<\/code> (позиции 1…7). Какая позиция перевернулась?", "hint": "Проверь p1 (1,3,5,7), p2 (2,3,6,7), p4 (4,5,6,7). Сложи номера проверок с нечётной суммой.", "kind": "num", "digest": "27295d160dee45baee2fdaa86241bf9752ae1ac3ccd1c85c4f52b400ce6ce748"}, {"id": "t3", "type": "choice", "points": 10, "q": "В одном слове перевернулись два бита. Что сделает обычный Хэмминг (7,4)?", "options": ["Исправит оба", "Всегда сообщит о двух ошибках", "Может «исправить» третий, невиновный бит", "Ничего, синдром всегда 0"], "digest": "d370713f3d067343e9638792c773eecbbc982f2452b3675332edbd3448379271"}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Инструменты безопасности, где всё доказуемо.</p>
+      </div>
+            <div>
+        <div class="colhead">Исправить ошибку</div>
+        <a href="/guides/repair-corrupted-zip/">Повреждённый ZIP-файл</a>
+        <a href="/guides/zip-file-wont-open/">ZIP не открывается</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/tools/zip-checker/">Проверить ZIP в браузере</a>
+        <a href="/guides/">Все руководства</a>
+      </div>
+      <div>
+        <div class="colhead">Продукты</div>
+        <a href="/studio/engine/">Полный движок — бесплатно в браузере</a>
+        <a href="/engine/">Как работает движок</a>
+        <a href="/recovery.html">Проверяемое восстановление ZIP</a>
+        <a href="/mobile.html">VERAQIS Archiver для Android</a>
+        <a href="/studio/">VERAQIS Studio (в браузере)</a>
+        <a href="/download.html">Загрузки и статус релизов</a>
+        <a href="/pricing.html">Цены</a>
+      </div>
+      <div>
+        <div class="colhead">Доказательства</div>
+        <a href="/reference/evidence-model/">Модель доказательств</a>
+        <a href="/testing.html">Журнал тестов</a>
+        <a href="/research/">Исследования</a>
+        <a href="/formats/zip/">Справочник по формату ZIP</a>
+        <a href="/formats/">Все справочники форматов</a>
+        <a href="/play/">Игры о безопасности архивов</a>
+        <a href="/reference/">Справочник и глоссарий</a>
+        <a href="/reports.html">Отчёты и проверка</a>
+      </div>
+      <div>
+        <div class="colhead">Компания</div>
+        <a href="/about.html">О VERAQIS</a>
+        <a href="/contact.html">Контакты и поддержка</a>
+        <a href="/security.html">Безопасность</a>
+        <a href="/changelog.html">Журнал изменений</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · <span class="mono">v0.2.1 beta</span></p>
+  </div>
+</footer>
+</body>
+</html>

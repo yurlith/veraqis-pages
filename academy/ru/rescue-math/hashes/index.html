@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Хеши: отпечаток для каждого файла | VERAQIS Academy</title>
+<meta name="description" content="CRC ловит случайности. Криптографический хеш ловит ещё и подмену — и меняется целиком, когда меняется один символ." />
+<link rel="canonical" href="https://veraqis.tech/academy/ru/rescue-math/hashes/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/rescue-math/hashes/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/rescue-math/hashes/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/rescue-math/hashes/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Хеши: отпечаток для каждого файла" />
+<meta property="og:description" content="CRC ловит случайности. Криптографический хеш ловит ещё и подмену — и меняется целиком, когда меняется один символ." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/ru/rescue-math/hashes/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Академия", "item": "https://veraqis.tech/academy/ru/"}, {"@type": "ListItem", "position": 3, "name": "Математика спасения: архив «Авроры»", "item": "https://veraqis.tech/academy/ru/rescue-math/"}, {"@type": "ListItem", "position": 4, "name": "Хеши: отпечаток для каждого файла", "item": "https://veraqis.tech/academy/ru/rescue-math/hashes/"}]}, {"@type": "LearningResource", "name": "Хеши: отпечаток для каждого файла", "description": "CRC ловит случайности. Криптографический хеш ловит ещё и подмену — и меняется целиком, когда меняется один символ.", "inLanguage": "ru", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Математика спасения: архив «Авроры»", "url": "https://veraqis.tech/academy/ru/rescue-math/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Перейти к содержимому</a>
+<header>
+  <div class="wrap">
+    <nav aria-label="Основное меню">
+      <a class="brand" href="/">
+        <svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        VERAQIS
+      </a>
+      <span class="pill beta">beta</span>
+      <div class="links">
+        <a href="/recovery.html">Восстановление</a>
+        <a href="/studio/engine/">Движок</a>
+        <a href="/mobile.html">Android</a>
+        <a href="/play/">Игры</a>
+        <a href="/academy/ru/" class="active">Академия</a>
+        <a href="/guides/">Руководства</a>
+        <a href="/research/">Исследования</a>
+        <a href="/sqlite/">SQLite</a>
+        <a href="/archives/">Архивы</a>
+        <a href="/docs.html">Документация</a>
+        <a href="/download.html">Скачать</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/ru/rescue-math/">Математика спасения: архив «Авроры»</a> · урок 5 / 7</p>
+<h1>Хеши: отпечаток для каждого файла</h1>
+<p class="lead">CRC ловит случайности. Криптографический хеш ловит ещё и подмену — и меняется целиком, когда меняется один символ.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="4"><span></span></div>
+<div class="ac-story"><p class="who">Лаборатория восстановления, 03:45</p><p>Три копии индекса кернов пришли к нам через три разные ретрансляции. В манифесте станции есть только отпечаток SHA-256 настоящей. Какая из копий она?</p></div>
+<div class="ac-learn"><h2>Что такое хеш</h2><p>Хеш-функция превращает любые входные данные — слово, фильм, образ диска — в отпечаток фиксированного размера. SHA-256 всегда даёт 256 битов, то есть 64 hex-цифры. Одни и те же данные всегда дают один и тот же отпечаток.</p>
+<h2>Три важных свойства</h2><ul><li><strong>Лавина:</strong> измени один бит входа — и поменяется примерно половина битов результата. У похожих файлов не бывает похожих хешей.</li><li><strong>Односторонность:</strong> по отпечатку нельзя восстановить входные данные.</li><li><strong>Стойкость к коллизиям:</strong> никто не умеет делать два разных файла с одинаковым SHA-256.</li></ul>
+<h2>Что доказывает совпадение хеша — и чего не доказывает</h2><p>Если SHA-256 твоего файла совпал с опубликованным автором, у тебя ровно его байты — с подавляющей уверенностью. Это не значит, что файл безопасен или полезен, и не говорит, кто его создал: для этого нужна подпись ключом, которому ты доверяешь. Поэтому в отчётах VERAQIS указаны хеши каждого восстановленного файла: любой может потом проверить байты.</p></div>
+<h2>Попробуй сам</h2>
+<div id="ac-widget"><noscript>Для этой части нужен JavaScript.</noscript></div>
+<h2>Задания</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Фрагмент архива восстановлен: <strong>МЫ</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/ru/rescue-math/hamming-codes/">← Коды Хэмминга: найти перевёрнутый бит</a><a class="btn primary" href="/academy/ru/rescue-math/crypto-basics/">Криптография: XOR, остатки и крошечный RSA →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "rescue-math", "slug": "hashes", "badge": "Проверяющий отпечатки", "bonus": 50, "widget": {"name": "hash", "opts": {"text": "Aurora station log"}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "input", "points": 10, "q": "Сколько битов в отпечатке SHA-256?", "kind": "num", "digest": "c1d87353abee2af10179ddd1b2194de0d6673e9ea72394a0a8b65df529d5356f"}, {"id": "t2", "type": "choice", "points": 10, "q": "SHA-256 скачанного файла совпал с авторским. Что теперь известно?", "options": ["У тебя ровно байты автора", "В файле нет вирусов", "Кто написал файл", "Файл можно починить"], "digest": "83fa9da361465a35fca7c19f0287efd09c46f75923bc1d25157fa173fb2f3360"}, {"id": "t3", "type": "choice", "points": 15, "q": "По манифесту SHA-256 настоящей копии начинается с <code>2ee0d037<\/code>. Какая копия настоящая? (Введи имена в инструмент выше.)", "options": ["<code>aurora-1<\/code>", "<code>aurora-2<\/code>", "<code>aurora-3<\/code>"], "digest": "bcc70488ce7758e23d4e32d47efbea2d20ca98a210cb93e8f4f58ae5c1201d91"}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Инструменты безопасности, где всё доказуемо.</p>
+      </div>
+            <div>
+        <div class="colhead">Исправить ошибку</div>
+        <a href="/guides/repair-corrupted-zip/">Повреждённый ZIP-файл</a>
+        <a href="/guides/zip-file-wont-open/">ZIP не открывается</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/tools/zip-checker/">Проверить ZIP в браузере</a>
+        <a href="/guides/">Все руководства</a>
+      </div>
+      <div>
+        <div class="colhead">Продукты</div>
+        <a href="/studio/engine/">Полный движок — бесплатно в браузере</a>
+        <a href="/engine/">Как работает движок</a>
+        <a href="/recovery.html">Проверяемое восстановление ZIP</a>
+        <a href="/mobile.html">VERAQIS Archiver для Android</a>
+        <a href="/studio/">VERAQIS Studio (в браузере)</a>
+        <a href="/download.html">Загрузки и статус релизов</a>
+        <a href="/pricing.html">Цены</a>
+      </div>
+      <div>
+        <div class="colhead">Доказательства</div>
+        <a href="/reference/evidence-model/">Модель доказательств</a>
+        <a href="/testing.html">Журнал тестов</a>
+        <a href="/research/">Исследования</a>
+        <a href="/formats/zip/">Справочник по формату ZIP</a>
+        <a href="/formats/">Все справочники форматов</a>
+        <a href="/play/">Игры о безопасности архивов</a>
+        <a href="/reference/">Справочник и глоссарий</a>
+        <a href="/reports.html">Отчёты и проверка</a>
+      </div>
+      <div>
+        <div class="colhead">Компания</div>
+        <a href="/about.html">О VERAQIS</a>
+        <a href="/contact.html">Контакты и поддержка</a>
+        <a href="/security.html">Безопасность</a>
+        <a href="/changelog.html">Журнал изменений</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · <span class="mono">v0.2.1 beta</span></p>
+  </div>
+</footer>
+</body>
+</html>

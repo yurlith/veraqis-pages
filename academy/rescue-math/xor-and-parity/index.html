@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>XOR and parity: rebuilding a lost disk | VERAQIS Academy</title>
+<meta name="description" content="One small operation lets a disk array survive the death of any single disk. Here is why it works." />
+<link rel="canonical" href="https://veraqis.tech/academy/rescue-math/xor-and-parity/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/rescue-math/xor-and-parity/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/rescue-math/xor-and-parity/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/rescue-math/xor-and-parity/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="XOR and parity: rebuilding a lost disk" />
+<meta property="og:description" content="One small operation lets a disk array survive the death of any single disk. Here is why it works." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/rescue-math/xor-and-parity/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Academy", "item": "https://veraqis.tech/academy/"}, {"@type": "ListItem", "position": 3, "name": "Rescue Math: the Aurora archive", "item": "https://veraqis.tech/academy/rescue-math/"}, {"@type": "ListItem", "position": 4, "name": "XOR and parity: rebuilding a lost disk", "item": "https://veraqis.tech/academy/rescue-math/xor-and-parity/"}]}, {"@type": "LearningResource", "name": "XOR and parity: rebuilding a lost disk", "description": "One small operation lets a disk array survive the death of any single disk. Here is why it works.", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Rescue Math: the Aurora archive", "url": "https://veraqis.tech/academy/rescue-math/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        VERAQIS
+      </a>
+      <span class="pill beta">beta</span>
+      <div class="links">
+        <a href="/recovery.html">Recovery</a>
+        <a href="/studio/engine/">Engine</a>
+        <a href="/mobile.html">Android</a>
+        <a href="/play/">Play</a>
+        <a href="/academy/" class="active">Academy</a>
+        <a href="/guides/">Guides</a>
+        <a href="/research/">Research</a>
+        <a href="/sqlite/">SQLite</a>
+        <a href="/archives/">Archives</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/download.html">Download</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/rescue-math/">Rescue Math: the Aurora archive</a> · lesson 2 / 7</p>
+<h1>XOR and parity: rebuilding a lost disk</h1>
+<p class="lead">One small operation lets a disk array survive the death of any single disk. Here is why it works.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="4"><span></span></div>
+<div class="ac-story"><p class="who">Recovery lab, 02:31</p><p>The station stored the archive on three disks plus a parity disk. Disk B burned out in the cold. Can we get its data back without it?</p></div>
+<div class="ac-learn"><h2>XOR: “one or the other, not both”</h2><p>XOR (⊕) compares two bits: the result is 1 when they differ and 0 when they are the same. <code>0⊕0=0</code>, <code>0⊕1=1</code>, <code>1⊕0=1</code>, <code>1⊕1=0</code>. On bytes it works bit by bit, column by column.</p>
+<h2>The trick: XOR undoes itself</h2><p>Two facts do all the work: <code>x ⊕ x = 0</code> and <code>x ⊕ 0 = x</code>. So if <span class="ac-formula">P = A ⊕ B ⊕ C</span> then XOR-ing P with the disks you still have cancels them out and leaves the one you lost:</p>
+<p class="ac-formula">P ⊕ A ⊕ C = (A ⊕ B ⊕ C) ⊕ A ⊕ C = B</p>
+<h2>RAID 5 in real life</h2><p>That single equation is how RAID 5 arrays survive a dead disk: every stripe keeps one parity block. It also shows the limit — with one parity block you can rebuild <em>one</em> missing disk, never two. For two, you need more parity (RAID 6) and more mathematics.</p></div>
+<h2>Try it</h2>
+<div id="ac-widget"><noscript>This part needs JavaScript.</noscript></div>
+<h2>Tasks</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Archive fragment recovered: <strong>REMEMBERS</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/rescue-math/bits-and-bytes/">← Bits, bytes and hex</a><a class="btn primary" href="/academy/rescue-math/checksums-and-crc/">Checksums and CRC: did the bytes change? →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "rescue-math", "slug": "xor-and-parity", "badge": "Disk rebuilder", "bonus": 50, "widget": {"name": "xor", "opts": {"a": 90, "b": 60, "c": 150}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "input", "points": 10, "q": "1 ⊕ 1 = ?", "kind": "bin", "digest": "da4b67039c7ca8ed14115bb85bc65f336f31da1753be32d6e411519e5998c971"}, {"id": "t2", "type": "input", "points": 10, "q": "Two disks hold 0xA5 and 0x0F. What does the parity disk hold (in hex)?", "hint": "0xA5 = 1010 0101, 0x0F = 0000 1111. XOR each column.", "kind": "hex", "digest": "19e880870ef21ab54aa0fbac54067857d1b8f579cf7bf1372f6cd9e54120e1b6"}, {"id": "t3", "type": "input", "points": 15, "q": "Disk 1 = 0x12, disk 2 = 0x34, parity = 0xE1. Disk 3 failed. What was on it (hex)?", "hint": "Disk 3 = parity ⊕ disk 1 ⊕ disk 2.", "kind": "hex", "digest": "d5ef80a22793cca5f781aa087ceea114dc12e14ee6008ede6a3e298d068442f5"}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Proof-first safety tools.</p>
+      </div>
+      <div>
+        <div class="colhead">Fix an error</div>
+        <a href="/guides/repair-corrupted-zip/">Corrupted ZIP file</a>
+        <a href="/guides/zip-file-wont-open/">A ZIP that will not open</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
+        <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Products</div>
+        <a href="/studio/engine/">Full engine — free in your browser</a>
+        <a href="/engine/">How the engine works</a>
+        <a href="/recovery.html">Verified ZIP recovery</a>
+        <a href="/mobile.html">VERAQIS Archiver for Android</a>
+        <a href="/studio/">VERAQIS Studio (in-browser)</a>
+        <a href="/download.html">Downloads &amp; release status</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <div class="colhead">Evidence</div>
+        <a href="/reference/evidence-model/">Evidence model</a>
+        <a href="/testing.html">Test record</a>
+        <a href="/research/">Research</a>
+        <a href="/formats/zip/">ZIP format reference</a>
+        <a href="/formats/">All format references</a>
+        <a href="/play/">Archive safety games</a>
+        <a href="/reference/">Reference &amp; glossary</a>
+        <a href="/reports.html">Reports &amp; verification</a>
+      </div>
+      <div>
+        <div class="colhead">Company</div>
+        <a href="/about.html">About VERAQIS</a>
+        <a href="/contact.html">Contact / Support</a>
+        <a href="/security.html">Security</a>
+        <a href="/changelog.html">Changelog</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · offline-first, no telemetry · <span class="mono">v0.2.1 beta</span> ·
+      this site is statically hosted and does not upload files or send telemetry.
+      <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>

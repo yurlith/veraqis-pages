@@ -266,6 +266,8 @@ footer .colhead{font-family:var(--mono);font-size:12px;letter-spacing:.5px;color
   th,td{padding:9px 10px}
   footer .cols{grid-template-columns:1fr}
 }
+/* Mid-width screens: a slightly tighter nav keeps the longer Russian labels on one row. */
+@media (min-width:521px) and (max-width:1100px){nav .links{gap:12px;font-size:13.5px}}
 /* Comfortable pointer targets without changing the desktop layout. */
 nav .links a{padding:4px 2px;display:inline-flex;align-items:center;min-height:28px}
 footer .cols a{padding:6px 0;min-height:24px}
