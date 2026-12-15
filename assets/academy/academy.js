@@ -21,8 +21,8 @@ export const RANKS = [
 function load() {
   try {
     const s = JSON.parse(localStorage.getItem(KEY) || '{}');
-    return { v: 1, name: '', avatar: '🛰️', points: 0, done: {}, pts: {}, lessons: {}, badges: {}, metaAt: 0, since: Date.now(), streak: { day: '', n: 0 }, ...s };
-  } catch { return { v: 1, name: '', avatar: '🛰️', points: 0, done: {}, pts: {}, lessons: {}, badges: {}, metaAt: 0, since: Date.now(), streak: { day: '', n: 0 } }; }
+    return { v: 1, name: '', avatar: '🛰️', points: 0, done: {}, pts: {}, ans: {}, lessons: {}, badges: {}, metaAt: 0, since: Date.now(), streak: { day: '', n: 0 }, ...s };
+  } catch { return { v: 1, name: '', avatar: '🛰️', points: 0, done: {}, pts: {}, ans: {}, lessons: {}, badges: {}, metaAt: 0, since: Date.now(), streak: { day: '', n: 0 } }; }
 }
 function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* private mode: progress lasts this visit */ } }
 export const store = {
@@ -95,8 +95,9 @@ function taskCard(task, lesson) {
   const qh = h('h3'); qh.innerHTML = T(task.q);       // lesson text is our own, generated content
   box.append(h('div', { class: 'ac-task-head' }, h('span', { class: 'ac-pts' }, `${task.points}`), qh));
   if (task.body) { const d = h('div', { class: 'ac-task-body' }); d.innerHTML = T(task.body); box.append(d); }
-  const finish = (good) => {
+  const finish = (good, value) => {
     if (good) {
+      if (lesson.sequential) store.set((s) => { s.ans[id] = String(value); });   // a mission step: its answer is part of the key
       award(id, task.points);
       box.classList.add('ok');
       status.textContent = L('Correct.', 'Верно.') + (task.explain ? ' ' : '');
@@ -109,11 +110,11 @@ function taskCard(task, lesson) {
   };
   if (task.type === 'choice') {
     const opts = h('div', { class: 'ac-choices', role: 'group' });
-    task.options.forEach((o, i) => { const btn = h('button', { type: 'button', class: 'ac-choice', onclick: async () => finish((await sha(`${task.id}:${i}`)) === task.digest) }); btn.innerHTML = T(o); opts.append(btn); });
+    task.options.forEach((o, i) => { const btn = h('button', { type: 'button', class: 'ac-choice', onclick: async () => finish((await sha(`${task.id}:${i}`)) === task.digest, i) }); btn.innerHTML = T(o); opts.append(btn); });
     box.append(opts);
   } else {
     const inp = h('input', { class: 'ac-input', type: 'text', inputmode: task.kind === 'num' ? 'decimal' : 'text', autocomplete: 'off', spellcheck: 'false', 'aria-label': L('Your answer', 'Твой ответ'), placeholder: T(task.placeholder) || L('answer', 'ответ') });
-    const go = async () => finish((await sha(`${task.id}:${norm(inp.value, task.kind)}`)) === task.digest);
+    const go = async () => { const v = norm(inp.value, task.kind); finish((await sha(`${task.id}:${v}`)) === task.digest, v); };
     inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); });
     box.append(h('div', { class: 'ac-row' }, inp, h('button', { type: 'button', class: 'btn', onclick: go }, L('Check', 'Проверить'))));
   }
@@ -132,7 +133,18 @@ function lessonState(lesson) {
   const ids = [...lesson.tasks.map((t) => `${lesson.course}/${lesson.slug}/${t.id}`), ...(lesson.widget?.goal ? [`${lesson.course}/${lesson.slug}/widget`] : [])];
   return { total: ids.length, done: ids.filter((i) => s.done[i]).length };
 }
+// a mission's steps open one after another
+function lockSteps(lesson) {
+  if (!lesson.sequential) return;
+  const s = store.get(); let open = true;
+  for (const t of lesson.tasks) {
+    const box = document.getElementById(`task-${t.id}`); if (!box) continue;
+    box.classList.toggle('locked', !open); box.inert = !open;
+    open = open && !!s.done[`${lesson.course}/${lesson.slug}/${t.id}`];
+  }
+}
 function checkLesson(lesson) {
+  lockSteps(lesson);
   const st = lessonState(lesson);
   const bar = document.querySelector('.ac-lesson-progress');
   if (bar) { bar.style.setProperty('--p', `${(100 * st.done) / Math.max(1, st.total)}%`); bar.setAttribute('aria-valuenow', String(st.done)); bar.querySelector('span').textContent = `${st.done} / ${st.total}`; }
@@ -141,6 +153,7 @@ function checkLesson(lesson) {
     const first = !store.get().lessons[lid];
     store.set((s) => { s.lessons[lid] = s.lessons[lid] || Date.now(); s.badges[lid] = lesson.badge || lesson.slug; });
     if (first) award(`${lid}/complete`, lesson.bonus || 50);
+    if (first && lesson.sequential) dispatchEvent(new CustomEvent('academy:change'));
     const frag = document.querySelector('.ac-fragment');
     if (frag) frag.hidden = false;
   }
@@ -151,7 +164,7 @@ async function mountWidget(lesson) {
   if (!slot || !lesson.widget) return;
   try {
     const mod = await import(`./w/${lesson.widget.name}.js`);
-    mod.mount(slot, { ...lesson.widget.opts, lang: LANG, T, L, h }, {
+    mod.mount(slot, { ...lesson.widget.opts, ids: lesson.tasks.map((t) => `${lesson.course}/${lesson.slug}/${t.id}`), lang: LANG, T, L, h }, {
       solved: () => { award(`${lesson.course}/${lesson.slug}/widget`, lesson.widget.points || 20); slot.classList.add('ok'); checkLesson(lesson); },
       isSolved: () => !!store.get().done[`${lesson.course}/${lesson.slug}/widget`],
     });
