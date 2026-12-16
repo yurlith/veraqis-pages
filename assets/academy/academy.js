@@ -93,6 +93,8 @@ function taskCard(task, lesson) {
   const box = h('div', { class: 'ac-task' + (solved() ? ' ok' : ''), id: `task-${task.id}` });
   const status = h('p', { class: 'ac-status', role: 'status' });
   const qh = h('h3'); qh.innerHTML = T(task.q);       // lesson text is our own, generated content
+  const who = task.who ? h('span', { class: 'ac-asks' }, h('img', { class: 'ac-who', src: `/assets/academy/art/face-${task.who}.svg`, alt: '', width: '32', height: '32' }), h('b', {}, task.whoName || '')) : null;
+  if (who) box.append(who);
   box.append(h('div', { class: 'ac-task-head' }, h('span', { class: 'ac-pts' }, `${task.points}`), qh));
   if (task.body) { const d = h('div', { class: 'ac-task-body' }); d.innerHTML = T(task.body); box.append(d); }
   const finish = (good, value) => {

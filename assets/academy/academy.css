@@ -116,3 +116,16 @@
 @keyframes v-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (max-width:520px){.v-dump{font-size:12px;padding:10px}.v-row{gap:10px}.v-off{display:none}}
 @media (prefers-reduced-motion:reduce){.v-inside{animation:none}.v-hex b,.v-txt i,.v-bar span{transition:none}}
+
+/* the illustrated story: animated scenes, the cast and their lines */
+.ac-scene{margin:0 0 18px}
+.ac-scene>img{display:block;width:100%;height:auto;border-radius:14px;background:#1b1535;box-shadow:0 6px 24px rgba(27,21,53,.18)}
+.ac-talk{display:grid;gap:8px;margin-top:12px}
+.ac-line{display:flex;gap:10px;align-items:flex-start;margin:0;max-width:640px}
+.ac-line:nth-child(even){margin-left:auto;flex-direction:row-reverse}
+.ac-line span{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px 14px;font-size:15px;line-height:1.5}
+.ac-line:nth-child(even) span{background:#f4f1ff}
+.ac-line b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.5px;text-transform:uppercase;color:var(--amber)}
+.ac-who{width:40px;height:40px;border-radius:50%;flex:none}
+.ac-asks{display:inline-flex;align-items:center;gap:8px;margin:0 0 8px;font-family:var(--mono);font-size:11px;letter-spacing:.5px;text-transform:uppercase;color:var(--dim)}
+.ac-asks .ac-who{width:32px;height:32px}
