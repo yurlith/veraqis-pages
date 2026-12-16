@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><style>
+.bob{animation:bob 3.4s ease-in-out infinite}
+.bob2{animation:bob 2.6s ease-in-out infinite}
+.blink{animation:blink 4.6s infinite;transform-box:fill-box;transform-origin:center}
+.wave{animation:wave 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 8%}
+.nod{animation:nod 5s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+.snow circle{animation:fall linear infinite}
+.aur{animation:aur 7s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+.pulse{animation:pulse 1.4s ease-in-out infinite}
+.flick{animation:flick 2.2s steps(1) infinite}
+.scroll{animation:scroll 6s linear infinite}
+.spin{animation:spin 5s linear infinite;transform-box:fill-box;transform-origin:center}
+.rise{animation:rise 3s ease-out infinite}
+.sway{animation:sway 4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+.radio{animation:radio 2.4s ease-out infinite;transform-box:fill-box;transform-origin:center}
+.flip{animation:flipbit 3s steps(1) infinite}
+.glow{animation:glow 2.8s ease-in-out infinite}
+.dash{stroke-dasharray:6 8;animation:dash 1.2s linear infinite}
+.pop{animation:pop 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes bob{50%{transform:translateY(-5px)}}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+@keyframes wave{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(16deg)}}
+@keyframes nod{0%,80%,100%{transform:rotate(0)}88%{transform:rotate(5deg)}}
+@keyframes fall{from{transform:translate(0,-30px)}to{transform:translate(-60px,380px)}}
+@keyframes aur{from{transform:translateX(-18px) scaleY(.9);opacity:.55}to{transform:translateX(18px) scaleY(1.12);opacity:.95}}
+@keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes flick{0%,100%{opacity:1}40%{opacity:.25}45%{opacity:1}70%{opacity:.4}75%{opacity:1}}
+@keyframes scroll{from{transform:translateY(0)}to{transform:translateY(-48px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes rise{from{transform:translateY(0);opacity:.7}to{transform:translateY(-46px);opacity:0}}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@keyframes radio{from{transform:scale(.4);opacity:.9}to{transform:scale(1.5);opacity:0}}
+@keyframes flipbit{0%,100%{opacity:1}50%{opacity:0}}
+@keyframes glow{0%,100%{opacity:.5}50%{opacity:1}}
+@keyframes dash{to{stroke-dashoffset:-28}}
+@keyframes pop{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+text{font-family:ui-monospace,Menlo,Consolas,monospace}
+</style><circle cx="40" cy="40" r="40" fill="#2a2152"/><clipPath id="c"><circle cx="40" cy="40" r="40"/></clipPath><g clip-path="url(#c)"><g transform="translate(40,42) scale(1.25)"><ellipse cx="0" cy="66" rx="18" ry="4" fill="#000" opacity=".22" class="pulse"/><g class="bob2" style="animation-delay:-0s"><path d="M0,-24 v-14" stroke="#9aa3c7" stroke-width="3"/><circle cx="0" cy="-41" r="4.5" fill="#ef476f" class="pulse"/><ellipse cx="0" cy="26" rx="20" ry="4" fill="#9aa3c7" opacity=".6" class="spin"/><polygon points="20.8,12.0 0.0,24.0 -20.8,12.0 -20.8,-12.0 -0.0,-24.0 20.8,-12.0" fill="#06d6a0" stroke="#048a68" stroke-width="3"/><rect x="-17" y="-11" width="34" height="20" rx="9" fill="#0d2b2a"/><circle class="blink" cx="-8" cy="-1" r="4.5" fill="#7bffd9"/><circle class="blink" cx="8" cy="-1" r="4.5" fill="#7bffd9"/><path d="M-24,4 l-10,8 M24,4 l10,8" stroke="#048a68" stroke-width="4" stroke-linecap="round"/></g></g></g></svg>
