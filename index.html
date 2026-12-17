@@ -168,20 +168,12 @@
         <a class="btn primary" href="/studio/engine/">Use the full engine — free</a>
         <a class="btn ghost" href="/recovery.html">Recover a damaged ZIP archive</a>
       </div>
-      <p class="note mt-16"><strong>New:</strong> every function of the VERAQIS engine — repair,
-        content recovery for SQLite, Office, PDF, 7z and RAR, repair data, encryption, signatures and
-        safe extraction — now runs free in your browser, on your device.
-        <a href="/studio/engine/">Open the full engine</a> · <a href="/engine/">How the engine works</a> · <a href="/download.html">Downloads &amp; release status</a></p>
-      <p class="note mt-16">Have the file to hand?
-        <a href="/tools/zip-checker/">Check a ZIP archive locally in your browser</a> — nothing is
-        uploaded. Or read the guide for
-        <a href="/guides/central-directory-not-found/">end of central directory not found</a> ·
-        <a href="/guides/zip-crc-error/">CRC failed</a> ·
-        <a href="/guides/">all guides</a></p>
-      <div class="status-line">
-        <span class="status status--available">Android APK</span>
-        <p class="note">Available now: <a href="/downloads/VERAQIS-Archiver-Mobile-Android-2.19.1.apk">Archiver Mobile 2.19.1 beta APK</a>, with a published checksum and emulator test record. It installs alongside Pro 1.8.0. VERAQIS Studio and the <a href="/studio/engine/">full engine</a> run in your browser with nothing to install.</p>
-      </div>
+      <ul class="trust">
+        <li>Nothing is uploaded</li>
+        <li>Free, no account</li>
+        <li>Only checksum-verified output</li>
+      </ul>
+      <p class="note mt-16">ZIP, TAR, GZIP, ISO, 7z, RAR, PDF, Office and SQLite — every engine function runs in your browser. <a href="/engine/">How the engine works</a> · <a href="/download.html">Android APK 2.19.1 beta &amp; checksums</a></p>
     </div>
     <figure class="hero-visual">
       <img src="assets/studio-analysis-2026-09.png" alt="VERAQIS Studio after analysing an archive in the browser: the verdict Archive intact, with 169 entries found and 169 verified" width="2064" height="400" decoding="async" fetchpriority="high" />
@@ -191,6 +183,21 @@
     </figure>
   </div>
 </div>
+
+<!-- FIX BY ERROR -->
+<section id="by-error" class="errpick">
+  <div class="wrap">
+    <h2>What does the error say?</h2>
+    <p class="sub">Pick the message you see. Each one leads to its real cause, what is still intact and the fix — before you run any repair.</p>
+    <div class="errgroups">
+      <div class="errgroup"><h3>ZIP tools</h3><a class="errchip" href="/guides/central-directory-not-found/"><code>End of central directory signature not found</code></a><a class="errchip" href="/guides/unexpected-end-of-zip/"><code>Unexpected end of archive</code></a><a class="errchip" href="/guides/zip-crc-error/"><code>CRC failed / bad CRC</code></a><a class="errchip" href="/guides/zip-file-wont-open/"><code>The ZIP just won’t open</code></a></div>
+      <div class="errgroup"><h3>Windows &amp; 7-Zip</h3><a class="errchip" href="/guides/compressed-zipped-folder-is-invalid/"><code>The Compressed (zipped) Folder is invalid</code></a><a class="errchip" href="/guides/7-zip-errors/#crc"><code>CRC Failed : file</code></a><a class="errchip" href="/guides/7-zip-errors/#headers"><code>Headers Error</code></a><a class="errchip" href="/guides/7-zip-errors/#payload"><code>There are some data after the end of the payload data</code></a><a class="errchip" href="/guides/7-zip-errors/#not-archive"><code>Can not open the file as archive</code></a></div>
+      <div class="errgroup"><h3>Linux &amp; macOS</h3><a class="errchip" href="/guides/tar-gz-errors/#truncated"><code>gzip: stdin: unexpected end of file</code></a><a class="errchip" href="/guides/tar-gz-errors/"><code>tar: Unexpected EOF in archive</code></a><a class="errchip" href="/guides/tar-gz-errors/#not-gzip"><code>not in gzip format</code></a><a class="errchip" href="/guides/tar-gz-errors/#format-violated"><code>invalid compressed data--format violated</code></a></div>
+      <div class="errgroup"><h3>Other files</h3><a class="errchip" href="/engine/recover-sqlite-database/"><code>database disk image is malformed</code></a><a class="errchip" href="/engine/repair-pdf/"><code>The file is damaged and could not be repaired (PDF)</code></a><a class="errchip" href="/engine/recover-office-documents/"><code>A DOCX, XLSX or PPTX that won’t open</code></a><a class="errchip" href="/engine/7z-recovery/"><code>A damaged 7z archive</code></a><a class="errchip" href="/engine/open-rar-online/"><code>A RAR file Windows can’t open</code></a></div>
+    </div>
+    <p class="note mt-18">Not on the list? <a href="/tools/zip-checker/">Check a ZIP in your browser</a> or <a href="/engine/check-file-integrity/">analyze any file</a> — it names every defect it finds, and nothing leaves your device.</p>
+  </div>
+</section>
 
 <!-- USE WHEN -->
 <section id="use-when">
