@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<link rel="alternate" type="application/atom+xml" title="VERAQIS Research" href="/feed.xml" />
+<title>&quot;The Compressed (zipped) Folder is invalid&quot; — causes and fixes | VERAQIS</title>
+<meta name="description" content="Windows says a ZIP is invalid? Six causes, from an incomplete download to a path over 260 characters or AES encryption, how to tell them apart and what fixes each." />
+<link rel="canonical" href="https://veraqis.tech/guides/compressed-zipped-folder-is-invalid/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Windows: &quot;The Compressed (zipped) Folder is invalid&quot; — find the cause first" />
+<meta property="og:description" content="Windows says a ZIP is invalid? Six causes, from an incomplete download to a path over 260 characters or AES encryption, how to tell them apart and what fixes each." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:alt" content="VERAQIS proof-first safety tools" />
+<meta property="og:url" content="https://veraqis.tech/guides/compressed-zipped-folder-is-invalid/" />
+<meta property="article:published_time" content="2026-12-17" />
+<meta property="article:modified_time" content="2026-12-17" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Windows: &quot;The Compressed (zipped) Folder is invalid&quot; — find the cause first" />
+<meta name="twitter:description" content="Windows says a ZIP is invalid? Six causes, from an incomplete download to a path over 260 characters or AES encryption, how to tell them apart and what fixes each." />
+<meta name="twitter:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<script type="application/ld+json" data-veraqis-schema="page">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://veraqis.tech/#organization",
+      "name": "VERAQIS",
+      "url": "https://veraqis.tech/",
+      "logo": "https://veraqis.tech/assets/favicon.svg"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://veraqis.tech/#website",
+      "name": "VERAQIS",
+      "url": "https://veraqis.tech/",
+      "publisher": {
+        "@id": "https://veraqis.tech/#organization"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://veraqis.tech/guides/compressed-zipped-folder-is-invalid/#article",
+      "url": "https://veraqis.tech/guides/compressed-zipped-folder-is-invalid/",
+      "headline": "“The Compressed (zipped) Folder is invalid” — what Windows is actually telling you",
+      "name": "\"The Compressed (zipped) Folder is invalid\" — causes and fixes | VERAQIS",
+      "description": "Windows says a ZIP is invalid? Six causes, from an incomplete download to a path over 260 characters or AES encryption, how to tell them apart and what fixes each.",
+      "datePublished": "2026-12-17",
+      "dateModified": "2026-12-17",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://veraqis.tech/#website"
+      },
+      "author": {
+        "@id": "https://veraqis.tech/#organization"
+      },
+      "publisher": {
+        "@id": "https://veraqis.tech/#organization"
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "ZIP file format"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://veraqis.tech/guides/compressed-zipped-folder-is-invalid/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does \"The Compressed (zipped) Folder is invalid\" mean the files are lost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually not. Most often the download or copy is incomplete, a path inside is too long for Explorer, or the ZIP uses a feature the built-in extractor does not support. Try a second tool and compare the file size before assuming damage."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does the ZIP open in 7-Zip but not in Windows?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because the archive is fine and the limitation is in File Explorer: typically AES encryption, a compression method other than Deflate, or a path longer than 260 characters. Extract it with the tool that opens it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I fix an invalid ZIP without uploading it anywhere?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The VERAQIS ZIP checker and engine run in your browser: the file is read locally and never leaves your device. They show which entries verify, and recover those with their checksums as evidence."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will restarting Explorer or running SFC fix it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They do not change the ZIP file, so they cannot repair it. If the error disappears afterwards, the file was most likely still being downloaded or copied the first time."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "The ZIP is password-protected and Windows calls it invalid. What now?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is probably AES-encrypted, which the built-in handler on many Windows versions cannot open. Use 7-Zip or another full archiver and enter the password there. No tool can honestly open it without the password."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://veraqis.tech/guides/compressed-zipped-folder-is-invalid/#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "VERAQIS",
+          "item": "https://veraqis.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://veraqis.tech/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "The Compressed (zipped) Folder is invalid",
+          "item": "https://veraqis.tech/guides/compressed-zipped-folder-is-invalid/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<a class="skip-link" href="#content">Skip to main content</a>
+<header>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        VERAQIS
+      </a>
+      <span class="pill beta">beta</span>
+      <div class="links">
+        <a href="/recovery.html">Recovery</a>
+        <a href="/studio/engine/">Engine</a>
+        <a href="/mobile.html">Android</a>
+        <a href="/play/">Play</a>
+        <a href="/academy/">Academy</a>
+        <a href="/guides/">Guides</a>
+        <a href="/research/">Research</a>
+        <a href="/sqlite/">SQLite</a>
+        <a href="/archives/">Archives</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/download.html">Download</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="content">
+<article>
+
+<div class="page-head">
+  <div class="wrap">
+    <p class="crumb"><a href="/">VERAQIS</a> / <a href="/guides/">Guides</a></p>
+    <p class="kicker">Guide · Windows File Explorer</p>
+    <h1>“The Compressed (zipped) Folder is invalid” — what Windows is actually telling you</h1>
+    <p class="lead">File Explorer uses one message for several different problems. Only one of them is real damage. The others are a download that did not finish, a path that is too long, or a ZIP feature the built-in extractor does not understand — and each has a different fix.</p>
+    <div class="cta"><a class="btn primary" href="/tools/zip-checker/">Check the ZIP in your browser</a><a class="btn ghost" href="#causes">Go to the causes</a></div>
+    <p class="note mt-14">Everything below happens on your own device. VERAQIS never uploads your file and has no telemetry.</p>
+    <p class="status-line"><span class="mono">Published <time datetime="2026-12-17">17 December 2026</time></span></p>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="prose">
+      <h2 id="message">The message, and its relatives</h2>
+      <div class="terminal"><pre>Compressed (zipped) Folders Error
+Windows cannot open the folder.
+The Compressed (zipped) Folder 'C:\Users\you\Downloads\photos.zip' is invalid.</pre></div>
+      <p>The same handler also produces <em>Windows cannot complete the extraction</em> and <em>The compressed (zipped) folder is empty</em> for some of the same causes. None of these messages says <strong>which</strong> part of the archive it could not read, so the useful first step is not a repair — it is finding out which of the causes below you have.</p>
+      <p>Two facts explain most of what follows. A ZIP keeps its table of contents, the <em>central directory</em>, at the very <strong>end</strong> of the file, so anything that cuts the file short removes the index first. And the ZIP support built into File Explorer is old code that implements only the common subset of the format.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="prose">
+      <h2 id="causes">Six causes, most common first</h2>
+      <div class="table-scroll"><table><thead><tr><th scope="col">Cause</th><th scope="col">How to recognise it</th><th scope="col">Fix</th></tr></thead><tbody><tr><td><strong>1. The download or copy did not finish</strong></td><td>The file is smaller than the source says, or the browser left a <code>.crdownload</code> / <code>.part</code> file. The end of the archive — its index — never arrived.</td><td>Download or copy it again. Nothing on your side can recreate bytes that were never sent, but everything that did arrive is still readable — see <a href="/guides/unexpected-end-of-zip/">unexpected end of archive</a>.</td></tr><tr><td><strong>2. A path inside is too long</strong></td><td>Explorer refuses the whole archive although other tools list it fine. The archive contains deeply nested folders or very long file names.</td><td>Move the ZIP to a short location such as <code>C:\z\</code> and extract there, or use 7-Zip, which is not limited to 260-character paths.</td></tr><tr><td><strong>3. A ZIP feature Explorer does not support</strong></td><td>It was made by 7-Zip, WinZip or a server, often with a password. Other tools open it without complaint.</td><td>Use a full archive tool. AES encryption and compression methods such as LZMA or BZip2 are common reasons; see below.</td></tr><tr><td><strong>4. It is not really a ZIP</strong></td><td>The download was an error page, or the file is another format with a <code>.zip</code> name. A real ZIP starts with the bytes <code>50 4B</code> — the letters <code>PK</code>.</td><td>Check the first bytes. Our <a href="/tools/zip-checker/">ZIP checker</a> does this for you in the browser; <a href="/formats/identification/">how to tell what a file actually is</a> covers the rest.</td></tr><tr><td><strong>5. It was cut at 4 GB</strong></td><td>The ZIP is larger than 4 GB and was saved or copied to a USB stick or card formatted as FAT32, which cannot hold a file that large.</td><td>Copy it to an NTFS or exFAT drive from the original source.</td></tr><tr><td><strong>6. The archive really is damaged</strong></td><td>A complete, unencrypted, real ZIP that also fails in 7-Zip, usually with <em>CRC failed</em>, <em>Headers Error</em> or <em>Can not open the file as archive</em>.</td><td>Recover what can be proven intact — <a href="/guides/repair-corrupted-zip/">what a corrupted ZIP recovery actually looks like</a>.</td></tr></tbody></table></div>
+      <p class="note">Restarting Explorer, running the file troubleshooter or SFC does not change a single byte of the ZIP. If one of those seemed to help, the cause was elsewhere — usually a download that finished in the meantime.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="prose">
+      <h2 id="check">Five minutes to the real cause</h2>
+      <ol>
+        <li><strong>Compare the size.</strong> Right-click the file, <em>Properties</em>, and compare <em>Size</em> with what the website, the sender or the original folder shows. Smaller means cause 1 or 5, and nothing else needs checking.</li>
+        <li><strong>Try a second tool.</strong> Open the file in 7-Zip or another full archiver. If it opens there, the archive is fine and Explorer is the problem: cause 2 or 3.</li>
+        <li><strong>Look at the first bytes.</strong> Drop the file on the <a href="/tools/zip-checker/">ZIP checker</a>. It reads the file in your browser — nothing is uploaded — and tells you whether it is a ZIP at all, whether the central directory is there and which entries pass their CRC-32.</li>
+        <li><strong>Only then think about repair.</strong> If the checker finds a missing or damaged index, or entries that fail their checksum, you are in cause 6.</li>
+      </ol>
+      <h2 id="explorer-limits">What the built-in ZIP support does not handle</h2>
+      <p>The ZIP format has grown for more than thirty years; the Compressed Folders code in Windows implements its core. Depending on your Windows version, these are the usual reasons a perfectly healthy archive is called invalid:</p>
+      <ul>
+        <li><strong>AES encryption.</strong> Password-protected ZIPs made by 7-Zip or WinZip with AES are not opened by the built-in handler on many Windows versions; only the old ZipCrypto scheme is. You still need the password — a different tool only changes whether you can type it in.</li>
+        <li><strong>Compression methods other than Deflate.</strong> LZMA, BZip2, PPMd, XZ or Zstandard inside a <code>.zip</code> (WinZip calls these <code>.zipx</code>).</li>
+        <li><strong>Paths of 260 characters or more.</strong> The classic Windows <code>MAX_PATH</code> limit, counted from the folder you extract into — which is why extracting to <code>C:\z\</code> instead of a deep Downloads folder sometimes fixes it.</li>
+        <li><strong>Very large or very old archives.</strong> ZIP64 archives above 4 GB, and archives from unusual writers that bend the format, are handled less reliably than by dedicated tools.</li>
+      </ul>
+      <p>Newer Windows 11 builds have broadened archive support, so the same file can open on one PC and be "invalid" on another. That alone is a strong sign the archive is fine.</p>
+      <h2 id="damaged">If it is genuinely damaged</h2>
+      <p>Damage and an incomplete download look the same to Explorer and are very different underneath. In a ZIP every entry carries its own CRC-32, so entries that were written completely can be <strong>proven</strong> intact even when the index at the end is gone — the local headers in front of each entry are enough to find them again. That is what VERAQIS does: it rebuilds the inventory from what survives, extracts only entries whose checksum verifies and labels the rest unknown instead of handing you plausible-looking broken files.</p>
+      <div class="callout info">Work on a copy, keep the original untouched, and if the file came from a download, try downloading it again first. A fresh complete copy beats any recovery.</div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2 id="faq">Questions about the &quot;invalid&quot; ZIP message</h2>
+    <div class="faq"><div class="qa"><h3>Does &quot;The Compressed (zipped) Folder is invalid&quot; mean the files are lost?</h3><p>Usually not. Most often the download or copy is incomplete, a path inside is too long for Explorer, or the ZIP uses a feature the built-in extractor does not support. Try a second tool and compare the file size before assuming damage.</p></div><div class="qa"><h3>Why does the ZIP open in 7-Zip but not in Windows?</h3><p>Because the archive is fine and the limitation is in File Explorer: typically AES encryption, a compression method other than Deflate, or a path longer than 260 characters. Extract it with the tool that opens it.</p></div><div class="qa"><h3>Can I fix an invalid ZIP without uploading it anywhere?</h3><p>Yes. The VERAQIS ZIP checker and engine run in your browser: the file is read locally and never leaves your device. They show which entries verify, and recover those with their checksums as evidence.</p></div><div class="qa"><h3>Will restarting Explorer or running SFC fix it?</h3><p>They do not change the ZIP file, so they cannot repair it. If the error disappears afterwards, the file was most likely still being downloaded or copied the first time.</p></div><div class="qa"><h3>The ZIP is password-protected and Windows calls it invalid. What now?</h3><p>It is probably AES-encrypted, which the built-in handler on many Windows versions cannot open. Use 7-Zip or another full archiver and enter the password there. No tool can honestly open it without the password.</p></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="mt-0">Related</h2>
+    <div class="grid g3"><a class="card link-card" href="/guides/zip-file-wont-open/"><h3>A ZIP that will not open</h3><p>Five causes across every operating system, and how to tell them apart.</p></a><a class="card link-card" href="/guides/unexpected-end-of-zip/"><h3>Unexpected end of archive</h3><p>What an incomplete download still holds, and how to prove it.</p></a><a class="card link-card" href="/tools/zip-checker/"><h3>ZIP checker</h3><p>Structure, central directory and CRC-32 of every entry, in your browser.</p></a></div>
+  </div>
+</section>
+
+</article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Proof-first safety tools.</p>
+      </div>
+      <div>
+        <div class="colhead">Fix an error</div>
+        <a href="/guides/repair-corrupted-zip/">Corrupted ZIP file</a>
+        <a href="/guides/zip-file-wont-open/">A ZIP that will not open</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/guides/compressed-zipped-folder-is-invalid/">“Compressed (zipped) Folder is invalid”</a>
+        <a href="/guides/7-zip-errors/">7-Zip error messages</a>
+        <a href="/guides/tar-gz-errors/">tar / gzip: unexpected end of file</a>
+        <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
+        <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Repair a file</div>
+        <a href="/engine/structural-repair/">ZIP, TAR, GZIP, ISO repair</a>
+        <a href="/engine/repair-pdf/">Repair a PDF</a>
+        <a href="/engine/recover-office-documents/">Recover DOCX, XLSX, PPTX</a>
+        <a href="/engine/recover-sqlite-database/">Recover a SQLite database</a>
+        <a href="/engine/7z-recovery/">Recover a 7z archive</a>
+        <a href="/engine/open-rar-online/">Open a RAR file online</a>
+        <a href="/engine/check-file-integrity/">Check if a file is corrupted</a>
+        <a href="/tools/">All browser tools</a>
+      </div>
+      <div>
+        <div class="colhead">Products</div>
+        <a href="/studio/engine/">Full engine — free in your browser</a>
+        <a href="/engine/">How the engine works</a>
+        <a href="/recovery.html">Verified ZIP recovery</a>
+        <a href="/mobile.html">VERAQIS Archiver for Android</a>
+        <a href="/studio/">VERAQIS Studio (in-browser)</a>
+        <a href="/download.html">Downloads &amp; release status</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <div class="colhead">Evidence</div>
+        <a href="/reference/evidence-model/">Evidence model</a>
+        <a href="/testing.html">Test record</a>
+        <a href="/research/">Research</a>
+        <a href="/formats/zip/">ZIP format reference</a>
+        <a href="/formats/">All format references</a>
+        <a href="/play/">Archive safety games</a>
+        <a href="/reference/">Reference &amp; glossary</a>
+        <a href="/reports.html">Reports &amp; verification</a>
+      </div>
+      <div>
+        <div class="colhead">Company</div>
+        <a href="/about.html">About VERAQIS</a>
+        <a href="/contact.html">Contact / Support</a>
+        <a href="/security.html">Security</a>
+        <a href="/changelog.html">Changelog</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · offline-first, no telemetry · <span class="mono">v0.2.1 beta</span> ·
+      this site is statically hosted and does not upload files or send telemetry.
+      <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>
