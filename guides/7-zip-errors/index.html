@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<link rel="alternate" type="application/atom+xml" title="VERAQIS Research" href="/feed.xml" />
+<title>7-Zip errors explained: CRC Failed, Data Error, Headers Error | VERAQIS</title>
+<meta name="description" content="What 7-Zip means by CRC Failed, Data Error, Headers Error, Unexpected end of data and data after the payload — which are real damage, which are harmless." />
+<link rel="canonical" href="https://veraqis.tech/guides/7-zip-errors/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="7-Zip error messages explained — which ones mean real damage" />
+<meta property="og:description" content="What 7-Zip means by CRC Failed, Data Error, Headers Error, Unexpected end of data and data after the payload — which are real damage, which are harmless." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:alt" content="VERAQIS proof-first safety tools" />
+<meta property="og:url" content="https://veraqis.tech/guides/7-zip-errors/" />
+<meta property="article:published_time" content="2026-12-17" />
+<meta property="article:modified_time" content="2026-12-17" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="7-Zip error messages explained — which ones mean real damage" />
+<meta name="twitter:description" content="What 7-Zip means by CRC Failed, Data Error, Headers Error, Unexpected end of data and data after the payload — which are real damage, which are harmless." />
+<meta name="twitter:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<script type="application/ld+json" data-veraqis-schema="page">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://veraqis.tech/#organization",
+      "name": "VERAQIS",
+      "url": "https://veraqis.tech/",
+      "logo": "https://veraqis.tech/assets/favicon.svg"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://veraqis.tech/#website",
+      "name": "VERAQIS",
+      "url": "https://veraqis.tech/",
+      "publisher": {
+        "@id": "https://veraqis.tech/#organization"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://veraqis.tech/guides/7-zip-errors/#article",
+      "url": "https://veraqis.tech/guides/7-zip-errors/",
+      "headline": "7-Zip error messages explained — which ones mean the data is damaged",
+      "name": "7-Zip errors explained: CRC Failed, Data Error, Headers Error | VERAQIS",
+      "description": "What 7-Zip means by CRC Failed, Data Error, Headers Error, Unexpected end of data and data after the payload — which are real damage, which are harmless.",
+      "datePublished": "2026-12-17",
+      "dateModified": "2026-12-17",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://veraqis.tech/#website"
+      },
+      "author": {
+        "@id": "https://veraqis.tech/#organization"
+      },
+      "publisher": {
+        "@id": "https://veraqis.tech/#organization"
+      },
+      "about": {
+        "@type": "SoftwareApplication",
+        "name": "7-Zip"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://veraqis.tech/guides/7-zip-errors/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does \"CRC Failed\" mean in 7-Zip?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The file was decompressed, but its contents do not match the CRC-32 checksum stored when the archive was created, so its bytes changed after packing. It is a verdict on that one file; other files in the archive are checked separately."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is \"There are some data after the end of the payload data\" an error?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No, it is a warning. 7-Zip found extra bytes after the end of the archive. If it is the only message and the files work, it is harmless."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between Data Error and CRC Failed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A Data Error means the compressed data could not be decoded at all. CRC Failed means decoding worked but the result does not match the stored checksum. Both say the file is wrong; a Data Error in a solid archive usually affects the files after it as well."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"Unexpected end of data\"?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The archive is truncated. Get a complete copy if one exists. If not, the files stored before the cut are usually intact and can be extracted and verified; what was after the cut is gone."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does 7-Zip delete files with errors?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "To avoid leaving a file that is known to be wrong. The Keep broken files option in the extract dialog keeps it, but the file is still damaged and should not be trusted."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://veraqis.tech/guides/7-zip-errors/#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "VERAQIS",
+          "item": "https://veraqis.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://veraqis.tech/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "7-Zip error messages explained",
+          "item": "https://veraqis.tech/guides/7-zip-errors/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<a class="skip-link" href="#content">Skip to main content</a>
+<header>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        VERAQIS
+      </a>
+      <span class="pill beta">beta</span>
+      <div class="links">
+        <a href="/recovery.html">Recovery</a>
+        <a href="/studio/engine/">Engine</a>
+        <a href="/mobile.html">Android</a>
+        <a href="/play/">Play</a>
+        <a href="/academy/">Academy</a>
+        <a href="/guides/">Guides</a>
+        <a href="/research/">Research</a>
+        <a href="/sqlite/">SQLite</a>
+        <a href="/archives/">Archives</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/download.html">Download</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="content">
+<article>
+
+<div class="page-head">
+  <div class="wrap">
+    <p class="crumb"><a href="/">VERAQIS</a> / <a href="/guides/">Guides</a></p>
+    <p class="kicker">Guide · 7-Zip</p>
+    <h1>7-Zip error messages explained — which ones mean the data is damaged</h1>
+    <p class="lead">7-Zip is unusually honest about archives: it reports problems other tools silently ignore. That also means some of its messages are warnings about harmless leftovers, and some are a verdict on exactly one file. Here is how to read each one.</p>
+    <div class="cta"><a class="btn primary" href="/studio/engine/">Analyze the archive in your browser</a><a class="btn ghost" href="#table">All messages at a glance</a></div>
+    <p class="note mt-14">Everything below happens on your own device. VERAQIS never uploads your file and has no telemetry.</p>
+    <p class="status-line"><span class="mono">Published <time datetime="2026-12-17">17 December 2026</time></span></p>
+  </div>
+</div>
+
+<section class="band">
+  <div class="wrap">
+    <div class="prose">
+      <h2 id="table">All messages at a glance</h2>
+      <div class="table-scroll"><table><thead><tr><th scope="col">Message</th><th scope="col">What it means</th><th scope="col">Is data lost?</th></tr></thead><tbody><tr><td><code>CRC Failed : file</code></td><td>That file decompressed, but the result does not match the CRC-32 stored when the archive was made. Its bytes changed after packing.</td><td>That one file is wrong. Others are judged separately.</td></tr><tr><td><code>CRC Failed in encrypted file. Wrong password?</code></td><td>The same check failed on an encrypted file. With a wrong password the output is garbage, so 7-Zip cannot tell a bad password from damage.</td><td>Try the password again first — mistyped passwords are the usual cause.</td></tr><tr><td><code>Data Error : file</code></td><td>The compressed stream for that file could not be decoded at all: the decompressor hit bytes that are invalid for its format.</td><td>That file, and in a solid archive often the files after it.</td></tr><tr><td><code>Data Error in encrypted file. Wrong password?</code></td><td>Decoding failed on encrypted data — again either a wrong password or damage.</td><td>Check the password first.</td></tr><tr><td><code>Unexpected end of data</code> / <code>Unexpected end of archive</code></td><td>The file ends before the archive does: it was truncated by an interrupted download, copy or write.</td><td>Everything after the cut. Everything before it is usually intact.</td></tr><tr><td><code>Headers Error</code></td><td>The archive’s own bookkeeping — headers, sizes, the index — is damaged or inconsistent.</td><td>Depends on where; often the data is fine and only the index is broken.</td></tr><tr><td><code>There are some data after the end of the payload data</code></td><td>A warning: 7-Zip found extra bytes after the end of the archive — padding, a signature or data appended by the program that made it.</td><td>Usually nothing, if it is the only message.</td></tr><tr><td><code>Can not open the file as archive</code> / <code>Is not archive</code></td><td>7-Zip could not find a structure it recognises: it is not an archive, it is a different type than the name says, or its start and end are both damaged.</td><td>Unknown until you check what the file actually is.</td></tr><tr><td><code>Unsupported Method</code></td><td>The archive uses a compression or encryption method this 7-Zip build does not implement.</td><td>No — the archive may be fine; use the tool that created it or a newer version.</td></tr></tbody></table></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="prose">
+      <h2 id="crc">CRC Failed — a verdict on one file</h2>
+      <p>Most archive formats store a CRC-32 for every file. After extracting a file, 7-Zip computes the checksum again; a mismatch means the bytes that came out are not the bytes that went in. That is a precise statement about <strong>one file</strong>. In a ZIP or a non-solid 7z the files next to it have their own checksums and are checked independently — "Everything is Ok" for them is real evidence.</p>
+      <p>By default 7-Zip deletes a file that fails its check instead of leaving a broken copy on disk. The extract dialog has a <em>Keep broken files</em> option that keeps it. Use it to look, not to trust: the file is known to be wrong, and nothing tells you where.</p>
+      <h2 id="data-error">Data Error — the decoder gave up</h2>
+      <p>A Data Error comes earlier than a CRC failure: the compressed bytes themselves are invalid, so decoding stops. In a <strong>solid</strong> 7z archive many files share one compressed stream, so a Data Error in the middle usually takes every later file in that stream with it, while the files before the damage are intact and CRC-verifiable. We measured this: in a real 541-file solid archive, a single flipped bit at 95% of the payload still left 501 files recoverable byte-exact — <a href="/research/7z-solid-archive-bit-flip/">the full measurement</a>.</p>
+      <h2 id="end-of-data">Unexpected end of data — the file is short</h2>
+      <p>The archive simply stops. Compare its size with the source: if your copy is smaller, you have a truncated file, which is the best kind of damage to have — everything written before the cut is unchanged. 7-Zip can often still extract the files that are completely inside the surviving part. When a ZIP is cut, the index at the end is lost first, which is why the same file says <em>Can not open the file as archive</em> in other tools; <a href="/guides/unexpected-end-of-zip/">how to recover a truncated archive</a> explains what survives.</p>
+      <h2 id="headers">Headers Error — the bookkeeping disagrees</h2>
+      <p>Headers describe the data: names, sizes, offsets, checksums. When they are damaged, or two copies of the same information disagree, 7-Zip reports a Headers Error. In a ZIP the local header in front of each file and the central directory at the end both describe it, so one can be rebuilt from the other. Some ZIP writers also produce archives whose headers are inconsistent but whose data is fine — such files extract in other tools while 7-Zip complains. If another archiver extracts everything and the files work, the data was never damaged.</p>
+      <h2 id="payload">"There are some data after the end of the payload data"</h2>
+      <p>This is a warning, not an error. 7-Zip found where the archive ends, and there were still bytes after it. Installers, self-extracting archives, files that had a signature or padding appended, and some archive writers all leave such bytes. If it is the <strong>only</strong> message and the summary ends with <em>Everything is Ok</em> or the files work, you can ignore it. If it appears together with CRC Failed, Data Error or Unexpected end of data, the other message is the one that matters.</p>
+      <h2 id="not-archive">Can not open the file as archive</h2>
+      <p>7-Zip identifies archives by their structure, not by the extension. This message means it found nothing it recognises: the file may be an HTML error page saved under an archive name, a different format, the wrong part of a multi-volume set (open the <code>.001</code> or <code>.part1</code> file), or damaged at both ends. Look at the first bytes — <a href="/formats/identification/">how to tell what a file actually is</a> lists the signatures.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="prose">
+      <h2 id="what-to-do">What to do, in order</h2>
+      <ol>
+        <li><strong>Run Test, not Extract.</strong> In 7-Zip choose <em>Test</em>, or run <code>7z t archive.7z</code>. You get a list of exactly which files fail, without writing anything.</li>
+        <li><strong>Rule out the password.</strong> Any message that ends in “Wrong password?” is most often exactly that.</li>
+        <li><strong>Compare the size</strong> with the source. Short means truncated: download or copy it again if you can.</li>
+        <li><strong>Copy the archive to healthy storage</strong> if several unrelated files fail. That pattern points at a failing disk or cable, and the disk is the more urgent problem.</li>
+        <li><strong>Extract everything that passes.</strong> Files reported OK carry their own verified checksum.</li>
+        <li><strong>For the rest, recover with evidence.</strong> The <a href="/studio/engine/">VERAQIS engine</a> runs in your browser, rebuilds damaged headers where the data survived, and extracts only what verifies — <a href="/engine/7z-recovery/">7z recovery</a>, <a href="/engine/structural-repair/">ZIP, TAR, GZIP and ISO</a>.</li>
+      </ol>
+      <div class="terminal"><pre># list which files fail, without extracting anything
+7z t archive.7z
+
+# the same for a ZIP; every entry has its own CRC-32
+7z t archive.zip</pre></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2 id="faq">Questions about 7-Zip errors</h2>
+    <div class="faq"><div class="qa"><h3>What does &quot;CRC Failed&quot; mean in 7-Zip?</h3><p>The file was decompressed, but its contents do not match the CRC-32 checksum stored when the archive was created, so its bytes changed after packing. It is a verdict on that one file; other files in the archive are checked separately.</p></div><div class="qa"><h3>Is &quot;There are some data after the end of the payload data&quot; an error?</h3><p>No, it is a warning. 7-Zip found extra bytes after the end of the archive. If it is the only message and the files work, it is harmless.</p></div><div class="qa"><h3>What is the difference between Data Error and CRC Failed?</h3><p>A Data Error means the compressed data could not be decoded at all. CRC Failed means decoding worked but the result does not match the stored checksum. Both say the file is wrong; a Data Error in a solid archive usually affects the files after it as well.</p></div><div class="qa"><h3>How do I fix &quot;Unexpected end of data&quot;?</h3><p>The archive is truncated. Get a complete copy if one exists. If not, the files stored before the cut are usually intact and can be extracted and verified; what was after the cut is gone.</p></div><div class="qa"><h3>Why does 7-Zip delete files with errors?</h3><p>To avoid leaving a file that is known to be wrong. The Keep broken files option in the extract dialog keeps it, but the file is still damaged and should not be trusted.</p></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="mt-0">Related</h2>
+    <div class="grid g3"><a class="card link-card" href="/guides/zip-crc-error/"><h3>CRC failed in a ZIP</h3><p>What a failing checksum does and does not tell you.</p></a><a class="card link-card" href="/engine/7z-recovery/"><h3>Recover a damaged 7z</h3><p>Header repair, a verified inventory and what a bit flip costs.</p></a><a class="card link-card" href="/guides/tar-gz-errors/"><h3>tar and gzip errors</h3><p>Unexpected EOF, not in gzip format, format violated.</p></a></div>
+  </div>
+</section>
+
+</article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Proof-first safety tools.</p>
+      </div>
+      <div>
+        <div class="colhead">Fix an error</div>
+        <a href="/guides/repair-corrupted-zip/">Corrupted ZIP file</a>
+        <a href="/guides/zip-file-wont-open/">A ZIP that will not open</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/guides/compressed-zipped-folder-is-invalid/">“Compressed (zipped) Folder is invalid”</a>
+        <a href="/guides/7-zip-errors/">7-Zip error messages</a>
+        <a href="/guides/tar-gz-errors/">tar / gzip: unexpected end of file</a>
+        <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
+        <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Repair a file</div>
+        <a href="/engine/structural-repair/">ZIP, TAR, GZIP, ISO repair</a>
+        <a href="/engine/repair-pdf/">Repair a PDF</a>
+        <a href="/engine/recover-office-documents/">Recover DOCX, XLSX, PPTX</a>
+        <a href="/engine/recover-sqlite-database/">Recover a SQLite database</a>
+        <a href="/engine/7z-recovery/">Recover a 7z archive</a>
+        <a href="/engine/open-rar-online/">Open a RAR file online</a>
+        <a href="/engine/check-file-integrity/">Check if a file is corrupted</a>
+        <a href="/tools/">All browser tools</a>
+      </div>
+      <div>
+        <div class="colhead">Products</div>
+        <a href="/studio/engine/">Full engine — free in your browser</a>
+        <a href="/engine/">How the engine works</a>
+        <a href="/recovery.html">Verified ZIP recovery</a>
+        <a href="/mobile.html">VERAQIS Archiver for Android</a>
+        <a href="/studio/">VERAQIS Studio (in-browser)</a>
+        <a href="/download.html">Downloads &amp; release status</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <div class="colhead">Evidence</div>
+        <a href="/reference/evidence-model/">Evidence model</a>
+        <a href="/testing.html">Test record</a>
+        <a href="/research/">Research</a>
+        <a href="/formats/zip/">ZIP format reference</a>
+        <a href="/formats/">All format references</a>
+        <a href="/play/">Archive safety games</a>
+        <a href="/reference/">Reference &amp; glossary</a>
+        <a href="/reports.html">Reports &amp; verification</a>
+      </div>
+      <div>
+        <div class="colhead">Company</div>
+        <a href="/about.html">About VERAQIS</a>
+        <a href="/contact.html">Contact / Support</a>
+        <a href="/security.html">Security</a>
+        <a href="/changelog.html">Changelog</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · offline-first, no telemetry · <span class="mono">v0.2.1 beta</span> ·
+      this site is statically hosted and does not upload files or send telemetry.
+      <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -127,6 +127,8 @@
       <div class="grid g2"><div class="card"><h3>Why a ZIP file won't open</h3><p>Five causes, most common first, and how to tell them apart before doing anything irreversible. Only one of the five is actual corruption.</p><p class="note"><a href="/guides/zip-file-wont-open/">Read the guide →</a></p></div><div class="card"><h3>Repair a corrupted ZIP file</h3><p>What "corrupted" usually means in practice, when re-downloading is the better answer, and what can be verified rather than merely produced.</p><p class="note"><a href="/guides/repair-corrupted-zip/">Read the guide →</a></p></div></div>
       <h2 id="by-error">By the error you are seeing</h2>
       <div class="grid g3"><div class="card"><h3>"End of central directory signature not found"</h3><p>The index is gone, the files are not. In a measured case: <strong>336,414 bytes recovered from 6 members</strong> where Python and PowerShell each extracted zero.</p><p class="note"><a href="/guides/central-directory-not-found/">Read the guide →</a></p></div><div class="card"><h3>"Unexpected end of archive"</h3><p>Truncation, not corruption — the data is not wrong, there is less of it. What survives the cut across ZIP, TAR and GZIP, measured.</p><p class="note"><a href="/guides/unexpected-end-of-zip/">Read the guide →</a></p></div><div class="card"><h3>"CRC failed, the file is corrupt"</h3><p>A verdict on one entry, not the archive. The others can still be proven byte-exact — and what a <em>passing</em> checksum does not prove.</p><p class="note"><a href="/guides/zip-crc-error/">Read the guide →</a></p></div></div>
+      <h2 id="by-tool">By the program that complains</h2>
+      <div class="grid g3"><div class="card"><h3>Windows: “The Compressed (zipped) Folder is invalid”</h3><p>Six causes behind one message — from an unfinished download to a 260-character path or AES encryption — and which of them is real damage.</p><p class="note"><a href="/guides/compressed-zipped-folder-is-invalid/">Read the guide →</a></p></div><div class="card"><h3>7-Zip: CRC Failed, Data Error, Headers Error</h3><p>Every 7-Zip message in one table: which are a verdict on one file, which mean a truncated archive and which are harmless warnings.</p><p class="note"><a href="/guides/7-zip-errors/">Read the guide →</a></p></div><div class="card"><h3>tar and gzip: “unexpected end of file”</h3><p>Which layer of a .tar.gz failed, what “not in gzip format” and “format violated” mean, and how to save every complete member.</p><p class="note"><a href="/guides/tar-gz-errors/">Read the guide →</a></p></div></div>
       <h2 id="before-you-upload">Before you hand your file to anyone</h2>
       <div class="grid g2"><div class="card"><h3>Is online file repair safe?</h3><p>Two questions: what you hand over, and how you would know the returned file is right. The second is the one almost nobody asks — with benchmark numbers on what stock recovery actually returns.</p><p class="note"><a href="/guides/is-online-file-repair-safe/">Read the guide →</a></p></div><div class="card"><h3>A test you can run on any tool</h3><p>Feed it something genuinely unrecoverable — an encrypted archive without the password, or random bytes named <code>.zip</code>. A tool that reports success has told you what its other results are worth.</p></div></div>
       <h2 id="before">Before you run any repair tool</h2>
@@ -163,8 +165,22 @@
         <a href="/guides/central-directory-not-found/">End of central directory not found</a>
         <a href="/guides/zip-crc-error/">CRC failed</a>
         <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/guides/compressed-zipped-folder-is-invalid/">“Compressed (zipped) Folder is invalid”</a>
+        <a href="/guides/7-zip-errors/">7-Zip error messages</a>
+        <a href="/guides/tar-gz-errors/">tar / gzip: unexpected end of file</a>
         <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
         <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Repair a file</div>
+        <a href="/engine/structural-repair/">ZIP, TAR, GZIP, ISO repair</a>
+        <a href="/engine/repair-pdf/">Repair a PDF</a>
+        <a href="/engine/recover-office-documents/">Recover DOCX, XLSX, PPTX</a>
+        <a href="/engine/recover-sqlite-database/">Recover a SQLite database</a>
+        <a href="/engine/7z-recovery/">Recover a 7z archive</a>
+        <a href="/engine/open-rar-online/">Open a RAR file online</a>
+        <a href="/engine/check-file-integrity/">Check if a file is corrupted</a>
+        <a href="/tools/">All browser tools</a>
       </div>
       <div>
         <div class="colhead">Products</div>
