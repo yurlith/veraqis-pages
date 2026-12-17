@@ -604,7 +604,7 @@ export class Game {
         open ? starsEl(rec ? rec.stars : 0) : h('span', { class: 'lv-lock' }, ui('locked')),
         rec && rec.best ? h('span', { class: 'lv-best' }, ui('best', ui('int', rec.best))) : null));
       if (open && !rec && !firstOpen) firstOpen = btn;
-      if (lv.chapter) grid.append(h('h3', { class: 'lv-chapter' }, txt(lv.chapter)));
+      if (lv.chapter) { const art = this.cfg.chapterArt ? this.cfg.chapterArt(lv, i) : null; if (art) grid.append(art); grid.append(h('h3', { class: 'lv-chapter' }, txt(lv.chapter))); }
       grid.append(btn);
     });
     if (this.cfg.endless) {
@@ -641,6 +641,7 @@ export class Game {
       this.run(i);
     } }, ui('start'), h('span', { class: 'g-key' }, 'Enter'));
     this.view.append(h('div', { class: 'brief-wrap' },
+      this.cfg.briefArt ? this.cfg.briefArt(i, lv) : null,
       h('p', { class: 'g-kicker' }, `${this.labelOf(i)} · ${txt(lv.name)}`),
       h('h2', null, txt(lv.title || lv.name)),
       lv.say ? veraSays(txt(lv.say)) : null,
