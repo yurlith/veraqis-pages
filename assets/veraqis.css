@@ -457,3 +457,40 @@ main>article{display:block}
 .term h3{margin:0 0 6px;font-size:17px}
 .term p{margin:0 0 6px;max-width:76ch}
 .term .note{margin:0}
+
+/* ── December 2026 refresh: error-first navigation, calmer surfaces ─────────
+   Search data shows visitors arrive with an exact error message, so the home
+   page routes by message (.errpick) and pages keep one reading rhythm. */
+:root{--radius:12px;--shadow-1:0 1px 2px rgba(20,34,30,.05);--shadow-2:0 12px 32px rgba(27,18,51,.10)}
+.card,.qa,.callout,.zero{border-radius:var(--radius)}
+.card{box-shadow:var(--shadow-1)}
+a.card,.card.link-card{display:block;color:inherit;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+a.card:hover,.card.link-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-2);border-color:var(--amber);text-decoration:none}
+.btn{border-radius:10px;transition:background-color .15s ease,border-color .15s ease,box-shadow .15s ease}
+.btn.primary:hover{filter:none;background:var(--recovery-accent);border-color:var(--recovery-accent);box-shadow:0 6px 18px rgba(124,58,237,.28)}
+.btn.ghost:hover{box-shadow:var(--shadow-1)}
+/* a heading that follows a grid, table or card needs air */
+.grid + h2,.grid + h3,.card + h2,.table-scroll + h2,.faq + h2,.callout + h2{margin-top:44px}
+/* long-form reading */
+.prose{max-width:740px}
+.prose p,.prose li{font-size:17px;line-height:1.72}
+.prose li + li{margin-top:6px}
+.page-head .lead{max-width:720px}
+/* hero: three short promises instead of small print */
+.trust{list-style:none;display:flex;flex-wrap:wrap;gap:8px 20px;padding:0;margin:22px 0 0;font-size:15px;color:#e4dcff}
+.trust li{display:inline-flex;align-items:center;gap:8px}
+.trust li::before{content:"";width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 3px rgba(52,211,153,.18)}
+/* route by error message */
+.errpick{background:linear-gradient(180deg,#f3effe 0,var(--bg) 100%)}
+.errgroups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+@media(max-width:1000px){.errgroups{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.errgroups{grid-template-columns:1fr}}
+.errgroup{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 16px 10px;box-shadow:var(--shadow-1)}
+.errgroup h3{font-family:var(--mono);font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:var(--dim);margin:0 0 10px}
+.errchip{display:block;margin:0 0 8px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#faf9ff;color:var(--ink);transition:border-color .15s ease,background-color .15s ease,transform .15s ease}
+.errchip code{font-size:13px;line-height:1.45;color:inherit;overflow-wrap:anywhere}
+.errchip:hover{border-color:var(--amber);background:#f3edff;text-decoration:none;transform:translateX(2px)}
+/* the phone nav scrolls sideways: fade its right edge so that it reads as more */
+@media(max-width:520px){nav .links{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}}
+@media (prefers-reduced-motion:reduce){a.card,.card.link-card,.errchip,.btn{transition:none}a.card:hover,.card.link-card:hover,.errchip:hover{transform:none}}
+.hero .note a,.hero .lead a{color:#d8ccff}
