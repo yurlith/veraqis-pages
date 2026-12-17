@@ -974,6 +974,18 @@ function play(api) {
     lv.blurb ? h('p', { class: 'nr-banner-sub' }, tr(lv.blurb)) : null,
     h('p', { class: 'nr-skip' }, touchFirst() ? L('tap to skip', 'коснись, чтобы пропустить') : L('press any key to skip', 'нажми любую клавишу, чтобы пропустить')));
   const flash = h('div', { class: 'nr-flash', 'aria-hidden': 'true' });
+  // screen effects: a red edge while the active hero is on the last heart, speed lines in a dash or slide,
+  // a colour split on a heavy hit, a ring when the portal opens the way home
+  const fxl = h('div', { class: 'nr-fxl', 'aria-hidden': 'true' }, h('i', { class: 'nr-fx-low' }), h('i', { class: 'nr-fx-speed' }), h('i', { class: 'nr-fx-chroma' }), h('i', { class: 'nr-fx-ring' }));
+  let hitStop = 0, fxT = 0, bossHp = -1;
+  function screenFx(kind, stop) {
+    if (!motion) return;
+    if (stop && !N) hitStop = Math.max(hitStop, stop);           // a few frames of slow motion sell a heavy hit (never online)
+    const el = fxl.querySelector(`.nr-fx-${kind}`);
+    if (!el) return;
+    el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
+    if (kind === 'chroma') { view.classList.remove('nr-split'); void view.offsetWidth; view.classList.add('nr-split'); }
+  }
   const cine = h('div', { class: 'nr-cine', 'aria-hidden': 'true' });
 
   // pause overlay with every control
@@ -1062,7 +1074,7 @@ function play(api) {
   const windTxt = h('span', null, '');
   const windEl = h('div', { class: 'nr-wind', 'aria-hidden': 'true', title: L('Wind', 'Ветер') }, windArrow, windTxt);
   const waveEl = h('div', { class: 'nr-wave', 'aria-hidden': 'true' });
-  view.append(cine, flash, teamEl, hintEl, portalEl, powersEl, windEl, banner, touchEl, pauseEl, talkEl, bossEl, waveEl);
+  view.append(cine, flash, fxl, teamEl, hintEl, portalEl, powersEl, windEl, banner, touchEl, pauseEl, talkEl, bossEl, waveEl);
   if (arena) { arena.el.hidden = true; view.append(arena.el); }
   api.area.append(tips);
 
@@ -1708,7 +1720,7 @@ function play(api) {
     hitBits(hit, hit.point.clone());
     fx.burst?.(hit.point.clone(), '#ffd9a8', 12, 3.2);
     if (!au.play('kick_hit', { at: hit.point, vol: 1 })) { sfx.tone(140, 0.09, 'square', 0.05, 60); sfx.noise(0.1, 0.06, 1800); }
-    if (hh.active) { shakeCam(0.22); buzz(35); }
+    if (hh.active) { shakeCam(0.22); buzz(35); screenFx('chroma', 0.07); }
     st.kicks = (st.kicks || 0) + 1;
   }
   function startRoll(hh, input) {
@@ -2192,7 +2204,7 @@ function play(api) {
     b.grounded = false; hh.jumped = true; hh.cut = false; hh.sinceGround = COYOTE + 1;
     fx.burst?.(b.pos.clone().setY(b.pos.y + hh.S.height * 0.6), '#ff5f6d', 18, 4);
     sfx.bad();
-    if (hh.active) { shakeCam(0.55); hitFlash(); buzz(70); }
+    if (hh.active) { shakeCam(0.55); hitFlash(); buzz(70); screenFx('chroma', 0.06); }
     paintHearts(i, true);
     if (hh.hearts <= 0) { later(() => teamWipe(hh), 380); return; }
     if (!hh.active && !(coop && heroes[active2] === hh)) toast(api.toasts, L(`${nm(hh)} is under attack!`, `${nm(hh)} под атакой!`), 'bad', 2000);
@@ -2396,6 +2408,8 @@ function play(api) {
       for (let i = 1; i <= b.phases; i++) bossPips.append(h('i', { class: i < b.phase ? 'done' : i === b.phase ? 'cur' : '' }));
     }
     bossFill.style.width = `${Math.round(b.hp01 * 1000) / 10}%`;
+    if (bossHp >= 0 && b.hp01 < bossHp - 0.001) screenFx('chroma', b.alive ? 0.05 : 0.22);   // every blow on a boss lands visibly
+    bossHp = b.hp01;
     bossEl.classList.toggle('open', b.open);
     bossEl.classList.toggle('down', !b.alive);
   }
@@ -2813,6 +2827,7 @@ function play(api) {
     if (over) return;
     over = true;
     mode = 'won';
+    screenFx('ring', 0);
     const total = W.shardsTotal || 0;
     const got = Math.min(total, W.shards || 0);
     let all = got >= total;
@@ -2916,6 +2931,14 @@ function play(api) {
     if (paused && !N) {     // online the pause menu opens but the shared world keeps running
       if (needRender) { needRender = false; try { R.render(0); } catch { /* ignore */ } }
       return;
+    }
+    if (hitStop > 0) { hitStop -= dt; dt *= 0.15; }
+    if ((fxT -= dt) <= 0) {
+      fxT = 0.15;
+      const ah = heroes[active];
+      const live = mode === 'play' && !over && ah && ah.alive;
+      view.classList.toggle('nr-low', !!(live && motion && ah.hearts === 1 && ah.S.hearts > 1));
+      view.classList.toggle('nr-fast', !!(live && motion && (ah.dashT > 0 || ah.slideT > 0 || ah.rollT > 0 || pwLeft(ah, 'speed') > 0)));
     }
     clock += dt;
     if (mode === 'play' && !over) st.time += dt;
@@ -3097,6 +3120,8 @@ function play(api) {
       wind: (speed, dir) => { if (speed !== undefined) wind.base = speed; if (dir !== undefined) wind.dir = dir; return { x: +wind.x.toFixed(2), z: +wind.z.toFixed(2), speed: +wind.speed.toFixed(2) }; },
       coins: () => coinState.got,
       power: (kind, t = 10) => { heroes[active].pw[kind] = t; },
+      hearts: (n) => { heroes[active].hearts = n; paintHearts(active, false); },
+      screenFx: (kind, stop) => screenFx(kind, stop),
       fire: () => { const hh = heroes[active]; hh.zapCd = 0; zap(hh, !!weaponOf(hh)); },
       // scripted co-op walk for the site clips: P1 forward-left, P2 forward-right, both jump now and then
       hold: (i) => { keys.delete('KeyW'); keys.delete('ArrowUp'); if (i % 8 < 6) { keys.add('KeyW'); keys.add('ArrowUp'); keys.add(i % 16 < 8 ? 'KeyA' : 'KeyD'); keys.add(i % 16 < 8 ? 'ArrowRight' : 'ArrowLeft'); } else { keys.delete('KeyA'); keys.delete('KeyD'); keys.delete('ArrowLeft'); keys.delete('ArrowRight'); } if (i % 8 === 3) { press.jump = true; press2.jump = true; } },
@@ -3250,6 +3275,29 @@ const SHELL_RU = {
   resultSay: (title, score, stars) => `${title}. Очки: ${score}.${stars != null ? ` Звёзд: ${stars}.` : ''}`,
   int: (n) => fmtNum(n, 'ru'),
 };
+// ---------- the story in pictures: one animated illustration per chapter (story/chN.svg) ----------
+const STORY_ALT = {
+  1: { en: 'Neon City at night: a glowing rift in the sky pulls shards of light upward while Vera, Pix and Brick stand on a rooftop', ru: 'Неон-Сити ночью: светящийся разлом в небе тянет вверх осколки света, а Вера, Пикс и Брик стоят на крыше' },
+  2: { en: 'The Underside: a cavern of glowing crystals where the Null Queen watches from the dark behind the three heroes', ru: 'Изнанка: пещера светящихся кристаллов, где из темноты за тремя героями следит Королева Пустоты' },
+  3: { en: 'The Prism Labs: a white beam splits into colours through a prism while the Architect turns as a hologram above the heroes', ru: 'Лаборатории «Призма»: белый луч распадается в призме на цвета, а над героями вращается голограмма Архитектора' },
+  4: { en: 'The Aurora Glacier: ice spires under the northern lights, the Frost Wyrm coiled behind them and snow falling on the heroes', ru: 'Ледник Сияния: ледяные шпили под северным сиянием, за ними свернулся Ледяной Змей, на героев падает снег' },
+  5: { en: 'The Cascade Highlands: waterfalls and a lightning storm as the Magpie flies off with a stolen shard above the heroes', ru: 'Каскадное нагорье: водопады и гроза, а над героями улетает Сорока с украденным осколком' },
+};
+const CHAPTER_AT = [];          // level index → [chapter number, index of the chapter's first level]
+{ let n = 0, first = 0; LEVELS.forEach((lv, i) => { const m = lv.chapter && /(\d+)/.exec(lv.chapter.en || ''); if (m) { n = +m[1]; first = i; } CHAPTER_AT[i] = [n, first]; }); }
+const storyImg = (n, lazy) => h('img', { src: `/assets/play/neonrift/story/ch${n}.svg`, alt: tr(STORY_ALT[n]), width: '1200', height: '360', decoding: 'async', loading: lazy ? 'lazy' : 'eager' });
+function chapterArt(lv, i) {
+  const [n] = CHAPTER_AT[i] || [];
+  return STORY_ALT[n] ? h('div', { class: 'nr-chart' }, storyImg(n, true)) : null;
+}
+function briefArt(i) {
+  if (i === 'endless') return null;
+  const [n, first] = CHAPTER_AT[i] || [];
+  if (!STORY_ALT[n]) return null;
+  const opens = first === i;
+  return h('figure', { class: 'nr-story' + (opens ? ' nr-story--open' : '') }, storyImg(n),
+    h('figcaption', null, h('b', null, tr(LEVELS[first].chapter)), opens ? h('span', null, L('A new chapter begins', 'Начинается новая глава')) : null));
+}
 const root = document.getElementById('game');
 if (root) {
   root.lang = LANG;
@@ -3270,6 +3318,8 @@ if (root) {
     tr,
     get ui() { return LANG === 'ru' ? SHELL_RU : null; },
     menuExtra: () => langSwitch(),
+    chapterArt,
+    briefArt,
     play,
   });
   // a switch repaints the open screen in the new language; progress and a running level are kept
