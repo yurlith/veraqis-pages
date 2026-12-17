@@ -3282,6 +3282,7 @@ const STORY_ALT = {
   3: { en: 'The Prism Labs: a white beam splits into colours through a prism while the Architect turns as a hologram above the heroes', ru: 'Лаборатории «Призма»: белый луч распадается в призме на цвета, а над героями вращается голограмма Архитектора' },
   4: { en: 'The Aurora Glacier: ice spires under the northern lights, the Frost Wyrm coiled behind them and snow falling on the heroes', ru: 'Ледник Сияния: ледяные шпили под северным сиянием, за ними свернулся Ледяной Змей, на героев падает снег' },
   5: { en: 'The Cascade Highlands: waterfalls and a lightning storm as the Magpie flies off with a stolen shard above the heroes', ru: 'Каскадное нагорье: водопады и гроза, а над героями улетает Сорока с украденным осколком' },
+  6: { en: 'The Drowned Line: a flooded metro tunnel where a ghost train glides past, jellyfish drones glow over the water and the Conductor waits in the dark with a gold shard in its headlamp', ru: 'Затонувшая линия: затопленный тоннель метро, мимо скользит поезд-призрак, над водой светятся медузы-дроны, а в темноте ждёт Диспетчер с золотым осколком в фаре' },
 };
 const CHAPTER_AT = [];          // level index → [chapter number, index of the chapter's first level]
 { let n = 0, first = 0; LEVELS.forEach((lv, i) => { const m = lv.chapter && /(\d+)/.exec(lv.chapter.en || ''); if (m) { n = +m[1]; first = i; } CHAPTER_AT[i] = [n, first]; }); }

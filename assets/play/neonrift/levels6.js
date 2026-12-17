@@ -638,12 +638,11 @@ function lastTrain() {
   };
 }
 
-// Chapter 6 is still in testing: its levels are only listed with ?ch6 in the address (levels 26–28 are not yet
-// proven completable). Node tools (no location) get none, as the released game does.
+// Chapter 6 opens with level 25, the Drowned Line, released on 17 December 2026 (validate.mjs: all 11 shards
+// reachable by the intended route). Levels 26–28 are still in testing — not yet proven completable — and are only
+// listed with ?ch6 in the address. Node tools (no location) get level 25 alone, as the released game does.
 const CH6_PREVIEW = typeof location !== 'undefined' && /[?&]ch6(?:[=&]|$)/.test(location.search || '');
-export const LEVELS67 = CH6_PREVIEW ? [
+export const LEVELS67 = [
   drownedLine(),
-  ghostTrains(),
-  floodgates(),
-  lastTrain(),
-] : [];
+  ...(CH6_PREVIEW ? [ghostTrains(), floodgates(), lastTrain()] : []),
+];
