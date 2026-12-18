@@ -3283,6 +3283,7 @@ const STORY_ALT = {
   4: { en: 'The Aurora Glacier: ice spires under the northern lights, the Frost Wyrm coiled behind them and snow falling on the heroes', ru: 'Ледник Сияния: ледяные шпили под северным сиянием, за ними свернулся Ледяной Змей, на героев падает снег' },
   5: { en: 'The Cascade Highlands: waterfalls and a lightning storm as the Magpie flies off with a stolen shard above the heroes', ru: 'Каскадное нагорье: водопады и гроза, а над героями улетает Сорока с украденным осколком' },
   6: { en: 'The Drowned Line: a flooded metro tunnel where a ghost train glides past, jellyfish drones glow over the water and the Conductor waits in the dark with a gold shard in its headlamp', ru: 'Затонувшая линия: затопленный тоннель метро, мимо скользит поезд-призрак, над водой светятся медузы-дроны, а в темноте ждёт Диспетчер с золотым осколком в фаре' },
+  7: { en: 'The Glass Desert: dunes of glass sand under a white sun, a sun temple whose door opens to a mirrored sunbeam, a sun kite in the wind and the observatory domes on the horizon', ru: 'Стеклянная пустыня: дюны из стеклянного песка под белым солнцем, храм солнца, чья дверь открывается отражённому лучу, воздушный змей на ветру и купола обсерватории на горизонте' },
 };
 const CHAPTER_AT = [];          // level index → [chapter number, index of the chapter's first level]
 { let n = 0, first = 0; LEVELS.forEach((lv, i) => { const m = lv.chapter && /(\d+)/.exec(lv.chapter.en || ''); if (m) { n = +m[1]; first = i; } CHAPTER_AT[i] = [n, first]; }); }
