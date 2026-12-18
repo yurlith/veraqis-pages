@@ -8,7 +8,7 @@ import { veraPortrait } from './characters.js';
 
 const KEY = 'veraqis.play.v1';
 export const GAMES = {
-  'neon-rift': { title: 'Neon Rift', href: '/play/neon-rift/', levels: 24 },
+  'neon-rift': { title: 'Neon Rift', href: '/play/neon-rift/', levels: 29 },
   guardian: { title: 'Vera: Archive Guardian', href: '/play/guardian/', levels: 8 },
   gatekeeper: { title: 'Gatekeeper', href: '/play/gatekeeper/', levels: 8 },
   'magic-bytes': { title: 'Magic Bytes', href: '/play/magic-bytes/', levels: 8 },
@@ -78,6 +78,11 @@ const UI = {
   next: 'Next level ▶ ',
   unlocked: (name) => `${name} unlocked ▶`,
   again: '↻ Play again', retry: '↻ Try again',
+  share: '↗ Challenge a friend',
+  shareText: (game, label, name, score, stars) => `I cleared ${label} “${name}” of ${game} with ${score} points${stars ? ' ' + '★'.repeat(stars) : ''}. Can you beat it? It’s free and runs in the browser:`,
+  shareCopied: 'Link copied — send it to a friend',
+  challenge: (score) => `A friend challenged you: beat ${score} points on this level.`,
+  beatFriend: 'You beat your friend’s score!',
   lineEndless: 'Nice run! Your best score stays in this browser.',
   lineLost: 'That one got past us. Read the note below, then let’s try again.',
   line3: 'Perfect — proof first, every time.',
@@ -512,10 +517,25 @@ export class Game {
     const onFs = () => { if (!fullscreenEl() && this.immersive && this.nativeFull) { this.nativeFull = false; this.setImmersive(false); } };
     document.addEventListener('fullscreenchange', onFs);
     document.addEventListener('webkitfullscreenchange', onFs);
-    const want = (() => { try { return new URLSearchParams(window.location.search).get('level'); } catch { return null; } })();
-    const n = want ? Number(want) : 0;
-    if (n >= 1 && n <= cfg.levels.length && this.unlocked(n - 1)) this.brief(n - 1);
+    const qs = (() => { try { return new URLSearchParams(window.location.search); } catch { return new URLSearchParams(); } })();
+    const n = qs.get('level') ? Number(qs.get('level')) : 0;
+    // a challenge link (?level=N&vs=SCORE) opens that level for anyone, so a friend can play it straight away
+    const vs = Math.round(Number(qs.get('vs')) || 0);
+    this.challenge = n >= 1 && n <= cfg.levels.length && vs > 0 ? { i: n - 1, score: Math.min(vs, 1e9) } : null;
+    if (n >= 1 && n <= cfg.levels.length && (this.unlocked(n - 1) || this.challenge)) this.brief(n - 1);
     else this.menu();
+    // someone who followed a challenge link came to play: bring the game into view
+    if (this.challenge && this.stage && this.stage.scrollIntoView) window.requestAnimationFrame(() => this.stage.scrollIntoView({ block: 'start', behavior: reducedMotion() ? 'auto' : 'smooth' }));
+  }
+
+  // the native share sheet where there is one (phones), else the link and a line of text to the clipboard
+  shareResult(i, r) {
+    const lv = this.levelOf(i);
+    const url = `${window.location.origin}${window.location.pathname}?level=${i + 1}&vs=${Math.round(r.score || 0)}`;
+    const game = (GAMES[this.cfg.id] && GAMES[this.cfg.id].title) || document.title;
+    const text = ui('shareText', game, this.labelOf(i), txt(lv.name), ui('int', r.score || 0), r.stars || 0);
+    if (navigator.share) { navigator.share({ title: game, text, url }).catch(() => {}); return; }
+    navigator.clipboard.writeText(`${text} ${url}`).then(() => toast(this.view, ui('shareCopied'), 'good'), () => {});
   }
 
   toggleFull(on = !this.immersive) {
@@ -644,6 +664,7 @@ export class Game {
       this.cfg.briefArt ? this.cfg.briefArt(i, lv) : null,
       h('p', { class: 'g-kicker' }, `${this.labelOf(i)} · ${txt(lv.name)}`),
       h('h2', null, txt(lv.title || lv.name)),
+      this.challenge && this.challenge.i === i ? h('p', { class: 'g-challenge' }, ui('challenge', ui('int', this.challenge.score))) : null,
       lv.say ? veraSays(txt(lv.say)) : null,
       lv.intro ? h('p', null, txt(lv.intro)) : null,
       list,
@@ -717,7 +738,11 @@ export class Game {
     if (nextOpen) buttons.push(h('button', { class: 'g-btn g-btn--primary g-btn--big g-btn--glow', type: 'button', onclick: () => { sfx.click(); this.brief(i + 1); } }, ui('next'), h('span', { class: 'g-key' }, 'Enter')));
     else if (!endless && r.won && this.cfg.endless && this.endlessUnlocked()) buttons.push(h('button', { class: 'g-btn g-btn--primary g-btn--big g-btn--glow', type: 'button', onclick: () => this.brief('endless') }, ui('unlocked', txt(this.cfg.endless.name))));
     buttons.push(h('button', { class: 'g-btn' + (buttons.length ? '' : ' g-btn--primary g-btn--big'), type: 'button', onclick: () => { sfx.click(); this.run(i); } }, r.won || endless ? ui('again') : ui('retry')));
+    if (r.won && !endless && typeof navigator !== 'undefined' && (navigator.share || navigator.clipboard)) {
+      buttons.push(h('button', { class: 'g-btn g-btn--share', type: 'button', onclick: () => { sfx.click(); this.shareResult(i, r); } }, ui('share')));
+    }
     buttons.push(h('button', { class: 'g-btn g-btn--ghost', type: 'button', onclick: () => this.menu() }, ui('allLevels')));
+    const beat = !endless && r.won && this.challenge && this.challenge.i === i && (r.score || 0) > this.challenge.score;
     const lesson = r.lesson || lv.lesson;
     const line = r.say || (endless ? ui('lineEndless')
       : !r.won ? ui('lineLost')
@@ -732,6 +757,7 @@ export class Game {
       veraSays(line, r.won || endless ? 'happy' : 'sad'),
       score,
       newBest ? h('span', { class: 'best' }, ui('newBest')) : null,
+      beat ? h('span', { class: 'best' }, ui('beatFriend')) : null,
       r.won && !endless && r.stars > prevStars && prevStars > 0 ? h('p', { class: 'g-dim' }, ui('upFrom', prevStars)) : null,
       stats,
       lesson ? h('div', { class: 'lesson' }, h('strong', null, ui('whatThisWas')), ...(Array.isArray(lesson) ? lesson.map(txt) : [txt(lesson)]),

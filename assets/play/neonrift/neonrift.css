@@ -476,3 +476,8 @@
 .nr-fx-ring.on{animation:nr-ring 1.1s ease-out}
 @keyframes nr-ring{from{opacity:1;transform:scale(.2)}to{opacity:0;transform:scale(32)}}
 @media (prefers-reduced-motion:reduce){.nr-fxl i,.nr-split .nr-canvas,.nr-story--open{animation:none!important}.nr-fast .nr-fx-speed{opacity:0}}
+
+/* the gameplay trailer above the gallery */
+.nr-trailer{margin:18px 0 0;max-width:960px}
+.nr-trailer video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;background:#0d0a1c;border:1px solid var(--line);box-shadow:0 10px 30px rgba(20,12,48,.18)}
+.nr-trailer figcaption{margin-top:8px;font-size:14px;color:var(--muted,#5b5870)}
