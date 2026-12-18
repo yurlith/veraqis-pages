@@ -289,7 +289,8 @@ function ghostTrains() {
     span(3, 76, 9, 84, -6, 0, ST),                                          // the breaker island
     post(-8, 74, 1.2, -3.6, 1.2, IR),                                       // a signal mast in the lake
     span(-12, 96, 12, 106, -6, 0, ST),                                      // the far quay
-    span(-12, 95.3, 12, 96, -6, -0.35, ST), span(-12, 94.6, 12, 95.3, -6, -0.7, ST), span(-12, 93.9, 12, 94.6, -6, -1.05, ST),
+    // steps out of the water, 0.25 each: Vera and Brick float 0.6 under the surface (Pix 0.4), and STEP is 0.35
+    ...[-0.15, -0.4, -0.65, -0.9, -1.15].map((y, k) => span(-12, 95.3 - k * 0.7, 12, 96 - k * 0.7, -6, y, ST)),
     span(9, 101, 11.4, 101.4, 0, 2.6, ST), span(9, 104, 11.4, 104.4, 0, 2.6, ST), span(11.4, 101, 12, 104.4, 0, 2.6, ST),
     ...stairs(-3, 106, 3, 112, '+z', 7, 0, 2.4, ST, -6),
     span(-6, 112, 6, 122, -6, 2.4, ST),
@@ -448,7 +449,8 @@ function floodgates() {
         v1: [['vera', L('First stage! Pix — the duct is above the water now.', 'Первая ступень! Пикс — лаз теперь над водой.')]],
         v2: [['pix', L('Second valve’s open! Brick, your turn — the seal on the ledge!', 'Второй вентиль открыт! Брик, твоя очередь — заглушка на уступе!')]],
         v3: [['brick', L('Seal is gone. Water comes. Brick floats. Brick hates it.', 'Заглушки нет. Вода идёт. Брик плывёт. Брик в ярости.')]],
-        flood: [['conductor', L('Tickets, please. …No tickets? Then you can swim.', 'Ваши билеты. …Нет билетов? Тогда плывите.')], ['vera', L('Live water! Everyone up the gantry — now!', 'Вода под током! Все на мостик — живо!')]],
+        flood: [['conductor', L('Tickets, please. …No tickets? Then you can swim.', 'Ваши билеты. …Нет билетов? Тогда плывите.')], ['vera', L('Live water! Up the gantry — there’s a breaker!', 'Вода под током! На мостик — там рубильник!')]],
+        hall: [['vera', L('Power’s off! Swim across — the water is safe now.', 'Ток отключён! Плывите — вода теперь безопасна.')]],
       },
       outro: [
         ['conductor', L('You are persistent, little passengers. Come to the Roundhouse. The Last Train leaves at midnight.', 'Настойчивые вы пассажиры. Приходите в Депо. Последний поезд отходит в полночь.')],
@@ -465,11 +467,11 @@ function floodgates() {
       blocks,
       surfaces: [
         water(-7, 4, 7, 18, -0.2, { tide: 'tower' }),
-        water(-10, 24, 10, 54, 9.2, { tide: 'flood', live: {} }),
+        water(-10, 24, 10, 54, 9.2, { tide: 'flood', live: { unless: 'hall' } }),
       ],
       tides: [
         { id: 'tower', low: -0.2, high: 9.0, rate: 1.0, steps: [{ y: 2.5, when: 'v1' }, { y: 5.5, when: ['v1', 'v2'] }, { y: 9.0, when: ['v1', 'v2', 'v3'] }] },
-        { id: 'flood', low: 9.2, high: 11.3, when: 'flood', rate: 0.07, say: false },
+        { id: 'flood', low: 9.2, high: 10.4, when: 'flood', rate: 0.07, say: false },   // waist-deep: Brick wades out up the gantry stairs
       ],
       items: [
         shard(-6.5, 9 + SH, -5),                  // the balcony corner
@@ -487,10 +489,16 @@ function floodgates() {
         { type: 'node', id: 'v1', p: [5.2, 4, 15.8] },
         { type: 'switch', id: 'v2', p: [12.6, 2.6, 9.6] },
         { type: 'cracked', id: 'v3', p: [-7.3, 6.0, 8.7], s: [0.6, 1.4, 1.4], tag: 'seal' },
-        { type: 'trigger', id: 'flood', p: [0, 9.6, 36], r: 4 },
+        // the flood starts at the foot of the gantry stairs, so the hero in front always makes it up; the breaker up there
+        // kills the power and the others swim across (heroes move one at a time, and a team that regroups at 'exit'
+        // behind a live, full hall could never get through)
+        { type: 'trigger', id: 'flood', p: [0, 9.6, 47.5], r: 4.5 },
+        { type: 'switch', id: 'hall', p: [-6, 12, 57] },
+        checkpoint(6, 12, 56, 'gantry'),
         { type: 'portal', p: [0, 12, 58] },
         sign(6, 9, 2.2, L('FLOOD TOWER · three valves', 'ШЛЮЗОВАЯ БАШНЯ · три вентиля')),
         sign(-5.5, 9.6, 26, L('TURBINE HALL · keep clear of the water', 'ТУРБИННЫЙ ЗАЛ · держитесь подальше от воды')),
+        sign(-8, 12, 55.5, L('HALL BREAKER ⚡', 'РУБИЛЬНИК ЗАЛА ⚡')),
       ],
       enemies: [
         { type: 'sentry', model: 'jelly', p: [-4, 11.8, 9], path: [[-4, 11.8, 7], [4, 11.8, 15]], speed: 1.0, range: 10, fov: 70 },
@@ -501,7 +509,8 @@ function floodgates() {
         tip(0, 0, 8, 4, L('A dry flood tower. Vera: zap the valve node on the pillar — the water rises one stage.', 'Сухая шлюзовая башня. Вера: ударь разрядом по узлу-вентилю на колонне — вода поднимется на ступень.')),
         tip(6, 2.5, 9.6, 3, L('Pix: the duct opens just above the first stage. The second valve is at its end.', 'Пикс: лаз открывается прямо над первой ступенью. В его конце — второй вентиль.')),
         tip(-5.8, 5.9, 8.7, 3, L('The rusted seal of the third valve is in the wall here. Brick: jump and pound next to it.', 'Ржавая заглушка третьего вентиля — в стене тут. Брик: прыжок — и удар рядом с ней.')),
-        tip(0, 9.6, 26, 3.5, L('Bring the whole team in here first — the hall floods with live water once you walk on.', 'Сначала собери здесь всю команду — как только пойдёшь дальше, зал зальёт вода под током.')),
+        tip(0, 9.6, 26, 3.5, L('The hall floods with live water when you reach the gantry stairs. Run up and throw the breaker — then the others can swim across.', 'Когда дойдёшь до лестницы на мостик, зал зальёт вода под током. Беги наверх и опусти рубильник — тогда остальные переплывут.')),
+        tip(-6, 12, 57, 2.5, L('Hall breaker: power off — the flooded hall is safe to swim.', 'Рубильник зала: ток выключен — по затопленному залу можно плыть.')),
       ],
     },
     solve: [
@@ -514,6 +523,7 @@ function floodgates() {
       ['pound', 'seal'],
       ['go', 'all', 'exit'],
       ['set', 'flood'],
+      ['hit', 'vera', 'hall'],
       ['go', 'all', 'portal'],
     ],
   };
@@ -638,11 +648,11 @@ function lastTrain() {
   };
 }
 
-// Chapter 6 opens with level 25, the Drowned Line, released on 17 December 2026 (validate.mjs: all 11 shards
-// reachable by the intended route). Levels 26–28 are still in testing — not yet proven completable — and are only
-// listed with ?ch6 in the address. Node tools (no location) get level 25 alone, as the released game does.
-const CH6_PREVIEW = typeof location !== 'undefined' && /[?&]ch6(?:[=&]|$)/.test(location.search || '');
+// Chapter 6, all released: level 25 on 17 December 2026, levels 26–28 on 18 December 2026. Each one passes validate.mjs
+// and a scripted run in the browser (_dev/ch6/solve_test.py) that plays every mechanic for real and ends in the portal.
 export const LEVELS67 = [
   drownedLine(),
-  ...(CH6_PREVIEW ? [ghostTrains(), floodgates(), lastTrain()] : []),
+  ghostTrains(),
+  floodgates(),
+  lastTrain(),
 ];
