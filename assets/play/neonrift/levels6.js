@@ -648,11 +648,150 @@ function lastTrain() {
   };
 }
 
+// =====================================================================================================
+// CHAPTER 7 · THE GLASS DESERT (29–32, theme 'dunes') — east, past the end of the line: glass sand under a white sun.
+// New: quicksand (Vera and Pix wade, Brick sinks and crosses on floating crates), sandstorms that shove anyone in the
+// open (shelter behind walls), sun mirrors that bend a burning sunbeam onto sun locks, glass scarabs and sun kites.
+// =====================================================================================================
+
+// ---------- 29 · THE GLASS DESERT ----------
+// The end of the line opens onto the desert. A quicksand river, 5 m wide: Vera and Pix wade; Brick sinks — he crosses
+// on the three crates floating in it, his stepping stones (the river is far beyond his jump without them).
+// Then the storm road: a causeway over the dune pit with ruined walls on the windward side — when the warning comes,
+// get into their lee. At the end, the sun temple: a lever turns the sun mirror, the beam lights the sun lock and the
+// door opens; the beam then burns across the plaza — go round its far end, or let Brick walk through.
+function glassDesert() {
+  const D = 0;                                                              // the deck height past the river
+  const blocks = [
+    span(-8, -4, 8, 10, -6, 0, ST),                                         // the end-of-the-line mesa
+    span(-8.6, -4.6, 8.6, -4, -6, 3, ST),                                   // the tunnel mouth behind the start
+    span(-3, -4.6, 3, -4, 0, 2.6, RK, '#3a2f24'),
+    span(-8, 10, 8, 15, -6, -2.4, RK),                                      // the quicksand river's bed
+    span(-8, 15, 8, 24, -6, D, ST),                                         // the far bank
+    // steps up out of the sand for the waders (Vera floats 0.9 under its top, Pix 0.7), clear of the crates' lane
+    ...[[-8, 1.2], [4, 8]].flatMap(([x0, x1]) => [span(x0, 13.8, x1, 14.4, -6, -0.6, ST), span(x0, 14.4, x1, 15, -6, -0.3, ST)]),
+    span(8, 15, 8.6, 24, D, D + 1.2, ST),                                   // a parapet on the lee side
+    // the storm road over the dune pit, walls on the windward side (the wind blows towards +x)
+    span(-1.6, 24, 1.6, 46, -6, D, ST),
+    span(-2.4, 25, -1.6, 29.5, D, 3.2, ST), span(-2.4, 32.5, -1.6, 37, D, 3.2, ST), span(-2.4, 40, -1.6, 44.5, D, 3.2, ST),
+    post(-2, 31, 0.6, D, D + 0.5, ST), post(-2, 38.5, 0.6, D, D + 0.5, ST), // low stumps in the gaps: shelter for Pix alone
+    // the temple plaza
+    span(-10, 46, 10, 66, -6, D, ST),
+    span(10, 46, 10.6, 66, D, D + 1.2, ST),                                 // its lee parapet
+    span(9.6, 53.6, 10, 58.4, D + 1.2, 4, ST),                              // the stone that stops the beam
+    post(-6, 56, 0.4, D, D + 0.2, IR),                                      // the sun lock's stand
+    span(-7.4, 55.3, -6.8, 56.7, D, D + 2.4, ST),                           // the stele behind it ends the beam (go round)
+    post(-4.5, 51.5, 1.2, D, 2.2, ST),                                      // a broken column
+    post(-4, 61, 1, D, 1.4, ST), post(4.5, 49, 1, D, 1, ST),
+    // the temple front, its door and the hall
+    span(-10, 66, -1.6, 66.6, D, 5.6, ST), span(1.6, 66, 10, 66.6, D, 5.6, ST), span(-1.6, 66, 1.6, 66.6, D + 3.5, 5.6, ST),
+    span(-6, 66.6, 6, 80, -6, D, ST),
+    span(-6.6, 66.6, -6, 80.6, D, 5.6, ST), span(6, 66.6, 6.6, 80.6, D, 5.6, ST), span(-6, 80, 6, 80.6, D, 5.6, ST),
+    post(-4.2, 79.2, 0.6, D, 5, SUN), post(4.2, 79.2, 0.6, D, 5, SUN),
+  ];
+  return {
+    chapter: L('Chapter 7 · The Glass Desert', 'Глава 7 · Стеклянная пустыня'),
+    name: L('The Glass Desert', 'Стеклянная пустыня'),
+    blurb: L('Wade, shelter, shine', 'Брод, укрытие, луч'),
+    title: L('The Glass Desert', 'Стеклянная пустыня'),
+    say: L('East, past the end of the line. A whole desert made of glass.', 'На восток, за конец линии. Целая пустыня из стекла.'),
+    intro: L('The gold shard grows warmer the further east it goes. Past the end of the old line the tunnels open onto a desert of glass sand under a white sun: quicksand rivers, sudden sandstorms and an old sun temple that opens only to light. On the horizon stand half-buried domes — an observatory.',
+      'Чем дальше на восток, тем теплее золотой осколок. За концом старой линии туннели выходят в пустыню из стеклянного песка под белым солнцем: реки зыбучего песка, внезапные бури и старый храм солнца, который открывается только свету. На горизонте — полузасыпанные купола обсерватории.'),
+    brief: [
+      [L('NEW · QUICKSAND', 'НОВОЕ · ЗЫБУЧИЙ ПЕСОК'), L('Vera and Pix wade through it. Brick sinks — he crosses on crates, which float on sand.', 'Вера и Пикс переходят его вброд. Брик тонет — он переправляется на ящиках: они держатся на песке.'), true],
+      [L('NEW · SANDSTORM', 'НОВОЕ · ПЕСЧАНАЯ БУРЯ'), L('Gusts shove everyone in the open — Pix the most, Brick barely. When the warning comes, get behind a wall.', 'Порывы толкают всех на открытом месте — Пикс сильнее всех, Брика почти нет. Когда приходит предупреждение, прячься за стену.'), true],
+      [L('NEW · SUN MIRRORS', 'НОВОЕ · СОЛНЕЧНЫЕ ЗЕРКАЛА'), L('A lever turns a mirror and bends the sunbeam onto a sun lock. The beam burns Vera and Pix; Brick walks through it.', 'Рычаг поворачивает зеркало и направляет луч на солнечный замок. Луч обжигает Веру и Пикс, а Брик проходит сквозь него.'), true],
+      [L('MISSION', 'МИССИЯ'), L('Hard: nobody falls.', 'Сложно: никто не падает.'), true],
+    ],
+    mission: { kind: 'nofall', text: L('nobody falls', 'никто не падает') },
+    lesson: L('sand moves and stone stays: cross on what floats, wait where the walls are.', 'песок движется, камень стоит: переправляйся на том, что держится, пережидай у стен.'),
+    story: {
+      intro: [
+        ['pix', L('Sand. In. My. Fur. I said this would happen.', 'Песок. В. Шерсти. Я же говорила.')],
+        ['echo', L('The shard pulls east — towards those domes on the horizon.', 'Осколок тянет на восток — к тем куполам на горизонте.')],
+        ['brick', L('Sand is like water. But worse. Brick sinks in both.', 'Песок — как вода. Только хуже. Брик тонет и там, и там.')],
+      ],
+      at: [
+        { p: [3, 0, 8.5], r: 3, lines: [['brick', L('Boxes float on sand. Brick walks on boxes. Brick is a genius.', 'Ящики держатся на песке. Брик ходит по ящикам. Брик — гений.')]] },
+        { p: [0, D, 22], r: 4, lines: [['vera', L('The wind is rising. When it howls, get behind the walls!', 'Ветер крепчает. Как завоет — все за стены!')]] },
+      ],
+      on: {
+        lock: [['echo', L('The sun lock is lit. The temple still remembers the sun.', 'Солнечный замок горит. Храм всё ещё помнит солнце.')]],
+      },
+      outro: [
+        ['astronomer', L('Visitors. And you have brought my key. How very thoughtful.', 'Гости. И вы принесли мой ключ. Как любезно.')],
+        ['vera', L('Your key? That shard belongs to the Magpie.', 'Твой ключ? Этот осколок принадлежит Сороке.')],
+        ['astronomer', L('Everything that shines belongs to the sky, little robot. Come and see my garden.', 'Всё, что сияет, принадлежит небу, маленький робот. Приходите в мой сад.')],
+      ],
+    },
+    def: {
+      theme: 'dunes', wind: 0.6,
+      heroes: ['vera', 'pix', 'brick'],
+      start: { p: [0, 0, 0], yaw: 0 },
+      annex: { p: [-8, 0, 3], side: '-x' },                                // the sail puzzle off the mesa
+      killY: -12,
+      par: 150,
+      blocks,
+      surfaces: [water(-8, 10, 8, 15, -0.3, { sand: true })],
+      sandstorm: { when: 'storm', first: 3, every: [7, 10], last: 4, push: 2.4, dir: Math.PI / 2, wind: 8 },
+      mirrors: {
+        y: D + 0.8,                                                         // knee-high: it burns Pix too; jump over it
+        sun: { p: [8, D + 0.8, 47.5], dir: [0, 1] },
+        list: [{ id: 'm1', p: [8, D, 56] }],
+        targets: [{ id: 'lock', p: [-6, D + 0.8, 56], face: Math.PI / 2 }],
+      },
+      items: [
+        shard(-6, 0 + SH, 6),                     // the mesa corner
+        shard(-3, 0.3, 12.5),                     // over the quicksand (Vera and Pix wade)
+        shard(6, D + SH, 20),                     // the far bank
+        shard(0, D + SH, 31),                     // in the first gap of the storm road
+        shard(0, D + SH, 38.5),                   // in the second gap
+        shard(-2, 3.2 + SH, 34.75),               // on top of the middle wall (Pix)
+        shard(9, D + SH, 51),                     // beyond the sunbeam (jump it, or Brick)
+        shard(-8.5, D + SH, 63),                  // the plaza's far corner
+        shard(4, D + SH, 77),                     // in the temple
+        shard(-3, D + SH, 78.5),                  // behind the portal
+        checkpoint(0, D, 18, 'dunes'),
+        checkpoint(0, D, 49, 'temple'),
+        { type: 'crate', p: [3, -0.7, 10.9], tag: 'stone1' }, { type: 'crate', p: [2.2, -0.7, 12.5], tag: 'stone2' }, { type: 'crate', p: [3, -0.7, 14.1], tag: 'stone3' },
+        { type: 'trigger', id: 'storm', p: [0, D, 24], r: 4 },
+        { type: 'switch', id: 'm1', p: [6.4, D, 57.6] },
+        { type: 'door', p: [0, D + 1.75, 66.3], s: [3.2, 3.5, 0.6], when: 'lock', tag: 'sundoor' },
+        { type: 'portal', p: [0, D, 74] },
+        sign(5, 0, 2, L('THE GLASS DESERT · end of the line', 'СТЕКЛЯННАЯ ПУСТЫНЯ · конец линии')),
+        sign(-5, D, 22.5, L('STORM ROAD · keep to the walls', 'ДОРОГА БУРЬ · держись стен')),
+        sign(-3, D, 64.5, L('TEMPLE OF THE SUN', 'ХРАМ СОЛНЦА')),
+      ],
+      enemies: [
+        { type: 'crawler', model: 'scarab', p: [-5, D, 19], range: 5 },
+        { type: 'sentry', model: 'kite', p: [0, 4.4, 52], path: [[-6, 4.4, 52], [6, 4.4, 52]], speed: 1.2, range: 9, fov: 60 },
+        { type: 'crawler', model: 'scarab', p: [5, D, 62], range: 5 },
+      ],
+      tips: [
+        tip(3, 0, 7.5, 3, L('Quicksand! Vera and Pix wade through it. Brick sinks — but crates float on sand: walk him across on them.', 'Зыбучий песок! Вера и Пикс переходят его вброд. Брик тонет — но ящики держатся на песке: переведи его по ним.')),
+        tip(0, D, 21.5, 3, L('Storm road: when the sandstorm warning comes, stand right behind a wall. Pix is blown the furthest — but she is small enough to hide behind the low stumps.', 'Дорога бурь: когда придёт предупреждение о буре, встань вплотную за стену. Пикс сносит дальше всех — зато она такая маленькая, что прячется даже за низкими пнями.')),
+        tip(5, D, 56.5, 3, L('The mirror’s lever turns the sunbeam onto the sun lock and the temple opens. The beam burns — jump it, go round its end, or let Brick through.', 'Рычаг зеркала поворачивает луч на солнечный замок — и храм открывается. Луч обжигает: перепрыгни его, обойди с конца или пропусти Брика.')),
+      ],
+    },
+    solve: [
+      ['go', 'vera', 'dunes'], ['go', 'pix', 'dunes'],
+      ['go', 'brick', 'dunes'],
+      ['go', 'all', 'temple'],
+      ['hit', 'vera', 'm1'],
+      ['set', 'lock'],
+      ['go', 'all', 'portal'],
+    ],
+  };
+}
+
 // Chapter 6, all released: level 25 on 17 December 2026, levels 26–28 on 18 December 2026. Each one passes validate.mjs
 // and a scripted run in the browser (_dev/ch6/solve_test.py) that plays every mechanic for real and ends in the portal.
+// Chapter 7 opens with level 29, released on 18 December 2026 after the same two checks. Its next levels (30–32) join
+// behind a ?ch7 gate while they are tested.
 export const LEVELS67 = [
   drownedLine(),
   ghostTrains(),
   floodgates(),
   lastTrain(),
+  glassDesert(),
 ];

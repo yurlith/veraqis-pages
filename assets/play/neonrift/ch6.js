@@ -463,6 +463,7 @@ export function createCh6(ctx) {
 
   // ------------------------------------------------------------ sandstorm
   const SS = def.sandstorm || null;
+  const DUST_COL = new THREE.Color(0.86, 0.66, 0.42);   // a Color: lerping the fog towards a Vector3 (tmp) made it NaN — a black screen
   const storm = SS ? { st: 'calm', t: SS.first ?? 6, k: 0, base: null, dir: SS.dir ?? 0, fog0: scene.fog ? scene.fog.density : 0, col0: scene.fog ? scene.fog.color.clone() : null } : null;
   let dust = null;
   if (storm) {
@@ -494,7 +495,7 @@ export function createCh6(ctx) {
     const want = storm.st === 'gust' ? 1 : storm.st === 'warn' ? 0.25 : 0;
     storm.k += (want - storm.k) * Math.min(1, dt * 1.8);
     if (wind) { wind.base = storm.base + storm.k * (SS.wind || 9); if (storm.k > 0.05) wind.dir = storm.dir; }
-    if (scene.fog && storm.col0) { scene.fog.density = storm.fog0 * (1 + 2.2 * storm.k); scene.fog.color.copy(storm.col0).lerp(tmp.set(0.86, 0.66, 0.42), storm.k * 0.6); }
+    if (scene.fog && storm.col0) { scene.fog.density = storm.fog0 * (1 + 2.2 * storm.k); scene.fog.color.copy(storm.col0).lerp(DUST_COL, storm.k * 0.6); }
     if (storm.st === 'gust') {
       const px = Math.sin(storm.dir); const pz = Math.cos(storm.dir);
       for (const hh of heroes) {
