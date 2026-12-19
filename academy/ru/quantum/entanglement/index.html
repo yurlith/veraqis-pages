@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Два кубита и запутанность | VERAQIS Academy</title>
+<meta name="description" content="С двумя кубитами вентиль CNOT может связать их вместе: каждый результат по отдельности случаен, но два результата всегда совпадают." />
+<link rel="canonical" href="https://veraqis.tech/academy/ru/quantum/entanglement/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/quantum/entanglement/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/quantum/entanglement/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/quantum/entanglement/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Два кубита и запутанность" />
+<meta property="og:description" content="С двумя кубитами вентиль CNOT может связать их вместе: каждый результат по отдельности случаен, но два результата всегда совпадают." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/ru/quantum/entanglement/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Академия", "item": "https://veraqis.tech/academy/ru/"}, {"@type": "ListItem", "position": 3, "name": "Квантовые компьютеры: от первого кубита", "item": "https://veraqis.tech/academy/ru/quantum/"}, {"@type": "ListItem", "position": 4, "name": "Два кубита и запутанность", "item": "https://veraqis.tech/academy/ru/quantum/entanglement/"}]}, {"@type": "LearningResource", "name": "Два кубита и запутанность", "description": "С двумя кубитами вентиль CNOT может связать их вместе: каждый результат по отдельности случаен, но два результата всегда совпадают.", "inLanguage": "ru", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Квантовые компьютеры: от первого кубита", "url": "https://veraqis.tech/academy/ru/quantum/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Перейти к содержимому</a>
+<header>
+  <div class="wrap">
+    <nav aria-label="Основное меню">
+      <a class="brand" href="/">
+        <svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        VERAQIS
+      </a>
+      <span class="pill beta">beta</span>
+      <div class="links">
+        <a class="nav-play" href="/play/neon-rift/ru/" title="Neon Rift — бесплатная 3D-игра в браузере" hreflang="ru">▶ Играть</a>
+        <a href="/recovery.html">Восстановление</a>
+        <a href="/studio/engine/">Движок</a>
+        <a href="/mobile.html">Android</a>
+        <a href="/academy/ru/" class="active">Академия</a>
+        <a href="/guides/">Руководства</a>
+        <a href="/research/">Исследования</a>
+        <a href="/sqlite/">SQLite</a>
+        <a href="/archives/">Архивы</a>
+        <a href="/docs.html">Документация</a>
+        <a href="/download.html">Скачать</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/ru/quantum/">Квантовые компьютеры: от первого кубита</a> · урок 3 / 5</p>
+<h1>Два кубита и запутанность</h1>
+<p class="lead">С двумя кубитами вентиль CNOT может связать их вместе: каждый результат по отдельности случаен, но два результата всегда совпадают.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene"><img src="/assets/academy/art/entanglement.svg" alt="Две светящиеся частицы связаны волнистой линией: одна в лаборатории у Тесс, другая на станции у Миры, и обе показывают один и тот же результат." width="800" height="340" /><figcaption class="ac-talk"><p class="ac-line"><img class="ac-who" src="/assets/academy/art/face-mira.svg" alt="" width="40" height="40" /><span><b title="радистка станции «Аврора»">Мира</b> Если я измерю свою половину и получу 1, у Тесс тоже будет 1? Даже за тысячу километров?</span></p><p class="ac-line"><img class="ac-who" src="/assets/academy/art/face-tess.svg" alt="" width="40" height="40" /><span><b title="старший инженер лаборатории восстановления">Тесс</b> Каждый раз. Но послать мне так сообщение ты всё равно не сможешь. Посмотрим почему.</span></p></figcaption></figure>
+<div class="ac-story"><p class="who">Лаборатория восстановления, 23:15</p><p>Квантовой линии нужны пары фотонов, которые «знают» друг о друге. Прежде чем станция попробует это со светом, лаборатория пробует на двух кубитах.</p></div>
+<div class="ac-learn"><h2>Два кубита — четыре амплитуды</h2><p>У двух кубитов четыре базовых состояния: |00⟩, |01⟩, |10⟩ и |11⟩, и для общего состояния нужна амплитуда для каждого. Однокубитные вентили действуют на один кубит, а самое интересное — вентиль на два.</p>
+<h2>CNOT</h2><p><strong>Управляемое НЕ</strong> переворачивает второй кубит (цель), только когда первый (управляющий) равен 1. На обычных входах это просто «скопируй управляющий кубит в целевой, если тот был 0». А когда управляющий кубит в суперпозиции, CNOT делает то, что не под силу ни одному классическому вентилю.</p>
+<h2>Пара Белла</h2><p>Начнём с |00⟩, пропустим первый кубит через H и применим CNOT:</p>
+<p class="ac-formula">|00⟩ → (|00⟩ + |10⟩)/√2 → (|00⟩ + |11⟩)/√2</p>
+<p>Это <strong>состояние Белла</strong>. Измерь оба кубита — и получишь 00 в половине случаев и 11 в другой половине, но никогда 01 или 10. Ни у одного кубита больше нет собственного значения — оно есть только у пары. Это и есть <strong>запутанность</strong>.</p>
+<h2>Никаких сообщений быстрее света</h2><p>Результат Миры случаен, результат Тесс тоже; что они совпадают, обе увидят, только сравнив записи по обычному каналу. Ничто из того, что выбирает Мира, не меняет того, что Тесс видит у себя. Запутанность — общий ресурс, а не телефон, и именно на ней работают квантовые ключи и квантовые компьютеры.</p></div>
+<h2>Попробуй сам</h2>
+<div id="ac-widget"><noscript>Для этой части нужен JavaScript.</noscript></div>
+<h2>Задания</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Проверка линии пройдена: <strong>запутанные пары ✓</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/ru/quantum/quantum-gates/">← Квантовые вентили и сфера Блоха</a><a class="btn primary" href="/academy/ru/quantum/grover/">Интерференция и поиск Гровера →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "quantum", "slug": "entanglement", "badge": "Мастер запутанности", "bonus": 50, "widget": {"name": "bell", "opts": {}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "input", "points": 10, "q": "Сколько амплитуд у 2 кубитов?", "who": "bit", "whoName": "Бит", "kind": "num", "digest": "60a0442309d277255e12df0fdc91ddbaa03804cbf6daedd4207a206d5357865b"}, {"id": "t2", "type": "choice", "points": 10, "q": "После H на первом кубите и CNOT какие результаты можно получить, измерив оба?", "who": "tess", "whoName": "Тесс", "options": ["00 и 11", "01 и 10", "Все четыре, одинаково часто", "Только 00"], "digest": "83fa9da361465a35fca7c19f0287efd09c46f75923bc1d25157fa173fb2f3360"}, {"id": "t3", "type": "choice", "points": 10, "q": "В этом состоянии Белла я измеряю свой кубит и получаю 1. Что получит Тесс?", "who": "mira", "whoName": "Мира", "options": ["0", "1", "0 или 1, 50 на 50", "Ничего, пока я ей не позвоню"], "digest": "bcc70488ce7758e23d4e32d47efbea2d20ca98a210cb93e8f4f58ae5c1201d91"}, {"id": "t4", "type": "choice", "points": 10, "q": "Тогда станция может отправить лаборатории сообщение быстрее света с помощью запутанности?", "who": "chief", "whoName": "Сёренсен", "options": ["Да, мгновенно и на любое расстояние", "Да, но только до 1000 км", "Нет — каждый результат сам по себе случаен; совпадение видно, только когда сравнишь", "Нет, потому что кубиты слишком холодные"], "digest": "08737c9663b612c54f3a20ce92a1b67c2a38f156dd6dcaef645cd326e4df83ed"}, {"id": "t5", "type": "input", "points": 10, "q": "Сколько амплитуд у регистра из 10 кубитов?", "who": "bit", "whoName": "Бит", "kind": "num", "digest": "7dd4518887d4f38a21294960e8c26eaa43eb8200a8bd953e890b2c797dcd9313"}, {"id": "t6", "type": "choice", "points": 15, "q": "Примерно со скольких кубитов число амплитуд превысит число атомов в наблюдаемой Вселенной (около 10⁸⁰)?", "who": "tess", "whoName": "Тесс", "explain": "2²⁶⁶ уже больше 10⁸⁰. Несколько сотен кубитов описываются большим числом чисел, чем атомов, на которых их можно записать.", "options": ["Около 30", "Около 80", "Около 270", "Около 10⁸⁰"], "digest": "16d3c4df3000fa6505707883b52ea282e771050922d4c8c43cba08e9476f874b"}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Инструменты безопасности, где всё доказуемо.</p>
+      </div>
+            <div>
+        <div class="colhead">Исправить ошибку</div>
+        <a href="/guides/repair-corrupted-zip/">Повреждённый ZIP-файл</a>
+        <a href="/guides/zip-file-wont-open/">ZIP не открывается</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/tools/zip-checker/">Проверить ZIP в браузере</a>
+        <a href="/guides/">Все руководства</a>
+      </div>
+      <div>
+        <div class="colhead">Продукты</div>
+        <a href="/studio/engine/">Полный движок — бесплатно в браузере</a>
+        <a href="/engine/">Как работает движок</a>
+        <a href="/recovery.html">Проверяемое восстановление ZIP</a>
+        <a href="/mobile.html">VERAQIS Archiver для Android</a>
+        <a href="/studio/">VERAQIS Studio (в браузере)</a>
+        <a href="/download.html">Загрузки и статус релизов</a>
+        <a href="/pricing.html">Цены</a>
+      </div>
+      <div>
+        <div class="colhead">Доказательства</div>
+        <a href="/reference/evidence-model/">Модель доказательств</a>
+        <a href="/testing.html">Журнал тестов</a>
+        <a href="/research/">Исследования</a>
+        <a href="/formats/zip/">Справочник по формату ZIP</a>
+        <a href="/formats/">Все справочники форматов</a>
+        <a href="/play/">Игры о безопасности архивов</a>
+        <a href="/reference/">Справочник и глоссарий</a>
+        <a href="/reports.html">Отчёты и проверка</a>
+      </div>
+      <div>
+        <div class="colhead">Компания</div>
+        <a href="/about.html">О VERAQIS</a>
+        <a href="/contact.html">Контакты и поддержка</a>
+        <a href="/security.html">Безопасность</a>
+        <a href="/changelog.html">Журнал изменений</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · <span class="mono">v0.2.1 beta</span></p>
+  </div>
+</footer>
+</body>
+</html>

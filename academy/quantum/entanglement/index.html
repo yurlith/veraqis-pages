@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Two qubits and entanglement | VERAQIS Academy</title>
+<meta name="description" content="With two qubits a CNOT gate can tie them together: each result is random on its own, yet the two always agree." />
+<link rel="canonical" href="https://veraqis.tech/academy/quantum/entanglement/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/quantum/entanglement/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/quantum/entanglement/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/quantum/entanglement/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Two qubits and entanglement" />
+<meta property="og:description" content="With two qubits a CNOT gate can tie them together: each result is random on its own, yet the two always agree." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/quantum/entanglement/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Academy", "item": "https://veraqis.tech/academy/"}, {"@type": "ListItem", "position": 3, "name": "Quantum computing from the first qubit", "item": "https://veraqis.tech/academy/quantum/"}, {"@type": "ListItem", "position": 4, "name": "Two qubits and entanglement", "item": "https://veraqis.tech/academy/quantum/entanglement/"}]}, {"@type": "LearningResource", "name": "Two qubits and entanglement", "description": "With two qubits a CNOT gate can tie them together: each result is random on its own, yet the two always agree.", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Quantum computing from the first qubit", "url": "https://veraqis.tech/academy/quantum/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        VERAQIS
+      </a>
+      <span class="pill beta">beta</span>
+      <div class="links">
+        <a class="nav-play" href="/play/neon-rift/" title="Neon Rift — a free 3D game in your browser">▶ Play</a>
+        <a href="/recovery.html">Recovery</a>
+        <a href="/studio/engine/">Engine</a>
+        <a href="/mobile.html">Android</a>
+        <a href="/academy/" class="active">Academy</a>
+        <a href="/guides/">Guides</a>
+        <a href="/research/">Research</a>
+        <a href="/sqlite/">SQLite</a>
+        <a href="/archives/">Archives</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/download.html">Download</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/quantum/">Quantum computing from the first qubit</a> · lesson 3 / 5</p>
+<h1>Two qubits and entanglement</h1>
+<p class="lead">With two qubits a CNOT gate can tie them together: each result is random on its own, yet the two always agree.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene"><img src="/assets/academy/art/entanglement.svg" alt="Two glowing particles joined by a wavy line: one at the lab with Tess, one at the station with Mira, both showing the same result." width="800" height="340" /><figcaption class="ac-talk"><p class="ac-line"><img class="ac-who" src="/assets/academy/art/face-mira.svg" alt="" width="40" height="40" /><span><b title="radio operator at the Aurora station">Mira</b> If I measure my half and get 1, Tess gets 1 too? Even if she is a thousand kilometres away?</span></p><p class="ac-line"><img class="ac-who" src="/assets/academy/art/face-tess.svg" alt="" width="40" height="40" /><span><b title="senior engineer at the recovery lab">Tess</b> Every time. But you still cannot send me a message that way. Let us see why.</span></p></figcaption></figure>
+<div class="ac-story"><p class="who">Recovery lab, 23:15</p><p>The quantum link needs pairs of photons that “know” about each other. Before the station tries it with light, the lab tries it with two qubits.</p></div>
+<div class="ac-learn"><h2>Two qubits, four amplitudes</h2><p>Two qubits have four basic states, |00⟩, |01⟩, |10⟩ and |11⟩, and a general state needs an amplitude for each. Single-qubit gates act on one qubit; the interesting part is a gate on two.</p>
+<h2>CNOT</h2><p>The <strong>controlled NOT</strong> flips the second qubit (the target) only when the first (the control) is 1. On ordinary inputs it is just “copy the control into the target if the target was 0”. On a control in superposition, it does something no classical gate can.</p>
+<h2>A Bell pair</h2><p>Start with |00⟩, put the first qubit through H and then apply CNOT:</p>
+<p class="ac-formula">|00⟩ → (|00⟩ + |10⟩)/√2 → (|00⟩ + |11⟩)/√2</p>
+<p>This is a <strong>Bell state</strong>. Measure both qubits and you get 00 half the time and 11 half the time — never 01 or 10. Neither qubit has a value of its own any more; only the pair does. That is <strong>entanglement</strong>.</p>
+<h2>No faster-than-light messages</h2><p>Mira’s result is random, and so is Tess’s; they only see that they agree when they compare notes over an ordinary channel. Nothing she chooses changes what Tess sees on her own. Entanglement is a shared resource, not a telephone — and it is exactly what makes quantum keys and quantum computers work.</p></div>
+<h2>Try it</h2>
+<div id="ac-widget"><noscript>This part needs JavaScript.</noscript></div>
+<h2>Tasks</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Link check passed: <strong>entangled pairs ✓</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/quantum/quantum-gates/">← Quantum gates and the Bloch sphere</a><a class="btn primary" href="/academy/quantum/grover/">Interference and Grover’s search →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "quantum", "slug": "entanglement", "badge": "Entangler", "bonus": 50, "widget": {"name": "bell", "opts": {}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "input", "points": 10, "q": "How many amplitudes do 2 qubits have?", "who": "bit", "whoName": "Bit", "kind": "num", "digest": "60a0442309d277255e12df0fdc91ddbaa03804cbf6daedd4207a206d5357865b"}, {"id": "t2", "type": "choice", "points": 10, "q": "After H on the first qubit and CNOT, which results can you get when you measure both?", "who": "tess", "whoName": "Tess", "options": ["00 and 11", "01 and 10", "All four, equally often", "Only 00"], "digest": "83fa9da361465a35fca7c19f0287efd09c46f75923bc1d25157fa173fb2f3360"}, {"id": "t3", "type": "choice", "points": 10, "q": "In that Bell state I measure my qubit and get 1. What will Tess get?", "who": "mira", "whoName": "Mira", "options": ["0", "1", "0 or 1, 50/50", "Nothing until I call her"], "digest": "bcc70488ce7758e23d4e32d47efbea2d20ca98a210cb93e8f4f58ae5c1201d91"}, {"id": "t4", "type": "choice", "points": 10, "q": "Then can the station use entanglement to send the lab a message faster than light?", "who": "chief", "whoName": "Sørensen", "options": ["Yes, instantly, at any distance", "Yes, but only up to 1,000 km", "No — each result alone is random; the agreement only shows when they compare", "No, because the qubits are too cold"], "digest": "08737c9663b612c54f3a20ce92a1b67c2a38f156dd6dcaef645cd326e4df83ed"}, {"id": "t5", "type": "input", "points": 10, "q": "How many amplitudes does a 10-qubit register have?", "who": "bit", "whoName": "Bit", "kind": "num", "digest": "7dd4518887d4f38a21294960e8c26eaa43eb8200a8bd953e890b2c797dcd9313"}, {"id": "t6", "type": "choice", "points": 15, "q": "Roughly how many qubits before the number of amplitudes passes the number of atoms in the observable universe (about 10⁸⁰)?", "who": "tess", "whoName": "Tess", "explain": "2²⁶⁶ is already more than 10⁸⁰. A few hundred qubits hold more numbers than there are atoms to write them on.", "options": ["About 30", "About 80", "About 270", "About 10⁸⁰"], "digest": "16d3c4df3000fa6505707883b52ea282e771050922d4c8c43cba08e9476f874b"}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Proof-first safety tools.</p>
+      </div>
+      <div>
+        <div class="colhead">Fix an error</div>
+        <a href="/guides/repair-corrupted-zip/">Corrupted ZIP file</a>
+        <a href="/guides/zip-file-wont-open/">A ZIP that will not open</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/guides/compressed-zipped-folder-is-invalid/">“Compressed (zipped) Folder is invalid”</a>
+        <a href="/guides/7-zip-errors/">7-Zip error messages</a>
+        <a href="/guides/tar-gz-errors/">tar / gzip: unexpected end of file</a>
+        <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
+        <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Repair a file</div>
+        <a href="/engine/structural-repair/">ZIP, TAR, GZIP, ISO repair</a>
+        <a href="/engine/repair-pdf/">Repair a PDF</a>
+        <a href="/engine/recover-office-documents/">Recover DOCX, XLSX, PPTX</a>
+        <a href="/engine/recover-sqlite-database/">Recover a SQLite database</a>
+        <a href="/engine/7z-recovery/">Recover a 7z archive</a>
+        <a href="/engine/open-rar-online/">Open a RAR file online</a>
+        <a href="/engine/check-file-integrity/">Check if a file is corrupted</a>
+        <a href="/tools/">All browser tools</a>
+      </div>
+      <div>
+        <div class="colhead">Products</div>
+        <a href="/studio/engine/">Full engine — free in your browser</a>
+        <a href="/engine/">How the engine works</a>
+        <a href="/recovery.html">Verified ZIP recovery</a>
+        <a href="/mobile.html">VERAQIS Archiver for Android</a>
+        <a href="/studio/">VERAQIS Studio (in-browser)</a>
+        <a href="/download.html">Downloads &amp; release status</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <div class="colhead">Evidence</div>
+        <a href="/reference/evidence-model/">Evidence model</a>
+        <a href="/testing.html">Test record</a>
+        <a href="/research/">Research</a>
+        <a href="/formats/zip/">ZIP format reference</a>
+        <a href="/formats/">All format references</a>
+        <a href="/play/">Archive safety games</a>
+        <a href="/reference/">Reference &amp; glossary</a>
+        <a href="/reports.html">Reports &amp; verification</a>
+      </div>
+      <div>
+        <div class="colhead">Company</div>
+        <a href="/about.html">About VERAQIS</a>
+        <a href="/contact.html">Contact / Support</a>
+        <a href="/security.html">Security</a>
+        <a href="/changelog.html">Changelog</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · offline-first, no telemetry · <span class="mono">v0.2.1 beta</span> ·
+      this site is statically hosted and does not upload files or send telemetry.
+      <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>

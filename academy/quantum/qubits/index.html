@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Qubits: more than 0 and 1 | VERAQIS Academy</title>
+<meta name="description" content="A qubit holds two amplitudes, not one value. Measuring it gives 0 or 1 with chances set by those amplitudes — and then the qubit stays that way." />
+<link rel="canonical" href="https://veraqis.tech/academy/quantum/qubits/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/quantum/qubits/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/quantum/qubits/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/quantum/qubits/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Qubits: more than 0 and 1" />
+<meta property="og:description" content="A qubit holds two amplitudes, not one value. Measuring it gives 0 or 1 with chances set by those amplitudes — and then the qubit stays that way." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/quantum/qubits/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Academy", "item": "https://veraqis.tech/academy/"}, {"@type": "ListItem", "position": 3, "name": "Quantum computing from the first qubit", "item": "https://veraqis.tech/academy/quantum/"}, {"@type": "ListItem", "position": 4, "name": "Qubits: more than 0 and 1", "item": "https://veraqis.tech/academy/quantum/qubits/"}]}, {"@type": "LearningResource", "name": "Qubits: more than 0 and 1", "description": "A qubit holds two amplitudes, not one value. Measuring it gives 0 or 1 with chances set by those amplitudes — and then the qubit stays that way.", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Quantum computing from the first qubit", "url": "https://veraqis.tech/academy/quantum/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        VERAQIS
+      </a>
+      <span class="pill beta">beta</span>
+      <div class="links">
+        <a class="nav-play" href="/play/neon-rift/" title="Neon Rift — a free 3D game in your browser">▶ Play</a>
+        <a href="/recovery.html">Recovery</a>
+        <a href="/studio/engine/">Engine</a>
+        <a href="/mobile.html">Android</a>
+        <a href="/academy/" class="active">Academy</a>
+        <a href="/guides/">Guides</a>
+        <a href="/research/">Research</a>
+        <a href="/sqlite/">SQLite</a>
+        <a href="/archives/">Archives</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/download.html">Download</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/quantum/">Quantum computing from the first qubit</a> · lesson 1 / 5</p>
+<h1>Qubits: more than 0 and 1</h1>
+<p class="lead">A qubit holds two amplitudes, not one value. Measuring it gives 0 or 1 with chances set by those amplitudes — and then the qubit stays that way.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene"><img src="/assets/academy/art/qubits.svg" alt="Tess holds a glowing arrow inside a sphere; above it a measurement meter flickers between 0 and 1." width="800" height="340" /><figcaption class="ac-talk"><p class="ac-line"><img class="ac-who" src="/assets/academy/art/face-tess.svg" alt="" width="40" height="40" /><span><b title="senior engineer at the recovery lab">Tess</b> A bit is a light switch. A qubit is an arrow that can point anywhere on a ball — until you look.</span></p><p class="ac-line"><img class="ac-who" src="/assets/academy/art/face-bit.svg" alt="" width="40" height="40" /><span><b title="the lab’s helper drone">Bit</b> And when you look?</span></p><p class="ac-line"><img class="ac-who" src="/assets/academy/art/face-tess.svg" alt="" width="40" height="40" /><span><b title="senior engineer at the recovery lab">Tess</b> It snaps to the top or the bottom. 0 or 1. Let us see how often each.</span></p></figcaption></figure>
+<div class="ac-story"><p class="who">Recovery lab, 21:10</p><p>The processor is cooling down. Tess wants the engineer to understand one qubit before touching five.</p></div>
+<div class="ac-learn"><h2>Two amplitudes</h2><p>A classical bit is 0 or 1. A <strong>qubit</strong> is described by two numbers, its <strong>amplitudes</strong>: one for 0 and one for 1. We write the state as</p>
+<p class="ac-formula">|ψ⟩ = α|0⟩ + β|1⟩, &nbsp; with &nbsp; |α|² + |β|² = 1</p>
+<p>The squares are probabilities: measuring gives 0 with probability |α|² and 1 with probability |β|². A qubit with α = β = 1/√2 gives 0 half the time and 1 half the time.</p>
+<h2>Measurement changes the qubit</h2><p>After you measure, the qubit <em>is</em> the answer you got: measure again and you get the same result every time. The amplitudes before the measurement are gone. That is why you need many fresh copies of a state to estimate its probabilities.</p>
+<h2>So is it just a hidden coin?</h2><p>No. Amplitudes can be negative — in general they are complex numbers — and when they combine they can cancel each other out. A coin cannot do that. This <strong>interference</strong> is what quantum algorithms are made of, and lesson 4 shows it at work.</p>
+<h2>More qubits, many more numbers</h2><p>n qubits need 2ⁿ amplitudes: 3 qubits need 8, 10 need 1,024, 50 need about a million billion. That is why simulating quantum computers on ordinary ones gets hard so quickly.</p></div>
+<h2>Try it</h2>
+<div id="ac-widget"><noscript>This part needs JavaScript.</noscript></div>
+<h2>Tasks</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Link check passed: <strong>single qubits ✓</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/quantum/">← Quantum computing from the first qubit</a><a class="btn primary" href="/academy/quantum/quantum-gates/">Quantum gates and the Bloch sphere →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "quantum", "slug": "qubits", "badge": "Qubit tamer", "bonus": 50, "widget": {"name": "qubit", "opts": {}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "input", "points": 10, "q": "A qubit is in the state 0.6|0⟩ + 0.8|1⟩. What is the probability of measuring 1? (a decimal)", "who": "bit", "whoName": "Bit", "hint": "Square the amplitude of |1⟩.", "kind": "num", "digest": "c619b61b8a16baa32d684ee1d2fd189779f896eed585da22d087f618825cb4a4"}, {"id": "t2", "type": "input", "points": 10, "q": "α = 0.8 and β is a positive real number. What must β be?", "who": "tess", "whoName": "Tess", "hint": "0.8² + β² = 1.", "kind": "num", "digest": "8080ee7f79d4304a57be08115cafa3a6ab1d955863aa05ab1a916328f6bf8bc9"}, {"id": "t3", "type": "input", "points": 10, "q": "α = β = 1/√2. If I prepare 1,000 fresh copies and measure each, about how many give 0?", "who": "mira", "whoName": "Mira", "kind": "num", "digest": "ed13e16e51dc410fdda025dad3826dea099b7bcfd0a4b5356d5e4c67f83abe8a"}, {"id": "t4", "type": "choice", "points": 10, "q": "I measured a qubit and got 1. I measure the same qubit again right away. What do I get?", "who": "chief", "whoName": "Sørensen", "explain": "The measurement left it in |1⟩.", "options": ["1 again, every time", "0 or 1 at random, as before", "Always 0", "Nothing — measuring destroys it"], "digest": "95d0207580180c60ed9700ef8798773b5b65f7790d0ab3bdc7d7b02e6618af29"}, {"id": "t5", "type": "input", "points": 10, "q": "How many amplitudes does it take to describe 3 qubits?", "who": "bit", "whoName": "Bit", "kind": "num", "digest": "88197339b2cd6644fb8b23708c73b81558c76d6f2576daa79ccf0d829cd85e00"}, {"id": "t6", "type": "choice", "points": 15, "q": "What can a qubit do that a coin hidden under a cup cannot?", "who": "tess", "whoName": "Tess", "explain": "Reading out a qubit still gives one bit. The power is in how amplitudes combine before you look.", "options": ["Store an endless amount of information you can read out", "Give a result without being measured", "Have amplitudes that cancel each other out — interference", "Nothing — it is a coin we cannot see"], "digest": "16d3c4df3000fa6505707883b52ea282e771050922d4c8c43cba08e9476f874b"}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Proof-first safety tools.</p>
+      </div>
+      <div>
+        <div class="colhead">Fix an error</div>
+        <a href="/guides/repair-corrupted-zip/">Corrupted ZIP file</a>
+        <a href="/guides/zip-file-wont-open/">A ZIP that will not open</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/guides/compressed-zipped-folder-is-invalid/">“Compressed (zipped) Folder is invalid”</a>
+        <a href="/guides/7-zip-errors/">7-Zip error messages</a>
+        <a href="/guides/tar-gz-errors/">tar / gzip: unexpected end of file</a>
+        <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
+        <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Repair a file</div>
+        <a href="/engine/structural-repair/">ZIP, TAR, GZIP, ISO repair</a>
+        <a href="/engine/repair-pdf/">Repair a PDF</a>
+        <a href="/engine/recover-office-documents/">Recover DOCX, XLSX, PPTX</a>
+        <a href="/engine/recover-sqlite-database/">Recover a SQLite database</a>
+        <a href="/engine/7z-recovery/">Recover a 7z archive</a>
+        <a href="/engine/open-rar-online/">Open a RAR file online</a>
+        <a href="/engine/check-file-integrity/">Check if a file is corrupted</a>
+        <a href="/tools/">All browser tools</a>
+      </div>
+      <div>
+        <div class="colhead">Products</div>
+        <a href="/studio/engine/">Full engine — free in your browser</a>
+        <a href="/engine/">How the engine works</a>
+        <a href="/recovery.html">Verified ZIP recovery</a>
+        <a href="/mobile.html">VERAQIS Archiver for Android</a>
+        <a href="/studio/">VERAQIS Studio (in-browser)</a>
+        <a href="/download.html">Downloads &amp; release status</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <div class="colhead">Evidence</div>
+        <a href="/reference/evidence-model/">Evidence model</a>
+        <a href="/testing.html">Test record</a>
+        <a href="/research/">Research</a>
+        <a href="/formats/zip/">ZIP format reference</a>
+        <a href="/formats/">All format references</a>
+        <a href="/play/">Archive safety games</a>
+        <a href="/reference/">Reference &amp; glossary</a>
+        <a href="/reports.html">Reports &amp; verification</a>
+      </div>
+      <div>
+        <div class="colhead">Company</div>
+        <a href="/about.html">About VERAQIS</a>
+        <a href="/contact.html">Contact / Support</a>
+        <a href="/security.html">Security</a>
+        <a href="/changelog.html">Changelog</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · offline-first, no telemetry · <span class="mono">v0.2.1 beta</span> ·
+      this site is statically hosted and does not upload files or send telemetry.
+      <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>

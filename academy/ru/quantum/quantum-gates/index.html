@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Квантовые вентили и сфера Блоха | VERAQIS Academy</title>
+<meta name="description" content="Вентили поворачивают стрелку кубита по шару. X переворачивает её, H кладёт на экватор, Z поворачивает вокруг вертикальной оси, а два H подряд отменяют друг друга." />
+<link rel="canonical" href="https://veraqis.tech/academy/ru/quantum/quantum-gates/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/quantum/quantum-gates/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/quantum/quantum-gates/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/quantum/quantum-gates/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Квантовые вентили и сфера Блоха" />
+<meta property="og:description" content="Вентили поворачивают стрелку кубита по шару. X переворачивает её, H кладёт на экватор, Z поворачивает вокруг вертикальной оси, а два H подряд отменяют друг друга." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/ru/quantum/quantum-gates/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Академия", "item": "https://veraqis.tech/academy/ru/"}, {"@type": "ListItem", "position": 3, "name": "Квантовые компьютеры: от первого кубита", "item": "https://veraqis.tech/academy/ru/quantum/"}, {"@type": "ListItem", "position": 4, "name": "Квантовые вентили и сфера Блоха", "item": "https://veraqis.tech/academy/ru/quantum/quantum-gates/"}]}, {"@type": "LearningResource", "name": "Квантовые вентили и сфера Блоха", "description": "Вентили поворачивают стрелку кубита по шару. X переворачивает её, H кладёт на экватор, Z поворачивает вокруг вертикальной оси, а два H подряд отменяют друг друга.", "inLanguage": "ru", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Квантовые компьютеры: от первого кубита", "url": "https://veraqis.tech/academy/ru/quantum/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Перейти к содержимому</a>
+<header>
+  <div class="wrap">
+    <nav aria-label="Основное меню">
+      <a class="brand" href="/">
+        <svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        VERAQIS
+      </a>
+      <span class="pill beta">beta</span>
+      <div class="links">
+        <a class="nav-play" href="/play/neon-rift/ru/" title="Neon Rift — бесплатная 3D-игра в браузере" hreflang="ru">▶ Играть</a>
+        <a href="/recovery.html">Восстановление</a>
+        <a href="/studio/engine/">Движок</a>
+        <a href="/mobile.html">Android</a>
+        <a href="/academy/ru/" class="active">Академия</a>
+        <a href="/guides/">Руководства</a>
+        <a href="/research/">Исследования</a>
+        <a href="/sqlite/">SQLite</a>
+        <a href="/archives/">Архивы</a>
+        <a href="/docs.html">Документация</a>
+        <a href="/download.html">Скачать</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/ru/quantum/">Квантовые компьютеры: от первого кубита</a> · урок 2 / 5</p>
+<h1>Квантовые вентили и сфера Блоха</h1>
+<p class="lead">Вентили поворачивают стрелку кубита по шару. X переворачивает её, H кладёт на экватор, Z поворачивает вокруг вертикальной оси, а два H подряд отменяют друг друга.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene"><img src="/assets/academy/art/quantum-gates.svg" alt="Бит крутит ручку на панели вентилей X, H и Z, а стрелка на большой сфере поворачивается к экватору." width="800" height="340" /><figcaption class="ac-talk"><p class="ac-line"><img class="ac-who" src="/assets/academy/art/face-bit.svg" alt="" width="40" height="40" /><span><b title="дрон-помощник лаборатории">Бит</b> X, H, Z, S, T… Какая из них кладёт стрелку на бок?</span></p><p class="ac-line"><img class="ac-who" src="/assets/academy/art/face-tess.svg" alt="" width="40" height="40" /><span><b title="старший инженер лаборатории восстановления">Тесс</b> H. А теперь нажми дважды, Бит. Смотри, что будет.</span></p></figcaption></figure>
+<div class="ac-story"><p class="who">Лаборатория восстановления, 22:00</p><p>Процессор сообщает «готов». Его первые команды — не программы, а вентили: небольшие повороты кубита. Бит хочет попробовать каждую кнопку.</p></div>
+<div class="ac-learn"><h2>Сфера Блоха</h2><p>Любое состояние одного кубита можно нарисовать стрелкой от центра шара к его поверхности. |0⟩ смотрит вверх, |1⟩ — вниз. Две равные смеси лежат на экваторе: |+⟩ = (|0⟩ + |1⟩)/√2 спереди, |−⟩ = (|0⟩ − |1⟩)/√2 сзади. Высота стрелки задаёт шансы 0 и 1, а направление вдоль экватора — это <strong>фаза</strong>, которую одно измерение не видит.</p>
+<h2>Вентили — это повороты</h2><ul><li><strong>X</strong> — квантовое НЕ: превращает |0⟩ в |1⟩ и обратно.</li><li><strong>H</strong> (Адамар) — превращает |0⟩ в |+⟩, а |1⟩ в |−⟩. С него начинается большинство алгоритмов.</li><li><strong>Z</strong> — меняет знак амплитуды при |1⟩: |+⟩ становится |−⟩. Шансы остаются 50/50, меняется только фаза.</li><li><strong>S</strong> и <strong>T</strong> — повороты поменьше вокруг вертикальной оси: на четверть и на восьмую часть оборота.</li></ul>
+<h2>Любой вентиль можно отменить</h2><p>Вентили обратимы: H, а за ним снова H, возвращают то, что было, — как и X после X. Улица с односторонним движением — только измерение.</p>
+<p class="ac-formula">H · H = I &nbsp;·&nbsp; Z|+⟩ = |−⟩ &nbsp;·&nbsp; H|−⟩ = |1⟩</p></div>
+<h2>Попробуй сам</h2>
+<div id="ac-widget"><noscript>Для этой части нужен JavaScript.</noscript></div>
+<h2>Задания</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Проверка линии пройдена: <strong>вентили откалиброваны ✓</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/ru/quantum/qubits/">← Кубиты: больше, чем 0 и 1</a><a class="btn primary" href="/academy/ru/quantum/entanglement/">Два кубита и запутанность →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "quantum", "slug": "quantum-gates", "badge": "Мастер вентилей", "bonus": 50, "widget": {"name": "gates", "opts": {}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 10, "q": "Что делает вентиль X с |0⟩?", "who": "bit", "whoName": "Бит", "options": ["Ничего", "Превращает его в |1⟩", "Превращает его в |+⟩", "Измеряет его"], "digest": "4db5deff3c7938d500eb131ea4e3e8ee09e5a6b60881d343c94faa5e1ae967c7"}, {"id": "t2", "type": "choice", "points": 10, "q": "Два вентиля H подряд, применённые к |0⟩, дают…", "who": "tess", "whoName": "Тесс", "options": ["|0⟩ — второй H отменяет первый", "|1⟩", "|+⟩, только сильнее", "Случайный результат"], "digest": "83fa9da361465a35fca7c19f0287efd09c46f75923bc1d25157fa173fb2f3360"}, {"id": "t3", "type": "input", "points": 10, "q": "Какой один вентиль превращает |+⟩ в |−⟩? (одна буква)", "who": "bit", "whoName": "Бит", "kind": "text", "digest": "79e1c44f47b93e7bd766b71c72046752c2b968e56ed17c8512eefd2545b93820"}, {"id": "t4", "type": "input", "points": 10, "q": "H|1⟩ = (|0⟩ − |1⟩)/√2. Какова вероятность получить 1?", "who": "mira", "whoName": "Мира", "explain": "Минус не меняет шансов: (−1/√2)² = 1/2.", "kind": "num", "digest": "0bdc99d2194816b98df15e616438cc005b26013aaf15e935f5bcb7a7de07ab43"}, {"id": "t5", "type": "choice", "points": 10, "q": "Где на сфере Блоха находится |+⟩?", "who": "tess", "whoName": "Тесс", "options": ["На северном полюсе", "На южном полюсе", "В центре", "На экваторе"], "digest": "319e93fb094856406c7bc8f3d265a2aafa7cf6467f80ca1fcf510e993ba5f50d"}, {"id": "t6", "type": "choice", "points": 15, "q": "|+⟩ и |−⟩ оба дают 0 или 1 в половине случаев. Как лаборатории их различить?", "who": "chief", "whoName": "Сёренсен", "explain": "Фазу не видно в одном измерении, но вентиль может превратить её в то, что измерить можно.", "options": ["Никак — это одно и то же состояние", "Сначала применить H: |+⟩ станет |0⟩, а |−⟩ станет |1⟩", "Измерить их очень аккуратно", "Засечь, сколько длится измерение"], "digest": "86e6640c03c4cd2119681190e89060cf4ea7943c51ce38deee5f7f00e193bfbc"}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Инструменты безопасности, где всё доказуемо.</p>
+      </div>
+            <div>
+        <div class="colhead">Исправить ошибку</div>
+        <a href="/guides/repair-corrupted-zip/">Повреждённый ZIP-файл</a>
+        <a href="/guides/zip-file-wont-open/">ZIP не открывается</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/tools/zip-checker/">Проверить ZIP в браузере</a>
+        <a href="/guides/">Все руководства</a>
+      </div>
+      <div>
+        <div class="colhead">Продукты</div>
+        <a href="/studio/engine/">Полный движок — бесплатно в браузере</a>
+        <a href="/engine/">Как работает движок</a>
+        <a href="/recovery.html">Проверяемое восстановление ZIP</a>
+        <a href="/mobile.html">VERAQIS Archiver для Android</a>
+        <a href="/studio/">VERAQIS Studio (в браузере)</a>
+        <a href="/download.html">Загрузки и статус релизов</a>
+        <a href="/pricing.html">Цены</a>
+      </div>
+      <div>
+        <div class="colhead">Доказательства</div>
+        <a href="/reference/evidence-model/">Модель доказательств</a>
+        <a href="/testing.html">Журнал тестов</a>
+        <a href="/research/">Исследования</a>
+        <a href="/formats/zip/">Справочник по формату ZIP</a>
+        <a href="/formats/">Все справочники форматов</a>
+        <a href="/play/">Игры о безопасности архивов</a>
+        <a href="/reference/">Справочник и глоссарий</a>
+        <a href="/reports.html">Отчёты и проверка</a>
+      </div>
+      <div>
+        <div class="colhead">Компания</div>
+        <a href="/about.html">О VERAQIS</a>
+        <a href="/contact.html">Контакты и поддержка</a>
+        <a href="/security.html">Безопасность</a>
+        <a href="/changelog.html">Журнал изменений</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · <span class="mono">v0.2.1 beta</span></p>
+  </div>
+</footer>
+</body>
+</html>
