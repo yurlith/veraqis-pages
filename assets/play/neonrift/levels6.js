@@ -784,14 +784,149 @@ function glassDesert() {
   };
 }
 
+// ---------- 30 · THE MIRROR GARDEN ----------
+// The Astronomer's heliostat field. A sunbeam runs the whole length of a narrow causeway (it burns Vera and Pix all
+// the way along): Brick pushes the crate into it at the mouth, and everyone crosses in its shadow. The first lock
+// needs that same beam — so Brick walks back through it and pushes the crate clear, and a lever turns the garden's
+// first mirror onto lock A (the gate). In the inner garden a second sun feeds a chain: a lever turns one mirror onto
+// the last, and the last turns only for a zap at the node on its tall plinth — Vera's job — onto lock B (the portal).
+function mirrorGarden() {
+  const Y = 0.8;                                                            // the beams' height: knee-high, jump them
+  const blocks = [
+    span(-8, -4, 8, 11, -6, 0, ST),                                         // the terrace at the end of the dune road
+    span(-8.6, -4.6, 8.6, -4, -6, 3, ST),
+    span(-0.8, 11, 0.8, 34, -6, 0, ST),                                     // the narrow causeway (1.6 m) over the dunes
+    // the outer garden
+    span(-12, 34, 12, 60, -6, 0, ST),
+    span(10.2, 39.2, 10.8, 40.8, 0, 2.4, ST),                               // the stele that ends lock A's beam
+    post(9.5, 40, 0.4, 0, 0.2, IR),                                         // lock A's stand
+    post(-8, 48, 1.2, 0, 1.1, ST), post(7, 52, 1, 0, 1.2, ST),              // low broken columns (nothing to climb the walls from)
+    // the gate walls: 6 m high and 3 m past the floor's edges, so nobody climbs over or jumps round their ends
+    span(-15, 60, -1.6, 60.6, -6, 6, ST), span(1.6, 60, 15, 60.6, -6, 6, ST), span(-1.6, 60, 1.6, 60.6, 3.5, 6, ST),
+    // the inner garden
+    span(-12, 60.6, 12, 84, -6, 0, ST),
+    span(10.2, 65.2, 10.8, 66.8, 0, 2.4, ST), post(9.5, 66, 0.4, 0, 0.2, IR),  // lock B's stele and stand
+    post(-6, 63, 1.4, 0, 3.6, SUN),                                         // the tall plinth of the last mirror's node
+    post(-9, 78, 1, 0, 1.6, ST),                                            // a low pedestal (a shard on top)
+    span(-15, 84, -1.6, 84.6, -6, 6, ST), span(1.6, 84, 15, 84.6, -6, 6, ST), span(-1.6, 84, 1.6, 84.6, 3.5, 6, ST),
+    // the hall of the portal
+    span(-5, 84.6, 5, 96, -6, 0, ST),
+    span(-5.6, 84.6, -5, 96.6, 0, 4.5, ST), span(5, 84.6, 5.6, 96.6, 0, 4.5, ST), span(-5, 96, 5, 96.6, 0, 4.5, ST),
+  ];
+  return {
+    name: L('The Mirror Garden', 'Сад зеркал'),
+    blurb: L('Bend the sun twice', 'Дважды поверни солнце'),
+    title: L('The Mirror Garden', 'Сад зеркал'),
+    say: L('His garden. Every mirror here answers to the sun.', 'Его сад. Каждое зеркало здесь служит солнцу.'),
+    intro: L('Past the temple lies the Astronomer’s garden: a field of mirrors that catch the white sun and pass it from one to the next. Two sun locks guard the way to the observatory, and the beams that feed them burn anything that is not made of stone.',
+      'За храмом начинается сад Астронома: поле зеркал, которые ловят белое солнце и передают его друг другу. Дорогу к обсерватории стерегут два солнечных замка, а лучи, что их питают, обжигают всё, что не сделано из камня.'),
+    brief: [
+      [L('BEAMS', 'ЛУЧИ'), L('A sunbeam burns Vera and Pix; Brick walks through it. A crate in its way blocks it — and a beam can be jumped.', 'Луч обжигает Веру и Пикс, а Брик проходит сквозь него. Ящик на пути луча перекрывает его, а через луч можно перепрыгнуть.'), true],
+      [L('NEW · MIRROR CHAINS', 'НОВОЕ · ЦЕПОЧКИ ЗЕРКАЛ'), L('Levers turn mirrors by 90°. The last mirror has no lever — zap the node on its plinth.', 'Рычаги поворачивают зеркала на 90°. У последнего зеркала рычага нет — ударь током по узлу на его постаменте.'), true],
+      [L('MISSION', 'МИССИЯ'), L('Hard: clear it in under 3:00.', 'Сложно: пройти быстрее чем за 3:00.'), true],
+    ],
+    mission: { kind: 'time', sec: 180, text: L('clear it in under 3:00', 'пройти быстрее чем за 3:00') },
+    lesson: L('a beam is only dangerous until something stands in its way.', 'луч опасен, только пока у него на пути ничего нет.'),
+    story: {
+      intro: [
+        ['astronomer', L('Welcome to my garden. Every mirror here answers to the sun — and to me.', 'Добро пожаловать в мой сад. Каждое зеркало здесь служит солнцу — и мне.')],
+        ['vera', L('Then we will borrow the sun for a while.', 'Значит, мы ненадолго одолжим солнце.')],
+        ['pix', L('Can we please not get burnt this time?', 'А можно в этот раз без ожогов?')],
+      ],
+      at: [
+        { p: [3, 0, 7], r: 3, lines: [['brick', L('Sun is hot. Box is not. Box goes in front of sun.', 'Солнце горячее. Ящик — нет. Ящик ставим перед солнцем.')]] },
+        { p: [-2, 0, 37], r: 3.5, lines: [['echo', L('The lock wants the same beam we just blocked.', 'Замку нужен тот самый луч, который мы перекрыли.')]] },
+      ],
+      on: {
+        lockA: [['echo', L('Lock A is lit — the garden gate opens.', 'Замок А горит — ворота сада открываются.')]],
+        lockB: [['astronomer', L('Clever little robot. The observatory is waiting — and so am I.', 'Умный маленький робот. Обсерватория ждёт — и я тоже.')]],
+      },
+      outro: [
+        ['vera', L('The domes are right ahead.', 'Купола уже совсем рядом.')],
+        ['echo', L('The shard is burning hot. He is close.', 'Осколок раскалён. Он близко.')],
+      ],
+    },
+    def: {
+      theme: 'dunes', wind: 0.5,
+      heroes: ['vera', 'pix', 'brick'],
+      start: { p: [0, 0, 0], yaw: 0 },
+      annex: { p: [8, 0, 3], side: '+x' },                                 // the beam puzzle off the terrace
+      killY: -12,
+      par: 150,
+      blocks,
+      mirrors: {
+        y: Y,
+        sun: [{ p: [0, Y, 6.5], dir: [0, 1] }, { p: [-11, Y, 74], dir: [1, 0] }],
+        list: [
+          { id: 'm1', p: [0, 0, 40], start: -1 },                           // the causeway beam → west (dark) / east → lock A
+          { id: 'm2', p: [0, 0, 74] },                                      // the second sun → north wall / south → m3
+          { id: 'm3', p: [0, 0, 66] },                                      // → west (dark) / east → lock B — zap only
+        ],
+        targets: [{ id: 'lockA', p: [9.5, Y, 40], face: Math.PI / 2 }, { id: 'lockB', p: [9.5, Y, 66], face: Math.PI / 2 }],
+      },
+      items: [
+        shard(-6, SH, 2),                         // the terrace corner
+        shard(6, SH, 9.6),                        // by the crate
+        shard(0, SH + 0.2, 22),                   // halfway along the causeway, in the crate's shadow
+        shard(-10.5, SH, 35.5),                   // the outer garden's corner
+        shard(10.5, SH, 57),
+        shard(-9, 1.6 + SH, 78),                  // on the low pedestal
+        shard(6, SH, 71),                         // the inner garden
+        shard(-10.5, SH, 82.5),
+        shard(3, SH, 93),                         // the hall of the portal
+        shard(-3, SH, 93),
+        checkpoint(-4, 0, 36, 'plaza'),
+        checkpoint(-4, 0, 62.5, 'inner'),
+        { type: 'crate', p: [3.2, 0.7, 8.3], tag: 'block' },
+        { type: 'switch', id: 'm1', p: [3.4, 0, 43] },        // off the straight line from the causeway
+        { type: 'switch', id: 'm2', p: [3.4, 0, 77] },
+        { type: 'node', id: 'm3', p: [-6, 3.6, 63] },
+        { type: 'door', p: [0, 1.75, 60.3], s: [3.2, 3.5, 0.6], when: 'lockA', tag: 'gateA' },
+        { type: 'door', p: [0, 1.75, 84.3], s: [3.2, 3.5, 0.6], when: 'lockB', tag: 'gateB' },
+        { type: 'portal', p: [0, 0, 91] },
+        sign(5, 0, 1, L('THE MIRROR GARDEN', 'САД ЗЕРКАЛ')),
+        sign(-4, 0, 61.5, L('THE LAST MIRROR · answers to lightning', 'ПОСЛЕДНЕЕ ЗЕРКАЛО · слушается молнии')),
+      ],
+      enemies: [
+        { type: 'sentry', model: 'kite', p: [0, 4.2, 50], path: [[-8, 4.2, 50], [8, 4.2, 50]], speed: 1.2, range: 9, fov: 60 },
+        { type: 'crawler', model: 'scarab', p: [5, 0, 80], range: 5 },
+      ],
+      tips: [
+        tip(3, 0, 6.6, 3, L('The sunbeam runs the whole length of the narrow causeway and burns Vera and Pix. Brick: push the crate into the beam to block it, then cross.', 'Луч идёт вдоль всей узкой дамбы и обжигает Веру и Пикс. Брик: столкни ящик в луч, чтобы его перекрыть, — и переходите.')),
+        tip(-2, 0, 37.5, 3, L('Lock A needs that same beam. When everyone is across, Brick walks back, pushes the crate clear and returns through the beam. Then pull the mirror’s lever.', 'Замку А нужен тот же луч. Когда все перейдут, Брик возвращается, отодвигает ящик и идёт обратно сквозь луч. Потом потяни рычаг зеркала.')),
+        tip(-3, 0, 64.5, 3, L('A lever turns the garden mirror onto the last one. The last mirror turns only when Vera zaps the node on its tall plinth.', 'Рычаг поворачивает зеркало сада на последнее. Последнее зеркало поворачивается, только когда Вера ударит током по узлу на высоком постаменте.')),
+      ],
+    },
+    solve: [
+      ['deny', 'pix', [-6, 3.6, 63]], ['deny', 'vera', [-6, 3.6, 63]],    // nobody climbs the plinth: the node is for a zap
+      ['deny', 'pix', 'inner'], ['deny', 'vera', 'inner'],                  // …or gets past gate A before lock A is lit
+      ['push', 'block', [0, 8.3]],
+      ['go', 'vera', 'plaza'], ['go', 'pix', 'plaza'], ['go', 'brick', 'plaza'],
+      ['push', 'block', [3.2, 8.3]],
+      ['go', 'brick', 'plaza'],
+      ['hit', 'vera', 'm1'],
+      ['set', 'lockA'],
+      ['go', 'all', 'inner'],
+      ['deny', 'pix', 'portal'], ['deny', 'vera', 'portal'],                // …or past gate B before lock B
+      ['hit', 'vera', 'm2'],
+      ['zap', 'm3'],
+      ['set', 'lockB'],
+      ['go', 'all', 'portal'],
+    ],
+  };
+}
+
 // Chapter 6, all released: level 25 on 17 December 2026, levels 26–28 on 18 December 2026. Each one passes validate.mjs
 // and a scripted run in the browser (_dev/ch6/solve_test.py) that plays every mechanic for real and ends in the portal.
-// Chapter 7 opens with level 29, released on 18 December 2026 after the same two checks. Its next levels (30–32) join
-// behind a ?ch7 gate while they are tested.
+// Chapter 7: level 29 released on 18 December 2026, level 30 on 19 December 2026, each after the same two checks
+// (validate.mjs with its deny steps, and the scripted browser run). Levels 31–32 join behind a ?ch7 gate while tested.
+const CH7_PREVIEW = typeof location !== 'undefined' && /[?&]ch7(?:[=&]|$)/.test(location.search || '');
 export const LEVELS67 = [
   drownedLine(),
   ghostTrains(),
   floodgates(),
   lastTrain(),
   glassDesert(),
+  mirrorGarden(),
+  ...(CH7_PREVIEW ? [] : []),   // levels 31–32 go here while they are tested
 ];
