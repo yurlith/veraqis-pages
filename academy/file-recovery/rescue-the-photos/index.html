@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Final mission: the last photo | VERAQIS Academy</title>
+<meta name="description" content="The best photo of the season was deleted, the card was formatted, and the photo was in pieces. Find its clusters by their bytes and by eye, and put it back together." />
+<link rel="canonical" href="https://veraqis.tech/academy/file-recovery/rescue-the-photos/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/file-recovery/rescue-the-photos/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/file-recovery/rescue-the-photos/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/file-recovery/rescue-the-photos/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Final mission: the last photo" />
+<meta property="og:description" content="The best photo of the season was deleted, the card was formatted, and the photo was in pieces. Find its clusters by their bytes and by eye, and put it back together." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/file-recovery/rescue-the-photos/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Academy", "item": "https://veraqis.tech/academy/"}, {"@type": "ListItem", "position": 3, "name": "Deleted, not gone: how file recovery works", "item": "https://veraqis.tech/academy/file-recovery/"}, {"@type": "ListItem", "position": 4, "name": "Final mission: the last photo", "item": "https://veraqis.tech/academy/file-recovery/rescue-the-photos/"}]}, {"@type": "LearningResource", "name": "Final mission: the last photo", "description": "The best photo of the season was deleted, the card was formatted, and the photo was in pieces. Find its clusters by their bytes and by eye, and put it back together.", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Deleted, not gone: how file recovery works", "url": "https://veraqis.tech/academy/file-recovery/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        VERAQIS
+      </a>
+      <span class="pill beta">beta</span>
+      <div class="links">
+        <a href="/recovery.html">Recovery</a>
+        <a href="/studio/engine/">Engine</a>
+        <a href="/mobile.html">Android</a>
+        <a href="/play/">Play</a>
+        <a href="/academy/" class="active">Academy</a>
+        <a href="/guides/">Guides</a>
+        <a href="/research/">Research</a>
+        <a href="/sqlite/">SQLite</a>
+        <a href="/archives/">Archives</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/download.html">Download</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/file-recovery/">Deleted, not gone: how file recovery works</a> · final mission</p>
+<h1>Final mission: the last photo</h1>
+<p class="lead">The best photo of the season was deleted, the card was formatted, and the photo was in pieces. Find its clusters by their bytes and by eye, and put it back together.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene"><img src="/assets/academy/art/rescue-the-photos.svg" alt="Strips of a photo slide into place on the big screen and form the aurora over the station; Tess and Bit cheer." width="800" height="340" /><figcaption class="ac-talk"><p class="ac-line"><img class="ac-who" src="/assets/academy/art/face-mira.svg" alt="" width="40" height="40" /><span><b title="radio operator at the Aurora station">Mira</b> That one is the photo for the cover of the report. Please.</span></p><p class="ac-line"><img class="ac-who" src="/assets/academy/art/face-bit.svg" alt="" width="40" height="40" /><span><b title="the lab’s helper drone">Bit</b> I found its header! The other pieces are hiding among the clusters. Look at their bytes — and at their edges.</span></p></figcaption></figure>
+<div class="ac-story"><p class="who">Recovery lab, 13:00</p><p>One photo is still missing: the aurora over the tower, taken the night before the storm. It was taken after October, so the old image does not have it. It is fragmented, its chain is gone, and the soup landed somewhere in the middle of the card. This one is yours.</p></div>
+<div class="ac-learn"><h2>Clues inside the data</h2><p>With no table and no chain, two kinds of clues are left. The first is in the bytes: a JPEG starts with <code>FF D8 FF</code> and ends with <code>FF D9</code>. Many cameras also put <strong>restart markers</strong> into the picture data — <code>FF D0</code>, <code>FF D1</code>, <code>FF D2</code> and so on up to <code>FF D7</code>, counting up in order. If you see them, they tell you which piece comes next.</p>
+<h2>And clues in the picture</h2><p>The second clue is the image itself. A photo is stored top to bottom, so each cluster holds a band of it. The right next piece continues the band above without a seam: the same sky, the same curve of the aurora. Professional recovery tools do this automatically, scoring every candidate cluster by how well its edge matches. Here you do it with your eyes.</p>
+<h2>Then check the numbers</h2><p>The tasks below check that your photo is complete: how many clusters it should have, what its last bytes are, and how not to need any of this next time.</p></div>
+<h2>The card</h2>
+<div id="ac-widget"><noscript>This part needs JavaScript.</noscript></div>
+<h2>Six checks</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Photo restored: <strong>AURORA05.JPG — the aurora over the tower</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/file-recovery/cluster-chains/">← Following the chain: the FAT and fragmented files</a><a class="btn primary" href="/academy/file-recovery/">See the photos →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "file-recovery", "slug": "rescue-the-photos", "badge": "Photo rescuer", "bonus": 100, "widget": {"name": "photo", "opts": {}, "points": 40, "goal": true}, "tasks": [{"id": "t1", "type": "input", "points": 10, "q": "The first piece begins <code>FF D8 FF E1<\/code>. With which two bytes must the last piece end (hex)?", "who": "bit", "whoName": "Bit", "kind": "hex", "digest": "2e6fa02eb6e002ed4ab4e26eeaf89393c73674461eaa19832864ef7365a6f4ad"}, {"id": "t2", "type": "input", "points": 10, "q": "Mira’s camera log says the photo was 23,000 bytes. With 4096-byte clusters, how many pieces should it have?", "who": "tess", "whoName": "Tess", "kind": "num", "digest": "808c2175f183a500d5845fc4df6e7d31f339ee7bab05c9e74ae4514122f7f683"}, {"id": "t3", "type": "input", "points": 10, "q": "How many bytes of slack follow the end marker in its last cluster?", "who": "tess", "whoName": "Tess", "kind": "num", "digest": "2bc25810cb7cb834ff72b96d404b887a4fd7c38778db722ce781b150bcce527b"}, {"id": "t4", "type": "input", "points": 10, "q": "Inside the photo the restart markers go <code>FF D0<\/code>, <code>FF D1<\/code>, <code>FF D2<\/code>… Which marker comes right after <code>FF D2<\/code> (hex)?", "who": "bit", "whoName": "Bit", "kind": "hex", "digest": "4f5c709a01adee3cc7c34fdf410ba6326f456cae9c9f17e61bb1a4817f24facc"}, {"id": "t5", "type": "choice", "points": 10, "q": "An entry in my laptop copy reads <code>E5 55 52 4F 52 41 30 35<\/code> + <code>JPG<\/code>. What was the file called?", "who": "mira", "whoName": "Mira", "explain": "55 52 4F 52 41 is “URORA”; the E5 hides the A.", "options": ["AURORA05.JPG", "EURORA05.JPG", "URORA05.JPG", "E5URORA05.JPG"], "digest": "ed27353e285db68d6339cc84100e0a0b5fc416c8038dd03c6327d03d89c48e74"}, {"id": "t6", "type": "choice", "points": 15, "q": "How do I make sure I never need the lab again?", "who": "chief", "whoName": "Sørensen", "explain": "The 3-2-1 rule. Recovery is the last resort; a backup is the plan.", "options": ["Never press Delete", "Buy a bigger card", "Keep everything on one very good disk", "Backups: 3 copies, on 2 kinds of media, 1 of them off the station"], "digest": "2830512a19bdcb8a4bb6216fb27c6f4bad8d0ea230a84a95f60b35a3ba6f8f43"}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Proof-first safety tools.</p>
+      </div>
+      <div>
+        <div class="colhead">Fix an error</div>
+        <a href="/guides/repair-corrupted-zip/">Corrupted ZIP file</a>
+        <a href="/guides/zip-file-wont-open/">A ZIP that will not open</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/guides/compressed-zipped-folder-is-invalid/">“Compressed (zipped) Folder is invalid”</a>
+        <a href="/guides/7-zip-errors/">7-Zip error messages</a>
+        <a href="/guides/tar-gz-errors/">tar / gzip: unexpected end of file</a>
+        <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
+        <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Repair a file</div>
+        <a href="/engine/structural-repair/">ZIP, TAR, GZIP, ISO repair</a>
+        <a href="/engine/repair-pdf/">Repair a PDF</a>
+        <a href="/engine/recover-office-documents/">Recover DOCX, XLSX, PPTX</a>
+        <a href="/engine/recover-sqlite-database/">Recover a SQLite database</a>
+        <a href="/engine/7z-recovery/">Recover a 7z archive</a>
+        <a href="/engine/open-rar-online/">Open a RAR file online</a>
+        <a href="/engine/check-file-integrity/">Check if a file is corrupted</a>
+        <a href="/tools/">All browser tools</a>
+      </div>
+      <div>
+        <div class="colhead">Products</div>
+        <a href="/studio/engine/">Full engine — free in your browser</a>
+        <a href="/engine/">How the engine works</a>
+        <a href="/recovery.html">Verified ZIP recovery</a>
+        <a href="/mobile.html">VERAQIS Archiver for Android</a>
+        <a href="/studio/">VERAQIS Studio (in-browser)</a>
+        <a href="/download.html">Downloads &amp; release status</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <div class="colhead">Evidence</div>
+        <a href="/reference/evidence-model/">Evidence model</a>
+        <a href="/testing.html">Test record</a>
+        <a href="/research/">Research</a>
+        <a href="/formats/zip/">ZIP format reference</a>
+        <a href="/formats/">All format references</a>
+        <a href="/play/">Archive safety games</a>
+        <a href="/reference/">Reference &amp; glossary</a>
+        <a href="/reports.html">Reports &amp; verification</a>
+      </div>
+      <div>
+        <div class="colhead">Company</div>
+        <a href="/about.html">About VERAQIS</a>
+        <a href="/contact.html">Contact / Support</a>
+        <a href="/security.html">Security</a>
+        <a href="/changelog.html">Changelog</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · offline-first, no telemetry · <span class="mono">v0.2.1 beta</span> ·
+      this site is statically hosted and does not upload files or send telemetry.
+      <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>

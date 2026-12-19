@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Magic numbers: finding files when the table is gone | VERAQIS Academy</title>
+<meta name="description" content="After a format the list of files is empty. But every photo still starts with the same few bytes — and a program can look for them, cluster by cluster." />
+<link rel="canonical" href="https://veraqis.tech/academy/file-recovery/file-signatures/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/file-recovery/file-signatures/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/file-recovery/file-signatures/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/file-recovery/file-signatures/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Magic numbers: finding files when the table is gone" />
+<meta property="og:description" content="After a format the list of files is empty. But every photo still starts with the same few bytes — and a program can look for them, cluster by cluster." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/file-recovery/file-signatures/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Academy", "item": "https://veraqis.tech/academy/"}, {"@type": "ListItem", "position": 3, "name": "Deleted, not gone: how file recovery works", "item": "https://veraqis.tech/academy/file-recovery/"}, {"@type": "ListItem", "position": 4, "name": "Magic numbers: finding files when the table is gone", "item": "https://veraqis.tech/academy/file-recovery/file-signatures/"}]}, {"@type": "LearningResource", "name": "Magic numbers: finding files when the table is gone", "description": "After a format the list of files is empty. But every photo still starts with the same few bytes — and a program can look for them, cluster by cluster.", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Deleted, not gone: how file recovery works", "url": "https://veraqis.tech/academy/file-recovery/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        VERAQIS
+      </a>
+      <span class="pill beta">beta</span>
+      <div class="links">
+        <a href="/recovery.html">Recovery</a>
+        <a href="/studio/engine/">Engine</a>
+        <a href="/mobile.html">Android</a>
+        <a href="/play/">Play</a>
+        <a href="/academy/" class="active">Academy</a>
+        <a href="/guides/">Guides</a>
+        <a href="/research/">Research</a>
+        <a href="/sqlite/">SQLite</a>
+        <a href="/archives/">Archives</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/download.html">Download</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/file-recovery/">Deleted, not gone: how file recovery works</a> · lesson 3 / 4</p>
+<h1>Magic numbers: finding files when the table is gone</h1>
+<p class="lead">After a format the list of files is empty. But every photo still starts with the same few bytes — and a program can look for them, cluster by cluster.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene"><img src="/assets/academy/art/file-signatures.svg" alt="Bit scans a long row of clusters with a magnifying glass and finds one that starts with FF D8 FF." width="800" height="340" /><figcaption class="ac-talk"><p class="ac-line"><img class="ac-who" src="/assets/academy/art/face-bit.svg" alt="" width="40" height="40" /><span><b title="the lab’s helper drone">Bit</b> No table, no names… Then I will read every cluster and sniff its first bytes!</span></p><p class="ac-line"><img class="ac-who" src="/assets/academy/art/face-tess.svg" alt="" width="40" height="40" /><span><b title="senior engineer at the recovery lab">Tess</b> That is carving. Show the engineer what to sniff for.</span></p></figcaption></figure>
+<div class="ac-story"><p class="who">Recovery lab, 11:30</p><p>Back to the card itself. The format wrote fresh, empty tables over the old ones: no names, no first clusters, no chains. Only the clusters are left. Time for carving.</p></div>
+<div class="ac-learn"><h2>Every format has a signature</h2><p>Most file types begin with a fixed sequence of bytes, a <strong>magic number</strong>, so programs can recognise them without trusting the name:</p>
+<ul><li><strong>JPEG</strong> photo: <code>FF D8 FF</code> … and it ends with <code>FF D9</code></li><li><strong>PNG</strong> image: <code>89 50 4E 47</code> — the 2nd to 4th bytes are the letters “PNG”</li><li><strong>PDF</strong> document: <code>25 50 44 46</code> — the text “%PDF”</li><li><strong>ZIP</strong> archive: <code>50 4B 03 04</code> — “PK”. DOCX, XLSX and APK files are ZIPs inside, so they start the same way</li><li><strong>GIF</strong> image: <code>47 49 46 38</code> — “GIF8”</li></ul>
+<h2>Carving</h2><p>A file always starts at the beginning of a cluster. So a carving program reads the first bytes of every cluster on the disk, and wherever it sees a known signature, it copies from there until the file's end marker or a sensible size. It needs no file system at all, which is why it works after a format.</p>
+<h2>What carving cannot bring back</h2><p>Names, folders and dates lived in the table, so carved files come out as <code>f0000123.jpg</code>. (A photo may still carry the date it was taken inside its own data, in the EXIF block.) And carving assumes the file's clusters are side by side. When they are not, the result breaks — that is the next lesson.</p></div>
+<h2>Try it</h2>
+<div id="ac-widget"><noscript>This part needs JavaScript.</noscript></div>
+<h2>Tasks</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Photo recovered: <strong>AURORA03.JPG — first light over the ice</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/file-recovery/what-delete-does/">← What deleting a file really does</a><a class="btn primary" href="/academy/file-recovery/cluster-chains/">Following the chain: the FAT and fragmented files →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "file-recovery", "slug": "file-signatures", "badge": "File carver", "bonus": 50, "widget": {"name": "carve", "opts": {}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 10, "q": "A cluster starts with <code>FF D8 FF E1<\/code>. What is it?", "who": "bit", "whoName": "Bit", "options": ["A PDF document", "A JPEG photo", "A ZIP archive", "The middle of some file"], "digest": "4db5deff3c7938d500eb131ea4e3e8ee09e5a6b60881d343c94faa5e1ae967c7"}, {"id": "t2", "type": "input", "points": 10, "q": "<code>25 50 44 46<\/code> are the ASCII codes of four characters. Which?", "who": "tess", "whoName": "Tess", "hint": "0x25 is the percent sign. P = 0x50, D = 0x44, F = 0x46.", "kind": "text", "digest": "69ab484ac4c2b76eb79f2a3cc0fcc0a3ff1b4daf752d8ddfe65a71ecdc068a21"}, {"id": "t3", "type": "input", "points": 10, "q": "A JPEG ends with a two-byte marker. Which one (hex)?", "who": "bit", "whoName": "Bit", "kind": "hex", "digest": "0a17812a2438d20f2460418fcc2410fe626094b036b8f250ebdbf78d5918f73f"}, {"id": "t4", "type": "choice", "points": 10, "q": "My report.docx also starts with <code>50 4B 03 04<\/code>, like a ZIP. Why?", "who": "mira", "whoName": "Mira", "options": ["It was damaged", "Every file starts that way", "Word added a password", "A .docx is a ZIP archive with XML files inside"], "digest": "10f3d451b562c7c4fc62f0a55c2961989bd18e4eeda12ba19eee5a527729cedf"}, {"id": "t5", "type": "input", "points": 10, "q": "A cluster starts <code>89 50 4E 47<\/code>. Bytes 2 to 4 are ASCII letters. Which word do they spell?", "who": "tess", "whoName": "Tess", "kind": "text", "digest": "60716c5ad286f84346c36ed69f6dd0ab0cdfe278567de0d9c3cf0ce310638c49"}, {"id": "t6", "type": "choice", "points": 15, "q": "Why does carving work even after my format?", "who": "chief", "whoName": "Sørensen", "explain": "The price: no names and no dates from the table.", "options": ["It reads the clusters themselves and recognises files by their first bytes", "The format kept a secret copy of the names", "It asks the camera which photos it took", "It does not — carving needs the table"], "digest": "740450a804b6344714a6213aa5cd1f5b80466ebe685d49ebb7ba2af754f9622c"}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Proof-first safety tools.</p>
+      </div>
+      <div>
+        <div class="colhead">Fix an error</div>
+        <a href="/guides/repair-corrupted-zip/">Corrupted ZIP file</a>
+        <a href="/guides/zip-file-wont-open/">A ZIP that will not open</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/guides/compressed-zipped-folder-is-invalid/">“Compressed (zipped) Folder is invalid”</a>
+        <a href="/guides/7-zip-errors/">7-Zip error messages</a>
+        <a href="/guides/tar-gz-errors/">tar / gzip: unexpected end of file</a>
+        <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
+        <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Repair a file</div>
+        <a href="/engine/structural-repair/">ZIP, TAR, GZIP, ISO repair</a>
+        <a href="/engine/repair-pdf/">Repair a PDF</a>
+        <a href="/engine/recover-office-documents/">Recover DOCX, XLSX, PPTX</a>
+        <a href="/engine/recover-sqlite-database/">Recover a SQLite database</a>
+        <a href="/engine/7z-recovery/">Recover a 7z archive</a>
+        <a href="/engine/open-rar-online/">Open a RAR file online</a>
+        <a href="/engine/check-file-integrity/">Check if a file is corrupted</a>
+        <a href="/tools/">All browser tools</a>
+      </div>
+      <div>
+        <div class="colhead">Products</div>
+        <a href="/studio/engine/">Full engine — free in your browser</a>
+        <a href="/engine/">How the engine works</a>
+        <a href="/recovery.html">Verified ZIP recovery</a>
+        <a href="/mobile.html">VERAQIS Archiver for Android</a>
+        <a href="/studio/">VERAQIS Studio (in-browser)</a>
+        <a href="/download.html">Downloads &amp; release status</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <div class="colhead">Evidence</div>
+        <a href="/reference/evidence-model/">Evidence model</a>
+        <a href="/testing.html">Test record</a>
+        <a href="/research/">Research</a>
+        <a href="/formats/zip/">ZIP format reference</a>
+        <a href="/formats/">All format references</a>
+        <a href="/play/">Archive safety games</a>
+        <a href="/reference/">Reference &amp; glossary</a>
+        <a href="/reports.html">Reports &amp; verification</a>
+      </div>
+      <div>
+        <div class="colhead">Company</div>
+        <a href="/about.html">About VERAQIS</a>
+        <a href="/contact.html">Contact / Support</a>
+        <a href="/security.html">Security</a>
+        <a href="/changelog.html">Changelog</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · offline-first, no telemetry · <span class="mono">v0.2.1 beta</span> ·
+      this site is statically hosted and does not upload files or send telemetry.
+      <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>

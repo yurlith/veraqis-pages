@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Магические числа: как найти файлы, когда таблицы нет | VERAQIS Academy</title>
+<meta name="description" content="После форматирования список файлов пуст. Но каждый снимок по-прежнему начинается с одних и тех же байтов — и программа может искать их, кластер за кластером." />
+<link rel="canonical" href="https://veraqis.tech/academy/ru/file-recovery/file-signatures/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/file-recovery/file-signatures/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/file-recovery/file-signatures/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/file-recovery/file-signatures/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Магические числа: как найти файлы, когда таблицы нет" />
+<meta property="og:description" content="После форматирования список файлов пуст. Но каждый снимок по-прежнему начинается с одних и тех же байтов — и программа может искать их, кластер за кластером." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/ru/file-recovery/file-signatures/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Академия", "item": "https://veraqis.tech/academy/ru/"}, {"@type": "ListItem", "position": 3, "name": "Удалено — не значит потеряно: как восстанавливают файлы", "item": "https://veraqis.tech/academy/ru/file-recovery/"}, {"@type": "ListItem", "position": 4, "name": "Магические числа: как найти файлы, когда таблицы нет", "item": "https://veraqis.tech/academy/ru/file-recovery/file-signatures/"}]}, {"@type": "LearningResource", "name": "Магические числа: как найти файлы, когда таблицы нет", "description": "После форматирования список файлов пуст. Но каждый снимок по-прежнему начинается с одних и тех же байтов — и программа может искать их, кластер за кластером.", "inLanguage": "ru", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Удалено — не значит потеряно: как восстанавливают файлы", "url": "https://veraqis.tech/academy/ru/file-recovery/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Перейти к содержимому</a>
+<header>
+  <div class="wrap">
+    <nav aria-label="Основное меню">
+      <a class="brand" href="/">
+        <svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        VERAQIS
+      </a>
+      <span class="pill beta">beta</span>
+      <div class="links">
+        <a href="/recovery.html">Восстановление</a>
+        <a href="/studio/engine/">Движок</a>
+        <a href="/mobile.html">Android</a>
+        <a href="/play/">Игры</a>
+        <a href="/academy/ru/" class="active">Академия</a>
+        <a href="/guides/">Руководства</a>
+        <a href="/research/">Исследования</a>
+        <a href="/sqlite/">SQLite</a>
+        <a href="/archives/">Архивы</a>
+        <a href="/docs.html">Документация</a>
+        <a href="/download.html">Скачать</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/ru/file-recovery/">Удалено — не значит потеряно: как восстанавливают файлы</a> · урок 3 / 4</p>
+<h1>Магические числа: как найти файлы, когда таблицы нет</h1>
+<p class="lead">После форматирования список файлов пуст. Но каждый снимок по-прежнему начинается с одних и тех же байтов — и программа может искать их, кластер за кластером.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene"><img src="/assets/academy/art/file-signatures.svg" alt="Бит с лупой осматривает длинный ряд кластеров и находит тот, что начинается с FF D8 FF." width="800" height="340" /><figcaption class="ac-talk"><p class="ac-line"><img class="ac-who" src="/assets/academy/art/face-bit.svg" alt="" width="40" height="40" /><span><b title="дрон-помощник лаборатории">Бит</b> Ни таблицы, ни имён… Тогда я прочитаю каждый кластер и обнюхаю его первые байты!</span></p><p class="ac-line"><img class="ac-who" src="/assets/academy/art/face-tess.svg" alt="" width="40" height="40" /><span><b title="старший инженер лаборатории восстановления">Тесс</b> Это и есть карвинг. Покажи новичку, что именно нюхать.</span></p></figcaption></figure>
+<div class="ac-story"><p class="who">Лаборатория восстановления, 11:30</p><p>Возвращаемся к самой карте. Форматирование записало поверх старых таблиц новые, пустые: ни имён, ни первых кластеров, ни цепочек. Остались только кластеры. Пора заняться карвингом.</p></div>
+<div class="ac-learn"><h2>У каждого формата есть подпись</h2><p>Большинство типов файлов начинаются с постоянной последовательности байтов — <strong>магического числа</strong>, поэтому программы узнают их, не доверяя имени:</p>
+<ul><li>Фото <strong>JPEG</strong>: <code>FF D8 FF</code> … а заканчивается на <code>FF D9</code></li><li>Картинка <strong>PNG</strong>: <code>89 50 4E 47</code> — байты со 2-го по 4-й это буквы «PNG»</li><li>Документ <strong>PDF</strong>: <code>25 50 44 46</code> — текст «%PDF»</li><li>Архив <strong>ZIP</strong>: <code>50 4B 03 04</code> — «PK». Файлы DOCX, XLSX и APK внутри — ZIP, поэтому начинаются так же</li><li>Картинка <strong>GIF</strong>: <code>47 49 46 38</code> — «GIF8»</li></ul>
+<h2>Карвинг</h2><p>Файл всегда начинается с начала кластера. Поэтому программа карвинга читает первые байты каждого кластера на диске и, увидев знакомую сигнатуру, копирует данные оттуда до маркера конца файла или до разумного размера. Файловая система ей не нужна вовсе — поэтому карвинг работает и после форматирования.</p>
+<h2>Чего карвинг не вернёт</h2><p>Имена, папки и даты жили в таблице, поэтому вырезанные файлы получают имена вроде <code>f0000123.jpg</code>. (Дата съёмки может сохраниться внутри самого снимка, в блоке EXIF.) А ещё карвинг считает, что кластеры файла лежат подряд. Если это не так, результат ломается — об этом следующий урок.</p></div>
+<h2>Попробуй сам</h2>
+<div id="ac-widget"><noscript>Для этой части нужен JavaScript.</noscript></div>
+<h2>Задания</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Снимок восстановлен: <strong>AURORA03.JPG — первый свет над льдом</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/ru/file-recovery/what-delete-does/">← Что на самом деле происходит при удалении файла</a><a class="btn primary" href="/academy/ru/file-recovery/cluster-chains/">По цепочке: таблица FAT и фрагментированные файлы →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "file-recovery", "slug": "file-signatures", "badge": "Резчик файлов", "bonus": 50, "widget": {"name": "carve", "opts": {}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 10, "q": "Кластер начинается с <code>FF D8 FF E1<\/code>. Что это?", "who": "bit", "whoName": "Бит", "options": ["Документ PDF", "Фото JPEG", "Архив ZIP", "Середина какого-то файла"], "digest": "4db5deff3c7938d500eb131ea4e3e8ee09e5a6b60881d343c94faa5e1ae967c7"}, {"id": "t2", "type": "input", "points": 10, "q": "<code>25 50 44 46<\/code> — это ASCII-коды четырёх символов. Каких?", "who": "tess", "whoName": "Тесс", "hint": "0x25 — знак процента. P = 0x50, D = 0x44, F = 0x46.", "kind": "text", "digest": "69ab484ac4c2b76eb79f2a3cc0fcc0a3ff1b4daf752d8ddfe65a71ecdc068a21"}, {"id": "t3", "type": "input", "points": 10, "q": "JPEG заканчивается двухбайтовым маркером. Каким (в hex)?", "who": "bit", "whoName": "Бит", "kind": "hex", "digest": "0a17812a2438d20f2460418fcc2410fe626094b036b8f250ebdbf78d5918f73f"}, {"id": "t4", "type": "choice", "points": 10, "q": "Мой report.docx тоже начинается с <code>50 4B 03 04<\/code>, как ZIP. Почему?", "who": "mira", "whoName": "Мира", "options": ["Он повреждён", "Так начинается любой файл", "Word поставил пароль", "Файл .docx — это ZIP-архив с XML-файлами внутри"], "digest": "10f3d451b562c7c4fc62f0a55c2961989bd18e4eeda12ba19eee5a527729cedf"}, {"id": "t5", "type": "input", "points": 10, "q": "Кластер начинается с <code>89 50 4E 47<\/code>. Байты со 2-го по 4-й — ASCII-буквы. Какое слово они составляют?", "who": "tess", "whoName": "Тесс", "kind": "text", "digest": "60716c5ad286f84346c36ed69f6dd0ab0cdfe278567de0d9c3cf0ce310638c49"}, {"id": "t6", "type": "choice", "points": 15, "q": "Почему карвинг работает даже после моего форматирования?", "who": "chief", "whoName": "Сёренсен", "explain": "Цена — нет ни имён, ни дат из таблицы.", "options": ["Он читает сами кластеры и узнаёт файлы по первым байтам", "Форматирование сохранило тайную копию имён", "Он спрашивает у камеры, какие снимки она делала", "Не работает — карвингу нужна таблица"], "digest": "740450a804b6344714a6213aa5cd1f5b80466ebe685d49ebb7ba2af754f9622c"}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Инструменты безопасности, где всё доказуемо.</p>
+      </div>
+            <div>
+        <div class="colhead">Исправить ошибку</div>
+        <a href="/guides/repair-corrupted-zip/">Повреждённый ZIP-файл</a>
+        <a href="/guides/zip-file-wont-open/">ZIP не открывается</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/tools/zip-checker/">Проверить ZIP в браузере</a>
+        <a href="/guides/">Все руководства</a>
+      </div>
+      <div>
+        <div class="colhead">Продукты</div>
+        <a href="/studio/engine/">Полный движок — бесплатно в браузере</a>
+        <a href="/engine/">Как работает движок</a>
+        <a href="/recovery.html">Проверяемое восстановление ZIP</a>
+        <a href="/mobile.html">VERAQIS Archiver для Android</a>
+        <a href="/studio/">VERAQIS Studio (в браузере)</a>
+        <a href="/download.html">Загрузки и статус релизов</a>
+        <a href="/pricing.html">Цены</a>
+      </div>
+      <div>
+        <div class="colhead">Доказательства</div>
+        <a href="/reference/evidence-model/">Модель доказательств</a>
+        <a href="/testing.html">Журнал тестов</a>
+        <a href="/research/">Исследования</a>
+        <a href="/formats/zip/">Справочник по формату ZIP</a>
+        <a href="/formats/">Все справочники форматов</a>
+        <a href="/play/">Игры о безопасности архивов</a>
+        <a href="/reference/">Справочник и глоссарий</a>
+        <a href="/reports.html">Отчёты и проверка</a>
+      </div>
+      <div>
+        <div class="colhead">Компания</div>
+        <a href="/about.html">О VERAQIS</a>
+        <a href="/contact.html">Контакты и поддержка</a>
+        <a href="/security.html">Безопасность</a>
+        <a href="/changelog.html">Журнал изменений</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · <span class="mono">v0.2.1 beta</span></p>
+  </div>
+</footer>
+</body>
+</html>

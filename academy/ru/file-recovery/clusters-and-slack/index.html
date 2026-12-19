@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Секторы, кластеры и хвосты: как диск хранит файл | VERAQIS Academy</title>
+<meta name="description" content="Диск хранит файлы не побайтно. Он выдаёт им кластеры фиксированного размера — и это первая причина, по которой удалённый файл можно вернуть." />
+<link rel="canonical" href="https://veraqis.tech/academy/ru/file-recovery/clusters-and-slack/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/file-recovery/clusters-and-slack/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/file-recovery/clusters-and-slack/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/file-recovery/clusters-and-slack/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Секторы, кластеры и хвосты: как диск хранит файл" />
+<meta property="og:description" content="Диск хранит файлы не побайтно. Он выдаёт им кластеры фиксированного размера — и это первая причина, по которой удалённый файл можно вернуть." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/ru/file-recovery/clusters-and-slack/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Академия", "item": "https://veraqis.tech/academy/ru/"}, {"@type": "ListItem", "position": 3, "name": "Удалено — не значит потеряно: как восстанавливают файлы", "item": "https://veraqis.tech/academy/ru/file-recovery/"}, {"@type": "ListItem", "position": 4, "name": "Секторы, кластеры и хвосты: как диск хранит файл", "item": "https://veraqis.tech/academy/ru/file-recovery/clusters-and-slack/"}]}, {"@type": "LearningResource", "name": "Секторы, кластеры и хвосты: как диск хранит файл", "description": "Диск хранит файлы не побайтно. Он выдаёт им кластеры фиксированного размера — и это первая причина, по которой удалённый файл можно вернуть.", "inLanguage": "ru", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Удалено — не значит потеряно: как восстанавливают файлы", "url": "https://veraqis.tech/academy/ru/file-recovery/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Перейти к содержимому</a>
+<header>
+  <div class="wrap">
+    <nav aria-label="Основное меню">
+      <a class="brand" href="/">
+        <svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        VERAQIS
+      </a>
+      <span class="pill beta">beta</span>
+      <div class="links">
+        <a href="/recovery.html">Восстановление</a>
+        <a href="/studio/engine/">Движок</a>
+        <a href="/mobile.html">Android</a>
+        <a href="/play/">Игры</a>
+        <a href="/academy/ru/" class="active">Академия</a>
+        <a href="/guides/">Руководства</a>
+        <a href="/research/">Исследования</a>
+        <a href="/sqlite/">SQLite</a>
+        <a href="/archives/">Архивы</a>
+        <a href="/docs.html">Документация</a>
+        <a href="/download.html">Скачать</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/ru/file-recovery/">Удалено — не значит потеряно: как восстанавливают файлы</a> · урок 1 / 4</p>
+<h1>Секторы, кластеры и хвосты: как диск хранит файл</h1>
+<p class="lead">Диск хранит файлы не побайтно. Он выдаёт им кластеры фиксированного размера — и это первая причина, по которой удалённый файл можно вернуть.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene"><img src="/assets/academy/art/clusters-and-slack.svg" alt="Тесс показывает на экране лаборатории сетку кластеров, файл занимает четыре из них; Бит держит копию карты." width="800" height="340" /><figcaption class="ac-talk"><p class="ac-line"><img class="ac-who" src="/assets/academy/art/face-tess.svg" alt="" width="40" height="40" /><span><b title="старший инженер лаборатории восстановления">Тесс</b> Правило номер один: на «пациента» мы не пишем ни байта. Бит снимает копию карты, а работаем мы с копией.</span></p><p class="ac-line"><img class="ac-who" src="/assets/academy/art/face-bit.svg" alt="" width="40" height="40" /><span><b title="дрон-помощник лаборатории">Бит</b> Копия готова! Сейчас покажу, как на ней лежит снимок, — кластерами.</span></p></figcaption></figure>
+<div class="ac-story"><p class="who">Лаборатория восстановления, 10:05</p><p>Карта пришла в мягком конверте с запиской от Миры: «Пожалуйста. Все снимки сезона». Прежде чем что-то пробовать, разберёмся, как карта вообще хранит файл.</p></div>
+<div class="ac-learn"><h2>Секторы и кластеры</h2><p>Диск или карта памяти читается и пишется <strong>секторами</strong> — небольшими блоками постоянного размера, традиционно по 512 байт (новые диски используют 4096). Файловая система объединяет несколько секторов в <strong>кластер</strong> — самый маленький кусок места, который она выдаёт файлу. На карте камеры кластер часто равен 32 КиБ; в этом курсе возьмём 4096 байт, чтобы числа были поменьше.</p>
+<h2>Файл занимает целые кластеры</h2><p>Файл всегда получает целое число кластеров, с округлением вверх. Остаток в последнем кластере называется <strong>хвостом</strong> (по-английски slack): место принадлежит файлу, но его данных там нет.</p>
+<p class="ac-formula">кластеров = ⌈размер ÷ размер кластера⌉ &nbsp;·&nbsp; хвост = кластеров × размер кластера − размер</p>
+<p>Даже записка в 10 байт занимает целый кластер. Это плата за простой учёт: на карте в 2 ГиБ с кластерами по 32 КиБ нужно следить всего за 65 536 кластерами, а не за двумя миллиардами байтов.</p>
+<h2>Данные — здесь, учёт — там</h2><p>Свои записи — имена, размеры, какие кластеры кому принадлежат — файловая система держит в отдельной таблице в начале диска. Сам снимок лежит в кластерах. Запомни это разделение: удаление и форматирование меняют в основном <em>таблицу</em>, а не кластеры. Именно поэтому восстановление вообще возможно.</p></div>
+<h2>Попробуй сам</h2>
+<div id="ac-widget"><noscript>Для этой части нужен JavaScript.</noscript></div>
+<h2>Задания</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Снимок восстановлен: <strong>AURORA01.JPG — мачта в сумерках</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/ru/file-recovery/">← Удалено — не значит потеряно: как восстанавливают файлы</a><a class="btn primary" href="/academy/ru/file-recovery/what-delete-does/">Что на самом деле происходит при удалении файла →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "file-recovery", "slug": "clusters-and-slack", "badge": "Счётчик кластеров", "bonus": 50, "widget": {"name": "fclusters", "opts": {"size": 13000, "cl": 4096}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "input", "points": 10, "q": "Кластер — 4096 байт. Снимок весит 10 000 байт. Сколько кластеров он займёт?", "who": "bit", "whoName": "Бит", "hint": "Два кластера вмещают 8 192 байт. Этого хватит?", "kind": "num", "digest": "73dc11336ae942ec77ebb293c628f8d1fd783e121547694f2db88e3d7bd73441"}, {"id": "t2", "type": "input", "points": 10, "q": "А сколько байт хвоста остаётся в его последнем кластере?", "who": "tess", "whoName": "Тесс", "hint": "3 × 4096 − 10 000", "kind": "num", "digest": "649d1688c2df59997c0b0ee16bfc2a54d44e83695826b72dbb862e0a95fd7b40"}, {"id": "t3", "type": "input", "points": 10, "q": "Сектор — 512 байт. Сколько секторов в одном кластере на 4096 байт?", "who": "bit", "whoName": "Бит", "kind": "num", "digest": "0cb9dd2d5bcba6f8d9da53993fb3e6b1244a713a874628281eaf4c4414b8016d"}, {"id": "t4", "type": "choice", "points": 10, "q": "Мира сохраняет текстовый файл в 1 байт на диск с кластерами по 4096 байт. Сколько места он займёт на самом деле?", "who": "mira", "whoName": "Мира", "explain": "Меньше одного целого кластера файл получить не может.", "options": ["1 байт", "512 байт — один сектор", "4096 байт — один кластер", "Нисколько, пока диск не заполнится"], "digest": "08737c9663b612c54f3a20ce92a1b67c2a38f156dd6dcaef645cd326e4df83ed"}, {"id": "t5", "type": "input", "points": 15, "q": "Карта камеры вмещает 2 ГиБ, кластер — 32 КиБ. Сколько это кластеров?", "who": "chief", "whoName": "Сёренсен", "hint": "2 ГиБ = 2 × 1024 × 1024 КиБ. Раздели на 32.", "kind": "num", "digest": "ec53b427f5a0bc688f27059dccadd1dbb72eb534fcf10f29f9403465e37039dc"}, {"id": "t6", "type": "choice", "points": 10, "q": "Где файловая система хранит список того, какие кластеры принадлежат какому файлу?", "who": "tess", "whoName": "Тесс", "explain": "А в следующем уроке увидим, что делает с этой таблицей «Удалить».", "options": ["В каждом кластере, рядом с данными", "В отдельной таблице в начале диска", "Нигде — диск запоминает сам", "В памяти камеры"], "digest": "86e6640c03c4cd2119681190e89060cf4ea7943c51ce38deee5f7f00e193bfbc"}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Инструменты безопасности, где всё доказуемо.</p>
+      </div>
+            <div>
+        <div class="colhead">Исправить ошибку</div>
+        <a href="/guides/repair-corrupted-zip/">Повреждённый ZIP-файл</a>
+        <a href="/guides/zip-file-wont-open/">ZIP не открывается</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/tools/zip-checker/">Проверить ZIP в браузере</a>
+        <a href="/guides/">Все руководства</a>
+      </div>
+      <div>
+        <div class="colhead">Продукты</div>
+        <a href="/studio/engine/">Полный движок — бесплатно в браузере</a>
+        <a href="/engine/">Как работает движок</a>
+        <a href="/recovery.html">Проверяемое восстановление ZIP</a>
+        <a href="/mobile.html">VERAQIS Archiver для Android</a>
+        <a href="/studio/">VERAQIS Studio (в браузере)</a>
+        <a href="/download.html">Загрузки и статус релизов</a>
+        <a href="/pricing.html">Цены</a>
+      </div>
+      <div>
+        <div class="colhead">Доказательства</div>
+        <a href="/reference/evidence-model/">Модель доказательств</a>
+        <a href="/testing.html">Журнал тестов</a>
+        <a href="/research/">Исследования</a>
+        <a href="/formats/zip/">Справочник по формату ZIP</a>
+        <a href="/formats/">Все справочники форматов</a>
+        <a href="/play/">Игры о безопасности архивов</a>
+        <a href="/reference/">Справочник и глоссарий</a>
+        <a href="/reports.html">Отчёты и проверка</a>
+      </div>
+      <div>
+        <div class="colhead">Компания</div>
+        <a href="/about.html">О VERAQIS</a>
+        <a href="/contact.html">Контакты и поддержка</a>
+        <a href="/security.html">Безопасность</a>
+        <a href="/changelog.html">Журнал изменений</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · <span class="mono">v0.2.1 beta</span></p>
+  </div>
+</footer>
+</body>
+</html>

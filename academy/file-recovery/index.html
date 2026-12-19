@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Deleted, not gone: how file recovery works | VERAQIS Academy</title>
+<meta name="description" content="What deleting and formatting really do to a disk — clusters, the FAT, file signatures and carving — learned by bringing back a season of photos." />
+<link rel="canonical" href="https://veraqis.tech/academy/file-recovery/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/file-recovery/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/file-recovery/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/file-recovery/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Deleted, not gone: how file recovery works" />
+<meta property="og:description" content="What deleting and formatting really do to a disk — clusters, the FAT, file signatures and carving — learned by bringing back a season of photos." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/file-recovery/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Academy", "item": "https://veraqis.tech/academy/"}, {"@type": "ListItem", "position": 3, "name": "Deleted, not gone: how file recovery works", "item": "https://veraqis.tech/academy/file-recovery/"}]}, {"@type": "Course", "name": "Deleted, not gone: how file recovery works", "description": "What deleting and formatting really do to a disk — clusters, the FAT, file signatures and carving — learned by bringing back a season of photos.", "inLanguage": "en", "isAccessibleForFree": true, "provider": {"@type": "Organization", "name": "VERAQIS", "sameAs": "https://veraqis.tech/"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT2H"}, "offers": {"@type": "Offer", "price": 0, "priceCurrency": "EUR", "category": "Free"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        VERAQIS
+      </a>
+      <span class="pill beta">beta</span>
+      <div class="links">
+        <a href="/recovery.html">Recovery</a>
+        <a href="/studio/engine/">Engine</a>
+        <a href="/mobile.html">Android</a>
+        <a href="/play/">Play</a>
+        <a href="/academy/" class="active">Academy</a>
+        <a href="/guides/">Guides</a>
+        <a href="/research/">Research</a>
+        <a href="/sqlite/">SQLite</a>
+        <a href="/archives/">Archives</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/download.html">Download</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/">Academy</a></p>
+<h1>Deleted, not gone: how file recovery works</h1>
+<p class="lead">What deleting and formatting really do to a disk — clusters, the FAT, file signatures and carving — learned by bringing back a season of photos.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap" data-course="file-recovery" data-lessons="5">
+<figure class="ac-scene"><img src="/assets/academy/art/fr-intro.svg" alt="At the station, Sørensen holds up a tiny memory card with a guilty smile while Mira throws up her hands." width="800" height="340" /><figcaption class="ac-talk"><p class="ac-line"><img class="ac-who" src="/assets/academy/art/face-chief.svg" alt="" width="40" height="40" /><span><b title="chief of the Aurora station">Sørensen</b> I only pressed Delete. And then Format. Twice. Is that very bad?</span></p><p class="ac-line"><img class="ac-who" src="/assets/academy/art/face-tess.svg" alt="" width="40" height="40" /><span><b title="senior engineer at the recovery lab">Tess</b> Not if nobody writes anything new on it, chief. Put the card in an envelope. We will take it from here.</span></p></figcaption></figure>
+<div class="ac-story"><p class="who">Message from the Aurora station, a week after the storm</p><p>Lab, it is Mira again. Sorry. The chief was freeing up space on the camera card and deleted the photo folder. Then the camera complained about the card, so he formatted it. That was every photo of the season, the aurora included. Nobody has touched the card since. It is on the morning plane.</p><p>Each lesson brings back one photo. By the end you will know exactly what deleting and formatting do to a disk — and why they are so often not the end.</p></div>
+<div class="ac-course-progress" role="progressbar"><span></span></div>
+<ol class="ac-lessons"><li data-lesson="file-recovery/clusters-and-slack" data-tasks="7"><a href="/academy/file-recovery/clusters-and-slack/"><span class="ac-num">1</span><span><strong>Sectors, clusters and slack: how a disk stores a file</strong><br><span class="note">A disk does not store files byte by byte. It hands out fixed-size clusters — and that is the first reason a deleted file can come back.</span></span><span class="ac-done"></span></a></li><li data-lesson="file-recovery/what-delete-does" data-tasks="7"><a href="/academy/file-recovery/what-delete-does/"><span class="ac-num">2</span><span><strong>What deleting a file really does</strong><br><span class="note">Delete does not wipe the photo. It changes one byte in a list and marks the space as free. Until something new lands there, the data waits.</span></span><span class="ac-done"></span></a></li><li data-lesson="file-recovery/file-signatures" data-tasks="7"><a href="/academy/file-recovery/file-signatures/"><span class="ac-num">3</span><span><strong>Magic numbers: finding files when the table is gone</strong><br><span class="note">After a format the list of files is empty. But every photo still starts with the same few bytes — and a program can look for them, cluster by cluster.</span></span><span class="ac-done"></span></a></li><li data-lesson="file-recovery/cluster-chains" data-tasks="7"><a href="/academy/file-recovery/cluster-chains/"><span class="ac-num">4</span><span><strong>Following the chain: the FAT and fragmented files</strong><br><span class="note">A file’s clusters are not always side by side. The FAT says which cluster comes next — and without it, a carved photo can fall apart halfway.</span></span><span class="ac-done"></span></a></li><li data-lesson="file-recovery/rescue-the-photos" data-tasks="7"><a href="/academy/file-recovery/rescue-the-photos/"><span class="ac-num">★</span><span><strong>Final mission: the last photo</strong><br><span class="note">The best photo of the season was deleted, the card was formatted, and the photo was in pieces. Find its clusters by their bytes and by eye, and put it back together.</span></span><span class="ac-done"></span></a></li></ol>
+<div data-ending="file-recovery" data-lessons="5" hidden><figure class="ac-scene"><img src="/assets/academy/art/fr-ending.svg" alt="In the warm hut, printed aurora photos hang on the wall next to a note with the 3-2-1 rule; Mira and Sørensen admire them." width="800" height="340" /><figcaption class="ac-talk"><p class="ac-line"><img class="ac-who" src="/assets/academy/art/face-mira.svg" alt="" width="40" height="40" /><span><b title="radio operator at the Aurora station">Mira</b> The aurora over the tower. I thought it was gone forever.</span></p><p class="ac-line"><img class="ac-who" src="/assets/academy/art/face-chief.svg" alt="" width="40" height="40" /><span><b title="chief of the Aurora station">Sørensen</b> Three copies. Two kinds of media. One off the station. It is on the wall now.</span></p></figcaption></figure><div class="ac-story"><p class="who">The photos are back</p><p><strong>EVERY PHOTO OF THE SEASON IS SAFE.</strong></p><p>The expedition report went out with all its pictures. Sørensen printed the 3-2-1 rule and taped it above the camera shelf: three copies of anything that matters, on two kinds of media, one of them away from the station.</p></div></div>
+</div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Proof-first safety tools.</p>
+      </div>
+      <div>
+        <div class="colhead">Fix an error</div>
+        <a href="/guides/repair-corrupted-zip/">Corrupted ZIP file</a>
+        <a href="/guides/zip-file-wont-open/">A ZIP that will not open</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/guides/compressed-zipped-folder-is-invalid/">“Compressed (zipped) Folder is invalid”</a>
+        <a href="/guides/7-zip-errors/">7-Zip error messages</a>
+        <a href="/guides/tar-gz-errors/">tar / gzip: unexpected end of file</a>
+        <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
+        <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Repair a file</div>
+        <a href="/engine/structural-repair/">ZIP, TAR, GZIP, ISO repair</a>
+        <a href="/engine/repair-pdf/">Repair a PDF</a>
+        <a href="/engine/recover-office-documents/">Recover DOCX, XLSX, PPTX</a>
+        <a href="/engine/recover-sqlite-database/">Recover a SQLite database</a>
+        <a href="/engine/7z-recovery/">Recover a 7z archive</a>
+        <a href="/engine/open-rar-online/">Open a RAR file online</a>
+        <a href="/engine/check-file-integrity/">Check if a file is corrupted</a>
+        <a href="/tools/">All browser tools</a>
+      </div>
+      <div>
+        <div class="colhead">Products</div>
+        <a href="/studio/engine/">Full engine — free in your browser</a>
+        <a href="/engine/">How the engine works</a>
+        <a href="/recovery.html">Verified ZIP recovery</a>
+        <a href="/mobile.html">VERAQIS Archiver for Android</a>
+        <a href="/studio/">VERAQIS Studio (in-browser)</a>
+        <a href="/download.html">Downloads &amp; release status</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <div class="colhead">Evidence</div>
+        <a href="/reference/evidence-model/">Evidence model</a>
+        <a href="/testing.html">Test record</a>
+        <a href="/research/">Research</a>
+        <a href="/formats/zip/">ZIP format reference</a>
+        <a href="/formats/">All format references</a>
+        <a href="/play/">Archive safety games</a>
+        <a href="/reference/">Reference &amp; glossary</a>
+        <a href="/reports.html">Reports &amp; verification</a>
+      </div>
+      <div>
+        <div class="colhead">Company</div>
+        <a href="/about.html">About VERAQIS</a>
+        <a href="/contact.html">Contact / Support</a>
+        <a href="/security.html">Security</a>
+        <a href="/changelog.html">Changelog</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · offline-first, no telemetry · <span class="mono">v0.2.1 beta</span> ·
+      this site is statically hosted and does not upload files or send telemetry.
+      <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>
