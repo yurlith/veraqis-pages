@@ -825,7 +825,7 @@ function mirrorGarden() {
       [L('NEW · MIRROR CHAINS', 'НОВОЕ · ЦЕПОЧКИ ЗЕРКАЛ'), L('Levers turn mirrors by 90°. The last mirror has no lever — zap the node on its plinth.', 'Рычаги поворачивают зеркала на 90°. У последнего зеркала рычага нет — ударь током по узлу на его постаменте.'), true],
       [L('MISSION', 'МИССИЯ'), L('Hard: clear it in under 3:00.', 'Сложно: пройти быстрее чем за 3:00.'), true],
     ],
-    mission: { kind: 'time', sec: 180, text: L('clear it in under 3:00', 'пройти быстрее чем за 3:00') },
+    mission: { kind: 'time', t: 180, text: L('clear it in under 3:00', 'пройти быстрее чем за 3:00') },
     lesson: L('a beam is only dangerous until something stands in its way.', 'луч опасен, только пока у него на пути ничего нет.'),
     story: {
       intro: [

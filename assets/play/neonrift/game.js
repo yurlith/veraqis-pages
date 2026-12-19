@@ -1719,6 +1719,7 @@ function play(api) {
     shot.dir.copy(dir).setY(Math.max(dir.y, 0) + 0.25).normalize(); shot.t = clock; shot.wk = 'kick'; shot.at = null;
     hitBits(hit, hit.point.clone());
     fx.burst?.(hit.point.clone(), '#ffd9a8', 12, 3.2);
+    fx.impact?.(hit.point.clone(), hit.normal, '#ffe3b8', 1.7);
     if (!au.play('kick_hit', { at: hit.point, vol: 1 })) { sfx.tone(140, 0.09, 'square', 0.05, 60); sfx.noise(0.1, 0.06, 1800); }
     if (hh.active) { shakeCam(0.22); buzz(35); screenFx('chroma', 0.07); }
     st.kicks = (st.kicks || 0) + 1;
@@ -1849,10 +1850,11 @@ function play(api) {
     if (found) dir.copy(aimBest).sub(zapFrom).normalize();
     else dir.set(Math.sin(yaw), 0, Math.cos(yaw));
     shot.dir.copy(dir); shot.t = clock; shot.wk = wk || 'zap'; shot.at = null;
+    // muzzle flash (a zap without a gun gets a smaller one) and, for a gun, a spent casing (energy guns vent a puff)
+    if (fx.muzzle) fx.muzzle(zapFrom.clone(), dir, col, gun ? (wk === 'rail' ? 1.4 : gun.boom ? 1.25 : 1) : 0.6, b.pos.y);
     if (gun) {
       spendRound(hh, wk);
-      // muzzle flash and a spent casing (the energy guns vent a puff instead)
-      fx.burst?.(zapFrom.clone(), col, 6, 1.6);
+      if (!fx.muzzle) fx.burst?.(zapFrom.clone(), col, 6, 1.6);
       if (debris && (wk === 'blaster' || wk === 'scatter' || wk === 'rail')) { try { debris.casing(zapFrom.clone(), yaw, wk === 'rail' ? '#b9c2d0' : '#d4a24a'); } catch { /* ignore */ } }
       else fx.smoke?.(zapFrom.clone(), 1);
     }
@@ -1861,7 +1863,7 @@ function play(api) {
     try { hit = W.zap(zapFrom.clone(), dir.clone(), range, { dmg: 1 }); } catch { hit = null; }
     const end = hit && hit.point ? hit.point.clone() : zapFrom.clone().addScaledVector(dir, range);
     fx.beam?.(zapFrom.clone(), end, col, gun ? gun.width : 0.07);
-    if (hit) fx.sparkle?.(end.clone(), col);
+    if (hit) { if (fx.impact) fx.impact(end.clone(), hit.normal, col, ZAPPABLE.has(hit.kind) ? 1.25 : 0.75); else fx.sparkle?.(end.clone(), col); }
     if (gun) { if (!au.play(`gun_${wk}`, { at: zapFrom, vol: 0.8 })) sfx.tone(300, 0.09, 'sawtooth', 0.035, 140); } else sfx.zap();
     if (hit && ZAPPABLE.has(hit.kind)) {
       if (!au.play('hit', { at: end, vol: 0.7, delay: 0.03 })) sfx.tone(1320, 0.08, 'triangle', 0.04, 0, 0.05);
@@ -1883,11 +1885,13 @@ function play(api) {
     for (let r = 0; r < gun.rays; r++) {
       const dir = dir0.clone();
       if (gun.rays > 1) dir.applyAxisAngle(UP, (r / (gun.rays - 1) - 0.5) * 2 * gun.fan).normalize();
-      let o = from.clone(); let left = range; let end = null;
+      let o = from.clone(); let left = range; let end = null; let lastH = null;
       for (let k = 0; k <= gun.pierce; k++) {
         let h = null;
         try { h = W.zap(o.clone(), dir.clone(), left, { dmg: gun.dmg, stun: gun.stun }); } catch { h = null; }
         end = h && h.point ? h.point.clone() : o.clone().addScaledVector(dir, left);
+        if (h && h.point && fx.impact && (k < gun.pierce || !gun.boom)) fx.impact(end.clone(), h.normal, col, ZAPPABLE.has(h.kind) ? (gun.rays > 1 ? 0.8 : 1.2) : (gun.rays > 1 ? 0.5 : 0.75));
+        lastH = h;
         hitFx(h, end);
         if (!h || !gun.pierce || h.kind !== 'enemy') break;
         left -= h.dist + 0.8;
@@ -1905,7 +1909,7 @@ function play(api) {
         fx.burst?.(end.clone(), col, 30, 6);
         shakeCam(0.3);
         if (!au.play('boom', { at: end, vol: 0.85, ref: 6 }) && n) sfx.noise(0.25, 0.1, 900);
-      } else fx.sparkle?.(end.clone(), col);
+      } else if (!fx.impact || !lastH) fx.sparkle?.(end.clone(), col);
     }
     if (frags) shakeCam(0.25);
     if (wk === 'rail') shakeCam(0.15);
@@ -2389,6 +2393,38 @@ function play(api) {
   function updateMission() {
     if (!mission || ms.failed || over || mode !== 'play') return;
     if (mission.kind === 'time' && st.time > (Number(mission.t) || par)) failMission(L('the clock ran out', 'время вышло'));
+  }
+  // the mission, live: a line in the objectives panel (or in its place) with a countdown or a count, green when it is
+  // met, red and struck through the moment it fails
+  const misEl = mission ? h('div', { class: 'nr-mis', 'aria-hidden': 'true' }) : null;
+  let misT = 0, misKey = '', misPlaced = false;
+  function placeMission() {
+    if (!misEl || misPlaced) return;
+    misPlaced = true;
+    const panel = view.querySelector('.nr-obj:not(.nr-obj--chip)');
+    if (panel) panel.append(misEl); else { misEl.classList.add('nr-mis--solo'); view.append(misEl); }
+  }
+  function paintMission(dt) {
+    if (!misEl) return;
+    misT -= dt;
+    if (misT > 0) return;
+    misT = 0.25;
+    placeMission();
+    let extra = '', state = ms.failed ? 'failed' : '';
+    const k = mission.kind;
+    if (!ms.failed) {
+      if (k === 'time') { const left = Math.max(0, (Number(mission.t) || par) - st.time); extra = fmtTime(left); if (left < 15) state = 'warn'; }
+      else if (k === 'shards') { extra = `${W.shards || 0}/${W.shardsTotal || 0}`; if (missionMet()) state = 'done'; }
+      else if (k === 'coins' || k === 'allcoins') { const need = k === 'coins' ? Number(mission.n) || 1 : (pk ? pk.total : 0); extra = `${coinState.got}/${need}`; if (missionMet()) state = 'done'; }
+      else if (k === 'hunter') { const recs = (W.debug && W.debug.enemies) || []; const all = recs.filter((e) => defEnemies.includes(e.src)); extra = `${all.filter((e) => !e.alive).length}/${all.length}`; if (missionMet()) state = 'done'; }
+    }
+    const key = `${state}|${extra}|${LANG}`;
+    if (key === misKey) return;
+    const wasFailed = misKey.startsWith('failed');
+    misKey = key;
+    misEl.className = 'nr-mis' + (misEl.parentNode === view ? ' nr-mis--solo' : '') + (state ? ` is-${state}` : '');
+    misEl.textContent = `${state === 'failed' ? '✗' : state === 'done' ? '✓' : '★'} ${L('Mission', 'Миссия')}: ${tr(mission.text)}${extra ? ' · ' + extra : ''}`;
+    if (state === 'failed' && !wasFailed && !reducedMotion()) { misEl.classList.remove('is-shake'); void misEl.offsetWidth; misEl.classList.add('is-shake'); }
   }
   let bossShown = '';
   let bossT = 0;
@@ -2995,6 +3031,7 @@ function play(api) {
     if (mode === 'play') { checkStoryAt(); updateMission(); }
     updateDepth(dt);
     paintBoss(dt);
+    paintMission(dt);
     try { R.setShadowFocus?.(heroes[active].body.pos); } catch { /* ignore */ }
     try { fx.update?.(dt); } catch (err) { if (debug) console.warn(err); }
     try { R.render(dt); } catch (err) { if (debug) console.warn(err); }

@@ -2300,6 +2300,43 @@ function createFx(scene, camera, U, R) {
     rings.push({ mesh, mat, t: 0, dur: 0.5, radius: 3, col: new THREE.Color() });
   }
   let ringNext = 0;
+  // light splashes: a soft additive disc on the floor or a wall that stands in for the light a flash throws around
+  // (the scene has no point lights, and one would cost every material a light for the whole game)
+  const splashGeo = new THREE.PlaneGeometry(2, 2);
+  splashGeo.rotateX(-Math.PI / 2);
+  const splashes = [];
+  for (let i = 0; i < 8; i++) {
+    const mat = new THREE.MeshBasicMaterial({ map: dotTex, color: 0xffffff, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false,
+      side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+    const mesh = new THREE.Mesh(splashGeo, mat);
+    mesh.visible = false; mesh.frustumCulled = false; mesh.renderOrder = 7;
+    root.add(mesh);
+    splashes.push({ mesh, mat, t: 0, dur: 0.12, col: new THREE.Color() });
+  }
+  let splashNext = 0;
+  // scorch marks: a dark disc left on the surface a shot hit, fading over two seconds — the part of a hit that still
+  // reads against a bright desert, where additive light barely shows
+  const scorches = [];
+  for (let i = 0; i < 14; i++) {
+    const mat = new THREE.MeshBasicMaterial({ map: dotTex, color: 0x1a120c, transparent: true, opacity: 0, depthWrite: false,
+      side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 });
+    const mesh = new THREE.Mesh(splashGeo, mat);
+    mesh.visible = false; mesh.frustumCulled = false; mesh.renderOrder = 6;
+    root.add(mesh);
+    scorches.push({ mesh, mat, t: 0, dur: 2.2, a: 0.6 });
+  }
+  let scorchNext = 0;
+  const UPV = new THREE.Vector3(0, 1, 0), nv = new THREE.Vector3();
+  function splash(x, y, z, nrm, col, size, dur, gain) {
+    const sp = splashes[splashNext];
+    splashNext = (splashNext + 1) % splashes.length;
+    sp.col.copy(col).multiplyScalar(gain); sp.t = 0; sp.dur = dur;
+    sp.mesh.position.set(x + nrm.x * 0.04, y + nrm.y * 0.04, z + nrm.z * 0.04);
+    sp.mesh.quaternion.setFromUnitVectors(UPV, nrm);
+    sp.mesh.scale.setScalar(size);
+    sp.mat.color.copy(sp.col);
+    sp.mesh.visible = true;
+  }
   // beams
   const SEG = 28;
   const beamGeo = new THREE.BufferGeometry();
@@ -2401,6 +2438,7 @@ function createFx(scene, camera, U, R) {
       g.col.set(parseHex(color, '#5ee7ff')).multiplyScalar(2.2);
       g.t = 0; g.dur = R.reducedMotion ? 0.35 : 0.5; g.radius = radius;
       g.mesh.position.set(pos.x, pos.y + 0.06, pos.z);
+      g.mesh.quaternion.identity();
       g.mesh.scale.setScalar(0.01);
       g.mesh.visible = true;
       tc.copy(g.col);
@@ -2409,6 +2447,70 @@ function createFx(scene, camera, U, R) {
       for (let i = 0; i < k; i++) {
         const a = rnd() * TAU, sp = radius * (1.6 + rnd());
         glow.spawn(pos.x, pos.y + 0.15, pos.z, Math.cos(a) * sp, 0.6 + rnd(), Math.sin(a) * sp, tc.r, tc.g, tc.b, 1, 0.14, 0.02, 0.4 + rnd() * 0.2, 3, 2.5, 0);
+      }
+    },
+    // a gun going off: a hot core, a tongue of flame along the barrel, sparks thrown forward, light on the floor
+    muzzle(pos, dir, color = '#ffd166', power = 1, groundY = null) {
+      tc.set(parseHex(color, '#ffd166'));
+      const p = power, dx = dir.x, dy = dir.y, dz = dir.z;
+      glow.spawn(pos.x, pos.y, pos.z, 0, 0, 0, tc.r * 3.2, tc.g * 3.2, tc.b * 3.2, 1, 0.8 * p, 0.22 * p, 0.075, 0, 0, 0);
+      glow.spawn(pos.x, pos.y, pos.z, 0, 0, 0, 2.8, 2.8, 2.8, 1, 0.34 * p, 0.08, 0.05, 0, 0, 0);
+      for (let i = 1; i <= 4; i++) {
+        const d = i * 0.14 * p, sp = 5 + i * 1.5;
+        glow.spawn(pos.x + dx * d, pos.y + dy * d, pos.z + dz * d, dx * sp, dy * sp, dz * sp,
+          tc.r * 2.8, tc.g * 2.8, tc.b * 2.8, 1, (0.46 - i * 0.08) * p, 0.03, 0.05 + i * 0.01, 0, 9, 0);
+      }
+      const k = n(7 * p);
+      for (let i = 0; i < k; i++) {
+        const sp = 6 + rnd() * 7, jx = (rnd() - 0.5) * 0.9, jy = (rnd() - 0.3) * 0.6, jz = (rnd() - 0.5) * 0.9;
+        glow.spawn(pos.x, pos.y, pos.z, (dx + jx) * sp, (dy + jy) * sp + 0.6, (dz + jz) * sp,
+          tc.r * 2.5 + 0.3, tc.g * 2.5 + 0.3, tc.b * 2.5 + 0.3, 1, 0.075, 0.01, 0.14 + rnd() * 0.12, 6, 4, 0);
+      }
+      if (groundY !== null && groundY !== undefined && pos.y - groundY < 3) splash(pos.x + dx * 0.6, groundY, pos.z + dz * 0.6, UPV, tc, 2.4 * p, 0.09, 0.85);
+    },
+    // a shot or a blow landing: a flash, hot sparks that leap off the surface and fall, a ring and light on the
+    // surface; `power` ~0.7 for a wall, ~1.2 for a creature, ~1.7 for a kick
+    impact(pos, normal, color = '#fff2b0', power = 1) {
+      tc.set(parseHex(color, '#fff2b0'));
+      nv.set(normal ? normal.x : 0, normal ? normal.y : 1, normal ? normal.z : 0);
+      if (nv.lengthSq() < 0.01) nv.set(0, 1, 0); else nv.normalize();
+      const x = pos.x + nv.x * 0.06, y = pos.y + nv.y * 0.06, z = pos.z + nv.z * 0.06;
+      glow.spawn(x, y, z, 0, 0, 0, tc.r * 3.4, tc.g * 3.4, tc.b * 3.4, 1, 1.15 * power, 0.3 * power, 0.13, 0, 0, 0);
+      glow.spawn(x, y, z, 0, 0, 0, 3, 3, 3, 1, 0.5 * power, 0.08, 0.07, 0, 0, 0);
+      const k = n(15 * power), sq = Math.sqrt(power);
+      for (let i = 0; i < k; i++) {
+        let vx = rnd() * 2 - 1, vy = rnd() * 2 - 1, vz = rnd() * 2 - 1;
+        const l = Math.hypot(vx, vy, vz) || 1; vx /= l; vy /= l; vz /= l;
+        if (vx * nv.x + vy * nv.y + vz * nv.z < 0) { vx = -vx; vy = -vy; vz = -vz; }
+        const sp = (3.5 + rnd() * 5.5) * sq;
+        vx = (vx * 0.7 + nv.x * 0.6) * sp; vy = (vy * 0.7 + nv.y * 0.6) * sp + 1.4; vz = (vz * 0.7 + nv.z * 0.6) * sp;
+        const hot = rnd() < 0.5;
+        glow.spawn(x, y, z, vx, vy, vz, hot ? 3.2 : tc.r * 2.8 + 0.6, hot ? 2.6 : tc.g * 2.8 + 0.6, hot ? 1.3 : tc.b * 2.8 + 0.6,
+          1, 0.1 + rnd() * 0.06, 0.015, 0.3 + rnd() * 0.4, 11, 1.1, 0);
+      }
+      const sc = scorches[scorchNext];
+      scorchNext = (scorchNext + 1) % scorches.length;
+      sc.t = 0; sc.dur = 2.2; sc.a = Math.min(0.75, 0.42 + 0.18 * power);
+      sc.mesh.position.set(pos.x + nv.x * 0.02, pos.y + nv.y * 0.02, pos.z + nv.z * 0.02);
+      sc.mesh.quaternion.setFromUnitVectors(UPV, nv);
+      sc.mesh.rotateY(rnd() * TAU);
+      sc.mesh.scale.setScalar(0.22 + 0.16 * power);
+      sc.mat.opacity = sc.a;
+      sc.mesh.visible = true;
+      const g = rings[ringNext];
+      ringNext = (ringNext + 1) % rings.length;
+      g.col.copy(tc).multiplyScalar(1.8);
+      g.t = 0; g.dur = 0.22; g.radius = 0.8 * power;
+      g.mesh.position.set(x, y, z);
+      g.mesh.quaternion.setFromUnitVectors(UPV, nv);
+      g.mesh.scale.setScalar(0.01);
+      g.mesh.visible = true;
+      splash(pos.x, pos.y, pos.z, nv, tc, 2 * power, 0.14, 0.75);
+      if (power >= 1.4) {
+        for (let i = 0; i < 2; i++) {
+          const gg = 0.22 + rnd() * 0.1;
+          soft.spawn(x, y, z, nv.x * 0.8 + (rnd() - 0.5), nv.y * 0.8 + 0.6, nv.z * 0.8 + (rnd() - 0.5), gg, gg, gg * 1.05, 0.35, 0.25, 0.9 + rnd() * 0.4, 0.7 + rnd() * 0.4, -0.5, 1.6, 0);
+        }
       }
     },
     beam(from, to, color = '#5ee7ff', width = 0.08) {
@@ -2486,6 +2588,20 @@ function createFx(scene, camera, U, R) {
         const e = 1 - (1 - k) * (1 - k) * (1 - k);
         g.mesh.scale.setScalar(0.2 + (g.radius - 0.2) * e);
         g.mat.color.copy(g.col).multiplyScalar((1 - k) * (1 - k));
+      }
+      for (const sc of scorches) {
+        if (!sc.mesh.visible) continue;
+        sc.t += dt;
+        const k = sc.t / sc.dur;
+        if (k >= 1) { sc.mesh.visible = false; continue; }
+        sc.mat.opacity = sc.a * (k < 0.6 ? 1 : 1 - (k - 0.6) / 0.4);
+      }
+      for (const sp of splashes) {
+        if (!sp.mesh.visible) continue;
+        sp.t += dt;
+        const k = sp.t / sp.dur;
+        if (k >= 1) { sp.mesh.visible = false; continue; }
+        sp.mat.color.copy(sp.col).multiplyScalar((1 - k) * (1 - k));
       }
       for (const b of beams) {
         if (!b.mesh.visible) continue;
