@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>По цепочке: таблица FAT и фрагментированные файлы | VERAQIS Academy</title>
+<meta name="description" content="Кластеры файла не всегда лежат подряд. Таблица FAT говорит, какой кластер идёт следующим, — а без неё вырезанный снимок может развалиться на середине." />
+<link rel="canonical" href="https://veraqis.tech/academy/ru/file-recovery/cluster-chains/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/file-recovery/cluster-chains/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/file-recovery/cluster-chains/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/file-recovery/cluster-chains/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="По цепочке: таблица FAT и фрагментированные файлы" />
+<meta property="og:description" content="Кластеры файла не всегда лежат подряд. Таблица FAT говорит, какой кластер идёт следующим, — а без неё вырезанный снимок может развалиться на середине." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/ru/file-recovery/cluster-chains/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Академия", "item": "https://veraqis.tech/academy/ru/"}, {"@type": "ListItem", "position": 3, "name": "Удалено — не значит потеряно: как восстанавливают файлы", "item": "https://veraqis.tech/academy/ru/file-recovery/"}, {"@type": "ListItem", "position": 4, "name": "По цепочке: таблица FAT и фрагментированные файлы", "item": "https://veraqis.tech/academy/ru/file-recovery/cluster-chains/"}]}, {"@type": "LearningResource", "name": "По цепочке: таблица FAT и фрагментированные файлы", "description": "Кластеры файла не всегда лежат подряд. Таблица FAT говорит, какой кластер идёт следующим, — а без неё вырезанный снимок может развалиться на середине.", "inLanguage": "ru", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Удалено — не значит потеряно: как восстанавливают файлы", "url": "https://veraqis.tech/academy/ru/file-recovery/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Перейти к содержимому</a>
+<header>
+  <div class="wrap">
+    <nav aria-label="Основное меню">
+      <a class="brand" href="/">
+        <svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        VERAQIS
+      </a>
+      <span class="pill beta">beta</span>
+      <div class="links">
+        <a href="/recovery.html">Восстановление</a>
+        <a href="/studio/engine/">Движок</a>
+        <a href="/mobile.html">Android</a>
+        <a href="/play/">Игры</a>
+        <a href="/academy/ru/" class="active">Академия</a>
+        <a href="/guides/">Руководства</a>
+        <a href="/research/">Исследования</a>
+        <a href="/sqlite/">SQLite</a>
+        <a href="/archives/">Архивы</a>
+        <a href="/docs.html">Документация</a>
+        <a href="/download.html">Скачать</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/ru/file-recovery/">Удалено — не значит потеряно: как восстанавливают файлы</a> · урок 4 / 4</p>
+<h1>По цепочке: таблица FAT и фрагментированные файлы</h1>
+<p class="lead">Кластеры файла не всегда лежат подряд. Таблица FAT говорит, какой кластер идёт следующим, — а без неё вырезанный снимок может развалиться на середине.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene"><img src="/assets/academy/art/cluster-chains.svg" alt="На экране стрелки перескакивают между разбросанными кластерами, связывая куски одного снимка; Мира смотрит по видеосвязи." width="800" height="340" /><figcaption class="ac-talk"><p class="ac-line"><img class="ac-who" src="/assets/academy/art/face-mira.svg" alt="" width="40" height="40" /><span><b title="радистка станции «Аврора»">Мира</b> Октябрьский образ старый, но на нём ничего не удалялось. Это поможет?</span></p><p class="ac-line"><img class="ac-who" src="/assets/academy/art/face-tess.svg" alt="" width="40" height="40" /><span><b title="старший инженер лаборатории восстановления">Тесс</b> Очень. В его FAT цела каждая цепочка. Новичок, иди по стрелкам.</span></p></figcaption></figure>
+<div class="ac-story"><p class="who">Лаборатория восстановления, 12:15</p><p>Бит вырезал сорок снимков. Большинство в порядке. У шести верхняя половина идеальна, а ниже — серые полосы. Мира кое-что вспоминает: в октябре она сделала полный образ карты, и тогда ничего удалено не было, так что FAT там цела.</p></div>
+<div class="ac-learn"><h2>FAT — это цепочка чисел «следующий»</h2><p>В таблице размещения файлов по одной записи на каждый кластер. В записи — номер <strong>следующего</strong> кластера того же файла, особая отметка <strong>конца файла</strong>, если кластер последний, или 0, если он свободен. Запись в папке даёт только первый кластер, а FAT — все остальные, по одному прыжку.</p>
+<p class="ac-formula">начало 2 → FAT[2] = 7 → FAT[7] = 3 → FAT[3] = EOF &nbsp;⇒&nbsp; кластеры 2, 7, 3</p>
+<h2>Почему файлы дробятся</h2><p>Когда диск почти полон или на нём то тут, то там удаляли файлы, новый файл записывается в те промежутки, что свободны. Большой снимок может оказаться разбросан по карте несколькими кусками. Это <strong>фрагментация</strong>, и FAT справляется с ней легко — пока сама FAT существует.</p>
+<h2>Почему карвинг ломается</h2><p>У программы карвинга FAT нет, поэтому она просто копирует кластеры, идущие за заголовком, один за другим. Если снимок прыгает с кластера 21 на кластер 40, вырезанная копия возьмёт кластер 22 — кусок чужого файла, — и картинка с этого места превратится в серые полосы. Удаление файла в FAT тоже стирает его цепочку, поэтому даже только что удалённый фрагментированный файл вернуть трудно. Программы получше заглядывают в сами данные, чтобы найти кластер, который действительно продолжает картинку. Именно это ты сделаешь в финальной миссии.</p></div>
+<h2>Попробуй сам</h2>
+<div id="ac-widget"><noscript>Для этой части нужен JavaScript.</noscript></div>
+<h2>Задания</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Снимок восстановлен: <strong>AURORA04.JPG — вся команда на льду</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/ru/file-recovery/file-signatures/">← Магические числа: как найти файлы, когда таблицы нет</a><a class="btn primary" href="/academy/ru/file-recovery/rescue-the-photos/">Финальная миссия: последний снимок →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "file-recovery", "slug": "cluster-chains", "badge": "Следопыт цепочек", "bonus": 50, "widget": {"name": "chain", "opts": {}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "input", "points": 10, "q": "Файл начинается с кластера 5. FAT[5] = 6, FAT[6] = 9, FAT[9] = EOF. Сколько кластеров он занимает?", "who": "bit", "whoName": "Бит", "kind": "num", "digest": "73dc11336ae942ec77ebb293c628f8d1fd783e121547694f2db88e3d7bd73441"}, {"id": "t2", "type": "input", "points": 10, "q": "В той же цепочке — в каком кластере лежит конец файла?", "who": "bit", "whoName": "Бит", "kind": "num", "digest": "506c8a53a12548b21760285bdcec639594c2fe9c1fe40afd1557be563c3b98d3"}, {"id": "t3", "type": "input", "points": 10, "q": "Начало — 2. FAT[2] = 7, FAT[7] = 3, FAT[3] = 8, FAT[8] = EOF. Какой кластер идёт третьим?", "who": "tess", "whoName": "Тесс", "kind": "num", "digest": "6dbbd86606fa06ea00a69741259fac97caba0ed97d2ac1fda256e9fe19f70574"}, {"id": "t4", "type": "input", "points": 15, "q": "Файл занимает 3 кластера по 4096 байт, а в его записи указан размер 9 000 байт. Сколько байт последнего кластера — настоящие данные?", "who": "tess", "whoName": "Тесс", "hint": "Первые два кластера заполнены целиком: 2 × 4096.", "kind": "num", "digest": "ec437812e742636e0b00549bb508e2979c8aaf3b945391844083d7b5039e138f"}, {"id": "t5", "type": "choice", "points": 10, "q": "Мой лучший снимок лежал в кластерах 20, 21 и 40. Программа карвинга копирует подряд, начиная с кластера 20. Как будет выглядеть результат?", "who": "mira", "whoName": "Мира", "options": ["Идеально — карвинг всегда находит куски", "Никак — заголовка нет", "Верхние две трети в порядке, дальше мусор из кластера 22", "Вверх ногами"], "digest": "f69b1b03a6ad346d2158def026da7d195dabae6c074773882838d5f15e02bb48"}, {"id": "t6", "type": "choice", "points": 10, "q": "Так почему из-за моего форматирования большие снимки стало так трудно вернуть?", "who": "chief", "whoName": "Сёренсен", "options": ["Оно перемешало байты снимков", "Оно очистило FAT, поэтому ссылки «следующий кластер» пропали и остались только данные", "Оно уменьшило кластеры", "Дело не в нём — большие снимки трудно вернуть всегда"], "digest": "86e6640c03c4cd2119681190e89060cf4ea7943c51ce38deee5f7f00e193bfbc"}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Инструменты безопасности, где всё доказуемо.</p>
+      </div>
+            <div>
+        <div class="colhead">Исправить ошибку</div>
+        <a href="/guides/repair-corrupted-zip/">Повреждённый ZIP-файл</a>
+        <a href="/guides/zip-file-wont-open/">ZIP не открывается</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/tools/zip-checker/">Проверить ZIP в браузере</a>
+        <a href="/guides/">Все руководства</a>
+      </div>
+      <div>
+        <div class="colhead">Продукты</div>
+        <a href="/studio/engine/">Полный движок — бесплатно в браузере</a>
+        <a href="/engine/">Как работает движок</a>
+        <a href="/recovery.html">Проверяемое восстановление ZIP</a>
+        <a href="/mobile.html">VERAQIS Archiver для Android</a>
+        <a href="/studio/">VERAQIS Studio (в браузере)</a>
+        <a href="/download.html">Загрузки и статус релизов</a>
+        <a href="/pricing.html">Цены</a>
+      </div>
+      <div>
+        <div class="colhead">Доказательства</div>
+        <a href="/reference/evidence-model/">Модель доказательств</a>
+        <a href="/testing.html">Журнал тестов</a>
+        <a href="/research/">Исследования</a>
+        <a href="/formats/zip/">Справочник по формату ZIP</a>
+        <a href="/formats/">Все справочники форматов</a>
+        <a href="/play/">Игры о безопасности архивов</a>
+        <a href="/reference/">Справочник и глоссарий</a>
+        <a href="/reports.html">Отчёты и проверка</a>
+      </div>
+      <div>
+        <div class="colhead">Компания</div>
+        <a href="/about.html">О VERAQIS</a>
+        <a href="/contact.html">Контакты и поддержка</a>
+        <a href="/security.html">Безопасность</a>
+        <a href="/changelog.html">Журнал изменений</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · <span class="mono">v0.2.1 beta</span></p>
+  </div>
+</footer>
+</body>
+</html>

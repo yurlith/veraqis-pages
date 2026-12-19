@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Sectors, clusters and slack: how a disk stores a file | VERAQIS Academy</title>
+<meta name="description" content="A disk does not store files byte by byte. It hands out fixed-size clusters — and that is the first reason a deleted file can come back." />
+<link rel="canonical" href="https://veraqis.tech/academy/file-recovery/clusters-and-slack/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/file-recovery/clusters-and-slack/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/file-recovery/clusters-and-slack/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/file-recovery/clusters-and-slack/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Sectors, clusters and slack: how a disk stores a file" />
+<meta property="og:description" content="A disk does not store files byte by byte. It hands out fixed-size clusters — and that is the first reason a deleted file can come back." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/file-recovery/clusters-and-slack/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Academy", "item": "https://veraqis.tech/academy/"}, {"@type": "ListItem", "position": 3, "name": "Deleted, not gone: how file recovery works", "item": "https://veraqis.tech/academy/file-recovery/"}, {"@type": "ListItem", "position": 4, "name": "Sectors, clusters and slack: how a disk stores a file", "item": "https://veraqis.tech/academy/file-recovery/clusters-and-slack/"}]}, {"@type": "LearningResource", "name": "Sectors, clusters and slack: how a disk stores a file", "description": "A disk does not store files byte by byte. It hands out fixed-size clusters — and that is the first reason a deleted file can come back.", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Deleted, not gone: how file recovery works", "url": "https://veraqis.tech/academy/file-recovery/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        VERAQIS
+      </a>
+      <span class="pill beta">beta</span>
+      <div class="links">
+        <a href="/recovery.html">Recovery</a>
+        <a href="/studio/engine/">Engine</a>
+        <a href="/mobile.html">Android</a>
+        <a href="/play/">Play</a>
+        <a href="/academy/" class="active">Academy</a>
+        <a href="/guides/">Guides</a>
+        <a href="/research/">Research</a>
+        <a href="/sqlite/">SQLite</a>
+        <a href="/archives/">Archives</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/download.html">Download</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/file-recovery/">Deleted, not gone: how file recovery works</a> · lesson 1 / 4</p>
+<h1>Sectors, clusters and slack: how a disk stores a file</h1>
+<p class="lead">A disk does not store files byte by byte. It hands out fixed-size clusters — and that is the first reason a deleted file can come back.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene"><img src="/assets/academy/art/clusters-and-slack.svg" alt="Tess points at a grid of clusters on the lab screen, one file filling four of them; Bit holds the copied card." width="800" height="340" /><figcaption class="ac-talk"><p class="ac-line"><img class="ac-who" src="/assets/academy/art/face-tess.svg" alt="" width="40" height="40" /><span><b title="senior engineer at the recovery lab">Tess</b> Rule one of recovery: we never write a single byte to the patient. Bit copies the card, and we work on the copy.</span></p><p class="ac-line"><img class="ac-who" src="/assets/academy/art/face-bit.svg" alt="" width="40" height="40" /><span><b title="the lab’s helper drone">Bit</b> Copy done! Now let me show you how a photo lies on it — in clusters.</span></p></figcaption></figure>
+<div class="ac-story"><p class="who">Recovery lab, 10:05</p><p>The card arrived in a padded envelope with a note from Mira: “Please. Every photo of the season.” Before we try anything, let us see how a card stores a file in the first place.</p></div>
+<div class="ac-learn"><h2>Sectors and clusters</h2><p>A disk or memory card is read and written in <strong>sectors</strong> — small blocks of a fixed size, traditionally 512 bytes (newer drives use 4096). File systems group several sectors into a <strong>cluster</strong>, the smallest piece of space they will hand to a file. On a camera card a cluster is often 32 KiB; in this course we use 4096 bytes to keep the numbers small.</p>
+<h2>A file takes whole clusters</h2><p>A file always gets a whole number of clusters, rounded up. Whatever is left over in its last cluster is called <strong>slack</strong>: space that belongs to the file but holds none of its data.</p>
+<p class="ac-formula">clusters = ⌈size ÷ cluster size⌉ &nbsp;·&nbsp; slack = clusters × cluster size − size</p>
+<p>A 10-byte note still takes one full cluster. That is the price for simple bookkeeping: a 2 GiB card with 32 KiB clusters has only 65,536 of them to keep track of, instead of two billion bytes.</p>
+<h2>Data here, bookkeeping there</h2><p>The file system keeps its records — names, sizes, which clusters belong to which file — in a separate table at the start of the disk. The photo itself sits in the clusters. Keep that split in mind: deleting and formatting mostly change the <em>table</em>, not the clusters. That is why recovery is possible at all.</p></div>
+<h2>Try it</h2>
+<div id="ac-widget"><noscript>This part needs JavaScript.</noscript></div>
+<h2>Tasks</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Photo recovered: <strong>AURORA01.JPG — the tower at dusk</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/file-recovery/">← Deleted, not gone: how file recovery works</a><a class="btn primary" href="/academy/file-recovery/what-delete-does/">What deleting a file really does →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "file-recovery", "slug": "clusters-and-slack", "badge": "Cluster counter", "bonus": 50, "widget": {"name": "fclusters", "opts": {"size": 13000, "cl": 4096}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "input", "points": 10, "q": "Clusters are 4096 bytes. A photo is 10,000 bytes. How many clusters does it take?", "who": "bit", "whoName": "Bit", "hint": "Two clusters hold 8,192 bytes. Is that enough?", "kind": "num", "digest": "73dc11336ae942ec77ebb293c628f8d1fd783e121547694f2db88e3d7bd73441"}, {"id": "t2", "type": "input", "points": 10, "q": "And how many bytes of slack are left in its last cluster?", "who": "tess", "whoName": "Tess", "hint": "3 × 4096 − 10,000", "kind": "num", "digest": "649d1688c2df59997c0b0ee16bfc2a54d44e83695826b72dbb862e0a95fd7b40"}, {"id": "t3", "type": "input", "points": 10, "q": "Sectors are 512 bytes. How many sectors make one 4096-byte cluster?", "who": "bit", "whoName": "Bit", "kind": "num", "digest": "0cb9dd2d5bcba6f8d9da53993fb3e6b1244a713a874628281eaf4c4414b8016d"}, {"id": "t4", "type": "choice", "points": 10, "q": "Mira saves a 1-byte text file on a disk with 4096-byte clusters. How much space does it really take?", "who": "mira", "whoName": "Mira", "explain": "The smallest piece a file can get is a whole cluster.", "options": ["1 byte", "512 bytes — one sector", "4096 bytes — one cluster", "Nothing until the disk is full"], "digest": "08737c9663b612c54f3a20ce92a1b67c2a38f156dd6dcaef645cd326e4df83ed"}, {"id": "t5", "type": "input", "points": 15, "q": "The camera card holds 2 GiB and uses 32 KiB clusters. How many clusters is that?", "who": "chief", "whoName": "Sørensen", "hint": "2 GiB = 2 × 1024 × 1024 KiB. Divide by 32.", "kind": "num", "digest": "ec53b427f5a0bc688f27059dccadd1dbb72eb534fcf10f29f9403465e37039dc"}, {"id": "t6", "type": "choice", "points": 10, "q": "Where does the file system keep the list of which clusters belong to which file?", "who": "tess", "whoName": "Tess", "explain": "And the next lesson shows what “Delete” does to that table.", "options": ["Inside every cluster, next to the data", "In a separate table at the start of the disk", "Nowhere — the disk remembers by itself", "In the camera’s memory"], "digest": "86e6640c03c4cd2119681190e89060cf4ea7943c51ce38deee5f7f00e193bfbc"}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Proof-first safety tools.</p>
+      </div>
+      <div>
+        <div class="colhead">Fix an error</div>
+        <a href="/guides/repair-corrupted-zip/">Corrupted ZIP file</a>
+        <a href="/guides/zip-file-wont-open/">A ZIP that will not open</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/guides/compressed-zipped-folder-is-invalid/">“Compressed (zipped) Folder is invalid”</a>
+        <a href="/guides/7-zip-errors/">7-Zip error messages</a>
+        <a href="/guides/tar-gz-errors/">tar / gzip: unexpected end of file</a>
+        <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
+        <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Repair a file</div>
+        <a href="/engine/structural-repair/">ZIP, TAR, GZIP, ISO repair</a>
+        <a href="/engine/repair-pdf/">Repair a PDF</a>
+        <a href="/engine/recover-office-documents/">Recover DOCX, XLSX, PPTX</a>
+        <a href="/engine/recover-sqlite-database/">Recover a SQLite database</a>
+        <a href="/engine/7z-recovery/">Recover a 7z archive</a>
+        <a href="/engine/open-rar-online/">Open a RAR file online</a>
+        <a href="/engine/check-file-integrity/">Check if a file is corrupted</a>
+        <a href="/tools/">All browser tools</a>
+      </div>
+      <div>
+        <div class="colhead">Products</div>
+        <a href="/studio/engine/">Full engine — free in your browser</a>
+        <a href="/engine/">How the engine works</a>
+        <a href="/recovery.html">Verified ZIP recovery</a>
+        <a href="/mobile.html">VERAQIS Archiver for Android</a>
+        <a href="/studio/">VERAQIS Studio (in-browser)</a>
+        <a href="/download.html">Downloads &amp; release status</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <div class="colhead">Evidence</div>
+        <a href="/reference/evidence-model/">Evidence model</a>
+        <a href="/testing.html">Test record</a>
+        <a href="/research/">Research</a>
+        <a href="/formats/zip/">ZIP format reference</a>
+        <a href="/formats/">All format references</a>
+        <a href="/play/">Archive safety games</a>
+        <a href="/reference/">Reference &amp; glossary</a>
+        <a href="/reports.html">Reports &amp; verification</a>
+      </div>
+      <div>
+        <div class="colhead">Company</div>
+        <a href="/about.html">About VERAQIS</a>
+        <a href="/contact.html">Contact / Support</a>
+        <a href="/security.html">Security</a>
+        <a href="/changelog.html">Changelog</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · offline-first, no telemetry · <span class="mono">v0.2.1 beta</span> ·
+      this site is statically hosted and does not upload files or send telemetry.
+      <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>
