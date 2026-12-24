@@ -8,9 +8,12 @@
 const AUTH_KEY = 'nr-online-auth';                              // shared with assets/play/neonrift/net.js
 const CONFIG = '/assets/play/neonrift/online.json';             // { supabaseUrl, anonKey (publishable), providers }
 const VENDOR = '/assets/play/vendor/supabase.min.js';
+const BACK_KEY = 'vq-back';                                    // where to return after signing in
 const AVATARS = ['🛰️', '🦊', '🪨', '🔮', '🧭', '🧪', '🛡️', '🗝️', '🐙', '🦉', '⚡', '❄️'];
 
 let api = null;            // { store, L, h, toast } from academy.js
+let conf = null;           // online.json, once it was needed
+let cameBackWithError = false;
 let sbP = null;            // Promise<client | null>
 let sb = null;
 let session = null;
@@ -89,7 +92,7 @@ function client() {
   if (!sbP) sbP = (async () => {
     const r = await fetch(CONFIG, { cache: 'no-cache' });
     if (!r.ok) return null;
-    const cfg = await r.json();
+    const cfg = await r.json(); conf = cfg;
     const url = String(cfg && cfg.supabaseUrl || '').replace(/\/$/, '');
     if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url) || !/^(sb_publishable_[A-Za-z0-9_-]{10,}|eyJ[\w-]+\.[\w-]+\.[\w-]+)$/.test(cfg.anonKey || '') || !cspAllows(url)) return null;
     const { createClient } = await import(VENDOR);
@@ -160,7 +163,25 @@ function onReset() {
 }
 
 // ------------------------------------------------------------------ actions
-const here = () => location.origin + location.pathname;
+const ruPage = () => location.pathname.startsWith('/academy/ru/');
+const profile = () => (ruPage() ? '/academy/ru/profile/' : '/academy/profile/');
+const here = () => location.origin + profile();      // the address the account service knows; from there we go on to the page the person left
+const inside = (v) => { try { const u = new URL(v, location.origin); return u.origin === location.origin && /^\/(academy|play)\//.test(u.pathname) && !/\/profile\/$/.test(u.pathname) ? u.pathname + u.search + u.hash : ''; } catch { return ''; } };
+// the lesson to return to: this page, or — on the profile page — the one the person came from
+export function backTo() {
+  if (!/\/profile\/$/.test(location.pathname)) return inside(location.href);
+  try { return inside(qs().get('back') || '') || inside(JSON.parse(sessionStorage.getItem(BACK_KEY) || '{}').to || '') || (document.referrer ? inside(document.referrer) : ''); } catch { return ''; }
+}
+const keepBack = () => { try { sessionStorage.setItem(BACK_KEY, JSON.stringify({ to: backTo(), at: Date.now(), go: true })); } catch { /* no storage: stay on the profile page */ } };
+function takeBack() {                                 // set just before leaving for Google, used once
+  try { const b = JSON.parse(sessionStorage.getItem(BACK_KEY) || '{}'); if (!b.go) return ''; sessionStorage.setItem(BACK_KEY, JSON.stringify({ to: b.to })); return Date.now() - b.at < 9e5 ? inside(b.to || '') : ''; } catch { return ''; }
+}
+async function toGoogle(c, link) {
+  if (conf && conf.googleDirect && conf.googleClientId) { const m = await import('../auth/google.js'); await m.goGoogle(conf.googleClientId, { back: backTo() || profile(), link }); return {}; }
+  keepBack();
+  return link ? c.auth.linkIdentity({ provider: 'google', options: { redirectTo: here() } })      // keep the same account and its progress
+    : c.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: here() } });
+}
 async function need() {
   const c = await client();
   if (!c) { setStatus('off'); throw new Error('off'); }
@@ -178,14 +199,12 @@ export const actions = {
     try {
       const c = await need(); setStatus('busy');
       const u = user();
-      const { error } = u && u.anon
-        ? await c.auth.linkIdentity({ provider: 'google', options: { redirectTo: here() } })      // keep the same account and its progress
-        : await c.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: here() } });
+      const { error } = await toGoogle(c, !!(u && u.anon));
       if (error) throw error;
     } catch (e) { if (e.message !== 'off') setStatus('error', fail(e)); }
   },
   // the Google account already has an Academy/Neon Rift account: switch to it (this browser's progress is merged into it)
-  async googleSwitch() { try { const c = await need(); const { error } = await c.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: here() } }); if (error) throw error; } catch (e) { if (e.message !== 'off') setStatus('error', fail(e)); } },
+  async googleSwitch() { try { const c = await need(); const { error } = await toGoogle(c, false); if (error) throw error; } catch (e) { if (e.message !== 'off') setStatus('error', fail(e)); } },
   async signOut() { try { const c = await need(); await c.auth.signOut(); } catch { /* already out */ } },
   async remove() {
     try {
@@ -204,7 +223,7 @@ function card(root) {
   try {
     const q = qs();
     if (q.get('error_code') === 'identity_already_exists') linkClash = true;
-    if (q.has('error') || q.has('error_code')) { const u = new URL(location.href); for (const k of ['error', 'error_code', 'error_description']) u.searchParams.delete(k); history.replaceState(null, '', u.pathname + (u.search || '') + u.hash); }
+    if (q.has('error') || q.has('error_code')) { cameBackWithError = true; const u = new URL(location.href); for (const k of ['error', 'error_code', 'error_description']) u.searchParams.delete(k); history.replaceState(null, '', u.pathname + (u.search || '') + u.hash); }
   } catch { /* ignore */ }
   const privacy = h('a', { href: '/privacy.html#accounts' }, L('Privacy', 'Конфиденциальность'));
   const draw = () => {
@@ -237,11 +256,34 @@ function card(root) {
         } }, L('Delete account', 'Удалить аккаунт'))),
       h('p', { class: 'note' }, privacy));
     }
+    const back = backTo(); if (back) kids.splice(1, 0, h('p', {}, h('a', { class: 'btn ghost', href: back }, L('← Back to the lesson', '← Вернуться к уроку'))));
     if (note) kids.push(h('p', { class: 'note', role: 'status' }, note));
     root.replaceChildren(...kids.filter(Boolean));
   };
   watchers.add(draw); draw();
 }
+
+// ------------------------------------------------------------------ sign-in from any lesson, without leaving it
+let dlg = null;
+export async function openLogin() {
+  const { L, h } = api;
+  if (!conf) { try { const r = await fetch(CONFIG, { cache: 'no-cache' }); conf = r.ok ? await r.json() : null; } catch { conf = null; } }
+  if (!conf) { api.toast(L('Accounts are switched off right now.', 'Аккаунты сейчас выключены.')); return; }
+  if (!dlg) {
+    const msg = h('p', { class: 'note', role: 'status' }), close = () => dlg.close();
+    const g = h('button', { type: 'button', class: 'btn primary', onclick: actions.google }, L('Continue with Google', 'Войти через Google'));
+    const q = h('button', { type: 'button', class: 'btn ghost', onclick: async () => { await actions.quick(); if (user()) close(); } }, L('Quick account (no email)', 'Быстрый аккаунт (без почты)'));
+    dlg = h('dialog', { class: 'ac-login', 'aria-label': L('Sign in', 'Вход') }, h('h2', {}, L('Save your progress', 'Сохранить прогресс')),
+      h('p', {}, L('Sign in and your points and badges stay with you on any device. You will come back to this very page.', 'Войди — баллы и значки останутся с тобой на любом устройстве. После входа ты вернёшься на эту же страницу.')),
+      h('div', { class: 'ac-row' }, g, q), msg,
+      h('p', { class: 'note' }, L('Signing in contacts our account service (Supabase) and stores your progress there. Without it nothing leaves this browser. ', 'При входе сайт обращается к сервису аккаунтов (Supabase) и хранит там твой прогресс. Без входа ничего не покидает этот браузер. '), h('a', { href: '/privacy.html#accounts' }, L('Privacy', 'Конфиденциальность'))),
+      h('button', { type: 'button', class: 'btn ghost ac-login-x', onclick: close }, L('Not now', 'Не сейчас')));
+    document.body.append(dlg); dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });
+    watchers.add(() => { const b = status === 'busy'; g.disabled = q.disabled = b; msg.textContent = b ? L('One moment…', 'Секунду…') : note; });
+  }
+  dlg.showModal();
+}
+export const onStatus = (f) => { watchers.add(f); f(); };
 
 // ------------------------------------------------------------------ start (called by academy.js on every Academy page)
 export async function start(a) {
@@ -257,5 +299,6 @@ export async function start(a) {
   if (!hasTrace()) return;
   const c = await client();
   if (!c) { setStatus('off'); return; }
-  if (!user()) setStatus('out');      // with a session, the auth event starts the first sync
+  if (!user()) { setStatus('out'); return; }      // with a session, the auth event starts the first sync
+  if (root && !cameBackWithError) { const to = takeBack(); if (to) location.replace(to); }      // just back from Google: on to the lesson the person left
 }

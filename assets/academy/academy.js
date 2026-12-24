@@ -216,13 +216,16 @@ function coursePages() {
 function chip() {
   const slot = document.querySelector('.ac-me');
   if (!slot) return;
+  let cloud = null;
   const draw = () => {
-    const s = store.get(); const r = rankOf(s.points);
-    slot.replaceChildren(h('a', { href: LANG === 'ru' ? '/academy/ru/profile/' : '/academy/profile/', class: 'ac-chip' },
+    const s = store.get(); const r = rankOf(s.points), here = location.pathname, u = cloud && cloud.user();
+    slot.replaceChildren(h('a', { href: (LANG === 'ru' ? '/academy/ru/profile/' : '/academy/profile/') + '?back=' + encodeURIComponent(here), class: 'ac-chip' },
       h('span', { class: 'ac-ava', 'aria-hidden': 'true' }, s.avatar), h('span', {}, s.name || L('Your profile', 'Твой профиль')),
-      h('span', { class: 'ac-chip-pts' }, `${s.points} · ${r.name}`)));
+      h('span', { class: 'ac-chip-pts' }, `${s.points} · ${r.name}`)),
+      cloud && !u ? h('button', { type: 'button', class: 'btn ghost ac-signin', onclick: () => cloud.openLogin() }, L('Sign in to save', 'Войти и сохранить')) : null);
   };
   draw(); addEventListener('academy:change', draw);
+  addEventListener('academy:cloud', (e) => { cloud = e.detail; cloud.onStatus(draw); });
 }
 
 const AVATARS = ['🛰️', '🦊', '🪨', '🔮', '🧭', '🧪', '🛡️', '🗝️', '🐙', '🦉', '⚡', '❄️'];
@@ -273,6 +276,6 @@ function boot() {
   coursePages();
   profilePage();
   addEventListener('academy:change', coursePages);
-  import('./cloud.js').then((m) => m.start({ store, L, h, toast })).catch(() => { /* the cloud is optional */ });
+  import('./cloud.js').then((m) => { const p = m.start({ store, L, h, toast }); dispatchEvent(new CustomEvent('academy:cloud', { detail: m })); return p; }).catch(() => { /* the cloud is optional */ });
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
