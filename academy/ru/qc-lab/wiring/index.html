@@ -26,8 +26,8 @@
 <link rel="stylesheet" href="/assets/academy/academy.css" />
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Академия", "item": "https://veraqis.tech/academy/ru/"}, {"@type": "ListItem", "position": 3, "name": "Собери квантовый компьютер: симуляция лаборатории", "item": "https://veraqis.tech/academy/ru/qc-lab/"}, {"@type": "ListItem", "position": 4, "name": "Провода в холод: аттенюаторы и тепловые фотоны", "item": "https://veraqis.tech/academy/ru/qc-lab/wiring/"}]}, {"@type": "LearningResource", "name": "Провода в холод: аттенюаторы и тепловые фотоны", "description": "Каждая линия управления — это труба для тепла и шума из комнаты при 300 K. Расставь аттенюаторы по плитам холодильника так, чтобы до кубита почти не доходили тепловые фотоны, — и не перегрей самую холодную плиту.", "inLanguage": "ru", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Собери квантовый компьютер: симуляция лаборатории", "url": "https://veraqis.tech/academy/ru/qc-lab/"}}]}</script>
 <script type="module" src="/assets/academy/academy.js"></script>
-<link rel="stylesheet" href="/assets/academy/3d/lab3d.css?v=20261224b" />
-<script src="/assets/academy/3d/ac3d.js?v=20261224b" defer></script>
+<link rel="stylesheet" href="/assets/academy/3d/lab3d.css?v=20261224c" />
+<script src="/assets/academy/3d/ac3d.js?v=20261224c" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#content">Перейти к содержимому</a>
@@ -64,7 +64,7 @@
 </div></div>
 <section><div class="wrap">
 <div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
-<figure class="q3d-mount" data-q3d data-focus="wiring" data-lang="ru"><img class="q3d-poster" src="/assets/academy/3d/poster-signals.jpg?v=20261224b" alt="Рендер 3D-модели рефрижератора с микроволновым импульсом на линии управления" width="1198" height="749" loading="lazy" decoding="async" /><button class="btn primary q3d-go" type="button">Запустить 3D-модель</button><figcaption class="q3d-cap">3D-модель: микроволновый импульс идёт по линии управления через аттенюаторы на каждой плите, с мощностью и тепловыми фотонами после каждой ступени (конфигурация ETH Zurich, Krinner et al., 2019).</figcaption></figure>
+<figure class="q3d-mount" data-q3d data-focus="wiring" data-lang="ru"><img class="q3d-poster" src="/assets/academy/3d/poster-signals.jpg?v=20261224c" alt="Рендер 3D-модели рефрижератора с микроволновым импульсом на линии управления" width="1198" height="749" loading="lazy" decoding="async" /><button class="btn primary q3d-go" type="button">Запустить 3D-модель</button><figcaption class="q3d-cap">3D-модель: микроволновый импульс идёт по линии управления через аттенюаторы на каждой плите, с мощностью и тепловыми фотонами после каждой ступени (конфигурация ETH Zurich, Krinner et al., 2019).</figcaption></figure>
 <div class="ac-story"><p class="who">Комната с холодильником, неделю спустя</p><p>Холодильник держит 10 милликельвинов — пока к нему ничего не подключено. Теперь к каждому кубиту нужны коаксиальные кабели из комнаты сверху, а у следующей машины будет сто кубитов — сто линий управления.</p></div>
 <div class="ac-learn"><h2>Шум приходит по проводу</h2><p>Кабель при комнатной температуре несёт тепловой шум: на 6 ГГц при 300 K это около тысячи фотонов на моду. Резонатору считывания нужно гораздо меньше одного. <strong>Аттенюатор</strong> на 20 дБ пропускает 1% всего — и сигнала, и шума, — а остальное превращает в тепло на своей плите.</p>
 <p class="ac-formula">n_вых = A·n_вх + (1 − A)·n(T_плиты),  A = 10^(−дБ/10),  n(T) = 1 / (e^(hf/kT) − 1)</p>
