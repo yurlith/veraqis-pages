@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Код: Python и JavaScript прямо в браузере | VERAQIS Academy</title>
+<meta name="description" content="Пиши и запускай программы на Python и JavaScript прямо на странице: настоящий CPython 3.14 в закрытой песочнице и 21 маленьких программ для начала — от print до игрушечного RSA. Ничего не нужно устанавливать, бесплатно." />
+<link rel="canonical" href="https://veraqis.tech/academy/ru/code/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/code/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/code/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/code/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Код: Python и JavaScript прямо в браузере" />
+<meta property="og:description" content="Пиши и запускай программы на Python и JavaScript прямо на странице: настоящий CPython 3.14 в закрытой песочнице и 21 маленьких программ для начала — от print до игрушечного RSA. Ничего не нужно устанавливать, бесплатно." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/ru/code/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<link rel="stylesheet" href="/assets/explore.css" />
+<link rel="stylesheet" href="/assets/academy/run/run.css?v=6ae3c38a" data-vc />
+<link rel="modulepreload" href="/assets/academy/run/bench.js" />
+<link rel="modulepreload" href="/assets/academy/run/examples.js" />
+<link rel="modulepreload" href="/assets/academy/run/runner.js" />
+<link rel="modulepreload" href="/assets/academy/run/editor.js" />
+<link rel="modulepreload" href="/assets/academy/run/explain.js" />
+<link rel="modulepreload" href="/assets/academy/run/python.js" />
+<link rel="modulepreload" href="/assets/academy/run/highlight.js" />
+<link rel="modulepreload" href="/assets/academy/run/sink.js" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Академия", "item": "https://veraqis.tech/academy/ru/"}, {"@type": "ListItem", "position": 3, "name": "Код: Python и JavaScript прямо в браузере", "item": "https://veraqis.tech/academy/ru/code/"}]}, {"@type": "LearningResource", "name": "Код: Python и JavaScript прямо в браузере", "description": "Пиши и запускай программы на Python и JavaScript прямо на странице: настоящий CPython 3.14 в закрытой песочнице и 21 маленьких программ для начала — от print до игрушечного RSA. Ничего не нужно устанавливать, бесплатно.", "url": "https://veraqis.tech/academy/ru/code/", "inLanguage": "ru", "learningResourceType": "Interactive code editor", "educationalLevel": "Beginner", "isAccessibleForFree": true, "teaches": ["Python", "JavaScript"], "image": "https://veraqis.tech/assets/veraqis-card.png", "publisher": {"@type": "Organization", "name": "VERAQIS", "url": "https://veraqis.tech/"}}]}</script>
+<script type="module" src="/assets/academy/run/play.js?v=6ae3c38a"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Перейти к содержимому</a>
+<header class="vh"><nav aria-label="Главное меню">
+<a class="vlogo" href="/ru/" aria-label="VERAQIS, главная"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/ru/" class="in-group"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Курсы</span></a><a href="/academy/ru/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D-лаборатория</span></a><a href="/play/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Игры</span></a><a href="/tools/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Сервисы</span></a></div>
+<div class="vactions"><a href="/academy/code/" lang="en" aria-label="English version">EN</a>
+<a href="/ru/#catalog" aria-label="Поиск в каталоге"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Меню" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Меню</span></button><a class="vfallback" href="/ru/#catalog">Все</a></div></nav>
+<div popover id="vmore"><div><strong>Все разделы</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Закрыть">×</button></div><div class="vmenu"><a href="/ru/">Главная</a><a href="/ru/#catalog">Найти тему</a><a href="/academy/ru/profile/">Мой прогресс</a><a href="/academy/ru/qc-lab/q100/">Симулятор Q100</a><a href="/play/neon-rift/ru/">Neon Rift</a><a href="/studio/engine/">Восстановление файлов</a><a href="/contracts/">Договоры</a><a href="/mobile.html">Android</a><a href="/download.html">Скачать</a><a href="/guides/">Инструкции</a><a href="/research/">Исследования</a><a href="/docs.html">Документация</a><a href="/sqlite/">SQLite</a><a href="/archives/">Архивы</a><a href="/contact.html">Контакты</a></div></div></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/ru/">Академия</a></p>
+<h1>Код: Python и JavaScript прямо в браузере</h1>
+<p class="lead">Напиши небольшую программу, нажми «Запустить» и посмотри, что она напечатает. Ничего не нужно устанавливать, регистрация не нужна. Начни с примера ниже и меняй его как хочешь.</p>
+</div></div>
+<section class="vc-page"><div class="wrap">
+<div id="vc-play"><p class="vc-wait">Редактор загружается.</p><noscript><p class="callout">Программы выполняются прямо на странице, поэтому ей нужен JavaScript.</p></noscript></div>
+<h2 id="examples">Примеры</h2>
+<p>Выбери пример, запусти его, потом измени одно число и запусти снова. В каждой программе — одна мысль.</p>
+<h3 class="vc-group">Первые шаги</h3>
+<ul class="vc-examples"><li><button type="button" class="vc-ex" data-ex="hello" disabled><strong>Напечатать</strong><span>Текст — в кавычках, вычисления — без них.</span></button></li><li><button type="button" class="vc-ex" data-ex="variables" disabled><strong>Переменные</strong><span>Коробка с надписью.</span></button></li><li><button type="button" class="vc-ex" data-ex="loop" disabled><strong>Цикл</strong><span>Написать один раз — выполнить много раз.</span></button></li><li><button type="button" class="vc-ex" data-ex="condition" disabled><strong>Условие</strong><span>Программа выбирает.</span></button></li><li><button type="button" class="vc-ex" data-ex="function" disabled><strong>Функция</strong><span>Маленькая машина с именем.</span></button></li><li><button type="button" class="vc-ex" data-ex="input" disabled><strong>Ввод</strong><span>Программа спрашивает, поле «Ввод» отвечает.</span></button></li></ul>
+<h3 class="vc-group">Как считает компьютер</h3>
+<ul class="vc-examples"><li><button type="button" class="vc-ex" data-ex="binary" disabled><strong>Нули и единицы</strong><span>Счёт двумя цифрами.</span></button></li><li><button type="button" class="vc-ex" data-ex="text" disabled><strong>Текст — это числа</strong><span>У каждой буквы есть номер.</span></button></li><li><button type="button" class="vc-ex" data-ex="adder" disabled><strong>Полусумматор</strong><span>Две крошечные схемы складывают два бита.</span></button></li><li><button type="button" class="vc-ex" data-ex="cpu" disabled><strong>Игрушечный процессор</strong><span>Четыре команды умножают 3 на 4.</span></button></li></ul>
+<h3 class="vc-group">Криптография в игрушечных размерах</h3>
+<ul class="vc-examples"><li><button type="button" class="vc-ex" data-ex="shift" disabled><strong>Сдвиг букв</strong><span>Очень старый шифр: следующая буква.</span></button></li><li><button type="button" class="vc-ex" data-ex="xor" disabled><strong>Дважды XOR</strong><span>Один ключ и запирает, и открывает.</span></button></li><li><button type="button" class="vc-ex" data-ex="clock" disabled><strong>Арифметика часов</strong><span>После 12 стрелка идёт по новому кругу.</span></button></li><li><button type="button" class="vc-ex" data-ex="paint" disabled><strong>Смешивание красок</strong><span>Двое договариваются о секрете у всех на виду.</span></button></li><li><button type="button" class="vc-ex" data-ex="rsa" disabled><strong>Игрушечный RSA</strong><span>Один ключ запирает, другой открывает.</span></button></li><li><button type="button" class="vc-ex" data-ex="hash" disabled><strong>Отпечаток текста</strong><span>SHA-256: одна буква меняет всё.</span></button></li><li><button type="button" class="vc-ex" data-ex="passwords" disabled><strong>Сколько бывает паролей?</strong><span>Почему длина важнее хитрых знаков.</span></button></li></ul>
+<h3 class="vc-group">Физика и кванты</h3>
+<ul class="vc-examples"><li><button type="button" class="vc-ex" data-ex="decay" disabled><strong>Кубит остывает</strong><span>T1: сколько живёт состояние 1.</span></button></li><li><button type="button" class="vc-ex" data-ex="rotation" disabled><strong>Поворот кубита</strong><span>Пол-оборота превращает 0 в 1.</span></button></li><li><button type="button" class="vc-ex" data-ex="photons" disabled><strong>Тепло в кабеле</strong><span>Зачем квантовым чипам холод.</span></button></li><li><button type="button" class="vc-ex" data-ex="logical" disabled><strong>Хороший кубит из многих</strong><span>Исправление ошибок: больше кубитов — меньше ошибок.</span></button></li></ul>
+<h2>Что здесь работает</h2>
+<ul class="vc-facts"><li><strong>Настоящий Python.</strong> Это CPython 3.14.2 — тот самый интерпретатор, который скачивают с python.org. Проект Pyodide (версия 314.0.8) собрал его в WebAssembly — компактный машинный код, который умеют выполнять браузеры. Собственная библиотека Python на месте; дополнительных пакетов вроде NumPy нет.</li><li><strong>JavaScript твоего браузера.</strong> Программы на JavaScript выполняет движок, который уже есть в браузере, но без веб-страницы вокруг. Печатают они через <code>console.log(…)</code>.</li><li><strong>Код остаётся у тебя.</strong> Программы работают на твоём устройстве и никуда не отправляются. Последняя версия кода хранится в этом браузере, поэтому в следующий раз ты её найдёшь.</li><li><strong>Закрытая песочница.</strong> Перед запуском у программы забирают сеть, хранилище браузера и доступ к другим вкладкам. Она может считать, читать то, что ты ввёл, и печатать, но не может добраться до твоего аккаунта или что-нибудь отправить.</li><li><strong>Первая загрузка.</strong> Первый запуск Python загружает с этого сайта до 14,3 МБ. Потом он берётся из кеша браузера. Пока ты не нажмёшь «Запустить», ничего не загружается.</li><li><strong>Пределы.</strong> Программа останавливается через 60 секунд или после 200 000 напечатанных символов. Окон, картинок и потоков здесь нет, а файлы, которые программа записала, исчезают, когда она заканчивается.</li><li><strong>Лицензии.</strong> Pyodide — свободная программа под лицензией Mozilla Public License 2.0, Python — под лицензией PSF. <a href="/assets/pyodide/314.0.8/NOTICE.txt">Версии, лицензии и контрольные суммы</a>.</li></ul>
+<p><a class="btn ghost" href="/academy/ru/">← Все курсы</a></p>
+</div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Инструменты безопасности, где всё доказуемо.</p>
+      </div>
+            <div>
+        <div class="colhead">Исправить ошибку</div>
+        <a href="/guides/repair-corrupted-zip/">Повреждённый ZIP-файл</a>
+        <a href="/guides/zip-file-wont-open/">ZIP не открывается</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/tools/zip-checker/">Проверить ZIP в браузере</a>
+        <a href="/guides/">Все руководства</a>
+      </div>
+      <div>
+        <div class="colhead">Продукты</div>
+        <a href="/studio/engine/">Полный движок — бесплатно в браузере</a>
+        <a href="/engine/">Как работает движок</a>
+        <a href="/recovery.html">Проверяемое восстановление ZIP</a>
+        <a href="/mobile.html">VERAQIS Archiver для Android</a>
+        <a href="/studio/">VERAQIS Studio (в браузере)</a>
+        <a href="/download.html">Загрузки и статус релизов</a>
+        <a href="/pricing.html">Цены</a>
+      </div>
+      <div>
+        <div class="colhead">Доказательства</div>
+        <a href="/reference/evidence-model/">Модель доказательств</a>
+        <a href="/testing.html">Журнал тестов</a>
+        <a href="/research/">Исследования</a>
+        <a href="/formats/zip/">Справочник по формату ZIP</a>
+        <a href="/formats/">Все справочники форматов</a>
+        <a href="/play/">Игры о безопасности архивов</a>
+        <a href="/reference/">Справочник и глоссарий</a>
+        <a href="/reports.html">Отчёты и проверка</a>
+      </div>
+      <div>
+        <div class="colhead">Компания</div>
+        <a href="/about.html">О VERAQIS</a>
+        <a href="/contact.html">Контакты и поддержка</a>
+        <a href="/security.html">Безопасность</a>
+        <a href="/changelog.html">Журнал изменений</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · <span class="mono">v0.2.1 beta</span></p>
+  </div>
+</footer>
+</body>
+</html>
