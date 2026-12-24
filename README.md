@@ -14,6 +14,7 @@ repository. A merge to `main` is a deployment.
 | `formats/`, `reference/`, `guides/`, `archives/`, `sqlite/` | Format references and repair guides; `guides/` holds one page per error message |
 | `research/` | Research reports and the experiment ledger |
 | `tools/` | Browser tools (ZIP checker) |
+| `contracts/` | Local acceptance rule simulator, offline evidence and Solidity / FunC export (RU / DE) |
 | `studio/` | VERAQIS Studio, including the in-browser engine at `studio/engine/` |
 | `play/` | Browser games about archive safety, including the 3D game Neon Rift (`play/neon-rift/`, code in `assets/play/neonrift/`) |
 | `academy/` | VERAQIS Academy: interactive math courses in English and Russian (code in `assets/academy/`) |
