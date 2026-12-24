@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Криптографическая гибкость: сменить замок, не перестраивая дверь | VERAQIS Academy</title>
+<meta name="description" content="Любой алгоритм рано или поздно ломается, а квантовые компьютеры сломают те, что сегодня охраняют ключи. Система, которая умеет быстро сменить алгоритмы и при этом читать старые данные, этот день переживёт." />
+<link rel="canonical" href="https://veraqis.tech/academy/ru/quantum/crypto-agility/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/quantum/crypto-agility/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/quantum/crypto-agility/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/quantum/crypto-agility/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Криптографическая гибкость: сменить замок, не перестраивая дверь" />
+<meta property="og:description" content="Любой алгоритм рано или поздно ломается, а квантовые компьютеры сломают те, что сегодня охраняют ключи. Система, которая умеет быстро сменить алгоритмы и при этом читать старые данные, этот день переживёт." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/ru/quantum/crypto-agility/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Академия", "item": "https://veraqis.tech/academy/ru/"}, {"@type": "ListItem", "position": 3, "name": "Квантовые компьютеры: от первого кубита", "item": "https://veraqis.tech/academy/ru/quantum/"}, {"@type": "ListItem", "position": 4, "name": "Криптографическая гибкость: сменить замок, не перестраивая дверь", "item": "https://veraqis.tech/academy/ru/quantum/crypto-agility/"}]}, {"@type": "LearningResource", "name": "Криптографическая гибкость: сменить замок, не перестраивая дверь", "description": "Любой алгоритм рано или поздно ломается, а квантовые компьютеры сломают те, что сегодня охраняют ключи. Система, которая умеет быстро сменить алгоритмы и при этом читать старые данные, этот день переживёт.", "inLanguage": "ru", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Квантовые компьютеры: от первого кубита", "url": "https://veraqis.tech/academy/ru/quantum/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Перейти к содержимому</a>
+<header>
+  <div class="wrap">
+    <nav aria-label="Основное меню">
+      <a class="brand" href="/">
+        <svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        VERAQIS
+      </a>
+      <span class="pill beta">beta</span>
+      <div class="links">
+        <a class="nav-play" href="/play/neon-rift/ru/" title="Neon Rift — бесплатная 3D-игра в браузере" hreflang="ru">▶ Играть</a>
+        <a href="/recovery.html">Восстановление</a>
+        <a href="/studio/engine/">Движок</a>
+        <a href="/mobile.html">Android</a>
+        <a href="/academy/ru/" class="active">Академия</a>
+        <a href="/guides/">Руководства</a>
+        <a href="/research/">Исследования</a>
+        <a href="/sqlite/">SQLite</a>
+        <a href="/archives/">Архивы</a>
+        <a href="/docs.html">Документация</a>
+        <a href="/download.html">Скачать</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/ru/quantum/">Квантовые компьютеры: от первого кубита</a> · урок 7 / 7</p>
+<h1>Криптографическая гибкость: сменить замок, не перестраивая дверь</h1>
+<p class="lead">Любой алгоритм рано или поздно ломается, а квантовые компьютеры сломают те, что сегодня охраняют ключи. Система, которая умеет быстро сменить алгоритмы и при этом читать старые данные, этот день переживёт.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene"><img src="/assets/academy/art/crypto-agility.svg" alt="На экране лаборатории меняют алгоритмы в четырёх ячейках, среди них RSA на ML-KEM; Бит несёт новый зелёный замок, а старый красный лежит сломанный на полу." width="800" height="340" /><figcaption class="ac-talk"><p class="ac-line"><img class="ac-who" src="/assets/academy/art/face-chief.svg" alt="" width="40" height="40" /><span><b title="начальник станции «Аврора»">Сёренсен</b> Если кто-то записывает наши сообщения сегодня, сможет ли он прочитать их, когда появится такая машина?</span></p><p class="ac-line"><img class="ac-who" src="/assets/academy/art/face-tess.svg" alt="" width="40" height="40" /><span><b title="старший инженер лаборатории восстановления">Тесс</b> Все, что отправлены с обменом ключами через RSA. Поэтому переходим сейчас, а не в день Q.</span></p><p class="ac-line"><img class="ac-who" src="/assets/academy/art/face-bit.svg" alt="" width="40" height="40" /><span><b title="дрон-помощник лаборатории">Бит</b> Я нашёл RSA в шести местах! В шести!</span></p></figcaption></figure>
+<div class="ac-story"><p class="who">Лаборатория восстановления, 03:10</p><p>Буря прошла, а у шефа новая забота. Систему сообщений станции написали в 2015 году, и RSA встроен в каждый её угол. Прежде чем запускать квантовую линию, Тесс хочет понять, насколько трудно это поменять.</p></div>
+<div class="ac-learn"><h2>Алгоритмы не вечны</h2><p>DES, стандартный шифр 1970-х, пал в 1998 году перед специально построенной машиной. Коллизии MD5 нашли в 2004 году, а в 2017-м проект SHAttered получил первую настоящую коллизию SHA-1. Следующие на очереди — RSA и криптография на эллиптических кривых: алгоритм Шора ломает и то и другое, как только появится достаточно большой квантовый компьютер. <strong>Криптографическая гибкость</strong> (crypto agility) — это умение заменить алгоритм вместе с его ключами, не перестраивая систему вокруг него.</p>
+<h2>Что делает систему гибкой</h2><ul><li><strong>Знать, где у тебя криптография.</strong> Вести перечень всех мест, где что-то хешируется, подписывается, шифруется или где идёт обмен ключами. Нельзя заменить то, чего не можешь найти.</li><li><strong>Один интерфейс, а не вызовы, зашитые в код.</strong> Остальной код просит «зашифруй» или «подпиши», а как именно — решает один модуль по настройкам.</li><li><strong>Помечать данные.</strong> Каждое сохранённое сообщение или файл записывает, каким алгоритмом оно защищено, — как наборы шифров в TLS, поле алгоритма в сертификате или «alg» в JSON Web Token. Тогда алгоритм по умолчанию можно сменить, а старые данные по-прежнему откроются.</li><li><strong>Оборачивать ключи, а не данные.</strong> При конвертном шифровании данные шифруются ключом данных, и только этот маленький ключ шифруется главным ключом. Сменить главный алгоритм — значит переобернуть ключи, а не перешифровать всё подряд.</li></ul>
+<h2>«Перехвати сейчас — расшифруй потом»</h2><p>Злоумышленник может записывать зашифрованный трафик сегодня и просто ждать. Всё, что отправлено с квантово-уязвимым обменом ключами, станет читаемым в тот день, когда появится большой квантовый компьютер. Поэтому первым меняют обмен ключами. Сегодня его часто делают <strong>гибридным</strong>: X25519 и ML-KEM-768 вместе, так что результат остаётся в безопасности, пока держится хотя бы один из них, — крупные браузеры уже используют это для HTTPS. Симметричные шифры в основном выживают, но алгоритм Гровера примерно вдвое уменьшает их стойкость в битах, поэтому безопасный выбор — AES-256.</p>
+<h2>Новые стандарты и сроки</h2><p>В августе 2024 года NIST опубликовал первые постквантовые стандарты: ML-KEM (FIPS 203) для обмена ключами, ML-DSA (FIPS 204) и SLH-DSA (FIPS 205) для подписей. Его план перехода, NIST IR 8547, окончательно утверждённый в октябре 2026 года, объявляет RSA и алгоритмы на эллиптических кривых устаревшими после 2030 года и запрещает их после 2035-го.</p>
+<h2>Гибко, но не беспечно</h2><p>У гибкости есть ловушка. Если две стороны договариваются, каким алгоритмом пользоваться, злоумышленник посередине может попытаться уговорить их на старый и слабый — это <strong>атака понижения</strong> (downgrade). Хорошие протоколы, например TLS 1.3, защищают подписью сам процесс договорённости, а гибкие системы отключают сломанные алгоритмы, а не держат их про запас.</p></div>
+<h2>Попробуй сам</h2>
+<div id="ac-widget"><noscript>Для этой части нужен JavaScript.</noscript></div>
+<h2>Задания</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Проверка линии пройдена: <strong>алгоритмы можно заменить ✓</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/ru/quantum/quantum-errors/">← Хрупкие кубиты: квантовая коррекция ошибок</a><a class="btn primary" href="/academy/ru/quantum/quantum-key/">Финальная миссия: ключ, который нельзя скопировать →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "quantum", "slug": "crypto-agility", "badge": "Сменщик замков", "bonus": 50, "widget": {"name": "agility", "opts": {}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 10, "q": "Что такое криптографическая гибкость?", "who": "tess", "whoName": "Тесс", "options": ["Шифровать всё дважды", "Умение заменить алгоритм и его ключи, не перестраивая систему", "Менять пароли каждый месяц", "Всегда пользоваться самым быстрым алгоритмом"], "digest": "4db5deff3c7938d500eb131ea4e3e8ee09e5a6b60881d343c94faa5e1ae967c7"}, {"id": "t2", "type": "choice", "points": 10, "q": "Зачем каждому сохранённому сообщению записывать, каким алгоритмом оно защищено?", "who": "bit", "whoName": "Бит", "options": ["Так сообщения становятся короче", "Это нужно злоумышленникам для расшифровки", "Чтобы алгоритм по умолчанию можно было сменить, а старые сообщения по-прежнему открывались нужным алгоритмом", "Этого требует закон Антарктиды"], "digest": "1e8fd1abbc443588139e2c9f3b9e7fad78ae55be34a87d322264c11e41da3534"}, {"id": "t3", "type": "choice", "points": 10, "q": "«Перехвати сейчас — расшифруй потом» означает…", "who": "chief", "whoName": "Сёренсен", "explain": "Поэтому обмен ключами должен стать квантово-стойким задолго до дня Q.", "options": ["Собирать пароли осенью", "Записывать зашифрованный трафик сегодня и расшифровать его, когда появится большой квантовый компьютер", "Расшифровывать медленно, чтобы экономить энергию", "Делать резервную копию перед удалением файлов"], "digest": "bcc70488ce7758e23d4e32d47efbea2d20ca98a210cb93e8f4f58ae5c1201d91"}, {"id": "t4", "type": "input", "points": 10, "q": "Алгоритм Гровера примерно вдвое уменьшает стойкость симметричного ключа в битах. Сколько бит стойкости остаётся у AES-128 против квантового противника?", "who": "bit", "whoName": "Бит", "explain": "У AES-256 остаётся около 128 бит — это по-прежнему далеко за пределами досягаемости.", "kind": "num", "digest": "5e2ecd3f81f7dd1a8ba6ac2be066419efc6038b6ff4c6c4dddf4c93a6e119ab9"}, {"id": "t5", "type": "choice", "points": 10, "q": "Гибридный обмен ключами использует X25519 и ML-KEM-768 вместе. Когда общий ключ в безопасности?", "who": "tess", "whoName": "Тесс", "options": ["Только если не сломан ни один", "Никогда — смешивание ослабляет алгоритмы", "Только после 2035 года", "Пока не сломан хотя бы один из двух"], "digest": "319e93fb094856406c7bc8f3d265a2aafa7cf6467f80ca1fcf510e993ba5f50d"}, {"id": "t6", "type": "choice", "points": 15, "q": "Кто-то посередине пытается заставить обе стороны договориться о старом RSA вместо ML-KEM. Что этому мешает?", "who": "chief", "whoName": "Сёренсен", "explain": "Это атака понижения; TLS 1.3 спроектирован так, чтобы её остановить.", "options": ["Ничего — это цена гибкости", "Более быстрые компьютеры", "Защита подписью самой договорённости и отключение сломанных алгоритмов", "Более короткие ключи"], "digest": "16d3c4df3000fa6505707883b52ea282e771050922d4c8c43cba08e9476f874b"}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Инструменты безопасности, где всё доказуемо.</p>
+      </div>
+            <div>
+        <div class="colhead">Исправить ошибку</div>
+        <a href="/guides/repair-corrupted-zip/">Повреждённый ZIP-файл</a>
+        <a href="/guides/zip-file-wont-open/">ZIP не открывается</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/tools/zip-checker/">Проверить ZIP в браузере</a>
+        <a href="/guides/">Все руководства</a>
+      </div>
+      <div>
+        <div class="colhead">Продукты</div>
+        <a href="/studio/engine/">Полный движок — бесплатно в браузере</a>
+        <a href="/engine/">Как работает движок</a>
+        <a href="/recovery.html">Проверяемое восстановление ZIP</a>
+        <a href="/mobile.html">VERAQIS Archiver для Android</a>
+        <a href="/studio/">VERAQIS Studio (в браузере)</a>
+        <a href="/download.html">Загрузки и статус релизов</a>
+        <a href="/pricing.html">Цены</a>
+      </div>
+      <div>
+        <div class="colhead">Доказательства</div>
+        <a href="/reference/evidence-model/">Модель доказательств</a>
+        <a href="/testing.html">Журнал тестов</a>
+        <a href="/research/">Исследования</a>
+        <a href="/formats/zip/">Справочник по формату ZIP</a>
+        <a href="/formats/">Все справочники форматов</a>
+        <a href="/play/">Игры о безопасности архивов</a>
+        <a href="/reference/">Справочник и глоссарий</a>
+        <a href="/reports.html">Отчёты и проверка</a>
+      </div>
+      <div>
+        <div class="colhead">Компания</div>
+        <a href="/about.html">О VERAQIS</a>
+        <a href="/contact.html">Контакты и поддержка</a>
+        <a href="/security.html">Безопасность</a>
+        <a href="/changelog.html">Журнал изменений</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · <span class="mono">v0.2.1 beta</span></p>
+  </div>
+</footer>
+</body>
+</html>
