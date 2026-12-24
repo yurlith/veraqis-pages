@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Частоты на чипе: как избежать столкновений | VERAQIS Academy</title>
+<meta name="description" content="Два кубита — это просто. Девяти на одном чипе приходится делить спектр: соседи не должны садиться на переходы друг друга. Спланируй частоты — и узнай, что изготовление сделает с твоим планом." />
+<link rel="canonical" href="https://veraqis.tech/academy/ru/qc-lab/frequencies/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/qc-lab/frequencies/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/qc-lab/frequencies/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/qc-lab/frequencies/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Частоты на чипе: как избежать столкновений" />
+<meta property="og:description" content="Два кубита — это просто. Девяти на одном чипе приходится делить спектр: соседи не должны садиться на переходы друг друга. Спланируй частоты — и узнай, что изготовление сделает с твоим планом." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/ru/qc-lab/frequencies/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Академия", "item": "https://veraqis.tech/academy/ru/"}, {"@type": "ListItem", "position": 3, "name": "Собери квантовый компьютер: симуляция лаборатории", "item": "https://veraqis.tech/academy/ru/qc-lab/"}, {"@type": "ListItem", "position": 4, "name": "Частоты на чипе: как избежать столкновений", "item": "https://veraqis.tech/academy/ru/qc-lab/frequencies/"}]}, {"@type": "LearningResource", "name": "Частоты на чипе: как избежать столкновений", "description": "Два кубита — это просто. Девяти на одном чипе приходится делить спектр: соседи не должны садиться на переходы друг друга. Спланируй частоты — и узнай, что изготовление сделает с твоим планом.", "inLanguage": "ru", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Собери квантовый компьютер: симуляция лаборатории", "url": "https://veraqis.tech/academy/ru/qc-lab/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Перейти к содержимому</a>
+<header>
+  <div class="wrap">
+    <nav aria-label="Основное меню">
+      <a class="brand" href="/">
+        <svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        VERAQIS
+      </a>
+      <span class="pill beta">beta</span>
+      <div class="links">
+        <a class="nav-play" href="/play/neon-rift/ru/" title="Neon Rift — бесплатная 3D-игра в браузере" hreflang="ru">▶ Играть</a>
+        <a href="/recovery.html">Восстановление</a>
+        <a href="/studio/engine/">Движок</a>
+        <a href="/mobile.html">Android</a>
+        <a href="/academy/ru/" class="active">Академия</a>
+        <a href="/guides/">Руководства</a>
+        <a href="/research/">Исследования</a>
+        <a href="/sqlite/">SQLite</a>
+        <a href="/archives/">Архивы</a>
+        <a href="/docs.html">Документация</a>
+        <a href="/download.html">Скачать</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/ru/qc-lab/">Собери квантовый компьютер: симуляция лаборатории</a> · этап 9 / 11</p>
+<h1>Частоты на чипе: как избежать столкновений</h1>
+<p class="lead">Два кубита — это просто. Девяти на одном чипе приходится делить спектр: соседи не должны садиться на переходы друг друга. Спланируй частоты — и узнай, что изготовление сделает с твоим планом.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene"><img src="/assets/academy/art/frequencies.svg" alt="Тесс за чертёжным столом раскрашивает решётку 3 × 3 из кубитов в разные оттенки; на стене гистограмма частот чипов сужается из широкой в узкую, пока лазерный луч подстраивает переход." width="800" height="340" /><figcaption class="ac-talk"><p class="ac-line"><img class="ac-who" src="/assets/academy/art/face-bit.svg" alt="" width="40" height="40" /><span><b title="дрон-помощник лаборатории">Бит</b> Поставь их все на 5 ГГц. Легко запомнить.</span></p><p class="ac-line"><img class="ac-who" src="/assets/academy/art/face-tess.svg" alt="" width="40" height="40" /><span><b title="старший инженер лаборатории восстановления">Тесс</b> Тогда они начнут болтать друг с другом без спроса. Каждому соседу своя частота — и каждому соседу соседа тоже.</span></p></figcaption></figure>
+<div class="ac-story"><p class="who">Чертёжный стол, заказ следующего чипа</p><p>Двухкубитная машина работает. Следующая — девять кубитов на решётке 3 × 3, и делать её будет фабрика, которая не умеет попадать в частоту точно. План Тесс должна отправить на этой неделе.</p></div>
+<div class="ac-learn"><h2>Фиксированные частоты, постоянные связи</h2><p>Многие процессоры используют трансмоны с <strong>фиксированной частотой</strong>: без подстройки потоком, значит, без потокового шума и с долгой когерентностью. Соседи связаны постоянно, а двухкубитный вентиль (cross-resonance) возбуждает один кубит на частоте соседа. Это работает, только если частоты расставлены аккуратно.</p>
+<h2>Столкновения</h2><p><strong>Столкновение частот</strong> — это совпадение, при котором кубиты мешают друг другу. В симуляторе четыре упрощённых правила: соседи не на одной частоте; они ближе, чем ангармоничность |α|, иначе вентиль слишком слаб; переход 1→2 соседа не попадает на мой 0→1 (f_j ≈ f_k + α); и два кубита с общим соседом («зрители») тоже не на одной частоте. На квадратной решётке для этого нужно уже пять разных частот — одна из причин, по которым IBM перешла на решётку heavy-hex, где у кубита не больше трёх соседей.</p>
+<h2>Фабрика не точна</h2><p>Частоту трансмона задаёт его переход, f ≈ √(8E_J·E_C) − E_C, а переходы получаются разными. В исследовании IBM частоты изготовленных кубитов разбросаны с σ ≈ 132 МГц (2,3%); подстройка каждого перехода лазером довела разброс до 14 МГц. При широком разбросе почти ни одна решётка не выходит без столкновений, при узком — большинство. Другой путь, которым идёт Google, — перестраиваемые кубиты и элементы связи: частоты выставляют потоком уже после изготовления, ценой некоторого потокового шума.</p><p class="ac-bench-note"><a href="/academy/ru/qc-lab/q100/#profiles">Стенд Q100</a> хранит 100 каналов со своими частотами, T1, T2 и ошибками считывания и умеет загружать настоящий файл калибровки IBM.</p></div>
+<h2>Попробуй сам</h2>
+<div id="ac-widget"><noscript>Для этой части нужен JavaScript.</noscript></div>
+<h2>Задания</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Этап пройден: <strong>план без столкновений ✓</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/ru/qc-lab/cz-gate/">← Два кубита разговаривают: настройка вентиля CZ</a><a class="btn primary" href="/academy/ru/qc-lab/benchmarking/">Насколько хороши вентили? Рандомизированный бенчмаркинг →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "qc-lab", "slug": "frequencies", "badge": "Планировщик частот", "bonus": 50, "widget": {"name": "freq", "opts": {}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "input", "points": 10, "q": "Примерно f ∝ √E_J. Если E_J получился на 4% не таким, на сколько процентов ошибётся частота?", "who": "tess", "whoName": "Тесс", "hint": "Квадратный корень делит малые относительные ошибки пополам.", "explain": "√1,04 ≈ 1,02: около 2%. На 5 ГГц это 100 МГц — гораздо больше, чем промежутки между плановыми частотами.", "kind": "num", "digest": "19bbd5473f964a7db0835efdc30cb64bbb4de5698d4eeb95b05c6bc321b0ae98"}, {"id": "t2", "type": "input", "points": 10, "q": "Разброс — 2,3% от медианной частоты 5,75 ГГц. Чему равно σ в МГц? (целое число)", "who": "bit", "whoName": "Бит", "explain": "5750 × 0,023 ≈ 132 МГц — разброс изготовленных кубитов в исследовании IBM.", "kind": "num", "digest": "c839ad9d9c05a83f2ccf94016c0da5391526f164077715b81cde0719a9f70fe1"}, {"id": "t3", "type": "choice", "points": 10, "q": "Почему соседним кубитам нельзя иметь одну частоту?", "who": "chief", "whoName": "Сёренсен", "explain": "Два связанных осциллятора на одной частоте перекачивают энергию туда-обратно — тот самый обмен, который ты использовал для CZ, только теперь постоянно.", "options": ["Они перегреются", "Связанные и в резонансе, они сами обмениваются состояниями, и импульсом нельзя управлять одним", "Считывание станет медленнее", "Это просто договорённость"], "digest": "bcc70488ce7758e23d4e32d47efbea2d20ca98a210cb93e8f4f58ae5c1201d91"}, {"id": "t4", "type": "input", "points": 10, "q": "Кубит A на 5,00 ГГц, α = −330 МГц. На какой частоте соседа B, в ГГц, его переход 1→2 попадёт точно на 0→1 кубита A?", "who": "tess", "whoName": "Тесс", "hint": "Переход 1→2 кубита B — на f_B + α.", "explain": "f_B − 0,33 = 5,00, значит f_B = 5,33 ГГц. От неё нужно держаться хотя бы на несколько десятков МГц.", "kind": "num", "digest": "b99c1de36024e52afe61cd158e135caeaafef154d1da4d126a9c2a8f89b15750"}, {"id": "t5", "type": "choice", "points": 10, "q": "Чем помогает решётка, где у каждого кубита не больше трёх соседей (heavy-hex)?", "who": "chief", "whoName": "Сёренсен", "explain": "Каждый лишний сосед добавляет правила для себя и для каждой пары зрителей. При трёх соседях хватает трёх частот, квадратной решётке нужно пять.", "options": ["Она красивее", "На чипе помещается больше кубитов", "Ей не нужны связи", "Меньше соседей — меньше условий столкновения и меньше нужных разных частот"], "digest": "319e93fb094856406c7bc8f3d265a2aafa7cf6467f80ca1fcf510e993ba5f50d"}, {"id": "t6", "type": "input", "points": 15, "q": "На чипе 30 пар для проверки, каждая сталкивается с вероятностью 1%, независимо. Какая доля чипов вообще без столкновений? (два знака после запятой)", "who": "bit", "whoName": "Бит", "hint": "0,99³⁰.", "explain": "0,99³⁰ ≈ 0,74. Выход годных падает экспоненциально с числом пар — поэтому большим чипам нужен точный контроль частот.", "kind": "num", "digest": "9be08dba1c961e2e362201d2ef66cae989bc0a5dfd8dd38d2d647bd60430650c"}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Инструменты безопасности, где всё доказуемо.</p>
+      </div>
+            <div>
+        <div class="colhead">Исправить ошибку</div>
+        <a href="/guides/repair-corrupted-zip/">Повреждённый ZIP-файл</a>
+        <a href="/guides/zip-file-wont-open/">ZIP не открывается</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/tools/zip-checker/">Проверить ZIP в браузере</a>
+        <a href="/guides/">Все руководства</a>
+      </div>
+      <div>
+        <div class="colhead">Продукты</div>
+        <a href="/studio/engine/">Полный движок — бесплатно в браузере</a>
+        <a href="/engine/">Как работает движок</a>
+        <a href="/recovery.html">Проверяемое восстановление ZIP</a>
+        <a href="/mobile.html">VERAQIS Archiver для Android</a>
+        <a href="/studio/">VERAQIS Studio (в браузере)</a>
+        <a href="/download.html">Загрузки и статус релизов</a>
+        <a href="/pricing.html">Цены</a>
+      </div>
+      <div>
+        <div class="colhead">Доказательства</div>
+        <a href="/reference/evidence-model/">Модель доказательств</a>
+        <a href="/testing.html">Журнал тестов</a>
+        <a href="/research/">Исследования</a>
+        <a href="/formats/zip/">Справочник по формату ZIP</a>
+        <a href="/formats/">Все справочники форматов</a>
+        <a href="/play/">Игры о безопасности архивов</a>
+        <a href="/reference/">Справочник и глоссарий</a>
+        <a href="/reports.html">Отчёты и проверка</a>
+      </div>
+      <div>
+        <div class="colhead">Компания</div>
+        <a href="/about.html">О VERAQIS</a>
+        <a href="/contact.html">Контакты и поддержка</a>
+        <a href="/security.html">Безопасность</a>
+        <a href="/changelog.html">Журнал изменений</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · <span class="mono">v0.2.1 beta</span></p>
+  </div>
+</footer>
+</body>
+</html>

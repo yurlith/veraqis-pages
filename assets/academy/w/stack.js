@@ -1,4 +1,4 @@
-// Final mission: stack the machine from the coldest layer up, set three calibrations, run a Bell pair (H, CZ, H)
+// Final mission: stack the machine from the coldest layer up, set four calibrations (incl. cold attenuation from stage 3), run a Bell pair (H, CZ, H)
 // for 1,000 shots with an error model built from those calibrations, and reach P(00)+P(11) ≥ 0.9.
 import { seeded } from './plot.js';
 
@@ -24,14 +24,15 @@ export function mount(el, o, api) {
   const sPi = sl(10, 80, 1, 30, L('π-pulse length', 'Длина π-импульса'), L('ns', 'нс'));
   const sRo = sl(0.25, 8, 0.25, 0.5, L('Readout time', 'Время считывания'), L('µs', 'мкс'));
   const sCz = sl(20, 80, 0.5, 35, L('CZ interaction time (at resonance)', 'Время взаимодействия CZ (в резонансе)'), L('ns', 'нс'));
+  const sAt = sl(0, 40, 10, 0, L('Cold attenuation (cold plate + mixing chamber, 20 dB already at 4 K)', 'Холодное затухание (холодная плита + камера смешения, 20 дБ уже на 4 K)'), L('dB', 'дБ'));
   const bars = h('div', { class: 'w-budget' });
   const run = h('button', { type: 'button', class: 'btn primary', onclick: doRun }, L('Run 1,000 shots', 'Запустить 1000 прогонов'));
   const hist = h('div', { class: 'w-hist four', hidden: true });
   const say = h('p', { class: 'w-small', role: 'status' });
-  const goal = h('p', { class: 'w-goal' }, L('Goal: build the stack from the coldest layer up, set the calibrations from your earlier stages, and get P(00) + P(11) of at least 0.90.', 'Цель: собери стек от самого холодного слоя вверх, выставь калибровки по прошлым этапам и получи P(00) + P(11) не меньше 0,90.'));
-  calib.append(h('p', { class: 'w-title' }, L('Calibrations (from your notebook)', 'Калибровки (из твоего блокнота)')), sPi.row, sRo.row, sCz.row, bars, h('div', { class: 'w-row' }, run), hist);
+  const goal = h('p', { class: 'w-goal' }, L('Goal: build the stack from the coldest layer up, set the calibrations and the cold attenuation from your earlier stages, and get P(00) + P(11) of at least 0.90.', 'Цель: собери стек от самого холодного слоя вверх, выставь калибровки и холодное затухание по прошлым этапам и получи P(00) + P(11) не меньше 0,90.'));
+  calib.append(h('p', { class: 'w-title' }, L('Calibrations (from your notebook)', 'Калибровки (из твоего блокнота)')), sPi.row, sRo.row, sCz.row, sAt.row, bars, h('div', { class: 'w-row' }, run), hist);
   el.append(h('p', { class: 'w-title' }, L('Build the machine — click the layers from the bottom (coldest) up', 'Собери машину — нажимай слои снизу (самый холодный) вверх')), h('div', { class: 'w-qrow' }, pool, tower), calib, say, goal);
-  if (api.isSolved()) { built = [0, 1, 2, 3, 4, 5, 6]; sPi.i.value = '40'; sRo.i.value = '2'; sCz.i.value = '50'; }
+  if (api.isSolved()) { built = [0, 1, 2, 3, 4, 5, 6]; sPi.i.value = '40'; sRo.i.value = '2'; sCz.i.value = '50'; sAt.i.value = '40'; }
   drawStack(); budget();
 
   function drawStack() {
@@ -57,19 +58,26 @@ export function mount(el, o, api) {
     const ecz = Math.min(0.75, Math.sin((Math.PI * (tcz - 50)) / 50 / 2 * 2) ** 2 * 0.5 + 0.005);
     const sig = 0.6 / Math.sqrt(tro), miss = 0.5 * erfc(1 / sig / Math.SQRT2), decay = 0.5 * (1 - Math.exp(-tro / 40)) * 0.9, er = Math.min(0.5, miss + decay);
     const edec = 1 - Math.exp(-((3 * tpi / 2 + tcz) / 1000) / 100);
-    const pOk = (1 - e1) ** 3 * (1 - ecz) * (1 - er) ** 2 * (1 - edec);
-    return { e1, ecz, er, edec, pOk };
+    // thermal photons in the readout resonator (stage 3): 300 K → 20 dB at 4 K → a/2 dB on the cold plate → a/2 dB in the mixing chamber, 6 GHz;
+    // dephasing rate n·κ/2 with κ/2π = 2 MHz over the circuit time
+    const nbe = (T) => 1 / Math.expm1((0.04799243 * 6) / T), a = Number(sAt.i.value) / 2;
+    let n = 0.01 * nbe(300) + 0.99 * nbe(2.85);
+    for (const T of [0.082, 0.010]) { const A = 10 ** (-a / 10); n = A * n + (1 - A) * nbe(T); }
+    const eth = 1 - Math.exp(-n * Math.PI * 2e6 * ((3 * tpi / 2 + tcz) * 1e-9));
+    const pOk = (1 - e1) ** 3 * (1 - ecz) * (1 - er) ** 2 * (1 - edec) * (1 - eth);
+    return { e1, ecz, er, edec, eth, n, pOk };
   }
   function erfc(x) { const t = 1 / (1 + 0.3275911 * x), y = t * (0.254829592 + t * (-0.284496736 + t * (1.421413741 + t * (-1.453152027 + t * 1.061405429)))); return y * Math.exp(-x * x); }
   function budget() {
     if (calib.hidden) return;
-    const { e1, ecz, er, edec, pOk } = errors();
+    const { e1, ecz, er, edec, eth, n, pOk } = errors();
     bars.textContent = '';
     const row = (label, ok) => { const f = h('span', { class: 'w-bud-f' }); f.style.width = `${Math.min(100, Math.max(1, (1 - ok) * 400))}%`; bars.append(h('div', { class: 'w-bud' + (1 - ok > 0.05 ? ' bad' : '') }, h('span', {}, label), h('span', { class: 'w-bud-t' }, f), h('b', { class: 'w-mono' }, `${((1 - ok) * 100).toFixed(1)}%`))); };
     row(L('3 single-qubit gates', '3 однокубитных вентиля'), (1 - e1) ** 3);
     row('CZ', 1 - ecz);
     row(L('readout of 2 qubits', 'считывание 2 кубитов'), (1 - er) ** 2);
     row(L('decay during the circuit', 'распад во время схемы'), 1 - edec);
+    row(L(`thermal photons in the lines (n = ${n < 0.01 ? n.toExponential(1) : n.toFixed(2)})`, `тепловые фотоны в линиях (n = ${(n < 0.01 ? n.toExponential(1) : n.toFixed(2)).replace('.', ',')})`), 1 - eth);
     bars.append(h('p', { class: 'w-mono w-small' }, L(`Chance a run has no error: ${(pOk * 100).toFixed(1)}%`, `Вероятность прогона без ошибок: ${(pOk * 100).toFixed(1)} %`)));
   }
   function doRun() {
@@ -85,8 +93,8 @@ export function mount(el, o, api) {
       goal.classList.add('ok'); goal.textContent = L(`P(00) + P(11) = ${F.toFixed(3)}. The lab’s own quantum computer has run its first program.`, `P(00) + P(11) = ${F.toFixed(3).replace('.', ',')}. Собственный квантовый компьютер лаборатории выполнил первую программу.`);
       if (!api.isSolved()) api.solved();
     } else {
-      const { e1, ecz, er } = errors(), worst = Math.max((1 - (1 - e1) ** 3), ecz, 1 - (1 - er) ** 2);
-      say.textContent = L(`P(00) + P(11) = ${F.toFixed(3)} — not a clean Bell pair yet. The biggest loss: `, `P(00) + P(11) = ${F.toFixed(3).replace('.', ',')} — пока не чистая пара Белла. Больше всего теряется на: `) + (worst === ecz ? L('the CZ gate. What time gave a phase of exactly π?', 'вентиле CZ. При каком времени фаза была ровно π?') : worst === 1 - (1 - er) ** 2 ? L('readout. Which integration time gave the best fidelity?', 'считывании. Какое время интегрирования давало лучшую точность?') : L('the single-qubit gates. How long was your π pulse?', 'однокубитных вентилях. Какой длины был твой π-импульс?'));
+      const { e1, ecz, er, eth } = errors(), worst = Math.max((1 - (1 - e1) ** 3), ecz, 1 - (1 - er) ** 2, eth);
+      say.textContent = L(`P(00) + P(11) = ${F.toFixed(3)} — not a clean Bell pair yet. The biggest loss: `, `P(00) + P(11) = ${F.toFixed(3).replace('.', ',')} — пока не чистая пара Белла. Больше всего теряется на: `) + (worst === eth ? L('thermal photons. How much attenuation did the cold plates need in the wiring stage?', 'тепловых фотонах. Сколько затухания нужно было холодным плитам на этапе проводки?') : worst === ecz ? L('the CZ gate. What time gave a phase of exactly π?', 'вентиле CZ. При каком времени фаза была ровно π?') : worst === 1 - (1 - er) ** 2 ? L('readout. Which integration time gave the best fidelity?', 'считывании. Какое время интегрирования давало лучшую точность?') : L('the single-qubit gates. How long was your π pulse?', 'однокубитных вентилях. Какой длины был твой π-импульс?'));
     }
   }
 }

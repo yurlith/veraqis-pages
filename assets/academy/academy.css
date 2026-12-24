@@ -398,3 +398,13 @@ button.w-layer:hover{border-color:var(--amber)}
 .ac-bench-note{margin:14px 0 0;padding:10px 14px;border-left:4px solid #70e5cf;background:#f0fbf8;border-radius:0 8px 8px 0;font-size:15px}
 .w-ra i{transform:rotate(-45deg);font-style:normal}
 .w-wr-att .btn.on,.w-rb-lens .btn.on,.w-togs .btn.on{background:#7c3aed;border-color:#7c3aed;color:#fff}
+/* qc-lab stage 9: frequency plan */
+.w-fq{display:grid;grid-template-columns:64px 26px 64px 26px 64px;grid-template-rows:64px 26px 64px 26px 64px;align-items:center;justify-items:center;flex:0 0 auto}
+.w-fq-q{width:64px;height:64px;border-radius:50%;border:2px solid #3b2a6b;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 13px var(--mono);color:#2a1a5e;cursor:pointer;line-height:1.2}
+.w-fq-q .w-small{font-size:11px;font-weight:600}
+.w-fq-q.spec{box-shadow:0 0 0 4px #f59e0b}
+.w-fq-e{display:block;background:#7c3aed;border-radius:3px}
+.w-fq-e.h{width:100%;height:6px}.w-fq-e.v{width:6px;height:100%}
+.w-fq-e.bad{background:var(--bad)}
+.w-fq-rules{list-style:none;padding:0;margin:8px 0;font-size:14px}
+.w-fq-rules li{margin:4px 0}.w-fq-rules li.bad{color:var(--bad)}.w-fq-rules li.ok{color:var(--good)}
