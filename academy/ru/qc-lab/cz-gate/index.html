@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Два кубита разговаривают: настройка вентиля CZ | VERAQIS Academy</title>
+<meta name="description" content="Импульсы на одном кубите ничего не запутают. Приведи два кубита в резонанс ровно на нужное время — и состояние |11⟩ получит знак минус. Это управляемый Z, вентиль CZ." />
+<link rel="canonical" href="https://veraqis.tech/academy/ru/qc-lab/cz-gate/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/qc-lab/cz-gate/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/qc-lab/cz-gate/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/qc-lab/cz-gate/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Два кубита разговаривают: настройка вентиля CZ" />
+<meta property="og:description" content="Импульсы на одном кубите ничего не запутают. Приведи два кубита в резонанс ровно на нужное время — и состояние |11⟩ получит знак минус. Это управляемый Z, вентиль CZ." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/ru/qc-lab/cz-gate/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Академия", "item": "https://veraqis.tech/academy/ru/"}, {"@type": "ListItem", "position": 3, "name": "Собери квантовый компьютер: симуляция лаборатории", "item": "https://veraqis.tech/academy/ru/qc-lab/"}, {"@type": "ListItem", "position": 4, "name": "Два кубита разговаривают: настройка вентиля CZ", "item": "https://veraqis.tech/academy/ru/qc-lab/cz-gate/"}]}, {"@type": "LearningResource", "name": "Два кубита разговаривают: настройка вентиля CZ", "description": "Импульсы на одном кубите ничего не запутают. Приведи два кубита в резонанс ровно на нужное время — и состояние |11⟩ получит знак минус. Это управляемый Z, вентиль CZ.", "inLanguage": "ru", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Собери квантовый компьютер: симуляция лаборатории", "url": "https://veraqis.tech/academy/ru/qc-lab/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Перейти к содержимому</a>
+<header>
+  <div class="wrap">
+    <nav aria-label="Основное меню">
+      <a class="brand" href="/">
+        <svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        VERAQIS
+      </a>
+      <span class="pill beta">beta</span>
+      <div class="links">
+        <a class="nav-play" href="/play/neon-rift/ru/" title="Neon Rift — бесплатная 3D-игра в браузере" hreflang="ru">▶ Играть</a>
+        <a href="/recovery.html">Восстановление</a>
+        <a href="/studio/engine/">Движок</a>
+        <a href="/mobile.html">Android</a>
+        <a href="/academy/ru/" class="active">Академия</a>
+        <a href="/guides/">Руководства</a>
+        <a href="/research/">Исследования</a>
+        <a href="/sqlite/">SQLite</a>
+        <a href="/archives/">Архивы</a>
+        <a href="/docs.html">Документация</a>
+        <a href="/download.html">Скачать</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/ru/qc-lab/">Собери квантовый компьютер: симуляция лаборатории</a> · этап 6 / 6</p>
+<h1>Два кубита разговаривают: настройка вентиля CZ</h1>
+<p class="lead">Импульсы на одном кубите ничего не запутают. Приведи два кубита в резонанс ровно на нужное время — и состояние |11⟩ получит знак минус. Это управляемый Z, вентиль CZ.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene"><img src="/assets/academy/art/cz-gate.svg" alt="Два кубита на чипе, соединённые светящимся элементом связи; стрелка показывает фазу π, а Бит показывает два пальца." width="800" height="340" /><figcaption class="ac-talk"><p class="ac-line"><img class="ac-who" src="/assets/academy/art/face-tess.svg" alt="" width="40" height="40" /><span><b title="старший инженер лаборатории восстановления">Тесс</b> Пустим |11⟩ в гости к |20⟩ и обратно. Один полный круг — и оно вернётся со знаком минус.</span></p><p class="ac-line"><img class="ac-who" src="/assets/academy/art/face-bit.svg" alt="" width="40" height="40" /><span><b title="дрон-помощник лаборатории">Бит</b> А если вернётся не до конца?</span></p><p class="ac-line"><img class="ac-who" src="/assets/academy/art/face-tess.svg" alt="" width="40" height="40" /><span><b title="старший инженер лаборатории восстановления">Тесс</b> Тогда это утечка, и кубит ушёл гулять.</span></p></figcaption></figure>
+<div class="ac-story"><p class="who">Второй чип, февраль</p><p>На новом чипе два кубита рядом и перестраиваемый элемент связи между ними. Все однокубитные приёмы работают на обоих. Теперь им нужно поговорить друг с другом.</p></div>
+<div class="ac-learn"><h2>Зачем двухкубитные вентили</h2><p>Однокубитные импульсы поворачивают каждый кубит сам по себе. Чтобы запутать их — получить пару Белла, — кубиты должны взаимодействовать. Для трансмонов обычно выбирают <strong>управляемый Z</strong>, вентиль CZ: он не трогает |00⟩, |01⟩ и |10⟩ и меняет знак у |11⟩. Если поставить H до и после на целевом кубите, CZ превращается в CNOT.</p>
+<h2>Круг через |20⟩</h2><p>У трансмонов есть третий уровень, и состояние |11⟩ (оба кубита возбуждены) можно настроить близко к |20⟩ (первый кубит возбуждён дважды). Когда они сходятся, населённость перетекает между ними туда и обратно. Если дать ей ровно один раз сходить туда и вернуться, |11⟩ возвращается само в себя — с фазой π, то есть со знаком минус. Остальные три состояния в этом не участвуют.</p>
+<p class="ac-formula">в резонансе, связь J: &nbsp; t<sub>CZ</sub> = π / J &nbsp;·&nbsp; J/2π = 10 МГц ⇒ t<sub>CZ</sub> = 50 нс</p>
+<h2>Два способа ошибиться</h2><p>Остановись слишком рано или слишком поздно или промахнись мимо резонанса — и сразу пойдут не так две вещи: фаза будет не π, а часть населённости останется в |20⟩, вне кубита. Это <strong>утечка</strong>. Настоящие импульсы CZ делают плавными, чтобы она была совсем малой; этот симулятор использует простую двухуровневую картину, которая показывает тот же компромисс. Двухкубитные вентили обычно самая неточная операция на чипе, поэтому на них уходит столько сил.</p></div>
+<h2>Попробуй сам</h2>
+<div id="ac-widget"><noscript>Для этой части нужен JavaScript.</noscript></div>
+<h2>Задания</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Этап пройден: <strong>вентиль CZ настроен ✓</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/ru/qc-lab/coherence/">← Сколько живёт кубит: T1 и T2</a><a class="btn primary" href="/academy/ru/qc-lab/first-run/">Финальная миссия: включить машину →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "qc-lab", "slug": "cz-gate", "badge": "Связующий", "bonus": 50, "widget": {"name": "cz", "opts": {}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 10, "q": "Что делает вентиль CZ?", "who": "bit", "whoName": "Бит", "options": ["Меняет кубиты местами", "Меняет знак |11⟩ и не трогает |00⟩, |01⟩, |10⟩", "Измеряет оба кубита", "Переводит оба кубита в |0⟩"], "digest": "4db5deff3c7938d500eb131ea4e3e8ee09e5a6b60881d343c94faa5e1ae967c7"}, {"id": "t2", "type": "choice", "points": 10, "q": "Как сделать CNOT из CZ?", "who": "tess", "whoName": "Тесс", "options": ["Применить CZ дважды", "Сначала измерить", "X на оба кубита, потом CZ", "H на целевом, CZ, снова H на целевом"], "digest": "9ab11882f1f4961c10ca072213b3f37c4e3df7c69babef44d4530fca6c3e2e57"}, {"id": "t3", "type": "input", "points": 10, "q": "Связь J/2π = 10 МГц. В резонансе t<sub>CZ</sub> = π/J. Сколько длится вентиль в нс?", "who": "bit", "whoName": "Бит", "hint": "π/J = π/(2π · 10 МГц) = 1/(20 МГц).", "kind": "num", "digest": "ca7dbdb31ac147f213140b87e046602a4d31272460d3de5855df1c6966b5963c"}, {"id": "t4", "type": "choice", "points": 10, "q": "Что такое утечка?", "who": "chief", "whoName": "Сёренсен", "options": ["Населённость, оставшаяся вне состояний кубита — здесь в |20⟩ — после вентиля", "Утечка гелия из холодильника", "Кубит, скопированный на другой чип", "Сигнал, потерянный в кабеле"], "digest": "95d0207580180c60ed9700ef8798773b5b65f7790d0ab3bdc7d7b02e6618af29"}, {"id": "t5", "type": "choice", "points": 10, "q": "Почему двухкубитные вентили обычно самые неточные?", "who": "tess", "whoName": "Тесс", "options": ["Они тратят больше гелия", "Никто толком не старался", "Они медленнее и требуют взаимодействия кубитов, поэтому у шума и утечки больше шансов", "Ими пользуются только для измерения"], "digest": "f69b1b03a6ad346d2158def026da7d195dabae6c074773882838d5f15e02bb48"}, {"id": "t6", "type": "input", "points": 15, "q": "Точность двухкубитного вентиля — 99,5 %. Какова вероятность, что 100 таких вентилей подряд все пройдут без ошибки? (0,995¹⁰⁰, два знака после запятой)", "who": "bit", "whoName": "Бит", "kind": "num", "digest": "763d5a2dc1f4affc41d4b2f0ca36c298e22da5998aa9c7f80068b9dee21e010e"}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Инструменты безопасности, где всё доказуемо.</p>
+      </div>
+            <div>
+        <div class="colhead">Исправить ошибку</div>
+        <a href="/guides/repair-corrupted-zip/">Повреждённый ZIP-файл</a>
+        <a href="/guides/zip-file-wont-open/">ZIP не открывается</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/tools/zip-checker/">Проверить ZIP в браузере</a>
+        <a href="/guides/">Все руководства</a>
+      </div>
+      <div>
+        <div class="colhead">Продукты</div>
+        <a href="/studio/engine/">Полный движок — бесплатно в браузере</a>
+        <a href="/engine/">Как работает движок</a>
+        <a href="/recovery.html">Проверяемое восстановление ZIP</a>
+        <a href="/mobile.html">VERAQIS Archiver для Android</a>
+        <a href="/studio/">VERAQIS Studio (в браузере)</a>
+        <a href="/download.html">Загрузки и статус релизов</a>
+        <a href="/pricing.html">Цены</a>
+      </div>
+      <div>
+        <div class="colhead">Доказательства</div>
+        <a href="/reference/evidence-model/">Модель доказательств</a>
+        <a href="/testing.html">Журнал тестов</a>
+        <a href="/research/">Исследования</a>
+        <a href="/formats/zip/">Справочник по формату ZIP</a>
+        <a href="/formats/">Все справочники форматов</a>
+        <a href="/play/">Игры о безопасности архивов</a>
+        <a href="/reference/">Справочник и глоссарий</a>
+        <a href="/reports.html">Отчёты и проверка</a>
+      </div>
+      <div>
+        <div class="colhead">Компания</div>
+        <a href="/about.html">О VERAQIS</a>
+        <a href="/contact.html">Контакты и поддержка</a>
+        <a href="/security.html">Безопасность</a>
+        <a href="/changelog.html">Журнал изменений</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · <span class="mono">v0.2.1 beta</span></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Холоднее космоса: рефрижератор растворения | VERAQIS Academy</title>
+<meta name="description" content="При комнатной температуре кубит на 5 ГГц тонет в тепловом шуме. Ему нужна примерно сотая доля градуса выше абсолютного нуля — её достигают поэтапно, пластина за пластиной и в правильном порядке." />
+<link rel="canonical" href="https://veraqis.tech/academy/ru/qc-lab/cooldown/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/qc-lab/cooldown/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/qc-lab/cooldown/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/qc-lab/cooldown/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Холоднее космоса: рефрижератор растворения" />
+<meta property="og:description" content="При комнатной температуре кубит на 5 ГГц тонет в тепловом шуме. Ему нужна примерно сотая доля градуса выше абсолютного нуля — её достигают поэтапно, пластина за пластиной и в правильном порядке." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/ru/qc-lab/cooldown/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Академия", "item": "https://veraqis.tech/academy/ru/"}, {"@type": "ListItem", "position": 3, "name": "Собери квантовый компьютер: симуляция лаборатории", "item": "https://veraqis.tech/academy/ru/qc-lab/"}, {"@type": "ListItem", "position": 4, "name": "Холоднее космоса: рефрижератор растворения", "item": "https://veraqis.tech/academy/ru/qc-lab/cooldown/"}]}, {"@type": "LearningResource", "name": "Холоднее космоса: рефрижератор растворения", "description": "При комнатной температуре кубит на 5 ГГц тонет в тепловом шуме. Ему нужна примерно сотая доля градуса выше абсолютного нуля — её достигают поэтапно, пластина за пластиной и в правильном порядке.", "inLanguage": "ru", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Собери квантовый компьютер: симуляция лаборатории", "url": "https://veraqis.tech/academy/ru/qc-lab/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Перейти к содержимому</a>
+<header>
+  <div class="wrap">
+    <nav aria-label="Основное меню">
+      <a class="brand" href="/">
+        <svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        VERAQIS
+      </a>
+      <span class="pill beta">beta</span>
+      <div class="links">
+        <a class="nav-play" href="/play/neon-rift/ru/" title="Neon Rift — бесплатная 3D-игра в браузере" hreflang="ru">▶ Играть</a>
+        <a href="/recovery.html">Восстановление</a>
+        <a href="/studio/engine/">Движок</a>
+        <a href="/mobile.html">Android</a>
+        <a href="/academy/ru/" class="active">Академия</a>
+        <a href="/guides/">Руководства</a>
+        <a href="/research/">Исследования</a>
+        <a href="/sqlite/">SQLite</a>
+        <a href="/archives/">Архивы</a>
+        <a href="/docs.html">Документация</a>
+        <a href="/download.html">Скачать</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/ru/qc-lab/">Собери квантовый компьютер: симуляция лаборатории</a> · этап 2 / 6</p>
+<h1>Холоднее космоса: рефрижератор растворения</h1>
+<p class="lead">При комнатной температуре кубит на 5 ГГц тонет в тепловом шуме. Ему нужна примерно сотая доля градуса выше абсолютного нуля — её достигают поэтапно, пластина за пластиной и в правильном порядке.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene"><img src="/assets/academy/art/cooldown.svg" alt="Высокий рефрижератор растворения с золотыми пластинами опускают в кожухи; термометры на пластинах показывают 50 K, 4 K, 0,8 K и 10 мК." width="800" height="340" /><figcaption class="ac-talk"><p class="ac-line"><img class="ac-who" src="/assets/academy/art/face-chief.svg" alt="" width="40" height="40" /><span><b title="начальник станции «Аврора»">Сёренсен</b> Десять милликельвинов? У нас снаружи минус пятьдесят. Откройте окно.</span></p><p class="ac-line"><img class="ac-who" src="/assets/academy/art/face-tess.svg" alt="" width="40" height="40" /><span><b title="старший инженер лаборатории восстановления">Тесс</b> Минус пятьдесят — это 223 кельвина, шеф. Нам нужно в двадцать тысяч раз холоднее.</span></p></figcaption></figure>
+<div class="ac-story"><p class="who">Криолаборатория, две недели спустя</p><p>Чип закреплён в самом низу холодильника — «люстры» из позолоченных дисков. Кожухи закрыты. Охлаждение занимает около двух суток, а неверный шаг может стоить недели.</p></div>
+<div class="ac-learn"><h2>Зачем так холодно</h2><p>Тепло — это случайная энергия. Кубит с частотой f защищён от неё, только когда энергия одного кванта hf намного больше тепловой энергии kT. Для 5 ГГц величина hf/k составляет около 0,24 кельвина. Вероятность застать кубит возбуждённым просто из-за тепла примерно равна</p>
+<p class="ac-formula">p₁ ≈ e<sup>−hf/kT</sup> &nbsp;·&nbsp; 4 K: почти 50 на 50 &nbsp;·&nbsp; 20 мК: около 6 на миллион</p>
+<p>Холод ещё и сохраняет алюминий сверхпроводящим и заглушает все остальные источники шума.</p>
+<h2>Холодильник, ступень за ступенью</h2><ul><li><strong>Сначала вакуум.</strong> Из кожухов откачивают воздух, чтобы газ не переносил тепло внутрь — и чтобы воздух не намёрз на холодные пластины.</li><li><strong>Пульсационная трубка.</strong> Криокулер охлаждает верхние пластины примерно до 50 K и 4 K.</li><li><strong>Сконденсировать смесь.</strong> Внутрь впускают смесь гелия-3 и гелия-4 и конденсируют её на холодных ступенях.</li><li><strong>Растворение.</strong> Ниже примерно 0,8 K смесь расслаивается на две фазы. Гелий-3 откачивают из испарителя, и ему приходится переходить из концентрированной фазы в разбавленную в камере смешения — а этот переход поглощает тепло и охлаждает нижнюю пластину примерно до 10 мК.</li></ul>
+<h2>Холоднее космоса</h2><p>Реликтовое излучение — температура глубокого космоса — около 2,7 K. Дно рефрижератора растворения в несколько сотен раз холоднее.</p></div>
+<h2>Попробуй сам</h2>
+<div id="ac-widget"><noscript>Для этой части нужен JavaScript.</noscript></div>
+<h2>Задания</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Этап пройден: <strong>холод 10 мК ✓</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/ru/qc-lab/transmon/">← Кубит из электрической схемы: трансмон</a><a class="btn primary" href="/academy/ru/qc-lab/microwave-control/">Найти кубит и повернуть его: спектроскопия и осцилляции Раби →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "qc-lab", "slug": "cooldown", "badge": "Криоинженер", "bonus": 50, "widget": {"name": "cryo", "opts": {}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "input", "points": 10, "q": "h/k ≈ 4,8 × 10⁻¹¹ К·с. Чему равно hf/k для кубита на 5 ГГц в кельвинах?", "who": "bit", "whoName": "Бит", "hint": "4,8 × 10⁻¹¹ × 5 × 10⁹.", "kind": "num", "digest": "6950f28cbc2fd2e16436e55085732b587562d1e263043fdb8c53690470b017d1"}, {"id": "t2", "type": "choice", "points": 10, "q": "В каком состоянии кубит на 5 ГГц при 4 K, ещё до того как его тронули?", "who": "tess", "whoName": "Тесс", "options": ["Чисто в |0⟩", "Почти 50 на 50 — тепловая смесь |0⟩ и |1⟩, бесполезно", "Чисто в |1⟩", "Промёрз насквозь"], "digest": "db173f70f00030155c9a3fecdb7e6fb188fef6bd5e1643227de8398c5617e771"}, {"id": "t3", "type": "choice", "points": 10, "q": "При 20 мК hf/kT = 12. Как часто кубит возбуждён теплом?", "who": "bit", "whoName": "Бит", "options": ["Половину времени", "Примерно 1 из 12", "Примерно 6 на миллион (e⁻¹²)", "Никогда, ровно ноль"], "digest": "d370713f3d067343e9638792c773eecbbc982f2452b3675332edbd3448379271"}, {"id": "t4", "type": "choice", "points": 10, "q": "Что растворяет рефрижератор растворения?", "who": "chief", "whoName": "Сёренсен", "options": ["Гелий-3 в гелии-4 — переход между двумя фазами поглощает тепло", "Воду в спирте", "Азот в воздухе", "Ничего — это просто название"], "digest": "95d0207580180c60ed9700ef8798773b5b65f7790d0ab3bdc7d7b02e6618af29"}, {"id": "t5", "type": "choice", "points": 10, "q": "Почему из кожухов нужно откачать воздух до начала охлаждения?", "who": "tess", "whoName": "Тесс", "options": ["Вакуум холоднее воздуха", "Чтобы холодильник стал легче", "Кубиту нужно дышать", "Иначе газ переносит тепло внутрь, а воздух намерзает на холодные пластины"], "digest": "319e93fb094856406c7bc8f3d265a2aafa7cf6467f80ca1fcf510e993ba5f50d"}, {"id": "t6", "type": "input", "points": 15, "q": "Глубокий космос — около 2,7 K, камера смешения — около 10 мК. Во сколько раз чип холоднее космоса?", "who": "mira", "whoName": "Мира", "kind": "num", "digest": "d8a5392b29e2250da3b132dd8c3548b23c7c360070cf37f83b3b2da1f6292d1e"}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Инструменты безопасности, где всё доказуемо.</p>
+      </div>
+            <div>
+        <div class="colhead">Исправить ошибку</div>
+        <a href="/guides/repair-corrupted-zip/">Повреждённый ZIP-файл</a>
+        <a href="/guides/zip-file-wont-open/">ZIP не открывается</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/tools/zip-checker/">Проверить ZIP в браузере</a>
+        <a href="/guides/">Все руководства</a>
+      </div>
+      <div>
+        <div class="colhead">Продукты</div>
+        <a href="/studio/engine/">Полный движок — бесплатно в браузере</a>
+        <a href="/engine/">Как работает движок</a>
+        <a href="/recovery.html">Проверяемое восстановление ZIP</a>
+        <a href="/mobile.html">VERAQIS Archiver для Android</a>
+        <a href="/studio/">VERAQIS Studio (в браузере)</a>
+        <a href="/download.html">Загрузки и статус релизов</a>
+        <a href="/pricing.html">Цены</a>
+      </div>
+      <div>
+        <div class="colhead">Доказательства</div>
+        <a href="/reference/evidence-model/">Модель доказательств</a>
+        <a href="/testing.html">Журнал тестов</a>
+        <a href="/research/">Исследования</a>
+        <a href="/formats/zip/">Справочник по формату ZIP</a>
+        <a href="/formats/">Все справочники форматов</a>
+        <a href="/play/">Игры о безопасности архивов</a>
+        <a href="/reference/">Справочник и глоссарий</a>
+        <a href="/reports.html">Отчёты и проверка</a>
+      </div>
+      <div>
+        <div class="colhead">Компания</div>
+        <a href="/about.html">О VERAQIS</a>
+        <a href="/contact.html">Контакты и поддержка</a>
+        <a href="/security.html">Безопасность</a>
+        <a href="/changelog.html">Журнал изменений</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · <span class="mono">v0.2.1 beta</span></p>
+  </div>
+</footer>
+</body>
+</html>
