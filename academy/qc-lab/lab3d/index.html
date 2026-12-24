@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>3D lab: a superconducting quantum computer, part by part | VERAQIS Academy</title>
+<meta name="description" content="An interactive 3D model of a dilution refrigerator and a four-transmon chip: assembly, cooling stage by stage, microwave pulses down the lines and qubit dynamics, computed from published measurements." />
+<link rel="canonical" href="https://veraqis.tech/academy/qc-lab/lab3d/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/qc-lab/lab3d/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/qc-lab/lab3d/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/qc-lab/lab3d/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="3D lab: a superconducting quantum computer, part by part" />
+<meta property="og:description" content="An interactive 3D model of a dilution refrigerator and a four-transmon chip: assembly, cooling stage by stage, microwave pulses down the lines and qubit dynamics, computed from published measurements." />
+<meta property="og:image" content="https://veraqis.tech/assets/academy/3d/poster-machine.jpg" />
+<meta property="og:image:width" content="1198" />
+<meta property="og:image:height" content="749" />
+<meta property="og:url" content="https://veraqis.tech/academy/qc-lab/lab3d/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<link rel="stylesheet" href="/assets/academy/3d/lab3d.css?v=20261224" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Academy", "item": "https://veraqis.tech/academy/"}, {"@type": "ListItem", "position": 3, "name": "Build a quantum computer", "item": "https://veraqis.tech/academy/qc-lab/"}, {"@type": "ListItem", "position": 4, "name": "3D lab: a superconducting quantum computer, part by part", "item": "https://veraqis.tech/academy/qc-lab/lab3d/"}]}, {"@type": "LearningResource", "name": "3D lab: a superconducting quantum computer, part by part", "description": "An interactive 3D model of a dilution refrigerator and a four-transmon chip: assembly, cooling stage by stage, microwave pulses down the lines and qubit dynamics, computed from published measurements.", "url": "https://veraqis.tech/academy/qc-lab/lab3d/", "inLanguage": "en", "learningResourceType": "Simulation", "isAccessibleForFree": true, "image": "https://veraqis.tech/assets/academy/3d/poster-machine.jpg", "isPartOf": {"@type": "Course", "name": "Build a quantum computer", "url": "https://veraqis.tech/academy/qc-lab/"}, "publisher": {"@type": "Organization", "name": "VERAQIS", "url": "https://veraqis.tech/"}}]}</script>
+<script src="/assets/academy/3d/ac3d.js?v=20261224" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        VERAQIS
+      </a>
+      <span class="pill beta">beta</span>
+      <div class="links">
+        <a class="nav-play" href="/play/neon-rift/" title="Neon Rift — a free 3D game in your browser">▶ Play</a>
+        <a href="/recovery.html">Recovery</a>
+        <a href="/studio/engine/">Engine</a>
+        <a href="/mobile.html">Android</a>
+        <a href="/academy/" class="active">Academy</a>
+        <a href="/guides/">Guides</a>
+        <a href="/research/">Research</a>
+        <a href="/sqlite/">SQLite</a>
+        <a href="/archives/">Archives</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/download.html">Download</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/">Academy</a> · <a href="/academy/qc-lab/">Build a quantum computer</a></p>
+<h1>3D lab: a superconducting quantum computer, part by part</h1>
+<p class="lead">A dilution refrigerator wired for a superconducting processor and a four-transmon chip, in 3D. Every temperature, heat load, attenuation and error rate on screen is computed from a published measurement.</p>
+</div></div>
+<section><div class="wrap">
+<figure class="q3d-mount" data-q3d data-focus="lab" data-lang="en"><img class="q3d-poster" src="/assets/academy/3d/poster-machine.jpg?v=20261224" alt="Rendered 3D model of a dilution refrigerator with five gold-plated plates, coaxial lines and a chip at the bottom" width="1198" height="749" decoding="async" /><button class="btn primary q3d-go" type="button">Start the 3D model</button><figcaption class="q3d-cap">3D model: a dilution refrigerator wired for a superconducting processor — plates, lines, attenuators, amplifiers and the chip. Drag to rotate, tap a part to see what it does. Temperatures and heat loads: Krinner et al. (2019), Bluefors.</figcaption></figure>
+<h2>Five views</h2>
+<ul class="ac-lab3d-views"><li><strong>Machine.</strong> Five plates from 300 K to the mixing chamber, supports, pulse tube, dilution unit, 10 coaxial lines with attenuators, circulators, HEMT amplifiers, the sample box and its shields. Tap any part for what it does and how much heat or signal it carries.</li><li><strong>Assembly.</strong> Seven steps in the order used in real labs, with the plates pulled apart or closed.</li><li><strong>Cooling.</strong> Cooldown by phases — precooling with the pulse tube, condensing the mixture, circulation — scaled to a Bluefors LD (below 10 mK in under 24 h), and the steady temperature of every plate for any number of drive, flux and output lines.</li><li><strong>Signals.</strong> A pulse travels down a drive line; choose the attenuator on every plate and see the power, the thermal photons and the heat each plate absorbs. The ETH Zurich configuration (0/20/0/20/20 dB) gives 2.3·10⁻³ thermal photons at the qubit, against 0.0024 in the paper.</li><li><strong>Chip.</strong> Four Xmon-style transmons with readout resonators, drive lines and wire bonds. X, X/2 and Y/2 pulses turn each Bloch vector; waiting relaxes it with T1 and T2; measuring applies the readout error — for the published parameters of Google Willow or IBM Heron r2.</li></ul>
+<p><a class="btn ghost" href="/academy/qc-lab/">← Build a quantum computer</a> <a class="btn ghost" href="/academy/qc-lab/reference/">Handbook</a> <a class="btn ghost" href="/academy/qc-lab/q100/">Q100 bench</a></p>
+<h2>How the numbers are computed</h2>
+<div class="ac-ref-st"><h3>Plate temperature</h3><p class="ac-formula">T = √(T₀² + P / K),   K = P_ref / (T_ref² − T₀²)</p><p>Each plate of a Bluefors XLD400 is described by its base temperature T₀ and one cooling-power point (Krinner et al., Table 1), so the cooling power grows as T², as for the mixing chamber Q̇ ≈ 84·ṅ·T². P is the measured heat load per line (Table 2) times the number of lines, plus the drive power absorbed by attenuators. Check: 66 lines give 8.40 mK at the mixing chamber; the paper measured 8.4 mK.</p></div><div class="ac-ref-st"><h3>Noise on a line</h3><p class="ac-formula">n_out = A·n_in + (1 − A)·n(T),   n(T) = 1 / (e^(hf/kT) − 1)</p><p>An attenuator of A = 10^(−dB/10) passes a fraction A of the photons from above and adds its own thermal photons at the plate temperature. Power follows the same chain in dBm.</p></div><div class="ac-ref-st"><h3>Qubit dynamics</h3><p class="ac-formula">dv/dt = Ω × v − (vₓ/T₂, v_y/T₂, (v_z − 1)/T₁)</p><p>The Bloch vector rotates under the pulse and relaxes with T1 and T2 at the same time. A gate adds depolarizing error equal to the published single-qubit error; a measurement flips the result with the published readout error.</p></div>
+<h2>What the model leaves out</h2>
+<ul><li>Cooldown curves are a phase model scaled to the manufacturer’s time, not a thermal simulation of the cryostat.</li><li>One T² law per plate cannot match both the specification point and the in-situ measurement of the mixing chamber; the measured point is used, and the specification would give about 25% more cooling power.</li><li>The output line above 4 K is assumed to load the plates like a drive line; only its cold-stage loads are measured.</li><li>The chip has four qubits; two-qubit gates, leakage and crosstalk are covered by the course simulators and the Q100 bench.</li><li>Geometry is to scale in proportion, not machined to a drawing.</li></ul>
+<h2>Sources</h2>
+<ol class="ac-ref-src"><li><a href="https://arxiv.org/abs/1806.07862" rel="noopener">Krinner et al., EPJ Quantum Technol. 6, 2 (2019) — engineering cryogenic setups for 100-qubit processors</a></li><li><a href="https://bluefors.com/products/dilution-refrigerator-measurement-systems/ld-dilution-refrigerator-measurement-system/" rel="noopener">Bluefors LD dilution refrigerator — specifications</a></li><li><a href="https://indico.fnal.gov/event/56046/sessions/21064/attachments/159947/210431/QSC_Cryogenics_Course_September22.pdf" rel="noopener">Hollister, Fermilab QSC cryogenics course (2022) — cooling power of a dilution refrigerator</a></li><li><a href="https://doi.org/10.1126/science.aaa8525" rel="noopener">Macklin et al., Science 350, 307 (2015) — Josephson travelling-wave parametric amplifier</a></li><li><a href="https://arxiv.org/abs/1503.04364" rel="noopener">White et al. (2015), arXiv:1503.04364 — HEMT noise temperature</a></li><li><a href="https://quantumai.google/static/site-assets/downloads/willow-spec-sheet.pdf" rel="noopener">Google Quantum AI — Willow spec sheet (2024)</a></li><li><a href="https://arxiv.org/abs/2408.13687" rel="noopener">Google Quantum AI, Nature 638, 920 (2025) — quantum error correction below the surface-code threshold</a></li><li><a href="https://arxiv.org/abs/2507.17832" rel="noopener">IBM Heron r2 (ibm_fez) device properties, arXiv:2507.17832</a></li></ol>
+</div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Proof-first safety tools.</p>
+      </div>
+      <div>
+        <div class="colhead">Fix an error</div>
+        <a href="/guides/repair-corrupted-zip/">Corrupted ZIP file</a>
+        <a href="/guides/zip-file-wont-open/">A ZIP that will not open</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/guides/compressed-zipped-folder-is-invalid/">“Compressed (zipped) Folder is invalid”</a>
+        <a href="/guides/7-zip-errors/">7-Zip error messages</a>
+        <a href="/guides/tar-gz-errors/">tar / gzip: unexpected end of file</a>
+        <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
+        <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Repair a file</div>
+        <a href="/engine/structural-repair/">ZIP, TAR, GZIP, ISO repair</a>
+        <a href="/engine/repair-pdf/">Repair a PDF</a>
+        <a href="/engine/recover-office-documents/">Recover DOCX, XLSX, PPTX</a>
+        <a href="/engine/recover-sqlite-database/">Recover a SQLite database</a>
+        <a href="/engine/7z-recovery/">Recover a 7z archive</a>
+        <a href="/engine/open-rar-online/">Open a RAR file online</a>
+        <a href="/engine/check-file-integrity/">Check if a file is corrupted</a>
+        <a href="/tools/">All browser tools</a>
+      </div>
+      <div>
+        <div class="colhead">Products</div>
+        <a href="/studio/engine/">Full engine — free in your browser</a>
+        <a href="/engine/">How the engine works</a>
+        <a href="/recovery.html">Verified ZIP recovery</a>
+        <a href="/mobile.html">VERAQIS Archiver for Android</a>
+        <a href="/studio/">VERAQIS Studio (in-browser)</a>
+        <a href="/download.html">Downloads &amp; release status</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <div class="colhead">Evidence</div>
+        <a href="/reference/evidence-model/">Evidence model</a>
+        <a href="/testing.html">Test record</a>
+        <a href="/research/">Research</a>
+        <a href="/formats/zip/">ZIP format reference</a>
+        <a href="/formats/">All format references</a>
+        <a href="/play/">Archive safety games</a>
+        <a href="/reference/">Reference &amp; glossary</a>
+        <a href="/reports.html">Reports &amp; verification</a>
+      </div>
+      <div>
+        <div class="colhead">Company</div>
+        <a href="/about.html">About VERAQIS</a>
+        <a href="/contact.html">Contact / Support</a>
+        <a href="/security.html">Security</a>
+        <a href="/changelog.html">Changelog</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · offline-first, no telemetry · <span class="mono">v0.2.1 beta</span> ·
+      this site is statically hosted and does not upload files or send telemetry.
+      <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>

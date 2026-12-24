@@ -1,0 +1,49 @@
+/* VERAQIS Academy — 3D lab */
+.q3d{grid-template-columns:minmax(0,1fr);max-width:100%;--q3d-bg:#0c1016;--q3d-ink:#e8eef7;--q3d-mut:#9fb0c6;--q3d-acc:#7bffd9;display:grid;gap:0;background:var(--q3d-bg);color:var(--q3d-ink);border-radius:14px;overflow:hidden;border:1px solid #1e2733}
+.q3d-stage{position:relative;aspect-ratio:16/10;max-height:78vh;width:100%;touch-action:none}
+.q3d-canvas{display:block;width:100%;height:100%}
+.q3d-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.q3d-label{position:absolute;left:0;top:0;white-space:nowrap;font:600 12px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;color:#fff;background:rgba(8,12,18,.72);border:1px solid rgba(123,255,217,.35);padding:3px 7px;border-radius:6px}
+.q3d-hint{position:absolute;left:12px;bottom:8px;margin:0;font-size:12px;color:var(--q3d-mut);pointer-events:none}
+.q3d-bar{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;background:#111722;border-top:1px solid #1e2733}
+.q3d-tab{font:600 14px/1 system-ui,sans-serif;color:var(--q3d-ink);background:#18202d;border:1px solid #273244;border-radius:999px;padding:9px 14px;cursor:pointer}
+.q3d-tab.on{background:var(--q3d-acc);color:#06221b;border-color:var(--q3d-acc)}
+.q3d-panel,.q3d-info{padding:12px 16px;font-size:14px;line-height:1.5}
+.q3d-info:empty{display:none}
+.q3d-info{border-top:1px solid #1e2733;background:#0f141c}
+.q3d-info h4,.q3d-panel h4{margin:6px 0 4px;color:#fff;font-size:15px}
+.q3d-panel p{margin:6px 0;max-width:90ch}
+.q3d .btn{background:#18202d;color:var(--q3d-ink);border-color:#2b3647;padding:8px 14px;font-size:14px}
+.q3d .btn.primary{background:var(--q3d-acc);color:#06221b;border-color:var(--q3d-acc)}
+.q3d .btn.on{background:#1d3a35;border-color:var(--q3d-acc);color:var(--q3d-acc)}
+.q3d-row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.q3d-sl{display:grid;grid-template-columns:70px 1fr;gap:10px;align-items:center;max-width:560px}
+.q3d-sl input{accent-color:var(--q3d-acc)}
+.q3d-step{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--q3d-acc)}
+.q3d-note{color:var(--q3d-mut);font-size:13px}
+.q3d-src{font-size:12px;color:var(--q3d-mut)}
+.q3d-src a,.q3d-note a{color:#a6c8ff}
+.q3d-grid{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
+.q3d-in{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--q3d-mut)}
+.q3d-in input,.q3d-in select,.q3d-t select{background:#0b1018;color:#fff;border:1px solid #2b3647;border-radius:6px;padding:5px 7px;font:inherit;max-width:240px}
+.q3d-in input{width:80px}
+.q3d-t{width:100%;max-width:760px;border-collapse:collapse;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;margin:8px 0}
+.q3d-t th,.q3d-t td{padding:4px 8px;border-bottom:1px solid #1e2733;text-align:left;color:var(--q3d-ink);text-transform:none;letter-spacing:0;font-size:13px;font-family:inherit;white-space:nowrap}
+.q3d-t th{color:var(--q3d-mut);font-weight:600}
+.q3d-t tr.bad td{color:#ff8a9c}
+.q3d-state{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.q3d-chipq{font:12px ui-monospace,monospace;padding:4px 8px;border-radius:6px;background:#18202d;color:var(--q3d-mut)}
+.q3d-chipq.on{color:var(--q3d-acc);border:1px solid var(--q3d-acc)}
+.q3d-nogl .q3d-stage{display:none}
+@media (max-width:640px){.q3d-stage{aspect-ratio:auto;height:min(420px,92vw)}.q3d-t{display:block;overflow-x:auto}.q3d-panel,.q3d-info{padding:10px 12px}.q3d-tab{padding:8px 11px;font-size:13px}}
+
+/* course mount: poster until the 3D model starts */
+.q3d-mount{position:relative;margin:1.2rem 0 1.6rem;padding:0}
+.q3d-mount:not(.q3d) {border-radius:14px;overflow:hidden;background:#06080c;border:1px solid #1e2733}
+.q3d-poster{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.q3d-go{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:0 6px 30px rgba(0,0,0,.5)}
+.q3d-mount:not(.q3d) .q3d-cap{margin:0;padding:10px 14px;font-size:13px;color:#9fb0c6;background:#0f141c}
+.q3d.q3d-nogl .q3d-poster{display:block}
+.q3d-loading .q3d-go{opacity:.6;pointer-events:none}
+.q3d>*{min-width:0}
+.q3d-nogl .q3d-bar,.q3d-nogl .q3d-panel{display:none}
