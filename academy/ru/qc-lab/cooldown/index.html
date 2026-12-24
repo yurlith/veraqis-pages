@@ -26,8 +26,8 @@
 <link rel="stylesheet" href="/assets/academy/academy.css" />
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Академия", "item": "https://veraqis.tech/academy/ru/"}, {"@type": "ListItem", "position": 3, "name": "Собери квантовый компьютер: симуляция лаборатории", "item": "https://veraqis.tech/academy/ru/qc-lab/"}, {"@type": "ListItem", "position": 4, "name": "Холоднее космоса: рефрижератор растворения", "item": "https://veraqis.tech/academy/ru/qc-lab/cooldown/"}]}, {"@type": "LearningResource", "name": "Холоднее космоса: рефрижератор растворения", "description": "При комнатной температуре кубит на 5 ГГц тонет в тепловом шуме. Ему нужна примерно сотая доля градуса выше абсолютного нуля — её достигают поэтапно, пластина за пластиной и в правильном порядке.", "inLanguage": "ru", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Собери квантовый компьютер: симуляция лаборатории", "url": "https://veraqis.tech/academy/ru/qc-lab/"}}]}</script>
 <script type="module" src="/assets/academy/academy.js"></script>
-<link rel="stylesheet" href="/assets/academy/3d/lab3d.css?v=20261224c" />
-<script src="/assets/academy/3d/ac3d.js?v=20261224c" defer></script>
+<link rel="stylesheet" href="/assets/academy/3d/lab3d.css?v=20261224d" />
+<script src="/assets/academy/3d/ac3d.js?v=20261224d" defer></script>
 <link rel="stylesheet" href="/assets/explore.css">
 </head>
 <body>
@@ -48,7 +48,7 @@
 </div></div>
 <section><div class="wrap">
 <div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
-<figure class="q3d-mount" data-q3d data-focus="cooldown" data-lang="ru"><img class="q3d-poster" src="/assets/academy/3d/poster-cooling.jpg?v=20261224c" alt="Рендер 3D-модели охлаждающегося рефрижератора, плиты окрашены по температуре" width="1198" height="749" loading="lazy" decoding="async" /><button class="btn primary q3d-go" type="button">Запустить 3D-модель</button><figcaption class="q3d-cap">3D-модель: охлаждение по ступеням и установившаяся температура каждой плиты под тепловой нагрузкой линий (Krinner et al., 2019; Bluefors LD: ниже 10 мК менее чем за 24 ч).</figcaption></figure>
+<figure class="q3d-mount" data-q3d data-focus="cooldown" data-lang="ru"><img class="q3d-poster" src="/assets/academy/3d/poster-cooling.jpg?v=20261224d" alt="Рендер 3D-модели охлаждающегося рефрижератора, плиты окрашены по температуре" width="1198" height="749" loading="lazy" decoding="async" /><button class="btn primary q3d-go" type="button">Запустить 3D-модель</button><figcaption class="q3d-cap">3D-модель: охлаждение по ступеням и установившаяся температура каждой плиты под тепловой нагрузкой линий (Krinner et al., 2019; Bluefors LD: ниже 10 мК менее чем за 24 ч).</figcaption></figure>
 <div class="ac-story"><p class="who">Криолаборатория, две недели спустя</p><p>Чип закреплён в самом низу холодильника — «люстры» из позолоченных дисков. Кожухи закрыты. Пустая система такого класса по паспорту производителя охлаждается до базы примерно за сутки, с полной нагрузкой — дольше, а неверный шаг может стоить недели.</p></div>
 <div class="ac-learn"><h2>Зачем так холодно</h2><p>Тепло — это случайная энергия. Кубит с частотой f защищён от неё, только когда энергия одного кванта hf намного больше тепловой энергии kT. Для 5 ГГц величина hf/k составляет около 0,24 кельвина. Вероятность застать кубит возбуждённым просто из-за тепла примерно равна</p>
 <p class="ac-formula">p₁ ≈ e<sup>−hf/kT</sup> &nbsp;·&nbsp; 4 K: почти 50 на 50 &nbsp;·&nbsp; 20 мК: около 6 на миллион</p>

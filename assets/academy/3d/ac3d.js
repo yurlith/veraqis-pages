@@ -3,7 +3,7 @@
 (function () {
   var nodes = document.querySelectorAll('[data-q3d]');
   if (!nodes.length) return;
-  var V = '20261224c';
+  var V = '20261224d';
   var auto = window.matchMedia && window.matchMedia('(pointer: fine) and (min-width: 900px)').matches;
   function start(el) {
     if (el.dataset.q3dState) return;
