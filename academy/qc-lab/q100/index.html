@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Q100: a 100-qubit quantum computer bench | VERAQIS Academy</title>
+<meta name="description" content="A teaching bench for a superconducting processor in the browser: a five-stage cryostat, a 10 × 10 chip map, microwave lines, a 100-qubit register, pulses on two transmons and the nine-qubit Shor code, checked against independent calculations." />
+<link rel="canonical" href="https://veraqis.tech/academy/qc-lab/q100/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/qc-lab/q100/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/qc-lab/q100/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/qc-lab/q100/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Q100: a 100-qubit quantum computer bench" />
+<meta property="og:description" content="A teaching bench for a superconducting processor in the browser: a five-stage cryostat, a 10 × 10 chip map, microwave lines, a 100-qubit register, pulses on two transmons and the nine-qubit Shor code, checked against independent calculations." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/qc-lab/q100/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<link rel="stylesheet" href="/assets/academy/q100/q100.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Academy", "item": "https://veraqis.tech/academy/"}, {"@type": "ListItem", "position": 3, "name": "Build a quantum computer", "item": "https://veraqis.tech/academy/qc-lab/"}, {"@type": "ListItem", "position": 4, "name": "Q100", "item": "https://veraqis.tech/academy/qc-lab/q100/"}]}, {"@type": ["WebApplication", "LearningResource"], "name": "Q100: a 100-qubit quantum computer bench", "description": "A teaching bench for a superconducting processor in the browser: a five-stage cryostat, a 10 × 10 chip map, microwave lines, a 100-qubit register, pulses on two transmons and the nine-qubit Shor code, checked against independent calculations.", "url": "https://veraqis.tech/academy/qc-lab/q100/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "inLanguage": "en", "learningResourceType": "Simulation", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "isPartOf": {"@type": "Course", "name": "Build a quantum computer", "url": "https://veraqis.tech/academy/qc-lab/"}, "publisher": {"@type": "Organization", "name": "VERAQIS", "url": "https://veraqis.tech/"}}]}</script>
+<script src="/assets/academy/q100/q100-en.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        VERAQIS
+      </a>
+      <span class="pill beta">beta</span>
+      <div class="links">
+        <a class="nav-play" href="/play/neon-rift/" title="Neon Rift — a free 3D game in your browser">▶ Play</a>
+        <a href="/recovery.html">Recovery</a>
+        <a href="/studio/engine/">Engine</a>
+        <a href="/mobile.html">Android</a>
+        <a href="/academy/" class="active">Academy</a>
+        <a href="/guides/">Guides</a>
+        <a href="/research/">Research</a>
+        <a href="/sqlite/">SQLite</a>
+        <a href="/archives/">Archives</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/download.html">Download</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/">Academy</a> · <a href="/academy/qc-lab/">Build a quantum computer</a></p>
+<h1>Q100: a 100-qubit quantum computer bench</h1>
+<p class="lead">A five-stage cryostat, a 10 × 10 chip map, microwave lines, a 100-qubit register, pulses on two transmons and the Shor code in one model. Change one parameter and watch where the bit gets lost. Everything runs in your browser and nothing is sent anywhere.</p>
+<p class="note">A follow-on to the course <a href="/academy/qc-lab/">Build a quantum computer</a>. There are no tasks or points here: it is an open lab. The numbers are for teaching; where they come from and where they stop holding is explained in the expandable notes.</p>
+</div></div>
+<div class="q100-band"><div class="q100" id="q100">
+<header><small>Q100　 /　05　 /　SUPERCONDUCTING SETUP</small><h2 class=h1>Quantum computer · 100 qubits</h2>
+<nav><a href="#bench">3D model</a><a href="#em">Microwave lines</a><a href="#bathlab">Cryostat</a><a href="#profiles">100 channels</a><a href="#big">Register</a><a href="#q2">Pulses</a><a href="#ecc">Correction</a></nav>
+<p>Pick a qubit on the map, add a fault and check what changed after calibration. The numbers are for teaching. Every calculation runs on your device.</p></header>
+<article id=bench><small>01　/　SPATIAL MODEL</small>
+<h2>Cryostat and processor map</h2>
+<div id=status5></div>
+<section><div><div id=scene></div>
+<label>Rotate<input type=range id=az5 value=28 min=0 max=360></label>
+<label>Tilt<input type=range id=el5 value=19 min=6 max=50></label>
+<label>Spread the stages<input type=range id=spread5 value=65 min=0 max=100></label>
+<p class=muted>Schematic, not to scale. Copper discs are the cooling stages. Teal lines show the signal path. Pick a stage to see its balance.</p><div id=plate5></div></div>
+<div><div id=silicon></div><div class=bar5></div><div id=legend5 class=muted></div>
+<label>Map<select id=layer5><option>Temperature<option>Excitation probability<option>Coherence loss in 1 µs<option>Readout error</select></label>
+<label>Qubit to inspect<input id=site5 type=number min=0 max=99 value=44></label>
+<div id=inspect5></div></div></section>
+<h3>Local heating and shielding</h3>
+<section><div>
+<label>Heating centre, q<input type=number id=center5 min=0 max=99 value=44></label>
+<label>Share of power at the centre, %<input type=number id=share5 min=0 max=100 value=30></label>
+<label>Neighbour coupling, µW/K<input type=number id=lat5 min=0 max=100 value=0.25 step=any></label>
+</div><div>
+<label>Shield attenuation, dB<input type=number id=shield5 min=0 max=120 value=40></label>
+<label>External noise Γ, 1/µs<input type=number id=gamma5 min=0 max=100 value=0.1 step=any></label>
+<label>Apply the map to the Q100 profile<input type=checkbox id=on5 checked></label>
+</div></section>
+<button id=recalc5>Update map</button><button id=download5 class=alt5>Map CSV</button>
+<p id=warning5 class=warn role=alert></p>
+<h3>Faults and calibration</h3>
+<p class=muted>Pick a qubit on the map, set a fault and run diagnostics. For a first experiment press “Drift q44”. Compare the error estimate before and after calibration.</p>
+<label>Fault<select id=fault5><option>Healthy<option>Pulse attenuated by 20%<option>Readout offset<option>Poor thermal contact<option>Broken shield<option>Coherence loss<option>Control line cut</select></label>
+<button id=add5>Apply to qubit</button><button class=alt5 id=case5>Drift q44</button><button class=alt5 id=clear5>Clear all faults</button>
+<div id=report5></div>
+<button id=diag5>Diagnostics</button><button id=cal5>Auto-calibration</button><button id=undo5 class=alt5>Remove corrections</button>
+<p id=summary5 role=status></p><button id=test5 class=alt5>Test X · 10,000 shots</button><p id=trial5></p><p class=muted>The control experiment isolates the chosen channel. It compares the original and current settings with the same seed 42, the local temperature, T1, T2 and readout noise. Neighbour crosstalk and extra gate noise are switched off.</p>
+<button id=run5>Rerun Q100</button> <a href="#big">Circuit and results ↓</a>
+<details><summary>How the model works and where it stops</summary>
+<p>The cryostat is an orthographic projection of 3D geometry. The die holds 100 nodes on an even grid, each with up to four nearest neighbours. The thermal grid is independent of the logical gate connections you pick. Grey cells have no parameters in the imported profile.</p>
+<p>At the moment chosen in the cryostat, the network spreads the extracted power G·(Tchip − Tchamber) over the nodes. The set share sits on one node; the rest is split evenly over all of them. For every node the total flow to its neighbours and into the chamber equals its load. At the edges the outward flow is zero. This is a quasi-static calculation on top of the overall thermal dynamics. Redistributing temperatures does not change the refrigerator’s power. With poor contact a node’s conductance drops twentyfold.</p>
+<p>The shield suppresses the extra dephasing rate as Γ·10^(−A/10). A damaged section loses up to 35 dB of protection. T2 values in the profile are taken as baseline, without this extra noise. Field penetration into the package and the 3D Maxwell equations are not computed. The shield does not suppress the separately set internal crosstalk of the microwave lines.</p>
+<p>Diagnostics use the simulator’s own parameters. Auto-calibration fits an amplitude factor between 0.70 and 1.40 and a readout threshold between −1 and 1 on synthetic responses. An X or Y angle error is replaced by a random error on the same axis with probability sin²(δ/2). H gets the same estimate for a π/2 rotation. CZ and CX have their own path. A cut line blocks X, Y and H on that channel. The readout model adds asymmetric errors on top of the base profile. Calibration does not change the original T1, T2 or frequencies.</p>
+<p>Q2 uses a separate two-qubit experiment and the mean chip temperature. The JSON profile export keeps the original channels. The map CSV holds the local results, faults and corrections. Faults reset when the page is reopened.</p></details>
+</article>
+<details><summary>Independent check 5.1 · December 2026</summary>
+<p>These checks were written separately from the page code. They confirm the equations are solved correctly. They do not prove a match with a real device.</p>
+<ul><li>Q2. An 81 × 81 Lindblad generator was rebuilt from the model description and integrated with SciPy’s matrix exponential. 24 experiments: six sequences at four sets of settings. The distance between the pre-readout distributions (TVD) is at most 2.3·10⁻⁶ for the three sets with a moderate pulse and 9·10⁻⁵ for a 50 MHz pulse lasting 10 ns.</li>
+<li>Q100. 120 random Clifford circuits on 1–6 qubits were compared with a NumPy state vector. The sets of outcomes matched in every circuit, and the number of strings equals 2<sup>free</sup>. The frequencies pass a χ² test; the smallest p-value is 0.0045 out of 120.</li>
+<li>Q100 noise. 30 circuits on 1–3 qubits with Pauli errors and asymmetric readout were compared with an exact density matrix over 20,000 shots. The smallest χ² p-value is 0.039.</li>
+<li>Shor code. All 262,144 patterns were checked with a separate symplectic implementation. The correction always clears the syndrome and the logical class matches. At p = 1% the logical error is 0.15433%; the pseudo-threshold is 8.48%.</li>
+<li>DRAG. A β scan at α = −250 MHz: over 10 ns the leakage is 4.5·10⁻⁴ without DRAG and about 1·10⁻⁵ at β = 1. Over 20 ns at β = 1 it is 5·10⁻¹⁰.</li>
+<li>Parameters were checked against the literature. h/k = 47.99243 mK/GHz. The 60 dB of attenuation matches configuration C3 of Krinner et al. The default refrigerator is about 25 times weaker than a real one. The transmon uses the standard √2 ratio of matrix elements.</li></ul>
+<p>In version 5.1 Q2 series are reproducible from a seed, the typographic minus is accepted, the Q2 change notice ignores other blocks, and the Shor-code enumeration shows the gain over a single qubit.</p></details>
+<details><summary>Version 3.0 archive · thermal experiments</summary>
+<p>1. Switch on “Base mode”. With 0.02 µW on the chip, after 30 seconds you get 16.41 mK. Press “Thermal overload”. At 4 µW expect 147.03 mK. Chip power comes on top of the cable load.</p>
+<p>2. In Q100 enable the profile, pick one qubit and a custom circuit, and clear the command list. Set 10,000 shots. Compare the frequency of ones in the two thermal modes. A cold chip also shows ones because of readout error. To check, set both q0 errors to zero and save the qubit.</p>
+<p>3. In Q2 compare the three envelopes for one Φ− pair at the same temperature. Then check every single error in the correction block.</p>
+<p>An independent SciPy Radau calculation at 0.02 and 4 µW was checked at 0.01, 0.1, 1, 30 and 300 s. The largest chip-temperature difference is below 0.023 mK at these points. This checks the solution of the chosen equations. No measured data from a real cryostat or processor were used. The import was tested on a synthetic record. With ideal syndromes 27 of 27 single errors were corrected. With an independent 1% error per qubit, full enumeration gave 0.15433% logical errors.</p></details>
+
+<article id=bathlab><h3>Thermal circuit　/　Heat path</h3><div id=route></div>
+<section><div id=loadA></div><div id=loadB></div></section>
+<details><summary>Parameters of the five stages</summary>
+<p>From left to right: base temperature in K, cooling coefficient in W/K², heat capacity in J/K, conductance of one line’s input section in W/K, attenuation in dB and background power in W.</p>
+<div class=scroll><table id=stages></table></div>
+</details>
+<button id=solve>Calculate</button><button id=hot>Thermal overload</button><button id=cold>Base mode</button>
+<p id=thermMsg class=warm role=status></p><div id=thermalInfo></div>
+<details><summary>Formulas and limits</summary><p>For each stage C·dT/dt = Pbackground + Pmicrowave + Pin − Pout − K·(T²−T₀²). Transfer between nodes is G·ΔT. For cables G is multiplied by the number of lines. Attenuation A leaves a power fraction of 10^(−A/10). Whatever the stages do not absorb reaches the chip. The chip’s thermal contact works both ways.</p>
+<p>The numerical method is implicit Euler with Newton iterations. It starts from the base temperatures, then the full load is switched on as a step. This is a transient near the operating point. Cooling down from room temperature, helium circulation, cooling-power limits and the temperature dependence of material properties are not modelled. The quadratic cooling law and constant coefficients on the warm stages are a local approximation. Power is set by hand and is not derived from the circuit.</p>
+<p>For a chip in equilibrium with a local thermal bath P(1)=1/(1+exp(47.9924 f/T)), f in GHz and T in mK. Out of equilibrium the electron temperature may differ. <a href="https://arxiv.org/abs/1806.07862">Krinner et al., heat loads in setups for 100 qubits</a>.</p><p>For the mixing chamber the quadratic law is close to reality: the cooling power is Q̇ ≈ 84·ṅ·T² W for a ³He flow ṅ in mol/s (<a href="https://indico.fnal.gov/event/56046/sessions/21064/attachments/159947/210431/QSC_Cryogenics_Course_September22.pdf">Hollister</a>, accurate to a few percent below 40 mK). In the setup of Krinner et al. the chamber gives 19 µW at 20 mK with a base near 6 mK, which is K ≈ 0.05 W/K². The default of 0.002 W/K² is about 25 times smaller: the teaching refrigerator is weaker so that overheating is easy to see. The default attenuations of 0, 20, 0, 20 and 20 dB match configuration C3 of the same paper. For it the authors estimate about 10⁻³ thermal photons in the line.</p></details></article>
+
+<article id=em><small>MICROWAVE　 /　04　 /　TWO COUPLED LINES</small>
+<h2>Where the pulse power goes</h2>
+<p>For the experiment pick “Matched”, then “Reflection”. Compare the powers and the plot. In the third experiment change the coupling between the lines. In every mode the input ports have a 50 Ω impedance.</p>
+<button id=match>Matched</button><button id=mismatch>Reflection</button><button id=couple>Coupled lines</button>
+<section><div>
+<label>Test frequency, GHz<input id=mf type=number step=any value=5></label>
+<label>Length, cm<input id=ml type=number step=any value=20></label>
+<label>Load on each line, Ω<input id=mz type=number step=any value=50></label>
+<label>Resistance, Ω/m<input id=mr type=number step=any value=2></label>
+</div><div>
+<label>Inductance, nH/m<input id=mi type=number step=any value=250></label>
+<label>Capacitance to ground, pF/m<input id=mc type=number step=any value=100></label>
+<label>Conductance, µS/m<input id=mg type=number step=any value=8></label>
+<label>Mutual inductance M/L, %<input id=mm type=number step=any value=5></label>
+<label>Line-to-line capacitance, pF/m<input id=mk type=number step=any value=3></label>
+</div></section>
+<button id=measure>Recalculate</button><button id=wavecsv>Spectrum CSV</button>
+<div id=emstate class=warm role=status></div>
+<div id=powers></div><div id=spec></div>
+<label>Link the lines to Q100 and Q2<input id=useem type=checkbox checked></label>
+<label>Compensate the phase of the main Q2 line<input id=comp type=checkbox checked></label>
+<h3>Experiment · exciting the neighbouring qubit</h3><p>Pick “Coupled lines” and press the button. An X goes to q0 at 5 GHz while the q1 frequency changes. The comparison uses the current line parameters, phase compensation, a 40 ns rectangular pulse, 16.41 mK and the Q2 defaults. Your settings for the main experiments are kept.</p>
+<button id=probe>Compare frequencies</button><div id=probeOut aria-live=polite></div>
+<p><a href="#big">Run Q100 ↓</a>　<a href="#q2">Run Q2 ↓</a></p>
+<details><summary>Archive · version 4.0 checks</summary><p>The comparison with the matrix exponential of the telegrapher’s equations for two lines covers 115 points. The largest absolute difference of complex amplitudes is below 3 × 10⁻¹⁴. Power balance was checked at 2,755 points. For 20 combinations of detuning and readout time the mean response matched numerical integration to within 10⁻¹². This checks the formulas of the chosen model. The line parameters are for teaching and are not calibrated against measurements.</p></details>
+<details><summary>How the solution feeds the experiments</summary>
+<p>The test frequency sets the vertical marker on the plot. The calculations use the actual qubit frequencies. Matched waves are normalised to the source’s available power. Both far loads are resistive. The near input of the neighbouring line is terminated in 50 Ω.</p>
+<p>A uniform pair is described by even and odd modes. For them L± = L ± M, C+ = C and C− = C + 2Cm. With Z = R + iωL± and Y = G + iωC± the propagation constant is γ = √(ZY) and the characteristic impedance Zc = Z/γ. Transmission and reflection come from the ABCD matrix including multiple reflections. The complex amplitudes of the two lines are rebuilt from the half-sum and half-difference of the modes.</p>
+<p>Q2 uses the complex transmission at the carrier. The response is converted to voltage relative to a matched 50 Ω load. The neighbouring qubit’s detuning is handled by rotating the phase. The “Crosstalk to neighbour” field is replaced by the computed coupling; the extra losses of the microwave block are counted separately. CZ is driven by a separate channel in this model.</p>
+<p>In Q100, for single X, Y and H gates, the stray probability of flipping a neighbour is estimated with a rectangular-pulse model. The angle is π for X and Y and π/2 for H. The error is drawn as X or Y with equal probability. Z and S count as virtual for this estimate. The general Z crosstalk from the profile stays independent; set it to zero for a clean experiment. Pairs numbered j and j±1 are treated separately. This is a weak-coupling approximation, not a multi-conductor solution of the whole board.</p>
+<p>In Q2 switch on “Resonator and amplifier” to compute the transient. The first-order response is averaged from zero to the end of the measurement window. The readout frequency is set separately. Phase compensation covers the forward and return channels. The return channel uses a copy of the pair with the same parameters. The electrical losses of this section are not added to the thermal load automatically, which avoids counting a hand-set attenuation twice.</p>
+<p>The model is narrowband. It does not compute the spatial field in the package, dispersion across the envelope bandwidth, the temperature dependence of R or both lines being driven at once. <a href="https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Microwave_and_RF_Design_II_-_Transmission_Lines_%28Steer%29/05%253A_Coupled_Lines_and_Applications/5.06%253A_Formulas_for_Impedance_of_Coupled_Microstrip_Lines">Steer, even and odd modes</a>.</p></details>
+</article>
+
+<article id=profiles><h3>02　/　Parameters of 100 qubits</h3>
+<label>Apply the profile when Q100 runs<input id=active type=checkbox checked></label>
+<p>Press a number to edit it. Lighter cells have a longer T1. The experiment uses the first N records.</p><div id=map></div>
+<section><div><h3 id=selected></h3><div id=props></div><button id=apply>Save qubit</button></div>
+<div><h3>Schedule and crosstalk</h3><label>1Q operation, ns<input id=d1 type=number value=40></label><label>2Q operation, ns<input id=d2 type=number value=300></label><label>Z probability on the neighbouring line, %<input id=xt type=number value=0.02></label>
+<button id=getp>Export JSON</button><button id=demo>Teaching parameters</button>
+<p>Load a profile or IBM BackendProperties JSON</p><input type=file accept=".json" id=importer class=qs1><p id=origin></p><p id=profMsg class=warm></p></div></section>
+<details><summary>Which data enter the calculation</summary><p>With the profile on, the initial excitation depends on frequency and chip temperature. For an interval t the Pauli probabilities are pX = pY = (1−e⁻ᵗ⁄ᵀ¹)/4 and pZ = (1+e⁻ᵗ⁄ᵀ¹−2e⁻ᵗ⁄ᵀ²)/4. This symmetrised approximation loses the direction of relaxation. Qubits wait for each other before a shared gate and before the final measurement. Noise for the duration of an operation is applied after it. Crosstalk is a random Z on the neighbouring control line by number after a command. This model is separate from the connection graph.</p>
+<p>The profile replaces the general readout errors. Extra gate noise is set independently in the register. The “No errors” and “Teaching noise” buttons switch the profile off; turn it on again to return. The temperature is constant during a run.</p>
+<p>The import accepts the qubits array of BackendProperties JSON with the fields T1, T2, frequency and prob_meas1_prep0, prob_meas0_prep1. If only readout_error is present it is used in both directions. The profile must have T2 ≤ 2T1. Out-of-range values are reported, never silently fixed. At most the first 100 records. Topology, pulse settings and gate errors in the JSON are not imported. <a href="https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/qpu-information">IBM parameters</a>.</p></details></article>
+
+
+<header id=big><small>Q100　·　5.0　 /　REGISTER BUILDER</small><h2 class=h1>From 1 to 100 qubits</h2>
+<p>Run GHZ on 100 qubits, first without errors and then with noise. In an ideal chain every bit of a string is the same. Switch to measuring in X to check the parity of the number of ones.</p><a href="#q2">Go to the physics of two transmons ↓</a></header><details><summary>Version 2.1 archive · accuracy study · method, data, sources</summary>
+<h3>What was checked</h3>
+<p>For Q2 an independent Python calculation builds the full 81 × 81 Lindblad generator. For each rectangular segment it computes the SciPy matrix exponential. In the browser the same physical problem is split into short steps. The comparison shows the error of this splitting under identical physical assumptions. Random measurements and the Gaussian classifier are not part of the table.</p>
+<p>The TVD metric is half the sum of absolute differences of the nine level probabilities before readout. Zero means this distribution matches exactly. Both versions use a 0.1 ns pulse step for the comparison. The new working step of 0.05 ns is listed separately.</p>
+<div class=qs2><table class=qs3><tr><th>Experiment</th><th>Before 0.1</th><th>After 0.1</th><th>After 0.05</th></tr>
+<tr><td>X0</td><td>2,59e−6</td><td>2,59e−6</td><td>6,48e−7</td></tr>
+<tr><td>Φ−</td><td>4,58e−6</td><td>4,60e−6</td><td>1,15e−6</td></tr>
+<tr><td>CZ 25 ns after 11</td><td>7,60e−6</td><td>5,18e−6</td><td>1,29e−6</td></tr>
+<tr><td>Ramsey¹</td><td>2,06e−6</td><td>3,88e−6</td><td>9,71e−7</td></tr>
+<tr><td>T1, 100 µs pause</td><td>6,46e−6</td><td>1,54e−6</td><td>3,85e−7</td></tr>
+<tr><td>11 and CZ, 20 µW</td><td>5,73e−6</td><td>5,01e−6</td><td>1,25e−6</td></tr>
+<tr><td>Strong pulse²</td><td>3,22e−4</td><td>3,21e−4</td><td>8,02e−5</td></tr>
+<tr><td>Heating and pause³</td><td>5,94e−4</td><td>1,62e−6</td><td>3,98e−7</td></tr></table></div>
+<p>¹ Δ = 0.25 MHz, 10 µs pause. ² Φ− preparation at α = −400 MHz, Rabi 50 MHz, X 10 ns, Δ = 20 MHz, 10% crosstalk, δ = 8 MHz. ³ X0 X1 CZ W at 20 µW, T1 = Tφ = W = 1 µs. Everything else at defaults.</p>
+<p>Applying the 01 and 12 exchanges one after the other made the result depend on channel order. Now half a 01 step, a full 12 step and half a 01 step are used. Coherence decay under heating was fixed. A pause is split into steps of up to 0.002 T1 instead of 0.02 T1. At the same pulse step some experiments can show a larger TVD. At the new working step all eight results beat the old ones at 0.1 ns.</p>
+<p>Hermiticity, unit trace and no eigenvalues below −10⁻⁸ were also checked for 32 final states of each version. The largest trace distance to the reference over eight experiments at the new working step was about 0.000129. This metric is also sensitive to phases. The tests set no upper bound on the error for other circuits.</p>
+<h3>Q100 checks</h3>
+<p>For 40 random circuits of 35 operations on four qubits the sets of strings observed over 2,000 shots matched the non-zero outcomes of an independent state-vector model. The set was checked, not exact equality of frequencies. On 100 qubits the ideal GHZ gave 10,000 matches out of 10,000 in Z and 10,000 even strings out of 10,000 in X.</p>
+<p>Noise control with seed 42. For 01 with probabilities of 1% and 3% the expected share of 01 is 0.99 × 0.97 = 96.03%. 96.43% was observed over 10,000 shots. After X with a 15% Pauli error probability 10% zeros are expected, because two of the three error types flip the bit. 10.23% was observed.</p>
+<h3>How to check against a specific chip</h3>
+<ol><li>Choose the processor, calibration date, working qubits and couplings. For each node collect T1, T2, frequency and both readout errors. For each edge you need the native gate, its duration and error. In this version of Q100 the settings are shared; the grid is a teaching example.</li>
+<li>Check preparation of zero and one, then Bell pairs on every edge. For Q2 measure the Rabi, Ramsey and T1 curves and leakage as the CZ duration changes. Do not treat the refrigerator temperature as the measured qubit temperature.</li>
+<li>Align the bit numbering with the circuit actually run after compilation. Fit parameters on some series and evaluate on others. Repeat after a new calibration and keep the date.</li>
+<li>For small circuits compare TVD; for 100 qubits compare local frequencies, edge correlations and GHZ parity. With 10,000 independent shots and a probability near 50%, the half-width of a 95% interval for one share is about 0.98 percentage points. Also compare two series from the device itself.</li></ol>
+<p>Next priorities are per-node and per-edge parameters, a schedule with idle time and correlated neighbour errors. For Q2: calibrated DRAG pulse shapes, a check of truncation at the fourth level and decay during readout. A Pauli channel does not reproduce the directed decay from one to zero; that effect has to be checked separately.</p>
+<h3>Material for checking</h3>
+<ul><li><a href="https://arxiv.org/abs/2103.02202">Gidney, Stim</a> — the stabilizer approach and error propagation.</li>
+<li><a href="https://qutip.readthedocs.io/en/qutip-5.1.x/apidoc/solver.html">QuTiP, mesolve</a> — open-system evolution. Here the reference is implemented directly in SciPy.</li>
+<li><a href="https://quantum.cloud.ibm.com/docs/en/qiskit/build-noise-models">IBM, Build noise models</a> — noise channels.</li>
+<li><a href="https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/qpu-information">IBM, QPU parameters</a> — measurements and gate characteristics.</li>
+<li><a href="https://arxiv.org/abs/0901.0534">Motzoi et al.</a> — reducing leakage through pulse shape.</li></ul>
+</details>
+
+<section><article><h3>Register</h3>
+<label>Qubits<input id=num type=number min=1 max=100 value=100></label>
+<label>Shots<input id=reps type=number min=1 max=10000 value=1000></label>
+<select id=pattern><option>GHZ · chain<option>GHZ · tree<option>GHZ · X check<option>Bell pairs<option>Cluster · chain<option>Independent H<option>Custom circuit</select>
+<p><textarea id=code class=qs4></textarea></p>
+<small>One command per line. H 0, X 1, Y 2, Z 3, S 0, CX 0 1, CZ 1 2, SWAP 2 3. Numbering starts at zero. Up to 1500 commands; couplings are set in the settings.</small></article>
+<article><h3>Independent errors</h3>
+<label>After 1Q, %<input id=one type=number value=0></label>
+<label>After 2Q, %<input id=two type=number value=0></label>
+<label>Read 0 as 1, %<input id=read type=number value=0></label>
+<label>Read 1 as 0, %<input id=back type=number value=0></label>
+<label>Random seed<input id=seed type=number value=42></label>
+<label>Couplings<select id=links><option>All pairs<option>Line<option>10 × 10 grid</select></label>
+<small>The same settings and seed reproduce a series. Change the seed for an independent check. On the grid the numbering is row by row, with no wrap between edges. Unavailable couplings are blocked.</small><br>
+<button id=ideal>No errors</button><button id=noisy>Teaching noise</button>
+<p><button id=start>Run register</button><button id=export>CSV</button></p>
+<div id=msg class=qs5></div><div id=info></div></article></section>
+<article id=dist></article>
+<details><summary>How the register is computed</summary><p>The stabilizer algorithm stores the generators of the state. Reduction to echelon form gives constraints on the measured bits. Equally likely strings are drawn from the allowed ones. Clifford circuits starting from all zeros with a final measurement in Z are supported. For a measurement in X, H gates are added before it.</p><p>After a gate an error picks a uniformly random non-identity Pauli on the gate’s qubits. Errors propagate through later gates. Readout flips bits independently with different probabilities for 0 and 1. Pauli error probabilities are not the gate’s average infidelity. For a purely stochastic Pauli error in dimension d the probability of a non-identity error is (d+1)/d times the average infidelity. Do not add a datasheet error on top of the same noise counted again. Depth counts parallel operations on disjoint qubits while keeping their order on each wire.</p><p>The qubit count refers to this mode. Arbitrary angles, the T gate and leakage are absent from Q100. The chip temperature is taken from the thermal model only when the profile is on. The share of identical strings alone does not prove entanglement.</p></details>
+
+<header id=q2><small>Q2　 /　ENGINEERING LAB</small><h2 class=h1>From cryostat to measured bit</h2>Two transmons · three levels each · complex 9 × 9 density matrix<p>Pick an experiment, change one parameter and run again. Every series starts in thermal equilibrium. The settings are for teaching and are not tied to a production processor.</p></header>
+<details open><summary>First three trials</summary><ol><li>For the earlier settings press “Default settings” (it also disconnects the microwave lines in Q100). In the “Φ− pair” experiment (ZZ should give matching bits, XX opposite ones) note the share of 00 and 11. Change the CZ time from 50 to 25 ns. See how much population is left on level 2.</li><li>Restore the defaults. In the “Rabi” experiment compare pulses of 20, 40 and 80 ns. At a Rabi frequency of 12.5 MHz the nominal π pulse takes 40 ns.</li><li>Disconnect the cryostat. In the “No pulses” experiment raise the heat load from 0.2 to 20 µW. Compare the temperature and the excitation probability before readout.</li></ol></details>
+<article><h3>Pulse and readout chain</h3>
+<label>Take the chip temperature from the cryostat<input id=connect type=checkbox checked></label>
+<label>Envelope<select id=shape><option>Rectangular<option>Sine²<option>Sine² + DRAG</select></label>
+<label>DRAG coefficient<input type=number step=any id=beta value=0.5></label>
+<label>Resonator and amplifier<input id=readout type=checkbox checked></label>
+<label>Readout carrier, GHz<input id=carrier type=number value=6.5 step=any></label>
+<section><div><label>Linewidth κ/2π, MHz<input type=number step=any id=kappa value=4></label><label>Shift χ/2π, MHz<input type=number step=any id=chi value=2></label><label>Readout detuning, MHz<input type=number step=any id=rd value=0></label></div>
+<div><label>Power gain, dB<input type=number step=any id=gain value=20></label><label>Noise after the amplifier, a.u.<input type=number step=any id=post value=1></label></div></section><p id=rx></p>
+<p><button id=dragscan type=button>β scan for X0</button></p><div id=dragOut aria-live=polite></div>
+<details><summary>What changes in Q2</summary><p>With the cryostat connected, block 01 below is not used. Q2 frequencies, times and crosstalk are set in their own blocks. Disconnecting the cryostat restores the earlier single-stage model. For the envelope 2 sin²(πt/d) the pulse area is kept and the peak doubles. DRAG adds a quadrature component −β·dΩ/dt / (2πα) in consistent units. β has to be tuned, and lower leakage is not guaranteed. The “β scan” button repeats the X0 experiment at the current Q2 settings for eight values of β. At α = −250 MHz and an X lasting 10–20 ns this model has the least leakage near β = 1 and the most population on level 1 near β = 0.5. That is what the literature predicts: β = 1 removes the pulse spectrum at the 1↔2 transition frequency (<a href="https://arxiv.org/abs/1509.05470">Chen et al.</a>), while β = λ²/4 = 0.5 for λ = √2 cancels the phase error (<a href="https://arxiv.org/abs/1005.1279">Chow et al.</a>). One β cannot remove both errors, so hardware adds a frequency correction or a virtual Z.</p>
+<p>With the resonator on, its complex signal is 2·(1−exp(−πκt(1−ix)))/(1−ix). For long integration without losses or phase shift the quadrature tends to 2x/(1+x²), x = 2(Δ + sχ)/κ, s = −1, 1, 3. The 3χ shift for level 2 is a harmonic approximation; in a transmon it depends on χ₁₂ and usually differs. Input noise adds in variance to the input-referred noise after the amplifier. Gain does not remove input noise. Both channels are identical. Phase noise and decay during measurement are not included. <a href="https://arxiv.org/abs/0901.0534">DRAG pulse shaping</a>.</p></details></article>
+<section id=cfg></section>
+<article><small>07　 /　SEQUENCE</small><h3>Experiment</h3>
+<select id=ex><option>Φ− pair · ZZ measurement<option>Φ− pair · XX measurement<option>Rabi · X pulse on q0<option>Ramsey · two π/2 and a pause<option>T1 · excitation and pause<option>Leakage · prepare 11 and CZ<option>No pulses<option>Custom program</select>
+<p><input id=program value="Y0 Y1 CZ -Y1" aria-label="Sequence"></p>
+<small>X0, X1 — π · Y0, Y1 — π/2 · −Y0, −Y1 — reverse rotation (type the minus as - or −) · H0, H1 — ideal basis change · W — pause · CZ — coupling. Separate with spaces.</small>
+<label>Random seed<input id=seed2 type=number min=0 max=4294967295 value=42></label>
+<p><button id=go>Run</button><button id=reset>Default settings</button><button id=csv>CSV log</button></p><div id=err role=alert></div></article>
+<div id=result aria-live=polite></div>
+<article><h3>Run log</h3><div id=history></div><p>The last 50 series are kept until the page is closed. The CSV holds the settings and results of every series.</p></article>
+<details><summary>Model physics and assumptions</summary>
+<p>The thermal balance of the last stage is T² = T₀² + Q/K. Temperatures in mK, load in µW. Q includes the set average heat load of cables and electronics. Cool-down time and mixture circulation are not computed. The levels have energies h·(0, f, 2f+α). Initial weights are proportional to exp(−E/kT). Real transmons usually run hotter than the refrigerator: <a href="https://arxiv.org/abs/1412.2772">Jin et al.</a> saw a Boltzmann population at 35–150 mK that levels off near 0.1% below 35 mK, and other work reports effective temperatures of 50–130 mK. So at 15 mK the model gives an excitation of order 10⁻⁷, while a device shows 10⁻³ or more.</p>
+<p>In the generator’s frame the diagonal frequencies are 0, Δ and 2Δ+α, where Δ is the qubit frequency minus the generator frequency. A rectangular pulse couples 01 and 12 with an amplitude ratio of 1 to √2. The on-chip amplitude scales as 10^(−A/20), where A is the extra attenuation in dB. The stray channel receives a share of the drive field in its own rotating frame. This is a coherent-crosstalk approximation.</p>
+<p>During CZ a dedicated 11 ↔ 02 coupling with rate g and detuning δ is on. All other phases are assumed compensated. At δ = 0 the return with a π phase takes 500/g ns for g in MHz. H is an ideal basis change that takes no time. Unitary steps are split symmetrically. To check the numerical error you can halve the step.</p>
+<p>Relaxation is a symmetric splitting of the 01 and 12 thermal exchange channels with times T1 and T1/2. Pure dephasing suppresses coherences in proportion to the square of the level difference. Tφ is set independently. At low temperature the 01 transition obeys 1/T2 ≈ 1/(2T1) + 1/Tφ. During a long pause the thermal channels are applied in steps of up to 0.002 T1.</p>
+<p>Readout gives independent Gaussian signals centred at −1, 1 and 1.45. The noise falls as the inverse square root of the integration time. A threshold turns the signal into a bit. Level 2 can be mistaken for 1. The resonator, amplifier and ADC are one statistical model. Relaxation during measurement, active reset, chip geometry, full electrodynamics and drift are absent.</p>
+<p>To check against hardware you need measured Rabi, Ramsey and T1 curves, 11 ↔ 02 oscillations and readout distributions for every level. Fit the parameters on one part of the data and test on another. Compare distributions by half the sum of absolute probability differences. A zero difference in one experiment does not prove a match in every regime.</p>
+<a href="https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/calibration-jobs">IBM Quantum • calibrations</a> · <a href="https://doi.org/10.1126/sciadv.aao3603">Reagor et al. • parametric CZ</a></details>
+
+<article id=ecc><small>04　/　LOGICAL QUBIT</small><h2>Nine-qubit Shor code</h2>
+<p>Enter an error for each of the nine physical qubits. I means no error. The decoder gets eight syndrome bits and picks a correction.</p>
+<div id=paulis></div><button id=decode>Correct</button><button id=clear>Reset</button><button id=allerr>Check 27 errors</button>
+<p id=synd></p><label>Independent Pauli error per qubit, %<input type=number step=any id=rate value=1></label><button id=scan>Enumerate 262,144 patterns</button><p id=logical></p>
+<details><summary>How the correction works</summary><p>Three groups of three qubits. In each, ZZ parities locate a bit flip. Two X products on six qubits compare the phase parities of neighbouring groups. The decoder fixes the phase on the first qubit of the chosen group. The logical error is read from the remainder up to stabilizers. Logical operator convention: X̄ = Z0 Z3 Z6, Z̄ = X0 X1 X2.</p><p>For small p the logical error is close to 16p²: 4p² from two bit flips in one triple and 12p² from phase errors in two different triples. The code beats a single qubit while p is below a pseudo-threshold of about 8.5%. Above it the enumeration reports “does not lower”.</p><p>The enumeration sums the probabilities of I, X, Z and Y with weights 1−p, p/3, p/3 and p/3. It is a separate experiment with ideal preparation, syndromes and correction. Noisy ancillas, measurement faults and repeated rounds are absent.</p></details></article>
+
+
+</div></div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Proof-first safety tools.</p>
+      </div>
+      <div>
+        <div class="colhead">Fix an error</div>
+        <a href="/guides/repair-corrupted-zip/">Corrupted ZIP file</a>
+        <a href="/guides/zip-file-wont-open/">A ZIP that will not open</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/guides/compressed-zipped-folder-is-invalid/">“Compressed (zipped) Folder is invalid”</a>
+        <a href="/guides/7-zip-errors/">7-Zip error messages</a>
+        <a href="/guides/tar-gz-errors/">tar / gzip: unexpected end of file</a>
+        <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
+        <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Repair a file</div>
+        <a href="/engine/structural-repair/">ZIP, TAR, GZIP, ISO repair</a>
+        <a href="/engine/repair-pdf/">Repair a PDF</a>
+        <a href="/engine/recover-office-documents/">Recover DOCX, XLSX, PPTX</a>
+        <a href="/engine/recover-sqlite-database/">Recover a SQLite database</a>
+        <a href="/engine/7z-recovery/">Recover a 7z archive</a>
+        <a href="/engine/open-rar-online/">Open a RAR file online</a>
+        <a href="/engine/check-file-integrity/">Check if a file is corrupted</a>
+        <a href="/tools/">All browser tools</a>
+      </div>
+      <div>
+        <div class="colhead">Products</div>
+        <a href="/studio/engine/">Full engine — free in your browser</a>
+        <a href="/engine/">How the engine works</a>
+        <a href="/recovery.html">Verified ZIP recovery</a>
+        <a href="/mobile.html">VERAQIS Archiver for Android</a>
+        <a href="/studio/">VERAQIS Studio (in-browser)</a>
+        <a href="/download.html">Downloads &amp; release status</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <div class="colhead">Evidence</div>
+        <a href="/reference/evidence-model/">Evidence model</a>
+        <a href="/testing.html">Test record</a>
+        <a href="/research/">Research</a>
+        <a href="/formats/zip/">ZIP format reference</a>
+        <a href="/formats/">All format references</a>
+        <a href="/play/">Archive safety games</a>
+        <a href="/reference/">Reference &amp; glossary</a>
+        <a href="/reports.html">Reports &amp; verification</a>
+      </div>
+      <div>
+        <div class="colhead">Company</div>
+        <a href="/about.html">About VERAQIS</a>
+        <a href="/contact.html">Contact / Support</a>
+        <a href="/security.html">Security</a>
+        <a href="/changelog.html">Changelog</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · offline-first, no telemetry · <span class="mono">v0.2.1 beta</span> ·
+      this site is statically hosted and does not upload files or send telemetry.
+      <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>
