@@ -26,8 +26,8 @@
 <link rel="stylesheet" href="/assets/academy/academy.css" />
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Академия", "item": "https://veraqis.tech/academy/ru/"}, {"@type": "ListItem", "position": 3, "name": "Собери квантовый компьютер: симуляция лаборатории", "item": "https://veraqis.tech/academy/ru/qc-lab/"}, {"@type": "ListItem", "position": 4, "name": "Сколько живёт кубит: T1 и T2", "item": "https://veraqis.tech/academy/ru/qc-lab/coherence/"}]}, {"@type": "LearningResource", "name": "Сколько живёт кубит: T1 и T2", "description": "Возбуждённый кубит возвращается в |0⟩, а суперпозиция постепенно теряет фазу. Измерь оба этих времени — от них зависит, сколько вентилей успеет пройти, прежде чем информация пропадёт.", "inLanguage": "ru", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Собери квантовый компьютер: симуляция лаборатории", "url": "https://veraqis.tech/academy/ru/qc-lab/"}}]}</script>
 <script type="module" src="/assets/academy/academy.js"></script>
-<link rel="stylesheet" href="/assets/academy/3d/lab3d.css?v=20261224" />
-<script src="/assets/academy/3d/ac3d.js?v=20261224" defer></script>
+<link rel="stylesheet" href="/assets/academy/3d/lab3d.css?v=20261224b" />
+<script src="/assets/academy/3d/ac3d.js?v=20261224b" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#content">Перейти к содержимому</a>
@@ -64,7 +64,7 @@
 </div></div>
 <section><div class="wrap">
 <div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
-<figure class="q3d-mount" data-q3d data-focus="coherence" data-lang="ru"><img class="q3d-poster" src="/assets/academy/3d/poster-chip.jpg?v=20261224" alt="Рендер 3D-модели четырёхкубитного сверхпроводящего чипа с векторами Блоха над кубитами" width="1198" height="749" loading="lazy" decoding="async" /><button class="btn primary q3d-go" type="button">Запустить 3D-модель</button><figcaption class="q3d-cap">3D-модель: чип с четырьмя трансмонами, резонаторами считывания, линиями управления и разварками. Импульсы поворачивают векторы Блоха с T1, T2 и ошибками вентилей опубликованных процессоров (Google Willow, IBM Heron r2).</figcaption></figure>
+<figure class="q3d-mount" data-q3d data-focus="coherence" data-lang="ru"><img class="q3d-poster" src="/assets/academy/3d/poster-chip.jpg?v=20261224b" alt="Рендер 3D-модели четырёхкубитного сверхпроводящего чипа с векторами Блоха над кубитами" width="1198" height="749" loading="lazy" decoding="async" /><button class="btn primary q3d-go" type="button">Запустить 3D-модель</button><figcaption class="q3d-cap">3D-модель: чип с четырьмя трансмонами, резонаторами считывания, линиями управления и разварками. Импульсы поворачивают векторы Блоха с T1, T2 и ошибками вентилей опубликованных процессоров (Google Willow, IBM Heron r2).</figcaption></figure>
 <div class="ac-story"><p class="who">Ночная смена</p><p>Кубитом можно управлять, и его можно считывать. Теперь вопрос, который любая лаборатория задаёт следующим: как долго он что-то помнит? Измерения идут всю ночь, одна задержка за другой.</p></div>
 <div class="ac-learn"><h2>T1: потеря энергии</h2><p>Переводим кубит в |1⟩ π-импульсом, ждём время τ, потом измеряем. Чем дольше ждать, тем вероятнее, что он отдал энергию и упал в |0⟩:</p>
 <p class="ac-formula">P₁(τ) = e<sup>−τ/T1</sup></p>

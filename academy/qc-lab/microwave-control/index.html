@@ -26,8 +26,8 @@
 <link rel="stylesheet" href="/assets/academy/academy.css" />
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Academy", "item": "https://veraqis.tech/academy/"}, {"@type": "ListItem", "position": 3, "name": "Build a quantum computer: a lab simulation", "item": "https://veraqis.tech/academy/qc-lab/"}, {"@type": "ListItem", "position": 4, "name": "Find the qubit and steer it: spectroscopy and Rabi", "item": "https://veraqis.tech/academy/qc-lab/microwave-control/"}]}, {"@type": "LearningResource", "name": "Find the qubit and steer it: spectroscopy and Rabi", "description": "The qubit’s exact frequency is only known once it is cold. Sweep a microwave tone to find it, then choose how long to pulse to turn |0⟩ into |1⟩ — and into the halfway state.", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Build a quantum computer: a lab simulation", "url": "https://veraqis.tech/academy/qc-lab/"}}]}</script>
 <script type="module" src="/assets/academy/academy.js"></script>
-<link rel="stylesheet" href="/assets/academy/3d/lab3d.css?v=20261224" />
-<script src="/assets/academy/3d/ac3d.js?v=20261224" defer></script>
+<link rel="stylesheet" href="/assets/academy/3d/lab3d.css?v=20261224b" />
+<script src="/assets/academy/3d/ac3d.js?v=20261224b" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to main content</a>
@@ -63,7 +63,7 @@
 </div></div>
 <section><div class="wrap">
 <div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
-<figure class="q3d-mount" data-q3d data-focus="microwave-control" data-lang="en"><img class="q3d-poster" src="/assets/academy/3d/poster-chip.jpg?v=20261224" alt="Rendered 3D model of a four-qubit superconducting chip with Bloch vectors above the qubits" width="1198" height="749" loading="lazy" decoding="async" /><button class="btn primary q3d-go" type="button">Start the 3D model</button><figcaption class="q3d-cap">3D model: a four-transmon chip with readout resonators, drive lines and wire bonds. Pulses turn the Bloch vectors with the T1, T2 and gate errors of published processors (Google Willow, IBM Heron r2).</figcaption></figure>
+<figure class="q3d-mount" data-q3d data-focus="microwave-control" data-lang="en"><img class="q3d-poster" src="/assets/academy/3d/poster-chip.jpg?v=20261224b" alt="Rendered 3D model of a four-qubit superconducting chip with Bloch vectors above the qubits" width="1198" height="749" loading="lazy" decoding="async" /><button class="btn primary q3d-go" type="button">Start the 3D model</button><figcaption class="q3d-cap">3D model: a four-transmon chip with readout resonators, drive lines and wire bonds. Pulses turn the Bloch vectors with the T1, T2 and gate errors of published processors (Google Willow, IBM Heron r2).</figcaption></figure>
 <div class="ac-story"><p class="who">Control rack, day 3 at base temperature</p><p>The fridge is cold. Somewhere between 4.8 and 5.2 GHz there is a qubit, and nobody knows exactly where: the junction never comes out quite as designed.</p></div>
 <div class="ac-learn"><h2>Spectroscopy</h2><p>Send a weak microwave tone and measure how often the qubit ends up in |1⟩. Far from its frequency nothing happens; on resonance it responds. Sweeping the frequency gives a peak, and the top of the peak is the qubit frequency f₀₁ — which can sit tens of megahertz away from the design.</p>
 <h2>Rabi oscillations</h2><p>Now drive exactly at f₀₁ and vary the pulse length t. The qubit rotates steadily from |0⟩ towards |1⟩ and back:</p>

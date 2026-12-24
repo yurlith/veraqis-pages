@@ -16,18 +16,18 @@
 <meta property="og:site_name" content="VERAQIS" />
 <meta property="og:title" content="Логический кубит: много неидеальных кубитов, один хороший" />
 <meta property="og:description" content="Идеального физического кубита не будет никогда. Распредели один бит по многим, проверяй их чётности, не глядя на данные, и исправляй ошибки быстрее, чем они появляются, — если железо достаточно хорошее." />
-<meta property="og:image" content="https://veraqis.tech/assets/academy/3d/poster-chip.jpg" />
+<meta property="og:image" content="https://veraqis.tech/assets/academy/3d/poster-research.jpg" />
 <meta property="og:image:width" content="1198" />
 <meta property="og:image:height" content="749" />
-<meta property="og:image:alt" content="Рендер 3D-модели четырёхкубитного сверхпроводящего чипа с векторами Блоха над кубитами" />
+<meta property="og:image:alt" content="Рендер 3D-модели участка поверхностного кода расстояния 7: кресты — кубиты данных, синие и зелёные диски — измерительные кубиты, оранжевые вспышки — события детектирования" />
 <meta property="og:url" content="https://veraqis.tech/academy/ru/qc-lab/logical-qubit/" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="stylesheet" href="/assets/veraqis.css" />
 <link rel="stylesheet" href="/assets/academy/academy.css" />
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Академия", "item": "https://veraqis.tech/academy/ru/"}, {"@type": "ListItem", "position": 3, "name": "Собери квантовый компьютер: симуляция лаборатории", "item": "https://veraqis.tech/academy/ru/qc-lab/"}, {"@type": "ListItem", "position": 4, "name": "Логический кубит: много неидеальных кубитов, один хороший", "item": "https://veraqis.tech/academy/ru/qc-lab/logical-qubit/"}]}, {"@type": "LearningResource", "name": "Логический кубит: много неидеальных кубитов, один хороший", "description": "Идеального физического кубита не будет никогда. Распредели один бит по многим, проверяй их чётности, не глядя на данные, и исправляй ошибки быстрее, чем они появляются, — если железо достаточно хорошее.", "inLanguage": "ru", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Собери квантовый компьютер: симуляция лаборатории", "url": "https://veraqis.tech/academy/ru/qc-lab/"}}]}</script>
 <script type="module" src="/assets/academy/academy.js"></script>
-<link rel="stylesheet" href="/assets/academy/3d/lab3d.css?v=20261224" />
-<script src="/assets/academy/3d/ac3d.js?v=20261224" defer></script>
+<link rel="stylesheet" href="/assets/academy/3d/lab3d.css?v=20261224b" />
+<script src="/assets/academy/3d/ac3d.js?v=20261224b" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#content">Перейти к содержимому</a>
@@ -64,7 +64,7 @@
 </div></div>
 <section><div class="wrap">
 <div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
-<figure class="q3d-mount" data-q3d data-focus="logical-qubit" data-lang="ru"><img class="q3d-poster" src="/assets/academy/3d/poster-chip.jpg?v=20261224" alt="Рендер 3D-модели четырёхкубитного сверхпроводящего чипа с векторами Блоха над кубитами" width="1198" height="749" loading="lazy" decoding="async" /><button class="btn primary q3d-go" type="button">Запустить 3D-модель</button><figcaption class="q3d-cap">3D-модель: чип с четырьмя трансмонами, резонаторами считывания, линиями управления и разварками. Импульсы поворачивают векторы Блоха с T1, T2 и ошибками вентилей опубликованных процессоров (Google Willow, IBM Heron r2).</figcaption></figure>
+<figure class="q3d-mount" data-q3d data-focus="logical-qubit" data-lang="ru"><img class="q3d-poster" src="/assets/academy/3d/poster-research.jpg?v=20261224b" alt="Рендер 3D-модели участка поверхностного кода расстояния 7: кресты — кубиты данных, синие и зелёные диски — измерительные кубиты, оранжевые вспышки — события детектирования" width="1198" height="749" loading="lazy" decoding="async" /><button class="btn primary q3d-go" type="button">Запустить 3D-модель</button><figcaption class="q3d-cap">3D-модель: логический кубит на поверхностном коде — 2d² − 1 трансмонов — с прогнозом по масштабированию, измеренному на Google Willow, и опубликованными оценками того, что потребуется для взлома RSA-2048 и 256-битных эллиптических кривых, — для планирования перехода на постквантовую криптографию.</figcaption></figure>
 <div class="ac-story"><p class="who">Ночь перед первым запуском</p><p>У машины два кубита, и завтра она заработает. Следующий вопрос проектирования другой: не больше кубитов ради кубитов, а столько, чтобы хранить один бит лучше, чем умеет любой отдельный. Эту машину набрасывают на стенде Q100.</p></div>
 <div class="ac-learn"><h2>Повторение: самый простой код</h2><p>Храни бит трижды: 0 → 000. Если одна копия перевернётся, большинство всё ещё знает ответ. На квантовом компьютере просто посмотреть на копии нельзя — измерение разрушит суперпозицию. Вместо этого дополнительные, <strong>вспомогательные</strong> кубиты измеряют только <strong>чётности</strong> соседей (Z₀Z₁, Z₁Z₂). Чётности говорят, где копии расходятся, а не что в них хранится.</p>
 <p>Код с расстоянием d исправляет до (d − 1)/2 ошибок. Декодер берёт картину сработавших проверок и выбирает самую лёгкую ошибку, которая её объясняет. Если ошибок больше, он угадывает неверно — и логический бит переворачивается.</p>
