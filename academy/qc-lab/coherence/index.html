@@ -51,7 +51,7 @@
 </header>
 <main id="content">
 <div class="page-head"><div class="wrap">
-<p class="kicker"><a href="/academy/qc-lab/">Build a quantum computer: a lab simulation</a> · stage 5 / 6</p>
+<p class="kicker"><a href="/academy/qc-lab/">Build a quantum computer: a lab simulation</a> · stage 7 / 10</p>
 <h1>How long a qubit lives: T1 and T2</h1>
 <p class="lead">An excited qubit relaxes back to |0⟩, and a superposition slowly loses its phase. Measure both clocks — they decide how many gates fit before the information is gone.</p>
 <div class="ac-me"></div>
@@ -64,7 +64,7 @@
 <p class="ac-formula">P₁(τ) = e<sup>−τ/T1</sup></p>
 <p>After τ = T1, only about 37% are still in |1⟩. Good modern transmons reach T1 of around a hundred microseconds and more.</p>
 <h2>T2: losing the phase</h2><p>A superposition can also go wrong without any energy loss: tiny fluctuations shift the qubit’s frequency, so the phase between |0⟩ and |1⟩ drifts. The <strong>Ramsey experiment</strong> measures it: a π/2 pulse, a wait τ, another π/2 pulse, then measurement. With a slight detuning the result oscillates, and the oscillation fades with time constant T2. Always T2 ≤ 2·T1.</p>
-<h2>Why it matters</h2><p>A single-qubit gate takes some tens of nanoseconds, a two-qubit gate a little longer. Divide T1 or T2 by the gate time and you get the number of operations that fit before noise wins — thousands, not millions. That is the budget every algorithm has to live within, and the reason error correction exists.</p></div>
+<h2>Why it matters</h2><p>A single-qubit gate takes some tens of nanoseconds, a two-qubit gate a little longer. Divide T1 or T2 by the gate time and you get the number of operations that fit before noise wins — thousands, not millions. That is the budget every algorithm has to live within, and the reason error correction exists.</p><p class="ac-bench-note">The <a href="/academy/qc-lab/q100/#q2">Q100 bench</a> runs the same Ramsey and T1 sequences on a full 9 × 9 density matrix: pick “Ramsey” or “T1”, change the pause and repeat.</p></div>
 <h2>Try it</h2>
 <div id="ac-widget"><noscript>This part needs JavaScript.</noscript></div>
 <h2>Tasks</h2>

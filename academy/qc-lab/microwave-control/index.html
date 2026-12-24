@@ -51,7 +51,7 @@
 </header>
 <main id="content">
 <div class="page-head"><div class="wrap">
-<p class="kicker"><a href="/academy/qc-lab/">Build a quantum computer: a lab simulation</a> · stage 3 / 6</p>
+<p class="kicker"><a href="/academy/qc-lab/">Build a quantum computer: a lab simulation</a> · stage 4 / 10</p>
 <h1>Find the qubit and steer it: spectroscopy and Rabi</h1>
 <p class="lead">The qubit’s exact frequency is only known once it is cold. Sweep a microwave tone to find it, then choose how long to pulse to turn |0⟩ into |1⟩ — and into the halfway state.</p>
 <div class="ac-me"></div>
@@ -70,7 +70,7 @@
 <h2>Tasks</h2>
 <div id="ac-tasks"></div>
 <div class="ac-fragment" hidden><p>Stage complete: <strong>qubit found and steered ✓</strong></p></div>
-<div class="ac-nav"><a class="btn ghost" href="/academy/qc-lab/cooldown/">← Colder than space: the dilution refrigerator</a><a class="btn primary" href="/academy/qc-lab/readout/">Reading the qubit: the resonator and the IQ plane →</a></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/qc-lab/wiring/">← Wires into the cold: attenuators and thermal photons</a><a class="btn primary" href="/academy/qc-lab/drag/">Fast pulses without leakage: the DRAG trick →</a></div>
 </div></section>
 <script type="application/json" id="lesson-data">{"course": "qc-lab", "slug": "microwave-control", "badge": "Pulse tamer", "bonus": 50, "widget": {"name": "rabi", "opts": {}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "input", "points": 10, "q": "The Rabi period is 80 ns. How long is a π pulse, in ns?", "who": "bit", "whoName": "Bit", "kind": "num", "digest": "5fe9937ff3a77e98b1a5f005666bfd43dee7c7392bba60821961427b8b1d5834"}, {"id": "t2", "type": "input", "points": 10, "q": "And a π/2 pulse?", "who": "bit", "whoName": "Bit", "kind": "num", "digest": "dcfcaa1965ee249aa0059108c08b5e7f981e0c55cb484ea812f696f0ff27b004"}, {"id": "t3", "type": "choice", "points": 10, "q": "The drive is a few MHz off resonance. What happens to the Rabi oscillation?", "who": "tess", "whoName": "Tess", "options": ["Nothing changes", "It speeds up but never fully reaches |1⟩", "It stops completely", "The qubit jumps to |2⟩"], "digest": "bcc70488ce7758e23d4e32d47efbea2d20ca98a210cb93e8f4f58ae5c1201d91"}, {"id": "t4", "type": "choice", "points": 10, "q": "Which gate is a π pulse?", "who": "chief", "whoName": "Sørensen", "options": ["X — the bit flip", "CNOT", "A measurement", "None — it is just noise"], "digest": "95d0207580180c60ed9700ef8798773b5b65f7790d0ab3bdc7d7b02e6618af29"}, {"id": "t5", "type": "input", "points": 10, "q": "A π/2 pulse acts on |0⟩. What is the probability of measuring 1?", "who": "tess", "whoName": "Tess", "kind": "num", "digest": "4ab27b7b584f0617292d9e2fec2b280a1e9acce7312e0655646db00bc83670f4"}, {"id": "t6", "type": "input", "points": 15, "q": "The Rabi period is 80 ns and the pulse lasts 120 ns, on resonance. What is P₁?", "who": "bit", "whoName": "Bit", "explain": "120 ns is one and a half periods — the same as a π pulse.", "kind": "num", "digest": "86e6640c03c4cd2119681190e89060cf4ea7943c51ce38deee5f7f00e193bfbc"}]}</script>
 </main>

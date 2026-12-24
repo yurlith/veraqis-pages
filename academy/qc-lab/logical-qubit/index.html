@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>A logical qubit: many imperfect qubits, one better one | VERAQIS Academy</title>
+<meta name="description" content="No physical qubit will ever be perfect. Spread one bit over many, check their parities without looking at the data, and fix errors faster than they appear — if the hardware is good enough." />
+<link rel="canonical" href="https://veraqis.tech/academy/qc-lab/logical-qubit/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/qc-lab/logical-qubit/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/qc-lab/logical-qubit/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/qc-lab/logical-qubit/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="A logical qubit: many imperfect qubits, one better one" />
+<meta property="og:description" content="No physical qubit will ever be perfect. Spread one bit over many, check their parities without looking at the data, and fix errors faster than they appear — if the hardware is good enough." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/qc-lab/logical-qubit/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Academy", "item": "https://veraqis.tech/academy/"}, {"@type": "ListItem", "position": 3, "name": "Build a quantum computer: a lab simulation", "item": "https://veraqis.tech/academy/qc-lab/"}, {"@type": "ListItem", "position": 4, "name": "A logical qubit: many imperfect qubits, one better one", "item": "https://veraqis.tech/academy/qc-lab/logical-qubit/"}]}, {"@type": "LearningResource", "name": "A logical qubit: many imperfect qubits, one better one", "description": "No physical qubit will ever be perfect. Spread one bit over many, check their parities without looking at the data, and fix errors faster than they appear — if the hardware is good enough.", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Build a quantum computer: a lab simulation", "url": "https://veraqis.tech/academy/qc-lab/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        VERAQIS
+      </a>
+      <span class="pill beta">beta</span>
+      <div class="links">
+        <a class="nav-play" href="/play/neon-rift/" title="Neon Rift — a free 3D game in your browser">▶ Play</a>
+        <a href="/recovery.html">Recovery</a>
+        <a href="/studio/engine/">Engine</a>
+        <a href="/mobile.html">Android</a>
+        <a href="/academy/" class="active">Academy</a>
+        <a href="/guides/">Guides</a>
+        <a href="/research/">Research</a>
+        <a href="/sqlite/">SQLite</a>
+        <a href="/archives/">Archives</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/download.html">Download</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/qc-lab/">Build a quantum computer: a lab simulation</a> · stage 10 / 10</p>
+<h1>A logical qubit: many imperfect qubits, one better one</h1>
+<p class="lead">No physical qubit will ever be perfect. Spread one bit over many, check their parities without looking at the data, and fix errors faster than they appear — if the hardware is good enough.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene"><img src="/assets/academy/art/logical-qubit.svg" alt="Night in the lab: on the screen a chain of qubits with glowing checks between them, and a plot where bigger codes give fewer errors; Bit counts on its fingers." width="800" height="340" /><figcaption class="ac-talk"><p class="ac-line"><img class="ac-who" src="/assets/academy/art/face-bit.svg" alt="" width="40" height="40" /><span><b title="the lab’s helper drone">Bit</b> Ninety-seven qubits for one? That is a terrible exchange rate.</span></p><p class="ac-line"><img class="ac-who" src="/assets/academy/art/face-tess.svg" alt="" width="40" height="40" /><span><b title="senior engineer at the recovery lab">Tess</b> Only if they are worse than the threshold. Better than it, every bigger code divides the errors again.</span></p></figcaption></figure>
+<div class="ac-story"><p class="who">The lab, the night before the first run</p><p>The machine has two qubits and runs tomorrow. Bit wants a third. Tess opens the Q100 bench and sketches the machine after next: not more qubits for their own sake, but enough of them to store one bit better than any single one can.</p></div>
+<div class="ac-learn"><h2>Repetition: the simplest code</h2><p>Store a bit three times: 0 → 000. If one copy flips, the majority still knows. On a quantum computer you may not simply look at the copies — measuring them would destroy a superposition. Instead extra <strong>ancilla</strong> qubits measure only the <strong>parities</strong> of neighbours (Z₀Z₁, Z₁Z₂). Parities say where the copies disagree, not what they store.</p>
+<p>A code of distance d corrects up to (d − 1)/2 errors. A decoder takes the pattern of fired checks and picks the lightest error that explains it. With more errors than that it guesses wrong — and the logical bit flips.</p>
+<h2>The surface code and the threshold</h2><p>Real qubits suffer phase errors too, so practical codes check both X and Z parities on a 2D grid: the <strong>surface code</strong>, with 2d² − 1 physical qubits per logical one. Below a <strong>threshold</strong> error rate p_thr, the logical error per cycle falls exponentially with d:</p>
+<p class="ac-formula">ε_d ≈ C · (p / p_thr)^((d + 1)/2),   Λ = ε_d / ε_(d+2) ≈ p_thr / p</p>
+<h2>It has been done</h2><p>In 2024 Google’s Willow processor ran surface codes of distance 3, 5 and 7. Each step in distance cut the logical error by Λ ≈ 2.14, reaching 0.143% per cycle at d = 7 — a logical qubit that outlived the best physical qubit on the chip by a factor of about 2.4.</p><p class="ac-bench-note">On the <a href="/academy/qc-lab/q100/#ecc">Q100 bench</a> the nine-qubit Shor code corrects both bit and phase flips; its full enumeration finds a pseudo-threshold near 8.5%. The <a href="/academy/qc-lab/q100/#big">register builder</a> runs GHZ states on 100 qubits.</p></div>
+<h2>Try it</h2>
+<div id="ac-widget"><noscript>This part needs JavaScript.</noscript></div>
+<h2>Tasks</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Stage complete: <strong>a qubit made of qubits ✓</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/qc-lab/benchmarking/">← How good are the gates? Randomized benchmarking</a><a class="btn primary" href="/academy/qc-lab/first-run/">Final mission: switch it on →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "qc-lab", "slug": "logical-qubit", "badge": "Code keeper", "bonus": 50, "widget": {"name": "logical", "opts": {}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "input", "points": 10, "q": "How many bit flips can a repetition code of distance 5 always correct?", "who": "bit", "whoName": "Bit", "hint": "(d − 1)/2.", "explain": "(5 − 1)/2 = 2. Three flips out of five fool the majority — you saw it in the simulator.", "kind": "num", "digest": "19bbd5473f964a7db0835efdc30cb64bbb4de5698d4eeb95b05c6bc321b0ae98"}, {"id": "t2", "type": "input", "points": 10, "q": "How many physical qubits does a distance-7 surface code use, counting data and measure qubits (2d² − 1)?", "who": "tess", "whoName": "Tess", "explain": "2 × 49 − 1 = 97: 49 data qubits and 48 measure qubits for one logical qubit.", "kind": "num", "digest": "31baefa2b9b6c90924789f5287edc8f7638d94be271c446dfb2204e4ee594542"}, {"id": "t3", "type": "input", "points": 10, "q": "Λ = 2. A distance-3 code fails 1% of cycles. What is the logical error at d = 7, in %?", "who": "chief", "whoName": "Sørensen", "hint": "From 3 to 7 is two steps of +2.", "explain": "1% / 2 / 2 = 0.25%. Each +2 in distance divides by Λ.", "kind": "num", "digest": "04132764c5a5ed9a9363db65ca8742bae3e1910fc6499f7cdb8fddc7c2f08b42"}, {"id": "t4", "type": "choice", "points": 10, "q": "What does it mean that the hardware is “below threshold”?", "who": "tess", "whoName": "Tess", "explain": "Above threshold, adding qubits adds more errors than the code can catch and makes things worse. Below it, Λ > 1 and every bigger code helps.", "options": ["The fridge is below 10 mK", "No physical errors happen", "Physical errors are rare enough that a bigger code gives a smaller logical error", "The code uses fewer than 100 qubits"], "digest": "08737c9663b612c54f3a20ce92a1b67c2a38f156dd6dcaef645cd326e4df83ed"}, {"id": "t5", "type": "input", "points": 10, "q": "Willow: ε₇ = 0.143% per cycle and Λ ≈ 2.14. Estimate ε₉ in %. (three decimals)", "who": "bit", "whoName": "Bit", "explain": "0.143 / 2.14 ≈ 0.067% — if the trend holds, which correlated errors such as cosmic-ray bursts can break.", "kind": "num", "digest": "1750771dc955e311887344786682129f71876f73df5a8b3133dd58e34a0a41bb"}, {"id": "t6", "type": "choice", "points": 15, "q": "Why measure parities with ancilla qubits instead of simply measuring the data qubits?", "who": "chief", "whoName": "Sørensen", "explain": "A parity like Z₀Z₁ has the same value for |00⟩ and |11⟩, so it cannot tell them apart — and therefore does not disturb a superposition of them. It only lights up when the copies disagree.", "options": ["Measuring the data would collapse the stored superposition; parities reveal errors without revealing the data", "Ancillas are faster to read", "Data qubits cannot be measured", "It saves qubits"], "digest": "740450a804b6344714a6213aa5cd1f5b80466ebe685d49ebb7ba2af754f9622c"}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Proof-first safety tools.</p>
+      </div>
+      <div>
+        <div class="colhead">Fix an error</div>
+        <a href="/guides/repair-corrupted-zip/">Corrupted ZIP file</a>
+        <a href="/guides/zip-file-wont-open/">A ZIP that will not open</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/guides/compressed-zipped-folder-is-invalid/">“Compressed (zipped) Folder is invalid”</a>
+        <a href="/guides/7-zip-errors/">7-Zip error messages</a>
+        <a href="/guides/tar-gz-errors/">tar / gzip: unexpected end of file</a>
+        <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
+        <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Repair a file</div>
+        <a href="/engine/structural-repair/">ZIP, TAR, GZIP, ISO repair</a>
+        <a href="/engine/repair-pdf/">Repair a PDF</a>
+        <a href="/engine/recover-office-documents/">Recover DOCX, XLSX, PPTX</a>
+        <a href="/engine/recover-sqlite-database/">Recover a SQLite database</a>
+        <a href="/engine/7z-recovery/">Recover a 7z archive</a>
+        <a href="/engine/open-rar-online/">Open a RAR file online</a>
+        <a href="/engine/check-file-integrity/">Check if a file is corrupted</a>
+        <a href="/tools/">All browser tools</a>
+      </div>
+      <div>
+        <div class="colhead">Products</div>
+        <a href="/studio/engine/">Full engine — free in your browser</a>
+        <a href="/engine/">How the engine works</a>
+        <a href="/recovery.html">Verified ZIP recovery</a>
+        <a href="/mobile.html">VERAQIS Archiver for Android</a>
+        <a href="/studio/">VERAQIS Studio (in-browser)</a>
+        <a href="/download.html">Downloads &amp; release status</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <div class="colhead">Evidence</div>
+        <a href="/reference/evidence-model/">Evidence model</a>
+        <a href="/testing.html">Test record</a>
+        <a href="/research/">Research</a>
+        <a href="/formats/zip/">ZIP format reference</a>
+        <a href="/formats/">All format references</a>
+        <a href="/play/">Archive safety games</a>
+        <a href="/reference/">Reference &amp; glossary</a>
+        <a href="/reports.html">Reports &amp; verification</a>
+      </div>
+      <div>
+        <div class="colhead">Company</div>
+        <a href="/about.html">About VERAQIS</a>
+        <a href="/contact.html">Contact / Support</a>
+        <a href="/security.html">Security</a>
+        <a href="/changelog.html">Changelog</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · offline-first, no telemetry · <span class="mono">v0.2.1 beta</span> ·
+      this site is statically hosted and does not upload files or send telemetry.
+      <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>
