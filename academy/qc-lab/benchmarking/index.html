@@ -26,8 +26,8 @@
 <link rel="stylesheet" href="/assets/academy/academy.css" />
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Academy", "item": "https://veraqis.tech/academy/"}, {"@type": "ListItem", "position": 3, "name": "Build a quantum computer: a lab simulation", "item": "https://veraqis.tech/academy/qc-lab/"}, {"@type": "ListItem", "position": 4, "name": "How good are the gates? Randomized benchmarking", "item": "https://veraqis.tech/academy/qc-lab/benchmarking/"}]}, {"@type": "LearningResource", "name": "How good are the gates? Randomized benchmarking", "description": "Testing one gate at a time mixes its error with preparation and readout errors. Chain hundreds of random gates, watch how fast the qubit forgets, and pull out one honest number per gate.", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Build a quantum computer: a lab simulation", "url": "https://veraqis.tech/academy/qc-lab/"}}]}</script>
 <script type="module" src="/assets/academy/academy.js"></script>
-<link rel="stylesheet" href="/assets/academy/3d/lab3d.css?v=20261224b" />
-<script src="/assets/academy/3d/ac3d.js?v=20261224b" defer></script>
+<link rel="stylesheet" href="/assets/academy/3d/lab3d.css?v=20261224c" />
+<script src="/assets/academy/3d/ac3d.js?v=20261224c" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to main content</a>
@@ -63,7 +63,7 @@
 </div></div>
 <section><div class="wrap">
 <div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
-<figure class="q3d-mount" data-q3d data-focus="benchmarking" data-lang="en"><img class="q3d-poster" src="/assets/academy/3d/poster-chip.jpg?v=20261224b" alt="Rendered 3D model of a four-qubit superconducting chip with Bloch vectors above the qubits" width="1198" height="749" loading="lazy" decoding="async" /><button class="btn primary q3d-go" type="button">Start the 3D model</button><figcaption class="q3d-cap">3D model: a four-transmon chip with readout resonators, drive lines and wire bonds. Pulses turn the Bloch vectors with the T1, T2 and gate errors of published processors (Google Willow, IBM Heron r2).</figcaption></figure>
+<figure class="q3d-mount" data-q3d data-focus="benchmarking" data-lang="en"><img class="q3d-poster" src="/assets/academy/3d/poster-chip.jpg?v=20261224c" alt="Rendered 3D model of a four-qubit superconducting chip with Bloch vectors above the qubits" width="1198" height="749" loading="lazy" decoding="async" /><button class="btn primary q3d-go" type="button">Start the 3D model</button><figcaption class="q3d-cap">3D model: a four-transmon chip with readout resonators, drive lines and wire bonds. Pulses turn the Bloch vectors with the T1, T2 and gate errors of published processors (Google Willow, IBM Heron r2).</figcaption></figure>
 <div class="ac-story"><p class="who">Quarterly report, Friday</p><p>The report needs one number: how good are the gates? Measured one at a time, every gate looks perfect — and that says almost nothing, because the readout error is larger than the gate error.</p></div>
 <div class="ac-learn"><h2>The recipe</h2><p>Pick m random gates from the <strong>Clifford group</strong> (the 24 rotations that map the X, Y, Z axes onto each other), then add one last gate that undoes the whole sequence. Ideally the qubit returns to |0⟩. Run many random sequences for each length m and measure how often it really does.</p>
 <p class="ac-formula">P(m) = A · p^m + B,   r = (1 − p) / 2   (one qubit)</p>
