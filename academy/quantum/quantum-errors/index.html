@@ -51,7 +51,7 @@
 </header>
 <main id="content">
 <div class="page-head"><div class="wrap">
-<p class="kicker"><a href="/academy/quantum/">Quantum computing from the first qubit</a> · lesson 5 / 5</p>
+<p class="kicker"><a href="/academy/quantum/">Quantum computing from the first qubit</a> · lesson 6 / 7</p>
 <h1>Fragile qubits: quantum error correction</h1>
 <p class="lead">Qubits are spoiled by the slightest noise, and they cannot be copied. Yet they can be protected — by spreading one qubit over three and checking parities without ever looking at it.</p>
 <div class="ac-me"></div>
@@ -71,7 +71,7 @@
 <h2>Tasks</h2>
 <div id="ac-tasks"></div>
 <div class="ac-fragment" hidden><p>Link check passed: <strong>storm-proof qubits ✓</strong></p></div>
-<div class="ac-nav"><a class="btn ghost" href="/academy/quantum/grover/">← Interference and Grover’s search</a><a class="btn primary" href="/academy/quantum/quantum-key/">Final mission: a key no one can copy →</a></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/quantum/shor/">← Shor’s algorithm: how a quantum computer factors 15</a><a class="btn primary" href="/academy/quantum/crypto-agility/">Crypto agility: change the lock without rebuilding the door →</a></div>
 </div></section>
 <script type="application/json" id="lesson-data">{"course": "quantum", "slug": "quantum-errors", "badge": "Qubit guardian", "bonus": 50, "widget": {"name": "qec", "opts": {}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 10, "q": "Why can’t we protect a qubit by simply keeping three copies of it?", "who": "tess", "whoName": "Tess", "options": ["Copies would take too much memory", "Three is not enough for a vote", "The no-cloning theorem: an unknown quantum state cannot be copied", "Copies would be entangled with Mira"], "digest": "19bbd5473f964a7db0835efdc30cb64bbb4de5698d4eeb95b05c6bc321b0ae98"}, {"id": "t2", "type": "choice", "points": 10, "q": "The bit-flip code stores α|0⟩ + β|1⟩ as…", "who": "bit", "whoName": "Bit", "options": ["(α|0⟩ + β|1⟩) three times", "α|000⟩ + β|111⟩", "α|011⟩ + β|100⟩", "|000⟩, whatever α and β are"], "digest": "db173f70f00030155c9a3fecdb7e6fb188fef6bd5e1643227de8398c5617e771"}, {"id": "t3", "type": "input", "points": 10, "q": "Number the qubits q1, q2, q3. The checks say: q1 and q2 differ, q2 and q3 are the same. Which qubit flipped?", "who": "bit", "whoName": "Bit", "kind": "text", "digest": "b3a26c7b52d4137f99dc76b77a3b744e29086d743934999afd019c81d8db14c8"}, {"id": "t4", "type": "input", "points": 10, "q": "Now both checks say “differ”: q1 ≠ q2 and q2 ≠ q3. Which qubit flipped?", "who": "tess", "whoName": "Tess", "kind": "text", "digest": "9de294cd2971cae19f571210e23d04919d89b27d2b40ace4af72aa606dfab119"}, {"id": "t5", "type": "choice", "points": 10, "q": "Do the parity checks tell you α and β?", "who": "chief", "whoName": "Sørensen", "options": ["No — they only compare qubits, so the stored state survives", "Yes — that is how the error is found", "Only α", "Yes, but only after the storm"], "digest": "ed27353e285db68d6339cc84100e0a0b5fc416c8038dd03c6327d03d89c48e74"}, {"id": "t6", "type": "choice", "points": 15, "q": "This code fixes one bit flip. What does it not fix?", "who": "tess", "whoName": "Tess", "explain": "That is why real machines use bigger codes such as the surface code.", "options": ["A bit flip on the first qubit", "A bit flip on the last qubit", "Anything at all", "Phase flips (Z errors) — and two flips at once"], "digest": "2830512a19bdcb8a4bb6216fb27c6f4bad8d0ea230a84a95f60b35a3ba6f8f43"}]}</script>
 </main>
