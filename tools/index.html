@@ -79,31 +79,18 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/explore.css">
 </head>
 <body>
 
 <a class="skip-link" href="#content">Skip to main content</a>
-<header>
-  <div class="wrap">
-    <nav aria-label="Main">
-      <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        VERAQIS
-      </a>
-      <span class="pill beta">beta</span>
-      <div class="links">
-        <a class="nav-play" href="/play/neon-rift/" title="Neon Rift — a free 3D game in your browser">▶ Play</a>
-        <a href="/studio/engine/">Engine</a>
-        <a href="/academy/">Academy</a>
-        <a href="/android/archiver/">Archiver</a>
-        <a href="/android/recovery-pro/">Recovery Pro</a>
-        <a href="/guides/">Guides</a>
-        <a href="/tools/" class="active">Tools</a>
-        <a href="/formats/">Formats</a>
-        <a href="/download.html">Download</a>
-      </div>
-    </nav>
-  </div>
-</header>
+<header class="vh"><nav aria-label="Main">
+<a class="vlogo" href="/" aria-label="VERAQIS home"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Courses</span></a><a href="/academy/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D Lab</span></a><a href="/play/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Games</span></a><a href="/tools/" aria-current="page"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Tools</span></a></div>
+<div class="vactions"><a href="/ru/" lang="ru" aria-label="Русская версия">RU</a>
+<a href="/#catalog" aria-label="Search catalog"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Menu" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button><a class="vfallback" href="/#catalog">All</a></div></nav>
+<div popover id="vmore"><div><strong>All sections</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Close">×</button></div><div class="vmenu"><a href="/">Home</a><a href="/#catalog">Find a topic</a><a href="/academy/profile/">My progress</a><a href="/academy/qc-lab/q100/">Q100 simulator</a><a href="/play/neon-rift/">Neon Rift</a><a href="/studio/engine/">File recovery</a><a href="/contracts/">Contracts</a><a href="/mobile.html">Android</a><a href="/download.html">Downloads</a><a href="/guides/">Guides</a><a href="/research/">Research</a><a href="/docs.html">Documentation</a><a href="/sqlite/">SQLite</a><a href="/archives/">Archives</a><a href="/contact.html">Contact</a></div></div></header>
 
 <main id="content">
 
@@ -112,8 +99,8 @@
   <div class="wrap">
     
     <p class="kicker">Tools</p>
-    <h1>Local inspection tools</h1>
-    <p class="lead">Each tool below reads a file you choose with the browser's File API and analyses it in place — usually inside a Web Worker, so the page stays responsive. Nothing is written to a server; there is no server in this path to write to.</p>
+    <h1>Browser tools</h1>
+    <p class="lead">Work with local files or try an interactive simulation.</p>
     
   </div>
 </div>
@@ -122,9 +109,9 @@
   <div class="wrap">
     <div class="">
       <h2 id="available">Available now</h2>
-      <div class="grid g2"><div class="card"><h3>ZIP integrity checker</h3><p>Parses local file headers, the central directory and the end-of-central-directory record, then verifies each entry against its stored CRC-32 — all in your browser.</p><p class="note"><a href="/tools/zip-checker/">Open the ZIP checker →</a></p></div>
+      <div class="grid g2"><div class="card"><h3>ZIP integrity checker</h3><p>Parses local file headers, the central directory and the end-of-central-directory record, then verifies each entry against its stored CRC-32 — all in your browser.</p><p class="note"><a href="/tools/zip-checker/">Open the ZIP checker →</a></p></div><div class="card"><h3>Recovery Studio</h3><p>Analyse and recover files locally in your browser.</p><p><a href="/studio/engine/">Open Studio →</a></p></div><div class="card"><h3>Quantum lab</h3><p>Try a virtual experiment or inspect the machine in 3D.</p><p><a href="/academy/qc-lab/lab3d/">3D lab</a> · <a href="/academy/qc-lab/q100/">Q100</a></p></div>
       <div class="card"><h3>Contracts · Beta</h3><p>Check a file against a handover, model acceptance rules and export code for EVM and TON. No payments or signatures.</p><p class="note"><a href="/contracts/" hreflang="ru">Try Contracts · RU / DE →</a></p></div></div>
-      <h2 id="local">What "local" means here</h2>
+      <h2 id="local">Local file analysis</h2>
       <ul><li>The file is read with the browser File API and never leaves the page.</li><li>Analysis runs in your browser; there is no upload endpoint for these tools to call.</li><li>Closing the tab discards everything the tool computed. Nothing persists on a server because nothing was sent to one.</li></ul>
       <ul class="source-list"><li><a href="/formats/">Format capability matrix</a> — what browser analysis exists per format, honestly stated</li><li><a href="/reference/rule-ids/">Rule ID reference</a> — every finding a VERAQIS analysis can report</li><li><a href="/guides/">Guides</a> — if you have a specific error message right now</li></ul>
     </div>

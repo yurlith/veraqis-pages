@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
-<title>Recover damaged ZIP files free in your browser, no upload | VERAQIS</title>
-<meta name="description" content="Recover a damaged or truncated ZIP free, in your browser. Nothing is uploaded. VERAQIS recovers only what checksums prove and marks the rest unknown." />
+<title>VERAQIS | Recover files, take courses and play games</title>
+<meta name="description" content="Recover files locally, explore a 3D quantum lab, take interactive courses and play five browser games. Check ZIP archives without uploading them." />
 <link rel="canonical" href="https://veraqis.tech/" />
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 <link rel="stylesheet" href="assets/veraqis.css" />
@@ -124,86 +124,31 @@
   ]
 }
 </script>
-</head>
+<link rel="stylesheet" href="/assets/explore.css">
+<script defer src="/assets/catalog.js"></script><link rel="alternate" hreflang="ru" href="https://veraqis.tech/ru/"><link rel="alternate" hreflang="en" href="https://veraqis.tech/"></head>
 <body>
 
 <a class="skip-link" href="#content">Skip to main content</a>
 
-<header>
-  <div class="wrap">
-    <nav aria-label="Main">
-      <a class="brand" href="/">
-        <svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        VERAQIS
-      </a>
-      <span class="pill beta">beta</span>
-      <div class="links">
-        <a class="nav-play" href="/play/neon-rift/" title="Neon Rift — a free 3D game in your browser">▶ Play</a>
-        <a href="/recovery.html">Recovery</a>
-        <a href="/studio/engine/">Engine</a>
-        <a href="/contracts/">Contracts</a>
-        <a href="/mobile.html">Android</a>
-        <a href="/academy/">Academy</a>
-        <a href="/guides/">Guides</a>
-        <a href="/research/">Research</a>
-        <a href="/sqlite/">SQLite</a>
-        <a href="/archives/">Archives</a>
-        <a href="/docs.html">Docs</a>
-        <a href="/download.html">Download</a>
-      </div>
-    </nav>
-  </div>
-</header>
+<header class="vh"><nav aria-label="Main">
+<a class="vlogo" href="/" aria-label="VERAQIS home"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Courses</span></a><a href="/academy/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D Lab</span></a><a href="/play/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Games</span></a><a href="/tools/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Tools</span></a></div>
+<div class="vactions"><a href="/ru/" lang="ru" aria-label="Русская версия">RU</a>
+<a href="/#catalog" aria-label="Search catalog"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Menu" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button><a class="vfallback" href="/#catalog">All</a></div></nav>
+<div popover id="vmore"><div><strong>All sections</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Close">×</button></div><div class="vmenu"><a href="/">Home</a><a href="/#catalog">Find a topic</a><a href="/academy/profile/">My progress</a><a href="/academy/qc-lab/q100/">Q100 simulator</a><a href="/play/neon-rift/">Neon Rift</a><a href="/studio/engine/">File recovery</a><a href="/contracts/">Contracts</a><a href="/mobile.html">Android</a><a href="/download.html">Downloads</a><a href="/guides/">Guides</a><a href="/research/">Research</a><a href="/docs.html">Documentation</a><a href="/sqlite/">SQLite</a><a href="/archives/">Archives</a><a href="/contact.html">Contact</a></div></div></header>
 
 <main id="content">
 
-<!-- HERO -->
-<div class="hero">
-  <div class="wrap">
-    <div>
-      <a class="hero-news" href="/play/neon-rift/"><span class="hero-news-tag">New</span><span class="hero-news-txt">Neon Rift — a free 3D game, right in your browser</span><span class="hero-news-go">Play ▶</span></a>
-      <div class="kicker">Offline file safety and recovery</div>
-      <h1>Know what can be trusted before you recover.</h1>
-      <p class="lead">VERAQIS analyzes damaged archives and data files, recovers only what can be
-        verified, and clearly marks everything else as unknown. Your files stay on your device.</p>
-      <div class="cta">
-        <a class="btn primary" href="/studio/engine/">Use the full engine — free</a>
-        <a class="btn ghost" href="/recovery.html">Recover a damaged ZIP archive</a>
-      </div>
-      <ul class="trust">
-        <li>Nothing is uploaded</li>
-        <li>Free, no account</li>
-        <li>Only checksum-verified output</li>
-      </ul>
-      <p class="note mt-16">ZIP, TAR, GZIP, ISO, 7z, RAR, PDF, Office and SQLite — every engine function runs in your browser. <a href="/engine/">How the engine works</a> · <a href="/download.html">Android APK 2.19.1 beta &amp; checksums</a></p>
-    </div>
-    <figure class="hero-visual">
-      <img src="assets/studio-analysis-2026-09.png" alt="VERAQIS Studio after analysing an archive in the browser: the verdict Archive intact, with 169 entries found and 169 verified" width="2064" height="400" decoding="async" fetchpriority="high" />
-      <figcaption>VERAQIS Studio, running in a browser tab. The archive shown is the Android APK this
-        site published until 21 November 2026 (Archiver Pro 1.8.0); the counts are the ones Studio
-        produced from it.</figcaption>
-    </figure>
-  </div>
-</div>
-
-<!-- THE GAME -->
-<section class="game-band" aria-labelledby="game-band-h">
-  <div class="wrap game-band-in">
-    <a class="game-band-shot" href="/play/neon-rift/" aria-label="Play Neon Rift">
-      <picture><source type="image/webp" srcset="/assets/play/neonrift/media/rooftops.webp" /><img src="/assets/play/neonrift/media/rooftops-640.jpg" width="1280" height="720" alt="Neon Rift: Pix, a small round hero, on a neon rooftop at night, with coins and a glowing crystal ahead" decoding="async" /></picture>
-      <span class="gb-play" aria-hidden="true">▶</span>
-    </a>
-    <div class="game-band-copy">
-      <p class="gb-kicker">New · free 3D game · nothing to install</p>
-      <h2 id="game-band-h">Neon Rift: play it right here</h2>
-      <p>Lead Vera, Pix and Brick through neon rooftops, lava labs, ghost trains and a desert of mirrors. Every hero moves differently, so every level is a puzzle for the three of them.</p>
-      <ul class="gb-facts"><li>30 levels</li><li>7 chapters</li><li>7 bosses</li><li>2 players on one screen</li><li>EN · RU</li></ul>
-      <div class="cta"><a class="btn primary gb-btn" href="/play/neon-rift/">Play Neon Rift ▶</a><a class="btn ghost" href="/play/">All 5 games</a></div>
-      <p class="gb-note">Runs in the browser on a computer or a phone · progress stays on this device · <a href="/play/neon-rift/ru/" hreflang="ru" lang="ru">по-русски</a></p>
-    </div>
-  </div>
-</section>
-
+<div class="vstart"><div class="vfeatured">
+<div class="vlearn"><div><strong><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg>VERAQIS ACADEMY</strong>
+<h1>From bits<br>to qubits.</h1>
+<p>Start with a single bit or build a quantum computer in 3D.</p>
+<div class="vcta"><a href="/academy/">All courses →</a><a href="/academy/qc-lab/lab3d/">Open 3D lab</a></div></div></div>
+<a class="vplay" href="/play/neon-rift/"><strong><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg>GAME · 3D</strong><div><h2>Neon Rift</h2><p>30 levels · Solo or two players</p><span>▶　Play now</span></div></a></div>
+<div class="vquick"><a href="/studio/engine/"><i><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-3-6l3 3M20 3v6h-6"/></svg></i><span><b>Recover files</b><small>Open Studio</small></span><em aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13L13 3M4 3H13V12"/></svg></em></a><a href="/academy/qc-lab/q100/"><i><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg></i><span><b>Q100 simulator</b><small>Up to 100 qubits</small></span><em aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13L13 3M4 3H13V12"/></svg></em></a><a href="/contracts/"><i><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5z M14 3v6h5 M8 14l3 3 5-5"/></svg></i><span><b>Contracts</b><small>Set conditions</small></span><em aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13L13 3M4 3H13V12"/></svg></em></a><a href="/academy/profile/"><i><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 13a5 5 0 1 0 0-10 5 5 0 1 0 0 10M3 22q0-7 9-7t9 7"/></svg></i><span><b>My progress</b><small>Academy profile</small></span><em aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13L13 3M4 3H13V12"/></svg></em></a></div><section id="catalog" tabindex="-1"><div class="vfind"><h2>Explore by topic</h2><label hidden id="vlabel"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg><input type="search" autocomplete="off" id="vquery" placeholder="Search courses, games, tools…" aria-label="Search catalog"></label></div>
+<div id="vfilters" hidden><button type="button" data-group="all" aria-pressed="true">All</button><button type="button" data-group="0" aria-pressed="false">Courses</button><button type="button" data-group="1" aria-pressed="false">Practice</button><button type="button" data-group="2" aria-pressed="false">Games</button><button type="button" data-group="3" aria-pressed="false">Tools</button></div>
+<div class="vgroups"><div class="vgroup"><h3><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg>Courses</h3><a href="/academy/rescue-math/" data-tags="математика crc биты math archive Courses|Курсы"><b>Rescue maths</b><span>Bits, bytes and checksums</span></a><a href="/academy/file-recovery/" data-tags="FAT фото files Courses|Курсы"><b>File recovery</b><span>Find deleted photos</span></a><a href="/academy/quantum/" data-tags="кубит quantum Courses|Курсы"><b>Quantum computing</b><span>From qubits to circuits</span></a><a href="/academy/qc-lab/" data-tags="лаборатория физика quantum Courses|Курсы"><b>Build a quantum computer</b><span>11 stages and a final mission</span></a></div><div class="vgroup"><h3><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg>Practice</h3><a href="/academy/qc-lab/lab3d/" data-tags="криостат холодильник quantum Practice|Практика"><b>3D lab</b><span>Explore the cooling system</span></a><a href="/academy/qc-lab/q100/" data-tags="квантовый компьютер quantum Practice|Практика"><b>Q100</b><span>Simulate up to 100 qubits</span></a><a href="/academy/rescue-math/bits-and-bytes/" data-tags="binary двоичная Practice|Практика"><b>Bits and bytes</b><span>Start your first lesson</span></a><a href="/academy/profile/" data-tags="profile профиль Practice|Практика"><b>My progress</b><span>Lessons and badges</span></a></div><div class="vgroup"><h3><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg>Games</h3><a href="/play/neon-rift/" data-tags="неон игра Games|Игры"><b>Neon Rift</b><span>3D adventure · 30 levels</span></a><a href="/play/guardian/" data-tags="вера Games|Игры"><b>Archive Guardian</b><span>Explore archives</span></a><a href="/play/gatekeeper/" data-tags="защита Games|Игры"><b>Gatekeeper</b><span>Sort archive entries</span></a><a href="/play/magic-bytes/" data-tags="байты Games|Игры"><b>Magic Bytes</b><span>Guess the file type</span></a><a href="/play/bit-rot/" data-tags="ошибка Games|Игры"><b>Bit Rot Hunt</b><span>Find damaged data</span></a></div><div class="vgroup"><h3><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg>Tools</h3><a href="/studio/engine/" data-tags="recovery поврежден архив Tools|Сервисы"><b>Recovery Studio</b><span>ZIP, PDF, Office, SQLite</span></a><a href="/tools/zip-checker/" data-tags="архив Tools|Сервисы"><b>Check a ZIP</b><span>Inspect a local archive</span></a><a href="/contracts/" data-tags="договоры contracts ton evm Tools|Сервисы"><b>Contracts</b><span>Model handover rules · RU / DE</span></a><a href="/download.html" data-tags="андроид Tools|Сервисы"><b>Downloads</b><span>Android · APK</span></a></div></div><div id="vlessons" hidden><h3>Lessons</h3><a href="/academy/rescue-math/bits-and-bytes/" data-tags="rescue-math">Bits, bytes and hex: it starts with one lamp</a><a href="/academy/rescue-math/xor-and-parity/" data-tags="rescue-math">XOR and parity: rebuilding a lost disk</a><a href="/academy/rescue-math/checksums-and-crc/" data-tags="rescue-math">Checksums and CRC: did the bytes change?</a><a href="/academy/rescue-math/hamming-codes/" data-tags="rescue-math">Hamming codes: finding the flipped bit</a><a href="/academy/rescue-math/hashes/" data-tags="rescue-math">Hashes: a fingerprint for every file</a><a href="/academy/rescue-math/crypto-basics/" data-tags="rescue-math">Cryptography: XOR, remainders and a tiny RSA</a><a href="/academy/rescue-math/quantization/" data-tags="rescue-math">Quantization: how many bits does a signal need?</a><a href="/academy/rescue-math/open-the-archive/" data-tags="rescue-math">Final mission: open the archive</a><a href="/academy/file-recovery/clusters-and-slack/" data-tags="file-recovery">Sectors, clusters and slack: how a disk stores a file</a><a href="/academy/file-recovery/what-delete-does/" data-tags="file-recovery">What deleting a file really does</a><a href="/academy/file-recovery/file-signatures/" data-tags="file-recovery">Magic numbers: finding files when the table is gone</a><a href="/academy/file-recovery/cluster-chains/" data-tags="file-recovery">Following the chain: the FAT and fragmented files</a><a href="/academy/file-recovery/rescue-the-photos/" data-tags="file-recovery">Final mission: the last photo</a><a href="/academy/quantum/qubits/" data-tags="quantum">Qubits: more than 0 and 1</a><a href="/academy/quantum/quantum-gates/" data-tags="quantum">Quantum gates and the Bloch sphere</a><a href="/academy/quantum/entanglement/" data-tags="quantum">Two qubits and entanglement</a><a href="/academy/quantum/grover/" data-tags="quantum">Interference and Grover’s search</a><a href="/academy/quantum/shor/" data-tags="quantum">Shor’s algorithm: how a quantum computer factors 15</a><a href="/academy/quantum/quantum-errors/" data-tags="quantum">Fragile qubits: quantum error correction</a><a href="/academy/quantum/crypto-agility/" data-tags="quantum">Crypto agility: change the lock without rebuilding the door</a><a href="/academy/quantum/quantum-key/" data-tags="quantum">Final mission: a key no one can copy</a><a href="/academy/qc-lab/transmon/" data-tags="qc-lab">A qubit made of a circuit: the transmon</a><a href="/academy/qc-lab/cooldown/" data-tags="qc-lab">Colder than space: the dilution refrigerator</a><a href="/academy/qc-lab/wiring/" data-tags="qc-lab">Wires into the cold: attenuators and thermal photons</a><a href="/academy/qc-lab/microwave-control/" data-tags="qc-lab">Find the qubit and steer it: spectroscopy and Rabi</a><a href="/academy/qc-lab/drag/" data-tags="qc-lab">Fast pulses without leakage: the DRAG trick</a><a href="/academy/qc-lab/readout/" data-tags="qc-lab">Reading the qubit: the resonator and the IQ plane</a><a href="/academy/qc-lab/coherence/" data-tags="qc-lab">How long a qubit lives: T1 and T2</a><a href="/academy/qc-lab/cz-gate/" data-tags="qc-lab">Two qubits talk: tuning a CZ gate</a><a href="/academy/qc-lab/frequencies/" data-tags="qc-lab">Frequencies on the chip: avoiding collisions</a><a href="/academy/qc-lab/benchmarking/" data-tags="qc-lab">How good are the gates? Randomized benchmarking</a><a href="/academy/qc-lab/logical-qubit/" data-tags="qc-lab">A logical qubit: many imperfect qubits, one better one</a><a href="/academy/qc-lab/first-run/" data-tags="qc-lab">Final mission: switch it on</a></div><div id="vstatus" role="status"></div></section></div>
 <!-- FIX BY ERROR -->
 <section id="by-error" class="errpick">
   <div class="wrap">
@@ -252,28 +197,7 @@
   </div>
 </section>
 
-<!-- PLAY -->
-<section id="play">
-  <div class="wrap">
-    <div class="arcade play-teaser">
-      <div>
-        <p class="g-kicker">New · VERAQIS Play</p>
-        <h2>Archive safety, played</h2>
-        <p>Five free browser games. New: Neon Rift, a 3D story adventure — Vera, Pix and Brick take on 30 levels, seven bosses,
-          coins and blasters, from the Underside below the city to the Aurora Glacier in the north. Plus four games built from the rules on this site: Archive
-          Guardian, Gatekeeper, Magic Bytes and Bit Rot Hunt. 56 levels, nothing to install, nothing uploaded.</p>
-        <div class="cta"><a class="btn primary" href="/play/">Play now ▶</a><a class="btn ghost" href="/play/neon-rift/">New: Neon Rift (3D)</a></div>
-      </div>
-      <span class="pc-art" aria-hidden="true">NEON RIFT    <span class="y">◆</span> Vera <span class="g">◆</span> Pix <span class="r">◆</span> Brick → the portal
-GUARDIAN     <span class="y">⚡</span> Vera zaps a Slipper at <span class="r">../</span>
-GATEKEEPER   <span class="r">✕</span> ../../.ssh/authorized_keys
-             <span class="g">✓</span> photos/2026/IMG_4410.jpg
-MAGIC BYTES  <span class="g">52 61 72 21 1A 07 01 00</span> → RAR 5
-BIT ROT      <span class="g">✓✓✓✓</span> ? ? <span class="r">✕</span> ?   <span class="y">par 3</span></span>
-    </div>
-  </div>
-</section>
-
+<div id="play"><div class="wrap"><a class="btn ghost" href="/play/">Browse all five games →</a></div></div>
 <!-- PRODUCT FAMILY -->
 <section id="products" class="band">
   <div class="wrap">
