@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Длинный пароль: добавь замку колёсико | VERAQIS Academy</title>
+<meta name="description" content="Пароль — это кодовый замок, и собираешь его ты. Можно взять знаки похитрее, а можно добавить колёсиков. Посчитаем, что сильнее." />
+<link rel="canonical" href="https://veraqis.tech/academy/ru/crypto-zero/long-passwords/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/crypto-zero/long-passwords/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/crypto-zero/long-passwords/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/crypto-zero/long-passwords/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Длинный пароль: добавь замку колёсико" />
+<meta property="og:description" content="Пароль — это кодовый замок, и собираешь его ты. Можно взять знаки похитрее, а можно добавить колёсиков. Посчитаем, что сильнее." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/ru/crypto-zero/long-passwords/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Академия", "item": "https://veraqis.tech/academy/ru/"}, {"@type": "ListItem", "position": 3, "name": "Криптография с нуля", "item": "https://veraqis.tech/academy/ru/crypto-zero/"}, {"@type": "ListItem", "position": 4, "name": "Длинный пароль: добавь замку колёсико", "item": "https://veraqis.tech/academy/ru/crypto-zero/long-passwords/"}]}, {"@type": "LearningResource", "name": "Длинный пароль: добавь замку колёсико", "description": "Пароль — это кодовый замок, и собираешь его ты. Можно взять знаки похитрее, а можно добавить колёсиков. Посчитаем, что сильнее.", "inLanguage": "ru", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Криптография с нуля", "url": "https://veraqis.tech/academy/ru/crypto-zero/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Перейти к содержимому</a>
+<header class="vh"><nav aria-label="Главное меню">
+<a class="vlogo" href="/ru/" aria-label="VERAQIS, главная"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/ru/" class="in-group"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Курсы</span></a><a href="/academy/ru/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D-лаборатория</span></a><a href="/play/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Игры</span></a><a href="/tools/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Сервисы</span></a></div>
+<div class="vactions"><a href="/academy/crypto-zero/long-passwords/" lang="en" aria-label="English version">EN</a>
+<a href="/ru/#catalog" aria-label="Поиск в каталоге"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Меню" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Меню</span></button><a class="vfallback" href="/ru/#catalog">Все</a></div></nav>
+<div popover id="vmore"><div><strong>Все разделы</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Закрыть">×</button></div><div class="vmenu"><a href="/ru/">Главная</a><a href="/ru/#catalog">Найти тему</a><a href="/academy/ru/profile/">Мой прогресс</a><a href="/academy/ru/qc-lab/q100/">Симулятор Q100</a><a href="/play/neon-rift/ru/">Neon Rift</a><a href="/studio/engine/">Восстановление файлов</a><a href="/contracts/">Договоры</a><a href="/mobile.html">Android</a><a href="/download.html">Скачать</a><a href="/guides/">Инструкции</a><a href="/research/">Исследования</a><a href="/docs.html">Документация</a><a href="/sqlite/">SQLite</a><a href="/archives/">Архивы</a><a href="/contact.html">Контакты</a></div></div></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/ru/crypto-zero/">Криптография с нуля</a> · урок 10 / 10</p>
+<h1>Длинный пароль: добавь замку колёсико</h1>
+<p class="lead">Пароль — это кодовый замок, и собираешь его ты. Можно взять знаки похитрее, а можно добавить колёсиков. Посчитаем, что сильнее.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/crypto/long-passwords.jpg" alt="Длинный латунный замок с шестнадцатью буквенными кольцами. За ним лежит короткий стальной, на нём четыре кольца." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">Шестнадцать колёсиков или четыре: какой замок пришлось бы перебирать дольше?</figcaption></figure>
+<div class="ac-story"><p class="who">Зачем это нужно</p><p>Сайт требует заглавную букву, цифру и особый значок. Получается «P@ssword1», и то же самое пришло в голову очень многим. Есть способ проще, и он надёжнее.</p><p><a href="#ac-widget">Хочешь сначала руками? Добавь колёсико ↓</a></p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>Кодовый замок с буквенными колёсиками. Каждый знак пароля — одно <strong>колёсико</strong>. Можно нанести на колёсики побольше разных знаков, а можно добавить самих колёсиков. Побеждает второе.</p></div>
+<div class="ac-tiny"><p>Два колёсика с 26 латинскими буквами: 26 × 26 = 676. Четыре колёсика, где только десять цифр: 10 × 10 × 10 × 10 = 10 000.</p><p class="ac-formula">676 &lt; 10 000</p><p>Колёсики беднее, но замок длиннее — и он побеждает.</p></div>
+<h2>Длина сильнее хитрости</h2><p>На английской клавиатуре 95 знаков. Восемь таких знаков подряд дают число комбинаций из 16 цифр. Пятнадцать обычных маленьких латинских букв — число из 22 цифр, примерно в 250 000 раз больше.</p>
+<p>Условие одно: выбирать нужно случайно. «qwertyuiop12345» тоже длинный, но его пробуют одним из первых. Простой способ получить длину — пять случайных слов, которые выбрали кубики или программа, а не ты.</p>
+<h2>Соль: суп один, кастрюли разные</h2><p>Порядочный сайт вообще не хранит твой пароль. Он хранит только его отпечаток — хеш из урока 9. Но тогда у двух людей с одинаковым паролем и отпечатки были бы одинаковые.</p>
+<p>Поэтому сайт сначала добавляет <strong>соль</strong> — несколько случайных знаков, для каждого свои. Рецепт один, а вкус в каждой кастрюле другой. И вору, который украл список, придётся возиться с каждой кастрюлей отдельно.</p>
+<h2>Что делать</h2><ul><li><strong>Длинный.</strong> 15 знаков или больше. Именно этого американский институт стандартов NIST теперь требует от сайтов, где пароль — единственная защита (SP 800-63B, 2025 год). И он же велит сайтам больше не требовать особых значков.</li>
+<li><strong>Везде разный.</strong> Поможет <strong>менеджер паролей</strong> — программа, которая помнит их за тебя. Тебе остаётся помнить один.</li>
+<li><strong>Добавь второй фактор.</strong> Это ещё одно доказательство кроме пароля, например код из приложения. Тогда один украденный пароль ничего не откроет.</li>
+<li><strong>Меняй после утечки,</strong> а не потому, что прошёл месяц.</li></ul>
+<h2>Где это встречается сегодня</h2><p>Начни с почты. У кого в руках твоя почта, тот может сбросить почти все остальные пароли.</p>
+<div class="ac-remember"><p>Длинный сильнее хитрого, и в каждой кастрюле своя соль.</p></div>
+<p class="ac-can">Посчитать, насколько силён пароль, и придумать длинный, который легко запомнить. Дальше — соберёшь все инструменты в один защищённый канал.</p></div>
+<h2>Попробуй сам</h2>
+<div id="ac-widget"><noscript>Для этой части нужен JavaScript.</noscript></div>
+<h2>Задания</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Урок пройден: <strong>суп посолен ✓</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/ru/crypto-zero/fingerprint-and-seal/">← Отпечаток и печать: не подменили ли письмо и кто его прислал</a><a class="btn primary" href="/academy/ru/crypto-zero/final-mission/">Финальная миссия: защищённый канал из четырёх инструментов →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "crypto-zero", "slug": "long-passwords", "badge": "Строитель паролей", "bonus": 50, "widget": {"name": "c0-pass", "opts": {}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "Какой замок придётся перебирать дольше?", "level": 1, "options": ["2 колёсика по 26 букв", "4 колёсика по 10 цифр", "Они одинаковые"], "digest": "4db5deff3c7938d500eb131ea4e3e8ee09e5a6b60881d343c94faa5e1ae967c7"}, {"id": "t2", "type": "choice", "points": 5, "q": "Магазин пишет, что у него украли список паролей. Что делать?", "level": 1, "options": ["Ничего, если пароль был сложный", "Дописать «1» в конец старого пароля", "Сменить его там и везде, где стоял такой же"], "digest": "1e8fd1abbc443588139e2c9f3b9e7fad78ae55be34a87d322264c11e41da3534"}, {"id": "t3", "type": "input", "points": 10, "q": "На замке три колёсика по 26 букв. Сколько это комбинаций?", "hint": "26 × 26 = 676. И ещё раз × 26.", "example": "<p>Три колёсика по 5 знаков.</p><ol><li>Два колёсика: 5 × 5 = 25.</li><li>Третье колёсико: 25 × 5 = <b>125</b>.</li></ol>", "level": 2, "kind": "num", "digest": "29cedbda53855c4d621b1e03768ec63e1390cc90fff6662b9de12bb582f6e285"}, {"id": "t4", "type": "input", "points": 10, "q": "К замку добавили ещё два колёсика с 26 буквами. Во сколько раз больше стало комбинаций?", "hint": "Каждое новое колёсико умножает на 26. А их два.", "example": "<p>Добавили два колёсика с десятью цифрами.</p><ol><li>Первое: в 10 раз больше.</li><li>Второе: ещё в 10 раз больше.</li><li>10 × 10 — в <b>100</b> раз больше.</li></ol>", "level": 2, "kind": "num", "digest": "3c37acf335f5e63995f861c8f471b6a19a63099515ab17688a564987ae9e59fe"}, {"id": "t5", "type": "input", "points": 15, "q": "Игрушечный сайт хранит такой отпечаток: к паролю прибавить соль, умножить на 7 и оставить две последние цифры. Пароль 42 с солью 3 даёт 45 × 7 = 315 → 15. У другого человека тот же пароль 42, но соль 8. Что хранит сайт?", "hint": "Сначала 42 + 8. Потом × 7. Потом только две последние цифры.", "explain": "Суп один, кастрюли две: 15 и 50. По списку не видно, что пароли одинаковые.", "example": "<p>Пароль — 10, соль — 6.</p><ol><li>С солью: 10 + 6 = 16.</li><li>16 × 7 = 112.</li><li>Две последние цифры: <b>12</b>.</li></ol>", "level": 2, "kind": "num", "digest": "9af55345dac79d54ca733e8a0a3b6816aa274d32ab523984f2d2c500d87f03fd"}, {"id": "t6", "type": "code", "points": 20, "q": "Какой замок сильнее? <span class=\"c0-more\">Машинка считает комбинации замка A и замка B, но всегда отвечает «нет». Пусть она скажет, больше ли их у A. «Больше» пишется <code>></code>.</span>", "hint": "Вопрос сам и есть ответ: <code>return a > b</code>.", "example": "<p>Старше ли Аня Бори?</p><ol><li>Машинка получает два числа: <code>anya</code> и <code>borya</code>.</li><li>И возвращает ответ на вопрос: <code>return anya > borya</code>.</li><li>Для 14 и 12 ответ — <b>True</b>.</li></ol>", "level": 3, "starter": {"py": "def combinations(signs, wheels):\n    return signs ** wheels\n\ndef is_stronger(signs_a, wheels_a, signs_b, wheels_b):\n    a = combinations(signs_a, wheels_a)\n    b = combinations(signs_b, wheels_b)\n    return False        # допиши: у A больше?\n", "js": "function combinations(signs, wheels) {\n  return signs ** wheels;\n}\n\nfunction is_stronger(signs_a, wheels_a, signs_b, wheels_b) {\n  const a = combinations(signs_a, wheels_a);\n  const b = combinations(signs_b, wheels_b);\n  return false;        // допиши: у A больше?\n}\n"}, "check": {"fn": "is_stronger", "cases": [[[10, 4, 26, 2], true], [[26, 15, 95, 8], true], [[26, 11, 95, 8], false], [[10, 4, 10, 4], false]]}}, {"id": "t7", "type": "code", "points": 20, "q": "Посоли суп. <span class=\"c0-more\">Сейчас сайт хранит отпечаток голого пароля. Два человека с одинаковым паролем выглядели бы одинаково. Сначала поставь перед паролем соль: два текста склеиваются знаком <code>+</code>.</span>", "hint": "Внутри скобок: <code>salt + password</code>.", "explain": "Пароль один, а отпечатки разные. Настоящие сайты к тому же берут нарочно медленный рецепт, чтобы пароли нельзя было быстро перебирать.", "example": "<p>Машинка, которая здоровается.</p><ol><li>Она получает имя.</li><li>Склеивает два текста: <code>return \"Привет, \" + name</code>.</li><li>Для имени Аня выходит <b>Привет, Аня</b>.</li></ol>", "level": 3, "starter": {"py": "def fingerprint(text):              # игрушка, только для учёбы\n    h = 7\n    for ch in text:\n        h = (h * 31 + ord(ch)) % 1000003\n    return h\n\ndef stored(password, salt):\n    return fingerprint(password)        # допиши: сначала соль\n", "js": "function fingerprint(text) {              // игрушка, только для учёбы\n  let h = 7;\n  for (const ch of text) h = (h * 31 + ch.codePointAt(0)) % 1000003;\n  return h;\n}\n\nfunction stored(password, salt) {\n  return fingerprint(password);        // допиши: сначала соль\n}\n"}, "check": {"fn": "stored", "cases": [[["green tea", "x7"], 836777], [["green tea", "k2"], 283446], [["soup", "a1"], 315204]]}}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Инструменты безопасности, где всё доказуемо.</p>
+      </div>
+            <div>
+        <div class="colhead">Исправить ошибку</div>
+        <a href="/guides/repair-corrupted-zip/">Повреждённый ZIP-файл</a>
+        <a href="/guides/zip-file-wont-open/">ZIP не открывается</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/tools/zip-checker/">Проверить ZIP в браузере</a>
+        <a href="/guides/">Все руководства</a>
+      </div>
+      <div>
+        <div class="colhead">Продукты</div>
+        <a href="/studio/engine/">Полный движок — бесплатно в браузере</a>
+        <a href="/engine/">Как работает движок</a>
+        <a href="/recovery.html">Проверяемое восстановление ZIP</a>
+        <a href="/mobile.html">VERAQIS Archiver для Android</a>
+        <a href="/studio/">VERAQIS Studio (в браузере)</a>
+        <a href="/download.html">Загрузки и статус релизов</a>
+        <a href="/pricing.html">Цены</a>
+      </div>
+      <div>
+        <div class="colhead">Доказательства</div>
+        <a href="/reference/evidence-model/">Модель доказательств</a>
+        <a href="/testing.html">Журнал тестов</a>
+        <a href="/research/">Исследования</a>
+        <a href="/formats/zip/">Справочник по формату ZIP</a>
+        <a href="/formats/">Все справочники форматов</a>
+        <a href="/play/">Игры о безопасности архивов</a>
+        <a href="/reference/">Справочник и глоссарий</a>
+        <a href="/reports.html">Отчёты и проверка</a>
+      </div>
+      <div>
+        <div class="colhead">Компания</div>
+        <a href="/about.html">О VERAQIS</a>
+        <a href="/contact.html">Контакты и поддержка</a>
+        <a href="/security.html">Безопасность</a>
+        <a href="/changelog.html">Журнал изменений</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · <span class="mono">v0.2.1 beta</span></p>
+  </div>
+</footer>
+</body>
+</html>

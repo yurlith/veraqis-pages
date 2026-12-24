@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Open padlocks: anyone can lock, only you can open | VERAQIS Academy</title>
+<meta name="description" content="Hand out open padlocks to the whole world and keep one key at home. Now anybody can write to you in secret, even people you have never met." />
+<link rel="canonical" href="https://veraqis.tech/academy/crypto-zero/open-padlocks/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/crypto-zero/open-padlocks/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/crypto-zero/open-padlocks/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/crypto-zero/open-padlocks/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Open padlocks: anyone can lock, only you can open" />
+<meta property="og:description" content="Hand out open padlocks to the whole world and keep one key at home. Now anybody can write to you in secret, even people you have never met." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/crypto-zero/open-padlocks/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Academy", "item": "https://veraqis.tech/academy/"}, {"@type": "ListItem", "position": 3, "name": "Cryptography from zero", "item": "https://veraqis.tech/academy/crypto-zero/"}, {"@type": "ListItem", "position": 4, "name": "Open padlocks: anyone can lock, only you can open", "item": "https://veraqis.tech/academy/crypto-zero/open-padlocks/"}]}, {"@type": "LearningResource", "name": "Open padlocks: anyone can lock, only you can open", "description": "Hand out open padlocks to the whole world and keep one key at home. Now anybody can write to you in secret, even people you have never met.", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Cryptography from zero", "url": "https://veraqis.tech/academy/crypto-zero/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header class="vh"><nav aria-label="Main">
+<a class="vlogo" href="/" aria-label="VERAQIS home"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/" class="in-group"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Courses</span></a><a href="/academy/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D Lab</span></a><a href="/play/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Games</span></a><a href="/tools/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Tools</span></a></div>
+<div class="vactions"><a href="/academy/ru/crypto-zero/open-padlocks/" lang="ru" aria-label="Русская версия">RU</a>
+<a href="/#catalog" aria-label="Search catalog"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Menu" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button><a class="vfallback" href="/#catalog">All</a></div></nav>
+<div popover id="vmore"><div><strong>All sections</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Close">×</button></div><div class="vmenu"><a href="/">Home</a><a href="/#catalog">Find a topic</a><a href="/academy/profile/">My progress</a><a href="/academy/qc-lab/q100/">Q100 simulator</a><a href="/play/neon-rift/">Neon Rift</a><a href="/studio/engine/">File recovery</a><a href="/contracts/">Contracts</a><a href="/mobile.html">Android</a><a href="/download.html">Downloads</a><a href="/guides/">Guides</a><a href="/research/">Research</a><a href="/docs.html">Documentation</a><a href="/sqlite/">SQLite</a><a href="/archives/">Archives</a><a href="/contact.html">Contact</a></div></div></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/crypto-zero/">Cryptography from zero</a> · lesson 8 / 10</p>
+<h1>Open padlocks: anyone can lock, only you can open</h1>
+<p class="lead">Hand out open padlocks to the whole world and keep one key at home. Now anybody can write to you in secret, even people you have never met.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/crypto/open-padlocks.jpg" alt="Five open brass padlocks in a row and a single key in front of them." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">Take any padlock and snap it shut. Only this one key opens it again.</figcaption></figure>
+<div class="ac-story"><p class="who">Why you need this</p><p>Your friend is asleep on the other side of the world, so you cannot mix paint together. But in the hall stands a box of your friend’s open padlocks. You take one.</p><p><a href="#ac-widget">Hands first? Snap a padlock shut ↓</a></p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>An open padlock. Anyone can snap it shut, and no key is needed for that. Opening it again takes the key, and there is only one, in the owner’s pocket.</p></div>
+<div class="ac-tiny"><p>Two numbers are engraved on the padlock: 33 and 3. Your message is 4. To snap the padlock shut, take a clock with 33 hours and multiply three fours.</p><p class="ac-formula">4 × 4 × 4 = 64 → 31</p><p>You send 31. The owner’s key is 7: seven 31s, multiplied on the same clock, give 4 again.</p></div>
+<h2>Two keys instead of one</h2><p>Until now both sides had the same key. Here there are two. The open padlock is the <strong>public key</strong>: print it on a poster if you like. What opens it is the <strong>private key</strong>, and nobody but the owner ever sees it. This kind of padlock is called <strong>RSA</strong>, after Rivest, Shamir and Adleman, who invented it in 1977.</p>
+<h2>Where 33, 3 and 7 come from</h2><p>Take two prime numbers, 3 and 11. (A <strong>prime</strong> can be divided only by 1 and by itself.) Multiply them: 33 is the number of hours on the clock.</p>
+<p>Now make both smaller by one and multiply again: 2 × 10 = 20. The padlock gets the number 3. The key gets a partner for it: multiply the two on a clock with 20 hours, and 1 must come out. The partner is 7, because 3 × 7 = 21 → 1.</p>
+<h2>Why a stranger cannot make the key</h2><p>To find 7 you have to know 3 and 11. Taking 33 apart is easy. But the clock of a real padlock has a number of hours 617 digits long (2048 bits), and no ordinary computer can take it apart in any reasonable time.</p>
+<p>One honest warning: real programs never lock a bare number as we do here. First they add random filling, called <strong>padding</strong>. Without it the same message would always look the same, and a short one could be guessed.</p>
+<h2>Where you meet this today</h2><p>In many messengers your phone leaves a stack of your open padlocks on the server. A friend takes one and writes to you even while your phone is switched off.</p>
+<div class="ac-remember"><p>Anyone can snap it shut. Only the key opens it.</p></div>
+<p class="ac-can">Make a toy padlock of your own and let a friend lock a number for you. Next: how to see that a letter was not changed, and who really sent it.</p></div>
+<h2>Try it</h2>
+<div id="ac-widget"><noscript>This part needs JavaScript.</noscript></div>
+<h2>Tasks</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Lesson complete: <strong>padlock made ✓</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/crypto-zero/mixing-paint/">← Mixing paint: a secret agreed in front of everyone</a><a class="btn primary" href="/academy/crypto-zero/fingerprint-and-seal/">A fingerprint and a seal: was it changed, and who sent it? →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "crypto-zero", "slug": "open-padlocks", "badge": "Padlock smith", "bonus": 50, "widget": {"name": "c0-padlocks", "opts": {}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "You want people to write to you in secret. What do you hand out?", "level": 1, "options": ["Copies of your key", "Open padlocks", "Padlocks that are already shut"], "digest": "4db5deff3c7938d500eb131ea4e3e8ee09e5a6b60881d343c94faa5e1ae967c7"}, {"id": "t2", "type": "choice", "points": 5, "q": "A friend has locked a message with your padlock and wants to read it once more. Is that possible?", "level": 1, "options": ["No: only your key opens this padlock", "Yes: it was the friend who shut it", "Yes: a second padlock of the same kind opens it"], "digest": "83fa9da361465a35fca7c19f0287efd09c46f75923bc1d25157fa173fb2f3360"}, {"id": "t3", "type": "input", "points": 10, "q": "The padlock says 33 and 3. Lock the message 5: multiply three fives on the clock with 33 hours.", "hint": "5 × 5 × 5 = 125. Three full circles of 33 are 99.", "example": "<p>Let us lock the message 6 with the same padlock.</p><ol><li>6 × 6 × 6 = 216.</li><li>Six full circles: 6 × 33 = 198.</li><li>216 − 198 = <b>18</b>. You send 18.</li></ol>", "level": 2, "kind": "num", "digest": "1720ee2fbefe76cfc68c3f94dc0a5fe23f019b25b3db9277fddf095f96af8edf"}, {"id": "t4", "type": "input", "points": 10, "q": "Make a key yourself. The primes are 5 and 11, and (5 − 1) × (11 − 1) = 40. The padlock has the number 3. Find its partner: 3 × ? must give 1 on a clock with 40 hours.", "hint": "Numbers that give 1 on this clock: 41, 81, 121. Which of them can be divided by 3?", "example": "<p>The primes are 5 and 17, the padlock has the number 3.</p><ol><li>One less each, then multiply: 4 × 16 = 64.</li><li>Numbers that give 1 on a clock with 64 hours: 65, 129, 193.</li><li>65 cannot be divided by 3, but 129 can: 129 ÷ 3 = 43.</li><li>The key is <b>43</b>.</li></ol>", "level": 2, "kind": "num", "digest": "ec6d7fcfeb90ae6b1a66f3e5c9e41862636a0c26adc241a1aa3baa70096ed4d0"}, {"id": "t5", "type": "input", "points": 15, "q": "The box says 8. Open it with the key 7: multiply seven eights on the clock with 33 hours.", "hint": "Go in jumps. Two eights: 64 → 31. Four eights: 31 × 31 = 961 → 4. Seven are four, two and one: 4 × 31 × 8.", "explain": "Check it the other way: 2 × 2 × 2 = 8. Just what stood on the box.", "example": "<p>The box says 18, the key is again 7.</p><ol><li>Two 18s: 324 → 27, because 9 × 33 = 297.</li><li>Four 18s: 27 × 27 = 729 → 3, because 22 × 33 = 726.</li><li>Four and two: 3 × 27 = 81 → 15.</li><li>And one more: 15 × 18 = 270 → <b>6</b>, because 8 × 33 = 264.</li></ol>", "level": 2, "kind": "num", "digest": "f69b1b03a6ad346d2158def026da7d195dabae6c074773882838d5f15e02bb48"}, {"id": "t6", "type": "code", "points": 20, "q": "The padlock in code. <span class=\"c0-more\">Now the message goes out in the open. Lock it: three times the message, multiplied on the clock with 33 hours. “To the power of 3” is written <code>** 3</code>, and <code>%</code> throws away the full circles.</span>", "hint": "Shape: <code>message ** … % …</code>. The two numbers are engraved on the padlock.", "example": "<p>Another padlock with the numbers 55 and 3.</p><ol><li>Three times the message: <code>message ** 3</code>.</li><li>Full circles of 55 away: <code>message ** 3 % 55</code>.</li><li>For 4: 64 → <b>9</b>.</li></ol>", "level": 3, "starter": {"py": "def lock(message):\n    return message        # fix this line: snap the padlock shut\n", "js": "function lock(message) {\n  return message;        // fix this line: snap the padlock shut\n}\n"}, "check": {"fn": "lock", "cases": [[[4], 31], [[5], 26], [[2], 8], [[7], 13]]}}, {"id": "t7", "type": "code", "points": 20, "q": "Let the computer find the key. <span class=\"c0-more\">In task 4 you looked for the partner of 3 by hand. Here <code>hours</code> is that second clock, and the program tries d = 1, 2, 3 … one after another. Write the question: does <code>3 * d</code> give 1 on this clock?</span>", "hint": "The remainder is <code>3 * d % hours</code>. Compare it with 1.", "explain": "It works because the primes are tiny. With real ones nobody but the owner knows p and q.", "example": "<p>Find the first number after 50 that can be divided by 7.</p><ol><li>Try 51, 52, 53 … one after another.</li><li>Ask: <code>if n % 7 == 0:</code> Zero means that nothing is left over.</li><li>If yes: <code>return n</code>.</li><li>The answer is <b>56</b>.</li></ol>", "level": 3, "starter": {"py": "def make_key(p, q):\n    hours = (p - 1) * (q - 1)\n    for d in range(1, hours):\n        if False:                # fix this line: is the remainder 1?\n            return d\n", "js": "function make_key(p, q) {\n  const hours = (p - 1) * (q - 1);\n  for (let d = 1; d < hours; d++) {\n    if (false) {                // fix this line: is the remainder 1?\n      return d;\n    }\n  }\n}\n"}, "check": {"fn": "make_key", "cases": [[[3, 11], 7], [[5, 11], 27], [[5, 17], 43]]}}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Proof-first safety tools.</p>
+      </div>
+      <div>
+        <div class="colhead">Fix an error</div>
+        <a href="/guides/repair-corrupted-zip/">Corrupted ZIP file</a>
+        <a href="/guides/zip-file-wont-open/">A ZIP that will not open</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/guides/compressed-zipped-folder-is-invalid/">“Compressed (zipped) Folder is invalid”</a>
+        <a href="/guides/7-zip-errors/">7-Zip error messages</a>
+        <a href="/guides/tar-gz-errors/">tar / gzip: unexpected end of file</a>
+        <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
+        <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Repair a file</div>
+        <a href="/engine/structural-repair/">ZIP, TAR, GZIP, ISO repair</a>
+        <a href="/engine/repair-pdf/">Repair a PDF</a>
+        <a href="/engine/recover-office-documents/">Recover DOCX, XLSX, PPTX</a>
+        <a href="/engine/recover-sqlite-database/">Recover a SQLite database</a>
+        <a href="/engine/7z-recovery/">Recover a 7z archive</a>
+        <a href="/engine/open-rar-online/">Open a RAR file online</a>
+        <a href="/engine/check-file-integrity/">Check if a file is corrupted</a>
+        <a href="/tools/">All browser tools</a>
+      </div>
+      <div>
+        <div class="colhead">Products</div>
+        <a href="/studio/engine/">Full engine — free in your browser</a>
+        <a href="/engine/">How the engine works</a>
+        <a href="/recovery.html">Verified ZIP recovery</a>
+        <a href="/mobile.html">VERAQIS Archiver for Android</a>
+        <a href="/studio/">VERAQIS Studio (in-browser)</a>
+        <a href="/download.html">Downloads &amp; release status</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <div class="colhead">Evidence</div>
+        <a href="/reference/evidence-model/">Evidence model</a>
+        <a href="/testing.html">Test record</a>
+        <a href="/research/">Research</a>
+        <a href="/formats/zip/">ZIP format reference</a>
+        <a href="/formats/">All format references</a>
+        <a href="/play/">Archive safety games</a>
+        <a href="/reference/">Reference &amp; glossary</a>
+        <a href="/reports.html">Reports &amp; verification</a>
+      </div>
+      <div>
+        <div class="colhead">Company</div>
+        <a href="/about.html">About VERAQIS</a>
+        <a href="/contact.html">Contact / Support</a>
+        <a href="/security.html">Security</a>
+        <a href="/changelog.html">Changelog</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · offline-first, no telemetry · <span class="mono">v0.2.1 beta</span> ·
+      this site is statically hosted and does not upload files or send telemetry.
+      <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>

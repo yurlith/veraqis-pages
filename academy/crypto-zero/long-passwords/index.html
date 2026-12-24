@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Long passwords: add a wheel to the lock | VERAQIS Academy</title>
+<meta name="description" content="A password is a combination lock that you build yourself. You can use trickier signs, or you can add wheels. Let us count which is stronger." />
+<link rel="canonical" href="https://veraqis.tech/academy/crypto-zero/long-passwords/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/crypto-zero/long-passwords/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/crypto-zero/long-passwords/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/crypto-zero/long-passwords/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Long passwords: add a wheel to the lock" />
+<meta property="og:description" content="A password is a combination lock that you build yourself. You can use trickier signs, or you can add wheels. Let us count which is stronger." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/crypto-zero/long-passwords/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Academy", "item": "https://veraqis.tech/academy/"}, {"@type": "ListItem", "position": 3, "name": "Cryptography from zero", "item": "https://veraqis.tech/academy/crypto-zero/"}, {"@type": "ListItem", "position": 4, "name": "Long passwords: add a wheel to the lock", "item": "https://veraqis.tech/academy/crypto-zero/long-passwords/"}]}, {"@type": "LearningResource", "name": "Long passwords: add a wheel to the lock", "description": "A password is a combination lock that you build yourself. You can use trickier signs, or you can add wheels. Let us count which is stronger.", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Cryptography from zero", "url": "https://veraqis.tech/academy/crypto-zero/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header class="vh"><nav aria-label="Main">
+<a class="vlogo" href="/" aria-label="VERAQIS home"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/" class="in-group"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Courses</span></a><a href="/academy/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D Lab</span></a><a href="/play/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Games</span></a><a href="/tools/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Tools</span></a></div>
+<div class="vactions"><a href="/academy/ru/crypto-zero/long-passwords/" lang="ru" aria-label="Русская версия">RU</a>
+<a href="/#catalog" aria-label="Search catalog"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Menu" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button><a class="vfallback" href="/#catalog">All</a></div></nav>
+<div popover id="vmore"><div><strong>All sections</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Close">×</button></div><div class="vmenu"><a href="/">Home</a><a href="/#catalog">Find a topic</a><a href="/academy/profile/">My progress</a><a href="/academy/qc-lab/q100/">Q100 simulator</a><a href="/play/neon-rift/">Neon Rift</a><a href="/studio/engine/">File recovery</a><a href="/contracts/">Contracts</a><a href="/mobile.html">Android</a><a href="/download.html">Downloads</a><a href="/guides/">Guides</a><a href="/research/">Research</a><a href="/docs.html">Documentation</a><a href="/sqlite/">SQLite</a><a href="/archives/">Archives</a><a href="/contact.html">Contact</a></div></div></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/crypto-zero/">Cryptography from zero</a> · lesson 10 / 10</p>
+<h1>Long passwords: add a wheel to the lock</h1>
+<p class="lead">A password is a combination lock that you build yourself. You can use trickier signs, or you can add wheels. Let us count which is stronger.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/crypto/long-passwords.jpg" alt="A long brass lock with sixteen letter rings. Behind it lies a short steel one with four rings." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">Sixteen wheels or four: which lock would you rather have to go through?</figcaption></figure>
+<div class="ac-story"><p class="who">Why you need this</p><p>A site demands a capital letter, a digit and a symbol. Out comes “P@ssword1”, and very many people have had the same idea. There is an easier way, and it is stronger.</p><p><a href="#ac-widget">Hands first? Add a wheel ↓</a></p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>A combination lock with letter wheels. Each character of your password is one <strong>wheel</strong>. You can put more signs on every wheel, or you can add wheels. Adding wheels wins.</p></div>
+<div class="ac-tiny"><p>Two wheels with 26 letters: 26 × 26 = 676. Four wheels with only ten digits: 10 × 10 × 10 × 10 = 10,000.</p><p class="ac-formula">676 &lt; 10,000</p><p>The wheels are poorer, but the lock is longer, and it wins.</p></div>
+<h2>Length beats cunning</h2><p>An English keyboard has 95 signs. Eight of them in a row give a number of combinations with 16 digits. Fifteen ordinary small letters give a number with 22 digits, about 250,000 times more.</p>
+<p>There is one condition: the choice must be random. “qwertyuiop12345” is long too, but it is among the first guesses. An easy way to get length is five random words, picked by dice or by a program, not by you.</p>
+<h2>Salt: one soup, many pots</h2><p>A decent site does not keep your password at all. It keeps only its fingerprint, the hash from lesson 9. But two people with the same password would then have the same fingerprint.</p>
+<p>So the site first adds <strong>salt</strong>, a few random signs, different for everyone. One recipe, many pots, and every pot tastes different. A thief who steals the list has to work on every pot separately.</p>
+<h2>What to do</h2><ul><li><strong>Make it long.</strong> 15 characters or more. NIST, the American standards institute, now asks exactly this of sites where a password is the only protection (SP 800-63B, 2025). It also tells sites to stop demanding special symbols.</li>
+<li><strong>Make it different everywhere.</strong> A <strong>password manager</strong> is a program that remembers your passwords for you. You remember only one.</li>
+<li><strong>Add a second factor.</strong> That is one more proof besides the password, for example a code from an app. Then a stolen password alone opens nothing.</li>
+<li><strong>Change it after a leak,</strong> not because a month has passed.</li></ul>
+<h2>Where you meet this today</h2><p>Begin with your e-mail. Whoever controls it can reset almost all your other passwords.</p>
+<div class="ac-remember"><p>Long beats tricky, and every pot gets its own salt.</p></div>
+<p class="ac-can">Count how strong a password is and make one that is both long and easy to remember. Next: you join all the tools into one safe channel.</p></div>
+<h2>Try it</h2>
+<div id="ac-widget"><noscript>This part needs JavaScript.</noscript></div>
+<h2>Tasks</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Lesson complete: <strong>soup salted ✓</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/crypto-zero/fingerprint-and-seal/">← A fingerprint and a seal: was it changed, and who sent it?</a><a class="btn primary" href="/academy/crypto-zero/final-mission/">Final mission: a safe channel from four tools →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "crypto-zero", "slug": "long-passwords", "badge": "Password builder", "bonus": 50, "widget": {"name": "c0-pass", "opts": {}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "Which lock takes longer to go through?", "level": 1, "options": ["2 wheels with 26 letters each", "4 wheels with 10 digits each", "They are equal"], "digest": "4db5deff3c7938d500eb131ea4e3e8ee09e5a6b60881d343c94faa5e1ae967c7"}, {"id": "t2", "type": "choice", "points": 5, "q": "A shop writes that its password list has been stolen. What do you do?", "level": 1, "options": ["Nothing, if your password was complicated", "Add “1” to the end of the old password", "Change it there and everywhere else you used it"], "digest": "1e8fd1abbc443588139e2c9f3b9e7fad78ae55be34a87d322264c11e41da3534"}, {"id": "t3", "type": "input", "points": 10, "q": "A lock has three wheels with 26 letters each. How many combinations is that? (digits only, no comma)", "hint": "26 × 26 = 676. Now × 26 once more.", "example": "<p>Three wheels with 5 signs each.</p><ol><li>Two wheels: 5 × 5 = 25.</li><li>The third wheel: 25 × 5 = <b>125</b>.</li></ol>", "level": 2, "kind": "num", "digest": "29cedbda53855c4d621b1e03768ec63e1390cc90fff6662b9de12bb582f6e285"}, {"id": "t4", "type": "input", "points": 10, "q": "You add two more letter wheels to a lock. How many times more combinations does it have now?", "hint": "Each new wheel multiplies by 26. There are two of them.", "example": "<p>You add two wheels with ten digits.</p><ol><li>The first one: 10 times more.</li><li>The second one: 10 times more again.</li><li>10 × 10 = <b>100</b> times more.</li></ol>", "level": 2, "kind": "num", "digest": "3c37acf335f5e63995f861c8f471b6a19a63099515ab17688a564987ae9e59fe"}, {"id": "t5", "type": "input", "points": 15, "q": "A toy site keeps this print: add the salt to the password, multiply by 7, keep the last two digits. The password 42 with the salt 3 gives 45 × 7 = 315 → 15. Somebody else has the same password 42, but the salt 8. What does the site keep?", "hint": "First 42 + 8. Then × 7. Then only the last two digits.", "explain": "One soup, two pots: 15 and 50. From the list you cannot see that the passwords are the same.", "example": "<p>The password is 10, the salt is 6.</p><ol><li>With salt: 10 + 6 = 16.</li><li>16 × 7 = 112.</li><li>The last two digits: <b>12</b>.</li></ol>", "level": 2, "kind": "num", "digest": "9af55345dac79d54ca733e8a0a3b6816aa274d32ab523984f2d2c500d87f03fd"}, {"id": "t6", "type": "code", "points": 20, "q": "Which lock is stronger? <span class=\"c0-more\">The machine counts the combinations of lock A and lock B, but always answers “no”. Let it say whether A has more. “Greater than” is written <code>></code>.</span>", "hint": "The question itself is the answer: <code>return a > b</code>.", "example": "<p>Is Ann older than Bob?</p><ol><li>The machine gets two numbers: <code>ann</code> and <code>bob</code>.</li><li>It returns the answer to the question: <code>return ann > bob</code>.</li><li>For 14 and 12 the answer is <b>True</b>.</li></ol>", "level": 3, "starter": {"py": "def combinations(signs, wheels):\n    return signs ** wheels\n\ndef is_stronger(signs_a, wheels_a, signs_b, wheels_b):\n    a = combinations(signs_a, wheels_a)\n    b = combinations(signs_b, wheels_b)\n    return False        # fix this line: does A have more?\n", "js": "function combinations(signs, wheels) {\n  return signs ** wheels;\n}\n\nfunction is_stronger(signs_a, wheels_a, signs_b, wheels_b) {\n  const a = combinations(signs_a, wheels_a);\n  const b = combinations(signs_b, wheels_b);\n  return false;        // fix this line: does A have more?\n}\n"}, "check": {"fn": "is_stronger", "cases": [[[10, 4, 26, 2], true], [[26, 15, 95, 8], true], [[26, 11, 95, 8], false], [[10, 4, 10, 4], false]]}}, {"id": "t7", "type": "code", "points": 20, "q": "Salt the soup. <span class=\"c0-more\">The site keeps the print of the bare password. Two people with the same password would look the same. Put the salt in front of the password first: two texts are glued together with <code>+</code>.</span>", "hint": "Inside the brackets: <code>salt + password</code>.", "explain": "The same password, two different prints. Real sites also use a recipe that is slow on purpose, so that nobody can try passwords quickly.", "example": "<p>A machine that greets people.</p><ol><li>It gets a name.</li><li>It glues two texts together: <code>return \"Hello, \" + name</code>.</li><li>For Ann the result is <b>Hello, Ann</b>.</li></ol>", "level": 3, "starter": {"py": "def fingerprint(text):              # a toy, only for learning\n    h = 7\n    for ch in text:\n        h = (h * 31 + ord(ch)) % 1000003\n    return h\n\ndef stored(password, salt):\n    return fingerprint(password)        # fix this line: salt first\n", "js": "function fingerprint(text) {              // a toy, only for learning\n  let h = 7;\n  for (const ch of text) h = (h * 31 + ch.codePointAt(0)) % 1000003;\n  return h;\n}\n\nfunction stored(password, salt) {\n  return fingerprint(password);        // fix this line: salt first\n}\n"}, "check": {"fn": "stored", "cases": [[["green tea", "x7"], 836777], [["green tea", "k2"], 283446], [["soup", "a1"], 315204]]}}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Proof-first safety tools.</p>
+      </div>
+      <div>
+        <div class="colhead">Fix an error</div>
+        <a href="/guides/repair-corrupted-zip/">Corrupted ZIP file</a>
+        <a href="/guides/zip-file-wont-open/">A ZIP that will not open</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/guides/compressed-zipped-folder-is-invalid/">“Compressed (zipped) Folder is invalid”</a>
+        <a href="/guides/7-zip-errors/">7-Zip error messages</a>
+        <a href="/guides/tar-gz-errors/">tar / gzip: unexpected end of file</a>
+        <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
+        <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Repair a file</div>
+        <a href="/engine/structural-repair/">ZIP, TAR, GZIP, ISO repair</a>
+        <a href="/engine/repair-pdf/">Repair a PDF</a>
+        <a href="/engine/recover-office-documents/">Recover DOCX, XLSX, PPTX</a>
+        <a href="/engine/recover-sqlite-database/">Recover a SQLite database</a>
+        <a href="/engine/7z-recovery/">Recover a 7z archive</a>
+        <a href="/engine/open-rar-online/">Open a RAR file online</a>
+        <a href="/engine/check-file-integrity/">Check if a file is corrupted</a>
+        <a href="/tools/">All browser tools</a>
+      </div>
+      <div>
+        <div class="colhead">Products</div>
+        <a href="/studio/engine/">Full engine — free in your browser</a>
+        <a href="/engine/">How the engine works</a>
+        <a href="/recovery.html">Verified ZIP recovery</a>
+        <a href="/mobile.html">VERAQIS Archiver for Android</a>
+        <a href="/studio/">VERAQIS Studio (in-browser)</a>
+        <a href="/download.html">Downloads &amp; release status</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <div class="colhead">Evidence</div>
+        <a href="/reference/evidence-model/">Evidence model</a>
+        <a href="/testing.html">Test record</a>
+        <a href="/research/">Research</a>
+        <a href="/formats/zip/">ZIP format reference</a>
+        <a href="/formats/">All format references</a>
+        <a href="/play/">Archive safety games</a>
+        <a href="/reference/">Reference &amp; glossary</a>
+        <a href="/reports.html">Reports &amp; verification</a>
+      </div>
+      <div>
+        <div class="colhead">Company</div>
+        <a href="/about.html">About VERAQIS</a>
+        <a href="/contact.html">Contact / Support</a>
+        <a href="/security.html">Security</a>
+        <a href="/changelog.html">Changelog</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · offline-first, no telemetry · <span class="mono">v0.2.1 beta</span> ·
+      this site is statically hosted and does not upload files or send telemetry.
+      <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>

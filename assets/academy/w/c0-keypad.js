@@ -1,0 +1,27 @@
+// Lesson 3: letters are buttons. Run a secret note over the keypad, see which button wears out, take the masks off.
+import { bench, EN, RU, shiftText, wait, calm } from './c0-kit.js';
+export function mount(el, o, api) {
+  const { h, L } = o, ru = o.lang === 'ru', abc = ru ? RU : EN, ui = bench(el, o, api, 4); ui.redo = () => mount(el, o, api);
+  const plain = ru ? 'ДОМ СТОИТ ОКОЛО ДОРОГИ ОКНОМ НА ВОСТОК' : 'MEET ME WHERE THE THREE TREES ARE', K = ru ? 4 : 6, secret = shiftText(plain, K, abc), top = ru ? 'О' : 'E', masked = shiftText(top, K, abc);
+  const signs = [...secret].map((c) => h('i', {}, c)), note = h('p', { class: 'c0-paper c0-secret' }, signs), n = {};
+  const keys = Object.fromEntries([...abc].map((c) => [c, h('button', { type: 'button', class: 'c0-key', disabled: true, 'aria-label': c, onclick: () => press(c) }, h('span', {}, c))])), pad = h('div', { class: 'c0-pad', role: 'group', 'aria-label': L('Keypad with letters', 'Кнопки с буквами') }, Object.values(keys));
+  ui.stage.append(note, pad); let press = () => {}, k = 0;
+  const wear = (c, by = 1) => { n[c] = (n[c] || 0) + by; const b = keys[c]; b.style.setProperty('--w', String(Math.min(1, n[c] / 11))); let i = b.querySelector('i'); if (!i) b.append(i = h('i')); i.textContent = n[c]; b.setAttribute('aria-label', L(`${c}, pressed ${n[c]} times`, `${c}, нажатий: ${n[c]}`)); };
+  ui.step(1, L('Here is a secret note. Press the button: it runs over the keypad letter by letter.', 'Вот секретная записка. Нажми кнопку: она пробежит по кнопкам буква за буквой.'));
+  ui.use(ui.btn(L('Type the note', 'Набрать записку'), async () => {
+    ui.use(); for (let i = 0; i < secret.length; i++) { const c = secret[i]; if (!keys[c]) continue; signs[i].classList.add('now'); keys[c].classList.add('press'); wear(c); await wait(calm() ? 0 : 75); signs[i].classList.remove('now'); keys[c].classList.remove('press'); }
+    Object.values(keys).forEach((b) => { b.disabled = false; }); ui.ok(L('The buttons are worn. The small numbers count the presses.', 'Кнопки стёрлись. Маленькие числа — это счёт нажатий.')); ui.step(2, L('Which button is worn the most? Press it.', 'Какая кнопка стёрта сильнее всех? Нажми на неё.')); keys[abc[0]].focus({ preventScroll: true });
+    press = (c) => { if (c !== masked) { ui.no(L(`${c} was pressed ${n[c] || 0} times. Look for a shinier button.`, `${c} нажимали столько раз: ${n[c] || 0}. Поищи кнопку, которая блестит сильнее.`)); return; } press = () => {}; Object.values(keys).forEach((b) => { b.disabled = true; }); keys[c].classList.add('hot'); step3(); };
+  }, 'c0-go'));
+  function step3() {
+    ui.ok(L(`${masked}: ${n[masked]} presses, more than any other.`, `${masked}: нажатий ${n[masked]}, больше всех.`)); ui.step(3, L(`The most common letter in English is ${top}. Press +1 until ${top} turns into ${masked}.`, `Самая частая буква в русском — ${top}. Нажимай +1, пока ${top} не превратится в ${masked}.`));
+    const see = h('span', { class: 'c0-chip', 'aria-live': 'polite' }), draw = () => { see.textContent = `${top} → ${shiftText(top, k, abc)}   (${k})`; }, go = (d) => { k = Math.max(0, k + d); draw(); if (k === K) step4(); else if (k > K) ui.no(L('Too far. Go one step back.', 'Слишком далеко. Шагни назад.')); }; draw();
+    const m = ui.btn('−1', () => go(-1)), p = ui.btn('+1', () => go(1), 'c0-go'); ui.use(m, see, p); p.focus({ preventScroll: true });
+  }
+  function step4() { ui.ok(L(`The alphabet was shifted by ${K} steps.`, `Алфавит сдвинули на ${K} ${K < 5 ? 'шага' : 'шагов'}.`)); ui.step(4, L('Now take off all the masks.', 'А теперь сними все маски.')); ui.use(ui.btn(L('Take off the masks', 'Снять маски'), async () => { ui.use(); for (let i = 0; i < plain.length; i++) { signs[i].textContent = plain[i]; signs[i].classList.add('good'); await wait(calm() ? 0 : 40); } ui.finish(L('You have read a note without the key.', 'Записка прочитана без ключа.'), L('The letters gave themselves away: the mask had changed, the count had not.', 'Буквы выдали себя сами: маска сменилась, а счёт остался.')); }, 'c0-go')); ui.tools.querySelector('button').focus({ preventScroll: true }); }
+  ui.bonus(L('Your own worn buttons', 'Твои стёртые кнопки'), L('Type any sentence. Which buttons do you wear out the most? The longer the text, the closer you get to everybody else.', 'Напиши любое предложение. Какие кнопки стираешь ты? Чем длиннее текст, тем ближе он к тому, как пишут все.'), (x) => {
+    const inp = h('input', { type: 'text', maxlength: '200', value: ru ? 'Карл у Клары украл кораллы' : 'She sells sea shells on the sea shore', style: 'max-width:none' }), bars = h('div', { class: 'c0-bars' }), tally = () => { const c = {}; for (const ch of inp.value.toUpperCase()) if (abc.includes(ch)) c[ch] = (c[ch] || 0) + 1; return Object.entries(c).sort((a, b) => b[1] - a[1]).slice(0, 5); };
+    const out = ui.out(() => { const t = tally(); bars.replaceChildren(...t.map(([c, v]) => h('div', {}, h('span', {}, c), h('u', { style: `width:${(100 * v) / t[0][1]}%` }), h('span', {}, String(v))))); return t.length ? L(`My most worn button is ${t[0][0]}: ${t[0][1]} times.`, `Моя самая стёртая кнопка — ${t[0][0]}, нажатий: ${t[0][1]}.`) : L('Type a few letters.', 'Напиши несколько букв.'); }); inp.addEventListener('input', out.draw);
+    x.append(h('div', { class: 'c0-form' }, h('label', { style: 'flex:1 1 280px' }, L('Your sentence', 'Твоё предложение'), inp)), bars, ...out.nodes);
+  });
+}

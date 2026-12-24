@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>A page used once: the cipher nobody can break | VERAQIS Academy</title>
+<meta name="description" content="There is a cipher that no computer will ever break, however fast it is. It needs a page of random bits that is used once and then burned." />
+<link rel="canonical" href="https://veraqis.tech/academy/crypto-zero/one-time-page/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/crypto-zero/one-time-page/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/crypto-zero/one-time-page/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/crypto-zero/one-time-page/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="A page used once: the cipher nobody can break" />
+<meta property="og:description" content="There is a cipher that no computer will ever break, however fast it is. It needs a page of random bits that is used once and then burned." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/crypto-zero/one-time-page/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Academy", "item": "https://veraqis.tech/academy/"}, {"@type": "ListItem", "position": 3, "name": "Cryptography from zero", "item": "https://veraqis.tech/academy/crypto-zero/"}, {"@type": "ListItem", "position": 4, "name": "A page used once: the cipher nobody can break", "item": "https://veraqis.tech/academy/crypto-zero/one-time-page/"}]}, {"@type": "LearningResource", "name": "A page used once: the cipher nobody can break", "description": "There is a cipher that no computer will ever break, however fast it is. It needs a page of random bits that is used once and then burned.", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Cryptography from zero", "url": "https://veraqis.tech/academy/crypto-zero/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header class="vh"><nav aria-label="Main">
+<a class="vlogo" href="/" aria-label="VERAQIS home"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/" class="in-group"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Courses</span></a><a href="/academy/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D Lab</span></a><a href="/play/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Games</span></a><a href="/tools/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Tools</span></a></div>
+<div class="vactions"><a href="/academy/ru/crypto-zero/one-time-page/" lang="ru" aria-label="Русская версия">RU</a>
+<a href="/#catalog" aria-label="Search catalog"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Menu" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button><a class="vfallback" href="/#catalog">All</a></div></nav>
+<div popover id="vmore"><div><strong>All sections</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Close">×</button></div><div class="vmenu"><a href="/">Home</a><a href="/#catalog">Find a topic</a><a href="/academy/profile/">My progress</a><a href="/academy/qc-lab/q100/">Q100 simulator</a><a href="/play/neon-rift/">Neon Rift</a><a href="/studio/engine/">File recovery</a><a href="/contracts/">Contracts</a><a href="/mobile.html">Android</a><a href="/download.html">Downloads</a><a href="/guides/">Guides</a><a href="/research/">Research</a><a href="/docs.html">Documentation</a><a href="/sqlite/">SQLite</a><a href="/archives/">Archives</a><a href="/contact.html">Contact</a></div></div></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/crypto-zero/">Cryptography from zero</a> · lesson 5 / 10</p>
+<h1>A page used once: the cipher nobody can break</h1>
+<p class="lead">There is a cipher that no computer will ever break, however fast it is. It needs a page of random bits that is used once and then burned.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/crypto/one-time-page.jpg" alt="A notepad with a page full of zeros and ones. In an iron dish next to it, a page just like it is burning." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">This page has done its job. Nobody will use it again.</figcaption></figure>
+<div class="ac-story"><p class="who">Why you need this</p><p>You and a friend are going away for the summer. Each of you packs the same notepad with pages of random zeros and ones. One letter, one page, and into the fire.</p><p><a href="#ac-widget">Hands first? Lay the page on the picture ↓</a></p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>A notepad whose pages are burned after use. There are only two copies, yours and your friend’s. One page hides one message, and nobody will ever use that page again.</p></div>
+<div class="ac-tiny"><p>The message is 1011, the page is 0110. Two switches for every column, as in lesson 4:</p><p class="ac-formula">1011 ⊕ 0110 = 1101</p><p>Your friend lays the same page on top: 1101 ⊕ 0110 = 1011. Then both pages go into the fire.</p></div>
+<h2>Why nobody can break it</h2><p>A stranger sees 1101. Let them try all 16 possible pages. One of them gives 1011, another gives 0000, another gives 0111. Every possible message comes up exactly once, and nothing shows which one is real. A faster computer is no help, because there is nothing to find.</p>
+<p>Claude Shannon proved this in the 1940s. The cipher is called the <strong>one-time pad</strong>. It keeps its promise on three conditions: the page is truly random, it is as long as the message, and nobody else has seen it.</p>
+<h2>Why never twice</h2><p>Suppose you hide two messages, 1011 and 1000, under the same page 0110. On the road there are now 1101 and 1110. The stranger lays one on the other:</p>
+<p class="ac-formula">1101 ⊕ 1110 = 0011 = 1011 ⊕ 1000</p>
+<p>The page was flipped twice, and it has vanished! What is left is your two messages, one laid over the other. The stranger sees where they differ, and whoever guesses one can read the other.</p>
+<h2>Why we do not use it every day</h2><p>The page must be as long as the message, and you have to hand it over in advance, in secret. A film of 2 gigabytes needs 2 gigabytes of page. In 1963 the direct line between Washington and Moscow began to work this way: couriers carried tapes with random keys to the embassies.</p>
+<h2>Where you meet this today</h2><p>Messengers such as Signal take a new key for every message and delete the old one. It is not a one-time pad: the keys are calculated, not carried in a notepad. But the habit is the same: used once, destroyed.</p>
+<div class="ac-remember"><p>One page, one message, into the fire.</p></div>
+<p class="ac-can">Make a notepad for two that no supercomputer can open. Next: how to manage without carrying notepads around. An ordinary clock will help.</p></div>
+<h2>Try it</h2>
+<div id="ac-widget"><noscript>This part needs JavaScript.</noscript></div>
+<h2>Tasks</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Lesson complete: <strong>page burned ✓</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/crypto-zero/two-switches/">← Two switches, one lamp: a cipher you can flip</a><a class="btn primary" href="/academy/crypto-zero/clock-arithmetic/">Clock arithmetic: 10 + 5 = 3 →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "crypto-zero", "slug": "one-time-page", "badge": "Page burner", "bonus": 50, "widget": {"name": "c0-pad", "opts": {}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "You have sent one message. What do you do with its page?", "level": 1, "options": ["Keep it for the next message", "Burn it", "Use the bits in reverse order next time"], "digest": "4db5deff3c7938d500eb131ea4e3e8ee09e5a6b60881d343c94faa5e1ae967c7"}, {"id": "t2", "type": "input", "points": 5, "q": "Your pad has 50 pages. How many messages can you send safely?", "level": 1, "kind": "num", "digest": "a988c6ae36b8d6f9705cc81a7040f732ac179e70c8357fa08c2b4aec9e68689b"}, {"id": "t3", "type": "input", "points": 10, "q": "Hide the message 1100 under the page 1010.", "hint": "Column by column: same gives 0, different gives 1.", "example": "<p>The message is 0111, the page is 0011.</p><ol><li>0 and 0 → 0.</li><li>1 and 0 → 1.</li><li>1 and 1 → 0, and once more 1 and 1 → 0.</li><li>You send <b>0100</b>.</li></ol>", "level": 2, "kind": "bin", "digest": "40e8010b90ef71e8ffc2948dfbd001c938f2d68c18329ffbeea4ffbc07533ee7"}, {"id": "t4", "type": "input", "points": 10, "q": "A stranger sees 0110 and would like to read 1111 in it. Which page would give that?", "hint": "The page must have 1 exactly in the columns that need to change.", "explain": "So 1111 is just as possible as the true message 1100. There is such a page for every message, and that is the whole secret.", "example": "<p>Which page would turn 0110 into 0000?</p><ol><li>First column: 0 must stay 0, so the page has 0.</li><li>Second: 1 must become 0, so the page has 1.</li><li>Third: the same, 1. Fourth: 0.</li><li>The page is <b>0110</b>.</li></ol>", "level": 2, "kind": "bin", "digest": "445257680e5be06997169735778e84a70f10c55c21a3d9104ff27d7ae61f43a3"}, {"id": "t5", "type": "input", "points": 15, "q": "Someone was lazy and used one page twice. On the road there were 1101 and 0111. Lay them on each other: 1101 ⊕ 0111 = ?", "hint": "The page is no longer needed. Just compare the two numbers column by column.", "explain": "The ones show where the two messages differ. The page has not protected anybody.", "example": "<p>Two messages with one page: 0101 and 0110.</p><ol><li>0 and 0 → 0, 1 and 1 → 0.</li><li>0 and 1 → 1, 1 and 0 → 1.</li><li>The result is <b>0011</b>: the two messages differ in the last two columns.</li></ol>", "level": 2, "kind": "bin", "digest": "463040c574763c7e69a36af5434ad7297805fb0fc16e8ad5e260df5a5c9b276e"}, {"id": "t6", "type": "code", "points": 20, "q": "Lay a page on a message. <span class=\"c0-more\">Both are lists of bits. <code>message[i]</code> means “the bit of the message at place i”, and <code>page[i]</code> is the bit of the page in the same column. Now the message goes into the result uncovered. Cover it: XOR is written <code>^</code>.</span>", "hint": "Two switches in one column: <code>message[i]</code> and <code>page[i]</code>.", "example": "<p>A machine that adds two lists column by column.</p><ol><li>Take the place i = 0 and add: <code>a[0] + b[0]</code>.</li><li>Do the same for every place: <code>result.append(a[i] + b[i])</code>.</li><li>From 1, 2 and 10, 20 you get <b>11, 22</b>.</li></ol>", "level": 3, "starter": {"py": "def cover(message, page):\n    result = []\n    for i in range(len(message)):\n        result.append(message[i])        # fix this line: XOR with the page\n    return result\n", "js": "function cover(message, page) {\n  const result = [];\n  for (let i = 0; i < message.length; i++) {\n    result.push(message[i]);        // fix this line: XOR with the page\n  }\n  return result;\n}\n"}, "check": {"fn": "cover", "cases": [[[[1, 0, 1, 1], [0, 1, 1, 0]], [1, 1, 0, 1]], [[[1, 1, 0, 1], [0, 1, 1, 0]], [1, 0, 1, 1]], [[[0, 0], [1, 0]], [1, 0]]]}}, {"id": "t7", "type": "code", "points": 20, "q": "A guard for the notepad. <span class=\"c0-more\">The machine gets the number of a page and the list of burned pages. It must say <code>True</code> (yes, take it) or <code>False</code> (no, never). In JavaScript these words are written small: <code>true</code>, <code>false</code>. Now the guard says yes to everybody.</span>", "hint": "A burned page must never be used again.", "example": "<p>A machine at the door of a party: it lets in only guests from the list.</p><ol><li>It asks: <code>if name in guests:</code></li><li>If yes: <code>return True</code>.</li><li>Otherwise: <code>return False</code>.</li><li>For the list Ann, Bob the name Bob gives <b>True</b>, the name Eve gives <b>False</b>.</li></ol>", "level": 3, "starter": {"py": "def may_use(page, burned):\n    if page in burned:\n        return True         # fix this line: the page is burned\n    return True\n", "js": "function may_use(page, burned) {\n  if (burned.includes(page)) {\n    return true;         // fix this line: the page is burned\n  }\n  return true;\n}\n"}, "check": {"fn": "may_use", "cases": [[[3, [1, 2]], true], [[2, [1, 2]], false], [[1, []], true]]}}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Proof-first safety tools.</p>
+      </div>
+      <div>
+        <div class="colhead">Fix an error</div>
+        <a href="/guides/repair-corrupted-zip/">Corrupted ZIP file</a>
+        <a href="/guides/zip-file-wont-open/">A ZIP that will not open</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/guides/compressed-zipped-folder-is-invalid/">“Compressed (zipped) Folder is invalid”</a>
+        <a href="/guides/7-zip-errors/">7-Zip error messages</a>
+        <a href="/guides/tar-gz-errors/">tar / gzip: unexpected end of file</a>
+        <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
+        <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Repair a file</div>
+        <a href="/engine/structural-repair/">ZIP, TAR, GZIP, ISO repair</a>
+        <a href="/engine/repair-pdf/">Repair a PDF</a>
+        <a href="/engine/recover-office-documents/">Recover DOCX, XLSX, PPTX</a>
+        <a href="/engine/recover-sqlite-database/">Recover a SQLite database</a>
+        <a href="/engine/7z-recovery/">Recover a 7z archive</a>
+        <a href="/engine/open-rar-online/">Open a RAR file online</a>
+        <a href="/engine/check-file-integrity/">Check if a file is corrupted</a>
+        <a href="/tools/">All browser tools</a>
+      </div>
+      <div>
+        <div class="colhead">Products</div>
+        <a href="/studio/engine/">Full engine — free in your browser</a>
+        <a href="/engine/">How the engine works</a>
+        <a href="/recovery.html">Verified ZIP recovery</a>
+        <a href="/mobile.html">VERAQIS Archiver for Android</a>
+        <a href="/studio/">VERAQIS Studio (in-browser)</a>
+        <a href="/download.html">Downloads &amp; release status</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <div class="colhead">Evidence</div>
+        <a href="/reference/evidence-model/">Evidence model</a>
+        <a href="/testing.html">Test record</a>
+        <a href="/research/">Research</a>
+        <a href="/formats/zip/">ZIP format reference</a>
+        <a href="/formats/">All format references</a>
+        <a href="/play/">Archive safety games</a>
+        <a href="/reference/">Reference &amp; glossary</a>
+        <a href="/reports.html">Reports &amp; verification</a>
+      </div>
+      <div>
+        <div class="colhead">Company</div>
+        <a href="/about.html">About VERAQIS</a>
+        <a href="/contact.html">Contact / Support</a>
+        <a href="/security.html">Security</a>
+        <a href="/changelog.html">Changelog</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · offline-first, no telemetry · <span class="mono">v0.2.1 beta</span> ·
+      this site is statically hosted and does not upload files or send telemetry.
+      <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>

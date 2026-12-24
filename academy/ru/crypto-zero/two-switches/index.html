@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Два выключателя, одна лампа: шифр, которым можно щёлкать | VERAQIS Academy</title>
+<meta name="description" content="Один выключатель — это один бит, самый маленький кусочек информации. А два выключателя на одной лампе — машинка, из которой собраны современные шифры." />
+<link rel="canonical" href="https://veraqis.tech/academy/ru/crypto-zero/two-switches/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/crypto-zero/two-switches/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/crypto-zero/two-switches/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/crypto-zero/two-switches/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Два выключателя, одна лампа: шифр, которым можно щёлкать" />
+<meta property="og:description" content="Один выключатель — это один бит, самый маленький кусочек информации. А два выключателя на одной лампе — машинка, из которой собраны современные шифры." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/ru/crypto-zero/two-switches/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Академия", "item": "https://veraqis.tech/academy/ru/"}, {"@type": "ListItem", "position": 3, "name": "Криптография с нуля", "item": "https://veraqis.tech/academy/ru/crypto-zero/"}, {"@type": "ListItem", "position": 4, "name": "Два выключателя, одна лампа: шифр, которым можно щёлкать", "item": "https://veraqis.tech/academy/ru/crypto-zero/two-switches/"}]}, {"@type": "LearningResource", "name": "Два выключателя, одна лампа: шифр, которым можно щёлкать", "description": "Один выключатель — это один бит, самый маленький кусочек информации. А два выключателя на одной лампе — машинка, из которой собраны современные шифры.", "inLanguage": "ru", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Криптография с нуля", "url": "https://veraqis.tech/academy/ru/crypto-zero/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Перейти к содержимому</a>
+<header class="vh"><nav aria-label="Главное меню">
+<a class="vlogo" href="/ru/" aria-label="VERAQIS, главная"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/ru/" class="in-group"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Курсы</span></a><a href="/academy/ru/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D-лаборатория</span></a><a href="/play/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Игры</span></a><a href="/tools/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Сервисы</span></a></div>
+<div class="vactions"><a href="/academy/crypto-zero/two-switches/" lang="en" aria-label="English version">EN</a>
+<a href="/ru/#catalog" aria-label="Поиск в каталоге"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Меню" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Меню</span></button><a class="vfallback" href="/ru/#catalog">Все</a></div></nav>
+<div popover id="vmore"><div><strong>Все разделы</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Закрыть">×</button></div><div class="vmenu"><a href="/ru/">Главная</a><a href="/ru/#catalog">Найти тему</a><a href="/academy/ru/profile/">Мой прогресс</a><a href="/academy/ru/qc-lab/q100/">Симулятор Q100</a><a href="/play/neon-rift/ru/">Neon Rift</a><a href="/studio/engine/">Восстановление файлов</a><a href="/contracts/">Договоры</a><a href="/mobile.html">Android</a><a href="/download.html">Скачать</a><a href="/guides/">Инструкции</a><a href="/research/">Исследования</a><a href="/docs.html">Документация</a><a href="/sqlite/">SQLite</a><a href="/archives/">Архивы</a><a href="/contact.html">Контакты</a></div></div></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/ru/crypto-zero/">Криптография с нуля</a> · урок 4 / 10</p>
+<h1>Два выключателя, одна лампа: шифр, которым можно щёлкать</h1>
+<p class="lead">Один выключатель — это один бит, самый маленький кусочек информации. А два выключателя на одной лампе — машинка, из которой собраны современные шифры.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/crypto/two-switches.jpg" alt="Два старых фарфоровых выключателя на стене: левый рычажок поднят, правый опущен. Лампа между ними горит." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">Рычажки смотрят в разные стороны — лампа горит. Поверни их одинаково — погаснет.</figcaption></figure>
+<div class="ac-story"><p class="who">Зачем это нужно</p><p>В длинном коридоре по выключателю на каждом конце. Включаешь свет с одной стороны, проходишь и выключаешь с другой. Откуда лампа знает, что ей делать?</p><p><a href="#ac-widget">Хочешь сначала руками? Щёлкни выключателем ↓</a></p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>Лампа в коридоре с двумя выключателями. Оба в одинаковом положении — темно. В разных — лампа горит. Один выключатель — это сообщение, другой — ключ, а лампа — всё, что видит посторонний.</p></div>
+<div class="ac-tiny"><p>Запишем 1, если «вверх» или «горит», и 0, если «вниз» или «темно». Знак ⊕ значит «два выключателя на одной лампе». Сообщение — 1, ключ — 1. Выключатели стоят одинаково, поэтому лампа не горит:</p><p class="ac-formula">1 ⊕ 1 = 0</p><p>Друг получает 0 и щёлкает тем же ключом: 0 ⊕ 1 = 1. Сообщение вернулось.</p></div>
+<h2>Один выключатель — один бит</h2><p><strong>Бит</strong> — самый маленький кусочек информации: 0 или 1, и больше ничего. Восемь битов подряд называются <strong>байт</strong>, и этого хватает на одну букву. Например, латинская M почти в любом компьютере — это 01001101.</p>
+<p>Числа тоже помещаются в выключатели. Дай четырём выключателям цены 8, 4, 2, 1 и сложи те, что подняты. Так, 1001 — это 8 + 1 = 9.</p>
+<h2>У правила есть имя</h2><p>«Одинаково — 0, по-разному — 1» называется <strong>XOR</strong> (читается «ксор»). Это сокращение от английского <em>exclusive or</em>, «исключающее или»: или один, или другой, но не оба сразу. Длинные сообщения считают столбик за столбиком, на каждую пару — своя лампа:</p>
+<p class="ac-formula">1011 ⊕ 0110 = 1101</p>
+<h2>Щёлкни дважды — и всё вернётся</h2><p>Щёлкни выключателем два раза, и лампа снова как была. Поэтому один и тот же ключ и запирает, и отпирает. Отдельного правила для расшифровки не нужно:</p>
+<p class="ac-formula">1101 ⊕ 0110 = 1011</p>
+<h2>Где это встречается сегодня</h2><p>Когда страница открывается по <strong>https</strong> — так называется запертый способ загружать страницы, — браузер делает это миллионы раз. Шифр растягивает короткий ключ в длинный ряд битов, похожих на случайные, и складывает с ними страницу по правилу XOR.</p>
+<div class="ac-remember"><p>Одинаково — темно, по-разному — светло. Щёлкни дважды — всё вернётся.</p></div>
+<p class="ac-can">Запереть и отпереть ряд битов одним карандашом. Дальше — что будет, если ключ — страница, которую используют всего один раз.</p></div>
+<h2>Попробуй сам</h2>
+<div id="ac-widget"><noscript>Для этой части нужен JavaScript.</noscript></div>
+<h2>Задания</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Урок пройден: <strong>лампа разгадана ✓</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/ru/crypto-zero/worn-buttons/">← Стёртые кнопки: буквы выдают себя сами</a><a class="btn primary" href="/academy/ru/crypto-zero/one-time-page/">Страница на один раз: шифр, который не взломать →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "crypto-zero", "slug": "two-switches", "badge": "Мастер выключателей", "bonus": 50, "widget": {"name": "c0-switches", "opts": {}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "Один выключатель поднят, другой опущен. Что делает лампа?", "level": 1, "options": ["Горит: положения разные", "Не горит: один из выключателей опущен", "Зависит от того, какой именно поднят"], "digest": "da4b67039c7ca8ed14115bb85bc65f336f31da1753be32d6e411519e5998c971"}, {"id": "t2", "type": "choice", "points": 5, "q": "Лампа горит. Ты щёлкаешь выключателем-ключом два раза. Что теперь?", "explain": "Первый щелчок меняет лампу, второй возвращает обратно.", "level": 1, "options": ["Не горит: каждый щелчок её меняет", "Зависит от другого выключателя", "Горит, как и раньше"], "digest": "1e8fd1abbc443588139e2c9f3b9e7fad78ae55be34a87d322264c11e41da3534"}, {"id": "t3", "type": "input", "points": 10, "q": "Четыре пары выключателей: 1010 ⊕ 0110 = ?", "hint": "Запиши числа друг под другом и иди по столбикам. Первый столбик: 1 и 0 — разные.", "example": "<p>1100 ⊕ 1010</p><ol><li>Первый столбик: 1 и 1 одинаковые → 0.</li><li>Второй: 1 и 0 разные → 1.</li><li>Третий: 0 и 1 разные → 1.</li><li>Четвёртый: 0 и 0 одинаковые → 0.</li><li>Вместе: <b>0110</b>.</li></ol>", "level": 2, "kind": "bin", "digest": "bfcb8d68dd0e498018b90e8ffd1adf8c356bff6f6424fc609f9320e349e797fe"}, {"id": "t4", "type": "input", "points": 10, "q": "Тебе пришло 1101. Ключ — 0111. Каким было сообщение?", "hint": "Отпирают точно так же, как запирают: то, что пришло, ⊕ ключ.", "example": "<p>Пришло 0011, ключ — 0101.</p><ol><li>Записываем друг под другом.</li><li>0 и 0 → 0. 0 и 1 → 1. 1 и 0 → 1. 1 и 1 → 0.</li><li>Сообщение было <b>0110</b>.</li><li>Проверка: 0110 ⊕ 0101 = 0011 — то самое, что пришло.</li></ol>", "level": 2, "kind": "bin", "digest": "e79bed3f5c888605d809581c88844605fe0bfd26e36311cd369e3f90244ff5a6"}, {"id": "t5", "type": "input", "points": 15, "q": "Целый байт. Буква M — это 01001101. Зашифруй её ключом 00110110.", "hint": "Где в ключе 0, перепиши бит как есть. Где 1 — переверни.", "example": "<p>Латинская A — это 01000001. Ключ — 00001111.</p><ol><li>Первые четыре бита ключа — нули, переписываем: 0100.</li><li>Последние четыре — единицы, переворачиваем 0001 → 1110.</li><li>Вместе: <b>01001110</b>. Для компьютера это буква N.</li></ol>", "level": 2, "kind": "bin", "digest": "7bd7f04dd5e20eac3ded79b24feddb89ef3c615ae3f26ce6f4f875b62dfd1d2b"}, {"id": "t6", "type": "code", "points": 20, "q": "Собери лампу в коде. <span class=\"c0-more\">Машинка берёт два бита и возвращает лампу. Первый случай готов: если выключатели стоят одинаково (<code>==</code>), она возвращает 0. Слово <code>else</code> значит «иначе». Что она должна вернуть тогда?</span>", "hint": "Положения разные — лампа горит. А «горит» — это 1.", "example": "<p>Другая лампа: горит, только когда подняты оба выключателя.</p><ol><li>Спрашиваем: <code>if a == 1 and b == 1:</code></li><li>Если да, возвращаем 1.</li><li><code>else:</code> возвращаем 0.</li><li>Только пара 1 и 1 даёт <b>1</b>, остальные — 0.</li></ol>", "level": 3, "starter": {"py": "def lamp(a, b):\n    if a == b:\n        return 0        # одинаково: темно\n    else:\n        return 0        # исправь строку: положения разные\n", "js": "function lamp(a, b) {\n  if (a === b) {\n    return 0;        // одинаково: темно\n  } else {\n    return 0;        // исправь строку: положения разные\n  }\n}\n"}, "check": {"fn": "lamp", "cases": [[[0, 0], 0], [[0, 1], 1], [[1, 0], 1], [[1, 1], 0]]}}, {"id": "t7", "type": "code", "points": 20, "q": "Зашифруй целый список чисел. <span class=\"c0-more\">XOR уже встроен в компьютер. В Python и JavaScript это знак <code>^</code>, и он щёлкает сразу всеми битами числа. Машинка берёт числа по одному и кладёт их в результат. Сейчас они попадают туда незапертыми.</span>", "hint": "Между <code>n</code> и <code>key</code> ставится знак <code>^</code>.", "explain": "Посмотри на вторую проверку: та же машинка с тем же ключом вернула числа обратно.", "example": "<p>Машинка, которая прибавляет десять к каждому числу списка.</p><ol><li>Начинаем с пустого списка: <code>result = []</code>.</li><li>Для каждого числа кладём туда новое: <code>result.append(n + 10)</code> (в JavaScript — <code>result.push(n + 10)</code>).</li><li>Из 1, 2 получается <b>11, 12</b>.</li></ol>", "level": 3, "starter": {"py": "def crypt(numbers, key):\n    result = []\n    for n in numbers:\n        result.append(n)        # исправь строку: n XOR key\n    return result\n", "js": "function crypt(numbers, key) {\n  const result = [];\n  for (const n of numbers) {\n    result.push(n);        // исправь строку: n XOR key\n  }\n  return result;\n}\n"}, "check": {"fn": "crypt", "cases": [[[[77, 65, 84], 54], [123, 119, 98]], [[[123, 119, 98], 54], [77, 65, 84]], [[[5], 0], [5]]]}}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Инструменты безопасности, где всё доказуемо.</p>
+      </div>
+            <div>
+        <div class="colhead">Исправить ошибку</div>
+        <a href="/guides/repair-corrupted-zip/">Повреждённый ZIP-файл</a>
+        <a href="/guides/zip-file-wont-open/">ZIP не открывается</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/tools/zip-checker/">Проверить ZIP в браузере</a>
+        <a href="/guides/">Все руководства</a>
+      </div>
+      <div>
+        <div class="colhead">Продукты</div>
+        <a href="/studio/engine/">Полный движок — бесплатно в браузере</a>
+        <a href="/engine/">Как работает движок</a>
+        <a href="/recovery.html">Проверяемое восстановление ZIP</a>
+        <a href="/mobile.html">VERAQIS Archiver для Android</a>
+        <a href="/studio/">VERAQIS Studio (в браузере)</a>
+        <a href="/download.html">Загрузки и статус релизов</a>
+        <a href="/pricing.html">Цены</a>
+      </div>
+      <div>
+        <div class="colhead">Доказательства</div>
+        <a href="/reference/evidence-model/">Модель доказательств</a>
+        <a href="/testing.html">Журнал тестов</a>
+        <a href="/research/">Исследования</a>
+        <a href="/formats/zip/">Справочник по формату ZIP</a>
+        <a href="/formats/">Все справочники форматов</a>
+        <a href="/play/">Игры о безопасности архивов</a>
+        <a href="/reference/">Справочник и глоссарий</a>
+        <a href="/reports.html">Отчёты и проверка</a>
+      </div>
+      <div>
+        <div class="colhead">Компания</div>
+        <a href="/about.html">О VERAQIS</a>
+        <a href="/contact.html">Контакты и поддержка</a>
+        <a href="/security.html">Безопасность</a>
+        <a href="/changelog.html">Журнал изменений</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · <span class="mono">v0.2.1 beta</span></p>
+  </div>
+</footer>
+</body>
+</html>

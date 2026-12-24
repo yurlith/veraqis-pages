@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Арифметика на циферблате: 10 + 5 = 3 | VERAQIS Academy</title>
+<meta name="description" content="На часах 10 + 5 = 3, и никто не спорит. На таком же циферблате, только с большим числом часов, считает современная криптография." />
+<link rel="canonical" href="https://veraqis.tech/academy/ru/crypto-zero/clock-arithmetic/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/crypto-zero/clock-arithmetic/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/crypto-zero/clock-arithmetic/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/crypto-zero/clock-arithmetic/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Арифметика на циферблате: 10 + 5 = 3" />
+<meta property="og:description" content="На часах 10 + 5 = 3, и никто не спорит. На таком же циферблате, только с большим числом часов, считает современная криптография." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/ru/crypto-zero/clock-arithmetic/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Академия", "item": "https://veraqis.tech/academy/ru/"}, {"@type": "ListItem", "position": 3, "name": "Криптография с нуля", "item": "https://veraqis.tech/academy/ru/crypto-zero/"}, {"@type": "ListItem", "position": 4, "name": "Арифметика на циферблате: 10 + 5 = 3", "item": "https://veraqis.tech/academy/ru/crypto-zero/clock-arithmetic/"}]}, {"@type": "LearningResource", "name": "Арифметика на циферблате: 10 + 5 = 3", "description": "На часах 10 + 5 = 3, и никто не спорит. На таком же циферблате, только с большим числом часов, считает современная криптография.", "inLanguage": "ru", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Криптография с нуля", "url": "https://veraqis.tech/academy/ru/crypto-zero/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Перейти к содержимому</a>
+<header class="vh"><nav aria-label="Главное меню">
+<a class="vlogo" href="/ru/" aria-label="VERAQIS, главная"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/ru/" class="in-group"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Курсы</span></a><a href="/academy/ru/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D-лаборатория</span></a><a href="/play/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Игры</span></a><a href="/tools/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Сервисы</span></a></div>
+<div class="vactions"><a href="/academy/crypto-zero/clock-arithmetic/" lang="en" aria-label="English version">EN</a>
+<a href="/ru/#catalog" aria-label="Поиск в каталоге"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Меню" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Меню</span></button><a class="vfallback" href="/ru/#catalog">Все</a></div></nav>
+<div popover id="vmore"><div><strong>Все разделы</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Закрыть">×</button></div><div class="vmenu"><a href="/ru/">Главная</a><a href="/ru/#catalog">Найти тему</a><a href="/academy/ru/profile/">Мой прогресс</a><a href="/academy/ru/qc-lab/q100/">Симулятор Q100</a><a href="/play/neon-rift/ru/">Neon Rift</a><a href="/studio/engine/">Восстановление файлов</a><a href="/contracts/">Договоры</a><a href="/mobile.html">Android</a><a href="/download.html">Скачать</a><a href="/guides/">Инструкции</a><a href="/research/">Исследования</a><a href="/docs.html">Документация</a><a href="/sqlite/">SQLite</a><a href="/archives/">Архивы</a><a href="/contact.html">Контакты</a></div></div></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/ru/crypto-zero/">Криптография с нуля</a> · урок 6 / 10</p>
+<h1>Арифметика на циферблате: 10 + 5 = 3</h1>
+<p class="lead">На часах 10 + 5 = 3, и никто не спорит. На таком же циферблате, только с большим числом часов, считает современная криптография.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/crypto/clock-arithmetic.jpg" alt="Трое латунных часов: на одних 7 часов, на других 12, на третьих 23. На средних стрелка-дуга ведёт от 10 к 3." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">От 10 на пять шагов вперёд — это 3. Часов на циферблате может быть сколько угодно, хоть 7, хоть 23.</figcaption></figure>
+<div class="ac-story"><p class="who">Зачем это нужно</p><p>Сейчас 10 часов, а ехать на автобусе пять часов. Когда ты выйдешь, на часах будет 3, а не 15. Такой арифметикой ты пользуешься уже много лет.</p><p><a href="#ac-widget">Хочешь сначала руками? Подвинь стрелку ↓</a></p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>Циферблат. Стрелка идёт по кругу и никогда с него не сходит. После 12 снова 1.</p></div>
+<div class="ac-tiny"><p>Встань на 10 и сделай пять шагов: 11, 12, 1, 2, 3.</p><p class="ac-formula">10 + 5 = 3</p><p>Ошибки нет: 15 — это один полный круг из 12 и ещё 3.</p></div>
+<h2>Что осталось</h2><p>Выбрось полные круги и оставь то, что не поместилось. Это называется <strong>остаток</strong>. Математики пишут его со словом <strong>mod</strong>, которое значит «на циферблате, где столько-то часов»:</p>
+<p class="ac-formula">15 mod 12 = 3</p><p>Наверху такого циферблата вместо 12 пишут 0: после полного круга не остаётся ничего.</p>
+<h2>Циферблаты с другим числом часов</h2><p>Часов на циферблате может быть сколько угодно. Если их 7, числа идут от 0 до 6, и 5 + 4 = 9 → 2. Такой циферблат ты хорошо знаешь: это дни недели. Через десять дней после понедельника — четверг, потому что 10 mod 7 = 3.</p>
+<h2>Прыжки по кругу</h2><p>Возьмём циферблат на 7 часов. Встанем на 3 и будем снова и снова умножать на 3. Полные круги каждый раз выбрасываем:</p>
+<p class="ac-formula">3 → 2 → 6 → 4 → 5 → 1</p>
+<p>3 × 3 = 9 → 2. Потом 2 × 3 = 6. Потом 6 × 3 = 18 → 4. Значит, 3⁴ — четыре перемноженные тройки — здесь даёт 4.</p>
+<p>На циферблате с 23 часами степени пятёрки такие: 5, 2, 10, 4, 20, 8. Кажется, что стрелка прыгает как попало. Прыгать вперёд легко. А посмотреть на 8 и сказать, сколько было прыжков, трудно. На этом построен следующий урок.</p>
+<h2>Где это встречается сегодня</h2><p>Последнюю цифру номера банковской карты вычисляют на циферблате с 10 часами. Ошибёшься в любой одной цифре — и сайт магазина заметит это ещё до обращения в банк.</p>
+<div class="ac-remember"><p>Полные круги выбрось, остаток оставь.</p></div>
+<p class="ac-can">Считать на циферблате с любым числом часов. Дальше — как двое договариваются на таком циферблате о секрете, хотя их слышат все.</p></div>
+<h2>Попробуй сам</h2>
+<div id="ac-widget"><noscript>Для этой части нужен JavaScript.</noscript></div>
+<h2>Задания</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Урок пройден: <strong>часы заведены ✓</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/ru/crypto-zero/one-time-page/">← Страница на один раз: шифр, который не взломать</a><a class="btn primary" href="/academy/ru/crypto-zero/mixing-paint/">Смешай краску: секрет, о котором договорились при всех →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "crypto-zero", "slug": "clock-arithmetic", "badge": "Математик циферблата", "bonus": 50, "widget": {"name": "c0-clock", "opts": {}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "input", "points": 5, "q": "Сейчас 11 часов. Что покажут часы через 2 часа?", "level": 1, "kind": "num", "digest": "4db5deff3c7938d500eb131ea4e3e8ee09e5a6b60881d343c94faa5e1ae967c7"}, {"id": "t2", "type": "input", "points": 5, "q": "14 mod 12 = ? Другими словами: убери из 14 один полный круг, то есть 12. Сколько останется?", "level": 1, "kind": "num", "digest": "1e8fd1abbc443588139e2c9f3b9e7fad78ae55be34a87d322264c11e41da3534"}, {"id": "t3", "type": "choice", "points": 10, "q": "Сегодня вторник. Какой день будет через 23 дня?", "hint": "Выбрось полные недели: 7, 14, 21. Сколько дней осталось?", "example": "<p>Сегодня пятница. Какой день будет через 16 дней?</p><ol><li>Две полные недели — это 14 дней. Выбрасываем.</li><li>Остаётся 16 − 14 = 2 дня.</li><li>Пятница, потом суббота, потом <b>воскресенье</b>.</li></ol>", "level": 2, "options": ["Вторник", "Среда", "Четверг", "Пятница"], "digest": "d370713f3d067343e9638792c773eecbbc982f2452b3675332edbd3448379271"}, {"id": "t4", "type": "input", "points": 10, "q": "На циферблате с 7 часами: 5 × 4 = ?", "hint": "5 × 4 = 20. Сколько полных семёрок помещается в 20 и сколько остаётся?", "example": "<p>На том же циферблате: 6 × 4.</p><ol><li>6 × 4 = 24.</li><li>Три полных круга — это 7 × 3 = 21.</li><li>24 − 21 = <b>3</b>.</li></ol>", "level": 2, "kind": "num", "digest": "8364d4ccbc2c409b7832a36e59fff42c49404bc63eebfe571a16c112eedf68b7"}, {"id": "t5", "type": "input", "points": 15, "q": "На циферблате с 23 часами шесть перемноженных пятёрок дают 8. Продолжай: сколько дадут восемь пятёрок?", "hint": "Нужно ещё два прыжка. Сначала 8 × 5 = 40, полный круг из 23 выбрасываем. Потом ещё раз × 5.", "example": "<p>На циферблате с 7 часами две тройки дают 2. Сколько дадут четыре?</p><ol><li>Третья тройка: 2 × 3 = 6. Полного круга ещё нет.</li><li>Четвёртая тройка: 6 × 3 = 18.</li><li>18 − 14 = <b>4</b>.</li></ol>", "level": 2, "kind": "num", "digest": "ea520532269ca6512c56435fa8cb5e07288ecf6135f36437795e0b2b48e91562"}, {"id": "t6", "type": "code", "points": 20, "q": "Подвинь стрелку в коде. <span class=\"c0-more\">Машинка берёт час, число шагов и число часов на циферблате. Сейчас она просто складывает, и из 10 и 5 выходит 15. Выбрось полные круги: именно это делает знак <code>%</code>. <code>15 % 12</code> — это 3. Сумму сначала возьми в скобки.</span>", "hint": "Вид такой: <code>(… + …) % …</code>. Последнее число — сколько часов на циферблате.", "example": "<p>Конфеты делят поровну. Сколько останется?</p><ol><li>17 конфет на 5 детей: каждому по 3.</li><li>Раздали 3 × 5 = 15.</li><li>Осталось: <code>17 % 5</code> = <b>2</b>.</li><li>В виде машинки: <code>return sweets % children</code>.</li></ol>", "level": 3, "starter": {"py": "def clock_add(hour, steps, hours):\n    return hour + steps        # допиши: без полных кругов\n", "js": "function clock_add(hour, steps, hours) {\n  return hour + steps;        // допиши: без полных кругов\n}\n"}, "check": {"fn": "clock_add", "cases": [[[10, 5, 12], 3], [[5, 4, 7], 2], [[0, 24, 12], 0], [[20, 8, 23], 5]]}}, {"id": "t7", "type": "code", "points": 20, "q": "Пусть стрелка прыгает. <span class=\"c0-more\">Машинка умножает <code>base</code> само на себя столько раз, сколько сказано в <code>times</code>. Числа становятся огромными, потому что полные круги остаются внутри. Выбрасывай их на каждом прыжке.</span>", "hint": "После <code>* base</code> допиши <code>% hours</code>.", "explain": "Запомни эту маленькую машинку. На ней работают два следующих урока.", "example": "<p>Удваиваем число снова и снова, но оставляем только последнюю цифру (это циферблат на 10 часов).</p><ol><li>Начинаем с 1.</li><li>На каждом шаге: <code>result = result * 2 % 10</code>.</li><li>1 → 2 → 4 → 8 → 16, и остаётся только <b>6</b>.</li></ol>", "level": 3, "starter": {"py": "def clock_power(base, times, hours):\n    result = 1\n    for jump in range(times):\n        result = result * base        # допиши: выброси полные круги\n    return result\n", "js": "function clock_power(base, times, hours) {\n  let result = 1;\n  for (let jump = 0; jump < times; jump++) {\n    result = result * base;        // допиши: выброси полные круги\n  }\n  return result;\n}\n"}, "check": {"fn": "clock_power", "cases": [[[3, 4, 7], 4], [[5, 6, 23], 8], [[5, 15, 23], 19], [[2, 10, 1000], 24]]}}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Инструменты безопасности, где всё доказуемо.</p>
+      </div>
+            <div>
+        <div class="colhead">Исправить ошибку</div>
+        <a href="/guides/repair-corrupted-zip/">Повреждённый ZIP-файл</a>
+        <a href="/guides/zip-file-wont-open/">ZIP не открывается</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/tools/zip-checker/">Проверить ZIP в браузере</a>
+        <a href="/guides/">Все руководства</a>
+      </div>
+      <div>
+        <div class="colhead">Продукты</div>
+        <a href="/studio/engine/">Полный движок — бесплатно в браузере</a>
+        <a href="/engine/">Как работает движок</a>
+        <a href="/recovery.html">Проверяемое восстановление ZIP</a>
+        <a href="/mobile.html">VERAQIS Archiver для Android</a>
+        <a href="/studio/">VERAQIS Studio (в браузере)</a>
+        <a href="/download.html">Загрузки и статус релизов</a>
+        <a href="/pricing.html">Цены</a>
+      </div>
+      <div>
+        <div class="colhead">Доказательства</div>
+        <a href="/reference/evidence-model/">Модель доказательств</a>
+        <a href="/testing.html">Журнал тестов</a>
+        <a href="/research/">Исследования</a>
+        <a href="/formats/zip/">Справочник по формату ZIP</a>
+        <a href="/formats/">Все справочники форматов</a>
+        <a href="/play/">Игры о безопасности архивов</a>
+        <a href="/reference/">Справочник и глоссарий</a>
+        <a href="/reports.html">Отчёты и проверка</a>
+      </div>
+      <div>
+        <div class="colhead">Компания</div>
+        <a href="/about.html">О VERAQIS</a>
+        <a href="/contact.html">Контакты и поддержка</a>
+        <a href="/security.html">Безопасность</a>
+        <a href="/changelog.html">Журнал изменений</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · <span class="mono">v0.2.1 beta</span></p>
+  </div>
+</footer>
+</body>
+</html>

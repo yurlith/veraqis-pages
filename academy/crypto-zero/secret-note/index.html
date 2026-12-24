@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>A secret note: message, cipher, key | VERAQIS Academy</title>
+<meta name="description" content="A note, a box with a lock and a key: the whole of cryptography in miniature. Move one letter one step, and you have made your first cipher." />
+<link rel="canonical" href="https://veraqis.tech/academy/crypto-zero/secret-note/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/crypto-zero/secret-note/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/crypto-zero/secret-note/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/crypto-zero/secret-note/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="A secret note: message, cipher, key" />
+<meta property="og:description" content="A note, a box with a lock and a key: the whole of cryptography in miniature. Move one letter one step, and you have made your first cipher." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/crypto-zero/secret-note/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Academy", "item": "https://veraqis.tech/academy/"}, {"@type": "ListItem", "position": 3, "name": "Cryptography from zero", "item": "https://veraqis.tech/academy/crypto-zero/"}, {"@type": "ListItem", "position": 4, "name": "A secret note: message, cipher, key", "item": "https://veraqis.tech/academy/crypto-zero/secret-note/"}]}, {"@type": "LearningResource", "name": "A secret note: message, cipher, key", "description": "A note, a box with a lock and a key: the whole of cryptography in miniature. Move one letter one step, and you have made your first cipher.", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Cryptography from zero", "url": "https://veraqis.tech/academy/crypto-zero/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header class="vh"><nav aria-label="Main">
+<a class="vlogo" href="/" aria-label="VERAQIS home"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/" class="in-group"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Courses</span></a><a href="/academy/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D Lab</span></a><a href="/play/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Games</span></a><a href="/tools/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Tools</span></a></div>
+<div class="vactions"><a href="/academy/ru/crypto-zero/secret-note/" lang="ru" aria-label="Русская версия">RU</a>
+<a href="/#catalog" aria-label="Search catalog"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Menu" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button><a class="vfallback" href="/#catalog">All</a></div></nav>
+<div popover id="vmore"><div><strong>All sections</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Close">×</button></div><div class="vmenu"><a href="/">Home</a><a href="/#catalog">Find a topic</a><a href="/academy/profile/">My progress</a><a href="/academy/qc-lab/q100/">Q100 simulator</a><a href="/play/neon-rift/">Neon Rift</a><a href="/studio/engine/">File recovery</a><a href="/contracts/">Contracts</a><a href="/mobile.html">Android</a><a href="/download.html">Downloads</a><a href="/guides/">Guides</a><a href="/research/">Research</a><a href="/docs.html">Documentation</a><a href="/sqlite/">SQLite</a><a href="/archives/">Archives</a><a href="/contact.html">Contact</a></div></div></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/crypto-zero/">Cryptography from zero</a> · lesson 1 / 10</p>
+<h1>A secret note: message, cipher, key</h1>
+<p class="lead">A note, a box with a lock and a key: the whole of cryptography in miniature. Move one letter one step, and you have made your first cipher.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/crypto/secret-note.jpg" alt="A small wooden box with brass corners stands open, and a folded note sticks out of it. An open brass padlock and a key lie next to the box." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">The note is the message. The box with its lock is the cipher. The key is what you do not give to strangers.</figcaption></figure>
+<div class="ac-story"><p class="who">Why you need this</p><p>Your note travels to a friend through five pairs of hands, and any of them can unfold it. How do you write it so that only your friend understands?</p><p><a href="#ac-widget">Hands first? Turn the brass wheel ↓</a></p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>A note in a box with a lock. The <strong>note</strong> is your message. The <strong>box with the lock</strong> is the cipher, the way of hiding it. The <strong>key</strong> is a small secret that only you and your friend have. Anyone may carry the box: without the key it is just a box.</p></div>
+<div class="ac-tiny"><p>In place of every letter write the next one in the alphabet: C → D, A → B, T → U.</p><p class="ac-formula">CAT → DBU</p><p>Your friend takes one step back and reads: DBU → CAT.</p></div>
+<h2>Three words to begin with</h2><p>The <strong>message</strong> is what you want to say: CAT. The <strong>cipher</strong> is the rule that makes it unreadable: “move every letter forward”. The <strong>key</strong> is the secret number in that rule: how many steps to move. Here the key is 1.</p>
+<p>To <strong>encrypt</strong> means to lock the box. To <strong>decrypt</strong> means to open it with the key.</p>
+<h2>After Z comes A</h2><p>What is the next letter after Z? Write the alphabet around a wheel, and the question answers itself: after Z you are at A again. With key 1 the word ZOO turns into APP.</p>
+<h2>Everyone may know the box, but not the key</h2><p>Should the rule be a secret too? That never lasts. People talk, and gadgets get taken apart. So we assume that everybody knows the rule, and we hide only the key. If the key gets out, you change the key and keep the box. Auguste Kerckhoffs wrote this down in 1883, and it is still the first rule of the craft.</p>
+<h2>Where you meet this today</h2><p>Many messengers lock the box on your phone, and only your friend’s phone has the key. This is called <strong>end-to-end encryption</strong>: locked from one end of the road to the other. The company’s computers carry the box but cannot look inside.</p>
+<div class="ac-remember"><p>Everyone may know the box. Only two know the key.</p></div>
+<p class="ac-can">Lock a short note with a key and open one from a friend. Next: how long such a lock holds if someone simply tries every key.</p></div>
+<h2>Try it</h2>
+<div id="ac-widget"><noscript>This part needs JavaScript.</noscript></div>
+<h2>Tasks</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Lesson complete: <strong>note locked ✓</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/crypto-zero/">← Cryptography from zero</a><a class="btn primary" href="/academy/crypto-zero/count-the-keys/">Count the keys: why a few are no protection →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "crypto-zero", "slug": "secret-note", "badge": "Note locker", "bonus": 50, "widget": {"name": "c0-wheel", "opts": {}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "One step forward in the alphabet. What does B turn into?", "level": 1, "options": ["A", "C", "D"], "digest": "4db5deff3c7938d500eb131ea4e3e8ee09e5a6b60881d343c94faa5e1ae967c7"}, {"id": "t2", "type": "choice", "points": 5, "q": "“Move every letter three steps forward.” What is the key here?", "explain": "Change 3 to 5, and the same box has another key.", "level": 1, "options": ["The rule “move the letters”", "The alphabet", "The number of steps, 3", "The letters that come out"], "digest": "1e8fd1abbc443588139e2c9f3b9e7fad78ae55be34a87d322264c11e41da3534"}, {"id": "t3", "type": "input", "points": 10, "q": "Encrypt DOG with the key 1.", "hint": "One step forward for each letter. After D comes E.", "example": "<p>Let us encrypt SUN with the key 1.</p><ol><li>S → T.</li><li>U → V.</li><li>N → O.</li><li>Together: <b>TVO</b>.</li></ol>", "level": 2, "kind": "text", "digest": "87b5384d322df4559958fefe22d32acd6f421c516bf15b60e04bfa608b2f07dd"}, {"id": "t4", "type": "input", "points": 10, "q": "A note says VKLS. The key is 3. What is the message?", "hint": "Decrypting means stepping back. Three steps back from V: U, T, S.", "example": "<p>The note says JMWL, the key is 4.</p><ol><li>Four steps back from J: I, H, G, <b>F</b>.</li><li>M → <b>I</b>, W → <b>S</b>, L → <b>H</b>, each four steps back.</li><li>The message is <b>FISH</b>.</li></ol>", "level": 2, "kind": "text", "digest": "d8bcefc76f876c446b58ff321a0f53ddef5fc21a322de3a2e9f2b4c5d853f0df"}, {"id": "t5", "type": "input", "points": 15, "q": "Encrypt LAZY with the key 2. Mind the end of the alphabet.", "hint": "The wheel goes on after Z: Z → A → B.", "example": "<p>Let us encrypt JAZZ with the key 3.</p><ol><li>J → M, A → D.</li><li>Z is the last letter. Three steps from it: A, B, <b>C</b>.</li><li>The second Z gives C as well.</li><li>Together: <b>MDCC</b>.</li></ol>", "level": 2, "kind": "text", "digest": "4e90b17d02907daefa91ed0ecf6d17b6d9e8ac292e9ad277784824ae5706bf56"}, {"id": "t6", "type": "code", "points": 20, "q": "Your first program: move one letter. <span class=\"c0-more\">A <strong>function</strong> is a small machine. You put something in, it does its job, and the word <code>return</code> hands the result back. This one takes a letter and a key. The computer counts places from zero: A stands at place 0, B at 1, C at 2. One line is unfinished: the key is never added. Fix it.</span>", "hint": "The new place is the old place plus the key. Plus is written +.", "explain": "You have written a cipher. Yes, really.", "example": "<p>Another small machine: it adds five to a number.</p><ol><li>It gets a number: <code>def add_five(n):</code> (in JavaScript <code>function add_five(n) {</code>).</li><li>It works out the answer: <code>answer = n + 5</code>.</li><li>It gives the answer back: <code>return answer</code>.</li><li>Check: <code>add_five(2)</code> gives <b>7</b>.</li></ol>", "level": 3, "starter": {"py": "ALPHABET = \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\"\n\ndef shift(letter, key):\n    place = ALPHABET.index(letter)      # where the letter stands\n    new_place = place                   # fix this line: add the key\n    return ALPHABET[new_place % 26]     # % 26 leads from Z back to A\n", "js": "const ALPHABET = \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\";\n\nfunction shift(letter, key) {\n  const place = ALPHABET.indexOf(letter);   // where the letter stands\n  const newPlace = place;                   // fix this line: add the key\n  return ALPHABET[newPlace % 26];           // % 26 leads from Z back to A\n}\n"}, "check": {"fn": "shift", "cases": [[["A", 1], "B"], [["C", 3], "F"], [["Z", 1], "A"], [["M", 0], "M"]]}}, {"id": "t7", "type": "code", "points": 20, "q": "Now a whole word. <span class=\"c0-more\">A <strong>loop</strong> repeats the same action for every letter of the word. The result starts empty and grows by one letter on each turn. Now it grows by the old letter. Make it grow by the shifted one: the machine <code>shift</code> is ready to use.</span>", "hint": "Call the ready machine: <code>shift(letter, key)</code>.", "example": "<p>A machine that doubles every letter: AB becomes AABB.</p><ol><li>Start with an empty result.</li><li>For each letter of the word do: <code>result = result + letter + letter</code>.</li><li>For AB the result grows like this: AA, then <b>AABB</b>.</li></ol>", "level": 3, "starter": {"py": "ALPHABET = \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\"\n\ndef shift(letter, key):\n    return ALPHABET[(ALPHABET.index(letter) + key) % 26]\n\ndef encrypt(word, key):\n    result = \"\"\n    for letter in word:\n        result = result + letter        # fix this line: add the shifted letter\n    return result\n", "js": "const ALPHABET = \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\";\n\nfunction shift(letter, key) {\n  return ALPHABET[(ALPHABET.indexOf(letter) + key) % 26];\n}\n\nfunction encrypt(word, key) {\n  let result = \"\";\n  for (const letter of word) {\n    result = result + letter;        // fix this line: add the shifted letter\n  }\n  return result;\n}\n"}, "check": {"fn": "encrypt", "cases": [[["CAT", 1], "DBU"], [["ZOO", 1], "APP"], [["HELLO", 3], "KHOOR"]]}}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Proof-first safety tools.</p>
+      </div>
+      <div>
+        <div class="colhead">Fix an error</div>
+        <a href="/guides/repair-corrupted-zip/">Corrupted ZIP file</a>
+        <a href="/guides/zip-file-wont-open/">A ZIP that will not open</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/guides/compressed-zipped-folder-is-invalid/">“Compressed (zipped) Folder is invalid”</a>
+        <a href="/guides/7-zip-errors/">7-Zip error messages</a>
+        <a href="/guides/tar-gz-errors/">tar / gzip: unexpected end of file</a>
+        <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
+        <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Repair a file</div>
+        <a href="/engine/structural-repair/">ZIP, TAR, GZIP, ISO repair</a>
+        <a href="/engine/repair-pdf/">Repair a PDF</a>
+        <a href="/engine/recover-office-documents/">Recover DOCX, XLSX, PPTX</a>
+        <a href="/engine/recover-sqlite-database/">Recover a SQLite database</a>
+        <a href="/engine/7z-recovery/">Recover a 7z archive</a>
+        <a href="/engine/open-rar-online/">Open a RAR file online</a>
+        <a href="/engine/check-file-integrity/">Check if a file is corrupted</a>
+        <a href="/tools/">All browser tools</a>
+      </div>
+      <div>
+        <div class="colhead">Products</div>
+        <a href="/studio/engine/">Full engine — free in your browser</a>
+        <a href="/engine/">How the engine works</a>
+        <a href="/recovery.html">Verified ZIP recovery</a>
+        <a href="/mobile.html">VERAQIS Archiver for Android</a>
+        <a href="/studio/">VERAQIS Studio (in-browser)</a>
+        <a href="/download.html">Downloads &amp; release status</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <div class="colhead">Evidence</div>
+        <a href="/reference/evidence-model/">Evidence model</a>
+        <a href="/testing.html">Test record</a>
+        <a href="/research/">Research</a>
+        <a href="/formats/zip/">ZIP format reference</a>
+        <a href="/formats/">All format references</a>
+        <a href="/play/">Archive safety games</a>
+        <a href="/reference/">Reference &amp; glossary</a>
+        <a href="/reports.html">Reports &amp; verification</a>
+      </div>
+      <div>
+        <div class="colhead">Company</div>
+        <a href="/about.html">About VERAQIS</a>
+        <a href="/contact.html">Contact / Support</a>
+        <a href="/security.html">Security</a>
+        <a href="/changelog.html">Changelog</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · offline-first, no telemetry · <span class="mono">v0.2.1 beta</span> ·
+      this site is statically hosted and does not upload files or send telemetry.
+      <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>

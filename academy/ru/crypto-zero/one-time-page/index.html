@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Страница на один раз: шифр, который не взломать | VERAQIS Academy</title>
+<meta name="description" content="Есть шифр, который не взломает никакой компьютер, даже самый быстрый. Ему нужна страница случайных битов: её используют один раз и сжигают." />
+<link rel="canonical" href="https://veraqis.tech/academy/ru/crypto-zero/one-time-page/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/crypto-zero/one-time-page/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/crypto-zero/one-time-page/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/crypto-zero/one-time-page/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Страница на один раз: шифр, который не взломать" />
+<meta property="og:description" content="Есть шифр, который не взломает никакой компьютер, даже самый быстрый. Ему нужна страница случайных битов: её используют один раз и сжигают." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/ru/crypto-zero/one-time-page/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Академия", "item": "https://veraqis.tech/academy/ru/"}, {"@type": "ListItem", "position": 3, "name": "Криптография с нуля", "item": "https://veraqis.tech/academy/ru/crypto-zero/"}, {"@type": "ListItem", "position": 4, "name": "Страница на один раз: шифр, который не взломать", "item": "https://veraqis.tech/academy/ru/crypto-zero/one-time-page/"}]}, {"@type": "LearningResource", "name": "Страница на один раз: шифр, который не взломать", "description": "Есть шифр, который не взломает никакой компьютер, даже самый быстрый. Ему нужна страница случайных битов: её используют один раз и сжигают.", "inLanguage": "ru", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Криптография с нуля", "url": "https://veraqis.tech/academy/ru/crypto-zero/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Перейти к содержимому</a>
+<header class="vh"><nav aria-label="Главное меню">
+<a class="vlogo" href="/ru/" aria-label="VERAQIS, главная"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/ru/" class="in-group"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Курсы</span></a><a href="/academy/ru/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D-лаборатория</span></a><a href="/play/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Игры</span></a><a href="/tools/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Сервисы</span></a></div>
+<div class="vactions"><a href="/academy/crypto-zero/one-time-page/" lang="en" aria-label="English version">EN</a>
+<a href="/ru/#catalog" aria-label="Поиск в каталоге"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Меню" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Меню</span></button><a class="vfallback" href="/ru/#catalog">Все</a></div></nav>
+<div popover id="vmore"><div><strong>Все разделы</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Закрыть">×</button></div><div class="vmenu"><a href="/ru/">Главная</a><a href="/ru/#catalog">Найти тему</a><a href="/academy/ru/profile/">Мой прогресс</a><a href="/academy/ru/qc-lab/q100/">Симулятор Q100</a><a href="/play/neon-rift/ru/">Neon Rift</a><a href="/studio/engine/">Восстановление файлов</a><a href="/contracts/">Договоры</a><a href="/mobile.html">Android</a><a href="/download.html">Скачать</a><a href="/guides/">Инструкции</a><a href="/research/">Исследования</a><a href="/docs.html">Документация</a><a href="/sqlite/">SQLite</a><a href="/archives/">Архивы</a><a href="/contact.html">Контакты</a></div></div></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/ru/crypto-zero/">Криптография с нуля</a> · урок 5 / 10</p>
+<h1>Страница на один раз: шифр, который не взломать</h1>
+<p class="lead">Есть шифр, который не взломает никакой компьютер, даже самый быстрый. Ему нужна страница случайных битов: её используют один раз и сжигают.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/crypto/one-time-page.jpg" alt="Блокнот, страница которого исписана нулями и единицами. Рядом в чугунной чаше горит такая же страница." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">Эта страница своё отработала. Больше её никто не использует.</figcaption></figure>
+<div class="ac-story"><p class="who">Зачем это нужно</p><p>Вы с другом разъезжаетесь на лето. У каждого в рюкзаке одинаковый блокнот со страницами случайных нулей и единиц. Одно письмо — одна страница, и в огонь.</p><p><a href="#ac-widget">Хочешь сначала руками? Положи страницу на рисунок ↓</a></p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>Блокнот, страницы которого сжигают. Таких блокнотов всего два: у тебя и у друга. Одна страница прячет одно письмо, и больше её никто никогда не использует.</p></div>
+<div class="ac-tiny"><p>Сообщение — 1011, страница — 0110. На каждый столбик два выключателя, как в уроке 4:</p><p class="ac-formula">1011 ⊕ 0110 = 1101</p><p>Друг накладывает ту же страницу: 1101 ⊕ 0110 = 1011. И обе страницы — в огонь.</p></div>
+<h2>Почему его не взломать</h2><p>Посторонний видит 1101. Пусть попробует все 16 возможных страниц. Одна даст 1011, другая — 0000, третья — 0111. Каждое возможное сообщение выпадет ровно один раз, и ничто не подскажет, какое настоящее. Быстрый компьютер не поможет: искать нечего.</p>
+<p>Это доказал Клод Шеннон в 1940-х годах. Такой шифр называется <strong>одноразовый блокнот</strong>. Своё обещание он держит при трёх условиях: страница по-настоящему случайная, она не короче сообщения, и больше никто её не видел.</p>
+<h2>Почему нельзя дважды</h2><p>Допустим, под одной страницей 0110 спрятали два сообщения: 1011 и 1000. В путь отправились 1101 и 1110. Посторонний накладывает их друг на друга:</p>
+<p class="ac-formula">1101 ⊕ 1110 = 0011 = 1011 ⊕ 1000</p>
+<p>Страницей щёлкнули дважды — и она исчезла! Остались два твоих сообщения, наложенные друг на друга. Видно, где они различаются, а кто угадает одно, тот прочитает и второе.</p>
+<h2>Почему им не пользуются каждый день</h2><p>Страница должна быть такой же длины, как сообщение, и передать её надо заранее и тайно. Для фильма на 2 гигабайта нужна страница на 2 гигабайта. В 1963 году так заработала прямая линия между Вашингтоном и Москвой: ленты со случайными ключами курьеры возили в посольства.</p>
+<h2>Где это встречается сегодня</h2><p>Мессенджеры вроде Signal берут для каждого сообщения новый ключ, а старый удаляют. Это не одноразовый блокнот: ключи вычисляют, а не возят с собой. Но привычка та же: использовали — уничтожили.</p>
+<div class="ac-remember"><p>Одна страница — одно письмо — и в огонь.</p></div>
+<p class="ac-can">Сделать блокнот на двоих, который не откроет и суперкомпьютер. Дальше — как обойтись без блокнотов в рюкзаке. Поможет обычный циферблат.</p></div>
+<h2>Попробуй сам</h2>
+<div id="ac-widget"><noscript>Для этой части нужен JavaScript.</noscript></div>
+<h2>Задания</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Урок пройден: <strong>страница сожжена ✓</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/ru/crypto-zero/two-switches/">← Два выключателя, одна лампа: шифр, которым можно щёлкать</a><a class="btn primary" href="/academy/ru/crypto-zero/clock-arithmetic/">Арифметика на циферблате: 10 + 5 = 3 →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "crypto-zero", "slug": "one-time-page", "badge": "Хранитель огня", "bonus": 50, "widget": {"name": "c0-pad", "opts": {}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "Одно письмо отправлено. Что сделать с его страницей?", "level": 1, "options": ["Оставить для следующего письма", "Сжечь", "В следующий раз взять те же биты в обратном порядке"], "digest": "4db5deff3c7938d500eb131ea4e3e8ee09e5a6b60881d343c94faa5e1ae967c7"}, {"id": "t2", "type": "input", "points": 5, "q": "В блокноте 50 страниц. Сколько писем можно безопасно отправить?", "level": 1, "kind": "num", "digest": "a988c6ae36b8d6f9705cc81a7040f732ac179e70c8357fa08c2b4aec9e68689b"}, {"id": "t3", "type": "input", "points": 10, "q": "Спрячь сообщение 1100 под страницей 1010.", "hint": "По столбикам: одинаково — 0, по-разному — 1.", "example": "<p>Сообщение — 0111, страница — 0011.</p><ol><li>0 и 0 → 0.</li><li>1 и 0 → 1.</li><li>1 и 1 → 0, и ещё раз 1 и 1 → 0.</li><li>Отправляем <b>0100</b>.</li></ol>", "level": 2, "kind": "bin", "digest": "40e8010b90ef71e8ffc2948dfbd001c938f2d68c18329ffbeea4ffbc07533ee7"}, {"id": "t4", "type": "input", "points": 10, "q": "Посторонний видит 0110 и хочет прочитать в этом 1111. Какая страница дала бы такой ответ?", "hint": "В странице должны стоять единицы ровно в тех столбиках, которые надо перевернуть.", "explain": "Значит, 1111 так же возможно, как настоящее 1100. Такая страница найдётся для любого сообщения — в этом и весь секрет.", "example": "<p>Какая страница превратит 0110 в 0000?</p><ol><li>Первый столбик: 0 должен остаться 0, в странице 0.</li><li>Второй: 1 должна стать 0, в странице 1.</li><li>Третий — так же, 1. Четвёртый — 0.</li><li>Нужна страница <b>0110</b>.</li></ol>", "level": 2, "kind": "bin", "digest": "445257680e5be06997169735778e84a70f10c55c21a3d9104ff27d7ae61f43a3"}, {"id": "t5", "type": "input", "points": 15, "q": "Кто-то поленился и взял одну страницу дважды. В путь отправились 1101 и 0111. Наложи их друг на друга: 1101 ⊕ 0111 = ?", "hint": "Страница больше не нужна. Просто сравни два числа по столбикам.", "explain": "Единицы показывают, где два сообщения различаются. Страница никого не защитила.", "example": "<p>Два письма с одной страницей: 0101 и 0110.</p><ol><li>0 и 0 → 0, 1 и 1 → 0.</li><li>0 и 1 → 1, 1 и 0 → 1.</li><li>Вышло <b>0011</b>: сообщения различаются в двух последних столбиках.</li></ol>", "level": 2, "kind": "bin", "digest": "463040c574763c7e69a36af5434ad7297805fb0fc16e8ad5e260df5a5c9b276e"}, {"id": "t6", "type": "code", "points": 20, "q": "Положи страницу на сообщение. <span class=\"c0-more\">И то и другое — списки битов. <code>message[i]</code> значит «бит сообщения на месте i», а <code>page[i]</code> — бит страницы в том же столбике. Сейчас сообщение попадает в результат открытым. Накрой его: XOR пишется <code>^</code>.</span>", "hint": "Два выключателя одного столбика: <code>message[i]</code> и <code>page[i]</code>.", "example": "<p>Машинка, которая складывает два списка по столбикам.</p><ol><li>Берём место i = 0 и складываем: <code>a[0] + b[0]</code>.</li><li>То же самое для каждого места: <code>result.append(a[i] + b[i])</code>.</li><li>Из 1, 2 и 10, 20 получается <b>11, 22</b>.</li></ol>", "level": 3, "starter": {"py": "def cover(message, page):\n    result = []\n    for i in range(len(message)):\n        result.append(message[i])        # допиши: XOR со страницей\n    return result\n", "js": "function cover(message, page) {\n  const result = [];\n  for (let i = 0; i < message.length; i++) {\n    result.push(message[i]);        // допиши: XOR со страницей\n  }\n  return result;\n}\n"}, "check": {"fn": "cover", "cases": [[[[1, 0, 1, 1], [0, 1, 1, 0]], [1, 1, 0, 1]], [[[1, 1, 0, 1], [0, 1, 1, 0]], [1, 0, 1, 1]], [[[0, 0], [1, 0]], [1, 0]]]}}, {"id": "t7", "type": "code", "points": 20, "q": "Сторож для блокнота. <span class=\"c0-more\">Машинка получает номер страницы и список сожжённых. Она должна ответить <code>True</code> («да, бери») или <code>False</code> («нет, ни за что»). В JavaScript эти слова пишутся с маленькой буквы: <code>true</code>, <code>false</code>. Сейчас сторож разрешает всё подряд.</span>", "hint": "Сожжённую страницу нельзя использовать снова.", "example": "<p>Машинка у входа на праздник: пускает только гостей из списка.</p><ol><li>Спрашивает: <code>if name in guests:</code></li><li>Если да: <code>return True</code>.</li><li>Иначе: <code>return False</code>.</li><li>Для списка «Аня, Боря» имя Боря даёт <b>True</b>, имя Вова — <b>False</b>.</li></ol>", "level": 3, "starter": {"py": "def may_use(page, burned):\n    if page in burned:\n        return True         # исправь строку: страница сожжена\n    return True\n", "js": "function may_use(page, burned) {\n  if (burned.includes(page)) {\n    return true;         // исправь строку: страница сожжена\n  }\n  return true;\n}\n"}, "check": {"fn": "may_use", "cases": [[[3, [1, 2]], true], [[2, [1, 2]], false], [[1, []], true]]}}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Инструменты безопасности, где всё доказуемо.</p>
+      </div>
+            <div>
+        <div class="colhead">Исправить ошибку</div>
+        <a href="/guides/repair-corrupted-zip/">Повреждённый ZIP-файл</a>
+        <a href="/guides/zip-file-wont-open/">ZIP не открывается</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/tools/zip-checker/">Проверить ZIP в браузере</a>
+        <a href="/guides/">Все руководства</a>
+      </div>
+      <div>
+        <div class="colhead">Продукты</div>
+        <a href="/studio/engine/">Полный движок — бесплатно в браузере</a>
+        <a href="/engine/">Как работает движок</a>
+        <a href="/recovery.html">Проверяемое восстановление ZIP</a>
+        <a href="/mobile.html">VERAQIS Archiver для Android</a>
+        <a href="/studio/">VERAQIS Studio (в браузере)</a>
+        <a href="/download.html">Загрузки и статус релизов</a>
+        <a href="/pricing.html">Цены</a>
+      </div>
+      <div>
+        <div class="colhead">Доказательства</div>
+        <a href="/reference/evidence-model/">Модель доказательств</a>
+        <a href="/testing.html">Журнал тестов</a>
+        <a href="/research/">Исследования</a>
+        <a href="/formats/zip/">Справочник по формату ZIP</a>
+        <a href="/formats/">Все справочники форматов</a>
+        <a href="/play/">Игры о безопасности архивов</a>
+        <a href="/reference/">Справочник и глоссарий</a>
+        <a href="/reports.html">Отчёты и проверка</a>
+      </div>
+      <div>
+        <div class="colhead">Компания</div>
+        <a href="/about.html">О VERAQIS</a>
+        <a href="/contact.html">Контакты и поддержка</a>
+        <a href="/security.html">Безопасность</a>
+        <a href="/changelog.html">Журнал изменений</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · <span class="mono">v0.2.1 beta</span></p>
+  </div>
+</footer>
+</body>
+</html>

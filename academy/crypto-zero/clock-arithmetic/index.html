@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Clock arithmetic: 10 + 5 = 3 | VERAQIS Academy</title>
+<meta name="description" content="On a clock, 10 + 5 = 3, and nobody argues. Modern cryptography does its sums on the same kind of clock, only with more hours." />
+<link rel="canonical" href="https://veraqis.tech/academy/crypto-zero/clock-arithmetic/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/crypto-zero/clock-arithmetic/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/crypto-zero/clock-arithmetic/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/crypto-zero/clock-arithmetic/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Clock arithmetic: 10 + 5 = 3" />
+<meta property="og:description" content="On a clock, 10 + 5 = 3, and nobody argues. Modern cryptography does its sums on the same kind of clock, only with more hours." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/crypto-zero/clock-arithmetic/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Academy", "item": "https://veraqis.tech/academy/"}, {"@type": "ListItem", "position": 3, "name": "Cryptography from zero", "item": "https://veraqis.tech/academy/crypto-zero/"}, {"@type": "ListItem", "position": 4, "name": "Clock arithmetic: 10 + 5 = 3", "item": "https://veraqis.tech/academy/crypto-zero/clock-arithmetic/"}]}, {"@type": "LearningResource", "name": "Clock arithmetic: 10 + 5 = 3", "description": "On a clock, 10 + 5 = 3, and nobody argues. Modern cryptography does its sums on the same kind of clock, only with more hours.", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Cryptography from zero", "url": "https://veraqis.tech/academy/crypto-zero/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header class="vh"><nav aria-label="Main">
+<a class="vlogo" href="/" aria-label="VERAQIS home"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/" class="in-group"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Courses</span></a><a href="/academy/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D Lab</span></a><a href="/play/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Games</span></a><a href="/tools/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Tools</span></a></div>
+<div class="vactions"><a href="/academy/ru/crypto-zero/clock-arithmetic/" lang="ru" aria-label="Русская версия">RU</a>
+<a href="/#catalog" aria-label="Search catalog"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Menu" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button><a class="vfallback" href="/#catalog">All</a></div></nav>
+<div popover id="vmore"><div><strong>All sections</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Close">×</button></div><div class="vmenu"><a href="/">Home</a><a href="/#catalog">Find a topic</a><a href="/academy/profile/">My progress</a><a href="/academy/qc-lab/q100/">Q100 simulator</a><a href="/play/neon-rift/">Neon Rift</a><a href="/studio/engine/">File recovery</a><a href="/contracts/">Contracts</a><a href="/mobile.html">Android</a><a href="/download.html">Downloads</a><a href="/guides/">Guides</a><a href="/research/">Research</a><a href="/docs.html">Documentation</a><a href="/sqlite/">SQLite</a><a href="/archives/">Archives</a><a href="/contact.html">Contact</a></div></div></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/crypto-zero/">Cryptography from zero</a> · lesson 6 / 10</p>
+<h1>Clock arithmetic: 10 + 5 = 3</h1>
+<p class="lead">On a clock, 10 + 5 = 3, and nobody argues. Modern cryptography does its sums on the same kind of clock, only with more hours.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/crypto/clock-arithmetic.jpg" alt="Three brass clocks: one with 7 hours, one with 12 and one with 23. On the middle clock an arrow leads from 10 to 3." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">From 10, five steps forward: 3. A clock can have any number of hours, even 7 or 23.</figcaption></figure>
+<div class="ac-story"><p class="who">Why you need this</p><p>It is 10 o’clock, and the bus ride takes five hours. When you get off, the clock shows 3, not 15. You have been doing this kind of arithmetic for years.</p><p><a href="#ac-widget">Hands first? Move the hand ↓</a></p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>A clock face. The hand goes round and round and never leaves the circle. After 12 comes 1 again.</p></div>
+<div class="ac-tiny"><p>Stand at 10 and take five steps: 11, 12, 1, 2, 3.</p><p class="ac-formula">10 + 5 = 3</p><p>No mistake here: 15 is one full circle of 12 and 3 more.</p></div>
+<h2>What is left over</h2><p>Throw away the full circles and keep what is left. This leftover is called the <strong>remainder</strong>. Mathematicians write it with the word <strong>mod</strong>, which means “on a clock with so many hours”:</p>
+<p class="ac-formula">15 mod 12 = 3</p><p>At the top of such a clock we write 0 instead of 12, because a full circle leaves nothing.</p>
+<h2>Clocks with other hours</h2><p>A clock can have any number of hours. If there are 7, the numbers run from 0 to 6, and 5 + 4 = 9 → 2. You know this clock well: it is the days of the week. Ten days after Monday comes Thursday, because 10 mod 7 = 3.</p>
+<h2>Jumping around the face</h2><p>Take the clock with 7 hours. Stand at 3 and multiply by 3 again and again. Throw away the full circles each time:</p>
+<p class="ac-formula">3 → 2 → 6 → 4 → 5 → 1</p>
+<p>3 × 3 = 9 → 2. Then 2 × 3 = 6. Then 6 × 3 = 18 → 4. So 3⁴, four threes multiplied together, gives 4 here.</p>
+<p>On a clock with 23 hours the powers of 5 go like this: 5, 2, 10, 4, 20, 8. The hand seems to jump at random. Jumping forward is easy. Looking at 8 and saying how many jumps it took is hard. The next lesson is built on this.</p>
+<h2>Where you meet this today</h2><p>The last digit of a bank card number is worked out on a clock with 10 hours. Mistype any one digit, and the shop’s page notices before it even asks the bank.</p>
+<div class="ac-remember"><p>Throw away the full circles, keep what is left.</p></div>
+<p class="ac-can">Do sums on a clock with any number of hours. Next: two people use such a clock to agree on a secret while everybody listens.</p></div>
+<h2>Try it</h2>
+<div id="ac-widget"><noscript>This part needs JavaScript.</noscript></div>
+<h2>Tasks</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Lesson complete: <strong>clock wound ✓</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/crypto-zero/one-time-page/">← A page used once: the cipher nobody can break</a><a class="btn primary" href="/academy/crypto-zero/mixing-paint/">Mixing paint: a secret agreed in front of everyone →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "crypto-zero", "slug": "clock-arithmetic", "badge": "Clock mathematician", "bonus": 50, "widget": {"name": "c0-clock", "opts": {}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "input", "points": 5, "q": "It is 11 o’clock. What will the clock show in 2 hours?", "level": 1, "kind": "num", "digest": "4db5deff3c7938d500eb131ea4e3e8ee09e5a6b60881d343c94faa5e1ae967c7"}, {"id": "t2", "type": "input", "points": 5, "q": "14 mod 12 = ? In other words: take one full circle of 12 away from 14. What is left?", "level": 1, "kind": "num", "digest": "1e8fd1abbc443588139e2c9f3b9e7fad78ae55be34a87d322264c11e41da3534"}, {"id": "t3", "type": "choice", "points": 10, "q": "Today is Tuesday. What day will it be in 23 days?", "hint": "Throw away the full weeks: 7, 14, 21. How many days are left?", "example": "<p>Today is Friday. What day will it be in 16 days?</p><ol><li>Two full weeks are 14 days. Throw them away.</li><li>16 − 14 = 2 days are left.</li><li>Friday, then Saturday, then <b>Sunday</b>.</li></ol>", "level": 2, "options": ["Tuesday", "Wednesday", "Thursday", "Friday"], "digest": "d370713f3d067343e9638792c773eecbbc982f2452b3675332edbd3448379271"}, {"id": "t4", "type": "input", "points": 10, "q": "On a clock with 7 hours: 5 × 4 = ?", "hint": "5 × 4 = 20. How many full sevens fit into 20, and what is left?", "example": "<p>On the same clock: 6 × 4.</p><ol><li>6 × 4 = 24.</li><li>Three full circles are 7 × 3 = 21.</li><li>24 − 21 = <b>3</b>.</li></ol>", "level": 2, "kind": "num", "digest": "8364d4ccbc2c409b7832a36e59fff42c49404bc63eebfe571a16c112eedf68b7"}, {"id": "t5", "type": "input", "points": 15, "q": "On a clock with 23 hours six fives multiplied together give 8. Go on: what do eight fives give?", "hint": "Two more jumps. First 8 × 5 = 40, and throw away the full circle of 23. Then × 5 once more.", "example": "<p>On a clock with 7 hours two threes give 2. What do four threes give?</p><ol><li>Third three: 2 × 3 = 6. No full circle yet.</li><li>Fourth three: 6 × 3 = 18.</li><li>18 − 14 = <b>4</b>.</li></ol>", "level": 2, "kind": "num", "digest": "ea520532269ca6512c56435fa8cb5e07288ecf6135f36437795e0b2b48e91562"}, {"id": "t6", "type": "code", "points": 20, "q": "Move the hand in code. <span class=\"c0-more\">The machine takes the hour, the number of steps and the number of hours on the face. Now it just adds, so 10 and 5 give 15. Throw away the full circles: the sign <code>%</code> does exactly that. <code>15 % 12</code> is 3. Put the sum in brackets first.</span>", "hint": "Shape: <code>(… + …) % …</code>. The last number is how many hours the face has.", "example": "<p>Sweets are shared equally. How many are left over?</p><ol><li>17 sweets for 5 children: everybody gets 3.</li><li>3 × 5 = 15 are given out.</li><li>Left over: <code>17 % 5</code> = <b>2</b>.</li><li>As a machine: <code>return sweets % children</code>.</li></ol>", "level": 3, "starter": {"py": "def clock_add(hour, steps, hours):\n    return hour + steps        # fix this line: no full circles\n", "js": "function clock_add(hour, steps, hours) {\n  return hour + steps;        // fix this line: no full circles\n}\n"}, "check": {"fn": "clock_add", "cases": [[[10, 5, 12], 3], [[5, 4, 7], 2], [[0, 24, 12], 0], [[20, 8, 23], 5]]}}, {"id": "t7", "type": "code", "points": 20, "q": "Let the hand jump. <span class=\"c0-more\">The machine multiplies <code>base</code> by itself, as many times as <code>times</code> says. The numbers grow enormous, because the full circles stay in. Throw them away at every jump.</span>", "hint": "After <code>* base</code> add <code>% hours</code>.", "explain": "Keep this little machine in mind. The next two lessons run on it.", "example": "<p>Double a number again and again, but keep only the last digit (a clock with 10 hours).</p><ol><li>Start with 1.</li><li>At every turn: <code>result = result * 2 % 10</code>.</li><li>1 → 2 → 4 → 8 → 16, and only <b>6</b> stays.</li></ol>", "level": 3, "starter": {"py": "def clock_power(base, times, hours):\n    result = 1\n    for jump in range(times):\n        result = result * base        # fix this line: throw away the circles\n    return result\n", "js": "function clock_power(base, times, hours) {\n  let result = 1;\n  for (let jump = 0; jump < times; jump++) {\n    result = result * base;        // fix this line: throw away the circles\n  }\n  return result;\n}\n"}, "check": {"fn": "clock_power", "cases": [[[3, 4, 7], 4], [[5, 6, 23], 8], [[5, 15, 23], 19], [[2, 10, 1000], 24]]}}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Proof-first safety tools.</p>
+      </div>
+      <div>
+        <div class="colhead">Fix an error</div>
+        <a href="/guides/repair-corrupted-zip/">Corrupted ZIP file</a>
+        <a href="/guides/zip-file-wont-open/">A ZIP that will not open</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/guides/compressed-zipped-folder-is-invalid/">“Compressed (zipped) Folder is invalid”</a>
+        <a href="/guides/7-zip-errors/">7-Zip error messages</a>
+        <a href="/guides/tar-gz-errors/">tar / gzip: unexpected end of file</a>
+        <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
+        <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Repair a file</div>
+        <a href="/engine/structural-repair/">ZIP, TAR, GZIP, ISO repair</a>
+        <a href="/engine/repair-pdf/">Repair a PDF</a>
+        <a href="/engine/recover-office-documents/">Recover DOCX, XLSX, PPTX</a>
+        <a href="/engine/recover-sqlite-database/">Recover a SQLite database</a>
+        <a href="/engine/7z-recovery/">Recover a 7z archive</a>
+        <a href="/engine/open-rar-online/">Open a RAR file online</a>
+        <a href="/engine/check-file-integrity/">Check if a file is corrupted</a>
+        <a href="/tools/">All browser tools</a>
+      </div>
+      <div>
+        <div class="colhead">Products</div>
+        <a href="/studio/engine/">Full engine — free in your browser</a>
+        <a href="/engine/">How the engine works</a>
+        <a href="/recovery.html">Verified ZIP recovery</a>
+        <a href="/mobile.html">VERAQIS Archiver for Android</a>
+        <a href="/studio/">VERAQIS Studio (in-browser)</a>
+        <a href="/download.html">Downloads &amp; release status</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <div class="colhead">Evidence</div>
+        <a href="/reference/evidence-model/">Evidence model</a>
+        <a href="/testing.html">Test record</a>
+        <a href="/research/">Research</a>
+        <a href="/formats/zip/">ZIP format reference</a>
+        <a href="/formats/">All format references</a>
+        <a href="/play/">Archive safety games</a>
+        <a href="/reference/">Reference &amp; glossary</a>
+        <a href="/reports.html">Reports &amp; verification</a>
+      </div>
+      <div>
+        <div class="colhead">Company</div>
+        <a href="/about.html">About VERAQIS</a>
+        <a href="/contact.html">Contact / Support</a>
+        <a href="/security.html">Security</a>
+        <a href="/changelog.html">Changelog</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · offline-first, no telemetry · <span class="mono">v0.2.1 beta</span> ·
+      this site is statically hosted and does not upload files or send telemetry.
+      <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>

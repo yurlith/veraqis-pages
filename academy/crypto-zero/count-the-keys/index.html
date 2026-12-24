@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Count the keys: why a few are no protection | VERAQIS Academy</title>
+<meta name="description" content="A lock is as good as the number of keys a stranger has to try. One wheel gives ten, and every new wheel multiplies them by ten." />
+<link rel="canonical" href="https://veraqis.tech/academy/crypto-zero/count-the-keys/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/crypto-zero/count-the-keys/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/crypto-zero/count-the-keys/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/crypto-zero/count-the-keys/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Count the keys: why a few are no protection" />
+<meta property="og:description" content="A lock is as good as the number of keys a stranger has to try. One wheel gives ten, and every new wheel multiplies them by ten." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/crypto-zero/count-the-keys/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Academy", "item": "https://veraqis.tech/academy/"}, {"@type": "ListItem", "position": 3, "name": "Cryptography from zero", "item": "https://veraqis.tech/academy/crypto-zero/"}, {"@type": "ListItem", "position": 4, "name": "Count the keys: why a few are no protection", "item": "https://veraqis.tech/academy/crypto-zero/count-the-keys/"}]}, {"@type": "LearningResource", "name": "Count the keys: why a few are no protection", "description": "A lock is as good as the number of keys a stranger has to try. One wheel gives ten, and every new wheel multiplies them by ten.", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Cryptography from zero", "url": "https://veraqis.tech/academy/crypto-zero/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header class="vh"><nav aria-label="Main">
+<a class="vlogo" href="/" aria-label="VERAQIS home"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/" class="in-group"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Courses</span></a><a href="/academy/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D Lab</span></a><a href="/play/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Games</span></a><a href="/tools/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Tools</span></a></div>
+<div class="vactions"><a href="/academy/ru/crypto-zero/count-the-keys/" lang="ru" aria-label="Русская версия">RU</a>
+<a href="/#catalog" aria-label="Search catalog"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Menu" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button><a class="vfallback" href="/#catalog">All</a></div></nav>
+<div popover id="vmore"><div><strong>All sections</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Close">×</button></div><div class="vmenu"><a href="/">Home</a><a href="/#catalog">Find a topic</a><a href="/academy/profile/">My progress</a><a href="/academy/qc-lab/q100/">Q100 simulator</a><a href="/play/neon-rift/">Neon Rift</a><a href="/studio/engine/">File recovery</a><a href="/contracts/">Contracts</a><a href="/mobile.html">Android</a><a href="/download.html">Downloads</a><a href="/guides/">Guides</a><a href="/research/">Research</a><a href="/docs.html">Documentation</a><a href="/sqlite/">SQLite</a><a href="/archives/">Archives</a><a href="/contact.html">Contact</a></div></div></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/crypto-zero/">Cryptography from zero</a> · lesson 2 / 10</p>
+<h1>Count the keys: why a few are no protection</h1>
+<p class="lead">A lock is as good as the number of keys a stranger has to try. One wheel gives ten, and every new wheel multiplies them by ten.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/crypto/count-the-keys.jpg" alt="A bicycle cable lock with four steel digit wheels." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">Four wheels, ten digits on each. Is that a lot of keys or a few?</figcaption></figure>
+<div class="ac-story"><p class="who">Why you need this</p><p>You leave your bicycle by the shop. The lock has one digit wheel, and a patient stranger needs ten tries at most. How many wheels let you buy your ice cream in peace?</p><p><a href="#ac-widget">Hands first? Open the bicycle lock ↓</a></p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>A bicycle lock with digit wheels. One position of all the wheels is one <strong>key</strong>. Anybody with time can try them one after another. The only thing that protects you is how many there are.</p></div>
+<div class="ac-tiny"><p>One wheel with the digits 0 to 9: ten tries. Two wheels: each of the ten digits on the first can stand next to each of the ten on the second.</p><p class="ac-formula">10 × 10 = 100</p><p>Four wheels: 10 × 10 × 10 × 10 = 10,000.</p></div>
+<h2>A new wheel multiplies</h2><p>It seems that a fifth wheel adds ten more tries. No: each of the 10,000 old positions now comes in ten versions, so there are 100,000. Every wheel makes the work ten times longer. Mathematicians write this briefly: 10⁴ means “multiply four tens together”. It is called a <strong>power</strong>.</p>
+<h2>The letter wheel is a weak lock</h2><p>How many keys does the wheel from lesson 1 have? The alphabet has 26 letters, and a shift by 26 brings every letter home again. That leaves 25 real keys. Write out 25 lines, and one of them will make sense. Trying every key in turn is called <strong>brute force</strong>: no cleverness, only patience.</p>
+<h2>How many are enough?</h2><p>At one try a second, four wheels hold out for 10,000 seconds at most. That is 2 hours and 47 minutes. But a computer can make a billion tries a second, and it needs a hundred-thousandth of a second.</p>
+<p>So modern ciphers use a lock with 128 wheels, each with just two signs, 0 and 1. The number of keys has 39 digits. At a billion tries a second you would need about 10²² years, a one with 22 zeros. The Universe is about 14 billion years old.</p>
+<h2>Where you meet this today</h2><p>The four-digit code of a phone has the same 10,000 combinations as the bicycle lock. What saves the phone is a limit on tries: after a few mistakes it makes you wait.</p>
+<div class="ac-remember"><p>Every wheel multiplies by ten. Few keys, no lock.</p></div>
+<p class="ac-can">Work out how long a lock will hold: the number of keys divided by the tries per second. Next: a cipher with a huge number of keys that gives itself away all the same.</p></div>
+<h2>Try it</h2>
+<div id="ac-widget"><noscript>This part needs JavaScript.</noscript></div>
+<h2>Tasks</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Lesson complete: <strong>keys counted ✓</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/crypto-zero/secret-note/">← A secret note: message, cipher, key</a><a class="btn primary" href="/academy/crypto-zero/worn-buttons/">Worn buttons: letters give themselves away →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "crypto-zero", "slug": "count-the-keys", "badge": "Key counter", "bonus": 50, "widget": {"name": "c0-lock", "opts": {}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "One wheel with the digits from 0 to 9. How many tries does it take at most?", "explain": "Zero counts as well: 0, 1, 2 … 9 are ten digits.", "level": 1, "options": ["9", "10", "100"], "digest": "4db5deff3c7938d500eb131ea4e3e8ee09e5a6b60881d343c94faa5e1ae967c7"}, {"id": "t2", "type": "choice", "points": 5, "q": "You add one more digit wheel to a lock. What happens to the number of combinations?", "level": 1, "options": ["There are 10 more of them", "There are twice as many", "There are 10 times as many"], "digest": "1e8fd1abbc443588139e2c9f3b9e7fad78ae55be34a87d322264c11e41da3534"}, {"id": "t3", "type": "input", "points": 10, "q": "A lock has three digit wheels. One try takes 3 seconds. How many minutes does it take to go through every combination?", "hint": "First count the tries: 10 × 10 × 10. Then the seconds. Then divide by 60.", "example": "<p>Two wheels, and one try takes 6 seconds.</p><ol><li>Tries: 10 × 10 = 100.</li><li>Seconds: 100 × 6 = 600.</li><li>Minutes: 600 ÷ 60 = <b>10</b>.</li></ol>", "level": 2, "kind": "num", "digest": "ca7dbdb31ac147f213140b87e046602a4d31272460d3de5855df1c6966b5963c"}, {"id": "t4", "type": "input", "points": 10, "q": "Sometimes the right combination comes early, sometimes late. On average it turns up halfway. About how many tries is that for a four-wheel lock? (digits only, no comma)", "hint": "Take half of 10 × 10 × 10 × 10.", "example": "<p>The same question for three wheels.</p><ol><li>All combinations: 10 × 10 × 10 = 1,000.</li><li>Half of them: 1,000 ÷ 2 = <b>500</b>.</li></ol>", "level": 2, "kind": "num", "digest": "818da53232a6b133685c7c56825dbce66d6cff14f78fc8f2fc35c089789299af"}, {"id": "t5", "type": "input", "points": 15, "q": "A word of three letters was shifted by 1, 2 or 3 steps. The note says EQY. Go back with each key in turn. Which word makes sense?", "hint": "With the key 1 you get DPX. That is not a word. Now try the key 2.", "example": "<p>The note says FDU, and the key is again 1, 2 or 3.</p><ol><li>Key 1, one step back: ECT. Not a word.</li><li>Key 2, two steps back: DBS. Not a word.</li><li>Key 3, three steps back: <b>CAR</b>. Found it.</li></ol>", "level": 2, "kind": "text", "digest": "47ac371c9c4e119c3c7a4e7e68ea14b397ed94d3f455a31a81bcfe329567c976"}, {"id": "t6", "type": "code", "points": 20, "q": "Count the combinations of any lock. <span class=\"c0-more\">The program starts with 1 and goes round once for every wheel. But nothing changes on the way. What should happen to the result when one more wheel is added?</span>", "hint": "Every wheel makes the number ten times bigger. “Times” is written *.", "example": "<p>Fold a sheet of paper: every fold doubles the number of layers.</p><ol><li>Start with one layer: <code>layers = 1</code>.</li><li>Repeat for every fold: <code>layers = layers * 2</code>.</li><li>Three folds: 1 → 2 → 4 → <b>8</b> layers.</li></ol>", "level": 3, "starter": {"py": "def combinations(wheels):\n    result = 1\n    for wheel in range(wheels):\n        result = result          # fix this line: one more wheel\n    return result\n", "js": "function combinations(wheels) {\n  let result = 1;\n  for (let wheel = 0; wheel < wheels; wheel++) {\n    result = result;          // fix this line: one more wheel\n  }\n  return result;\n}\n"}, "check": {"fn": "combinations", "cases": [[[1], 10], [[2], 100], [[4], 10000], [[6], 1000000]]}}, {"id": "t7", "type": "code", "points": 20, "q": "Let the computer try all the keys. <span class=\"c0-more\">In task 5 you looked at each line and asked: is this a word? The computer cannot tell, so we give it the word to look for. It goes through the keys, and <strong>if</strong> the shifted text is that word, it returns the key. The question after <code>if</code> is missing. In code “is it equal?” is written <code>==</code> (in JavaScript <code>===</code>).</span>", "hint": "Compare two things: <code>text</code> and <code>word</code>.", "explain": "Twenty-five keys take the computer less than a blink. That is why real ciphers have so many.", "example": "<p>A machine that finds the place of a letter in a word.</p><ol><li>Go through the places: 0, 1, 2 …</li><li>Ask at every place: <code>if word[place] == letter:</code></li><li>If the answer is yes, give the place back: <code>return place</code>.</li><li>For the letter S in FISH the answer is <b>2</b>, because we count from zero.</li></ol>", "level": 3, "starter": {"py": "ALPHABET = \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\"\n\ndef shift_back(text, key):\n    return \"\".join(ALPHABET[(ALPHABET.index(ch) - key) % 26] for ch in text)\n\ndef find_key(secret, word):\n    for key in range(1, 26):\n        text = shift_back(secret, key)\n        if False:                # fix this line: is the text our word?\n            return key\n    return 0\n", "js": "const ALPHABET = \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\";\n\nfunction shift_back(text, key) {\n  return [...text].map((ch) => ALPHABET[(ALPHABET.indexOf(ch) - key + 26) % 26]).join(\"\");\n}\n\nfunction find_key(secret, word) {\n  for (let key = 1; key < 26; key++) {\n    const text = shift_back(secret, key);\n    if (false) {                // fix this line: is the text our word?\n      return key;\n    }\n  }\n  return 0;\n}\n"}, "check": {"fn": "find_key", "cases": [[["DBU", "CAT"], 1], [["KHOOR", "HELLO"], 3], [["MJQQT", "HELLO"], 5], [["CAT", "DOG"], 0]]}}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Proof-first safety tools.</p>
+      </div>
+      <div>
+        <div class="colhead">Fix an error</div>
+        <a href="/guides/repair-corrupted-zip/">Corrupted ZIP file</a>
+        <a href="/guides/zip-file-wont-open/">A ZIP that will not open</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/guides/compressed-zipped-folder-is-invalid/">“Compressed (zipped) Folder is invalid”</a>
+        <a href="/guides/7-zip-errors/">7-Zip error messages</a>
+        <a href="/guides/tar-gz-errors/">tar / gzip: unexpected end of file</a>
+        <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
+        <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Repair a file</div>
+        <a href="/engine/structural-repair/">ZIP, TAR, GZIP, ISO repair</a>
+        <a href="/engine/repair-pdf/">Repair a PDF</a>
+        <a href="/engine/recover-office-documents/">Recover DOCX, XLSX, PPTX</a>
+        <a href="/engine/recover-sqlite-database/">Recover a SQLite database</a>
+        <a href="/engine/7z-recovery/">Recover a 7z archive</a>
+        <a href="/engine/open-rar-online/">Open a RAR file online</a>
+        <a href="/engine/check-file-integrity/">Check if a file is corrupted</a>
+        <a href="/tools/">All browser tools</a>
+      </div>
+      <div>
+        <div class="colhead">Products</div>
+        <a href="/studio/engine/">Full engine — free in your browser</a>
+        <a href="/engine/">How the engine works</a>
+        <a href="/recovery.html">Verified ZIP recovery</a>
+        <a href="/mobile.html">VERAQIS Archiver for Android</a>
+        <a href="/studio/">VERAQIS Studio (in-browser)</a>
+        <a href="/download.html">Downloads &amp; release status</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <div class="colhead">Evidence</div>
+        <a href="/reference/evidence-model/">Evidence model</a>
+        <a href="/testing.html">Test record</a>
+        <a href="/research/">Research</a>
+        <a href="/formats/zip/">ZIP format reference</a>
+        <a href="/formats/">All format references</a>
+        <a href="/play/">Archive safety games</a>
+        <a href="/reference/">Reference &amp; glossary</a>
+        <a href="/reports.html">Reports &amp; verification</a>
+      </div>
+      <div>
+        <div class="colhead">Company</div>
+        <a href="/about.html">About VERAQIS</a>
+        <a href="/contact.html">Contact / Support</a>
+        <a href="/security.html">Security</a>
+        <a href="/changelog.html">Changelog</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · offline-first, no telemetry · <span class="mono">v0.2.1 beta</span> ·
+      this site is statically hosted and does not upload files or send telemetry.
+      <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>
