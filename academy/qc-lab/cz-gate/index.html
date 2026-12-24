@@ -19,15 +19,15 @@
 <meta property="og:image" content="https://veraqis.tech/assets/academy/3d/poster-chip.jpg" />
 <meta property="og:image:width" content="1198" />
 <meta property="og:image:height" content="749" />
-<meta property="og:image:alt" content="Rendered 3D model of a four-qubit superconducting chip with Bloch vectors above the qubits" />
+<meta property="og:image:alt" content="A four-qubit superconducting chip in its box with resonators, control lines and wire bonds" />
 <meta property="og:url" content="https://veraqis.tech/academy/qc-lab/cz-gate/" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="stylesheet" href="/assets/veraqis.css" />
 <link rel="stylesheet" href="/assets/academy/academy.css" />
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Academy", "item": "https://veraqis.tech/academy/"}, {"@type": "ListItem", "position": 3, "name": "Build a quantum computer: a lab simulation", "item": "https://veraqis.tech/academy/qc-lab/"}, {"@type": "ListItem", "position": 4, "name": "Two qubits talk: tuning a CZ gate", "item": "https://veraqis.tech/academy/qc-lab/cz-gate/"}]}, {"@type": "LearningResource", "name": "Two qubits talk: tuning a CZ gate", "description": "Pulses on one qubit cannot entangle anything. Bring two qubits into resonance for exactly the right time and the |11⟩ state picks up a minus sign — a controlled-Z gate.", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Build a quantum computer: a lab simulation", "url": "https://veraqis.tech/academy/qc-lab/"}}]}</script>
 <script type="module" src="/assets/academy/academy.js"></script>
-<link rel="stylesheet" href="/assets/academy/3d/lab3d.css?v=20261224c" />
-<script src="/assets/academy/3d/ac3d.js?v=20261224c" defer></script>
+<link rel="stylesheet" href="/assets/academy/3d/lab3d.css?v=20261224d" />
+<script src="/assets/academy/3d/ac3d.js?v=20261224d" defer></script>
 <link rel="stylesheet" href="/assets/explore.css">
 </head>
 <body>
@@ -48,7 +48,7 @@
 </div></div>
 <section><div class="wrap">
 <div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
-<figure class="q3d-mount" data-q3d data-focus="cz-gate" data-lang="en"><img class="q3d-poster" src="/assets/academy/3d/poster-chip.jpg?v=20261224c" alt="Rendered 3D model of a four-qubit superconducting chip with Bloch vectors above the qubits" width="1198" height="749" loading="lazy" decoding="async" /><button class="btn primary q3d-go" type="button">Start the 3D model</button><figcaption class="q3d-cap">3D model: a four-transmon chip with readout resonators, drive lines and wire bonds. Pulses turn the Bloch vectors with the T1, T2 and gate errors of published processors (Google Willow, IBM Heron r2).</figcaption></figure>
+<figure class="q3d-mount" data-q3d data-focus="cz-gate" data-lang="en"><img class="q3d-poster" src="/assets/academy/3d/poster-chip.jpg?v=20261224d" alt="A four-qubit superconducting chip in its box with resonators, control lines and wire bonds" width="1198" height="749" loading="lazy" decoding="async" /><button class="btn primary q3d-go" type="button">Start the 3D model</button><figcaption class="q3d-cap">3D model: a chip with four flux-tunable Xmon qubits, drawn down to the two junctions of the SQUID, with readout resonators, XY and Z lines and wire bonds. Pulses turn the Bloch vectors with the T1, T2 and gate errors of published processors (Google Willow, IBM Heron r2).</figcaption></figure>
 <div class="ac-story"><p class="who">Second chip, February</p><p>The new chip has two qubits side by side and a tunable coupler between them. Every single-qubit trick works on both. Now they have to talk to each other.</p></div>
 <div class="ac-learn"><h2>Why two-qubit gates</h2><p>Single-qubit pulses rotate each qubit on its own. To entangle — to make a Bell pair — the qubits must interact. With transmons the common choice is the <strong>controlled-Z</strong> gate: it leaves |00⟩, |01⟩ and |10⟩ alone and flips the sign of |11⟩. With an H before and after on the target, CZ becomes CNOT.</p>
 <h2>A round trip through |20⟩</h2><p>Transmons have a third level, and the state |11⟩ (both qubits excited) can be tuned close to |20⟩ (the first qubit doubly excited). When they meet, the population swaps back and forth between them. Let it go exactly once out and back, and |11⟩ returns to itself — with a phase of π, a minus sign. The other three states do not take part.</p>

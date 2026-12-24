@@ -19,15 +19,15 @@
 <meta property="og:image" content="https://veraqis.tech/assets/academy/3d/poster-chip.jpg" />
 <meta property="og:image:width" content="1198" />
 <meta property="og:image:height" content="749" />
-<meta property="og:image:alt" content="Rendered 3D model of a four-qubit superconducting chip with Bloch vectors above the qubits" />
+<meta property="og:image:alt" content="A four-qubit superconducting chip in its box with resonators, control lines and wire bonds" />
 <meta property="og:url" content="https://veraqis.tech/academy/qc-lab/drag/" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="stylesheet" href="/assets/veraqis.css" />
 <link rel="stylesheet" href="/assets/academy/academy.css" />
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Academy", "item": "https://veraqis.tech/academy/"}, {"@type": "ListItem", "position": 3, "name": "Build a quantum computer: a lab simulation", "item": "https://veraqis.tech/academy/qc-lab/"}, {"@type": "ListItem", "position": 4, "name": "Fast pulses without leakage: the DRAG trick", "item": "https://veraqis.tech/academy/qc-lab/drag/"}]}, {"@type": "LearningResource", "name": "Fast pulses without leakage: the DRAG trick", "description": "A shorter gate gives the qubit less time to decay — but a short pulse has a wide spectrum and kicks the qubit into a third level. Shape the pulse so it is fast and clean.", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Build a quantum computer: a lab simulation", "url": "https://veraqis.tech/academy/qc-lab/"}}]}</script>
 <script type="module" src="/assets/academy/academy.js"></script>
-<link rel="stylesheet" href="/assets/academy/3d/lab3d.css?v=20261224c" />
-<script src="/assets/academy/3d/ac3d.js?v=20261224c" defer></script>
+<link rel="stylesheet" href="/assets/academy/3d/lab3d.css?v=20261224d" />
+<script src="/assets/academy/3d/ac3d.js?v=20261224d" defer></script>
 <link rel="stylesheet" href="/assets/explore.css">
 </head>
 <body>
@@ -48,7 +48,7 @@
 </div></div>
 <section><div class="wrap">
 <div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
-<figure class="q3d-mount" data-q3d data-focus="drag" data-lang="en"><img class="q3d-poster" src="/assets/academy/3d/poster-chip.jpg?v=20261224c" alt="Rendered 3D model of a four-qubit superconducting chip with Bloch vectors above the qubits" width="1198" height="749" loading="lazy" decoding="async" /><button class="btn primary q3d-go" type="button">Start the 3D model</button><figcaption class="q3d-cap">3D model: a four-transmon chip with readout resonators, drive lines and wire bonds. Pulses turn the Bloch vectors with the T1, T2 and gate errors of published processors (Google Willow, IBM Heron r2).</figcaption></figure>
+<figure class="q3d-mount" data-q3d data-focus="drag" data-lang="en"><img class="q3d-poster" src="/assets/academy/3d/poster-chip.jpg?v=20261224d" alt="A four-qubit superconducting chip in its box with resonators, control lines and wire bonds" width="1198" height="749" loading="lazy" decoding="async" /><button class="btn primary q3d-go" type="button">Start the 3D model</button><figcaption class="q3d-cap">3D model: a chip with four flux-tunable Xmon qubits, drawn down to the two junctions of the SQUID, with readout resonators, XY and Z lines and wire bonds. Pulses turn the Bloch vectors with the T1, T2 and gate errors of published processors (Google Willow, IBM Heron r2).</figcaption></figure>
 <div class="ac-story"><p class="who">Control rack, the day after the Rabi scan</p><p>The π pulse works in 40 nanoseconds; the target is 10. At 10 ns, though, a few qubits in a thousand end up in a level the program knows nothing about — the same effect that makes a sharply keyed radio transmitter click on the neighbouring channel.</p></div>
 <div class="ac-learn"><h2>The third level</h2><p>A transmon is not a perfect two-level system. Its 1→2 transition sits only |α| ≈ 200–300 MHz below the 0→1 transition. A pulse of length T has a spectrum about 1/T wide: at 40 ns it barely reaches the neighbour, at 10 ns a noticeable part of it lands on 1→2, and some population <strong>leaks</strong> into |2⟩.</p>
 <h2>DRAG: a derivative on the other quadrature</h2><p>Derivative Removal by Adiabatic Gate adds a second, out-of-phase component proportional to the slope of the main envelope:</p>

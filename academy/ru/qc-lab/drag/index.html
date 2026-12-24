@@ -19,15 +19,15 @@
 <meta property="og:image" content="https://veraqis.tech/assets/academy/3d/poster-chip.jpg" />
 <meta property="og:image:width" content="1198" />
 <meta property="og:image:height" content="749" />
-<meta property="og:image:alt" content="Рендер 3D-модели четырёхкубитного сверхпроводящего чипа с векторами Блоха над кубитами" />
+<meta property="og:image:alt" content="Четырёхкубитный сверхпроводящий чип в корпусе: резонаторы, линии управления и сварные проволочки" />
 <meta property="og:url" content="https://veraqis.tech/academy/ru/qc-lab/drag/" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="stylesheet" href="/assets/veraqis.css" />
 <link rel="stylesheet" href="/assets/academy/academy.css" />
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Академия", "item": "https://veraqis.tech/academy/ru/"}, {"@type": "ListItem", "position": 3, "name": "Собери квантовый компьютер: симуляция лаборатории", "item": "https://veraqis.tech/academy/ru/qc-lab/"}, {"@type": "ListItem", "position": 4, "name": "Быстрые импульсы без утечки: приём DRAG", "item": "https://veraqis.tech/academy/ru/qc-lab/drag/"}]}, {"@type": "LearningResource", "name": "Быстрые импульсы без утечки: приём DRAG", "description": "Чем короче вентиль, тем меньше кубит успевает распасться, — но у короткого импульса широкий спектр, и он забрасывает кубит на третий уровень. Придай импульсу форму, при которой он быстрый и чистый.", "inLanguage": "ru", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Собери квантовый компьютер: симуляция лаборатории", "url": "https://veraqis.tech/academy/ru/qc-lab/"}}]}</script>
 <script type="module" src="/assets/academy/academy.js"></script>
-<link rel="stylesheet" href="/assets/academy/3d/lab3d.css?v=20261224c" />
-<script src="/assets/academy/3d/ac3d.js?v=20261224c" defer></script>
+<link rel="stylesheet" href="/assets/academy/3d/lab3d.css?v=20261224d" />
+<script src="/assets/academy/3d/ac3d.js?v=20261224d" defer></script>
 <link rel="stylesheet" href="/assets/explore.css">
 </head>
 <body>
@@ -48,7 +48,7 @@
 </div></div>
 <section><div class="wrap">
 <div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
-<figure class="q3d-mount" data-q3d data-focus="drag" data-lang="ru"><img class="q3d-poster" src="/assets/academy/3d/poster-chip.jpg?v=20261224c" alt="Рендер 3D-модели четырёхкубитного сверхпроводящего чипа с векторами Блоха над кубитами" width="1198" height="749" loading="lazy" decoding="async" /><button class="btn primary q3d-go" type="button">Запустить 3D-модель</button><figcaption class="q3d-cap">3D-модель: чип с четырьмя трансмонами, резонаторами считывания, линиями управления и разварками. Импульсы поворачивают векторы Блоха с T1, T2 и ошибками вентилей опубликованных процессоров (Google Willow, IBM Heron r2).</figcaption></figure>
+<figure class="q3d-mount" data-q3d data-focus="drag" data-lang="ru"><img class="q3d-poster" src="/assets/academy/3d/poster-chip.jpg?v=20261224d" alt="Четырёхкубитный сверхпроводящий чип в корпусе: резонаторы, линии управления и сварные проволочки" width="1198" height="749" loading="lazy" decoding="async" /><button class="btn primary q3d-go" type="button">Запустить 3D-модель</button><figcaption class="q3d-cap">3D-модель: чип с четырьмя перестраиваемыми кубитами Xmon, прорисованный вплоть до двух переходов СКВИДа, с резонаторами считывания, линиями XY и Z и сварными проволочками. Импульсы поворачивают векторы Блоха с T1, T2 и ошибками вентилей опубликованных процессоров (Google Willow, IBM Heron r2).</figcaption></figure>
 <div class="ac-story"><p class="who">Стойка управления, на следующий день после скана Раби</p><p>Импульс π работает за 40 наносекунд, цель — 10. Но при 10 нс несколько кубитов из тысячи оказываются на уровне, о котором программа ничего не знает, — тот же эффект, из-за которого резко включённый радиопередатчик щёлкает на соседнем канале.</p></div>
 <div class="ac-learn"><h2>Третий уровень</h2><p>Трансмон — не идеальная двухуровневая система. Его переход 1→2 лежит всего на |α| ≈ 200–300 МГц ниже перехода 0→1. Спектр импульса длиной T имеет ширину около 1/T: при 40 нс он едва достаёт до соседа, при 10 нс заметная его часть попадает на 1→2, и часть населённости <strong>утекает</strong> в |2⟩.</p>
 <h2>DRAG: производная на другой квадратуре</h2><p>Derivative Removal by Adiabatic Gate добавляет вторую, сдвинутую по фазе составляющую, пропорциональную наклону основной огибающей:</p>
