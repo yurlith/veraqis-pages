@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Cryptography from zero | VERAQIS Academy</title>
+<meta name="description" content="Ten small lessons about secrets, from moving one letter to a safe channel you build yourself. Each one starts with a thing you know: a note in a box, a bicycle lock, two light switches, a tin of paint, an open padlock. No background needed, only ordinary arithmetic. Solve the tasks on paper, on the page, or in Python and JavaScript." />
+<link rel="canonical" href="https://veraqis.tech/academy/crypto-zero/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/crypto-zero/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/crypto-zero/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/crypto-zero/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Cryptography from zero" />
+<meta property="og:description" content="Ten small lessons about secrets, from moving one letter to a safe channel you build yourself. Each one starts with a thing you know: a note in a box, a bicycle lock, two light switches, a tin of paint, an open padlock. No background needed, only ordinary arithmetic. Solve the tasks on paper, on the page, or in Python and JavaScript." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/crypto-zero/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Academy", "item": "https://veraqis.tech/academy/"}, {"@type": "ListItem", "position": 3, "name": "Cryptography from zero", "item": "https://veraqis.tech/academy/crypto-zero/"}]}, {"@type": "Course", "name": "Cryptography from zero", "description": "Ten small lessons about secrets, from moving one letter to a safe channel you build yourself. Each one starts with a thing you know: a note in a box, a bicycle lock, two light switches, a tin of paint, an open padlock. No background needed, only ordinary arithmetic. Solve the tasks on paper, on the page, or in Python and JavaScript.", "inLanguage": "en", "isAccessibleForFree": true, "provider": {"@type": "Organization", "name": "VERAQIS", "sameAs": "https://veraqis.tech/"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT5H"}, "offers": {"@type": "Offer", "price": 0, "priceCurrency": "EUR", "category": "Free"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header class="vh"><nav aria-label="Main">
+<a class="vlogo" href="/" aria-label="VERAQIS home"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/" class="in-group"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Courses</span></a><a href="/academy/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D Lab</span></a><a href="/play/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Games</span></a><a href="/tools/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Tools</span></a></div>
+<div class="vactions"><a href="/academy/ru/crypto-zero/" lang="ru" aria-label="Русская версия">RU</a>
+<a href="/#catalog" aria-label="Search catalog"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Menu" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button><a class="vfallback" href="/#catalog">All</a></div></nav>
+<div popover id="vmore"><div><strong>All sections</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Close">×</button></div><div class="vmenu"><a href="/">Home</a><a href="/#catalog">Find a topic</a><a href="/academy/profile/">My progress</a><a href="/academy/qc-lab/q100/">Q100 simulator</a><a href="/play/neon-rift/">Neon Rift</a><a href="/studio/engine/">File recovery</a><a href="/contracts/">Contracts</a><a href="/mobile.html">Android</a><a href="/download.html">Downloads</a><a href="/guides/">Guides</a><a href="/research/">Research</a><a href="/docs.html">Documentation</a><a href="/sqlite/">SQLite</a><a href="/archives/">Archives</a><a href="/contact.html">Contact</a></div></div></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/">Academy</a></p>
+<h1>Cryptography from zero</h1>
+<p class="lead">Ten small lessons about secrets, from moving one letter to a safe channel you build yourself. Each one starts with a thing you know: a note in a box, a bicycle lock, two light switches, a tin of paint, an open padlock. No background needed, only ordinary arithmetic. Solve the tasks on paper, on the page, or in Python and JavaScript.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap" data-course="crypto-zero" data-lessons="11">
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/crypto/course.jpg" alt="A brass letter wheel with two rings, an open brass padlock, a key and a white envelope sealed with red wax on a dark wooden table." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">By the end of the course you will know what each of these things does.</figcaption></figure>
+<div class="ac-story"><p class="who">Before you start</p><p><strong>Cryptography</strong> is the craft of protecting messages. It sounds like something for geniuses, but it is made of small and simple parts.</p><p>Every lesson begins with a thing you can hold in your hands. First comes the picture, then the smallest possible example, and only then the word and the formula. If you forget the word, remember the thing, and the word will come back.</p><p>Take a pencil and some paper: most tasks take a minute or two. Each harder task has a similar one next to it, already solved. The last tasks repeat the same steps in code. Never written a program? The first of them explains everything.</p></div>
+<div class="ac-course-progress" role="progressbar"><span></span></div>
+<ol class="ac-lessons"><li data-lesson="crypto-zero/secret-note" data-tasks="8"><a href="/academy/crypto-zero/secret-note/"><span class="ac-num">1</span><span><strong>A secret note: message, cipher, key</strong><br><span class="note">A note, a box with a lock and a key: the whole of cryptography in miniature. Move one letter one step, and you have made your first cipher.</span></span><span class="ac-done"></span></a></li><li data-lesson="crypto-zero/count-the-keys" data-tasks="8"><a href="/academy/crypto-zero/count-the-keys/"><span class="ac-num">2</span><span><strong>Count the keys: why a few are no protection</strong><br><span class="note">A lock is as good as the number of keys a stranger has to try. One wheel gives ten, and every new wheel multiplies them by ten.</span></span><span class="ac-done"></span></a></li><li data-lesson="crypto-zero/worn-buttons" data-tasks="8"><a href="/academy/crypto-zero/worn-buttons/"><span class="ac-num">3</span><span><strong>Worn buttons: letters give themselves away</strong><br><span class="note">Give every letter its own mask, and there are more keys than anyone can try. But some letters are used far more often than others, and the mask does not hide that.</span></span><span class="ac-done"></span></a></li><li data-lesson="crypto-zero/two-switches" data-tasks="8"><a href="/academy/crypto-zero/two-switches/"><span class="ac-num">4</span><span><strong>Two switches, one lamp: a cipher you can flip</strong><br><span class="note">One switch is one bit, the smallest piece of information. Two switches on one lamp make the little machine that modern ciphers are built from.</span></span><span class="ac-done"></span></a></li><li data-lesson="crypto-zero/one-time-page" data-tasks="8"><a href="/academy/crypto-zero/one-time-page/"><span class="ac-num">5</span><span><strong>A page used once: the cipher nobody can break</strong><br><span class="note">There is a cipher that no computer will ever break, however fast it is. It needs a page of random bits that is used once and then burned.</span></span><span class="ac-done"></span></a></li><li data-lesson="crypto-zero/clock-arithmetic" data-tasks="8"><a href="/academy/crypto-zero/clock-arithmetic/"><span class="ac-num">6</span><span><strong>Clock arithmetic: 10 + 5 = 3</strong><br><span class="note">On a clock, 10 + 5 = 3, and nobody argues. Modern cryptography does its sums on the same kind of clock, only with more hours.</span></span><span class="ac-done"></span></a></li><li data-lesson="crypto-zero/mixing-paint" data-tasks="8"><a href="/academy/crypto-zero/mixing-paint/"><span class="ac-num">7</span><span><strong>Mixing paint: a secret agreed in front of everyone</strong><br><span class="note">You have never met, and everybody hears every word. A minute later you share a secret that nobody else knows. All it takes is paint.</span></span><span class="ac-done"></span></a></li><li data-lesson="crypto-zero/open-padlocks" data-tasks="8"><a href="/academy/crypto-zero/open-padlocks/"><span class="ac-num">8</span><span><strong>Open padlocks: anyone can lock, only you can open</strong><br><span class="note">Hand out open padlocks to the whole world and keep one key at home. Now anybody can write to you in secret, even people you have never met.</span></span><span class="ac-done"></span></a></li><li data-lesson="crypto-zero/fingerprint-and-seal" data-tasks="8"><a href="/academy/crypto-zero/fingerprint-and-seal/"><span class="ac-num">9</span><span><strong>A fingerprint and a seal: was it changed, and who sent it?</strong><br><span class="note">A lock hides a letter. But how do you notice that one digit in it was changed? And how do you know who wrote it? Two old things help: a fingerprint and a wax seal.</span></span><span class="ac-done"></span></a></li><li data-lesson="crypto-zero/long-passwords" data-tasks="8"><a href="/academy/crypto-zero/long-passwords/"><span class="ac-num">10</span><span><strong>Long passwords: add a wheel to the lock</strong><br><span class="note">A password is a combination lock that you build yourself. You can use trickier signs, or you can add wheels. Let us count which is stronger.</span></span><span class="ac-done"></span></a></li><li data-lesson="crypto-zero/final-mission" data-tasks="8"><a href="/academy/crypto-zero/final-mission/"><span class="ac-num">★</span><span><strong>Final mission: a safe channel from four tools</strong><br><span class="note">Paint, switches, a fingerprint, a seal. Put them to work in the right order, and one small number will travel past strangers unseen and unchanged.</span></span><span class="ac-done"></span></a></li></ol>
+<div data-ending="crypto-zero" data-lessons="11" hidden><figure class="ac-scene ac-pic"><img src="/assets/academy/zero/crypto/ending.jpg" alt="An opened envelope with a red seal, the unfolded letter, an open padlock and its key." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">Unlocked, checked and read.</figcaption></figure><div class="ac-story"><p class="who">The letter has arrived</p><p><strong>NOBODY READ IT. NOBODY CHANGED IT. AND YOU KNOW WHO SENT IT.</strong></p><p>A box, a lock with wheels, worn buttons, two switches, a page for the fire, a clock, paint, open padlocks, a fingerprint, a seal. These ten things are now yours. You will recognise them every time somebody mentions a key, a hash or a signature.</p><p>Where to go next: <a href="/academy/rescue-math/">rescue a damaged archive</a> with the same switches and fingerprints, or <a href="/academy/qc-lab/lab3d/">look inside a quantum computer</a>, the machine that makes cryptographers change their paint and padlocks.</p></div></div>
+</div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Proof-first safety tools.</p>
+      </div>
+      <div>
+        <div class="colhead">Fix an error</div>
+        <a href="/guides/repair-corrupted-zip/">Corrupted ZIP file</a>
+        <a href="/guides/zip-file-wont-open/">A ZIP that will not open</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/guides/compressed-zipped-folder-is-invalid/">“Compressed (zipped) Folder is invalid”</a>
+        <a href="/guides/7-zip-errors/">7-Zip error messages</a>
+        <a href="/guides/tar-gz-errors/">tar / gzip: unexpected end of file</a>
+        <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
+        <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Repair a file</div>
+        <a href="/engine/structural-repair/">ZIP, TAR, GZIP, ISO repair</a>
+        <a href="/engine/repair-pdf/">Repair a PDF</a>
+        <a href="/engine/recover-office-documents/">Recover DOCX, XLSX, PPTX</a>
+        <a href="/engine/recover-sqlite-database/">Recover a SQLite database</a>
+        <a href="/engine/7z-recovery/">Recover a 7z archive</a>
+        <a href="/engine/open-rar-online/">Open a RAR file online</a>
+        <a href="/engine/check-file-integrity/">Check if a file is corrupted</a>
+        <a href="/tools/">All browser tools</a>
+      </div>
+      <div>
+        <div class="colhead">Products</div>
+        <a href="/studio/engine/">Full engine — free in your browser</a>
+        <a href="/engine/">How the engine works</a>
+        <a href="/recovery.html">Verified ZIP recovery</a>
+        <a href="/mobile.html">VERAQIS Archiver for Android</a>
+        <a href="/studio/">VERAQIS Studio (in-browser)</a>
+        <a href="/download.html">Downloads &amp; release status</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <div class="colhead">Evidence</div>
+        <a href="/reference/evidence-model/">Evidence model</a>
+        <a href="/testing.html">Test record</a>
+        <a href="/research/">Research</a>
+        <a href="/formats/zip/">ZIP format reference</a>
+        <a href="/formats/">All format references</a>
+        <a href="/play/">Archive safety games</a>
+        <a href="/reference/">Reference &amp; glossary</a>
+        <a href="/reports.html">Reports &amp; verification</a>
+      </div>
+      <div>
+        <div class="colhead">Company</div>
+        <a href="/about.html">About VERAQIS</a>
+        <a href="/contact.html">Contact / Support</a>
+        <a href="/security.html">Security</a>
+        <a href="/changelog.html">Changelog</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · offline-first, no telemetry · <span class="mono">v0.2.1 beta</span> ·
+      this site is statically hosted and does not upload files or send telemetry.
+      <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>

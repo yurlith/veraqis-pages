@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Отпечаток и печать: не подменили ли письмо и кто его прислал | VERAQIS Academy</title>
+<meta name="description" content="Замок прячет письмо. А как заметить, что в нём подменили одну цифру? И как узнать, кто его написал? Помогут две старые вещи: отпечаток пальца и сургучная печать." />
+<link rel="canonical" href="https://veraqis.tech/academy/ru/crypto-zero/fingerprint-and-seal/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/crypto-zero/fingerprint-and-seal/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/crypto-zero/fingerprint-and-seal/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/crypto-zero/fingerprint-and-seal/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Отпечаток и печать: не подменили ли письмо и кто его прислал" />
+<meta property="og:description" content="Замок прячет письмо. А как заметить, что в нём подменили одну цифру? И как узнать, кто его написал? Помогут две старые вещи: отпечаток пальца и сургучная печать." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/ru/crypto-zero/fingerprint-and-seal/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Академия", "item": "https://veraqis.tech/academy/ru/"}, {"@type": "ListItem", "position": 3, "name": "Криптография с нуля", "item": "https://veraqis.tech/academy/ru/crypto-zero/"}, {"@type": "ListItem", "position": 4, "name": "Отпечаток и печать: не подменили ли письмо и кто его прислал", "item": "https://veraqis.tech/academy/ru/crypto-zero/fingerprint-and-seal/"}]}, {"@type": "LearningResource", "name": "Отпечаток и печать: не подменили ли письмо и кто его прислал", "description": "Замок прячет письмо. А как заметить, что в нём подменили одну цифру? И как узнать, кто его написал? Помогут две старые вещи: отпечаток пальца и сургучная печать.", "inLanguage": "ru", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Криптография с нуля", "url": "https://veraqis.tech/academy/ru/crypto-zero/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Перейти к содержимому</a>
+<header class="vh"><nav aria-label="Главное меню">
+<a class="vlogo" href="/ru/" aria-label="VERAQIS, главная"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/ru/" class="in-group"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Курсы</span></a><a href="/academy/ru/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D-лаборатория</span></a><a href="/play/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Игры</span></a><a href="/tools/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Сервисы</span></a></div>
+<div class="vactions"><a href="/academy/crypto-zero/fingerprint-and-seal/" lang="en" aria-label="English version">EN</a>
+<a href="/ru/#catalog" aria-label="Поиск в каталоге"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Меню" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Меню</span></button><a class="vfallback" href="/ru/#catalog">Все</a></div></nav>
+<div popover id="vmore"><div><strong>Все разделы</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Закрыть">×</button></div><div class="vmenu"><a href="/ru/">Главная</a><a href="/ru/#catalog">Найти тему</a><a href="/academy/ru/profile/">Мой прогресс</a><a href="/academy/ru/qc-lab/q100/">Симулятор Q100</a><a href="/play/neon-rift/ru/">Neon Rift</a><a href="/studio/engine/">Восстановление файлов</a><a href="/contracts/">Договоры</a><a href="/mobile.html">Android</a><a href="/download.html">Скачать</a><a href="/guides/">Инструкции</a><a href="/research/">Исследования</a><a href="/docs.html">Документация</a><a href="/sqlite/">SQLite</a><a href="/archives/">Архивы</a><a href="/contact.html">Контакты</a></div></div></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/ru/crypto-zero/">Криптография с нуля</a> · урок 9 / 10</p>
+<h1>Отпечаток и печать: не подменили ли письмо и кто его прислал</h1>
+<p class="lead">Замок прячет письмо. А как заметить, что в нём подменили одну цифру? И как узнать, кто его написал? Помогут две старые вещи: отпечаток пальца и сургучная печать.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/crypto/fingerprint-and-seal.jpg" alt="Письмо на деревянном столе. На нём чернильный отпечаток и красная сургучная печать с изображением ключа. Рядом лежит золотое кольцо, которым её поставили." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">Отпечаток — это примета письма. Печать — примета того, кто его прислал.</figcaption></figure>
+<div class="ac-story"><p class="who">Зачем это нужно</p><p>Ты скачиваешь игру с чужого сайта. Автор опубликовал отпечаток настоящего файла. Сравни две короткие строчки — и узнаешь, тот ли это файл.</p><p><a href="#ac-widget">Хочешь сначала руками? Сними отпечаток с письма ↓</a></p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>Письмо с двумя отметками. <strong>Отпечаток</strong> — примета самого письма, как если бы у бумаги были пальцы: у каждого письма он свой, и по отпечатку письмо не восстановишь. <strong>Сургучная печать</strong> — примета отправителя: поставить её может только одно кольцо на свете, а сравнить — кто угодно.</p></div>
+<div class="ac-tiny"><p>Самодельный отпечаток. Пусть А = 1, Б = 2 … Я = 33. Сложим буквы и оставим только последнюю цифру.</p><p class="ac-formula">КОТ = 12 + 16 + 20 = 48 → 8</p><p>Заменим одну букву: КИТ = 12 + 10 + 20 = 42 → 2. Отпечаток другой — подмену заметили.</p></div>
+<h2>Сделаем лучше</h2><p>ТОК состоит из тех же букв, что и КОТ, поэтому и отпечаток у него 8. Пусть считаются и места: первая буква один раз, вторая — дважды, третья — трижды. Теперь КОТ даёт 12 + 32 + 60 = 104 → 4, а ТОК — 20 + 32 + 36 = 88 → 8.</p>
+<p>Уже лучше. Но отпечатков всего десять, поэтому разные слова с одинаковым отпечатком попадаются на каждом шагу.</p>
+<h2>Настоящий отпечаток</h2><p>Отпечаток файла называется <strong>хеш</strong>. Один из самых известных рецептов — SHA-256. Он даёт 64 знака и для одного слова, и для целого фильма. Измени одну букву — изменится всё:</p>
+<p class="ac-formula">кот → 77095ebd… &nbsp;·&nbsp; кит → 1cf00e1b…</p><p>Превратить хеш обратно в файл не может никто. И никто ещё не нашёл двух файлов с одинаковым SHA-256.</p>
+<h2>Печать</h2><p>Чужой может подменить письмо и подписать под ним новый отпечаток. Поэтому автор запирает отпечаток закрытым ключом из урока 8. Это называется <strong>цифровая подпись</strong>. В маленьких числах: отпечаток — 4, а семь четвёрок на циферблате с 33 часами дают 16. Это и есть печать. Проверить её может каждый — открытым ключом, числом 3:</p>
+<p class="ac-formula">16 × 16 × 16 = 4096 → 4</p><p>Четыре и четыре: письмо целое, и прислал его хозяин кольца.</p>
+<h2>Где это встречается сегодня</h2><p>Прежде чем поставить обновление, телефон проверяет печать производителя. Изменился хотя бы один байт — печать не сходится, и телефон отказывается.</p>
+<div class="ac-remember"><p>Отпечаток скажет, не подменили ли письмо. Печать — кто его прислал.</p></div>
+<p class="ac-can">Проверить, что файл именно тот, который опубликовал автор. Дальше — те же отпечатки сторожат твои пароли, со щепоткой соли.</p></div>
+<h2>Попробуй сам</h2>
+<div id="ac-widget"><noscript>Для этой части нужен JavaScript.</noscript></div>
+<h2>Задания</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Урок пройден: <strong>печать цела ✓</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/ru/crypto-zero/open-padlocks/">← Открытые замки: запереть может любой, открыть — только ты</a><a class="btn primary" href="/academy/ru/crypto-zero/long-passwords/">Длинный пароль: добавь замку колёсико →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "crypto-zero", "slug": "fingerprint-and-seal", "badge": "Хранитель печати", "bonus": 50, "widget": {"name": "c0-seal", "opts": {}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "Посмотри на письмо на картинке. Какая отметка говорит, кто его прислал?", "explain": "Отпечаток — примета письма, печать — примета отправителя.", "level": 1, "options": ["Отпечаток", "Сургучная печать", "Почерк"], "digest": "4db5deff3c7938d500eb131ea4e3e8ee09e5a6b60881d343c94faa5e1ae967c7"}, {"id": "t2", "type": "choice", "points": 5, "q": "Что можно сделать, если знаешь хеш файла?", "level": 1, "options": ["Вернуть файл, если он потерялся", "Узнать, кто написал файл", "Увидеть, точно ли такая же твоя копия"], "digest": "1e8fd1abbc443588139e2c9f3b9e7fad78ae55be34a87d322264c11e41da3534"}, {"id": "t3", "type": "input", "points": 10, "q": "Сними отпечаток со слова ДОМ и учти места: Д = 5, О = 16, М = 14. Какая последняя цифра?", "hint": "5 × 1 + 16 × 2 + 14 × 3.", "example": "<p>Слово СОН: С = 19, О = 16, Н = 15.</p><ol><li>Первое место: 19 × 1 = 19.</li><li>Второе место: 16 × 2 = 32.</li><li>Третье место: 15 × 3 = 45.</li><li>19 + 32 + 45 = 96, последняя цифра — <b>6</b>.</li></ol>", "level": 2, "kind": "num", "digest": "fb27aaffc3bca3e5defbf97bd851d7d6425bc305b1523f4fce671debe187d53f"}, {"id": "t4", "type": "choice", "points": 10, "q": "Самый простой отпечаток только складывает буквы и не смотрит на места. Какое слово он не отличит от слова МЫШКА?", "hint": "Складывать ничего не нужно. Ищи слово, собранное ровно из тех же букв.", "example": "<p>Какое слово он не отличит от слова КРОТ: ГРОТ, КОРТ или КРОВ?</p><ol><li>В слове КРОТ буквы К, Р, О, Т.</li><li>В ГРОТ вместо К стоит Г. В КРОВ вместо Т стоит В.</li><li>В <b>КОРТ</b> те же четыре буквы в другом порядке, поэтому сумма та же.</li></ol>", "level": 2, "options": ["КРЫША", "МОШКА", "КАМЫШ", "МЫШКИ"], "digest": "08737c9663b612c54f3a20ce92a1b67c2a38f156dd6dcaef645cd326e4df83ed"}, {"id": "t5", "type": "input", "points": 15, "q": "Пришло письмо. Его отпечаток — 5, а печать — 14. Проверь печать: перемножь три числа 14 на циферблате с 33 часами.", "hint": "14 × 14 = 196 → 31, потому что 5 × 33 = 165. Потом 31 × 14.", "explain": "5 и 5: печать сходится, письмо настоящее.", "example": "<p>Другое письмо: отпечаток — 2, печать — 29.</p><ol><li>29 × 29 = 841 → 16, потому что 25 × 33 = 825.</li><li>16 × 29 = 464 → 2, потому что 14 × 33 = 462.</li><li>Под печатью <b>2</b>, и отпечаток — 2. Письмо настоящее.</li></ol>", "level": 2, "kind": "num", "digest": "568aebefc109896d88d9716ff1aa6eb026fc8de9851ac42cc277257bca2284e5"}, {"id": "t6", "type": "code", "points": 20, "q": "Своя машинка для отпечатков. <span class=\"c0-more\">Она складывает номера букв, но забывает об их местах. Переменная <code>place</code> сама считает 1, 2, 3 … Умножь каждый номер на его место.</span>", "hint": "Вместо <code>n</code> прибавляй <code>n * place</code>.", "example": "<p>Машинка, которая складывает квадраты — каждое число, умноженное само на себя.</p><ol><li>Начало: <code>total = 0</code>.</li><li>Для каждого числа: <code>total = total + n * n</code>.</li><li>Для 1, 2, 3: 1 + 4 + 9 = <b>14</b>.</li></ol>", "level": 3, "starter": {"py": "def fingerprint(numbers):\n    total = 0\n    place = 1\n    for n in numbers:\n        total = total + n        # допиши: учти место\n        place = place + 1\n    return total % 10            # последняя цифра\n", "js": "function fingerprint(numbers) {\n  let total = 0;\n  let place = 1;\n  for (const n of numbers) {\n    total = total + n;        // допиши: учти место\n    place = place + 1;\n  }\n  return total % 10;          // последняя цифра\n}\n"}, "check": {"fn": "fingerprint", "cases": [[[[12, 16, 20]], 4], [[[20, 16, 12]], 8], [[[19, 16, 15]], 6]]}}, {"id": "t7", "type": "code", "points": 20, "q": "Тот же ли это файл? <span class=\"c0-more\">В Python настоящий SHA-256 — это одна строка, спасибо библиотеке <code>hashlib</code>, готовому набору инструментов. В JavaScript такой короткой строки нет, поэтому там игрушечный отпечаток. Сейчас машинка говорит «одинаковые» про любые два файла. Пусть она сравнит их отпечатки.</span>", "hint": "Возьми <code>fingerprint(original)</code> и <code>fingerprint(copy)</code> и спроси, равны ли они.", "example": "<p>Одинаковой ли длины два слова?</p><ol><li>Длина слова: <code>len(a)</code> (в JavaScript — <code>a.length</code>).</li><li>Вопрос «равны?» сам даёт ответ «да» или «нет»: <code>return len(a) == len(b)</code>.</li><li>Для слов КОТ и ДОМ ответ — <b>True</b>.</li></ol>", "level": 3, "starter": {"py": "import hashlib\n\ndef fingerprint(text):\n    return hashlib.sha256(text.encode()).hexdigest()\n\ndef same(original, copy):\n    return True        # допиши: сравни два отпечатка\n", "js": "// игрушечный отпечаток: для учёбы, не для настоящих файлов\nfunction fingerprint(text) {\n  let h = 7;\n  for (const ch of text) h = (h * 31 + ch.codePointAt(0)) % 1000003;\n  return h;\n}\n\nfunction same(original, copy) {\n  return true;        // допиши: сравни два отпечатка\n}\n"}, "check": {"fn": "same", "cases": [[["cat", "cat"], true], [["cat", "car"], false], [["pay 100", "pay 900"], false]]}}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Инструменты безопасности, где всё доказуемо.</p>
+      </div>
+            <div>
+        <div class="colhead">Исправить ошибку</div>
+        <a href="/guides/repair-corrupted-zip/">Повреждённый ZIP-файл</a>
+        <a href="/guides/zip-file-wont-open/">ZIP не открывается</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/tools/zip-checker/">Проверить ZIP в браузере</a>
+        <a href="/guides/">Все руководства</a>
+      </div>
+      <div>
+        <div class="colhead">Продукты</div>
+        <a href="/studio/engine/">Полный движок — бесплатно в браузере</a>
+        <a href="/engine/">Как работает движок</a>
+        <a href="/recovery.html">Проверяемое восстановление ZIP</a>
+        <a href="/mobile.html">VERAQIS Archiver для Android</a>
+        <a href="/studio/">VERAQIS Studio (в браузере)</a>
+        <a href="/download.html">Загрузки и статус релизов</a>
+        <a href="/pricing.html">Цены</a>
+      </div>
+      <div>
+        <div class="colhead">Доказательства</div>
+        <a href="/reference/evidence-model/">Модель доказательств</a>
+        <a href="/testing.html">Журнал тестов</a>
+        <a href="/research/">Исследования</a>
+        <a href="/formats/zip/">Справочник по формату ZIP</a>
+        <a href="/formats/">Все справочники форматов</a>
+        <a href="/play/">Игры о безопасности архивов</a>
+        <a href="/reference/">Справочник и глоссарий</a>
+        <a href="/reports.html">Отчёты и проверка</a>
+      </div>
+      <div>
+        <div class="colhead">Компания</div>
+        <a href="/about.html">О VERAQIS</a>
+        <a href="/contact.html">Контакты и поддержка</a>
+        <a href="/security.html">Безопасность</a>
+        <a href="/changelog.html">Журнал изменений</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · <span class="mono">v0.2.1 beta</span></p>
+  </div>
+</footer>
+</body>
+</html>

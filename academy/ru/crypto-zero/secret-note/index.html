@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Секретная записка: сообщение, шифр, ключ | VERAQIS Academy</title>
+<meta name="description" content="Записка, коробка с замком и ключ — вся криптография в миниатюре. Сдвинь одну букву на один шаг, и твой первый шифр готов." />
+<link rel="canonical" href="https://veraqis.tech/academy/ru/crypto-zero/secret-note/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/crypto-zero/secret-note/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/crypto-zero/secret-note/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/crypto-zero/secret-note/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Секретная записка: сообщение, шифр, ключ" />
+<meta property="og:description" content="Записка, коробка с замком и ключ — вся криптография в миниатюре. Сдвинь одну букву на один шаг, и твой первый шифр готов." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/ru/crypto-zero/secret-note/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Академия", "item": "https://veraqis.tech/academy/ru/"}, {"@type": "ListItem", "position": 3, "name": "Криптография с нуля", "item": "https://veraqis.tech/academy/ru/crypto-zero/"}, {"@type": "ListItem", "position": 4, "name": "Секретная записка: сообщение, шифр, ключ", "item": "https://veraqis.tech/academy/ru/crypto-zero/secret-note/"}]}, {"@type": "LearningResource", "name": "Секретная записка: сообщение, шифр, ключ", "description": "Записка, коробка с замком и ключ — вся криптография в миниатюре. Сдвинь одну букву на один шаг, и твой первый шифр готов.", "inLanguage": "ru", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Криптография с нуля", "url": "https://veraqis.tech/academy/ru/crypto-zero/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Перейти к содержимому</a>
+<header class="vh"><nav aria-label="Главное меню">
+<a class="vlogo" href="/ru/" aria-label="VERAQIS, главная"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/ru/" class="in-group"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Курсы</span></a><a href="/academy/ru/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D-лаборатория</span></a><a href="/play/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Игры</span></a><a href="/tools/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Сервисы</span></a></div>
+<div class="vactions"><a href="/academy/crypto-zero/secret-note/" lang="en" aria-label="English version">EN</a>
+<a href="/ru/#catalog" aria-label="Поиск в каталоге"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Меню" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Меню</span></button><a class="vfallback" href="/ru/#catalog">Все</a></div></nav>
+<div popover id="vmore"><div><strong>Все разделы</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Закрыть">×</button></div><div class="vmenu"><a href="/ru/">Главная</a><a href="/ru/#catalog">Найти тему</a><a href="/academy/ru/profile/">Мой прогресс</a><a href="/academy/ru/qc-lab/q100/">Симулятор Q100</a><a href="/play/neon-rift/ru/">Neon Rift</a><a href="/studio/engine/">Восстановление файлов</a><a href="/contracts/">Договоры</a><a href="/mobile.html">Android</a><a href="/download.html">Скачать</a><a href="/guides/">Инструкции</a><a href="/research/">Исследования</a><a href="/docs.html">Документация</a><a href="/sqlite/">SQLite</a><a href="/archives/">Архивы</a><a href="/contact.html">Контакты</a></div></div></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/ru/crypto-zero/">Криптография с нуля</a> · урок 1 / 10</p>
+<h1>Секретная записка: сообщение, шифр, ключ</h1>
+<p class="lead">Записка, коробка с замком и ключ — вся криптография в миниатюре. Сдвинь одну букву на один шаг, и твой первый шифр готов.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/crypto/secret-note.jpg" alt="Деревянная шкатулка с латунными уголками открыта, из неё выглядывает сложенная записка. Рядом — открытый латунный замок и ключ." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">Записка — это сообщение. Коробка с замком — шифр. Ключ — то, что не дают чужим.</figcaption></figure>
+<div class="ac-story"><p class="who">Зачем это нужно</p><p>Твоя записка идёт к другу через пять пар чужих рук, и каждый может её развернуть. Как написать её так, чтобы понял только друг?</p><p><a href="#ac-widget">Хочешь сначала руками? Поверни латунное колесо ↓</a></p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>Записка в коробке с замком. <strong>Записка</strong> — это сообщение. <strong>Коробка с замком</strong> — шифр, то есть способ его спрятать. <strong>Ключ</strong> — маленький секрет, который есть только у вас двоих. Нести коробку может кто угодно: без ключа это просто коробка.</p></div>
+<div class="ac-tiny"><p>Вместо каждой буквы напишем следующую по алфавиту: К → Л, О → П, Т → У.</p><p class="ac-formula">КОТ → ЛПУ</p><p>Друг шагнёт на одну букву назад и прочитает: ЛПУ → КОТ.</p></div>
+<h2>Три слова для начала</h2><p><strong>Сообщение</strong> — то, что ты хочешь сказать: КОТ. <strong>Шифр</strong> — правило, после которого прочитать уже нельзя: «сдвинь каждую букву вперёд». <strong>Ключ</strong> — секретное число в этом правиле: на сколько шагов сдвигать. Здесь ключ — 1.</p>
+<p><strong>Зашифровать</strong> — значит запереть коробку. <strong>Расшифровать</strong> — открыть её ключом.</p>
+<h2>После Я снова А</h2><p>Какая буква идёт после Я? Напиши алфавит по кругу, и вопрос отпадёт сам: после Я снова А. С ключом 1 слово ЯМА превращается в АНБ.</p>
+<h2>Коробку знают все, ключ — нет</h2><p>Может, держать в секрете и само правило? Надолго не выйдет. Люди проговариваются, а приборы разбирают по винтику. Поэтому считают, что правило известно всем, и прячут только ключ. Узнали ключ — меняешь ключ, а коробка остаётся. Огюст Керкгоффс записал это в 1883 году, и правило до сих пор главное в этом ремесле.</p>
+<h2>Где это встречается сегодня</h2><p>Многие мессенджеры запирают коробку прямо в твоём телефоне, а ключ есть только в телефоне друга. Это называется <strong>сквозное шифрование</strong>: заперто от одного конца пути до другого. Компьютеры компании несут коробку, но заглянуть в неё не могут.</p>
+<div class="ac-remember"><p>Коробку знают все. Ключ — только двое.</p></div>
+<p class="ac-can">Запереть записку ключом и прочитать записку друга. Дальше — сколько продержится такой замок, если кто-то просто переберёт все ключи.</p></div>
+<h2>Попробуй сам</h2>
+<div id="ac-widget"><noscript>Для этой части нужен JavaScript.</noscript></div>
+<h2>Задания</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Урок пройден: <strong>записка заперта ✓</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/ru/crypto-zero/">← Криптография с нуля</a><a class="btn primary" href="/academy/ru/crypto-zero/count-the-keys/">Посчитай ключи: почему мало — это не защита →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "crypto-zero", "slug": "secret-note", "badge": "Хранитель записки", "bonus": 50, "widget": {"name": "c0-wheel", "opts": {}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "Один шаг вперёд по алфавиту. Во что превратится Б?", "level": 1, "options": ["А", "В", "Г"], "digest": "4db5deff3c7938d500eb131ea4e3e8ee09e5a6b60881d343c94faa5e1ae967c7"}, {"id": "t2", "type": "choice", "points": 5, "q": "«Сдвинь каждую букву на три шага вперёд». Что здесь ключ?", "explain": "Замени 3 на 5 — и у той же коробки уже другой ключ.", "level": 1, "options": ["Правило «сдвигай буквы»", "Алфавит", "Число шагов, то есть 3", "Буквы, которые получились"], "digest": "1e8fd1abbc443588139e2c9f3b9e7fad78ae55be34a87d322264c11e41da3534"}, {"id": "t3", "type": "input", "points": 10, "q": "Зашифруй слово ДОМ с ключом 1.", "hint": "По одному шагу вперёд для каждой буквы. После Д идёт Е.", "example": "<p>Зашифруем слово СОН с ключом 1.</p><ol><li>С → Т.</li><li>О → П.</li><li>Н → О.</li><li>Вместе: <b>ТПО</b>.</li></ol>", "level": 2, "kind": "text", "digest": "e4ed7438edc5637b1c2f884a68e8c7222a4a9fd009a27971acc2774f48559702"}, {"id": "t4", "type": "input", "points": 10, "q": "В записке написано ОЗФ. Ключ — 3. Что за слово?", "hint": "Расшифровать — значит шагать назад. Три шага назад от О: Н, М, Л. И не забудь букву Ё между Е и Ж.", "example": "<p>В записке ФЯЕД, ключ — 4.</p><ol><li>Четыре шага назад от Ф: У, Т, С, <b>Р</b>.</li><li>Я → <b>Ы</b>, Е → <b>Б</b>, Д → <b>А</b>, каждая на четыре шага назад.</li><li>Получилось слово <b>РЫБА</b>.</li></ol>", "level": 2, "kind": "text", "digest": "cbea89234b5f931b0e0aae861f74966209c541a12ec357d11d06012f780bd09f"}, {"id": "t5", "type": "input", "points": 15, "q": "Зашифруй слово ЯЗЫК с ключом 2. Осторожно, конец алфавита.", "hint": "После Я колесо крутится дальше: Я → А → Б.", "example": "<p>Зашифруем слово ЯХТА с ключом 2.</p><ol><li>Я — последняя буква. Два шага от неё: А, <b>Б</b>.</li><li>Х → Ч, Т → Ф, А → В.</li><li>Вместе: <b>БЧФВ</b>.</li></ol>", "level": 2, "kind": "text", "digest": "bc3245799be5435b1fa01c24dad10b8a489e2be0526cf868545938802b5e3303"}, {"id": "t6", "type": "code", "points": 20, "q": "Твоя первая программа: сдвинь одну букву. <span class=\"c0-more\"><strong>Функция</strong> — это маленькая машинка. Что-то кладёшь внутрь, она делает своё дело, а слово <code>return</code> отдаёт результат. Эта берёт букву и ключ. Компьютер считает места с нуля: А стоит на месте 0, Б — на 1, В — на 2. Одна строка не дописана: ключ нигде не прибавляется. Исправь её.</span>", "hint": "Новое место — это старое место плюс ключ. Плюс так и пишется: +.", "explain": "Вот и твой первый шифр в коде. Да, самый настоящий.", "example": "<p>Другая маленькая машинка прибавляет к числу пять.</p><ol><li>Она получает число: <code>def add_five(n):</code> (на JavaScript — <code>function add_five(n) {</code>).</li><li>Считает ответ: <code>answer = n + 5</code>.</li><li>Отдаёт его: <code>return answer</code>.</li><li>Проверка: <code>add_five(2)</code> даёт <b>7</b>.</li></ol>", "level": 3, "starter": {"py": "ALPHABET = \"АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ\"\n\ndef shift(letter, key):\n    place = ALPHABET.index(letter)      # где стоит буква\n    new_place = place                   # допиши эту строку: прибавь ключ\n    return ALPHABET[new_place % 33]     # % 33 ведёт от Я обратно к А\n", "js": "const ALPHABET = \"АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ\";\n\nfunction shift(letter, key) {\n  const place = ALPHABET.indexOf(letter);   // где стоит буква\n  const newPlace = place;                   // допиши эту строку: прибавь ключ\n  return ALPHABET[newPlace % 33];           // % 33 ведёт от Я обратно к А\n}\n"}, "check": {"fn": "shift", "cases": [[["А", 1], "Б"], [["К", 3], "Н"], [["Я", 1], "А"], [["М", 0], "М"]]}}, {"id": "t7", "type": "code", "points": 20, "q": "Теперь целое слово. <span class=\"c0-more\"><strong>Цикл</strong> повторяет одно и то же действие для каждой буквы слова. Результат сначала пустой и на каждом шаге растёт на одну букву. Сейчас к нему прибавляется старая буква. Сделай так, чтобы прибавлялась сдвинутая: машинка <code>shift</code> уже готова.</span>", "hint": "Вызови готовую машинку: <code>shift(letter, key)</code>.", "example": "<p>Машинка, которая удваивает каждую букву: АБ превращается в ААББ.</p><ol><li>Начинаем с пустого результата.</li><li>Для каждой буквы слова делаем: <code>result = result + letter + letter</code>.</li><li>Для АБ результат растёт так: АА, потом <b>ААББ</b>.</li></ol>", "level": 3, "starter": {"py": "ALPHABET = \"АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ\"\n\ndef shift(letter, key):\n    return ALPHABET[(ALPHABET.index(letter) + key) % 33]\n\ndef encrypt(word, key):\n    result = \"\"\n    for letter in word:\n        result = result + letter        # исправь строку: прибавь сдвинутую букву\n    return result\n", "js": "const ALPHABET = \"АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ\";\n\nfunction shift(letter, key) {\n  return ALPHABET[(ALPHABET.indexOf(letter) + key) % 33];\n}\n\nfunction encrypt(word, key) {\n  let result = \"\";\n  for (const letter of word) {\n    result = result + letter;        // исправь строку: прибавь сдвинутую букву\n  }\n  return result;\n}\n"}, "check": {"fn": "encrypt", "cases": [[["КОТ", 1], "ЛПУ"], [["ЯМА", 1], "АНБ"], [["ПРИВЕТ", 3], "ТУЛЕЗХ"]]}}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Инструменты безопасности, где всё доказуемо.</p>
+      </div>
+            <div>
+        <div class="colhead">Исправить ошибку</div>
+        <a href="/guides/repair-corrupted-zip/">Повреждённый ZIP-файл</a>
+        <a href="/guides/zip-file-wont-open/">ZIP не открывается</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/tools/zip-checker/">Проверить ZIP в браузере</a>
+        <a href="/guides/">Все руководства</a>
+      </div>
+      <div>
+        <div class="colhead">Продукты</div>
+        <a href="/studio/engine/">Полный движок — бесплатно в браузере</a>
+        <a href="/engine/">Как работает движок</a>
+        <a href="/recovery.html">Проверяемое восстановление ZIP</a>
+        <a href="/mobile.html">VERAQIS Archiver для Android</a>
+        <a href="/studio/">VERAQIS Studio (в браузере)</a>
+        <a href="/download.html">Загрузки и статус релизов</a>
+        <a href="/pricing.html">Цены</a>
+      </div>
+      <div>
+        <div class="colhead">Доказательства</div>
+        <a href="/reference/evidence-model/">Модель доказательств</a>
+        <a href="/testing.html">Журнал тестов</a>
+        <a href="/research/">Исследования</a>
+        <a href="/formats/zip/">Справочник по формату ZIP</a>
+        <a href="/formats/">Все справочники форматов</a>
+        <a href="/play/">Игры о безопасности архивов</a>
+        <a href="/reference/">Справочник и глоссарий</a>
+        <a href="/reports.html">Отчёты и проверка</a>
+      </div>
+      <div>
+        <div class="colhead">Компания</div>
+        <a href="/about.html">О VERAQIS</a>
+        <a href="/contact.html">Контакты и поддержка</a>
+        <a href="/security.html">Безопасность</a>
+        <a href="/changelog.html">Журнал изменений</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · <span class="mono">v0.2.1 beta</span></p>
+  </div>
+</footer>
+</body>
+</html>

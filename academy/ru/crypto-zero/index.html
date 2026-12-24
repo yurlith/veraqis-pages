@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Криптография с нуля | VERAQIS Academy</title>
+<meta name="description" content="Десять маленьких уроков о секретах — от сдвига на одну букву до защищённого канала, который ты собираешь своими руками. Каждый начинается со знакомой вещи: записка в коробке, велосипедный замок, два выключателя, банка краски, открытый навесной замок. Нужна только обычная арифметика. Задачи решаются на бумаге, прямо на странице, на Python или на JavaScript." />
+<link rel="canonical" href="https://veraqis.tech/academy/ru/crypto-zero/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/crypto-zero/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/crypto-zero/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/crypto-zero/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Криптография с нуля" />
+<meta property="og:description" content="Десять маленьких уроков о секретах — от сдвига на одну букву до защищённого канала, который ты собираешь своими руками. Каждый начинается со знакомой вещи: записка в коробке, велосипедный замок, два выключателя, банка краски, открытый навесной замок. Нужна только обычная арифметика. Задачи решаются на бумаге, прямо на странице, на Python или на JavaScript." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/ru/crypto-zero/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Академия", "item": "https://veraqis.tech/academy/ru/"}, {"@type": "ListItem", "position": 3, "name": "Криптография с нуля", "item": "https://veraqis.tech/academy/ru/crypto-zero/"}]}, {"@type": "Course", "name": "Криптография с нуля", "description": "Десять маленьких уроков о секретах — от сдвига на одну букву до защищённого канала, который ты собираешь своими руками. Каждый начинается со знакомой вещи: записка в коробке, велосипедный замок, два выключателя, банка краски, открытый навесной замок. Нужна только обычная арифметика. Задачи решаются на бумаге, прямо на странице, на Python или на JavaScript.", "inLanguage": "ru", "isAccessibleForFree": true, "provider": {"@type": "Organization", "name": "VERAQIS", "sameAs": "https://veraqis.tech/"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT5H"}, "offers": {"@type": "Offer", "price": 0, "priceCurrency": "EUR", "category": "Free"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Перейти к содержимому</a>
+<header class="vh"><nav aria-label="Главное меню">
+<a class="vlogo" href="/ru/" aria-label="VERAQIS, главная"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/ru/" class="in-group"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Курсы</span></a><a href="/academy/ru/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D-лаборатория</span></a><a href="/play/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Игры</span></a><a href="/tools/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Сервисы</span></a></div>
+<div class="vactions"><a href="/academy/crypto-zero/" lang="en" aria-label="English version">EN</a>
+<a href="/ru/#catalog" aria-label="Поиск в каталоге"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Меню" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Меню</span></button><a class="vfallback" href="/ru/#catalog">Все</a></div></nav>
+<div popover id="vmore"><div><strong>Все разделы</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Закрыть">×</button></div><div class="vmenu"><a href="/ru/">Главная</a><a href="/ru/#catalog">Найти тему</a><a href="/academy/ru/profile/">Мой прогресс</a><a href="/academy/ru/qc-lab/q100/">Симулятор Q100</a><a href="/play/neon-rift/ru/">Neon Rift</a><a href="/studio/engine/">Восстановление файлов</a><a href="/contracts/">Договоры</a><a href="/mobile.html">Android</a><a href="/download.html">Скачать</a><a href="/guides/">Инструкции</a><a href="/research/">Исследования</a><a href="/docs.html">Документация</a><a href="/sqlite/">SQLite</a><a href="/archives/">Архивы</a><a href="/contact.html">Контакты</a></div></div></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/ru/">Академия</a></p>
+<h1>Криптография с нуля</h1>
+<p class="lead">Десять маленьких уроков о секретах — от сдвига на одну букву до защищённого канала, который ты собираешь своими руками. Каждый начинается со знакомой вещи: записка в коробке, велосипедный замок, два выключателя, банка краски, открытый навесной замок. Нужна только обычная арифметика. Задачи решаются на бумаге, прямо на странице, на Python или на JavaScript.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap" data-course="crypto-zero" data-lessons="11">
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/crypto/course.jpg" alt="На тёмном деревянном столе латунное колесо с двумя кольцами букв, открытый латунный замок, ключ и белый конверт с красной сургучной печатью." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">К концу курса ты будешь знать, для чего нужна каждая из этих вещей.</figcaption></figure>
+<div class="ac-story"><p class="who">Перед началом</p><p><strong>Криптография</strong> — это ремесло, которое защищает сообщения. Звучит как занятие для гениев, но собрана она из маленьких и простых деталей.</p><p>Каждый урок начинается с вещи, которую можно подержать в руках. Сначала картинка, потом самый маленький пример и только потом — слово и формула. Забудешь слово — вспомни вещь, и слово вернётся.</p><p>Возьми карандаш и бумагу: большинство задач решается за минуту-другую. Рядом с каждой задачей посложнее есть похожая, уже решённая. Последние задачи урока повторяют те же шаги в коде. Программировать ещё не приходилось? Первая из них всё объяснит.</p></div>
+<div class="ac-course-progress" role="progressbar"><span></span></div>
+<ol class="ac-lessons"><li data-lesson="crypto-zero/secret-note" data-tasks="8"><a href="/academy/ru/crypto-zero/secret-note/"><span class="ac-num">1</span><span><strong>Секретная записка: сообщение, шифр, ключ</strong><br><span class="note">Записка, коробка с замком и ключ — вся криптография в миниатюре. Сдвинь одну букву на один шаг, и твой первый шифр готов.</span></span><span class="ac-done"></span></a></li><li data-lesson="crypto-zero/count-the-keys" data-tasks="8"><a href="/academy/ru/crypto-zero/count-the-keys/"><span class="ac-num">2</span><span><strong>Посчитай ключи: почему мало — это не защита</strong><br><span class="note">Замок хорош настолько, насколько много ключей придётся перепробовать чужому. Одно колёсико — десять, и каждое новое умножает их на десять.</span></span><span class="ac-done"></span></a></li><li data-lesson="crypto-zero/worn-buttons" data-tasks="8"><a href="/academy/ru/crypto-zero/worn-buttons/"><span class="ac-num">3</span><span><strong>Стёртые кнопки: буквы выдают себя сами</strong><br><span class="note">Надень на каждую букву свою маску — и ключей станет больше, чем можно перебрать. Но одни буквы мы пишем гораздо чаще других, и этого маска не прячет.</span></span><span class="ac-done"></span></a></li><li data-lesson="crypto-zero/two-switches" data-tasks="8"><a href="/academy/ru/crypto-zero/two-switches/"><span class="ac-num">4</span><span><strong>Два выключателя, одна лампа: шифр, которым можно щёлкать</strong><br><span class="note">Один выключатель — это один бит, самый маленький кусочек информации. А два выключателя на одной лампе — машинка, из которой собраны современные шифры.</span></span><span class="ac-done"></span></a></li><li data-lesson="crypto-zero/one-time-page" data-tasks="8"><a href="/academy/ru/crypto-zero/one-time-page/"><span class="ac-num">5</span><span><strong>Страница на один раз: шифр, который не взломать</strong><br><span class="note">Есть шифр, который не взломает никакой компьютер, даже самый быстрый. Ему нужна страница случайных битов: её используют один раз и сжигают.</span></span><span class="ac-done"></span></a></li><li data-lesson="crypto-zero/clock-arithmetic" data-tasks="8"><a href="/academy/ru/crypto-zero/clock-arithmetic/"><span class="ac-num">6</span><span><strong>Арифметика на циферблате: 10 + 5 = 3</strong><br><span class="note">На часах 10 + 5 = 3, и никто не спорит. На таком же циферблате, только с большим числом часов, считает современная криптография.</span></span><span class="ac-done"></span></a></li><li data-lesson="crypto-zero/mixing-paint" data-tasks="8"><a href="/academy/ru/crypto-zero/mixing-paint/"><span class="ac-num">7</span><span><strong>Смешай краску: секрет, о котором договорились при всех</strong><br><span class="note">Вы ни разу не виделись, и каждое слово слышат все. А через минуту у вас есть общий секрет, которого не знает никто другой. Понадобится только краска.</span></span><span class="ac-done"></span></a></li><li data-lesson="crypto-zero/open-padlocks" data-tasks="8"><a href="/academy/ru/crypto-zero/open-padlocks/"><span class="ac-num">8</span><span><strong>Открытые замки: запереть может любой, открыть — только ты</strong><br><span class="note">Раздай всему свету открытые замки, а ключ оставь дома. Теперь тебе может тайно написать кто угодно, даже незнакомый человек.</span></span><span class="ac-done"></span></a></li><li data-lesson="crypto-zero/fingerprint-and-seal" data-tasks="8"><a href="/academy/ru/crypto-zero/fingerprint-and-seal/"><span class="ac-num">9</span><span><strong>Отпечаток и печать: не подменили ли письмо и кто его прислал</strong><br><span class="note">Замок прячет письмо. А как заметить, что в нём подменили одну цифру? И как узнать, кто его написал? Помогут две старые вещи: отпечаток пальца и сургучная печать.</span></span><span class="ac-done"></span></a></li><li data-lesson="crypto-zero/long-passwords" data-tasks="8"><a href="/academy/ru/crypto-zero/long-passwords/"><span class="ac-num">10</span><span><strong>Длинный пароль: добавь замку колёсико</strong><br><span class="note">Пароль — это кодовый замок, и собираешь его ты. Можно взять знаки похитрее, а можно добавить колёсиков. Посчитаем, что сильнее.</span></span><span class="ac-done"></span></a></li><li data-lesson="crypto-zero/final-mission" data-tasks="8"><a href="/academy/ru/crypto-zero/final-mission/"><span class="ac-num">★</span><span><strong>Финальная миссия: защищённый канал из четырёх инструментов</strong><br><span class="note">Краска, выключатели, отпечаток, печать. Пусти их в дело в правильном порядке — и одно маленькое число проедет мимо чужих глаз, никем не прочитанное и не подменённое.</span></span><span class="ac-done"></span></a></li></ol>
+<div data-ending="crypto-zero" data-lessons="11" hidden><figure class="ac-scene ac-pic"><img src="/assets/academy/zero/crypto/ending.jpg" alt="Вскрытый конверт с красной печатью, развёрнутое письмо, открытый замок и ключ к нему." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">Открыто, проверено, прочитано.</figcaption></figure><div class="ac-story"><p class="who">Письмо дошло</p><p><strong>НИКТО ЕГО НЕ ПРОЧИТАЛ. НИКТО НЕ ПОДМЕНИЛ. И ТЫ ЗНАЕШЬ, КТО ЕГО ПРИСЛАЛ.</strong></p><p>Коробка, замок с колёсиками, стёртые кнопки, два выключателя, страница для огня, циферблат, краска, открытые замки, отпечаток, печать. Теперь эти десять вещей твои. Ты узнаешь их каждый раз, когда кто-нибудь скажет «ключ», «хеш» или «подпись».</p><p>Куда дальше: <a href="/academy/ru/rescue-math/">спасти повреждённый архив</a> — там те же выключатели и отпечатки — или <a href="/academy/ru/qc-lab/lab3d/">заглянуть внутрь квантового компьютера</a>, машины, из-за которой криптографы меняют краску и замки.</p></div></div>
+</div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Инструменты безопасности, где всё доказуемо.</p>
+      </div>
+            <div>
+        <div class="colhead">Исправить ошибку</div>
+        <a href="/guides/repair-corrupted-zip/">Повреждённый ZIP-файл</a>
+        <a href="/guides/zip-file-wont-open/">ZIP не открывается</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/tools/zip-checker/">Проверить ZIP в браузере</a>
+        <a href="/guides/">Все руководства</a>
+      </div>
+      <div>
+        <div class="colhead">Продукты</div>
+        <a href="/studio/engine/">Полный движок — бесплатно в браузере</a>
+        <a href="/engine/">Как работает движок</a>
+        <a href="/recovery.html">Проверяемое восстановление ZIP</a>
+        <a href="/mobile.html">VERAQIS Archiver для Android</a>
+        <a href="/studio/">VERAQIS Studio (в браузере)</a>
+        <a href="/download.html">Загрузки и статус релизов</a>
+        <a href="/pricing.html">Цены</a>
+      </div>
+      <div>
+        <div class="colhead">Доказательства</div>
+        <a href="/reference/evidence-model/">Модель доказательств</a>
+        <a href="/testing.html">Журнал тестов</a>
+        <a href="/research/">Исследования</a>
+        <a href="/formats/zip/">Справочник по формату ZIP</a>
+        <a href="/formats/">Все справочники форматов</a>
+        <a href="/play/">Игры о безопасности архивов</a>
+        <a href="/reference/">Справочник и глоссарий</a>
+        <a href="/reports.html">Отчёты и проверка</a>
+      </div>
+      <div>
+        <div class="colhead">Компания</div>
+        <a href="/about.html">О VERAQIS</a>
+        <a href="/contact.html">Контакты и поддержка</a>
+        <a href="/security.html">Безопасность</a>
+        <a href="/changelog.html">Журнал изменений</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · <span class="mono">v0.2.1 beta</span></p>
+  </div>
+</footer>
+</body>
+</html>

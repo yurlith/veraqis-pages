@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Посчитай ключи: почему мало — это не защита | VERAQIS Academy</title>
+<meta name="description" content="Замок хорош настолько, насколько много ключей придётся перепробовать чужому. Одно колёсико — десять, и каждое новое умножает их на десять." />
+<link rel="canonical" href="https://veraqis.tech/academy/ru/crypto-zero/count-the-keys/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/crypto-zero/count-the-keys/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/crypto-zero/count-the-keys/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/crypto-zero/count-the-keys/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Посчитай ключи: почему мало — это не защита" />
+<meta property="og:description" content="Замок хорош настолько, насколько много ключей придётся перепробовать чужому. Одно колёсико — десять, и каждое новое умножает их на десять." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/ru/crypto-zero/count-the-keys/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Академия", "item": "https://veraqis.tech/academy/ru/"}, {"@type": "ListItem", "position": 3, "name": "Криптография с нуля", "item": "https://veraqis.tech/academy/ru/crypto-zero/"}, {"@type": "ListItem", "position": 4, "name": "Посчитай ключи: почему мало — это не защита", "item": "https://veraqis.tech/academy/ru/crypto-zero/count-the-keys/"}]}, {"@type": "LearningResource", "name": "Посчитай ключи: почему мало — это не защита", "description": "Замок хорош настолько, насколько много ключей придётся перепробовать чужому. Одно колёсико — десять, и каждое новое умножает их на десять.", "inLanguage": "ru", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Криптография с нуля", "url": "https://veraqis.tech/academy/ru/crypto-zero/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Перейти к содержимому</a>
+<header class="vh"><nav aria-label="Главное меню">
+<a class="vlogo" href="/ru/" aria-label="VERAQIS, главная"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/ru/" class="in-group"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Курсы</span></a><a href="/academy/ru/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D-лаборатория</span></a><a href="/play/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Игры</span></a><a href="/tools/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Сервисы</span></a></div>
+<div class="vactions"><a href="/academy/crypto-zero/count-the-keys/" lang="en" aria-label="English version">EN</a>
+<a href="/ru/#catalog" aria-label="Поиск в каталоге"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Меню" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Меню</span></button><a class="vfallback" href="/ru/#catalog">Все</a></div></nav>
+<div popover id="vmore"><div><strong>Все разделы</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Закрыть">×</button></div><div class="vmenu"><a href="/ru/">Главная</a><a href="/ru/#catalog">Найти тему</a><a href="/academy/ru/profile/">Мой прогресс</a><a href="/academy/ru/qc-lab/q100/">Симулятор Q100</a><a href="/play/neon-rift/ru/">Neon Rift</a><a href="/studio/engine/">Восстановление файлов</a><a href="/contracts/">Договоры</a><a href="/mobile.html">Android</a><a href="/download.html">Скачать</a><a href="/guides/">Инструкции</a><a href="/research/">Исследования</a><a href="/docs.html">Документация</a><a href="/sqlite/">SQLite</a><a href="/archives/">Архивы</a><a href="/contact.html">Контакты</a></div></div></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/ru/crypto-zero/">Криптография с нуля</a> · урок 2 / 10</p>
+<h1>Посчитай ключи: почему мало — это не защита</h1>
+<p class="lead">Замок хорош настолько, насколько много ключей придётся перепробовать чужому. Одно колёсико — десять, и каждое новое умножает их на десять.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/crypto/count-the-keys.jpg" alt="Велосипедный тросовый замок с четырьмя стальными колёсиками с цифрами." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">Четыре колёсика, на каждом десять цифр. Это много ключей или мало?</figcaption></figure>
+<div class="ac-story"><p class="who">Зачем это нужно</p><p>Ты оставляешь велосипед у магазина. На замке одно колёсико с цифрами, и терпеливому прохожему хватит десяти попыток. Сколько колёсиков нужно, чтобы спокойно пойти за мороженым?</p><p><a href="#ac-widget">Хочешь сначала руками? Открой велосипедный замок ↓</a></p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>Велосипедный замок с колёсиками. Одно положение всех колёсиков — это один <strong>ключ</strong>. Перебрать их подряд может любой, у кого есть время. Защищает тебя только одно: сколько их.</p></div>
+<div class="ac-tiny"><p>Одно колёсико с цифрами от 0 до 9 — десять попыток. Два колёсика: каждая из десяти цифр первого может встать рядом с каждой из десяти цифр второго.</p><p class="ac-formula">10 × 10 = 100</p><p>Четыре колёсика: 10 × 10 × 10 × 10 = 10 000.</p></div>
+<h2>Новое колёсико умножает</h2><p>Кажется, что пятое колёсико добавит десять попыток. Нет: у каждого из 10 000 старых положений теперь десять вариантов, и всего их 100 000. Каждое колёсико делает работу в десять раз длиннее. Математики пишут это коротко: 10⁴ значит «перемножь четыре десятки». Это называется <strong>степень</strong>.</p>
+<h2>Колесо с буквами — слабый замок</h2><p>Сколько ключей у колеса из первого урока? В алфавите 33 буквы, и сдвиг на 33 возвращает каждую букву домой. Остаётся 32 настоящих ключа (в английском алфавите — 25). Выпиши 32 строчки, и одна из них окажется понятной. Пробовать все ключи подряд — это <strong>полный перебор</strong>: никакой хитрости, одно терпение.</p>
+<h2>А сколько хватит?</h2><p>При одной попытке в секунду четыре колёсика продержатся не больше 10 000 секунд. Это 2 часа 47 минут. Но компьютер может делать миллиард попыток в секунду, и ему хватит одной стотысячной доли секунды.</p>
+<p>Поэтому у современных шифров замок на 128 колёсиков, и на каждом всего два знака, 0 и 1. Количество ключей — число из 39 цифр. При миллиарде попыток в секунду на перебор ушло бы около 10²² лет, это единица и 22 нуля. А Вселенной примерно 14 миллиардов лет.</p>
+<h2>Где это встречается сегодня</h2><p>У кода телефона из четырёх цифр те же 10 000 комбинаций, что и у велосипедного замка. Телефон спасает другое: число попыток ограничено, и после нескольких ошибок он заставляет ждать.</p>
+<div class="ac-remember"><p>Каждое колёсико умножает на десять. Мало ключей — нет замка.</p></div>
+<p class="ac-can">Посчитать, сколько продержится замок: число ключей разделить на число попыток в секунду. Дальше — шифр, у которого ключей тьма, а он всё равно себя выдаёт.</p></div>
+<h2>Попробуй сам</h2>
+<div id="ac-widget"><noscript>Для этой части нужен JavaScript.</noscript></div>
+<h2>Задания</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Урок пройден: <strong>ключи посчитаны ✓</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/ru/crypto-zero/secret-note/">← Секретная записка: сообщение, шифр, ключ</a><a class="btn primary" href="/academy/ru/crypto-zero/worn-buttons/">Стёртые кнопки: буквы выдают себя сами →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "crypto-zero", "slug": "count-the-keys", "badge": "Счётчик ключей", "bonus": 50, "widget": {"name": "c0-lock", "opts": {}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "Одно колёсико с цифрами от 0 до 9. Сколько попыток понадобится самое большее?", "explain": "Ноль тоже считается: 0, 1, 2 … 9 — это десять цифр.", "level": 1, "options": ["9", "10", "100"], "digest": "4db5deff3c7938d500eb131ea4e3e8ee09e5a6b60881d343c94faa5e1ae967c7"}, {"id": "t2", "type": "choice", "points": 5, "q": "К замку добавили ещё одно колёсико с цифрами. Что стало с количеством комбинаций?", "level": 1, "options": ["Их стало на 10 больше", "Их стало вдвое больше", "Их стало в 10 раз больше"], "digest": "1e8fd1abbc443588139e2c9f3b9e7fad78ae55be34a87d322264c11e41da3534"}, {"id": "t3", "type": "input", "points": 10, "q": "На замке три колёсика с цифрами. Одна попытка — 3 секунды. За сколько минут можно перебрать все комбинации?", "hint": "Сначала посчитай попытки: 10 × 10 × 10. Потом секунды. Потом раздели на 60.", "example": "<p>Два колёсика, одна попытка — 6 секунд.</p><ol><li>Попытки: 10 × 10 = 100.</li><li>Секунды: 100 × 6 = 600.</li><li>Минуты: 600 ÷ 60 = <b>10</b>.</li></ol>", "level": 2, "kind": "num", "digest": "ca7dbdb31ac147f213140b87e046602a4d31272460d3de5855df1c6966b5963c"}, {"id": "t4", "type": "input", "points": 10, "q": "Иногда нужная комбинация попадается рано, иногда поздно. В среднем — на полпути. Сколько это примерно попыток для замка с четырьмя колёсиками?", "hint": "Возьми половину от 10 × 10 × 10 × 10.", "example": "<p>Тот же вопрос для трёх колёсиков.</p><ol><li>Всего комбинаций: 10 × 10 × 10 = 1000.</li><li>Половина: 1000 ÷ 2 = <b>500</b>.</li></ol>", "level": 2, "kind": "num", "digest": "818da53232a6b133685c7c56825dbce66d6cff14f78fc8f2fc35c089789299af"}, {"id": "t5", "type": "input", "points": 15, "q": "Слово из трёх букв сдвинули на 1, 2 или 3 шага. В записке НЖД. Шагни назад с каждым ключом по очереди. Какое слово получилось?", "hint": "С ключом 1 выходит МЁГ. Это не слово. Теперь попробуй ключ 2.", "example": "<p>В записке ОЦН, ключ снова 1, 2 или 3.</p><ol><li>Ключ 1, шаг назад: НХМ. Не слово.</li><li>Ключ 2, два шага назад: МФЛ. Не слово.</li><li>Ключ 3, три шага назад: <b>ЛУК</b>. Нашли.</li></ol>", "level": 2, "kind": "text", "digest": "a983787bdf37f6fc340110c70138e4c59ea267e6cf69e78ffc342a766b03e911"}, {"id": "t6", "type": "code", "points": 20, "q": "Посчитай комбинации любого замка. <span class=\"c0-more\">Программа начинает с единицы и делает по одному кругу на каждое колёсико. Но по пути ничего не меняется. Что должно происходить с результатом, когда добавляется ещё одно колёсико?</span>", "hint": "Каждое колёсико увеличивает число в десять раз. «Умножить» пишется *.", "example": "<p>Складываем лист бумаги: каждый сгиб удваивает число слоёв.</p><ol><li>Начинаем с одного слоя: <code>layers = 1</code>.</li><li>На каждый сгиб повторяем: <code>layers = layers * 2</code>.</li><li>Три сгиба: 1 → 2 → 4 → <b>8</b> слоёв.</li></ol>", "level": 3, "starter": {"py": "def combinations(wheels):\n    result = 1\n    for wheel in range(wheels):\n        result = result          # допиши эту строку: ещё одно колёсико\n    return result\n", "js": "function combinations(wheels) {\n  let result = 1;\n  for (let wheel = 0; wheel < wheels; wheel++) {\n    result = result;          // допиши эту строку: ещё одно колёсико\n  }\n  return result;\n}\n"}, "check": {"fn": "combinations", "cases": [[[1], 10], [[2], 100], [[4], 10000], [[6], 1000000]]}}, {"id": "t7", "type": "code", "points": 20, "q": "Пусть все ключи переберёт компьютер. <span class=\"c0-more\">В задаче 5 ты смотришь на каждую строчку и спрашиваешь: это слово? Компьютер этого не знает, поэтому мы скажем ему, какое слово искать. Он идёт по ключам, и <strong>если</strong> сдвинутый текст — это нужное слово, возвращает ключ. Вопрос после <code>if</code> не дописан. «Равно ли?» в коде пишется <code>==</code> (в JavaScript — <code>===</code>).</span>", "hint": "Сравни две вещи: <code>text</code> и <code>word</code>.", "explain": "Тридцать два ключа компьютер перебирает быстрее, чем ты моргнёшь. Поэтому у настоящих шифров их так много.", "example": "<p>Машинка, которая находит место буквы в слове.</p><ol><li>Идём по местам: 0, 1, 2 …</li><li>На каждом спрашиваем: <code>if word[place] == letter:</code></li><li>Если да, отдаём место: <code>return place</code>.</li><li>Для буквы Б в слове РЫБА ответ — <b>2</b>, потому что считаем с нуля.</li></ol>", "level": 3, "starter": {"py": "ALPHABET = \"АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ\"\n\ndef shift_back(text, key):\n    return \"\".join(ALPHABET[(ALPHABET.index(ch) - key) % 33] for ch in text)\n\ndef find_key(secret, word):\n    for key in range(1, 33):\n        text = shift_back(secret, key)\n        if False:                # допиши: этот текст — наше слово?\n            return key\n    return 0\n", "js": "const ALPHABET = \"АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ\";\n\nfunction shift_back(text, key) {\n  return [...text].map((ch) => ALPHABET[(ALPHABET.indexOf(ch) - key + 33) % 33]).join(\"\");\n}\n\nfunction find_key(secret, word) {\n  for (let key = 1; key < 33; key++) {\n    const text = shift_back(secret, key);\n    if (false) {                // допиши: этот текст — наше слово?\n      return key;\n    }\n  }\n  return 0;\n}\n"}, "check": {"fn": "find_key", "cases": [[["ЛПУ", "КОТ"], 1], [["ТУЛЕЗХ", "ПРИВЕТ"], 3], [["ФХНЖЙЧ", "ПРИВЕТ"], 5], [["КОТ", "ДОМ"], 0]]}}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Инструменты безопасности, где всё доказуемо.</p>
+      </div>
+            <div>
+        <div class="colhead">Исправить ошибку</div>
+        <a href="/guides/repair-corrupted-zip/">Повреждённый ZIP-файл</a>
+        <a href="/guides/zip-file-wont-open/">ZIP не открывается</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/tools/zip-checker/">Проверить ZIP в браузере</a>
+        <a href="/guides/">Все руководства</a>
+      </div>
+      <div>
+        <div class="colhead">Продукты</div>
+        <a href="/studio/engine/">Полный движок — бесплатно в браузере</a>
+        <a href="/engine/">Как работает движок</a>
+        <a href="/recovery.html">Проверяемое восстановление ZIP</a>
+        <a href="/mobile.html">VERAQIS Archiver для Android</a>
+        <a href="/studio/">VERAQIS Studio (в браузере)</a>
+        <a href="/download.html">Загрузки и статус релизов</a>
+        <a href="/pricing.html">Цены</a>
+      </div>
+      <div>
+        <div class="colhead">Доказательства</div>
+        <a href="/reference/evidence-model/">Модель доказательств</a>
+        <a href="/testing.html">Журнал тестов</a>
+        <a href="/research/">Исследования</a>
+        <a href="/formats/zip/">Справочник по формату ZIP</a>
+        <a href="/formats/">Все справочники форматов</a>
+        <a href="/play/">Игры о безопасности архивов</a>
+        <a href="/reference/">Справочник и глоссарий</a>
+        <a href="/reports.html">Отчёты и проверка</a>
+      </div>
+      <div>
+        <div class="colhead">Компания</div>
+        <a href="/about.html">О VERAQIS</a>
+        <a href="/contact.html">Контакты и поддержка</a>
+        <a href="/security.html">Безопасность</a>
+        <a href="/changelog.html">Журнал изменений</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · <span class="mono">v0.2.1 beta</span></p>
+  </div>
+</footer>
+</body>
+</html>

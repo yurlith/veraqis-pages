@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Mixing paint: a secret agreed in front of everyone | VERAQIS Academy</title>
+<meta name="description" content="You have never met, and everybody hears every word. A minute later you share a secret that nobody else knows. All it takes is paint." />
+<link rel="canonical" href="https://veraqis.tech/academy/crypto-zero/mixing-paint/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/crypto-zero/mixing-paint/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/crypto-zero/mixing-paint/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/crypto-zero/mixing-paint/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Mixing paint: a secret agreed in front of everyone" />
+<meta property="og:description" content="You have never met, and everybody hears every word. A minute later you share a secret that nobody else knows. All it takes is paint." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/crypto-zero/mixing-paint/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Academy", "item": "https://veraqis.tech/academy/"}, {"@type": "ListItem", "position": 3, "name": "Cryptography from zero", "item": "https://veraqis.tech/academy/crypto-zero/"}, {"@type": "ListItem", "position": 4, "name": "Mixing paint: a secret agreed in front of everyone", "item": "https://veraqis.tech/academy/crypto-zero/mixing-paint/"}]}, {"@type": "LearningResource", "name": "Mixing paint: a secret agreed in front of everyone", "description": "You have never met, and everybody hears every word. A minute later you share a secret that nobody else knows. All it takes is paint.", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Cryptography from zero", "url": "https://veraqis.tech/academy/crypto-zero/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header class="vh"><nav aria-label="Main">
+<a class="vlogo" href="/" aria-label="VERAQIS home"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/" class="in-group"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Courses</span></a><a href="/academy/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D Lab</span></a><a href="/play/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Games</span></a><a href="/tools/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Tools</span></a></div>
+<div class="vactions"><a href="/academy/ru/crypto-zero/mixing-paint/" lang="ru" aria-label="Русская версия">RU</a>
+<a href="/#catalog" aria-label="Search catalog"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Menu" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button><a class="vfallback" href="/#catalog">All</a></div></nav>
+<div popover id="vmore"><div><strong>All sections</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Close">×</button></div><div class="vmenu"><a href="/">Home</a><a href="/#catalog">Find a topic</a><a href="/academy/profile/">My progress</a><a href="/academy/qc-lab/q100/">Q100 simulator</a><a href="/play/neon-rift/">Neon Rift</a><a href="/studio/engine/">File recovery</a><a href="/contracts/">Contracts</a><a href="/mobile.html">Android</a><a href="/download.html">Downloads</a><a href="/guides/">Guides</a><a href="/research/">Research</a><a href="/docs.html">Documentation</a><a href="/sqlite/">SQLite</a><a href="/archives/">Archives</a><a href="/contact.html">Contact</a></div></div></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/crypto-zero/">Cryptography from zero</a> · lesson 7 / 10</p>
+<h1>Mixing paint: a secret agreed in front of everyone</h1>
+<p class="lead">You have never met, and everybody hears every word. A minute later you share a secret that nobody else knows. All it takes is paint.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/crypto/mixing-paint.jpg" alt="Three open cans of paint: red, yellow and blue. In front of them stand two glasses, one with orange paint, one with green." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">Everybody sees the yellow can and the two glasses. Red and blue never leave home.</figcaption></figure>
+<div class="ac-story"><p class="who">Why you need this</p><p>You are writing to someone for the first time. You both need the same key, but there is no secret road for it: whatever you send, others can read. Can two people make a key out loud?</p><p><a href="#ac-widget">Hands first? Mix the paint ↓</a></p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>Paint. Pouring two paints together takes a second. Getting them apart again is impossible.</p></div>
+<div class="ac-tiny"><p>A can of yellow stands on the table, and everybody sees it. You secretly take red. Your friend secretly takes blue. You send yellow + red, your friend sends yellow + blue. Each of you adds your own secret to the glass that has arrived.</p><p class="ac-formula">yellow + blue + red = yellow + red + blue</p><p>Both have the same colour. And nobody has ever seen the red or the blue on its own.</p></div>
+<h2>The same with numbers</h2><p>Instead of the yellow paint take the number 5 and a clock with 23 hours. Everybody knows both. Instead of mixing, multiply fives, as many as your secret says.</p>
+<p>Your secret is 6: six fives give 8. Your friend’s secret is 15: fifteen fives give 19. You call out 8, your friend calls out 19. Now you multiply six 19s together, and your friend multiplies fifteen 8s:</p>
+<p class="ac-formula">19⁶ mod 23 = 2 &nbsp;·&nbsp; 8¹⁵ mod 23 = 2</p><p>Both get 2. That is your common key.</p>
+<h2>Why it comes out the same</h2><p>Both times 6 × 15 = 90 fives were multiplied together. The order does not matter, just as with paint.</p>
+<h2>Why a stranger cannot unmix it</h2><p>The stranger has heard 23, 5, 8 and 19. To get the key they must find out how many fives make 8. With 23 hours that is a minute’s work. A real clock has so many hours that the number alone is 617 digits long, and nobody knows a quick way for an ordinary computer.</p>
+<p>Whitfield Diffie and Martin Hellman published the idea in 1976, so it is called the <strong>Diffie–Hellman key exchange</strong>. It has one gap: a glass of paint does not say who sent it. The wax seal in lesson 9 will close it.</p>
+<h2>Where you meet this today</h2><p>Every time a page opens over https, your browser and the site mix paint in a split second, using a modern version of this idea. It is part of what the little padlock next to the address stands for. (Some browsers no longer draw the padlock. The protection is the same.)</p>
+<div class="ac-remember"><p>Glasses travel, cans stay at home.</p></div>
+<p class="ac-can">Agree on a secret number with a friend across a noisy room. Next: what to do if your friend is asleep and cannot mix anything.</p></div>
+<h2>Try it</h2>
+<div id="ac-widget"><noscript>This part needs JavaScript.</noscript></div>
+<h2>Tasks</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Lesson complete: <strong>common colour ✓</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/crypto-zero/clock-arithmetic/">← Clock arithmetic: 10 + 5 = 3</a><a class="btn primary" href="/academy/crypto-zero/open-padlocks/">Open padlocks: anyone can lock, only you can open →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "crypto-zero", "slug": "mixing-paint", "badge": "Paint diplomat", "bonus": 50, "widget": {"name": "c0-paint", "opts": {}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "What never leaves your home?", "level": 1, "options": ["The glass with the mixture", "The can with your secret paint", "The common yellow paint"], "digest": "4db5deff3c7938d500eb131ea4e3e8ee09e5a6b60881d343c94faa5e1ae967c7"}, {"id": "t2", "type": "choice", "points": 5, "q": "Why do both of you end up with the same colour?", "level": 1, "options": ["You agreed on the colour beforehand", "Yellow is stronger than the other paints", "Both glasses hold the same three paints"], "digest": "1e8fd1abbc443588139e2c9f3b9e7fad78ae55be34a87d322264c11e41da3534"}, {"id": "t3", "type": "input", "points": 10, "q": "A clock with 23 hours and the number 5. Your secret is 3, so multiply three fives. What number do you call out?", "hint": "5 × 5 = 25 → 2. One more jump: × 5.", "example": "<p>The secret is 4, so four fives.</p><ol><li>5 × 5 = 25, one circle of 23 away: 2.</li><li>2 × 5 = 10.</li><li>10 × 5 = 50, two circles (46) away: <b>4</b>.</li><li>You call out 4.</li></ol>", "level": 2, "kind": "num", "digest": "ba8d058625b54aebe7a37ee9c6d43dacf864c589d310da161b97646301bf942b"}, {"id": "t4", "type": "input", "points": 10, "q": "Your friend calls out 4. Your secret is still 3, so multiply three fours. What is the common key?", "hint": "4 × 4 × 4 = 64. Two full circles of 23 are 46.", "example": "<p>The friend calls out 10, and your secret is 2.</p><ol><li>Two tens: 10 × 10 = 100.</li><li>Four full circles are 4 × 23 = 92.</li><li>100 − 92 = <b>8</b>. That is the common key.</li></ol>", "level": 2, "kind": "num", "digest": "16df553cf69d96ab7db43d360613ba665654dadfc2e889d18df17fd3c93585c3"}, {"id": "t5", "type": "input", "points": 15, "q": "Now sit in your friend’s chair. Their secret is 4, and they heard 10 from you. Multiply four tens on the clock with 23 hours.", "hint": "Two tens: 100 → 8. Four tens are two tens and two tens more: 8 × 8.", "explain": "18 on both sides. And nobody in the room heard 18.", "example": "<p>In the last example the friend’s secret was 3, and you had called out 2.</p><ol><li>Three twos: 2 × 2 × 2 = 8.</li><li>No full circle, so the key is <b>8</b>.</li><li>You had got 8 as well. It fits.</li></ol>", "level": 2, "kind": "num", "digest": "df746486e7eb1b2780afb4bb4d1ab819a5de8ea1aedd0b5e992606f8a6957cbf"}, {"id": "t6", "type": "code", "points": 20, "q": "What do you call out? <span class=\"c0-more\">The machine <code>clock_power</code> from lesson 6 is ready: base, how many times, hours on the clock. Now your secret goes straight out of the door! Send the mixture instead: 5 to the power of the secret on the clock with 23 hours.</span>", "hint": "Three things go into the brackets: 5, <code>secret</code>, 23.", "example": "<p>The same for another clock: the number 3 and 7 hours.</p><ol><li>Everybody knows 3 and 7.</li><li>The secret says how many threes: <code>return clock_power(3, secret, 7)</code>.</li><li>For the secret 4 you get <b>4</b>, as in lesson 6.</li></ol>", "level": 3, "starter": {"py": "def clock_power(base, times, hours):\n    result = 1\n    for jump in range(times):\n        result = result * base % hours\n    return result\n\ndef to_send(secret):\n    return secret        # fix this line: send the mixture\n", "js": "function clock_power(base, times, hours) {\n  let result = 1;\n  for (let jump = 0; jump < times; jump++) {\n    result = result * base % hours;\n  }\n  return result;\n}\n\nfunction to_send(secret) {\n  return secret;        // fix this line: send the mixture\n}\n"}, "check": {"fn": "to_send", "cases": [[[6], 8], [[15], 19], [[3], 10], [[1], 5]]}}, {"id": "t7", "type": "code", "points": 20, "q": "And the common key. <span class=\"c0-more\">A number has arrived from your friend: <code>received</code>. Multiply it by itself as many times as your own secret says, on the same clock with 23 hours.</span>", "hint": "Now the base is not 5 but the number that came.", "explain": "Look at the checks: 19 with the secret 6 and 8 with the secret 15 give the same 2.", "example": "<p>Always take two of the number that came.</p><ol><li>The number that came is the base, 2 is how many times.</li><li><code>return clock_power(received, 2, 23)</code></li><li>For 10: 10 × 10 = 100 → <b>8</b>.</li></ol>", "level": 3, "starter": {"py": "def clock_power(base, times, hours):\n    result = 1\n    for jump in range(times):\n        result = result * base % hours\n    return result\n\ndef common_key(received, secret):\n    return received        # fix this line: add your secret\n", "js": "function clock_power(base, times, hours) {\n  let result = 1;\n  for (let jump = 0; jump < times; jump++) {\n    result = result * base % hours;\n  }\n  return result;\n}\n\nfunction common_key(received, secret) {\n  return received;        // fix this line: add your secret\n}\n"}, "check": {"fn": "common_key", "cases": [[[19, 6], 2], [[8, 15], 2], [[4, 3], 18], [[10, 4], 18]]}}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Proof-first safety tools.</p>
+      </div>
+      <div>
+        <div class="colhead">Fix an error</div>
+        <a href="/guides/repair-corrupted-zip/">Corrupted ZIP file</a>
+        <a href="/guides/zip-file-wont-open/">A ZIP that will not open</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/guides/compressed-zipped-folder-is-invalid/">“Compressed (zipped) Folder is invalid”</a>
+        <a href="/guides/7-zip-errors/">7-Zip error messages</a>
+        <a href="/guides/tar-gz-errors/">tar / gzip: unexpected end of file</a>
+        <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
+        <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Repair a file</div>
+        <a href="/engine/structural-repair/">ZIP, TAR, GZIP, ISO repair</a>
+        <a href="/engine/repair-pdf/">Repair a PDF</a>
+        <a href="/engine/recover-office-documents/">Recover DOCX, XLSX, PPTX</a>
+        <a href="/engine/recover-sqlite-database/">Recover a SQLite database</a>
+        <a href="/engine/7z-recovery/">Recover a 7z archive</a>
+        <a href="/engine/open-rar-online/">Open a RAR file online</a>
+        <a href="/engine/check-file-integrity/">Check if a file is corrupted</a>
+        <a href="/tools/">All browser tools</a>
+      </div>
+      <div>
+        <div class="colhead">Products</div>
+        <a href="/studio/engine/">Full engine — free in your browser</a>
+        <a href="/engine/">How the engine works</a>
+        <a href="/recovery.html">Verified ZIP recovery</a>
+        <a href="/mobile.html">VERAQIS Archiver for Android</a>
+        <a href="/studio/">VERAQIS Studio (in-browser)</a>
+        <a href="/download.html">Downloads &amp; release status</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <div class="colhead">Evidence</div>
+        <a href="/reference/evidence-model/">Evidence model</a>
+        <a href="/testing.html">Test record</a>
+        <a href="/research/">Research</a>
+        <a href="/formats/zip/">ZIP format reference</a>
+        <a href="/formats/">All format references</a>
+        <a href="/play/">Archive safety games</a>
+        <a href="/reference/">Reference &amp; glossary</a>
+        <a href="/reports.html">Reports &amp; verification</a>
+      </div>
+      <div>
+        <div class="colhead">Company</div>
+        <a href="/about.html">About VERAQIS</a>
+        <a href="/contact.html">Contact / Support</a>
+        <a href="/security.html">Security</a>
+        <a href="/changelog.html">Changelog</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · offline-first, no telemetry · <span class="mono">v0.2.1 beta</span> ·
+      this site is statically hosted and does not upload files or send telemetry.
+      <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>

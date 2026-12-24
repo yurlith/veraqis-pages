@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>A fingerprint and a seal: was it changed, and who sent it? | VERAQIS Academy</title>
+<meta name="description" content="A lock hides a letter. But how do you notice that one digit in it was changed? And how do you know who wrote it? Two old things help: a fingerprint and a wax seal." />
+<link rel="canonical" href="https://veraqis.tech/academy/crypto-zero/fingerprint-and-seal/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/crypto-zero/fingerprint-and-seal/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/crypto-zero/fingerprint-and-seal/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/crypto-zero/fingerprint-and-seal/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="A fingerprint and a seal: was it changed, and who sent it?" />
+<meta property="og:description" content="A lock hides a letter. But how do you notice that one digit in it was changed? And how do you know who wrote it? Two old things help: a fingerprint and a wax seal." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/crypto-zero/fingerprint-and-seal/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Academy", "item": "https://veraqis.tech/academy/"}, {"@type": "ListItem", "position": 3, "name": "Cryptography from zero", "item": "https://veraqis.tech/academy/crypto-zero/"}, {"@type": "ListItem", "position": 4, "name": "A fingerprint and a seal: was it changed, and who sent it?", "item": "https://veraqis.tech/academy/crypto-zero/fingerprint-and-seal/"}]}, {"@type": "LearningResource", "name": "A fingerprint and a seal: was it changed, and who sent it?", "description": "A lock hides a letter. But how do you notice that one digit in it was changed? And how do you know who wrote it? Two old things help: a fingerprint and a wax seal.", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Cryptography from zero", "url": "https://veraqis.tech/academy/crypto-zero/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header class="vh"><nav aria-label="Main">
+<a class="vlogo" href="/" aria-label="VERAQIS home"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/" class="in-group"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Courses</span></a><a href="/academy/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D Lab</span></a><a href="/play/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Games</span></a><a href="/tools/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Tools</span></a></div>
+<div class="vactions"><a href="/academy/ru/crypto-zero/fingerprint-and-seal/" lang="ru" aria-label="Русская версия">RU</a>
+<a href="/#catalog" aria-label="Search catalog"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Menu" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button><a class="vfallback" href="/#catalog">All</a></div></nav>
+<div popover id="vmore"><div><strong>All sections</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Close">×</button></div><div class="vmenu"><a href="/">Home</a><a href="/#catalog">Find a topic</a><a href="/academy/profile/">My progress</a><a href="/academy/qc-lab/q100/">Q100 simulator</a><a href="/play/neon-rift/">Neon Rift</a><a href="/studio/engine/">File recovery</a><a href="/contracts/">Contracts</a><a href="/mobile.html">Android</a><a href="/download.html">Downloads</a><a href="/guides/">Guides</a><a href="/research/">Research</a><a href="/docs.html">Documentation</a><a href="/sqlite/">SQLite</a><a href="/archives/">Archives</a><a href="/contact.html">Contact</a></div></div></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/crypto-zero/">Cryptography from zero</a> · lesson 9 / 10</p>
+<h1>A fingerprint and a seal: was it changed, and who sent it?</h1>
+<p class="lead">A lock hides a letter. But how do you notice that one digit in it was changed? And how do you know who wrote it? Two old things help: a fingerprint and a wax seal.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/crypto/fingerprint-and-seal.jpg" alt="A letter on a wooden table. On it are an ink fingerprint and a red wax seal with a picture of a key. The gold ring that made the seal lies next to the letter." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">The print belongs to the letter. The seal belongs to the sender.</figcaption></figure>
+<div class="ac-story"><p class="who">Why you need this</p><p>You download a game from someone else’s site. The author has published the fingerprint of the real file. Compare two short lines, and you know whether you got the same file.</p><p><a href="#ac-widget">Hands first? Take a letter’s fingerprint ↓</a></p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>A letter with two marks. The <strong>fingerprint</strong> belongs to the letter itself, as if paper had fingers: every letter has its own, and nobody can rebuild the letter from the print. The <strong>wax seal</strong> belongs to the sender: only one ring in the world can press it, and anyone can compare it.</p></div>
+<div class="ac-tiny"><p>A home-made fingerprint. Let A = 1, B = 2 … Z = 26. Add up the letters and keep only the last digit.</p><p class="ac-formula">CAT = 3 + 1 + 20 = 24 → 4</p><p>Change one letter: CAR = 3 + 1 + 18 = 22 → 2. The print is different, so the change is noticed.</p></div>
+<h2>Making it better</h2><p>ACT is made of the same letters as CAT, so its print is 4 as well. Let the places count too: the first letter once, the second twice, the third three times. Now CAT gives 3 + 2 + 60 = 65 → 5, and ACT gives 1 + 6 + 60 = 67 → 7.</p>
+<p>That is better. But there are only ten possible prints, so different words with the same print turn up all the time.</p>
+<h2>The real thing</h2><p>The fingerprint of a file is called a <strong>hash</strong>. One of the best-known recipes is SHA-256. It gives 64 signs, whether you feed it one word or a whole film. Change one letter, and everything changes:</p>
+<p class="ac-formula">cat → 77af778b… &nbsp;·&nbsp; car → 2b2961a4…</p><p>Nobody can turn a hash back into the file. And nobody has ever found two files with the same SHA-256.</p>
+<h2>The seal</h2><p>A stranger could change the letter and write a new print under it. So the author locks the print with the private key from lesson 8. This is called a <strong>digital signature</strong>. In small numbers: the print is 4, and seven 4s on the clock with 33 hours give 16. That is the seal. Anyone can check it with the public key, the number 3:</p>
+<p class="ac-formula">16 × 16 × 16 = 4096 → 4</p><p>Four and four: the letter is whole, and it comes from the owner of the ring.</p>
+<h2>Where you meet this today</h2><p>Before your phone installs an update, it checks the maker’s seal. If a single byte has changed, the seal does not fit, and the phone refuses.</p>
+<div class="ac-remember"><p>The print shows whether it was changed. The seal shows who sent it.</p></div>
+<p class="ac-can">Check that a file is exactly the one its author published. Next: the same fingerprints guard your passwords, with a pinch of salt.</p></div>
+<h2>Try it</h2>
+<div id="ac-widget"><noscript>This part needs JavaScript.</noscript></div>
+<h2>Tasks</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Lesson complete: <strong>seal intact ✓</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/crypto-zero/open-padlocks/">← Open padlocks: anyone can lock, only you can open</a><a class="btn primary" href="/academy/crypto-zero/long-passwords/">Long passwords: add a wheel to the lock →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "crypto-zero", "slug": "fingerprint-and-seal", "badge": "Keeper of the seal", "bonus": 50, "widget": {"name": "c0-seal", "opts": {}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "Look at the letter in the picture. Which mark shows who sent it?", "explain": "The fingerprint belongs to the letter, the seal belongs to the sender.", "level": 1, "options": ["The fingerprint", "The wax seal", "The handwriting"], "digest": "4db5deff3c7938d500eb131ea4e3e8ee09e5a6b60881d343c94faa5e1ae967c7"}, {"id": "t2", "type": "choice", "points": 5, "q": "What can you do with the hash of a file?", "level": 1, "options": ["Get the file back if it is lost", "Find out who wrote the file", "See whether your copy is exactly the same"], "digest": "1e8fd1abbc443588139e2c9f3b9e7fad78ae55be34a87d322264c11e41da3534"}, {"id": "t3", "type": "input", "points": 10, "q": "Take the print of DOG and count the places: D = 4, O = 15, G = 7. What is the last digit?", "hint": "4 × 1 + 15 × 2 + 7 × 3.", "example": "<p>The word SUN: S = 19, U = 21, N = 14.</p><ol><li>First place: 19 × 1 = 19.</li><li>Second place: 21 × 2 = 42.</li><li>Third place: 14 × 3 = 42.</li><li>19 + 42 + 42 = 103, the last digit is <b>3</b>.</li></ol>", "level": 2, "kind": "num", "digest": "246cbf802a24b93e318c0f34bce2fbeb29ad838991c6c306eb1aa94313bc5b9c"}, {"id": "t4", "type": "choice", "points": 10, "q": "The simplest print only adds up the letters and does not look at places. Which word can it not tell from NOTE?", "hint": "No need to add anything up. Look for a word made of exactly the same letters.", "example": "<p>Which word can it not tell from STOP: SHOP, POTS or STAR?</p><ol><li>STOP has the letters S, T, O, P.</li><li>SHOP has an H instead of T. STAR has A and R instead of O and P.</li><li><b>POTS</b> has the same four letters in another order, so the sum is the same.</li></ol>", "level": 2, "options": ["VOTE", "NOSE", "TONE", "NOTES"], "digest": "08737c9663b612c54f3a20ce92a1b67c2a38f156dd6dcaef645cd326e4df83ed"}, {"id": "t5", "type": "input", "points": 15, "q": "A letter arrives. Its print is 5, and the seal is 14. Check the seal: multiply three 14s on the clock with 33 hours.", "hint": "14 × 14 = 196 → 31, because 5 × 33 = 165. Then 31 × 14.", "explain": "5 and 5: the seal fits, the letter is genuine.", "example": "<p>Another letter: the print is 2, the seal is 29.</p><ol><li>29 × 29 = 841 → 16, because 25 × 33 = 825.</li><li>16 × 29 = 464 → 2, because 14 × 33 = 462.</li><li>The seal hides <b>2</b>, and the print is 2. The letter is genuine.</li></ol>", "level": 2, "kind": "num", "digest": "568aebefc109896d88d9716ff1aa6eb026fc8de9851ac42cc277257bca2284e5"}, {"id": "t6", "type": "code", "points": 20, "q": "Your own fingerprint machine. <span class=\"c0-more\">It adds up the numbers of the letters, but forgets about their places. The variable <code>place</code> counts 1, 2, 3 … by itself. Multiply every number by its place.</span>", "hint": "Instead of <code>n</code> add <code>n * place</code>.", "example": "<p>A machine that adds up squares, each number times itself.</p><ol><li>Start: <code>total = 0</code>.</li><li>For each number: <code>total = total + n * n</code>.</li><li>For 1, 2, 3: 1 + 4 + 9 = <b>14</b>.</li></ol>", "level": 3, "starter": {"py": "def fingerprint(numbers):\n    total = 0\n    place = 1\n    for n in numbers:\n        total = total + n        # fix this line: count the place\n        place = place + 1\n    return total % 10            # the last digit\n", "js": "function fingerprint(numbers) {\n  let total = 0;\n  let place = 1;\n  for (const n of numbers) {\n    total = total + n;        // fix this line: count the place\n    place = place + 1;\n  }\n  return total % 10;          // the last digit\n}\n"}, "check": {"fn": "fingerprint", "cases": [[[[3, 1, 20]], 5], [[[1, 3, 20]], 7], [[[19, 21, 14]], 3]]}}, {"id": "t7", "type": "code", "points": 20, "q": "Is it the same file? <span class=\"c0-more\">In Python the real SHA-256 is one line, thanks to the library <code>hashlib</code>, a ready set of tools. JavaScript has no such short line, so there you get a small toy print. The machine now says “the same” about any two files. Let it compare their prints.</span>", "hint": "Take <code>fingerprint(original)</code> and <code>fingerprint(copy)</code> and ask whether they are equal.", "example": "<p>Do two words have the same length?</p><ol><li>The length of a word: <code>len(a)</code> (JavaScript: <code>a.length</code>).</li><li>The question “equal?” already gives the answer yes or no: <code>return len(a) == len(b)</code>.</li><li>For CAT and DOG the answer is <b>True</b>.</li></ol>", "level": 3, "starter": {"py": "import hashlib\n\ndef fingerprint(text):\n    return hashlib.sha256(text.encode()).hexdigest()\n\ndef same(original, copy):\n    return True        # fix this line: compare the two prints\n", "js": "// a toy fingerprint: good for learning, not for real files\nfunction fingerprint(text) {\n  let h = 7;\n  for (const ch of text) h = (h * 31 + ch.codePointAt(0)) % 1000003;\n  return h;\n}\n\nfunction same(original, copy) {\n  return true;        // fix this line: compare the two prints\n}\n"}, "check": {"fn": "same", "cases": [[["cat", "cat"], true], [["cat", "car"], false], [["pay 100", "pay 900"], false]]}}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Proof-first safety tools.</p>
+      </div>
+      <div>
+        <div class="colhead">Fix an error</div>
+        <a href="/guides/repair-corrupted-zip/">Corrupted ZIP file</a>
+        <a href="/guides/zip-file-wont-open/">A ZIP that will not open</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/guides/compressed-zipped-folder-is-invalid/">“Compressed (zipped) Folder is invalid”</a>
+        <a href="/guides/7-zip-errors/">7-Zip error messages</a>
+        <a href="/guides/tar-gz-errors/">tar / gzip: unexpected end of file</a>
+        <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
+        <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Repair a file</div>
+        <a href="/engine/structural-repair/">ZIP, TAR, GZIP, ISO repair</a>
+        <a href="/engine/repair-pdf/">Repair a PDF</a>
+        <a href="/engine/recover-office-documents/">Recover DOCX, XLSX, PPTX</a>
+        <a href="/engine/recover-sqlite-database/">Recover a SQLite database</a>
+        <a href="/engine/7z-recovery/">Recover a 7z archive</a>
+        <a href="/engine/open-rar-online/">Open a RAR file online</a>
+        <a href="/engine/check-file-integrity/">Check if a file is corrupted</a>
+        <a href="/tools/">All browser tools</a>
+      </div>
+      <div>
+        <div class="colhead">Products</div>
+        <a href="/studio/engine/">Full engine — free in your browser</a>
+        <a href="/engine/">How the engine works</a>
+        <a href="/recovery.html">Verified ZIP recovery</a>
+        <a href="/mobile.html">VERAQIS Archiver for Android</a>
+        <a href="/studio/">VERAQIS Studio (in-browser)</a>
+        <a href="/download.html">Downloads &amp; release status</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <div class="colhead">Evidence</div>
+        <a href="/reference/evidence-model/">Evidence model</a>
+        <a href="/testing.html">Test record</a>
+        <a href="/research/">Research</a>
+        <a href="/formats/zip/">ZIP format reference</a>
+        <a href="/formats/">All format references</a>
+        <a href="/play/">Archive safety games</a>
+        <a href="/reference/">Reference &amp; glossary</a>
+        <a href="/reports.html">Reports &amp; verification</a>
+      </div>
+      <div>
+        <div class="colhead">Company</div>
+        <a href="/about.html">About VERAQIS</a>
+        <a href="/contact.html">Contact / Support</a>
+        <a href="/security.html">Security</a>
+        <a href="/changelog.html">Changelog</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · offline-first, no telemetry · <span class="mono">v0.2.1 beta</span> ·
+      this site is statically hosted and does not upload files or send telemetry.
+      <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>

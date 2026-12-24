@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Two switches, one lamp: a cipher you can flip | VERAQIS Academy</title>
+<meta name="description" content="One switch is one bit, the smallest piece of information. Two switches on one lamp make the little machine that modern ciphers are built from." />
+<link rel="canonical" href="https://veraqis.tech/academy/crypto-zero/two-switches/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/crypto-zero/two-switches/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/crypto-zero/two-switches/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/crypto-zero/two-switches/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Two switches, one lamp: a cipher you can flip" />
+<meta property="og:description" content="One switch is one bit, the smallest piece of information. Two switches on one lamp make the little machine that modern ciphers are built from." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/crypto-zero/two-switches/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Academy", "item": "https://veraqis.tech/academy/"}, {"@type": "ListItem", "position": 3, "name": "Cryptography from zero", "item": "https://veraqis.tech/academy/crypto-zero/"}, {"@type": "ListItem", "position": 4, "name": "Two switches, one lamp: a cipher you can flip", "item": "https://veraqis.tech/academy/crypto-zero/two-switches/"}]}, {"@type": "LearningResource", "name": "Two switches, one lamp: a cipher you can flip", "description": "One switch is one bit, the smallest piece of information. Two switches on one lamp make the little machine that modern ciphers are built from.", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Cryptography from zero", "url": "https://veraqis.tech/academy/crypto-zero/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header class="vh"><nav aria-label="Main">
+<a class="vlogo" href="/" aria-label="VERAQIS home"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/" class="in-group"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Courses</span></a><a href="/academy/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D Lab</span></a><a href="/play/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Games</span></a><a href="/tools/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Tools</span></a></div>
+<div class="vactions"><a href="/academy/ru/crypto-zero/two-switches/" lang="ru" aria-label="Русская версия">RU</a>
+<a href="/#catalog" aria-label="Search catalog"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Menu" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button><a class="vfallback" href="/#catalog">All</a></div></nav>
+<div popover id="vmore"><div><strong>All sections</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Close">×</button></div><div class="vmenu"><a href="/">Home</a><a href="/#catalog">Find a topic</a><a href="/academy/profile/">My progress</a><a href="/academy/qc-lab/q100/">Q100 simulator</a><a href="/play/neon-rift/">Neon Rift</a><a href="/studio/engine/">File recovery</a><a href="/contracts/">Contracts</a><a href="/mobile.html">Android</a><a href="/download.html">Downloads</a><a href="/guides/">Guides</a><a href="/research/">Research</a><a href="/docs.html">Documentation</a><a href="/sqlite/">SQLite</a><a href="/archives/">Archives</a><a href="/contact.html">Contact</a></div></div></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/crypto-zero/">Cryptography from zero</a> · lesson 4 / 10</p>
+<h1>Two switches, one lamp: a cipher you can flip</h1>
+<p class="lead">One switch is one bit, the smallest piece of information. Two switches on one lamp make the little machine that modern ciphers are built from.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/crypto/two-switches.jpg" alt="Two old porcelain switches on a wall: the left lever points up, the right one points down. The bulb between them is lit." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">The levers point different ways, and the lamp is lit. Turn both the same way, and it goes dark.</figcaption></figure>
+<div class="ac-story"><p class="who">Why you need this</p><p>A long corridor has a switch at each end. You turn the light on at one end, walk through and turn it off at the other. How does the lamp know what to do?</p><p><a href="#ac-widget">Hands first? Flip a switch ↓</a></p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>A corridor lamp with two switches. Both in the same position: the lamp is dark. In different positions: the lamp is lit. One switch is your message, the other is your key, and the lamp is all that a stranger sees.</p></div>
+<div class="ac-tiny"><p>Write 1 for “up” or “lit” and 0 for “down” or “dark”. The sign ⊕ means “two switches on one lamp”. The message is 1 and the key is 1. The switches are the same, so the lamp is dark:</p><p class="ac-formula">1 ⊕ 1 = 0</p><p>Your friend receives 0 and flips in the same key: 0 ⊕ 1 = 1. The message is back.</p></div>
+<h2>One switch is one bit</h2><p>A <strong>bit</strong> is the smallest piece of information: 0 or 1 and nothing else. Eight bits in a row are called a <strong>byte</strong>, and that is enough for one letter. In almost every computer the letter M is 01001101.</p>
+<p>Numbers fit into switches too. Give four switches the prices 8, 4, 2, 1 and add up the ones that are up. So 1001 is 8 + 1 = 9.</p>
+<h2>The rule has a name</h2><p>“Same gives 0, different gives 1” is called <strong>XOR</strong>. It is short for <em>exclusive or</em>: one or the other, but not both. Long messages are done column by column, with one lamp for each pair:</p>
+<p class="ac-formula">1011 ⊕ 0110 = 1101</p>
+<h2>Flip twice and you are back</h2><p>Flip a switch twice, and the lamp is as it was before. That is why the same key both locks and unlocks. You do not need a second rule for decrypting:</p>
+<p class="ac-formula">1101 ⊕ 0110 = 1011</p>
+<h2>Where you meet this today</h2><p>When a page opens over <strong>https</strong>, the locked way of loading a page, your browser does this millions of times. The cipher stretches a short key into a long row of random-looking bits and XORs the page with it.</p>
+<div class="ac-remember"><p>Same, dark. Different, lit. Flip twice and you are back.</p></div>
+<p class="ac-can">Lock and unlock a row of bits with nothing but a pencil. Next: what happens if the key is a page that is used only once.</p></div>
+<h2>Try it</h2>
+<div id="ac-widget"><noscript>This part needs JavaScript.</noscript></div>
+<h2>Tasks</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Lesson complete: <strong>lamp understood ✓</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/crypto-zero/worn-buttons/">← Worn buttons: letters give themselves away</a><a class="btn primary" href="/academy/crypto-zero/one-time-page/">A page used once: the cipher nobody can break →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "crypto-zero", "slug": "two-switches", "badge": "Switch master", "bonus": 50, "widget": {"name": "c0-switches", "opts": {}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "One switch is up, the other is down. What does the lamp do?", "level": 1, "options": ["It is lit: the positions are different", "It is dark: one of the switches is down", "It depends on which one is up"], "digest": "da4b67039c7ca8ed14115bb85bc65f336f31da1753be32d6e411519e5998c971"}, {"id": "t2", "type": "choice", "points": 5, "q": "The lamp is lit. You flip the key switch twice. And now?", "explain": "The first flip changes the lamp, the second one changes it back.", "level": 1, "options": ["It is dark: every flip changes it", "It depends on the other switch", "It is lit, as before"], "digest": "1e8fd1abbc443588139e2c9f3b9e7fad78ae55be34a87d322264c11e41da3534"}, {"id": "t3", "type": "input", "points": 10, "q": "Four pairs of switches: 1010 ⊕ 0110 = ?", "hint": "Write one number under the other and go column by column. First column: 1 and 0 are different.", "example": "<p>1100 ⊕ 1010</p><ol><li>First column: 1 and 1 are the same → 0.</li><li>Second: 1 and 0 are different → 1.</li><li>Third: 0 and 1 are different → 1.</li><li>Fourth: 0 and 0 are the same → 0.</li><li>Together: <b>0110</b>.</li></ol>", "level": 2, "kind": "bin", "digest": "bfcb8d68dd0e498018b90e8ffd1adf8c356bff6f6424fc609f9320e349e797fe"}, {"id": "t4", "type": "input", "points": 10, "q": "You receive 1101. The key is 0111. What was the message?", "hint": "Unlocking works exactly like locking: received ⊕ key.", "example": "<p>You receive 0011, the key is 0101.</p><ol><li>Write them one under the other.</li><li>0 and 0 → 0. 0 and 1 → 1. 1 and 0 → 1. 1 and 1 → 0.</li><li>The message was <b>0110</b>.</li><li>Check: 0110 ⊕ 0101 = 0011, just what arrived.</li></ol>", "level": 2, "kind": "bin", "digest": "e79bed3f5c888605d809581c88844605fe0bfd26e36311cd369e3f90244ff5a6"}, {"id": "t5", "type": "input", "points": 15, "q": "A whole byte. The letter M is 01001101. Encrypt it with the key 00110110.", "hint": "Where the key has 0, copy the bit. Where the key has 1, flip it.", "example": "<p>The letter A is 01000001. The key is 00001111.</p><ol><li>The first four bits of the key are 0, so copy: 0100.</li><li>The last four bits of the key are 1, so flip 0001 → 1110.</li><li>Together: <b>01001110</b>. To a computer this is the letter N.</li></ol>", "level": 2, "kind": "bin", "digest": "7bd7f04dd5e20eac3ded79b24feddb89ef3c615ae3f26ce6f4f875b62dfd1d2b"}, {"id": "t6", "type": "code", "points": 20, "q": "Build the lamp in code. <span class=\"c0-more\">The machine takes two bits and returns the lamp. The first case is ready: if the switches are the same (<code>==</code>), it returns 0. The word <code>else</code> means “otherwise”. What must it return then?</span>", "hint": "Different switches: the lamp is lit. And lit is 1.", "example": "<p>Another lamp: it is lit only when both switches are up.</p><ol><li>Ask: <code>if a == 1 and b == 1:</code></li><li>If yes, return 1.</li><li><code>else:</code> return 0.</li><li>Only the pair 1 and 1 gives <b>1</b>, all others give 0.</li></ol>", "level": 3, "starter": {"py": "def lamp(a, b):\n    if a == b:\n        return 0        # same: dark\n    else:\n        return 0        # fix this line: different switches\n", "js": "function lamp(a, b) {\n  if (a === b) {\n    return 0;        // same: dark\n  } else {\n    return 0;        // fix this line: different switches\n  }\n}\n"}, "check": {"fn": "lamp", "cases": [[[0, 0], 0], [[0, 1], 1], [[1, 0], 1], [[1, 1], 0]]}}, {"id": "t7", "type": "code", "points": 20, "q": "Encrypt a whole list of numbers. <span class=\"c0-more\">Computers have XOR built in. In Python and JavaScript it is the sign <code>^</code>, and it flips all the bits of a number at once. The machine takes numbers one by one and puts them into the result. Now they go in unlocked.</span>", "hint": "Between <code>n</code> and <code>key</code> goes the sign <code>^</code>.", "explain": "Notice the second check: the same machine with the same key brought the numbers back.", "example": "<p>A machine that adds ten to every number of a list.</p><ol><li>Start with an empty list: <code>result = []</code>.</li><li>For each number put the new one in: <code>result.append(n + 10)</code> (JavaScript: <code>result.push(n + 10)</code>).</li><li>From 1, 2 you get <b>11, 12</b>.</li></ol>", "level": 3, "starter": {"py": "def crypt(numbers, key):\n    result = []\n    for n in numbers:\n        result.append(n)        # fix this line: n XOR key\n    return result\n", "js": "function crypt(numbers, key) {\n  const result = [];\n  for (const n of numbers) {\n    result.push(n);        // fix this line: n XOR key\n  }\n  return result;\n}\n"}, "check": {"fn": "crypt", "cases": [[[[77, 65, 84], 54], [123, 119, 98]], [[[123, 119, 98], 54], [77, 65, 84]], [[[5], 0], [5]]]}}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Proof-first safety tools.</p>
+      </div>
+      <div>
+        <div class="colhead">Fix an error</div>
+        <a href="/guides/repair-corrupted-zip/">Corrupted ZIP file</a>
+        <a href="/guides/zip-file-wont-open/">A ZIP that will not open</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/guides/compressed-zipped-folder-is-invalid/">“Compressed (zipped) Folder is invalid”</a>
+        <a href="/guides/7-zip-errors/">7-Zip error messages</a>
+        <a href="/guides/tar-gz-errors/">tar / gzip: unexpected end of file</a>
+        <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
+        <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Repair a file</div>
+        <a href="/engine/structural-repair/">ZIP, TAR, GZIP, ISO repair</a>
+        <a href="/engine/repair-pdf/">Repair a PDF</a>
+        <a href="/engine/recover-office-documents/">Recover DOCX, XLSX, PPTX</a>
+        <a href="/engine/recover-sqlite-database/">Recover a SQLite database</a>
+        <a href="/engine/7z-recovery/">Recover a 7z archive</a>
+        <a href="/engine/open-rar-online/">Open a RAR file online</a>
+        <a href="/engine/check-file-integrity/">Check if a file is corrupted</a>
+        <a href="/tools/">All browser tools</a>
+      </div>
+      <div>
+        <div class="colhead">Products</div>
+        <a href="/studio/engine/">Full engine — free in your browser</a>
+        <a href="/engine/">How the engine works</a>
+        <a href="/recovery.html">Verified ZIP recovery</a>
+        <a href="/mobile.html">VERAQIS Archiver for Android</a>
+        <a href="/studio/">VERAQIS Studio (in-browser)</a>
+        <a href="/download.html">Downloads &amp; release status</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <div class="colhead">Evidence</div>
+        <a href="/reference/evidence-model/">Evidence model</a>
+        <a href="/testing.html">Test record</a>
+        <a href="/research/">Research</a>
+        <a href="/formats/zip/">ZIP format reference</a>
+        <a href="/formats/">All format references</a>
+        <a href="/play/">Archive safety games</a>
+        <a href="/reference/">Reference &amp; glossary</a>
+        <a href="/reports.html">Reports &amp; verification</a>
+      </div>
+      <div>
+        <div class="colhead">Company</div>
+        <a href="/about.html">About VERAQIS</a>
+        <a href="/contact.html">Contact / Support</a>
+        <a href="/security.html">Security</a>
+        <a href="/changelog.html">Changelog</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · offline-first, no telemetry · <span class="mono">v0.2.1 beta</span> ·
+      this site is statically hosted and does not upload files or send telemetry.
+      <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>
