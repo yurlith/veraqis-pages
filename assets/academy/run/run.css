@@ -1,0 +1,129 @@
+/* VERAQIS Code — editor, output and checks. Loaded by the module itself (bench.js); same palette as the 3D lab. */
+.vc{--vc-bg:#0c1016;--vc-ink:#e8eef7;--vc-mut:#9fb0c6;--vc-acc:#7bffd9;--vc-line:#1e2733;--vc-bad:#ff8a9c;--vc-font:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;--vc-size:14.5px;--vc-row:22px;
+  display:grid;grid-template-columns:minmax(0,1fr);max-width:100%;margin:10px 0 0;border:1px solid var(--vc-line);border-radius:14px;background:var(--vc-bg);color:var(--vc-ink);overflow:hidden;font-size:15px;line-height:1.5}
+.vc>*{min-width:0}
+.vc [hidden]{display:none!important}
+.vc-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:9px 12px;background:#111722;border-bottom:1px solid var(--vc-line)}
+.vc-task .vc-act{border-bottom:0;border-top:1px solid var(--vc-line)}
+.vc-play .vc-act{padding:8px 12px;background:#0f141c}
+.vc-gap{flex:1 1 auto}
+.vc-file{font:600 13px/1 var(--vc-font);color:var(--vc-mut)}
+.vc-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:8px 15px;border:1px solid #2b3647;border-radius:10px;background:#18202d;color:var(--vc-ink);font:600 14px/1.1 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;cursor:pointer}
+.vc-btn:hover{border-color:var(--vc-acc)}
+.vc-btn.main{background:var(--vc-acc);border-color:var(--vc-acc);color:#06221b}
+.vc-btn.main:hover{background:#a3ffe6}
+.vc-btn.stop{background:#3a1620;border-color:var(--vc-bad);color:#ffd9df}
+.vc-btn:disabled{opacity:.55;cursor:default}
+.vc :focus-visible{outline:3px solid var(--vc-acc);outline-offset:2px}
+.vc .vc-area:focus-visible{outline:none}
+.vc-box:focus-within{box-shadow:inset 0 0 0 2px var(--vc-acc)}
+.vc-langs{display:inline-flex;border:1px solid #2b3647;border-radius:10px;overflow:hidden}
+.vc-langs button{min-height:36px;padding:7px 14px;border:0;background:#18202d;color:var(--vc-mut);font:600 14px/1.1 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;cursor:pointer}
+.vc-langs button+button{border-left:1px solid #2b3647}
+.vc-langs button[aria-pressed="true"]{background:#1d3a35;color:var(--vc-acc);box-shadow:inset 0 -3px 0 var(--vc-acc)}
+.vc-langs button:focus-visible{outline-offset:-3px}
+
+/* editor: a transparent textarea exactly on top of the coloured text */
+.vc-editor{--vc-digits:2;--vc-gutter:calc(var(--vc-digits)*1ch + 26px)}
+.vc-box{overflow:auto;max-height:min(70vh,640px);background:var(--vc-bg);font:400 var(--vc-size)/var(--vc-row) var(--vc-font);overscroll-behavior-x:contain;scrollbar-color:#33415a transparent}
+.vc-sheet{position:relative;z-index:0;display:grid;width:max-content;min-width:100%;min-height:calc(var(--vc-row)*var(--vc-rows,6) + 24px);padding:12px 0}
+/* every rule that decides where a line breaks is set on both layers: some browsers have their own defaults for a textarea */
+.vc .vc-pre,.vc .vc-area{margin:0;border:0;border-radius:0;background:transparent;font:inherit;letter-spacing:0;word-spacing:0;font-variant-ligatures:none;font-kerning:none;tab-size:4;white-space:pre;overflow-wrap:normal;word-break:normal;line-break:auto;hyphens:none;text-align:left;text-indent:0;text-transform:none}
+.vc .vc-pre{counter-reset:vc;padding:0 3ch 0 0;color:var(--vc-ink);overflow:visible;pointer-events:none;max-width:none}
+.vc-line{counter-increment:vc;display:flex;min-height:var(--vc-row)}
+.vc-line::before{content:counter(vc);position:sticky;left:0;z-index:2;flex:none;box-sizing:border-box;width:var(--vc-gutter);padding-right:16px;text-align:right;color:#71819a;background:var(--vc-bg)}
+.vc-line code,.ac-task .vc-line code{flex:1 0 auto;padding:0;border-radius:0;background:transparent;color:inherit;font:inherit;overflow-wrap:normal;white-space:pre}
+.vc-line.vc-bad code{background:rgba(255,92,122,.2);box-shadow:inset 0 -2px 0 #ff5c7a}
+.vc-line.vc-bad::before{color:#fff;background:#8d2438;font-weight:700}
+.vc .vc-area{position:absolute;z-index:1;left:var(--vc-gutter);top:0;right:0;bottom:0;width:calc(100% - var(--vc-gutter));height:100%;padding:12px 0;overflow:hidden;resize:none;outline:none;color:transparent;-webkit-text-fill-color:transparent;caret-color:var(--vc-acc);appearance:none}
+.vc .vc-area::selection{background:rgba(123,255,217,.28)}
+.t-k{color:#7bffd9}.t-b{color:#8ab8ff}.t-s{color:#ffd479}.t-n{color:#ffab87}.t-c{color:#8b9ab2;font-style:normal}.t-f{color:#cdb0ff}.t-o{color:#b9c7dc}
+/* narrow screens: long lines continue on the next row instead of leaving the screen */
+@media (max-width:700px){
+  .vc-sheet{width:100%}
+  .vc .vc-pre,.vc .vc-area,.vc .vc-line code{white-space:pre-wrap;overflow-wrap:anywhere}
+  .vc .vc-pre,.vc .vc-area{padding-right:10px}
+  .vc .vc-line code{flex:1 1 0;min-width:0}
+}
+.vc-keys{display:none;gap:4px;padding:8px;background:#111722;border-top:1px solid var(--vc-line);overflow-x:auto}
+.vc-key{flex:1 0 26px;min-height:44px;padding:0;border:1px solid #2b3647;border-radius:8px;background:#18202d;color:var(--vc-ink);font:600 17px/1 var(--vc-font);cursor:pointer;touch-action:manipulation}
+.vc-key:first-child{flex:1.6 0 44px;font-size:14px}
+@media (pointer:coarse){.vc{--vc-size:16px;--vc-row:25px}.vc-keys{display:flex}.vc-hint{display:none}.vc-btn,.vc-langs button{min-height:44px}}
+
+/* status, download bar, hints */
+.vc-status{margin:0;font-size:14px;color:var(--vc-mut);min-width:0;overflow-wrap:anywhere}
+.vc-status.ok{color:var(--vc-acc)}.vc-status.no{color:var(--vc-bad)}
+.vc-load{padding:10px 14px 12px;border-top:1px solid var(--vc-line);background:#0f141c}
+.vc-load p{margin:0 0 8px;font-size:14px;color:var(--vc-ink)}
+.vc-track{height:8px;border-radius:99px;background:#1e2733;overflow:hidden}
+.vc-track span{display:block;height:100%;width:var(--p,0%);border-radius:99px;background:var(--vc-acc)}
+.vc-hint{margin:0;padding:0 14px 10px;background:#111722;font-size:12.5px;color:var(--vc-mut)}
+.vc kbd{padding:1px 5px;border:1px solid #33415a;border-radius:5px;background:#18202d;font:600 12px/1.5 var(--vc-font)}
+
+/* output */
+.vc-panel{border-top:1px solid var(--vc-line);background:#0a0d12}
+.vc-title{display:flex;align-items:center;gap:8px;margin:0;padding:9px 14px 0;font:700 12px/1.4 var(--vc-font);letter-spacing:.06em;text-transform:uppercase;color:var(--vc-mut)}
+.vc .vc-out{margin:0;padding:8px 14px 12px;border:0;border-radius:0;max-width:none;max-height:min(52vh,420px);min-height:calc(var(--vc-row) + 20px);overflow:auto;background:transparent;color:var(--vc-ink);font:400 var(--vc-size)/var(--vc-row) var(--vc-font);white-space:pre-wrap;overflow-wrap:anywhere;tab-size:8}
+.vc-out .vc-row{min-height:var(--vc-row)}
+.vc-out .err{color:#ffc48a}.vc-out .in{color:var(--vc-acc);font-weight:700}
+.vc-out .none{color:#8797ae}
+.vc-error{margin:4px 14px 14px;padding:11px 14px 12px;border:1px solid #6d2a3a;border-left-width:4px;border-radius:10px;background:#1c1016}
+.vc-error p{margin:0 0 8px;color:#ffe9ec}
+.vc-error p:last-child{margin-bottom:0}
+.vc-error strong{color:var(--vc-bad)}
+.vc-error button{padding:0;border:0;background:none;color:#a6c8ff;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.vc .vc-trace{margin:0;padding:0;border:0;background:transparent;color:#d5c3c9;font:400 13px/1.55 var(--vc-font);white-space:pre;overflow-x:auto;max-height:260px}
+.vc-error code,.vc-say code,.vc-case code{padding:1px 5px;border-radius:5px;background:#232c3b;color:#fff;font-family:var(--vc-font);font-size:.94em;overflow-wrap:anywhere;white-space:pre-wrap}
+
+/* checks of a task */
+.vc-cases{list-style:none;margin:0;padding:8px 14px 12px;display:grid;gap:7px}
+.vc-case{display:grid;grid-template-columns:22px minmax(0,1fr);gap:2px 8px;padding:8px 11px;border:1px solid #24503f;border-radius:10px;background:#0d1814;font-size:14.5px}
+.vc-case.no{border-color:#6d2a3a;background:#1a1015}
+.vc-case b{grid-row:1/3;font-size:16px;line-height:1.5;color:var(--vc-acc)}
+.vc-case.no b{color:var(--vc-bad)}
+.vc-case span{color:var(--vc-mut)}
+.vc-case dl{display:flex;flex-wrap:wrap;gap:2px 18px;margin:0}
+.vc-case dl div{min-width:0}.vc-case dt,.vc-case dd{display:inline;margin:0;color:var(--vc-mut)}
+.vc-diff{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:4px}
+.vc-diff p{margin:0 0 3px;color:var(--vc-mut);font-size:13px}
+.vc .vc-diff pre{margin:0;padding:8px 10px;border:1px solid var(--vc-line);border-radius:8px;background:#0a0d12;color:var(--vc-ink);font:400 13.5px/1.55 var(--vc-font);white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px;overflow:auto}
+.vc-diff mark{background:rgba(255,92,122,.3);color:inherit;border-radius:3px}
+.vc-hide{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@media (max-width:560px){.vc-diff{grid-template-columns:minmax(0,1fr)}.vc-bar{padding:8px 10px}}
+
+/* the page /academy/code/ */
+.vc-input{padding:0 14px 12px}
+.vc-input label{display:block;padding:9px 0 6px;font:700 12px/1.4 var(--vc-font);letter-spacing:.06em;text-transform:uppercase;color:var(--vc-mut)}
+.vc-input label span{font-weight:400;letter-spacing:0;text-transform:none}
+.vc-input textarea{display:block;width:100%;box-sizing:border-box;min-height:calc(var(--vc-row)*2 + 18px);padding:8px 10px;border:1px solid #2b3647;border-radius:9px;background:#0b1018;color:var(--vc-ink);font:400 var(--vc-size)/var(--vc-row) var(--vc-font);resize:vertical}
+.vc-play{--vc-rows:14}
+@media (max-width:959px){      /* one column: Run stands between the program and its output */
+  .vc-play .vc-sheet{--vc-rows:9!important}
+  .vc-play>.vc-editor{order:1}.vc-play>.vc-input{order:2}.vc-play>.vc-act{order:3;border-top:1px solid var(--vc-line)}.vc-play>.vc-load{order:4}.vc-play>.vc-panel{order:5;border-top:0}.vc-play>.vc-hint{order:6;padding-top:9px}
+}
+@media (min-width:960px){
+  .vc-play{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);grid-template-rows:auto auto auto minmax(300px,1fr) auto auto}
+  .vc-play>.vc-bar,.vc-play>.vc-load,.vc-play>.vc-hint{grid-column:1/-1}
+  .vc-play>.vc-editor{grid-column:1;grid-row:4/6;border-right:1px solid var(--vc-line)}
+  .vc-play .vc-box{height:100%;box-sizing:border-box}
+  .vc-play>.vc-panel{grid-column:2;grid-row:4;border-top:0;overflow:auto;max-height:560px}
+  .vc-play>.vc-input{grid-column:2;grid-row:5;border-top:1px solid var(--vc-line);background:#0a0d12}
+  .vc-play>.vc-hint{grid-row:6;padding-top:9px;border-top:1px solid var(--vc-line)}
+  .vc-play .vc-out{max-height:none}
+}
+.vc-group{margin:26px 0 10px;font-size:20px}
+.vc-examples{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px;margin:0;padding:0;list-style:none}
+.vc-ex{display:flex;flex-direction:column;align-items:flex-start;width:100%;height:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:border-color .15s}
+.vc-ex:hover{border-color:var(--amber)}
+.vc-ex[aria-current="true"]{border-color:var(--amber);box-shadow:inset 4px 0 0 var(--amber)}
+.vc-ex strong{display:block}
+.vc-ex span{display:block;margin-top:2px;color:var(--mut);font-size:14px;line-height:1.45}
+
+/* Windows high contrast: colours come from the system, so the typed text itself has to be visible */
+@media (forced-colors:active){.vc .vc-area{color:CanvasText;-webkit-text-fill-color:CanvasText}.vc-line code{visibility:hidden}}
+@media (prefers-reduced-motion:reduce){.vc-ex{transition:none}}
+.vc-page{padding-top:26px}
+.vc-page h2{margin-top:44px}
+.vc-wait{min-height:560px;margin:10px 0 0;padding:22px;border-radius:14px;background:#0c1016;color:#9fb0c6}
+.vc-facts{max-width:78ch;padding-left:20px}
+.vc-facts li{margin:9px 0}

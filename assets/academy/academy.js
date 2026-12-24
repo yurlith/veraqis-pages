@@ -113,7 +113,12 @@ function taskCard(task, lesson) {
       else status.textContent = L('Not yet — try again.', 'Пока нет — попробуй ещё.');
     }
   };
-  if (task.type === 'choice') {
+  if (task.type === 'code') {      // written and run in the page: Python or JavaScript, in a sandboxed worker (run/task.js)
+    const slot = h('div', { class: 'ac-code' }); box.append(slot);
+    import('./run/task.js').then((m) => m.mountCode(slot, { ...task, uid: id }, { L, T, h, lang: LANG, finish, solved })).catch((err) => {
+      slot.textContent = L('The code editor could not load in your browser.', 'Редактор кода не загрузился в этом браузере.'); console.warn('academy code', err);
+    });
+  } else if (task.type === 'choice') {
     const opts = h('div', { class: 'ac-choices', role: 'group' });
     task.options.forEach((o, i) => { const btn = h('button', { type: 'button', class: 'ac-choice', onclick: async () => finish((await sha(`${task.id}:${i}`)) === task.digest, i) }); btn.innerHTML = T(o); opts.append(btn); });
     box.append(opts);

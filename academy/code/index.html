@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Code: Python and JavaScript in the browser | VERAQIS Academy</title>
+<meta name="description" content="Write and run Python or JavaScript right on the page: real CPython 3.14 in a closed sandbox and 21 tiny programs to start from, from print to toy RSA. Nothing to install, free." />
+<link rel="canonical" href="https://veraqis.tech/academy/code/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/code/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/code/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/code/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Code: Python and JavaScript in the browser" />
+<meta property="og:description" content="Write and run Python or JavaScript right on the page: real CPython 3.14 in a closed sandbox and 21 tiny programs to start from, from print to toy RSA. Nothing to install, free." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/code/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<link rel="stylesheet" href="/assets/explore.css" />
+<link rel="stylesheet" href="/assets/academy/run/run.css?v=6ae3c38a" data-vc />
+<link rel="modulepreload" href="/assets/academy/run/bench.js" />
+<link rel="modulepreload" href="/assets/academy/run/examples.js" />
+<link rel="modulepreload" href="/assets/academy/run/runner.js" />
+<link rel="modulepreload" href="/assets/academy/run/editor.js" />
+<link rel="modulepreload" href="/assets/academy/run/explain.js" />
+<link rel="modulepreload" href="/assets/academy/run/python.js" />
+<link rel="modulepreload" href="/assets/academy/run/highlight.js" />
+<link rel="modulepreload" href="/assets/academy/run/sink.js" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Academy", "item": "https://veraqis.tech/academy/"}, {"@type": "ListItem", "position": 3, "name": "Code: Python and JavaScript in the browser", "item": "https://veraqis.tech/academy/code/"}]}, {"@type": "LearningResource", "name": "Code: Python and JavaScript in the browser", "description": "Write and run Python or JavaScript right on the page: real CPython 3.14 in a closed sandbox and 21 tiny programs to start from, from print to toy RSA. Nothing to install, free.", "url": "https://veraqis.tech/academy/code/", "inLanguage": "en", "learningResourceType": "Interactive code editor", "educationalLevel": "Beginner", "isAccessibleForFree": true, "teaches": ["Python", "JavaScript"], "image": "https://veraqis.tech/assets/veraqis-card.png", "publisher": {"@type": "Organization", "name": "VERAQIS", "url": "https://veraqis.tech/"}}]}</script>
+<script type="module" src="/assets/academy/run/play.js?v=6ae3c38a"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header class="vh"><nav aria-label="Main">
+<a class="vlogo" href="/" aria-label="VERAQIS home"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/" class="in-group"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Courses</span></a><a href="/academy/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D Lab</span></a><a href="/play/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Games</span></a><a href="/tools/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Tools</span></a></div>
+<div class="vactions"><a href="/academy/ru/code/" lang="ru" aria-label="Русская версия">RU</a>
+<a href="/#catalog" aria-label="Search catalog"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Menu" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button><a class="vfallback" href="/#catalog">All</a></div></nav>
+<div popover id="vmore"><div><strong>All sections</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Close">×</button></div><div class="vmenu"><a href="/">Home</a><a href="/#catalog">Find a topic</a><a href="/academy/profile/">My progress</a><a href="/academy/qc-lab/q100/">Q100 simulator</a><a href="/play/neon-rift/">Neon Rift</a><a href="/studio/engine/">File recovery</a><a href="/contracts/">Contracts</a><a href="/mobile.html">Android</a><a href="/download.html">Downloads</a><a href="/guides/">Guides</a><a href="/research/">Research</a><a href="/docs.html">Documentation</a><a href="/sqlite/">SQLite</a><a href="/archives/">Archives</a><a href="/contact.html">Contact</a></div></div></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/">Academy</a></p>
+<h1>Code: Python and JavaScript in the browser</h1>
+<p class="lead">Write a small program, press Run and see what it prints. There is nothing to install and no account. Start with one of the examples below and change it.</p>
+</div></div>
+<section class="vc-page"><div class="wrap">
+<div id="vc-play"><p class="vc-wait">The code box is loading.</p><noscript><p class="callout">Programs run in the page itself, so this page needs JavaScript.</p></noscript></div>
+<h2 id="examples">Examples</h2>
+<p>Pick one, run it, then change a number and run it again. Every program shows one idea.</p>
+<h3 class="vc-group">First steps</h3>
+<ul class="vc-examples"><li><button type="button" class="vc-ex" data-ex="hello" disabled><strong>Print</strong><span>Text in quotes, sums without them.</span></button></li><li><button type="button" class="vc-ex" data-ex="variables" disabled><strong>Variables</strong><span>A box with a label.</span></button></li><li><button type="button" class="vc-ex" data-ex="loop" disabled><strong>A loop</strong><span>Say it once, do it many times.</span></button></li><li><button type="button" class="vc-ex" data-ex="condition" disabled><strong>A condition</strong><span>The program chooses.</span></button></li><li><button type="button" class="vc-ex" data-ex="function" disabled><strong>A function</strong><span>A small machine with a name.</span></button></li><li><button type="button" class="vc-ex" data-ex="input" disabled><strong>Input</strong><span>The program asks, the Input box answers.</span></button></li></ul>
+<h3 class="vc-group">How computers count</h3>
+<ul class="vc-examples"><li><button type="button" class="vc-ex" data-ex="binary" disabled><strong>Zeros and ones</strong><span>Counting with two digits.</span></button></li><li><button type="button" class="vc-ex" data-ex="text" disabled><strong>Text is numbers</strong><span>Every letter has a number.</span></button></li><li><button type="button" class="vc-ex" data-ex="adder" disabled><strong>A half adder</strong><span>Two tiny circuits add two bits.</span></button></li><li><button type="button" class="vc-ex" data-ex="cpu" disabled><strong>A toy processor</strong><span>Four instructions multiply 3 by 4.</span></button></li></ul>
+<h3 class="vc-group">Cryptography in toy sizes</h3>
+<ul class="vc-examples"><li><button type="button" class="vc-ex" data-ex="shift" disabled><strong>Letter shift</strong><span>A very old cipher: the next letter.</span></button></li><li><button type="button" class="vc-ex" data-ex="xor" disabled><strong>XOR twice</strong><span>The same key locks and opens.</span></button></li><li><button type="button" class="vc-ex" data-ex="clock" disabled><strong>Clock arithmetic</strong><span>After 12 the hand starts again.</span></button></li><li><button type="button" class="vc-ex" data-ex="paint" disabled><strong>Mixing paint</strong><span>Two people agree on a secret in the open.</span></button></li><li><button type="button" class="vc-ex" data-ex="rsa" disabled><strong>Toy RSA</strong><span>One key locks, another one opens.</span></button></li><li><button type="button" class="vc-ex" data-ex="hash" disabled><strong>A fingerprint of text</strong><span>SHA-256: one letter changes everything.</span></button></li><li><button type="button" class="vc-ex" data-ex="passwords" disabled><strong>How many passwords?</strong><span>Why length beats tricky signs.</span></button></li></ul>
+<h3 class="vc-group">Physics and quantum</h3>
+<ul class="vc-examples"><li><button type="button" class="vc-ex" data-ex="decay" disabled><strong>A qubit runs down</strong><span>T1: how long state 1 lives.</span></button></li><li><button type="button" class="vc-ex" data-ex="rotation" disabled><strong>Turning a qubit</strong><span>Half a turn makes 1 out of 0.</span></button></li><li><button type="button" class="vc-ex" data-ex="photons" disabled><strong>Heat in a cable</strong><span>Why quantum chips need the cold.</span></button></li><li><button type="button" class="vc-ex" data-ex="logical" disabled><strong>One good qubit from many</strong><span>Error correction: more qubits, fewer errors.</span></button></li></ul>
+<h2>What runs here</h2>
+<ul class="vc-facts"><li><strong>Real Python.</strong> This is CPython 3.14.2, the interpreter you would download from python.org. The Pyodide project (version 314.0.8) has compiled it to WebAssembly, a compact machine code that browsers can run. Python’s own library is included; extra packages such as NumPy are not.</li><li><strong>Your browser’s JavaScript.</strong> JavaScript programs run in the engine your browser already has, but without a web page around them. They print with <code>console.log(…)</code>.</li><li><strong>Your code stays with you.</strong> Programs run on your own device and are not sent anywhere. The last version of your code is kept in this browser, so you find it again next time.</li><li><strong>A closed sandbox.</strong> Before a program starts, the network, the browser’s storage and other tabs are taken away from it. It can calculate, read what you typed and print, but it cannot reach your account or send anything out.</li><li><strong>The first download.</strong> The first run of Python downloads up to 14.3 MB from this site. After that it comes from your browser’s cache. Nothing is downloaded before you press Run.</li><li><strong>Limits.</strong> A program is stopped after 60 seconds or 200,000 printed characters. There are no windows, pictures or threads, and files that a program writes disappear when it ends.</li><li><strong>Licences.</strong> Pyodide is free software under the Mozilla Public License 2.0, Python under the PSF License. <a href="/assets/pyodide/314.0.8/NOTICE.txt">Versions, licences and checksums</a>.</li></ul>
+<p><a class="btn ghost" href="/academy/">← All courses</a></p>
+</div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Proof-first safety tools.</p>
+      </div>
+      <div>
+        <div class="colhead">Fix an error</div>
+        <a href="/guides/repair-corrupted-zip/">Corrupted ZIP file</a>
+        <a href="/guides/zip-file-wont-open/">A ZIP that will not open</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/guides/compressed-zipped-folder-is-invalid/">“Compressed (zipped) Folder is invalid”</a>
+        <a href="/guides/7-zip-errors/">7-Zip error messages</a>
+        <a href="/guides/tar-gz-errors/">tar / gzip: unexpected end of file</a>
+        <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
+        <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Repair a file</div>
+        <a href="/engine/structural-repair/">ZIP, TAR, GZIP, ISO repair</a>
+        <a href="/engine/repair-pdf/">Repair a PDF</a>
+        <a href="/engine/recover-office-documents/">Recover DOCX, XLSX, PPTX</a>
+        <a href="/engine/recover-sqlite-database/">Recover a SQLite database</a>
+        <a href="/engine/7z-recovery/">Recover a 7z archive</a>
+        <a href="/engine/open-rar-online/">Open a RAR file online</a>
+        <a href="/engine/check-file-integrity/">Check if a file is corrupted</a>
+        <a href="/tools/">All browser tools</a>
+      </div>
+      <div>
+        <div class="colhead">Products</div>
+        <a href="/studio/engine/">Full engine — free in your browser</a>
+        <a href="/engine/">How the engine works</a>
+        <a href="/recovery.html">Verified ZIP recovery</a>
+        <a href="/mobile.html">VERAQIS Archiver for Android</a>
+        <a href="/studio/">VERAQIS Studio (in-browser)</a>
+        <a href="/download.html">Downloads &amp; release status</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <div class="colhead">Evidence</div>
+        <a href="/reference/evidence-model/">Evidence model</a>
+        <a href="/testing.html">Test record</a>
+        <a href="/research/">Research</a>
+        <a href="/formats/zip/">ZIP format reference</a>
+        <a href="/formats/">All format references</a>
+        <a href="/play/">Archive safety games</a>
+        <a href="/reference/">Reference &amp; glossary</a>
+        <a href="/reports.html">Reports &amp; verification</a>
+      </div>
+      <div>
+        <div class="colhead">Company</div>
+        <a href="/about.html">About VERAQIS</a>
+        <a href="/contact.html">Contact / Support</a>
+        <a href="/security.html">Security</a>
+        <a href="/changelog.html">Changelog</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · offline-first, no telemetry · <span class="mono">v0.2.1 beta</span> ·
+      this site is statically hosted and does not upload files or send telemetry.
+      <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>
