@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Handbook: build a quantum computer | VERAQIS Academy</title>
+<meta name="description" content="Every formula, constant and typical number from the eleven stages of the VERAQIS quantum lab course in one place, with calculators and the papers they come from." />
+<link rel="canonical" href="https://veraqis.tech/academy/qc-lab/reference/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/qc-lab/reference/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/qc-lab/reference/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/qc-lab/reference/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Handbook: build a quantum computer" />
+<meta property="og:description" content="Every formula, constant and typical number from the eleven stages of the VERAQIS quantum lab course in one place, with calculators and the papers they come from." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/qc-lab/reference/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Academy", "item": "https://veraqis.tech/academy/"}, {"@type": "ListItem", "position": 3, "name": "Build a quantum computer", "item": "https://veraqis.tech/academy/qc-lab/"}, {"@type": "ListItem", "position": 4, "name": "Handbook: build a quantum computer", "item": "https://veraqis.tech/academy/qc-lab/reference/"}]}, {"@type": "LearningResource", "name": "Handbook: build a quantum computer", "description": "Every formula, constant and typical number from the eleven stages of the VERAQIS quantum lab course in one place, with calculators and the papers they come from.", "url": "https://veraqis.tech/academy/qc-lab/reference/", "inLanguage": "en", "learningResourceType": "Reference", "isAccessibleForFree": true, "isPartOf": {"@type": "Course", "name": "Build a quantum computer", "url": "https://veraqis.tech/academy/qc-lab/"}, "publisher": {"@type": "Organization", "name": "VERAQIS", "url": "https://veraqis.tech/"}}]}</script>
+<script src="/assets/academy/ref.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        VERAQIS
+      </a>
+      <span class="pill beta">beta</span>
+      <div class="links">
+        <a class="nav-play" href="/play/neon-rift/" title="Neon Rift — a free 3D game in your browser">▶ Play</a>
+        <a href="/recovery.html">Recovery</a>
+        <a href="/studio/engine/">Engine</a>
+        <a href="/mobile.html">Android</a>
+        <a href="/academy/" class="active">Academy</a>
+        <a href="/guides/">Guides</a>
+        <a href="/research/">Research</a>
+        <a href="/sqlite/">SQLite</a>
+        <a href="/archives/">Archives</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/download.html">Download</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/">Academy</a> · <a href="/academy/qc-lab/">Build a quantum computer</a></p>
+<h1>Handbook: build a quantum computer</h1>
+<p class="lead">Every formula, constant and typical number from the eleven stages in one place — with small calculators and the papers they come from.</p>
+</div></div>
+<section><div class="wrap ac-ref">
+<nav class="ac-ref-toc" aria-label="Contents"><p class="kicker">Contents</p><ol><li><a href="#transmon">Transmon</a></li><li><a href="#cooldown">Cooling down</a></li><li><a href="#wiring">Wiring</a></li><li><a href="#microwave-control">Microwaves and Rabi</a></li><li><a href="#drag">Fast pulses and DRAG</a></li><li><a href="#readout">Readout</a></li><li><a href="#coherence">Coherence</a></li><li><a href="#cz-gate">CZ gate</a></li><li><a href="#frequencies">Frequencies on the chip</a></li><li><a href="#benchmarking">Randomized benchmarking</a></li><li><a href="#logical-qubit">Logical qubit</a></li><li><a href="#first-run">Final mission: the error budget</a></li><li><a href="#calc">Calculators</a></li><li><a href="#consts">Constants and units</a></li><li><a href="#sources">Sources</a></li></ol></nav>
+<div class="ac-ref-st" id="transmon"><h2><span class="ac-num">1</span> Transmon</h2><p>A non-linear LC circuit: the Josephson junction makes the levels unevenly spaced, so a pulse can address 0↔1 alone. A large E_J/E_C makes the frequency almost insensitive to stray charge.</p><div class="ac-ref-f"><p class="ac-formula">f₀₁ ≈ √(8·E_J·E_C) − E_C</p><p class="ac-formula">α = f₁₂ − f₀₁ ≈ −E_C</p><p class="ac-formula">E_J / E_C ≳ 50</p></div><table class="ac-ref-t"><tbody><tr><td>Qubit frequency f₀₁</td><td class="f">4–6 GHz</td></tr><tr><td>Anharmonicity α</td><td class="f">−200 … −340 MHz</td></tr></tbody></table><p class="ac-ref-links">In the course: <a href="/academy/qc-lab/transmon/">Stage 1</a></p><p class="note"><a href="https://arxiv.org/abs/cond-mat/0703002">Koch et al., Phys. Rev. A 76, 042319 (2007) — the transmon</a> · <a href="https://arxiv.org/abs/1904.06560">Krantz et al., Appl. Phys. Rev. 6, 021318 (2019) — a quantum engineer’s guide to superconducting qubits</a></p></div><div class="ac-ref-st" id="cooldown"><h2><span class="ac-num">2</span> Cooling down</h2><p>hf/k for 5 GHz is 0.24 K, so the qubit starts reliably in |0⟩ only far below a quarter of a kelvin. Cooling powers are those of a Bluefors XLD400 listed by Krinner et al.</p><div class="ac-ref-f"><p class="ac-formula">P(1) = e^(−hf/kT) / (1 + e^(−hf/kT))</p><p class="ac-formula">n(T) = 1 / (e^(hf/kT) − 1)</p><p class="ac-formula">Q̇_MXC ≈ 84 · ṅ · T²   (W, mol/s, K)</p></div><table class="ac-ref-t"><tbody><tr><td>Mixing chamber</td><td class="f">6–20 mK · ≈ 19 µW at 20 mK</td></tr><tr><td>Cold plate · still · 4 K · 50 K</td><td class="f">≈ 200 µW · 40 mW · 1.5 W · 30 W</td></tr><tr><td>Measured qubit temperature</td><td class="f">often 35–130 mK, warmer than the fridge</td></tr></tbody></table><p class="ac-ref-links">In the course: <a href="/academy/qc-lab/cooldown/">Stage 2</a> · <a href="/academy/qc-lab/q100/#bathlab">Q100 bench</a></p><p class="note"><a href="https://arxiv.org/abs/1806.07862">Krinner et al., EPJ Quantum Technol. 6, 2 (2019) — cryogenic setups for 100 qubits</a> · <a href="https://indico.fnal.gov/event/56046/sessions/21064/attachments/159947/210431/QSC_Cryogenics_Course_September22.pdf">Hollister, Fermilab QSC cryogenics course (2022) — dilution refrigerator cooling power</a> · <a href="https://arxiv.org/abs/1412.2772">Jin et al., Phys. Rev. Lett. 114, 240501 (2015) — thermal population of a transmon</a></p></div><div class="ac-ref-st" id="wiring"><h2><span class="ac-num">3</span> Wiring</h2><p>Attenuators cool the noise only if they sit on cold plates, and they heat the plates with the drive power they absorb, so the dB are spread over several plates.</p><div class="ac-ref-f"><p class="ac-formula">A = 10^(−dB/10)</p><p class="ac-formula">n_out = A·n_in + (1 − A)·n(T_plate)</p><p class="ac-formula">Γ_φ ≈ n̄·κ/2   (dispersive shift = κ)</p></div><table class="ac-ref-t"><tbody><tr><td>Drive line, ETH Zurich (C3)</td><td class="f">0 / 20 / 0 / 20 / 20 dB = 60 dB</td></tr><tr><td>Thermal photons at the qubit</td><td class="f">≈ 10⁻³</td></tr><tr><td>Average power at the qubit</td><td class="f">−78 dBm ≈ 16 pW</td></tr></tbody></table><p class="ac-ref-links">In the course: <a href="/academy/qc-lab/wiring/">Stage 3</a> · <a href="/academy/qc-lab/q100/#em">Q100 bench</a></p><p class="note"><a href="https://arxiv.org/abs/1806.07862">Krinner et al., EPJ Quantum Technol. 6, 2 (2019) — cryogenic setups for 100 qubits</a> · <a href="https://arxiv.org/abs/2005.12667">Blais et al., Rev. Mod. Phys. 93, 025005 (2021) — circuit QED, dispersive readout</a></p></div><div class="ac-ref-st" id="microwave-control"><h2><span class="ac-num">4</span> Microwaves and Rabi</h2><p>Spectroscopy finds the frequency; the Rabi oscillation calibrates the pulse length. Off resonance the oscillation is faster but never reaches |1⟩.</p><div class="ac-ref-f"><p class="ac-formula">P₁(t) = Ω² / (Ω² + Δ²) · sin²(√(Ω² + Δ²) · t / 2)</p><p class="ac-formula">t_π = 1 / (2·f_Rabi)</p></div><table class="ac-ref-t"><tbody><tr><td>Single-qubit gate</td><td class="f">20–50 ns</td></tr><tr><td>Rabi frequency for a 40 ns π pulse</td><td class="f">12.5 MHz</td></tr></tbody></table><p class="ac-ref-links">In the course: <a href="/academy/qc-lab/microwave-control/">Stage 4</a> · <a href="/academy/qc-lab/q100/#q2">Q100 bench</a></p><p class="note"><a href="https://arxiv.org/abs/1904.06560">Krantz et al., Appl. Phys. Rev. 6, 021318 (2019) — a quantum engineer’s guide to superconducting qubits</a></p></div><div class="ac-ref-st" id="drag"><h2><span class="ac-num">5</span> Fast pulses and DRAG</h2><p>A short pulse has a wide spectrum. The derivative on the other quadrature cancels it at one frequency; a small frequency correction removes the AC Stark shift.</p><div class="ac-ref-f"><p class="ac-formula">Ω_Q(t) = −β · (dΩ_I/dt) / α</p><p class="ac-formula">β = 1: notch on the 1→2 transition · β = λ²/4 = 0.5: phase error cancelled</p></div><table class="ac-ref-t"><tbody><tr><td>Leakage of a 10 ns sin² pulse, α = −250 MHz</td><td class="f">4.5·10⁻⁴ → ≈ 1·10⁻⁵ with β = 1</td></tr></tbody></table><p class="ac-ref-links">In the course: <a href="/academy/qc-lab/drag/">Stage 5</a> · <a href="/academy/qc-lab/q100/#q2">Q100 bench</a></p><p class="note"><a href="https://arxiv.org/abs/0901.0534">Motzoi et al., Phys. Rev. Lett. 103, 110501 (2009) — DRAG</a> · <a href="https://arxiv.org/abs/1005.1279">Chow et al., Phys. Rev. A 82, 040305 (2010) — DRAG in experiment, β = λ²/4</a> · <a href="https://arxiv.org/abs/1509.05470">Chen et al., Phys. Rev. Lett. 116, 020501 (2016) — measuring and suppressing leakage</a></p></div><div class="ac-ref-st" id="readout"><h2><span class="ac-num">6</span> Readout</h2><p>The resonator frequency depends on the qubit state (dispersive shift). Longer averaging narrows the IQ clouds, but the qubit can decay during the measurement.</p><div class="ac-ref-f"><p class="ac-formula">F = 1 − (P(1|0) + P(0|1)) / 2</p><p class="ac-formula">error from decay ≈ t_read / T1</p></div><table class="ac-ref-t"><tbody><tr><td>Readout time</td><td class="f">0.1–2 µs</td></tr><tr><td>Single-shot fidelity</td><td class="f">97–99.5%</td></tr></tbody></table><p class="ac-ref-links">In the course: <a href="/academy/qc-lab/readout/">Stage 6</a> · <a href="/academy/qc-lab/q100/#q2">Q100 bench</a></p><p class="note"><a href="https://arxiv.org/abs/2005.12667">Blais et al., Rev. Mod. Phys. 93, 025005 (2021) — circuit QED, dispersive readout</a> · <a href="https://arxiv.org/abs/1904.06560">Krantz et al., Appl. Phys. Rev. 6, 021318 (2019) — a quantum engineer’s guide to superconducting qubits</a></p></div><div class="ac-ref-st" id="coherence"><h2><span class="ac-num">7</span> Coherence</h2><p>T1 is the lifetime of |1⟩; T2 is how long a superposition keeps its phase, measured with Ramsey: π/2, wait, π/2.</p><div class="ac-ref-f"><p class="ac-formula">P₁(t) = e^(−t/T1)</p><p class="ac-formula">1/T2 = 1/(2·T1) + 1/T_φ</p><p class="ac-formula">t_½ = T1 · ln 2</p></div><table class="ac-ref-t"><tbody><tr><td>T1, T2 of good transmons</td><td class="f">100–300 µs</td></tr></tbody></table><p class="ac-ref-links">In the course: <a href="/academy/qc-lab/coherence/">Stage 7</a> · <a href="/academy/qc-lab/q100/#q2">Q100 bench</a></p><p class="note"><a href="https://arxiv.org/abs/1904.06560">Krantz et al., Appl. Phys. Rev. 6, 021318 (2019) — a quantum engineer’s guide to superconducting qubits</a></p></div><div class="ac-ref-st" id="cz-gate"><h2><span class="ac-num">8</span> CZ gate</h2><p>|11⟩ makes one full round trip through |20⟩ and comes back with a minus sign; whatever stays in |20⟩ is leakage.</p><div class="ac-ref-f"><p class="ac-formula">CZ = diag(1, 1, 1, −1)</p><p class="ac-formula">CNOT = (I ⊗ H) · CZ · (I ⊗ H)</p><p class="ac-formula">t_CZ = π / J   (on resonance)</p></div><table class="ac-ref-t"><tbody><tr><td>J/2π = 10 MHz</td><td class="f">t_CZ = 50 ns</td></tr><tr><td>Two-qubit gate fidelity</td><td class="f">99–99.9%</td></tr></tbody></table><p class="ac-ref-links">In the course: <a href="/academy/qc-lab/cz-gate/">Stage 8</a> · <a href="/academy/qc-lab/q100/#q2">Q100 bench</a></p><p class="note"><a href="https://arxiv.org/abs/0903.2030">DiCarlo et al., Nature 460, 240 (2009) — CZ through the |11⟩–|20⟩ crossing</a> · <a href="https://arxiv.org/abs/1904.06560">Krantz et al., Appl. Phys. Rev. 6, 021318 (2019) — a quantum engineer’s guide to superconducting qubits</a></p></div><div class="ac-ref-st" id="frequencies"><h2><span class="ac-num">9</span> Frequencies on the chip</h2><p>Fixed-frequency qubits coupled for cross-resonance gates must avoid frequency coincidences with their neighbours and spectators.</p><div class="ac-ref-f"><p class="ac-formula">δf / f ≈ δE_J / (2·E_J)</p><p class="ac-formula">f_j ≠ f_k,  f_j ≠ f_k + α,  |f_j − f_k| &lt; |α|</p><p class="ac-formula">yield ≈ Π (1 − p_collision)</p></div><table class="ac-ref-t"><tbody><tr><td>Frequency spread as made</td><td class="f">σ ≈ 132 MHz (2.3%)</td></tr><tr><td>After laser annealing</td><td class="f">σ ≈ 14 MHz</td></tr><tr><td>Frequencies needed</td><td class="f">square grid 5, heavy-hex 3</td></tr></tbody></table><p class="ac-ref-links">In the course: <a href="/academy/qc-lab/frequencies/">Stage 9</a> · <a href="/academy/qc-lab/q100/#profiles">Q100 bench</a></p><p class="note"><a href="https://arxiv.org/abs/2009.00781">Hertzberg et al., npj Quantum Inf. 7, 129 (2021) — frequency collisions and laser annealing</a></p></div><div class="ac-ref-st" id="benchmarking"><h2><span class="ac-num">10</span> Randomized benchmarking</h2><p>Random Cliffords turn any gate error into depolarizing noise, so preparation and readout errors only change A and B, not p.</p><div class="ac-ref-f"><p class="ac-formula">P(m) = A · p^m + B</p><p class="ac-formula">r = (d − 1)(1 − p) / d   (one qubit: (1 − p)/2)</p><p class="ac-formula">r_C ≈ (d − 1)(1 − p_C/p) / d   (interleaved)</p></div><table class="ac-ref-t"><tbody><tr><td>Physical gates per single-qubit Clifford</td><td class="f">1.875 on average</td></tr></tbody></table><p class="ac-ref-links">In the course: <a href="/academy/qc-lab/benchmarking/">Stage 10</a></p><p class="note"><a href="https://arxiv.org/abs/1009.3639">Magesan, Gambetta, Emerson, Phys. Rev. Lett. 106, 180504 (2011) — randomized benchmarking</a> · <a href="https://arxiv.org/abs/1203.4550">Magesan et al., Phys. Rev. Lett. 109, 080505 (2012) — interleaved RB</a> · <a href="https://arxiv.org/abs/1402.4848">Barends et al., Nature 508, 500 (2014) — 1.875 gates per Clifford, surface-code threshold</a></p></div><div class="ac-ref-st" id="logical-qubit"><h2><span class="ac-num">11</span> Logical qubit</h2><p>Parity checks reveal errors without measuring the data. Below the threshold, every step of +2 in distance divides the logical error by Λ.</p><div class="ac-ref-f"><p class="ac-formula">repetition code corrects ⌊(d − 1)/2⌋ errors</p><p class="ac-formula">ε_d ≈ C · (p / p_thr)^((d + 1)/2),   Λ = ε_d / ε_(d+2) ≈ p_thr / p</p><p class="ac-formula">surface code: 2d² − 1 physical qubits</p></div><table class="ac-ref-t"><tbody><tr><td>Willow, d = 7</td><td class="f">ε = 0.143% per cycle, Λ = 2.14</td></tr><tr><td>Logical vs best physical qubit</td><td class="f">2.4× longer lifetime</td></tr></tbody></table><p class="ac-ref-links">In the course: <a href="/academy/qc-lab/logical-qubit/">Stage 11</a> · <a href="/academy/qc-lab/q100/#ecc">Q100 bench</a></p><p class="note"><a href="https://arxiv.org/abs/2408.13687">Google Quantum AI, Nature 638, 920 (2025) — surface code below threshold</a></p></div><div class="ac-ref-st" id="first-run"><h2><span class="ac-num">★</span> Final mission: the error budget</h2><p>Multiply the success chances of every step; the smallest factor is what to improve first.</p><div class="ac-ref-f"><p class="ac-formula">P_ok ≈ Π (1 − e_i)</p><p class="ac-formula">Bell pair: P(00) + P(11)</p></div><table class="ac-ref-t"><tbody><tr><td>3 one-qubit gates · CZ · 2 readouts</td><td class="f">0.999³ × 0.995 × 0.98² ≈ 0.95</td></tr></tbody></table><p class="ac-ref-links">In the course: <a href="/academy/qc-lab/first-run/">Final mission</a></p></div>
+<div class="ac-ref-st" id="calc"><h2>Calculators</h2><div id="ac-ref-calc" data-lang="en"></div></div>
+<div class="ac-ref-st" id="consts"><h2>Constants and units</h2><table class="ac-ref-t"><tbody><tr><td>Planck constant h</td><td class="f">6.62607015·10⁻³⁴ J·s</td></tr><tr><td>Boltzmann constant k</td><td class="f">1.380649·10⁻²³ J/K</td></tr><tr><td>h/k: 1 GHz corresponds to</td><td class="f">47.99 mK</td></tr><tr><td>Flux quantum Φ₀ = h/2e</td><td class="f">2.0678·10⁻¹⁵ Wb</td></tr><tr><td>Power ratio from decibels</td><td class="f">10^(dB/10)</td></tr><tr><td>Power from dBm</td><td class="f">1 mW · 10^(dBm/10)</td></tr><tr><td>Cosmic microwave background</td><td class="f">2.725 K</td></tr></tbody></table></div>
+<div class="ac-ref-st" id="sources"><h2>Sources</h2><ol class="ac-ref-src"><li><a href="https://arxiv.org/abs/cond-mat/0703002">Koch et al., Phys. Rev. A 76, 042319 (2007) — the transmon</a></li><li><a href="https://arxiv.org/abs/1904.06560">Krantz et al., Appl. Phys. Rev. 6, 021318 (2019) — a quantum engineer’s guide to superconducting qubits</a></li><li><a href="https://arxiv.org/abs/2005.12667">Blais et al., Rev. Mod. Phys. 93, 025005 (2021) — circuit QED, dispersive readout</a></li><li><a href="https://arxiv.org/abs/1806.07862">Krinner et al., EPJ Quantum Technol. 6, 2 (2019) — cryogenic setups for 100 qubits</a></li><li><a href="https://indico.fnal.gov/event/56046/sessions/21064/attachments/159947/210431/QSC_Cryogenics_Course_September22.pdf">Hollister, Fermilab QSC cryogenics course (2022) — dilution refrigerator cooling power</a></li><li><a href="https://arxiv.org/abs/1412.2772">Jin et al., Phys. Rev. Lett. 114, 240501 (2015) — thermal population of a transmon</a></li><li><a href="https://arxiv.org/abs/0901.0534">Motzoi et al., Phys. Rev. Lett. 103, 110501 (2009) — DRAG</a></li><li><a href="https://arxiv.org/abs/1005.1279">Chow et al., Phys. Rev. A 82, 040305 (2010) — DRAG in experiment, β = λ²/4</a></li><li><a href="https://arxiv.org/abs/1509.05470">Chen et al., Phys. Rev. Lett. 116, 020501 (2016) — measuring and suppressing leakage</a></li><li><a href="https://arxiv.org/abs/0903.2030">DiCarlo et al., Nature 460, 240 (2009) — CZ through the |11⟩–|20⟩ crossing</a></li><li><a href="https://arxiv.org/abs/2009.00781">Hertzberg et al., npj Quantum Inf. 7, 129 (2021) — frequency collisions and laser annealing</a></li><li><a href="https://arxiv.org/abs/1009.3639">Magesan, Gambetta, Emerson, Phys. Rev. Lett. 106, 180504 (2011) — randomized benchmarking</a></li><li><a href="https://arxiv.org/abs/1203.4550">Magesan et al., Phys. Rev. Lett. 109, 080505 (2012) — interleaved RB</a></li><li><a href="https://arxiv.org/abs/1402.4848">Barends et al., Nature 508, 500 (2014) — 1.875 gates per Clifford, surface-code threshold</a></li><li><a href="https://arxiv.org/abs/2408.13687">Google Quantum AI, Nature 638, 920 (2025) — surface code below threshold</a></li></ol></div>
+</div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Proof-first safety tools.</p>
+      </div>
+      <div>
+        <div class="colhead">Fix an error</div>
+        <a href="/guides/repair-corrupted-zip/">Corrupted ZIP file</a>
+        <a href="/guides/zip-file-wont-open/">A ZIP that will not open</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/guides/compressed-zipped-folder-is-invalid/">“Compressed (zipped) Folder is invalid”</a>
+        <a href="/guides/7-zip-errors/">7-Zip error messages</a>
+        <a href="/guides/tar-gz-errors/">tar / gzip: unexpected end of file</a>
+        <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
+        <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Repair a file</div>
+        <a href="/engine/structural-repair/">ZIP, TAR, GZIP, ISO repair</a>
+        <a href="/engine/repair-pdf/">Repair a PDF</a>
+        <a href="/engine/recover-office-documents/">Recover DOCX, XLSX, PPTX</a>
+        <a href="/engine/recover-sqlite-database/">Recover a SQLite database</a>
+        <a href="/engine/7z-recovery/">Recover a 7z archive</a>
+        <a href="/engine/open-rar-online/">Open a RAR file online</a>
+        <a href="/engine/check-file-integrity/">Check if a file is corrupted</a>
+        <a href="/tools/">All browser tools</a>
+      </div>
+      <div>
+        <div class="colhead">Products</div>
+        <a href="/studio/engine/">Full engine — free in your browser</a>
+        <a href="/engine/">How the engine works</a>
+        <a href="/recovery.html">Verified ZIP recovery</a>
+        <a href="/mobile.html">VERAQIS Archiver for Android</a>
+        <a href="/studio/">VERAQIS Studio (in-browser)</a>
+        <a href="/download.html">Downloads &amp; release status</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <div class="colhead">Evidence</div>
+        <a href="/reference/evidence-model/">Evidence model</a>
+        <a href="/testing.html">Test record</a>
+        <a href="/research/">Research</a>
+        <a href="/formats/zip/">ZIP format reference</a>
+        <a href="/formats/">All format references</a>
+        <a href="/play/">Archive safety games</a>
+        <a href="/reference/">Reference &amp; glossary</a>
+        <a href="/reports.html">Reports &amp; verification</a>
+      </div>
+      <div>
+        <div class="colhead">Company</div>
+        <a href="/about.html">About VERAQIS</a>
+        <a href="/contact.html">Contact / Support</a>
+        <a href="/security.html">Security</a>
+        <a href="/changelog.html">Changelog</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · offline-first, no telemetry · <span class="mono">v0.2.1 beta</span> ·
+      this site is statically hosted and does not upload files or send telemetry.
+      <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>
