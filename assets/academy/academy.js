@@ -96,7 +96,9 @@ function taskCard(task, lesson) {
   const who = task.who ? h('span', { class: 'ac-asks' }, h('img', { class: 'ac-who', src: `/assets/academy/art/face-${task.who}.svg`, alt: '', width: '32', height: '32' }), h('b', {}, task.whoName || '')) : null;
   if (who) box.append(who);
   box.append(h('div', { class: 'ac-task-head' }, h('span', { class: 'ac-pts' }, `${task.points}`), qh));
+  if (task.level) box.append(h('span', { class: `ac-lvl l${task.level}` }, [L('Warm-up', 'Разминка'), L('Problem', 'Задача'), L('Code', 'Код')][task.level - 1] || ''));
   if (task.body) { const d = h('div', { class: 'ac-task-body' }); d.innerHTML = T(task.body); box.append(d); }
+  let example = null;
   const finish = (good, value) => {
     if (good) {
       if (lesson.sequential) store.set((s) => { s.ans[id] = String(value); });   // a mission step: its answer is part of the key
@@ -107,7 +109,8 @@ function taskCard(task, lesson) {
       checkLesson(lesson);
     } else {
       box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake');
-      status.textContent = L('Not yet — try again.', 'Пока нет — попробуй ещё.');
+      if (example && !example.open) { example.open = true; status.textContent = L('Not yet. Look at the solved example below, then try again.', 'Пока нет. Посмотри решённый пример ниже и попробуй ещё раз.'); }
+      else status.textContent = L('Not yet — try again.', 'Пока нет — попробуй ещё.');
     }
   };
   if (task.type === 'choice') {
@@ -119,6 +122,10 @@ function taskCard(task, lesson) {
     const go = async () => { const v = norm(inp.value, task.kind); finish((await sha(`${task.id}:${v}`)) === task.digest, v); };
     inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); });
     box.append(h('div', { class: 'ac-row' }, inp, h('button', { type: 'button', class: 'btn', onclick: go }, L('Check', 'Проверить'))));
+  }
+  if (task.example) {              // a similar task solved step by step; opens by itself after a wrong answer
+    example = h('details', { class: 'ac-hint ac-example' }, h('summary', {}, L('A similar one, solved step by step', 'Похожий пример с решением')));
+    const d = h('div'); d.innerHTML = T(task.example); example.append(d); box.append(example);
   }
   if (task.hint) {
     const hint = h('details', { class: 'ac-hint' }, h('summary', {}, L('Hint', 'Подсказка')));

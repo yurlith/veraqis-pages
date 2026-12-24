@@ -436,3 +436,34 @@ button.w-layer:hover{border-color:var(--amber)}
 .ac-login{max-width:min(34rem,92vw);border:0;border-radius:18px;padding:1.4rem 1.5rem;box-shadow:0 24px 80px rgba(12,16,22,.35)}
 .ac-login::backdrop{background:rgba(8,12,18,.55)}
 .ac-login h2{margin:0 0 .5rem}
+
+/* beginner courses: association, smallest example, memory hook, task levels */
+.ac-pic img{width:100%;height:auto;aspect-ratio:1200/510;object-fit:cover;display:block}
+.ac-cap{padding:.7rem 1rem;font-size:.95rem;line-height:1.5}
+.ac-assoc,.ac-tiny,.ac-remember{border-radius:14px;padding:1rem 1.15rem;margin:1.1rem 0;border:1px solid var(--line,#d9dee7)}
+.ac-assoc{background:linear-gradient(135deg,rgba(124,58,237,.08),rgba(20,184,166,.07))}
+.ac-assoc::before,.ac-tiny::before,.ac-remember::before{display:block;font:700 .72rem/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.55rem;color:#6d28d9}
+html[lang=en] .ac-assoc::before{content:"Think of it as"}html[lang=ru] .ac-assoc::before{content:"Ассоциация"}
+html[lang=en] .ac-tiny::before{content:"Smallest example"}html[lang=ru] .ac-tiny::before{content:"Самый маленький пример"}
+html[lang=en] .ac-remember::before{content:"Remember"}html[lang=ru] .ac-remember::before{content:"Запомни"}
+.ac-remember{border-left:4px solid #14b8a6;font-weight:600}
+.ac-assoc p,.ac-tiny p,.ac-remember p{margin:.35rem 0}
+.ac-lvl{display:inline-block;margin:.1rem 0 .5rem;padding:.22rem .6rem;border-radius:999px;font:700 .72rem/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;background:#e8f7f3;color:#0f766e}
+.ac-lvl.l2{background:#efe9fd;color:#5b21b6}.ac-lvl.l3{background:#0c1016;color:#7bffd9}
+.ac-example div{padding:.2rem 0 .4rem}.ac-example ol{margin:.3rem 0 .3rem 1.2rem;padding:0}.ac-example li{margin:.25rem 0}
+/* step-by-step lamp widget */
+.w-lamps{display:flex;gap:.9rem;justify-content:center;flex-wrap:wrap;margin:1rem 0 .3rem}
+.w-lamps.q{gap:.7rem}.w-lamps .gap{width:1.1rem}
+.w-lamp{appearance:none;border:0;background:none;cursor:pointer;display:grid;justify-items:center;gap:.35rem;padding:.3rem;border-radius:12px;color:inherit;font:700 .95rem/1.2 ui-monospace,SFMono-Regular,Menlo,monospace}
+.w-lamp i{display:block;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#5b6675,#2a313c 65%,#161b22);box-shadow:inset 0 -6px 12px rgba(0,0,0,.45),0 4px 10px rgba(0,0,0,.18);transition:background .15s,box-shadow .15s}
+.w-lamp.on i{background:radial-gradient(circle at 38% 32%,#fffbe6,#ffd257 48%,#f59e0b);box-shadow:0 0 26px 6px rgba(255,196,64,.55),inset 0 -5px 10px rgba(180,83,9,.35)}
+.w-lamp:focus-visible{outline:3px solid #7c3aed;outline-offset:2px}.w-lamp small{font-weight:600;opacity:.75}
+.w-steps{display:flex;gap:.35rem;justify-content:center;margin:.2rem 0 .8rem}.w-steps b{width:26px;height:6px;border-radius:3px;background:#d9dee7}.w-steps b.on{background:#14b8a6}
+.w-say{font-size:1.06rem;line-height:1.55;min-height:3.2em}.w-sum{text-align:center;font:700 1.15rem/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;min-height:1.6em;white-space:pre-line}
+#ac-widget .btn:disabled{opacity:.4;cursor:default;box-shadow:none}
+@media (max-width:480px){.w-lamps{gap:.35rem}.w-lamps .gap{flex-basis:100%;width:100%;height:0}.w-lamp{padding:.15rem}.w-lamp i{width:34px;height:34px}}
+.ac-can{border-radius:14px;padding:.9rem 1.1rem;background:#0c1016;color:#e8eef7}.ac-can::before{display:block;font:700 .72rem/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.5rem;color:#7bffd9}
+html[lang=en] .ac-can::before{content:"Now you can"}html[lang=ru] .ac-can::before{content:"Теперь ты умеешь"}
+.w-bonus{margin-top:1.1rem;padding-top:1rem;border-top:1px dashed rgba(124,58,237,.35)}.w-name{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0 .2rem}
+.w-nm{display:grid;justify-items:center;gap:.25rem;padding:.5rem .55rem;border-radius:12px;background:#0c1016;color:#e8eef7}.w-nm b{font-size:1.25rem}.w-nm span{display:flex;gap:.4rem;align-items:center}.w-nm code{color:#7bffd9;background:none}
+.w-mini{display:inline-flex;gap:2px}.w-mini u{width:6px;height:6px;border-radius:50%;background:#3a4453}.w-mini u:nth-child(4){margin-right:3px}.w-mini u.on{background:#ffd257;box-shadow:0 0 5px #f5a623}
