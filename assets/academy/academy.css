@@ -336,3 +336,39 @@
 .w-c.bad b{color:var(--bad)}
 .w-goal.bad{color:var(--bad)}
 @media (prefers-reduced-motion:reduce){.w-slot.bad{animation:none}}
+/* ---- course 4: quantum lab widgets */
+.w-plot{display:block;max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fbfaff}
+.w-plot.wide{width:560px}
+.w-sl{display:grid;grid-template-columns:minmax(120px,1fr) minmax(140px,2fr) auto;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.w-sl input[type=range]{width:100%;accent-color:#7c3aed}
+.w-sl b{min-width:78px;text-align:right}
+.w-checks{list-style:none;padding:0;margin:10px 0;font-family:var(--mono);font-size:13px}
+.w-checks li{padding:4px 0;color:var(--mut)}
+.w-checks li.ok{color:var(--good);font-weight:700}
+.w-meter{height:12px;border-radius:999px;background:#eee9fb;overflow:hidden;max-width:320px}
+.w-meter span{display:block;height:100%;background:var(--good);transition:width .25s}
+.w-meter.bad span{background:var(--bad)}
+.w-fridge{flex:0 0 240px;display:flex;flex-direction:column;gap:5px}
+.w-plate{display:flex;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:8px;border:1px solid rgba(0,0,0,.08);background:#fdecd8;font-size:13px;transition:background .3s}
+.w-plate.top{background:#e7e5ef}
+.w-plate.mxc{border:2px solid #b8862a}
+.w-plate b{font-size:13px}
+.w-steps2{display:flex;flex-direction:column;gap:6px;align-items:stretch;margin-bottom:8px}
+.w-steps2 .btn{text-align:left;justify-content:flex-start}
+.w-steps2 .btn.on{background:#f0faf4;border-color:var(--good);color:var(--good)}
+.w-steps2 .btn.on::before{content:"✓ "}
+.w-pool{flex:1 1 260px;display:flex;flex-direction:column;gap:6px}
+.w-tower{flex:1 1 260px;list-style:none;padding:8px;margin:0;display:flex;flex-direction:column;gap:4px;border:2px dashed var(--line);border-radius:12px;min-height:120px;background:linear-gradient(180deg,#fff7ed,#eff6ff 70%,#e0e7ff)}
+.w-layer{display:block;width:100%;text-align:left;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;font:inherit;font-size:14px;color:var(--ink);cursor:pointer}
+button.w-layer:hover{border-color:var(--amber)}
+.w-layer.in{background:#ede6ff;border-color:#a78bfa;animation:w-pop .3s;cursor:default}
+.w-layer.empty{background:transparent;border-style:dashed;color:var(--dim)}
+.w-calib{margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}
+.w-budget{margin:10px 0;max-width:640px}
+.w-bud{display:grid;grid-template-columns:minmax(150px,1fr) 2fr 64px;gap:8px;align-items:center;margin:4px 0;font-size:13px}
+.w-bud-t{height:10px;border-radius:999px;background:#eee9fb;overflow:hidden}
+.w-bud-f{display:block;height:100%;background:#f59e0b;transition:width .25s}
+.w-bud.bad .w-bud-f{background:var(--bad)}
+.w-bud b{text-align:right}
+@media (max-width:720px){.w-sl{grid-template-columns:1fr auto}.w-sl input[type=range]{grid-column:1/3;grid-row:2}.w-fridge{flex-basis:100%}.w-bud{grid-template-columns:1fr 1fr 56px}}
+@media (prefers-reduced-motion:reduce){.w-layer.in{animation:none}.w-meter span,.w-bud-f{transition:none}}
