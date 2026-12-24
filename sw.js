@@ -36,6 +36,7 @@ const PRECACHE = [
   '/studio/project/',
   '/tools/zip-checker/',
   '/assets/veraqis.css',
+  '/assets/explore.css',
   '/assets/favicon.svg',
   '/assets/studio/app.js',
   '/assets/studio/worker.js',

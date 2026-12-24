@@ -229,7 +229,7 @@ function chip() {
     slot.replaceChildren(h('a', { href: (LANG === 'ru' ? '/academy/ru/profile/' : '/academy/profile/') + '?back=' + encodeURIComponent(here), class: 'ac-chip' },
       h('span', { class: 'ac-ava', 'aria-hidden': 'true' }, s.avatar), h('span', {}, s.name || L('Your profile', 'Твой профиль')),
       h('span', { class: 'ac-chip-pts' }, `${s.points} · ${r.name}`)),
-      cloud && !u ? h('button', { type: 'button', class: 'btn ghost ac-signin', onclick: () => cloud.openLogin() }, L('Sign in to save', 'Войти и сохранить')) : null);
+      cloud && !u ? h('button', { type: 'button', class: 'btn ghost ac-signin', onclick: () => cloud.openLogin() }, L('Sign in to save', 'Войти и сохранить')) : '');
   };
   draw(); addEventListener('academy:change', draw);
   addEventListener('academy:cloud', (e) => { cloud = e.detail; cloud.onStatus(draw); });
