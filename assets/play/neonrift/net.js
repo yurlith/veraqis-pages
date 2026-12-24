@@ -141,6 +141,8 @@ async function supabaseBackend(cfg) {
   const ready = sb.auth.getSession().then(({ data }) => { session = data.session; fire(); }, () => null);
   const page = () => window.location.origin + window.location.pathname.replace(/[^/]*$/, '');   // /play/neon-rift/ or …/ru/
   const ok = ({ error }) => { if (error) throw error; };
+  // Google on our own address (veraqis.tech) once online.json says it is set up
+  const direct = async (provider, link) => { if (provider !== 'google' || !cfg.googleDirect || !cfg.googleClientId) return false; const m = await import('/assets/auth/google.js'); await m.goGoogle(cfg.googleClientId, { back: window.location.pathname, link }); return true; };
   async function rpc(name, args = {}) {
     const p = {};
     for (const [k, v] of Object.entries(args)) p['p_' + k] = v;
@@ -163,8 +165,8 @@ async function supabaseBackend(cfg) {
     // an existing account on another device: a one-time code (or the link in the same email)
     signInEmail: wrap(async (email) => { ok(await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: page(), shouldCreateUser: true } })); return { sent: true }; }),
     verifyCode: wrap(async (email, code) => { ok(await sb.auth.verifyOtp({ email, token: String(code).trim(), type: 'email' })); return user(); }),
-    linkOAuth: wrap(async (provider) => { ok(await sb.auth.linkIdentity({ provider, options: { redirectTo: page() } })); }),
-    signInOAuth: wrap(async (provider) => { ok(await sb.auth.signInWithOAuth({ provider, options: { redirectTo: page() } })); }),
+    linkOAuth: wrap(async (provider) => { if (await direct(provider, true)) return; ok(await sb.auth.linkIdentity({ provider, options: { redirectTo: page() } })); }),
+    signInOAuth: wrap(async (provider) => { if (await direct(provider, false)) return; ok(await sb.auth.signInWithOAuth({ provider, options: { redirectTo: page() } })); }),
     signOut: wrap(async () => { await sb.auth.signOut(); }),
     // game data goes at once (nr_account_delete); the auth user is removed by the delete-account Edge Function
     deleteAccount: wrap(async () => {
