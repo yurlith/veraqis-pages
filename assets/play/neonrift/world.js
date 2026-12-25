@@ -20,6 +20,7 @@
 //   Extra events: { type: 'break', pos } · { type: 'shot', pos, kind } · { type: 'crumble', pos }; extra fields: hurt.kind,
 //   shard.hero, checkpoint.yaw, bounce.pos/power, enemyDown.how, alarm.kind. The warden's defeat turns signal 'warden' on.
 import * as THREE from '../vendor/three.min.js';
+import { spring, springTo } from './motion.js';
 import { tr } from './i18n.js';
 
 const GRAVITY = 26;           // the game applies it to heroes; the world to crates and crawlers
@@ -2355,6 +2356,10 @@ export function buildWorld(def, { R = null, models = null, render = null } = {})
     for (let i = 0; i < crates.length; i++) {
       const c = crates[i];
       c.prop.root.position.set(c.x, c.minY, c.z); c.prop.root.visible = c.solid;
+      // looks only (the box that collides stays level): it tips as it goes over an edge and rocks to rest where it lands
+      const ax = c.tipX || (c.tipX = spring()); const az = c.tipZ || (c.tipZ = spring());
+      if (c.ground) { springTo(ax, 0, 17, 0.2, dt); springTo(az, 0, 17, 0.2, dt); } else if (c.vx || c.vz) { ax.x = clamp(ax.x + c.vz * 0.9 * dt, -0.42, 0.42); az.x = clamp(az.x - c.vx * 0.9 * dt, -0.42, 0.42); ax.v = az.v = 0; }
+      if (ax.x || az.x) { c.prop.root.rotation.set(ax.x, 0, az.x); c.prop.root.position.y += Math.abs(Math.sin(ax.x)) * c.hz + Math.abs(Math.sin(az.x)) * c.hx; if (Math.abs(ax.x) + Math.abs(az.x) + Math.abs(ax.v) + Math.abs(az.v) < 1e-3) { ax.x = az.x = ax.v = az.v = 0; c.prop.root.rotation.set(0, 0, 0); } }
       c.s.pushed = c.pushT > 0;
       c.prop.update(t, dt, c.s);
     }

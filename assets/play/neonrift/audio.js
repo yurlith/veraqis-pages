@@ -517,11 +517,8 @@ export function createAudio({ sfx = coreSfx, lv = null, def = {}, W = null, fall
       if (moving) {
         const stride = clamp(0.5 + sp * 0.2, 0.6, 1.9) * S.stride;
         s.acc += sp * dt;
-        if (s.acc >= stride) {
-          s.acc = 0;
-          const wet = inWater(b.pos);
-          step(hh, wet ? 'water' : surfaceOf(b.ground && b.ground.src && b.ground.src.m, theme, rainy), wet ? 0.9 : 1);
-        }
+        // a model that knows its own contacts calls footstep() itself
+        if (s.acc >= stride && !(hh.model && hh.model.steps)) { s.acc = 0; api.footstep(hh, 1); }
       } else s.acc = Math.max(s.acc, 0.55 * S.stride);
       // a slide scrapes as long as it lasts
       if (hh.slideT > 0 && grounded && !paused) {
@@ -533,6 +530,12 @@ export function createAudio({ sfx = coreSfx, lv = null, def = {}, W = null, fall
         if (!s.glide) s.glide = loop('glide', { at: b.pos, vol: 0.55, bus: 'sfx', ref: 4, max: 40, fadeIn: 0.25 });
         s.glide.move(b.pos); s.glide.poll();
       } else if (s.glide) { s.glide.stop(0.3); s.glide = null; }
+    },
+    // one foot comes down (vol by how hard)
+    footstep(hh, vol) {
+      const b = hh.body; if (paused || !b.grounded) return;
+      const wet = inWater(b.pos);
+      step(hh, wet ? 'water' : surfaceOf(b.ground && b.ground.src && b.ground.src.m, theme, rainy), (wet ? 0.9 : 1) * vol);
     },
     // a hero lands (impact 0…1): a thud by weight, a splash in water
     land(hh, impact) {

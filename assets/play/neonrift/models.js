@@ -4,6 +4,7 @@
 // Geometries, materials and canvas textures that never change per entity live in module caches and are never
 // disposed. Whatever an entity tints, sizes or writes on its own is owned by it and released by its dispose().
 import * as THREE from '../vendor/three.min.js';
+import * as MO from './motion.js';
 
 const TAU = Math.PI * 2;
 const clamp = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
@@ -648,21 +649,34 @@ const CHEER = 8;
 const NPOSE = 9;
 const HERO_DEFAULT = { speed: 0, vy: 0, grounded: true, action: 'idle', active: false, blink: false };
 const SPEC = {
-  vera: { run: 6.0, stride: 2.1, cy: 0.72, squash: 0.8, ring: 1.35, ringHex: '#b48cff', radius: 0.4, height: 1.5 },
-  pix: { run: 7.5, stride: 1.45, cy: 0.42, squash: 1.0, ring: 1.05, ringHex: '#3ee9ff', radius: 0.32, height: 0.9 },
-  brick: { run: 4.2, stride: 1.9, cy: 0.88, squash: 0.65, ring: 1.8, ringHex: '#ffbe3d', radius: 0.55, height: 1.8 },
+  vera: { run: 6.0, stride: 2.1, cy: 0.72, ring: 1.35, ringHex: '#b48cff', radius: 0.4, height: 1.5 },
+  pix: { run: 7.5, stride: 1.45, cy: 0.42, ring: 1.05, ringHex: '#3ee9ff', radius: 0.32, height: 0.9 },
+  brick: { run: 4.2, stride: 1.9, cy: 0.88, ring: 1.8, ringHex: '#ffbe3d', radius: 0.55, height: 1.8 },
 };
 export const HERO_SPEC = SPEC;
+// How each hero's body moves (motion.js). Metres, radians; L = leg from the hip joint to the ankle, hip = height of
+// that joint when standing, cush = the legs as a spring: [stiffness, damping ratio, share of the landing speed, max].
+const spd = (a, b) => (v) => a + b * v;
+export const BODY = {
+  vera: { run: 6, L: 0, hip: 1, sole: 0.1, toe: 0.1, heel: 0.08, crouch: 0.03, bob: 0.022, sway: 0.03, lean: 0.24, acc: 0.36, bank: 0.42, fold: 0.05, w: 11, cush: [13, 0.38, 0.36, 0.17],
+    gait: { legs: [[0.15, 0, 0], [-0.15, 0, 0.5]], stride: spd(0.8, 0.24), travel: 0.64, lift: spd(0.05, 0.02), slack: 0.16, stepT: 0.22, reach: 0.5, toe: 0.3, heel: 0.12 } },
+  pix: { run: 7.5, L: 0.285, hip: 0.3, sole: 0.034, toe: 0.075, heel: 0.03, crouch: 0.02, bob: 0.02, sway: 0.008, idle: 0.026, lean: 0.42, acc: 0.34, bank: 0.42, fold: 0.07, w: 17, cush: [21, 0.5, 0.42, 0.13],
+    gait: { legs: [[0.075, 0, 0], [-0.075, 0, 0.5], [0.07, 0.24, 0.5], [-0.07, 0.24, 0]], stride: spd(0.45, 0.17), travel: 0.34, lift: spd(0.05, 0.011), slack: 0.075, stepT: 0.13, reach: 0.25, toe: 0.75, heel: 0.3 } },
+  brick: { run: 4.2, L: 0.485, hip: 0.535, sole: 0.085, toe: 0.26, heel: 0.14, crouch: 0.035, bob: 0.035, sway: 0.075, idle: 0.06, lean: 0.17, acc: 0.3, bank: 0.3, fold: 0.045, w: 8.5, cush: [14, 0.72, 0.62, 0.2],
+    gait: { legs: [[0.24, 0, 0], [-0.24, 0, 0.5]], stride: spd(0.9, 0.22), travel: 0.62, lift: spd(0.09, 0.02), slack: 0.17, stepT: 0.3, reach: 0.5, toe: 0.5, heel: 0.22 } },
+};
+export const GALLOP = { ...BODY.pix.gait, stride: spd(0.75, 0.165), travel: 0.27, lift: spd(0.05, 0.012), reach: 0.2, toe: 0.5 };
+export const GAITS = { trot: [0, 0.5, 0.5, 0], gallop: [0, 0.13, 0.5, 0.63] };
 
-function newDriver() {
+function newDriver(id) {
   const w = new Float32Array(NPOSE);
   w[IDLE] = 1;
   return {
+    m: new MO.Mover({ ...BODY[id], gait: { ...BODY[id].gait, legs: BODY[id].gait.legs.map((l) => l.slice()) } }), n: 2, hitN: 0, rag: null, ragW: 0, ragK: 0, ragN: 0, gunW: 0, steps: [], nSteps: 0,
     rnd: rng(seeds++ * 7919), act: '', prev: '', actT: 0,
     speed: 0, phase: 0, vy: 0, grounded: true, minVy: 0, airT: 0,
     w, wt: new Float32Array(NPOSE), zapW: 0, hurtW: 0,
-    sq: 0, sqV: 0, stretch: 0,
-    spinT: 9, slamT: 9, zapT: 9, hurtT: 9, deadT: 9, spawnT: 9, landT: 9, takeT: 9,
+    spinT: 9, slamT: 9, zapT: 9, hurtT: 9, deadT: 9, spawnT: 9, landT: 9,
     poundArmed: false, impact: 0, landed: false,
     yaw: 0, yawRate: 0, bank: 0, ready: false,
     px: 0, py: 0, pz: 0, vx: 0, vz: 0, ax: 0, az: 0, velF: 0, velS: 0, accF: 0, accS: 0, teleported: false,
@@ -671,9 +685,8 @@ function newDriver() {
   };
 }
 
-// Reads the game's state and advances everything every hero shares: action timers, blend weights, squash
-// spring, turn banking, measured acceleration (for secondary motion), blinking, idle glances, the active glow.
-function drive(d, spec, t, dt, s, root) {
+// Reads the game's state and advances everything every hero shares: action timers, blend weights, measured acceleration (for secondary motion), blinking, idle glances, the active glow.
+function drive(d, spec, t, dt, s, root, real = dt) {
   const act = typeof s.action === 'string' ? s.action : 'idle';
   const g = s.grounded !== false;
   const vy = num(s.vy);
@@ -689,25 +702,20 @@ function drive(d, spec, t, dt, s, root) {
   d.landed = false;
   if (g && !d.grounded) {
     const impact = clamp(-d.minVy / 20);
-    d.sqV -= (0.9 + 3.4 * impact) * spec.squash;
     d.landT = 0; d.impact = impact; d.landed = true;
-    if (d.poundArmed) { d.poundArmed = false; d.slamT = 0; d.sqV -= 2.4 * spec.squash; }
-  } else if (!g && d.grounded && vy > 0.5) {
-    d.sqV -= 2.5 * spec.squash; d.takeT = 0;
+    if (d.poundArmed) { d.poundArmed = false; d.slamT = 0; }
   }
   if (g) { d.minVy = 0; d.airT = 0; } else { d.airT += dt; if (vy < d.minVy) d.minVy = vy; }
   d.grounded = g; d.vy = vy;
-  d.spinT += dt; d.slamT += dt; d.zapT += dt; d.hurtT += dt; d.deadT += dt; d.spawnT += dt; d.landT += dt; d.takeT += dt;
+  d.spinT += dt; d.slamT += dt; d.zapT += dt; d.hurtT += dt; d.deadT += dt; d.spawnT += dt; d.landT += dt;
   d.speed = approach(d.speed, Math.max(0, num(s.speed)), 10, dt);
-  if (g) d.phase = (d.phase + dt * d.speed / spec.stride * TAU) % TAU;
-  else d.phase = (d.phase + dt * 1.5) % TAU;
 
   // measured motion of root (world), expressed in the hero's own frame
   root.updateWorldMatrix(true, false);
   const el = root.matrixWorld.elements;
   const px = el[12];
   const pz = el[14];
-  const yaw = num(root.rotation.y);
+  const yaw = Math.atan2(el[8], el[10]);          // the hero's heading in the world (its root may sit in another group)
   const tele = Math.abs(px - d.px) + Math.abs(pz - d.pz) + Math.abs(el[13] - d.py) > 4;
   d.teleported = !d.ready || tele;
   if (!d.ready || dt === 0 || tele) {
@@ -728,7 +736,12 @@ function drive(d, spec, t, dt, s, root) {
   const dyaw = wrap(yaw - d.yaw);
   d.yaw = yaw;
   d.yawRate = approach(d.yawRate, dt > 0 ? clamp(dyaw / dt, -10, 10) : 0, 8, dt);
-  d.bank = approach(d.bank, clamp(-d.yawRate * d.speed * 0.03, -0.38, 0.38), 7, dt);
+  // the body over the feet; a hit with a direction shoves it
+  const m = d.m;
+  m.update(Math.min(real, 0.1), px, el[13], pz, yaw, g && act !== 'dead', vy, num(s.gdx), num(s.gdy), num(s.gdz), num(s.want, NaN), d.n);
+  d.bank = m.bank.x;
+  if (num(s.hitN) !== d.hitN) { d.hitN = num(s.hitN); m.knock(num(s.hitX), 0, num(s.hitZ), 1); }
+  d.gunW = approach(d.gunW, s.gun && act !== 'dead' && act !== 'hurt' && act !== 'cheer' && act !== 'push' && act !== 'pound' ? 1 : 0, 12, dt);
 
   // locomotion blend weights
   const wt = d.wt;
@@ -746,11 +759,6 @@ function drive(d, spec, t, dt, s, root) {
   d.zapW = approach(d.zapW, act === 'zap' || d.zapT < 0.28 ? 1 : 0, act === 'zap' || d.zapT < 0.28 ? 28 : 6, dt);
   d.hurtW = approach(d.hurtW, act === 'hurt' || d.hurtT < 0.35 ? 1 : 0, act === 'hurt' || d.hurtT < 0.35 ? 28 : 5, dt);
 
-  // squash & stretch: a spring kicked on take-off (anticipation squash, then stretch) and landing
-  d.sqV += (-340 * d.sq - 14 * d.sqV) * dt;
-  d.sq = clamp(d.sq + d.sqV * dt, -0.42, 0.42);
-  d.stretch = approach(d.stretch, g ? 0 : clamp(Math.abs(vy) * 0.008, 0, 0.09), 10, dt);
-
   // idle glances and blinks
   d.lookNext -= dt;
   if (d.lookNext <= 0) {
@@ -767,7 +775,7 @@ function drive(d, spec, t, dt, s, root) {
 
   // despawn on death, pop back in on respawn
   let vis = 1;
-  if (act === 'dead') vis = 1 - sstep(0.62, 0.95, d.deadT);
+  if (act === 'dead') vis = d.rag && d.rag.on ? 1 - sstep(0.78, 0.96, d.deadT) : 1 - sstep(0.62, 0.95, d.deadT);
   else if (d.spawnT < 0.45) vis = backOut(clamp(d.spawnT / 0.42));
   d.vis = vis;
 }
@@ -777,7 +785,7 @@ function heroFlash(d, flash) {
   let gg = 0;
   let b = 0;
   if (d.hurtT < 0.45) { const k = (1 - d.hurtT / 0.45) * (0.5 + 0.5 * Math.cos(d.hurtT * 48)); r += 0.75 * k; gg += 0.12 * k; b += 0.2 * k; }
-  if (d.act === 'dead') { const k = sstep(0.4, 0.85, d.deadT); r += 0.9 * k; gg += 0.8 * k; b += 1.2 * k; }
+  if (d.act === 'dead') { const k = sstep(d.rag && d.rag.on ? 0.66 : 0.4, 0.9, d.deadT); r += 0.9 * k; gg += 0.8 * k; b += 1.2 * k; }
   if (d.spawnT < 0.5) { const k = 1 - d.spawnT / 0.5; r += 0.7 * k; gg += 0.7 * k; b += 1.0 * k; }
   flash.value.setRGB(r, gg, b);
 }
@@ -788,15 +796,13 @@ function heroRig(root, cy) {
   const body = grp(spin, 0, -cy, 0);
   return { sq, spin, body, cy };
 }
-// Shared finishing pass: squash/stretch + spawn scale, the flip / pirouette, i-frame flicker, the ground ring.
+// Shared finishing pass: spawn scale, the flip / pirouette, i-frame flicker, the ground ring.
 function finishRig(d, rig, ring, ringMat, t, s, o) {
-  const sy = 1 + d.sq + d.stretch;
-  const sxz = 1 / Math.sqrt(Math.max(0.35, sy));
   const v = Math.max(0.001, d.vis);
-  rig.sq.scale.set(sxz * v * (o.sx || 1), sy * v * (o.sy || 1), sxz * v * (o.sz || 1));
+  rig.sq.scale.set(v, v * (o.sy || 1), v * (o.sz || 1));
   rig.spin.rotation.set(o.flip || 0, o.twirl || 0, o.roll || 0);
   rig.spin.position.y = rig.cy - (o.drop || 0);
-  rig.body.visible = d.vis > 0.01 && !(s.blink && (t * 14) % 1 < 0.38);
+  rig.body.visible = d.vis > 0.01 && !(s.blink && d.act !== 'dead' && d.hurtT > 0.5 && (t * 12) % 1 < 0.3);
   const a = d.activeK * (d.grounded ? 0.8 : 0.2) * (0.85 + 0.15 * Math.sin(t * 3.2)) * Math.min(1, d.vis * 2);
   ringMat.opacity = a;
   ring.visible = a > 0.01;
@@ -809,6 +815,114 @@ function stepSpring(sp, target, k, c, dt) {
   sp.x += sp.v * dt;
   return sp.x;
 }
+
+// ---------- legs on the ground, limp bodies (motion.js) ----------
+const _ik = { g: 0, gz: 0, k: 0, far: 0 };
+const _an = { x: 0, y: 0, z: 0 };
+const _hm = new THREE.Matrix4();
+const _qa = new THREE.Quaternion();
+const _qb = new THREE.Quaternion();
+const _qc = new THREE.Quaternion();
+const _ax = new THREE.Vector3();
+const _ay = new THREE.Vector3();
+const _az = new THREE.Vector3();
+const _dn = new THREE.Vector3(0, -1, 0);
+// a world point → the hero's own frame (feet at the origin, looking along +Z)
+function toBody(m, x, y, z, out) {
+  const b = m.b; const s = Math.sin(b.yaw); const c = Math.cos(b.yaw); const dx = x - b.x; const dz = z - b.z;
+  return out.set(dx * c - dz * s, y - b.y, dx * s + dz * c);
+}
+// One leg: the foot where the gait has it (weight w), the free pose (g, gz, k) for the rest. inv = the hips'
+// inverse matrix, chain = the hips' rotation; a, b = bone lengths. The sole keeps to the ground, whatever the leg does.
+function setLeg(m, i, inv, chain, hip, knee, foot, a, b, w, g, gz, k, droop, bend = 1) {
+  const L = m.gait.legs[i]; const C = m.cfg;
+  if (w > 1e-3) {
+    MO.ankle(_an, L, C.sole, C.toe, C.heel);
+    toBody(m, _an.x, _an.y, _an.z, _v1).applyMatrix4(inv).sub(hip.position);
+    MO.ik2(_ik, _v1.x, _v1.y, _v1.z, a, b, bend);
+    g += wrap(_ik.g - g) * w; gz += (_ik.gz - gz) * w; k += (_ik.k - k) * w;
+  }
+  hip.rotation.set(g, 0, gz);
+  knee.rotation.set(k, 0, 0);
+  if (!foot) return;
+  foot.rotation.set(droop, 0, 0);
+  if (w > 1e-3) {
+    _qa.copy(chain).multiply(hip.quaternion).multiply(knee.quaternion).invert();
+    _eu.set(L.roll, wrap(L.yaw - m.b.yaw), 0, 'YXZ');
+    _qb.setFromEuler(_eu).premultiply(_qa);
+    foot.quaternion.slerp(_qb, w);
+  }
+}
+const _eu = new THREE.Euler(0, 0, 0, 'YXZ');
+function basis(q, left, up) { // the rotation whose +X is left and whose +Y is as close to up as it can be
+  _ax.copy(left).normalize(); _az.crossVectors(_ax, up).normalize(); _ay.crossVectors(_az, _ax);
+  return q.setFromRotationMatrix(_m4.makeBasis(_ax, _ay, _az));
+}
+// The limp body: rig = { hips, hipY, torso, neck, arms, elbows, legs, knees, feet, hand: length of the forearm }.
+// start: the points from the pose as it is now; pose: the bones from the points, blended over the last pose by w.
+const _pts = new Float32Array(39);
+const _P = Array.from({ length: 13 }, () => new THREE.Vector3());
+function ragStart(d, rig, root, radii, kx, ky, kz) {
+  const R = d.rag || (d.rag = new MO.Ragdoll(radii));
+  root.updateWorldMatrix(true, true);
+  const at = (i, o, y = 0) => { _v1.set(0, y, 0).applyMatrix4(o.matrixWorld); _pts[i * 3] = _v1.x; _pts[i * 3 + 1] = _v1.y; _pts[i * 3 + 2] = _v1.z; };
+  const mid = (i, a, b) => { for (let q = 0; q < 3; q++) _pts[i * 3 + q] = (_pts[a * 3 + q] + _pts[b * 3 + q]) / 2; };
+  for (let j = 0; j < 2; j++) {
+    if (rig.hipX) { _v1.set(j ? -rig.hipX : rig.hipX, rig.hipY, 0).applyMatrix4(rig.hips.matrixWorld); _pts[j * 3] = _v1.x; _pts[j * 3 + 1] = _v1.y; _pts[j * 3 + 2] = _v1.z; } else at(j, rig.legs[j]);
+    at(2 + j, rig.arms[j]); at(11 + j, rig.feet[j]);
+    if (rig.elbows) { at(5 + j, rig.elbows[j]); at(7 + j, rig.elbows[j], -rig.hand); } else { at(7 + j, rig.arms[j], -rig.hand); mid(5 + j, 2 + j, 7 + j); }
+    if (rig.knees) at(9 + j, rig.knees[j]); else mid(9 + j, j, 11 + j);
+  }
+  at(4, rig.head);
+  R.start(_pts, d.vx, clamp(d.vy, -20, 6), d.vz, kx, ky, kz);
+  d.ragW = 0;
+}
+function ragPose(d, rig, dt, top) {
+  const R = d.rag; R.step(dt);
+  d.ragW = Math.min(1, d.ragW + dt / 0.07); const w = d.ragW * top; const P = R.p; const m = d.m;
+  for (let i = 0; i < 13; i++) toBody(m, P[i * 3], P[i * 3 + 1], P[i * 3 + 2], _P[i]);
+  const up = _v2.copy(_P[2]).add(_P[3]).sub(_P[0]).sub(_P[1]);
+  basis(_qa, _v3.subVectors(_P[0], _P[1]), up);
+  rig.hips.quaternion.slerp(_qa, w);
+  _v1.copy(_P[0]).add(_P[1]).multiplyScalar(0.5); _v3.set(0, rig.hipY, 0).applyQuaternion(rig.hips.quaternion);
+  rig.hips.position.lerp(_v1.sub(_v3), w);
+  let chain = _qc.copy(rig.hips.quaternion);
+  if (rig.torso) { basis(_qb, _v3.subVectors(_P[2], _P[3]), up); _qb.premultiply(_qa.copy(chain).invert()); rig.torso.quaternion.slerp(_qb, w); chain.multiply(rig.torso.quaternion); }
+  const aim = (o, q, a, b) => { _v1.subVectors(_P[b], _P[a]).applyQuaternion(_qa.copy(q).invert()).normalize(); _qb.setFromUnitVectors(_dn, _v1); o.quaternion.slerp(_qb, w); };
+  // the head hangs from the neck
+  _v1.copy(_P[4]).sub(_v3.copy(_P[2]).add(_P[3]).multiplyScalar(0.5)).applyQuaternion(_qa.copy(chain).invert()).normalize(); _qb.setFromUnitVectors(_up, _v1); rig.neck.quaternion.slerp(_qb, w);
+  for (let j = 0; j < 2; j++) {
+    aim(rig.arms[j], chain, 2 + j, rig.elbows ? 5 + j : 7 + j);
+    if (rig.elbows) { _hq.copy(chain).multiply(rig.arms[j].quaternion); aim(rig.elbows[j], _hq, 5 + j, 7 + j); }
+  }
+  chain = _qc.copy(rig.hips.quaternion);
+  for (let j = 0; j < 2; j++) {
+    if (rig.knees) { aim(rig.legs[j], chain, j, 9 + j); _hq.copy(chain).multiply(rig.legs[j].quaternion); aim(rig.knees[j], _hq, 9 + j, 11 + j); rig.feet[j].rotation.x = approach(rig.feet[j].rotation.x, 0.45, 8, dt); } else { rig.feet[j].position.lerp(_P[11 + j], w); rig.feet[j].quaternion.slerp(_qc, 0.2); }
+  }
+}
+const _hq = new THREE.Quaternion();
+// A hit makes the body give: limbs fly the way they were knocked (a light hit half-way, a blast lays it flat), then
+// it gathers itself and gets up. Dying, it stays limp: it falls with whatever hit it last and lies there.
+function limp(d, rig, root, radii, dt, s) {
+  const dead = d.act === 'dead'; const R = d.rag; const fresh = num(s.hitN) !== d.ragN; d.ragN = num(s.hitN);
+  if (MO.env.calm || !MO.env.cast) { if (R) R.on = false; return false; }
+  const k = num(s.hitT, 9) < 0.7 ? 0.5 : 0;
+  if (dead && (!R || !R.on || d.ragK < 9)) { ragStart(d, rig, root, radii, num(s.hitX) * k, 1.5 + k, num(s.hitZ) * k); d.ragK = 9; } else if (!dead && fresh && d.act === 'hurt') {
+    d.ragK = s.hitBig ? 1 : 0.5; ragStart(d, rig, root, radii, num(s.hitX) * (0.4 + d.ragK), 0.4 + 0.6 * d.ragK, num(s.hitZ) * (0.4 + d.ragK));
+  }
+  if (!d.rag || !d.rag.on) return false;
+  if (!dead) {
+    const T = d.rag; const hold = 0.12 + 0.34 * d.ragK; const w = d.ragK >= 9 ? 0 : Math.min(d.ragK, d.ragK * (1 - sstep(hold, hold + 0.42, T.t)));
+    if (w < 0.01) { T.on = false; return false; }
+    const q = 1 - Math.exp(-14 * dt); const x = (d.m.b.x - (T.p[0] + T.p[3]) / 2) * q; const z = (d.m.b.z - (T.p[2] + T.p[5]) / 2) * q;   // the hips stay with the hero
+    for (let i = 0; i < 39; i += 3) { T.p[i] += x; T.p[i + 2] += z; }
+    ragPose(d, rig, dt, w); return false;
+  }
+  ragPose(d, rig, dt, 1);
+  return true;
+}
+// contacts of the feet since the last frame, for the sound and the dust: model.steps[0 … model.nSteps)
+function footfalls(d, model) { model.nSteps = d.m.gait.hits; model.steps = d.m.gait.hit; }
 
 // ---------- Vera: the purple hovering guardian robot ----------
 const VERA_BODY = [[0, 0.26], [0.12, 0.265], [0.21, 0.285], [0.27, 0.32], [0.305, 0.37], [0.32, 0.43], [0.318, 0.5], [0.3, 0.565], [0.265, 0.615], [0.2, 0.655], [0.11, 0.678], [0, 0.685]];
@@ -950,18 +1064,22 @@ function buildVera() {
   ring.renderOrder = 2;
   const headAnchor = grp(head);
 
-  const d = newDriver();
+  const d = newDriver('vera');
+  const limb = { hips: hover, hipX: 0.14, hipY: 0.33, neck, head, arms, feet: feet.map((x) => x.f), hand: 0.255 };
+  const RADII = [0.12, 0.12, 0.12, 0.12, 0.34, 0.06, 0.06, 0.08, 0.08, 0.04, 0.04, 0.08, 0.08];
   const antX = spring();
   const antZ = spring();
   let wingK = 0;
 
   function update(t, dt, s) {
     s = s || HERO_DEFAULT;
+    const real = dt;
     dt = safeDt(dt);
-    drive(d, SPEC.vera, t, dt, s, root);
+    drive(d, SPEC.vera, t, dt, s, root, real);
     const w = d.w;
     const sp = clamp(d.speed / SPEC.vera.run);
-    const p = d.phase;
+    const m = d.m;
+    const p = (m.gait.ph + m.gait.off[0]) * TAU + Math.PI / 2;   // the step cycle: sin = +1 where the left foot lands in front
     const s1 = Math.sin(p);
     const c1 = Math.cos(p);
     let bob = 0; let lean = 0; let roll = 0; let twist = 0; let hx = 0; let hy = 0; let hz = 0;
@@ -981,17 +1099,12 @@ function buildVera() {
       thrust += k1 * (0.38 + 0.06 * Math.sin(t * 11));
     }
     if ((k1 = w[RUN]) > 1e-3) {
-      bob += k1 * (0.04 + 0.035 * Math.sin(2 * p + 0.6) * sp);
-      lean += k1 * (0.22 * sp + clamp(d.accF * 0.008, -0.12, 0.15));
-      twist += k1 * 0.14 * s1 * sp;
-      roll += k1 * d.bank;
-      hx -= k1 * 0.16 * sp; hy -= k1 * 0.1 * s1 * sp;
-      lx += k1 * 0.95 * s1 * sp; rx -= k1 * 0.95 * s1 * sp;
-      lz += k1 * 0.34; rz -= k1 * 0.34;
-      flz += k1 * 0.2 * s1 * sp; frz -= k1 * 0.2 * s1 * sp;
-      fly += k1 * (0.08 * Math.max(0, c1) * sp + 0.02); fry += k1 * (0.08 * Math.max(0, -c1) * sp + 0.02);
-      flx -= k1 * 0.55 * s1 * sp; frx += k1 * 0.55 * s1 * sp;
-      thrust += k1 * (0.55 + 0.5 * sp);
+      bob += k1 * 0.035;
+      twist -= k1 * 0.16 * s1 * sp; roll += k1 * 0.05 * c1 * sp;
+      hy += k1 * 0.1 * s1 * sp;
+      lx += k1 * (0.85 * s1 * sp + 0.12 * sp); rx += k1 * (-0.85 * s1 * sp + 0.12 * sp);
+      lz += k1 * 0.3; rz -= k1 * 0.3;
+      thrust += k1 * 0.3;
     }
     if ((k1 = w[AIR]) > 1e-3) {
       const up = clamp(d.vy / 7, -1, 1);
@@ -1000,7 +1113,6 @@ function buildVera() {
       const flut = Math.sin(t * 16) * 0.08 * fall;
       bob += k1 * 0.03;
       lean += k1 * (-0.06 * rise + 0.12 * fall);
-      roll += k1 * d.bank * 0.5;
       hx += k1 * (-0.2 * rise + 0.14 * fall);
       lx += k1 * (0.55 * rise - 0.25 * fall); rx += k1 * (0.55 * rise - 0.25 * fall);
       lz += k1 * (0.55 + 0.65 * fall + flut); rz -= k1 * (0.55 + 0.65 * fall + flut);
@@ -1012,7 +1124,7 @@ function buildVera() {
     if ((k1 = w[GLIDE]) > 1e-3) {
       const sw = Math.sin(t * 2.2);
       bob += k1 * 0.03 * sw;
-      lean += k1 * 0.36; roll += k1 * (d.bank + 0.07 * sw);
+      lean += k1 * 0.36; roll += k1 * 0.07 * sw;
       hx -= k1 * 0.3;
       lx += k1 * 0.12; rx += k1 * 0.12;
       lz += k1 * (1.4 + 0.05 * Math.sin(t * 5)); rz -= k1 * (1.4 + 0.05 * Math.sin(t * 5 + 1));
@@ -1069,23 +1181,39 @@ function buildVera() {
     const hw = d.hurtW;
     if (hw > 1e-3) {
       const shake = Math.sin(t * 70) * Math.exp(-d.hurtT * 6) * 0.14;
-      lean = lerp(lean, -0.45, hw); roll += shake * hw;
-      lz = lerp(lz, 1.2, hw); rz = lerp(rz, -1.2, hw); lx = lerp(lx, 0.3, hw); rx = lerp(rx, 0.3, hw);
-      hx = lerp(hx, -0.3, hw); squint = lerp(squint, 1, hw);
+      roll += shake * hw;
+      lz = lerp(lz, 0.9, hw); rz = lerp(rz, -0.9, hw); lx = lerp(lx, -0.3, hw); rx = lerp(rx, -0.1, hw); squint = lerp(squint, 1, hw);
       thrust = lerp(thrust, 1.1, hw);
     }
-    hover.position.y = bob;
-    hover.rotation.set(lean, twist, roll);
-    neck.rotation.set(hx, hy, hz);
+    // a gun is held in front, its weight on both arms
+    if (d.gunW > 1e-3) { const q = d.gunW * (1 - z * 0.6); rx = lerp(rx, -1.25 + 0.06 * s1 * sp, q); rz = lerp(rz, -0.02, q); lx = lerp(lx, -0.95 + 0.06 * s1 * sp, q); lz = lerp(lz, -0.42, q); }
+    // weight: the body rides on its cushion over the feet, leans, banks and swings after them
+    const free = 1 - Math.min(1, w[DEAD] + w[CHEER]);
+    lx += m.arm.x - 0.35 * m.lean.x; rx += (m.arm.x - 0.35 * m.lean.x) * (1 - 0.85 * d.gunW); lz += m.wide.x * 0.8; rz -= m.wide.x * 0.8 * (1 - d.gunW);
+    hover.position.set(m.sway + m.sx.x - 0.45 * m.bank.x, bob + (m.hipY - 1) * free, m.sz.x + 0.1 * m.lean.x);
+    hover.rotation.set(lean + m.lean.x, twist + m.twist.x * 0.6, roll + m.bank.x);
+    neck.rotation.set(hx - 0.72 * m.lean.x + m.nod.x, hy + m.head.x * (1 - w[DEAD]), hz - 0.6 * m.bank.x);
     arms[0].rotation.set(lx, ly, lz);
     arms[1].rotation.set(rx, ry, rz);
-    feet[0].f.position.set(0.13, 0.14 + fly + bob * 0.5, 0.02 + flz);
-    feet[0].f.rotation.x = flx;
-    feet[1].f.position.set(-0.13, 0.14 + fry + bob * 0.5, 0.02 + frz);
-    feet[1].f.rotation.x = frx;
+    // feet: hover pods that push off the ground one after the other — each stays where it came down
+    const gw = m.on * free * (1 - w[DASH]) * (1 - w[POUND]) * sstep(0.2, 1.1, m.v);
+    for (let i = 0; i < 2; i++) {
+      const F = feet[i];
+      F.f.position.set(F.side * 0.13, 0.14 + (i ? fry : fly) + bob * 0.5 + 0.35 * MO.soft(m.cush.x, 0.17), 0.02 + (i ? frz : flz) + 0.4 * m.sz.x);
+      F.f.rotation.set(i ? frx : flx, 0, 0);
+      if (gw > 1e-3) {
+        const L = m.gait.legs[i];
+        MO.ankle(_an, L, 0.105, 0.1, 0.08);
+        F.f.position.lerp(toBody(m, _an.x, _an.y, _an.z, _v1), gw);
+        _eu.set(L.roll + (L.sw > 0 ? 0.4 * sp * Math.sin(Math.PI * L.sw) : 0), wrap(L.yaw - m.b.yaw), 0, 'YXZ'); F.f.quaternion.slerp(_qb.setFromEuler(_eu), gw);
+      }
+      // the burst: full on the ground, a pilot flame in the air
+      F.kick = approach(F.kick || 0, m.gait.legs[i].sw < 0 ? 1 : 0.15, 30, dt);
+    }
+    footfalls(d, api);
     const flick = 0.85 + 0.15 * Math.sin(t * 37) * Math.sin(t * 23);
     const thLen = (0.08 + 0.22 * Math.min(thrust, 2)) * flick;
-    for (const f of feet) f.th.scale.set(1, Math.max(0.01, thLen), 1.25);
+    for (const f of feet) f.th.scale.set(1, Math.max(0.01, thLen + gw * (0.42 * sp * f.kick - 0.05)), 1.25);
     setGlow(M.thrust, (0.35 + 0.3 * Math.min(thrust, 1.8)) * (1 - dim));
 
     // eyes: blink, squint, happy arcs, '><' when hurt, off when dead
@@ -1133,14 +1261,16 @@ function buildVera() {
     M.wing.opacity = wingK * (0.75 + 0.25 * Math.sin(t * 9));
 
     heroFlash(d, flash);
+    limp(d, limb, root, RADII, dt, s);
     finishRig(d, rig, ring, M.ring, t, s, {});
   }
 
-  return {
+  const api = {
     root, update, id: 'vera', radius: SPEC.vera.radius, height: SPEC.vera.height,
     anchors: { hand, head: headAnchor },
     dispose() { k.dispose(); root.removeFromParent(); },
   };
+  return api;
 }
 
 // ---------- Pix: the small, fast neon fox ----------
@@ -1183,11 +1313,9 @@ function pixGeo() {
     strap: geo('pix.strap', () => new THREE.TorusGeometry(0.19, 0.016, 8, 48)),
     lensRim: geo('pix.lensRim', () => pair((x, ry) => [new THREE.TorusGeometry(0.044, 0.015, 10, 28), [x * 0.068 / 0.074, 0.118, 0.142], [-0.62, ry * 0.8, 0]])),
     lens: geo('pix.lens', () => pair((x, ry) => [new THREE.SphereGeometry(0.04, 20, 12), [x * 0.068 / 0.074, 0.118, 0.142], [-0.62, ry * 0.8, 0], [1, 1, 0.35]])),
-    thigh: geo('pix.thigh', () => paint(new THREE.CapsuleGeometry(0.05, 0.06, 4, 12), () => col(FUR))),
-    shin: geo('pix.shin', () => merged([
-      [new THREE.CapsuleGeometry(0.037, 0.06, 4, 12), [0, -0.055, 0]],
-      [new THREE.SphereGeometry(0.056, 16, 12), [0, -0.125, 0.035], null, [0.85, 0.6, 1.5]],
-    ])),
+    thigh: geo('pix.thigh', () => paint(new THREE.CapsuleGeometry(0.052, 0.075, 4, 12), () => col(FUR))),
+    shin: geo('pix.shin', () => new THREE.CapsuleGeometry(0.036, 0.075, 4, 12).translate(0, -0.062, 0)),
+    foot: geo('pix.foot', () => new THREE.SphereGeometry(0.056, 16, 12).scale(0.85, 0.6, 1.5).translate(0, 0, 0.035)),
     upper: geo('pix.upper', () => paint(new THREE.CapsuleGeometry(0.033, 0.05, 4, 12), () => col(FUR))),
     fore: geo('pix.fore', () => merged([
       [new THREE.CapsuleGeometry(0.03, 0.04, 4, 10), [0, -0.035, 0]],
@@ -1265,14 +1393,16 @@ function tailTube(k, parent, material) {
     return out;
   };
   return {
-    mesh,
-    update(joints) {
-      // joint positions in the parent's space
+    mesh, P,
+    rest(joints) {
+      // joint positions in the parent's space, as the pose has them
       joints[0].updateMatrix();
       m.copy(joints[0].matrix);
       P[0].setFromMatrixPosition(m);
       for (let i = 1; i < 5; i++) { joints[i].updateMatrix(); m.multiply(joints[i].matrix); P[i].setFromMatrixPosition(m); }
       P[5].copy(tip).applyMatrix4(m);
+    },
+    draw() {
       for (let j = 0; j < R; j++) {
         const u = j / (R - 1);
         at(u, C[0]);
@@ -1332,8 +1462,9 @@ function buildPix() {
   root.name = 'hero:pix';
   const rig = heroRig(root, SPEC.pix.cy);
   const hips = grp(rig.body, 0, 0.29, 0);
+  const HIP_Y = 0.03;                    // the hip joints sit a little inside the body
   const torso = grp(hips);
-  part(torso, G.body, M.fur, [0, 0.13, 0], null, [1, 1.2, 0.92], BOTH);
+  const trunk = part(torso, G.body, M.fur, [0, 0.13, 0], null, [1, 1.2, 0.92], BOTH);
   const neck = grp(torso, 0, 0.26, 0.01);
   const head = grp(neck, 0, 0.13, 0);
   part(head, G.head, M.fur, null, null, [1.08, 0.93, 0.98], BOTH);
@@ -1364,22 +1495,26 @@ function buildPix() {
   part(goggles, G.lens, M.lens);
   const arms = [];
   const elbows = [];
+  const armMesh = [];
   for (const side of [1, -1]) {
     const sh = grp(torso, side * 0.118, 0.205, 0);
-    part(sh, G.upper, M.fur, [0, -0.045, 0], null, null, CAST);
+    armMesh.push(part(sh, G.upper, M.fur, [0, -0.045, 0], null, null, CAST));
     const el = grp(sh, 0, -0.09, 0);
-    part(el, G.fore, M.dark, null, null, null, CAST);
+    armMesh.push(part(el, G.fore, M.dark, null, null, null, CAST));
     arms.push(sh); elbows.push(el);
   }
   const hand = grp(elbows[1], 0, -0.09, 0.03);
   const legs = [];
   const knees = [];
+  const paws = [];
   for (const side of [1, -1]) {
-    const hip = grp(hips, side * 0.075, 0.0, 0);
-    part(hip, G.thigh, M.fur, [0, -0.06, 0], null, null, CAST);
-    const kn = grp(hip, 0, -0.13, 0);
+    const hip = grp(hips, side * 0.075, HIP_Y, 0);
+    part(hip, G.thigh, M.fur, [0, -0.07, 0], null, null, CAST);
+    const kn = grp(hip, 0, -0.15, 0);
     part(kn, G.shin, M.dark, null, null, null, CAST);
-    legs.push(hip); knees.push(kn);
+    const ft = grp(kn, 0, -0.135, 0);
+    part(ft, G.foot, M.dark, null, null, null, CAST);
+    legs.push(hip); knees.push(kn); paws.push(ft);
   }
   // bushy tail: a chain of joints (animated) with one smooth tube swept along them every frame
   const tail = [];
@@ -1389,7 +1524,7 @@ function buildPix() {
     tail.push(j);
     parent = j;
   }
-  const tailTip = grp(tail[4], 0, 0, -0.1);
+  const tailTip = grp(hips, 0, 0.06, -0.6);
   const tube = tailTube(k, hips, M.tail);
   const ring = part(root, unitPlane(), M.ring, [0, 0.02, 0], null, [SPEC.pix.ring, 1, SPEC.pix.ring]);
   ring.renderOrder = 2;
@@ -1415,10 +1550,14 @@ function buildPix() {
   let trailK = 0;
   let histReady = false;
 
-  const d = newDriver();
+  const d = newDriver('pix');
   const earSp = spring();
-  const tailSx = spring();
-  const tailSy = spring();
+  const rope = new MO.Rope([0, 0.088, 0.088, 0.088, 0.088, 0.1], { w0: 40, w1: 13, z: 0.3, g: 9, drag: 2.2 });
+  const restW = new Float32Array(18);
+  let quad = 0;                          // 0 = on two legs, 1 = on all fours
+  let fast = false;
+  const limb = { hips, hipY: HIP_Y, torso, neck, head, arms, elbows, legs, knees, feet: paws, hand: 0.08 };
+  const RADII = [0.1, 0.1, 0.09, 0.09, 0.17, 0.035, 0.035, 0.04, 0.04, 0.04, 0.04, 0.034, 0.034];
   let goggleK = 0;
   let twitchT = 9;
   let twitchSide = 1;
@@ -1426,18 +1565,28 @@ function buildPix() {
 
   function update(t, dt, s) {
     s = s || HERO_DEFAULT;
+    const real = dt;
     dt = safeDt(dt);
-    drive(d, SPEC.pix, t, dt, s, root);
+    const m = d.m;
+    // with free hands the fox drops to all fours as soon as it is quick: trot, then gallop
+    fast = !s.gun && s.action !== 'push' && s.action !== 'dead' && s.action !== 'hurt' && s.action !== 'cheer' && s.action !== 'zap' && d.speed > (fast ? 2.6 : 3.4) && (s.grounded !== false || fast);
+    if (fast && d.n === 2 && s.grounded !== false) { // the hands come down to the ground from where they are
+      d.n = 4;
+      for (let i = 0; i < 2; i++) { const L = m.gait.legs[2 + i]; elbows[i].getWorldPosition(_v1); L.x = _v1.x; L.y = _v1.y - 0.06; L.z = _v1.z; L.yaw = m.b.yaw; const f = m.gait.ph + m.gait.off[2 + i]; m.gait.lift(L, f - Math.floor(f)); }
+    } else if (!fast && quad < 0.4) d.n = 2;
+    m.gait.use(d.n === 4 ? GALLOP : m.cfg.gait, d.n === 4 && d.speed > 5.2 ? GAITS.gallop : GAITS.trot);
+    m.cfg.crouch = d.n === 4 ? 0.045 : 0.02; m.cfg.quit = d.n === 4 ? 26 : 13;
+    drive(d, SPEC.pix, t, dt, s, root, real);
+    quad = approach(quad, fast ? 1 : 0, fast ? 13 : 9, dt);
     const w = d.w;
     const sp = clamp(d.speed / SPEC.pix.run);
-    const p = d.phase;
+    const p = (m.gait.ph + m.gait.off[0]) * TAU + Math.PI / 2;
     const s1 = Math.sin(p);
-    const c1 = Math.cos(p);
     let bob = 0; let hipX = 0; let lean = 0; let roll = 0; let twist = 0; let hx = 0; let hy = 0; let hz = 0;
     let aLX = 0; let aLZ = 0; let aRX = 0; let aRZ = 0; let eL = 0; let eR = 0;
     let gLX = 0; let gLZ = 0; let gRX = 0; let gRZ = 0; let kL = 0; let kR = 0;
     let earX = 0; let earZ = 0; let tailUp = 0; let tailWag = 0; let wagF = 2.4; let tailSide = 0; let tailFlat = 0;
-    let goggle = 0; let happy = 0; let squint = 0; let dim = 0; let stretchZ = 0; let roll0 = 0; let drop = 0;
+    let goggle = 0; let happy = 0; let squint = 0; let dim = 0; let stretchZ = 0; let roll0 = 0; let drop = 0; let hipT = 0;
     let k1;
     if ((k1 = w[IDLE]) > 1e-3) {
       const br = Math.sin(t * 3);
@@ -1452,17 +1601,12 @@ function buildPix() {
       tailUp += k1 * 0.75; tailWag += k1 * 0.28;
     }
     if ((k1 = w[RUN]) > 1e-3) {
-      bob += k1 * -0.03 * sp * Math.cos(2 * p);
-      lean += k1 * (0.38 * sp + clamp(d.accF * 0.01, -0.15, 0.2));
-      hipX += k1 * 0.1 * sp;
-      roll += k1 * d.bank; twist += k1 * 0.12 * s1 * sp;
-      hx -= k1 * 0.3 * sp; hy -= k1 * 0.08 * s1 * sp;
-      gLX -= k1 * 1.05 * s1 * sp; gRX += k1 * 1.05 * s1 * sp;
-      kL += k1 * (0.25 + 1.35 * Math.max(0, c1)) * sp; kR += k1 * (0.25 + 1.35 * Math.max(0, -c1)) * sp;
+      twist -= k1 * 0.2 * s1 * sp; hipT += k1 * 0.14 * s1 * sp;
+      hy += k1 * 0.12 * s1 * sp;
       aLX += k1 * 1.05 * s1 * sp; aRX -= k1 * 1.05 * s1 * sp;
       aLZ += k1 * 0.16; aRZ -= k1 * 0.16; eL -= k1 * (0.4 + 0.9 * sp); eR -= k1 * (0.4 + 0.9 * sp);
-      earX -= k1 * 0.65 * sp;
-      tailUp += k1 * (0.75 - 0.55 * sp); tailWag += k1 * 0.12; tailSide += k1 * 0.2 * s1 * sp; tailFlat += k1 * sp;
+      earX -= k1 * 0.5 * sp;
+      tailUp += k1 * (0.75 - 0.4 * sp); tailWag += k1 * 0.06; tailSide += k1 * 0.12 * s1 * sp; tailFlat += k1 * sp * 0.6;
     }
     if ((k1 = w[AIR]) > 1e-3) {
       const up = clamp(d.vy / 7, -1, 1);
@@ -1470,11 +1614,11 @@ function buildPix() {
       const fall = Math.max(0, -up);
       const flut = Math.sin(t * 15) * 0.1 * fall;
       lean += k1 * (0.12 * rise - 0.04 * fall); hx += k1 * (-0.22 * rise + 0.15 * fall);
-      roll += k1 * d.bank * 0.5;
-      gLX += k1 * (-0.95 * rise - 0.3 * fall); gRX += k1 * (-0.5 * rise + 0.12 * fall);
-      kL += k1 * (1.55 + 0.4 * fall - 1.15 * fall); kR += k1 * (1.1 * rise + 0.6 * fall);
-      aLZ += k1 * (0.9 + 0.5 * fall + flut); aRZ -= k1 * (0.9 + 0.5 * fall + flut);
-      aLX -= k1 * 0.5 * rise; aRX -= k1 * 0.5 * rise; eL -= k1 * 0.6; eR -= k1 * 0.6;
+      const tk = sstep(0.05, 0.22, d.airT) * (1 - 0.55 * fall);      // off the ground: stretched; then the legs come up
+      gLX -= k1 * 1.15 * tk; gRX -= k1 * (0.45 * tk - 0.08);
+      kL += k1 * (0.15 + 1.6 * tk); kR += k1 * (0.12 + 1.25 * tk);
+      aLZ += k1 * (0.45 + 0.75 * fall + flut); aRZ -= k1 * (0.45 + 0.75 * fall + flut);
+      aLX += k1 * (-1.5 * rise - 0.4 * fall); aRX += k1 * (-1.1 * rise - 0.3 * fall); eL -= k1 * 0.6; eR -= k1 * 0.6;
       earX += k1 * (-0.45 * rise + 0.3 * fall + 0.15 * Math.sin(t * 18) * fall);
       tailUp += k1 * (0.9 + 0.3 * fall); tailWag += k1 * 0.1;
     }
@@ -1490,11 +1634,8 @@ function buildPix() {
       goggle += k1; stretchZ += k1 * 0.3;
     }
     if ((k1 = w[PUSH]) > 1e-3) {
-      const ps = clamp(d.speed / 2.5);
       lean += k1 * 0.45; hx -= k1 * 0.3;
       aLX -= k1 * 1.45; aRX -= k1 * 1.45; aLZ += k1 * 0.1; aRZ -= k1 * 0.1; eL -= k1 * 0.3; eR -= k1 * 0.3;
-      gLX += k1 * (0.25 - 0.6 * s1 * ps); gRX += k1 * (0.25 + 0.6 * s1 * ps);
-      kL += k1 * (0.4 + 0.7 * Math.max(0, c1) * ps); kR += k1 * (0.4 + 0.7 * Math.max(0, -c1) * ps);
       tailUp += k1 * 0.5; earX -= k1 * 0.3;
     }
     if ((k1 = w[POUND]) > 1e-3) {
@@ -1536,8 +1677,9 @@ function buildPix() {
     const hw = d.hurtW;
     if (hw > 1e-3) {
       const shake = Math.sin(t * 70) * Math.exp(-d.hurtT * 6) * 0.14;
-      lean = lerp(lean, -0.5, hw); roll += shake * hw; hx = lerp(hx, -0.35, hw);
-      aLZ = lerp(aLZ, 1.3, hw); aRZ = lerp(aRZ, -1.3, hw); aLX = lerp(aLX, 0.3, hw); aRX = lerp(aRX, 0.3, hw);
+      roll += shake * hw;
+      aLZ = lerp(aLZ, 1.0, hw); aRZ = lerp(aRZ, -1.0, hw); aLX = lerp(aLX, -0.5, hw); aRX = lerp(aRX, -0.3, hw);
+      gLX = lerp(gLX, -0.7, hw); gRX = lerp(gRX, -0.25, hw); kL = lerp(kL, 0.9, hw); kR = lerp(kR, 0.5, hw);
       earX = lerp(earX, -0.9, hw); tailUp = lerp(tailUp, 1.2, hw); squint = lerp(squint, 1, hw);
     }
     // ear flick now and then
@@ -1546,35 +1688,71 @@ function buildPix() {
     twitchT += dt;
     const twitch = twitchT < 0.22 ? Math.sin(twitchT / 0.22 * Math.PI) * 0.45 * w[IDLE] : 0;
 
-    hips.position.y = 0.29 + bob;
-    hips.rotation.set(hipX, 0, 0);
-    torso.rotation.set(lean, twist, roll);
-    neck.rotation.set(hx, hy, hz);
-    arms[0].rotation.set(aLX, 0, aLZ);
-    arms[1].rotation.set(aRX, 0, aRZ);
-    elbows[0].rotation.x = eL;
-    elbows[1].rotation.x = eR;
-    legs[0].rotation.set(gLX, 0, gLZ);
-    legs[1].rotation.set(gRX, 0, gRZ);
-    knees[0].rotation.x = kL;
-    knees[1].rotation.x = kR;
+    // a gun is held in front with both paws
+    if (d.gunW > 1e-3) { const q = d.gunW * (1 - z * 0.5); aRX = lerp(aRX, -1.3, q); aRZ = lerp(aRZ, 0.1, q); eR = lerp(eR, -0.12, q); aLX = lerp(aLX, -1.15, q); aLZ = lerp(aLZ, -0.3, q); eL = lerp(eL, -0.35, q); }
+    // the body over its feet (motion.js): two legs, or four with a spine that folds and opens at every bound
+    const flying = d.spinT < 0.44 ? 1 : 0;
+    const free = (1 - Math.min(1, w[DEAD] + w[CHEER])) * (1 - w[DASH]) * (1 - w[POUND]) * (1 - w[GLIDE]);
+    const gw = m.on * free * (1 - flying);
+    const bound = m.gait.moving ? sstep(4, 6, m.v) : 0;
+    const ext = Math.cos((m.gait.ph + m.gait.off[0] - 0.27) * TAU) * bound * m.on + (1 - m.on) * clamp(0.6 + d.vy * 0.1, -0.7, 1.15);
+    const rock = Math.sin((m.gait.ph + m.gait.off[0] - 0.02) * TAU) * bound * m.on - (1 - m.on) * clamp(-d.vy * 0.07, -0.5, 0.7);
+    const qd = quad * free * (1 - flying);
+    lean = lean * (1 - 0.8 * qd) + m.lean.x * (1 - 0.75 * qd) + qd * (0.72 + 0.12 * ext - 0.1 * rock); hipX += qd * (0.6 - 0.16 * ext - 0.12 * rock) + 0.25 * m.lean.x * (1 - qd);
+    const pitch = lean + hipX;
+    hx = lerp(hx - 0.8 * m.lean.x + m.nod.x, -pitch + 0.12 + 0.1 * rock + 0.4 * m.nod.x, qd) - (1 - qd) * 0.3 * hipX;
+    const as = m.arm.x - 0.3 * m.lean.x;
+    aLX += as * (1 - 0.8 * d.gunW); aRX += as * (1 - 0.8 * d.gunW); aLZ += m.wide.x; aRZ -= m.wide.x * (1 - d.gunW); eL -= 0.4 * Math.abs(as); eR -= 0.4 * Math.abs(as) * (1 - d.gunW);
+    // falling: the legs reach for the ground before it is there
+    if (m.reachT > 0) { const q = m.reachT * (1 - m.on) * free; gLX = lerp(gLX, -0.2, q); gRX = lerp(gRX, -0.05, q); kL = lerp(kL, 0.3, q); kR = lerp(kR, 0.22, q); }
+    hips.position.set((m.sway + m.sx.x) * free - 0.22 * m.bank.x, lerp(0.29 + bob, m.hipY - HIP_Y, free), m.sz.x + qd * (0.03 * ext - 0.09) + 0.05 * m.lean.x * (1 - qd));
+    hips.rotation.set(hipX, hipT + 0.05 * m.rest, m.bank.x * (qd + (1 - qd) * 0.35) + 0.09 * m.rest);
+    torso.rotation.set(lean, twist + m.twist.x - 0.08 * m.rest, roll + m.bank.x * 0.65 * (1 - qd) - 0.13 * m.rest);
+    trunk.scale.set(1 - 0.04 * ext * qd, 1.2 * (1 + (0.06 + 0.12 * ext) * qd), 0.92);
+    trunk.position.y = 0.13 + 0.01 * qd;
+    neck.position.y = 0.26 + (0.03 + 0.025 * ext) * qd;
+    neck.rotation.set(hx, hy + m.head.x * (1 - 0.35 * qd), hz - 0.5 * m.bank.x);
+    hips.updateMatrix(); _hm.copy(hips.matrix).invert();
+    // a leap on all fours: stretched out while it rises, all legs forward for the landing
+    if (qd > 0) { const g = 0.12 + 0.75 * ext - hipX; const kn = 0.55 - 0.2 * ext; gLX = lerp(gLX, g, qd); gRX = lerp(gRX, g + 0.22, qd); kL = lerp(kL, kn, qd); kR = lerp(kR, kn + 0.15, qd); }
+    for (let i = 0; i < 2; i++) setLeg(m, i, _hm, hips.quaternion, legs[i], knees[i], paws[i], 0.15, 0.135, gw, i ? gRX : gLX, i ? gRZ : gLZ, i ? kR : kL, 0.35);
+    // front legs: the arms, a little longer while they carry weight
+    const sc = 1 + 0.55 * quad * free;
+    torso.updateMatrix(); _hm.premultiply(_m4.copy(torso.matrix).invert()); _hq.copy(hips.quaternion).multiply(torso.quaternion);
+    for (let i = 0; i < 2; i++) {
+      const el = elbows[i]; el.position.y = -0.09 * sc; armMesh[i * 2].scale.y = armMesh[i * 2 + 1].scale.y = sc; armMesh[i * 2].position.y = -0.045 * sc;
+      const g = lerp(i ? aRX : aLX, -pitch - 0.35 - 0.75 * ext - 0.15 * i, qd); const gz = lerp(i ? aRZ : aLZ, 0, qd); const ke = lerp(i ? eR : eL, -0.3 + 0.2 * ext, qd);
+      if (d.n === 4 && gw > 0.01) setLeg(m, 2 + i, _hm, _hq, arms[i], el, null, 0.09 * sc, 0.08 * sc, qd * m.on, g, gz, ke, 0, -1);
+      else { arms[i].rotation.set(g, 0, gz); el.rotation.set(ke, 0, 0); }
+    }
+    footfalls(d, api);
     // ears: drag back with speed and acceleration, droop when dead
     stepSpring(earSp, clamp(-0.012 * d.accF - 0.02 * d.vy, -0.5, 0.5), 160, 8, dt);
     for (let i = 0; i < 2; i++) {
       const side = i ? -1 : 1;
       ears[i].rotation.set(earX + earSp.x, 0, side * (earZ + (twitchSide === side ? twitch : 0)));
     }
-    // tail: rest curl + wag + springy lag (side acceleration, vertical speed)
-    if (d.landed) tailSx.v -= 4 + 6 * d.impact;
-    stepSpring(tailSx, clamp(-0.035 * d.vy, -0.6, 0.6), 90, 6, dt);
-    stepSpring(tailSy, clamp(0.02 * d.accS - 0.6 * d.yawRate * 0.1, -0.7, 0.7), 90, 6, dt);
+    // tail: the pose gives its rest line; inertia, air, wind and weight do the rest
     wagF = 2.4 + 9 * w[CHEER];
+    tailUp = lerp(tailUp, -0.42 - 0.2 * ext, qd);
     for (let i = 0; i < 5; i++) {
       const rest = i === 0 ? tailUp : TAIL_REST[i] * (1 - 0.85 * clamp(tailFlat));
       const wave = Math.sin(t * wagF - i * 0.75) * tailWag * (0.35 + i * 0.16);
-      tail[i].rotation.set(rest + tailSx.x * (i === 0 ? 0.5 : 0.18), (i === 0 ? tailSide : 0) + wave + tailSy.x * (i === 0 ? 0.6 : 0.15), 0);
+      tail[i].rotation.set(rest, (i === 0 ? tailSide : 0) + wave, 0);
     }
-    tube.update(tail);
+    tail[0].position.set(0, 0.06 - 0.02 * qd, -0.11 + 0.075 * qd);
+    tube.rest(tail);
+    if (d.act !== 'double') {
+      root.updateWorldMatrix(true, false); hips.updateMatrix();
+      _hm.multiplyMatrices(root.matrixWorld, hips.matrix);
+      for (let i = 0; i < 6; i++) { _v1.copy(tube.P[i]).applyMatrix4(_hm); restW[i * 3] = _v1.x; restW[i * 3 + 1] = _v1.y; restW[i * 3 + 2] = _v1.z; }
+      const wd = s.wind;
+      const P = rope.step(real > 0 ? Math.min(real, 0.1) : 0, restW, m.b.x, m.b.y, m.b.z, wd ? wd.x : 0, wd ? wd.z : 0, d.grounded ? m.b.y + 0.06 : -1e9);
+      _hm.invert();
+      for (let i = 1; i < 6; i++) tube.P[i].set(P[i * 3], P[i * 3 + 1], P[i * 3 + 2]).applyMatrix4(_hm);
+    } else rope.ok = false;
+    tube.draw();
+    tailTip.position.copy(tube.P[5]);
     goggleK = approach(goggleK, goggle > 0.5 ? 1 : 0, 12, dt);
     goggles.rotation.x = goggleK * 0.62;
     const open = Math.max(0.1, d.eyeOpen * (1 - 0.7 * squint) * (1 - 0.9 * dim));
@@ -1589,6 +1767,7 @@ function buildPix() {
     for (const m of rims) setRim(m, 0.6 + 0.55 * d.activeK);
 
     heroFlash(d, flash);
+    if (limp(d, limb, root, RADII, dt, s)) roll0 = drop = 0;
     finishRig(d, rig, ring, M.ring, t, s, { flip, roll: roll0, drop, sz: 1 + stretchZ, sy: 1 - stretchZ * 0.4 });
 
     // tail streak while sprinting, dashing or flipping
@@ -1616,11 +1795,12 @@ function buildPix() {
     } else histReady = false;
   }
 
-  return {
+  const api = {
     root, update, id: 'pix', radius: SPEC.pix.radius, height: SPEC.pix.height,
     anchors: { hand, head: headAnchor },
     dispose() { k.dispose(); root.removeFromParent(); },
   };
+  return api;
 }
 
 // ---------- Brick: the big, friendly stone-and-steel golem ----------
@@ -1675,8 +1855,9 @@ function brickGeo() {
       [new THREE.BoxGeometry(0.06, 0.05, 0.03), [0, -0.63, 0.275]],
       [new THREE.BoxGeometry(0.06, 0.05, 0.03), [0.13, -0.63, 0.275]],
     ])),
-    thigh: geo('brick.thigh', () => rb(0.27, 0.32, 0.29, 0.09)),
-    shin: geo('brick.shin', () => merged([[rb(0.28, 0.22, 0.3, 0.08), [0, -0.1, 0]], [rb(0.35, 0.13, 0.46, 0.05), [0, -0.19, 0.06]]])),
+    thigh: geo('brick.thigh', () => rb(0.27, 0.36, 0.29, 0.09)),
+    shin: geo('brick.shin', () => rb(0.28, 0.25, 0.3, 0.08).translate(0, -0.1, 0)),
+    foot: geo('brick.foot', () => rb(0.35, 0.13, 0.46, 0.05).translate(0, -0.02, 0.06)),
     knee: geo('brick.knee', () => new THREE.CylinderGeometry(0.16, 0.16, 0.07, 10)),
   };
 }
@@ -1707,8 +1888,9 @@ function buildBrick() {
   const torso = grp(hips, 0, 0.14, 0);
   part(torso, G.chest, M.stone, [0, 0.38, 0], null, null, BOTH);
   part(torso, G.band, M.steel, null, null, null, CAST);
-  part(torso, G.shoulders, M.rock, null, null, null, BOTH);
-  part(torso, G.crystals, M.crystal, null, null, null, CAST);
+  const plates = grp(torso, 0, 0.6, 0);   // the shoulder rocks sit loose: every step shakes them
+  part(plates, G.shoulders, M.rock, [0, -0.6, 0], null, null, BOTH);
+  part(plates, G.crystals, M.crystal, [0, -0.6, 0], null, null, CAST);
   part(torso, G.vents, M.amber);
   const core = part(torso, G.core, M.amber, [0, 0.44, 0.33]);
   const coreHalo = sprite(torso, M.halo, [0, 0.44, 0.4], 0.7);
@@ -1734,32 +1916,40 @@ function buildBrick() {
   const hand = grp(elbows[1], 0, -0.55, 0.25);
   const legs = [];
   const knees = [];
+  const feet = [];
+  const HIP_Y = 0.05;                    // the hip joints sit inside the pelvis
   for (const side of [1, -1]) {
-    const hip = grp(hips, side * 0.22, 0, 0);
-    part(hip, G.thigh, M.stone, [0, -0.13, 0], null, null, BOTH);
-    const kn = grp(hip, 0, -0.27, 0);
+    const hip = grp(hips, side * 0.22, HIP_Y, 0);
+    part(hip, G.thigh, M.stone, [0, -0.145, 0], null, null, BOTH);
+    const kn = grp(hip, 0, -0.3, 0);
     part(kn, G.knee, M.steel);
     part(kn, G.shin, M.stone, null, null, null, BOTH);
-    legs.push(hip); knees.push(kn);
+    const ft = grp(kn, 0, -0.185, 0);
+    part(ft, G.foot, M.stone, null, null, null, BOTH);
+    legs.push(hip); knees.push(kn); feet.push(ft);
   }
   const ring = part(root, unitPlane(), M.ring, [0, 0.02, 0], null, [SPEC.brick.ring, 1, SPEC.brick.ring]);
   ring.renderOrder = 2;
   const headAnchor = grp(head, 0, 0.1, 0);
-  const d = newDriver();
+  const d = newDriver('brick');
+  const rattle = spring();
+  const limb = { hips, hipY: HIP_Y, torso, neck, head, arms, elbows, legs, knees, feet, hand: 0.55 };
+  const RADII = [0.2, 0.2, 0.32, 0.32, 0.2, 0.15, 0.15, 0.22, 0.22, 0.14, 0.14, 0.085, 0.085];
 
   function update(t, dt, s) {
     s = s || HERO_DEFAULT;
+    const real = dt;
     dt = safeDt(dt);
-    drive(d, SPEC.brick, t, dt, s, root);
+    drive(d, SPEC.brick, t, dt, s, root, real);
+    const m = d.m;
     const w = d.w;
     const sp = clamp(d.speed / SPEC.brick.run);
-    const p = d.phase;
+    const p = (m.gait.ph + m.gait.off[0]) * TAU + Math.PI / 2;
     const s1 = Math.sin(p);
-    const c1 = Math.cos(p);
     let bob = 0; let hipX = 0; let hipZ = 0; let lean = 0; let roll = 0; let twist = 0; let hx = 0; let hy = 0; let hz = 0;
     let aLX = 0; let aLZ = 0; let aRX = 0; let aRZ = 0; let eL = 0; let eR = 0;
     let gLX = 0; let gLZ = 0; let gRX = 0; let gRZ = 0; let kL = 0; let kR = 0;
-    let happy = 0; let squint = 0; let dim = 0; let coreBoost = 0;
+    let happy = 0; let squint = 0; let dim = 0; let coreBoost = 0; let hipT = 0;
     let k1;
     if ((k1 = w[IDLE]) > 1e-3) {
       const br = Math.sin(t * 1.4);
@@ -1771,12 +1961,10 @@ function buildBrick() {
       gLZ += k1 * 0.04; gRZ -= k1 * 0.04;
     }
     if ((k1 = w[RUN]) > 1e-3) {
-      bob += k1 * (0.045 * sp * Math.cos(2 * p) - 0.02 * sp);
-      lean += k1 * (0.2 * sp + clamp(d.accF * 0.01, -0.1, 0.12));
-      roll += k1 * (0.07 * s1 * sp + d.bank * 0.6); twist += k1 * 0.16 * s1 * sp; hipZ -= k1 * 0.05 * s1 * sp;
-      hx -= k1 * 0.12 * sp; hy -= k1 * 0.12 * s1 * sp;
-      gLX -= k1 * 0.72 * s1 * sp; gRX += k1 * 0.72 * s1 * sp;
-      kL += k1 * (0.15 + 1.05 * Math.max(0, c1)) * sp; kR += k1 * (0.15 + 1.05 * Math.max(0, -c1)) * sp;
+      const st = Math.cos((m.gait.ph + m.gait.off[0] - m.gait.duty / 2) * TAU);     // +1: all the weight on the left leg
+      roll += k1 * 0.06 * st * sp; hipZ += k1 * 0.05 * st * sp;
+      twist -= k1 * 0.17 * s1 * sp; hipT += k1 * 0.12 * s1 * sp;
+      hy += k1 * 0.1 * s1 * sp; hz -= k1 * 0.05 * st * sp;
       aLX += k1 * (0.68 * s1 * sp - 0.15); aRX += k1 * (-0.68 * s1 * sp - 0.15);
       aLZ += k1 * 0.17; aRZ -= k1 * 0.17; eL -= k1 * 0.38; eR -= k1 * 0.38;
     }
@@ -1787,8 +1975,9 @@ function buildBrick() {
       lean += k1 * (0.05 + 0.05 * fall); hx += k1 * (-0.15 * rise + 0.1 * fall);
       aLX += k1 * (-0.9 * rise - 0.35 * fall); aRX += k1 * (-0.9 * rise - 0.35 * fall);
       aLZ += k1 * (0.45 + 0.4 * fall); aRZ -= k1 * (0.45 + 0.4 * fall); eL -= k1 * 0.4; eR -= k1 * 0.4;
-      gLX += k1 * (-0.55 * rise - 0.15 * fall); gRX += k1 * (-0.35 * rise - 0.1 * fall);
-      kL += k1 * (0.95 * rise + 0.3 * fall); kR += k1 * (0.75 * rise + 0.35 * fall);
+      const tk = sstep(0.05, 0.25, d.airT) * (1 - 0.6 * fall);
+      gLX -= k1 * 0.8 * tk; gRX -= k1 * 0.35 * tk;
+      kL += k1 * (0.1 + 1.1 * tk); kR += k1 * (0.1 + 0.85 * tk);
     }
     if ((k1 = w[GLIDE]) > 1e-3) {
       aLZ += k1 * 1.2; aRZ -= k1 * 1.2; lean += k1 * 0.2;
@@ -1801,8 +1990,6 @@ function buildBrick() {
       const strain = (1 - ps) * 0.02 * Math.sin(t * 45);
       lean += k1 * 0.44; hipX += k1 * 0.12; hx -= k1 * 0.25; roll += k1 * (strain + 0.04 * s1 * ps);
       aLX -= k1 * 1.28; aRX -= k1 * 1.28; aLZ += k1 * 0.24; aRZ -= k1 * 0.24; eL -= k1 * 0.55; eR -= k1 * 0.55;
-      gLX += k1 * (0.28 - 0.55 * s1 * ps); gRX += k1 * (0.28 + 0.55 * s1 * ps);
-      kL += k1 * (0.35 + 0.7 * Math.max(0, c1) * ps); kR += k1 * (0.35 + 0.7 * Math.max(0, -c1) * ps);
       bob -= k1 * 0.04;
     }
     if ((k1 = w[POUND]) > 1e-3) {
@@ -1846,22 +2033,50 @@ function buildBrick() {
     const hw = d.hurtW;
     if (hw > 1e-3) {
       const shake = Math.sin(t * 60) * Math.exp(-d.hurtT * 6) * 0.1;
-      lean = lerp(lean, -0.25, hw); roll += shake * hw; hx = lerp(hx, -0.3, hw);
-      aLZ = lerp(aLZ, 0.85, hw); aRZ = lerp(aRZ, -0.85, hw); aLX = lerp(aLX, -0.3, hw); aRX = lerp(aRX, -0.3, hw);
+      roll += shake * hw;
+      aLZ = lerp(aLZ, 0.6, hw); aRZ = lerp(aRZ, -0.6, hw); aLX = lerp(aLX, -0.5, hw); aRX = lerp(aRX, -0.35, hw);
       squint = lerp(squint, 1, hw);
     }
-    hips.position.y = 0.52 + bob;
-    hips.rotation.set(hipX, 0, hipZ);
-    torso.rotation.set(lean, twist, roll);
-    neck.rotation.set(hx - lean * 0.35, hy, hz);
+    if (d.gunW > 1e-3) { const q = d.gunW * (1 - z * 0.5); aRX = lerp(aRX, -1.05, q); aRZ = lerp(aRZ, 0.05, q); eR = lerp(eR, -0.45, q); aLX = lerp(aLX, -0.95, q); aLZ = lerp(aLZ, -0.3, q); eL = lerp(eL, -0.6, q); }
+    // tons on two legs (motion.js): the hips drop onto each foot, the trunk and the fists arrive late
+    const free = (1 - Math.min(1, w[DEAD] + w[CHEER])) * (1 - w[POUND]) * (1 - w[DASH]) * (1 - w[GLIDE]);
+    const slam = d.slamT < 0.62 ? 1 : 0;
+    const gw = m.on * free;
+    const pw = w[PUSH] * m.on;
+    const back = 0.46 * pw * (num(s.face) > 0 ? 1 : 0);             // room for the arms: feet and hips behind, the weight on the fists
+    for (const l of m.cfg.gait.legs) l[1] = -back * 1.15;
+    const as = m.arm.x - 0.3 * m.lean.x;
+    lean += m.lean.x; hx += m.nod.x * 0.7;
+    aLX += as * (1 - 0.8 * d.gunW) * (1 - pw); aRX += as * (1 - 0.8 * d.gunW) * (1 - pw); aLZ += m.wide.x * 0.7 * (1 - pw); aRZ -= m.wide.x * 0.7 * (1 - d.gunW) * (1 - pw);
+    if (m.reachT > 0) { const q = m.reachT * (1 - m.on) * free; gLX = lerp(gLX, -0.22, q); gRX = lerp(gRX, -0.05, q); kL = lerp(kL, 0.35, q); kR = lerp(kR, 0.25, q); }
+    const hipY = lerp(0.485 + bob, m.hipY - HIP_Y + Math.min(0, slam ? bob : 0) - 0.03 * w[PUSH] + w[IDLE] * 0.008 * Math.sin(t * 1.4), free);
+    hips.position.set((m.sway + m.sx.x) * free - 0.4 * m.bank.x, hipY, m.sz.x + 0.12 * m.lean.x - back);
+    hips.rotation.set(hipX, hipT + 0.04 * m.rest, hipZ + m.bank.x * 0.3 + 0.05 * m.rest);
+    torso.rotation.set(lean, twist + m.twist.x - 0.06 * m.rest, roll + m.bank.x * 0.7 - 0.075 * m.rest);
+    neck.rotation.set(hx - lean * 0.55, hy + m.head.x, hz - 0.5 * (roll + m.bank.x));
+    // the fists hang almost to the ground: elbows bend as far as the shoulders come down
+    const room = hipY + 0.14 + 0.56 * Math.cos(lean + hipX) - 0.05; const need = -Math.acos(clamp((room - 0.42) / 0.76, 0.2, 1));
+    eL = Math.min(eL, need * (1 - Math.min(1, Math.abs(aLX) * 0.7))) - 0.25 * Math.abs(m.arm.x); eR = Math.min(eR, need * (1 - Math.min(1, Math.abs(aRX) * 0.7))) - 0.25 * Math.abs(m.arm.x);
     arms[0].rotation.set(aLX, 0, aLZ);
     arms[1].rotation.set(aRX, 0, aRZ);
-    elbows[0].rotation.x = eL;
-    elbows[1].rotation.x = eR;
-    legs[0].rotation.set(gLX - hipX, 0, gLZ);
-    legs[1].rotation.set(gRX - hipX, 0, gRZ);
-    knees[0].rotation.x = kL;
-    knees[1].rotation.x = kR;
+    elbows[0].rotation.set(eL, 0, 0);
+    elbows[1].rotation.set(eR, 0, 0);
+    hips.updateMatrix(); _hm.copy(hips.matrix).invert();
+    for (let i = 0; i < 2; i++) setLeg(m, i, _hm, hips.quaternion, legs[i], knees[i], feet[i], 0.3, 0.185, gw, (i ? gRX : gLX) - hipX, i ? gRZ : gLZ, i ? kR : kL, 0.12);
+    // pushing: both fists on the face of the crate, wherever that is
+    if (pw > 0.02 && num(s.face) > 0) {
+      torso.updateMatrix(); _hm.premultiply(_m4.copy(torso.matrix).invert());
+      const top = clamp(num(s.faceTop, 1.2) - 0.3, 0.45, 1.0);
+      for (let i = 0; i < 2; i++) {
+        _v1.set(i ? -0.36 : 0.36, top, num(s.face) - 0.24).applyMatrix4(_hm).sub(arms[i].position);
+        MO.ik2(_ik, _v1.x, _v1.y, _v1.z, 0.4, 0.56, -1);
+        arms[i].rotation.set(lerp(i ? aRX : aLX, _ik.g, pw), 0, lerp(i ? aRZ : aLZ, _ik.gz, pw)); elbows[i].rotation.x = lerp(i ? eR : eL, _ik.k, pw);
+      }
+    }
+    // loose rocks on the shoulders jump at every footfall
+    for (let i = 0; i < m.gait.hits; i++) rattle.v += clamp(m.gait.hit[i].v * 0.35, 0, 2.2);
+    MO.springTo(rattle, 0, 30, 0.22, dt); plates.position.y = 0.6 + clamp(rattle.x, -0.03, 0.06); plates.rotation.z = rattle.x * 0.5; plates.rotation.x = -rattle.x * 0.4;
+    footfalls(d, api);
     // the core beats like a heart; the amber cracks in the stone pulse with it
     const x = (t % 1.3) / 1.3;
     const beat = Math.exp(-(((x - 0.06) / 0.045) ** 2)) + 0.6 * Math.exp(-(((x - 0.24) / 0.05) ** 2));
@@ -1878,14 +2093,16 @@ function buildBrick() {
     eyesHappy.visible = happy >= 0.5;
     eyesOpen.scale.set(1, open, 1);
     heroFlash(d, flash);
+    limp(d, limb, root, RADII, dt, s);
     finishRig(d, rig, ring, M.ring, t, s, {});
   }
 
-  return {
+  const api = {
     root, update, id: 'brick', radius: SPEC.brick.radius, height: SPEC.brick.height,
     anchors: { hand, head: headAnchor },
     dispose() { k.dispose(); root.removeFromParent(); },
   };
+  return api;
 }
 
 export function makeHero(id) {
@@ -1908,13 +2125,15 @@ function newFoe() {
   return {
     state: '', prev: '', stT: 0, col: col(STATE_HEX.idle).clone(), hp: 1, hitT: 9, ready: false,
     px: 0, pz: 0, vx: 0, vz: 0, velF: 0, velS: 0, speed: 0, yaw: 0, pitch: 0, rnd: rng(seeds++ * 104729),
+    kF: spring(), kS: spring(), kY: spring(), head: 0, turn: 0, fallen: null, hitting: false,   // knocked by a push: pitch, roll, height
   };
 }
 // state timers, state colour, hit detection (hp01 drops) and measured motion in the enemy's own frame
 function foeStep(e, s, dt, root) {
   const st = typeof s.state === 'string' ? s.state : 'idle';
-  if (st !== e.state) { e.prev = e.state; e.state = st; e.stT = 0; } else e.stT += dt;
   const hp = clamp(num(s.hp01, 1));
+  e.hitting = hp < e.hp - 0.01 || ((st === 'stunned' || st === 'dead') && st !== e.state);
+  if (st !== e.state) { e.prev = e.state; e.state = st; e.stT = 0; } else e.stT += dt;
   if (hp < e.hp - 0.01) e.hitT = 0;
   e.hp = hp;
   e.hitT += dt;
@@ -1935,6 +2154,29 @@ function foeStep(e, s, dt, root) {
   e.velF = e.vx * sy + e.vz * cy;
   e.velS = e.vx * cy - e.vz * sy;
   e.speed = Math.hypot(e.vx, e.vz);
+  e.turn = approach(e.turn, dt > 0 ? clamp(wrap(yaw - e.head) / dt, -8, 8) : 0, 10, dt); e.head = yaw;
+  // a hit shoves it the way the shot flew, and it swings back
+  if (e.hitting) {
+    const p = MO.pushedAt(px, el[13] + 0.8, pz, 3);
+    if (p) { e.kF.v += (p.x * sy + p.z * cy) * 1.1; e.kS.v += (p.x * cy - p.z * sy) * 1.1; e.kY.v += p.y * 0.4; }
+  }
+  MO.springTo(e.kF, 0, 13, 0.32, dt); MO.springTo(e.kS, 0, 13, 0.32, dt); MO.springTo(e.kY, 0, 10, 0.4, dt);
+}
+// a destroyed one is a thing that falls: thrown by what hit it, bouncing, rolling out. o = the group to move,
+// (x, y, z) its place in the root when it dies; true while it is a wreck
+function wreck(e, root, o, r, y, dt, spin = 1, flat = 0) {
+  if (e.state !== 'dead' || MO.env.calm || !MO.env.cast) { if (e.fallen) { e.fallen.on = false; } return false; }
+  const el = root.matrixWorld.elements; const T = e.fallen || (e.fallen = new MO.Tumble(r, flat));
+  if (!T.on) {
+    const p = MO.pushedAt(el[12], el[13] + y, el[14], 3); const k = 0.75;
+    T.start(el[12], el[13] + y, el[14], clamp(e.vx, -6, 6) * 0.7 + (p ? p.x * k : 0), 1.6 + (p ? Math.max(0, p.y * k) : 0), clamp(e.vz, -6, 6) * 0.7 + (p ? p.z * k : 0), spin);
+  }
+  T.step(dt);
+  const h = e.head; const s = Math.sin(h); const c = Math.cos(h); const dx = T.x - el[12]; const dz = T.z - el[14];
+  o.position.set(dx * c - dz * s, T.y - el[13], dx * s + dz * c);
+  _q.set(0, Math.sin(h / 2), 0, Math.cos(h / 2)); _qa.set(T.q[0], T.q[1], T.q[2], T.q[3]);
+  o.quaternion.copy(_q).invert().multiply(_qa).multiply(_q);
+  return true;
 }
 // world aim point -> yaw / pitch in root space, seen from a local pivot (ox, oy, oz)
 function aimAngles(root, aim, ox, oy, oz) {
@@ -2119,6 +2361,8 @@ function buildSentry() {
   const ph0 = e.rnd() * TAU;
   let droop = 0;
   let dead = 0;
+  let lx = 0;
+  let lz = 0;
   let lid = 0.4;
   let coneOp = 0;
   let blinkT = 9;
@@ -2134,9 +2378,14 @@ function buildSentry() {
     droop = approach(droop, stun ? 1 : 0, 5, dt);
     dead = approach(dead, st === 'dead' ? 1 : 0, 2.6, dt);
     const fallK = easeInOut(dead);
-    drone.position.y = lerp(SENTRY_Y + Math.sin(t * 2.1 + ph0) * 0.08 - 0.45 * droop + 0.04 * Math.sin(t * 9) * droop, 0.42, fallK);
-    tilt.rotation.x = approach(tilt.rotation.x, clamp(e.velF * 0.07, -0.3, 0.3) + 0.3 * droop + 0.9 * fallK, 6, dt);
-    tilt.rotation.z = approach(tilt.rotation.z, clamp(-e.velS * 0.07, -0.3, 0.3) + 0.25 * Math.sin(t * 1.7) * droop + 1.1 * fallK, 6, dt);
+    // alive it hangs on its thrust: tilted into its own acceleration, knocked about by hits; dead it is a ball of metal
+    const hang = SENTRY_Y + Math.sin(t * 2.1 + ph0) * 0.08 - 0.45 * droop + 0.04 * Math.sin(t * 9) * droop;
+    if (!wreck(e, root, drone, 0.4, drone.position.y, dt, 1)) {
+      drone.position.set(clamp(e.kS.x * 0.3, -0.5, 0.5), lerp(hang + clamp(e.kY.x * 0.3, -0.4, 0.4) - 0.12 * Math.abs(e.kF.x), 0.42, fallK), clamp(e.kF.x * 0.3, -0.5, 0.5)); drone.rotation.set(0, 0, 0);
+      lx = approach(lx, clamp(e.velF * 0.07, -0.3, 0.3) + 0.3 * droop + 0.9 * fallK, 6, dt);
+      lz = approach(lz, clamp(-e.velS * 0.07 - e.turn * 0.05, -0.35, 0.35) + 0.25 * Math.sin(t * 1.7) * droop + 1.1 * fallK, 6, dt);
+      tilt.rotation.set(lx + clamp(e.kF.x, -0.9, 0.9), 0, lz - clamp(e.kS.x, -0.9, 0.9));
+    }
     let ty = 0;
     let tp = 0.05;
     if (finiteVec(s.aim) && !stun && st !== 'dead') { const a = aimAngles(root, s.aim, 0, drone.position.y, 0); ty = a.yaw; tp = clamp(a.pitch, -0.8, 0.9); }
@@ -2242,7 +2491,8 @@ function buildCrawler() {
   const root = new THREE.Group();
   root.name = 'enemy:crawler';
   const ground = part(root, unitPlane(), M.ground, [0, 0.025, 0], null, [1.7, 1, 2.0]);
-  const rig = grp(root);
+  const thrown = grp(root);
+  const rig = grp(thrown);
   rig.scale.setScalar(CRAWLER_SCALE);
   const body = grp(rig, 0, 0.3, 0);
   part(body, G.shell, M.shell, null, null, [0.36, 0.3, 0.46], BOTH);
@@ -2298,9 +2548,10 @@ function buildCrawler() {
     const st = e.state;
     if (st === 'alert' && e.stT === 0) mark.trigger();
     const moving = st === 'patrol' || st === 'chase' || st === 'alert' || st === 'attack';
-    const spd = Math.max(e.speed, st === 'chase' ? 2.5 : 0);
-    amp = approach(amp, moving ? clamp(spd / 2.2, 0.25, 1) : 0, 8, dt);
-    gait = (gait + dt * (0.4 + spd / 0.5) * TAU * (amp > 0.05 ? 1 : 0)) % TAU;
+    amp = approach(amp, moving ? clamp((e.speed + 0.3 * Math.abs(e.turn)) * 2) : 0, 10, dt);
+    // the step cycle goes with the way covered: half a cycle a leg stands still on the ground while the body passes over it
+    const reach = lerp(0.1, 0.17, clamp(e.speed / 4));
+    gait = (gait + (dt * (e.velF + 0.12 * Math.abs(e.turn)) / (4 * reach * CRAWLER_SCALE) * TAU) + TAU) % TAU;
     stunK = approach(stunK, st === 'stunned' ? 1 : 0, 8, dt);
     rear = approach(rear, st === 'attack' ? 1 : 0, 9, dt);
     flipK = approach(flipK, st === 'dead' ? 1 : 0, 7, dt);
@@ -2310,8 +2561,11 @@ function buildCrawler() {
     const by = 0.3 + 0.025 * Math.sin(gait * 2) * amp + hop - 0.1 * stunK + 0.01 * Math.sin(t * 3);
     body.position.y = by;
     body.rotation.set(-0.38 * rear + 0.03 * Math.sin(gait * 2) * amp, 0.06 * Math.sin(gait) * amp, (stunK ? 0.08 * Math.sin(t * 23) * stunK : 0));
-    rig.rotation.z = Math.PI * fk;
-    rig.position.y = (0.62 * fk + Math.sin(Math.PI * fk) * 0.45) * CRAWLER_SCALE;
+    rig.rotation.set(0, 0, Math.PI * fk);
+    rig.position.set(0, (0.62 * fk + Math.sin(Math.PI * fk) * 0.45) * CRAWLER_SCALE, 0);
+    body.rotation.x += clamp(e.kF.x * 0.6, -0.5, 0.5); body.rotation.z -= clamp(e.kS.x * 0.6, -0.5, 0.5);
+    body.position.x = clamp(e.kS.x * 0.18, -0.16, 0.16); body.position.z = clamp(e.kF.x * 0.18, -0.16, 0.16); body.position.y -= 0.08 * Math.min(1, Math.abs(e.kF.x) + Math.abs(e.kS.x));
+    if (wreck(e, root, thrown, 0.42, 0.4, dt, 1.1, 1)) { rig.position.set(0, -0.4, 0); rig.rotation.z = 0; } else thrown.position.set(0, 0, 0), thrown.quaternion.identity();
     headG.rotation.x = -0.2 * rear;
     const snap = st === 'attack' ? 0.25 + 0.3 * Math.abs(Math.sin(t * 16)) : 0.12 + 0.05 * Math.sin(t * 3);
     mands[0].rotation.y = -snap; mands[1].rotation.y = snap;
@@ -2321,11 +2575,13 @@ function buildCrawler() {
       const j = i % 3;
       const groupA = (side === 1) === (j !== 1);
       const ph = gait + (groupA ? 0 : Math.PI);
-      const sw = Math.sin(ph) * amp;
-      const lift = Math.max(0, Math.cos(ph)) * amp;
+      const f = ph / TAU - Math.floor(ph / TAU);                 // 0 … 0.5 on the ground, 0.5 … 1 in the air
+      const u = f * 2 - 1;
+      const sw = (f < 0.5 ? 1 - 4 * f : -1 + 2 * u * u * (3 - 2 * u)) * reach * amp;
+      const lift = f < 0.5 ? 0 : Math.sin(Math.PI * u) * amp;
       const tw = stunK * 0.05 * Math.sin(t * 31 + i * 1.7);
       hip.set(side * 0.24, by - 0.03, LEG_Z[j] * 0.9);
-      foot.set(side * (0.56 + 0.12 * stunK), lift * 0.1 + tw, LEG_Z[j] * 1.4 + sw * 0.13);
+      foot.set(side * (0.56 + 0.12 * stunK), lift * 0.1 + tw, LEG_Z[j] * 1.4 + sw);
       if (j === 0 && rear > 0.01) { foot.x -= side * 0.18 * rear; foot.y += 0.32 * rear + 0.05 * Math.sin(t * 16) * rear; foot.z += 0.28 * rear; }
       if (fk > 0.01) { // curled legs wiggling in the air
         foot.lerp(_v1.set(side * 0.38, by + 0.25 + 0.05 * Math.sin(t * 20 + i), LEG_Z[j] * 1.1), fk);
@@ -2468,7 +2724,8 @@ function buildTurret() {
     hitFlash(e, flash);
     const hit = e.hitT < 0.3 ? (1 - e.hitT / 0.3) : 0;
     shake.position.set(0.04 * Math.sin(t * 70) * (hit + 0.3 * (stun ? 1 : 0)), 0, 0);
-    shake.rotation.z = 0.25 * droop * (dead ? 1 : 0.4) + 0.05 * Math.sin(t * 50) * hit;
+    shake.rotation.z = 0.25 * droop * (dead ? 1 : 0.4) + 0.05 * Math.sin(t * 50) * hit - clamp(e.kS.x * 0.4, -0.35, 0.35);
+    shake.rotation.x = clamp(e.kF.x * 0.4, -0.35, 0.35);
     sparks.update(t, Math.max(hit, stun ? 0.8 : 0, hurt > 0.3 ? (Math.sin(t * 2.3) > 0.4 ? hurt : 0) : 0, dead ? 0.5 : 0), 0, 0.3, 0, 0.3, 0.8);
     arcs.update(t, stun ? 1 : 0, 0, 0.22, 0, 0.45);
   }
