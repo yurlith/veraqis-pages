@@ -205,27 +205,34 @@
 
 <section>
   <div class="wrap">
-    <h2 class="mt-0">A damaged database is not a damaged archive</h2>
+    <details class="fold vlong" open><summary><h2 class="mt-0">A damaged database is not a damaged archive</h2></summary>
+<div class="vlin">
     <p>SQLite is in phones, browsers, desktop applications and embedded devices, and it does not checksum its own pages. <code>PRAGMA integrity_check</code> confirms the B-trees are structurally sound; it does not confirm the rows still say what they said. And a database is often three files — <code>app.db</code>, <code>app.db-wal</code> and sometimes a journal — so what you were handed decides what can be proven.</p>
-    <p>The engine’s <strong>SQLite semantic recovery</strong> reads the surviving pages, rebuilds the schema, and recovers rows. A row is emitted only when its cell, payload bounds, record header, serial types and full body all validate. Nothing partial is presented as a row, and no row ID is invented for a table that does not have one.</p>
-  </div>
+    <p>The engine’s <strong>SQLite semantic recovery</strong> reads the surviving pages, rebuilds the schema, and recovers rows. A row is emitted only when its cell, payload bounds, record header, serial types and full body all validate. Nothing partial is presented as a row, and no row ID is invented for a table that does not have one.</p></div>
+</details>
+</div>
 </section>
 <section class="band">
   <div class="wrap">
-    <h2>What it recovers</h2>
+    <details class="fold vlong"><summary><h2>What it recovers</h2></summary>
+<div class="vlin">
     <div class="grid g2"><div class="card"><h3>Schema</h3><p>Tables and their declared columns, read back from the database’s own schema pages.</p></div><div class="card"><h3>Verified rows</h3><p>Rows from surviving table pages, each one passing every structural check before it is emitted.</p></div><div class="card"><h3>WAL overlay</h3><p>If you add the <code>-wal</code> file, committed frames are applied over the main file, so you read the newer state.</p></div><div class="card"><h3>Overflow chains</h3><p>Long values that spill onto overflow pages are followed and reassembled when the chain is intact.</p></div></div>
-    <p class="note">Deleted and free-list content is <strong>off by default</strong>. Recovering it is a separate forensic opt-in in the engine, not something it does silently.</p>
-  </div>
+    <p class="note">Deleted and free-list content is <strong>off by default</strong>. Recovering it is a separate forensic opt-in in the engine, not something it does silently.</p></div>
+</details>
+</div>
 </section>
 <section>
   <div class="wrap">
-    <h2>Recover a corrupted SQLite database in your browser</h2>
-    <div class="card"><ol><li>Open <a href="/studio/engine/#fn-recover_semantic">the full engine</a>.</li><li>Add the damaged <code>.db</code>, <code>.sqlite</code> or <code>.sqlite3</code> file — and its <code>-wal</code> file if you have it. Copying the database without its WAL is the most common acquisition mistake.</li><li>Optionally run <strong>Analyze a file</strong> first: SQLite has 17 rules, the second-largest family after ZIP.</li><li>Open <strong>Recover contents (rows, parts, objects)</strong>, choose <em>SQLite database</em> and press Run.</li><li>Download the recovered tables and the report. Only rows that passed every check are marked verified.</li></ol></div>
-  </div>
+    <details class="fold vlong"><summary><h2>Recover a corrupted SQLite database in your browser</h2></summary>
+<div class="vlin">
+    <div class="card"><ol><li>Open <a href="/studio/engine/#fn-recover_semantic">the full engine</a>.</li><li>Add the damaged <code>.db</code>, <code>.sqlite</code> or <code>.sqlite3</code> file — and its <code>-wal</code> file if you have it. Copying the database without its WAL is the most common acquisition mistake.</li><li>Optionally run <strong>Analyze a file</strong> first: SQLite has 17 rules, the second-largest family after ZIP.</li><li>Open <strong>Recover contents (rows, parts, objects)</strong>, choose <em>SQLite database</em> and press Run.</li><li>Download the recovered tables and the report. Only rows that passed every check are marked verified.</li></ol></div></div>
+</details>
+</div>
 </section>
 <section class="band">
   <div class="wrap">
-    <h2>Measured, not promised</h2>
+    <details class="fold vlong"><summary><h2>Measured, not promised</h2></summary>
+<div class="vlin">
     <div class="table-scroll"><table>
       <thead><tr><th scope="col">Measurement</th><th scope="col">Result</th></tr></thead>
       <tbody>
@@ -237,27 +244,32 @@
         <tr><td>Deleted row IDs rebuilt from B-tree shape alone, on a dedicated fixture</td><td>100 of 100</td></tr>
       </tbody>
     </table></div>
-    <p class="note">VERAQIS is not NIST certified, approved or validated; the CFTT run was done by us using the published methodology. Details: <a href="/research/nist-cftt-sqlite-validation/">the CFTT run</a>, <a href="/research/sqlite-rowid-from-btree-geometry/">row IDs from B-tree geometry</a>, and the whole <a href="/sqlite/">SQLite section</a>.</p>
-  </div>
+    <p class="note">VERAQIS is not NIST certified, approved or validated; the CFTT run was done by us using the published methodology. Details: <a href="/research/nist-cftt-sqlite-validation/">the CFTT run</a>, <a href="/research/sqlite-rowid-from-btree-geometry/">row IDs from B-tree geometry</a>, and the whole <a href="/sqlite/">SQLite section</a>.</p></div>
+</details>
+</div>
 </section>
 <section>
   <div class="wrap">
-    <h2>Questions a careful recovery has to answer</h2>
-    <div class="grid g2"><div class="card"><h3>Are these the current rows?</h3><p>Without the WAL, rows can read perfectly and still not be the latest. <a href="/sqlite/database-without-its-wal/">When currency is provable, and when it is not</a>.</p></div><div class="card"><h3>Were they ever committed?</h3><p>A hot journal can mean the rows in the file were never committed. <a href="/sqlite/provable-is-not-current/">Provable is not current</a>.</p></div><div class="card"><h3>WITHOUT ROWID tables</h3><p>They are stored as index B-trees and are easy to look straight past. <a href="/sqlite/without-rowid-tables/">How it was found and fixed</a>.</p></div><div class="card"><h3>What an index proves</h3><p>With the table emptied, an index proved five rows existed and nothing more. <a href="/sqlite/what-an-index-proves/">The measurement</a>.</p></div></div>
-  </div>
+    <details class="fold vlong"><summary><h2>Questions a careful recovery has to answer</h2></summary>
+<div class="vlin">
+    <div class="grid g2"><div class="card"><h3>Are these the current rows?</h3><p>Without the WAL, rows can read perfectly and still not be the latest. <a href="/sqlite/database-without-its-wal/">When currency is provable, and when it is not</a>.</p></div><div class="card"><h3>Were they ever committed?</h3><p>A hot journal can mean the rows in the file were never committed. <a href="/sqlite/provable-is-not-current/">Provable is not current</a>.</p></div><div class="card"><h3>WITHOUT ROWID tables</h3><p>They are stored as index B-trees and are easy to look straight past. <a href="/sqlite/without-rowid-tables/">How it was found and fixed</a>.</p></div><div class="card"><h3>What an index proves</h3><p>With the table emptied, an index proved five rows existed and nothing more. <a href="/sqlite/what-an-index-proves/">The measurement</a>.</p></div></div></div>
+</details>
+</div>
 </section>
 
 <section class="band">
   <div class="wrap">
-    <h2 id="faq">Questions</h2>
+    <details class="fold vlong"><summary><h2 id="faq">Questions</h2></summary>
+<div class="vlin">
     <div class="faq">
       <div class="qa"><h3>Can I recover a corrupted SQLite database without uploading it?</h3><p>Yes. Add the file to <a href="/studio/engine/#fn-recover_semantic">the full engine</a> and run “Recover contents” with <em>SQLite database</em>. The database is read in your browser and the results come back as downloads.</p></div>
       <div class="qa"><h3>Should I include the -wal file?</h3><p>Yes, if you have it. The WAL holds everything since the last checkpoint; without it the rows you recover may not be the current ones, and nothing in the main file says so.</p></div>
       <div class="qa"><h3>Does it recover deleted rows?</h3><p>Not by default. Deleted and free-list content is a separate forensic opt-in in the engine. The default output is the live database as far as surviving pages can prove it.</p></div>
       <div class="qa"><h3>Is this “database is malformed” repair?</h3><p>It is recovery rather than an in-place fix: it reads what survives and gives you the verified tables and rows. The original file is never modified.</p></div>
       <div class="qa"><h3>Does it work for MySQL or SQL Server?</h3><p>No. Everything here concerns the SQLite file format only.</p></div>
-    </div>
-  </div>
+    </div></div>
+</details>
+</div>
 </section>
 
 <section class="band">

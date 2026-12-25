@@ -220,7 +220,8 @@
 
 <section>
   <div class="wrap">
-    <h2>What it does today</h2>
+    <details class="fold vlong" open><summary><h2>What it does today</h2></summary>
+<div class="vlin">
     <p class="sub">Implemented in Mobile 2.19.1 and covered by its release checks. Recovery on the
       phone is deliberately narrow — see the limits further down.</p>
     <div class="grid g2">
@@ -284,13 +285,15 @@
           <figcaption>Legacy Pro 1.8.0 result screen; SQLite row recovery is carried forward in Mobile 2.19.1.</figcaption>
         </figure>
       </div>
-    </div>
-  </div>
+    </div></div>
+</details>
+</div>
 </section>
 
 <section>
   <div class="wrap">
-    <h2>Screens from Mobile 2.19.1</h2>
+    <details class="fold vlong"><summary><h2>Screens from Mobile 2.19.1</h2></summary>
+<div class="vlin">
     <p class="sub">Captured from the release candidate on an Android 15 emulator. The book and file names
       are synthetic demo content; these are app screens, not mockups.</p>
     <div class="grid g2">
@@ -314,13 +317,15 @@
           alt="PDF text in Book view with a complete heading, readable flowing paragraphs and correctly attached punctuation" loading="lazy" decoding="async" />
         <figcaption>PDF Book view: text reflows to the phone width without isolating punctuation or splitting heading letters.</figcaption>
       </figure>
-    </div>
-  </div>
+    </div></div>
+</details>
+</div>
 </section>
 
 <section class="band">
   <div class="wrap">
-    <h2>Honest handling of hard cases</h2>
+    <details class="fold vlong"><summary><h2>Honest handling of hard cases</h2></summary>
+<div class="vlin">
     <p class="sub">Mobile follows the same rule as the rest of VERAQIS: report the truth, never fake a
       result.</p>
     <ul class="checks mw-760">
@@ -345,13 +350,15 @@
     </ul>
     <div class="callout warn">
       <strong>Tested in an emulator, not on your phone.</strong> Mobile 2.19.1 was checked on Android 15 (API 35), x86_64, with networking disabled. Physical phones, manufacturer skins and third-party cloud storage providers were not tested.
-    </div>
-  </div>
+    </div></div>
+</details>
+</div>
 </section>
 
 <section>
   <div class="wrap">
-    <h2>Languages</h2>
+    <details class="fold vlong"><summary><h2>Languages</h2></summary>
+<div class="vlin">
     <p class="sub">All 14 app languages include the same 1,540 translation keys, including 613
       file-manager, privacy and reader interface strings. Key parity, blank values, placeholders and
       line breaks were checked in the packaged APK.</p>
@@ -364,13 +371,15 @@
       <span class="chip">Bahasa Indonesia</span>
     </div>
     <p class="note mt-16">Translations are machine-assisted and manually reviewed for completeness,
-      terminology, placeholders and display issues. Native-speaker editorial review remains ongoing.</p>
-  </div>
+      terminology, placeholders and display issues. Native-speaker editorial review remains ongoing.</p></div>
+</details>
+</div>
 </section>
 
 <section>
   <div class="wrap">
-    <h2>Mobile questions</h2>
+    <details class="fold vlong"><summary><h2>Mobile questions</h2></summary>
+<div class="vlin">
     <p class="sub">The current Android beta scope, stated without over-claiming.</p>
     <div class="faq">
       <div class="qa">
@@ -407,13 +416,15 @@
         <h3>Is an iOS version available?</h3>
         <p>No iOS build is available or scheduled for this beta. The current client is Android-specific; an iOS version would require a separate implementation and review.</p>
       </div>
-    </div>
-  </div>
+    </div></div>
+</details>
+</div>
 </section>
 
 <section class="band">
   <div class="wrap">
-    <h2>How 2.19.1 was checked</h2>
+    <details class="fold vlong"><summary><h2>How 2.19.1 was checked</h2></summary>
+<div class="vlin">
     <p class="sub">PDF patch checks ran on an isolated Android 15 (API 35) emulator with network
       connectivity disabled. The <a href="/testing.html#android-release">test record</a> lists the
       exact coverage and limits.</p>
@@ -433,8 +444,9 @@
     <div class="cta">
       <a class="btn primary" href="downloads/VERAQIS-Archiver-Mobile-Android-2.19.1.apk" download>Download beta APK →</a>
       <a class="btn ghost" href="/studio/new/">Recover in your browser</a>
-    </div>
-  </div>
+    </div></div>
+</details>
+</div>
 </section>
 </main>
 

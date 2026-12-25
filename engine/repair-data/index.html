@@ -197,14 +197,17 @@
 
 <section>
   <div class="wrap">
-    <h2 class="mt-0">Recovery works best when it is prepared in advance</h2>
+    <details class="fold vlong" open><summary><h2 class="mt-0">Recovery works best when it is prepared in advance</h2></summary>
+<div class="vlin">
     <p>After damage, recovery can only use what the format itself kept — and most formats keep very little. Repair data changes that. Made while a file is still healthy, a small <code>.phxs</code> sidecar holds Reed-Solomon parity for it. If the file is later damaged by bit rot, a bad sector or a broken copy, the engine rebuilds it <strong>byte for byte</strong> from the sidecar.</p>
-    <p>The restore either reproduces the original exactly — checked against the protected original’s hash — or stops with an error. It never writes wrong bytes. In the engine’s registry this is <strong>Shield restore</strong>: production, with exact-parity evidence.</p>
-  </div>
+    <p>The restore either reproduces the original exactly — checked against the protected original’s hash — or stops with an error. It never writes wrong bytes. In the engine’s registry this is <strong>Shield restore</strong>: production, with exact-parity evidence.</p></div>
+</details>
+</div>
 </section>
 <section class="band">
   <div class="wrap">
-    <h2>Five functions</h2>
+    <details class="fold vlong"><summary><h2>Five functions</h2></summary>
+<div class="vlin">
     <div class="table-scroll"><table>
       <thead><tr><th scope="col">Function</th><th scope="col">What it does</th></tr></thead>
       <tbody>
@@ -214,39 +217,48 @@
         <tr><td><a href="/studio/engine/#fn-protect_repair">Repair a protected folder</a></td><td>Rebuilds the damaged files byte for byte. Your folder is not touched; repaired files come back as downloads.</td></tr>
         <tr><td><a href="/studio/engine/#fn-recover_shield">Restore from repair data</a></td><td>Rebuilds one damaged file from its <code>.phxs</code>.</td></tr>
       </tbody>
-    </table></div>
-  </div>
+    </table></div></div>
+</details>
+</div>
 </section>
 <section>
   <div class="wrap">
-    <h2>Protect a folder against bit rot — in your browser</h2>
-    <div class="card"><ol><li>Open <a href="/studio/engine/#fn-protect_batch">the full engine</a> and press <strong>Add a folder</strong>.</li><li>Under <strong>Protect</strong>, open <strong>Protect a whole folder</strong>, choose the repair-data size and press Run.</li><li>Download the ZIP of repair data and unpack it into the same folder.</li><li>Later — after a copy, a move to new storage, a few years on a disk — run <strong>Check a protected folder</strong>.</li><li>If anything rotted, run <strong>Repair a protected folder</strong> and replace the damaged files with the rebuilt ones.</li></ol></div>
-  </div>
+    <details class="fold vlong"><summary><h2>Protect a folder against bit rot — in your browser</h2></summary>
+<div class="vlin">
+    <div class="card"><ol><li>Open <a href="/studio/engine/#fn-protect_batch">the full engine</a> and press <strong>Add a folder</strong>.</li><li>Under <strong>Protect</strong>, open <strong>Protect a whole folder</strong>, choose the repair-data size and press Run.</li><li>Download the ZIP of repair data and unpack it into the same folder.</li><li>Later — after a copy, a move to new storage, a few years on a disk — run <strong>Check a protected folder</strong>.</li><li>If anything rotted, run <strong>Repair a protected folder</strong> and replace the damaged files with the rebuilt ones.</li></ol></div></div>
+</details>
+</div>
 </section>
 <section class="band">
   <div class="wrap">
-    <h2>Choosing the size</h2>
+    <details class="fold vlong"><summary><h2>Choosing the size</h2></summary>
+<div class="vlin">
     <p>The percentage sets how much repair data is made. More repair data can rebuild more damage and costs more space; 10% is the default. If damage exceeds what the repair data covers, restore fails with an error rather than writing a file that is almost right.</p>
-    <p>Repair data must be created while the file is healthy — a sidecar made from a damaged file faithfully protects the damage. For archives, it also removes the worst risk of <a href="/formats/7z/">solid 7z compression</a>: with parity, the position of damage no longer decides the loss.</p>
-  </div>
+    <p>Repair data must be created while the file is healthy — a sidecar made from a damaged file faithfully protects the damage. For archives, it also removes the worst risk of <a href="/formats/7z/">solid 7z compression</a>: with parity, the position of damage no longer decides the loss.</p></div>
+</details>
+</div>
 </section>
 <section>
   <div class="wrap">
-    <h2>Why not just keep a hash?</h2>
-    <div class="grid g2"><div class="card"><h3>A hash detects</h3><p>A SHA-256 manifest tells you a file changed. It cannot tell you what it was.</p></div><div class="card"><h3>Repair data rebuilds</h3><p>Parity can reconstruct the original bytes — and the result is still checked against the original’s hash before it is accepted.</p></div><div class="card"><h3>Against tampering</h3><p>The sidecar is signed. For proof that a file was not deliberately changed, add an <a href="/engine/encrypt-and-sign/">Ed25519 signature</a>.</p></div><div class="card"><h3>On Android too</h3><p>VERAQIS Archiver for Android can verify a file against its <code>.phxs</code> sidecar.</p></div></div>
-  </div>
+    <details class="fold vlong"><summary><h2>Why not just keep a hash?</h2></summary>
+<div class="vlin">
+    <div class="grid g2"><div class="card"><h3>A hash detects</h3><p>A SHA-256 manifest tells you a file changed. It cannot tell you what it was.</p></div><div class="card"><h3>Repair data rebuilds</h3><p>Parity can reconstruct the original bytes — and the result is still checked against the original’s hash before it is accepted.</p></div><div class="card"><h3>Against tampering</h3><p>The sidecar is signed. For proof that a file was not deliberately changed, add an <a href="/engine/encrypt-and-sign/">Ed25519 signature</a>.</p></div><div class="card"><h3>On Android too</h3><p>VERAQIS Archiver for Android can verify a file against its <code>.phxs</code> sidecar.</p></div></div></div>
+</details>
+</div>
 </section>
 
 <section class="band">
   <div class="wrap">
-    <h2 id="faq">Questions</h2>
+    <details class="fold vlong"><summary><h2 id="faq">Questions</h2></summary>
+<div class="vlin">
     <div class="faq">
       <div class="qa"><h3>What is a .phxs file?</h3><p>A repair-data sidecar made by the VERAQIS engine: Reed-Solomon parity for one file, signed. Keep it next to the file it protects.</p></div>
       <div class="qa"><h3>How is this different from PAR2?</h3><p>The idea is the same — parity files that can rebuild damaged data — but .phxs is the engine’s own format, and a restore is accepted only if it matches the original’s hash exactly.</p></div>
       <div class="qa"><h3>How much damage can it repair?</h3><p>It depends on the size you choose. More repair data rebuilds more damage. If the damage is beyond it, the engine returns an error rather than a partly wrong file.</p></div>
       <div class="qa"><h3>Does protecting a folder upload it?</h3><p>No. The engine reads the folder in your browser and gives you the repair data as a ZIP download.</p></div>
-    </div>
-  </div>
+    </div></div>
+</details>
+</div>
 </section>
 
 <section class="band">

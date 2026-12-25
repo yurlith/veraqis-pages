@@ -493,3 +493,5 @@
 @keyframes nr-mis-shake{0%,100%{transform:none}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
 @media (max-width:640px){.nr-mis{font-size:11px}.nr-mis--solo{top:86px;max-width:62%}}
 @media (prefers-reduced-motion:reduce){.nr-mis.is-warn,.nr-mis.is-shake{animation:none}}
+/* on a phone the pictures lie in one row that moves sideways, instead of one below the other */
+@media(max-width:560px){.nr-gallery,.nr-gallery--clips{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:8px;-webkit-overflow-scrolling:touch}.nr-gallery>*{flex:0 0 82%;scroll-snap-align:start;margin:0}}

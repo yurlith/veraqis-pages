@@ -472,3 +472,10 @@ html.g-immersive,html.g-immersive body{overflow:hidden;overscroll-behavior:none}
 .g-challenge{margin:6px 0 10px;padding:10px 14px;border-radius:10px;background:rgba(255,196,77,.14);border:1px solid rgba(255,196,77,.45);color:#ffe2a6;font-weight:700}
 .g-btn--share{border-color:rgba(255,196,77,.55)}
 .g-btn--share:hover,.g-btn--share:focus-visible{background:rgba(255,196,77,.16)}
+/* many chapters: one at a time */
+.lv-grid>[hidden]{display:none!important}
+.lv-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 12px}
+.lv-tabs button{min-width:46px;min-height:46px;border-radius:12px;border:1px solid rgba(167,139,250,.45);background:rgba(255,255,255,.06);color:inherit;font:700 17px/1 system-ui;cursor:pointer}
+.lv-tabs button:hover{border-color:#5ee7ff}
+.lv-tabs button[aria-pressed=true]{background:#5ee7ff;border-color:#5ee7ff;color:#0b0620}
+.lv-tabs .lv-tab--shut{opacity:.62}

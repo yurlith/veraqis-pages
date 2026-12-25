@@ -230,33 +230,38 @@
 <section>
   <div class="wrap">
     <div class="prose">
-      <h2 id="question">The question</h2>
+      <details class="fold vlong" open><summary><h2 id="question">The question</h2></summary>
+<div class="vlin">
       <p>A <strong>solid</strong> archive compresses all its files as one continuous stream, which is why it compresses better than a per-file archive. The cost is coupling: the decompressor carries state — dictionary <em>and</em> range-coder state — from one file into the next. Flip one bit in the middle and everything downstream desynchronises.</p>
       <p>That much is documented. What is <em>not</em> documented anywhere we could find is the quantity: given a single bit flip at a known depth, <strong>how many files still come out byte-exact?</strong> Every answer we found online was qualitative — "the archive is ruined", "try a recovery record". We wanted the number, so we measured it.</p>
       <p>Two separate questions fall out of that, and they have opposite answers. We ran both, because a recovery engine must not build a solver for a surface it has not measured first.</p>
-      <div class="grid g2"><div class="card"><h3>Angle A — can the stream heal itself?</h3><p>Does LZMA2 contain internal restart points a decoder could resynchronise on, recovering data <em>after</em> the flip?</p><p class="note">Result: NO-GO. Measured, not assumed.</p></div><div class="card"><h3>Angle B — what survives before the flip?</h3><p>A solid folder decodes sequentially. Are the files entirely <em>before</em> the damage exact, and can we prove each one?</p><p class="note">Result: GO. 87 to 501 of 541 files.</p></div></div>
-    </div>
+      <div class="grid g2"><div class="card"><h3>Angle A — can the stream heal itself?</h3><p>Does LZMA2 contain internal restart points a decoder could resynchronise on, recovering data <em>after</em> the flip?</p><p class="note">Result: NO-GO. Measured, not assumed.</p></div><div class="card"><h3>Angle B — what survives before the flip?</h3><p>A solid folder decodes sequentially. Are the files entirely <em>before</em> the damage exact, and can we prove each one?</p><p class="note">Result: GO. 87 to 501 of 541 files.</p></div></div></div>
+</details>
+</div>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap">
     <div class="prose">
-      <h2 id="angle-a">Angle A — the stream cannot heal itself</h2>
+      <details class="fold vlong"><summary><h2 id="angle-a">Angle A — the stream cannot heal itself</h2></summary>
+<div class="vlin">
       <p>LZMA2 is a chunk stream, and each chunk header declares a reset level: level 0 resets nothing, level 3 resets the dictionary, state and properties. If internal chunks carried a high reset level, a decoder could restart there and recover the tail of a damaged folder.</p>
       <p>An earlier measurement counted only dictionary resets. That leaves a gap — a <em>state</em> reset would also be a resync point. So we histogrammed <strong>every</strong> reset level of <strong>every</strong> chunk, across three presets (1, 6, 9) and five dictionary sizes (64 KiB to 16 MiB): 15 cells, encoder liblzma (the encoder behind <code>xz</code>, Python <code>lzma</code> and py7zr).</p>
       <div class="table-scroll"><table><thead><tr><th scope="col">preset</th><th scope="col">dict sizes</th><th scope="col">L0 (no reset)</th><th scope="col">L1</th><th scope="col">L2</th><th scope="col">L3 (full reset)</th><th scope="col">internal resync points</th></tr></thead><tbody><tr><td>1 / 6 / 9</td><td>64 KiB – 16 MiB</td><td>all internal chunks</td><td>0</td><td>0</td><td>0 internal</td><td><strong>0</strong></td></tr></tbody></table></div><p class="note">All 15 cells behave identically. liblzma emits exactly <strong>one</strong> level-3 chunk — the first — and every chunk after it is level 0. The range-coder state is carried unbroken across the whole folder.</p>
       <div class="claim" id="claim-no-resync"><p class="claim-text">Across 15 encoder configurations, liblzma emitted zero internal LZMA2 resync points of any reset level. A single bit flip therefore desynchronises the decoder for the entire remainder of the solid folder — there is no restart point to recover on.</p><p class="claim-src">EXP-0-LZMA2-RESET-SURFACE · encoder liblzma (presets 1/6/9 × dict 64 KiB–16 MiB, 15 cells) · seed 20260725 · result hash <code>a8d262bd…</code> · VERAQIS 0.2.1</p></div>
       <p>This is a negative result and we are publishing it as one. Recovering data <strong>after</strong> a mid-stream flip in a solid LZMA2 folder is not a hard engineering problem we have yet to solve — it is closed by the format. Any tool that claims otherwise for compressed (non-stored) solid content should be asked which bytes it verified, and against what.</p>
-      <p class="note">Scope: this covers liblzma. 7-Zip's own encoder was measured separately in an earlier run with the same outcome. RAR's codec is proprietary and stays outside our clean-room boundary — we make no claim about it.</p>
-    </div>
+      <p class="note">Scope: this covers liblzma. 7-Zip's own encoder was measured separately in an earlier run with the same outcome. RAR's codec is proprietary and stays outside our clean-room boundary — we make no claim about it.</p></div>
+</details>
+</div>
   </div>
 </section>
 
 <section>
   <div class="wrap">
     <div class="prose">
-      <h2 id="angle-b">Angle B — everything before the flip is recoverable</h2>
+      <details class="fold vlong"><summary><h2 id="angle-b">Angle B — everything before the flip is recoverable</h2></summary>
+<div class="vlin">
       <p>"All-or-nothing" quietly assumes the damage kills the <em>prefix</em> too. It does not. A solid folder decodes strictly front-to-back, so every file that finishes decoding <strong>before</strong> the damaged byte is produced from undamaged input — and each one carries its own CRC-32 in the 7z header, which we can check independently of the decoder that produced it.</p>
       <p>So the correct framing is not "solid archives are unrecoverable". It is: <strong>a solid archive is recoverable up to the damage, and provably so.</strong></p>
       <h3 id="method">Method</h3>
@@ -270,15 +275,17 @@
       <div class="table-scroll"><table><thead><tr><th scope="col">flip position (of payload)</th><th scope="col">recovered / 541</th><th scope="col">share</th><th scope="col">false_files</th></tr></thead><tbody><tr><td>clean control</td><td>541</td><td>1.000</td><td><strong>0</strong></td></tr><tr><td>0.20</td><td>87</td><td>0.161</td><td><strong>0</strong></td></tr><tr><td>0.40</td><td>190</td><td>0.351</td><td><strong>0</strong></td></tr><tr><td>0.60</td><td>316</td><td>0.584</td><td><strong>0</strong></td></tr><tr><td>0.80</td><td>441</td><td>0.815</td><td><strong>0</strong></td></tr><tr><td>0.95</td><td><strong>501</strong></td><td><strong>0.926</strong></td><td><strong>0</strong></td></tr></tbody></table></div><p class="note">Real solid LZMA2 7z (py7zr / liblzma, single coder), 541 files, ~10 MiB unpacked, driven through the shipped CLI. Deterministic: result hash <code>cb36b11a…</code>.</p>
       <div class="claim" id="claim-prefix-salvage"><p class="claim-text">In a 541-file solid 7z archive, a single bit flip at 95% of the compressed payload still leaves 501 files (92.6%) recoverable byte-exact and CRC-verified. Even a flip at 20% leaves 87 files. In all six cells, including the clean control, false_files = 0.</p><p class="claim-src">EXP-7Z-PREFIX-SALVAGE gate (PASS) · py7zr/liblzma solid archive, 541 files ~10 MiB · shipped <code>phx recover --semantic 7z</code> · seed 20260725 · result hash <code>cb36b11a…</code> · VERAQIS 0.2.1</p></div>
       <p>A second, independent archive — <strong>226 files, 4.21 MB unpacked, 804 KB compressed</strong> — reproduces the shape at finer resolution, including a flip at 99% of the payload:</p>
-      <div class="table-scroll"><table><thead><tr><th scope="col">flip position</th><th scope="col">recovered / 226</th><th scope="col">share</th><th scope="col">false_recovered_files</th></tr></thead><tbody><tr><td>0.25</td><td>61</td><td>0.270</td><td><strong>0</strong></td></tr><tr><td>0.50</td><td>116</td><td>0.513</td><td><strong>0</strong></td></tr><tr><td>0.70</td><td>156</td><td>0.690</td><td><strong>0</strong></td></tr><tr><td>0.85</td><td>181</td><td>0.801</td><td><strong>0</strong></td></tr><tr><td>0.95</td><td>211</td><td>0.934</td><td><strong>0</strong></td></tr><tr><td>0.99</td><td>223</td><td><strong>0.987</strong></td><td><strong>0</strong></td></tr></tbody></table></div><p class="note">EXP-0-LZMA2-PREFIX · result hash <code>c65cc72f…</code>. Recovered share tracks the damage position almost linearly.</p>
-    </div>
+      <div class="table-scroll"><table><thead><tr><th scope="col">flip position</th><th scope="col">recovered / 226</th><th scope="col">share</th><th scope="col">false_recovered_files</th></tr></thead><tbody><tr><td>0.25</td><td>61</td><td>0.270</td><td><strong>0</strong></td></tr><tr><td>0.50</td><td>116</td><td>0.513</td><td><strong>0</strong></td></tr><tr><td>0.70</td><td>156</td><td>0.690</td><td><strong>0</strong></td></tr><tr><td>0.85</td><td>181</td><td>0.801</td><td><strong>0</strong></td></tr><tr><td>0.95</td><td>211</td><td>0.934</td><td><strong>0</strong></td></tr><tr><td>0.99</td><td>223</td><td><strong>0.987</strong></td><td><strong>0</strong></td></tr></tbody></table></div><p class="note">EXP-0-LZMA2-PREFIX · result hash <code>c65cc72f…</code>. Recovered share tracks the damage position almost linearly.</p></div>
+</details>
+</div>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap">
     <div class="prose">
-      <h2 id="implementation">The implementation detail that made it work</h2>
+      <details class="fold vlong"><summary><h2 id="implementation">The implementation detail that made it work</h2></summary>
+<div class="vlin">
       <p>The obvious approach — decode until the decoder errors and keep what came out — does not work with the decoder we ship. <code>lzma-rs</code>, the pure-Rust LZMA2 decoder in VERAQIS, is <strong>all-or-nothing</strong>: on a mid-stream error it retains no output at all. We measured that directly rather than assuming it, and it rules out the incremental-flush trick that works with liblzma.</p>
       <p>What works with a one-shot API is to make the damaged stream into a shorter <em>valid</em> one. LZMA2 is a chunk stream terminated by a <code>0x00</code> byte. Truncate at a chunk boundary before the damage, append <code>0x00</code>, and you have a well-formed shorter stream that decodes cleanly to the correct prefix. The solver binary-searches for the longest such re-terminated prefix, then CRC-verifies each file inside it.</p>
       <div class="terminal"><pre># recover the provable prefix of a damaged solid 7z folder
@@ -286,54 +293,65 @@ phx recover damaged.7z --semantic 7z --output out/
 
 # each emitted file is CRC-verified against the archive header;
 # files after the damage are reported, not guessed.</pre></div>
-      <p class="note">Granularity is one LZMA2 chunk — roughly 2 MiB unpacked. A file straddling the last usable boundary is abstained, not truncated and shipped. Regression on the change: <code>cargo test -p phx_recovery -p phx</code>, 61 passed / 0 failed; the full-decode and non-solid paths were unchanged.</p>
-    </div>
+      <p class="note">Granularity is one LZMA2 chunk — roughly 2 MiB unpacked. A file straddling the last usable boundary is abstained, not truncated and shipped. Regression on the change: <code>cargo test -p phx_recovery -p phx</code>, 61 passed / 0 failed; the full-decode and non-solid paths were unchanged.</p></div>
+</details>
+</div>
   </div>
 </section>
 
 <section>
   <div class="wrap">
     <div class="prose">
-      <h2 id="limits">What this does not claim</h2>
-      <ul><li><strong>It does not recover data after the flip.</strong> That is closed by the format (Angle A) and no amount of engineering changes it.</li><li><strong>It is not a general 7z repair.</strong> Encrypted headers (<code>-mhe=on</code>) and encrypted content are detected and abstained — VERAQIS never guesses, derives or brute-forces a password.</li><li><strong>The numbers are archive-specific.</strong> How many files land before a flip at 60% depends on your file sizes and order. The <em>shape</em> — recovery scales with damage position — is general; the exact counts are not.</li><li><strong>It says nothing about RAR.</strong> RAR's compressed payload uses a proprietary codec we do not decode. That remains a measured NO-GO for us.</li><li><strong>A passing CRC-32 proves accidental integrity, not authorship.</strong> For what CRC-class evidence can and cannot support, see <a href="/research/crc32-collisions-that-pass-gzip-t/">our CRC-32 forgery measurement</a>.</li></ul>
-      <h2 id="consequence">Practical consequence</h2>
+      <details class="fold vlong"><summary><h2 id="limits">What this does not claim</h2></summary>
+<div class="vlin">
+      <ul><li><strong>It does not recover data after the flip.</strong> That is closed by the format (Angle A) and no amount of engineering changes it.</li><li><strong>It is not a general 7z repair.</strong> Encrypted headers (<code>-mhe=on</code>) and encrypted content are detected and abstained — VERAQIS never guesses, derives or brute-forces a password.</li><li><strong>The numbers are archive-specific.</strong> How many files land before a flip at 60% depends on your file sizes and order. The <em>shape</em> — recovery scales with damage position — is general; the exact counts are not.</li><li><strong>It says nothing about RAR.</strong> RAR's compressed payload uses a proprietary codec we do not decode. That remains a measured NO-GO for us.</li><li><strong>A passing CRC-32 proves accidental integrity, not authorship.</strong> For what CRC-class evidence can and cannot support, see <a href="/research/crc32-collisions-that-pass-gzip-t/">our CRC-32 forgery measurement</a>.</li></ul></div>
+</details>
+<details class="fold vlong"><summary><h2 id="consequence">Practical consequence</h2></summary>
+<div class="vlin">
       <p>If you archive with solid compression, damage position is not a detail — it decides your loss. Damage near the end of a solid folder costs almost nothing; damage near the start costs almost everything. If the archive matters, either turn solid mode off for the parts you cannot lose, or add parity so position stops mattering.</p>
-      <p>And if you are holding a damaged solid 7z right now: it is very likely <strong>not</strong> a total loss. The correct first step is to find out how much of it is provable, which costs nothing.</p>
-      <h2 id="reproduce">Reproduce it</h2>
+      <p>And if you are holding a damaged solid 7z right now: it is very likely <strong>not</strong> a total loss. The correct first step is to find out how much of it is provable, which costs nothing.</p></div>
+</details>
+<details class="fold vlong"><summary><h2 id="reproduce">Reproduce it</h2></summary>
+<div class="vlin">
       <div class="terminal"><pre>$env:PATH = "$env:LOCALAPPDATA\Microsoft\WindowsApps;" + $env:PATH
 cargo build --release -p phx
 python -m pip install py7zr
 python scripts/exp_7z_prefix_salvage_gate.py     # the gate table above
 python scripts/exp_lzma2_reset_surface.py        # the reset histogram
 python scripts/exp_lzma2_prefix_salvage.py       # the 226-file table</pre></div>
-      <ul class="source-list"><li><a href="/research/7z-solid-archive-bit-flip/data.json">data.json</a> — both tables, machine-readable</li><li><a href="/research/7z-solid-archive-bit-flip/data.csv">data.csv</a> — the 541-file gate cells</li><li><a href="/testing.html">Test record</a> — how a VERAQIS result is proven in general</li></ul>
-    </div>
+      <ul class="source-list"><li><a href="/research/7z-solid-archive-bit-flip/data.json">data.json</a> — both tables, machine-readable</li><li><a href="/research/7z-solid-archive-bit-flip/data.csv">data.csv</a> — the 541-file gate cells</li><li><a href="/testing.html">Test record</a> — how a VERAQIS result is proven in general</li></ul></div>
+</details>
+</div>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap">
-    <h2 id="faq">Questions about solid archives</h2>
+    <details class="fold vlong"><summary><h2 id="faq">Questions about solid archives</h2></summary>
+<div class="vlin">
     <div class="faq">
       <div class="qa"><h3>Is a damaged solid 7z archive a total loss?</h3><p>No. Every file that finishes decoding before the damaged byte is recoverable byte-exact and can be verified against its stored CRC-32. In our 541-file measurement, a bit flip at 95% of the payload still left 501 files (92.6%) recoverable, and a flip at 20% still left 87. Data after the damage is not recoverable — LZMA2 has no internal resync point.</p></div>
       <div class="qa"><h3>Why can data after the flip not be recovered?</h3><p>Because LZMA2 carries dictionary and range-coder state continuously across the folder. We histogrammed every chunk reset level across 15 encoder configurations and found zero internal resync points, so the decoder never regains synchronisation after a mid-stream corruption.</p></div>
       <div class="qa"><h3>How do you know the recovered files are correct and not just plausible?</h3><p>Each recovered file is checked against the CRC-32 stored in the 7z header, and that CRC was not used to construct the candidate — it was used to check it. Files that fail are abstained, never emitted. Across all cells of both measurements, false_files was 0.</p></div>
       <div class="qa"><h3>Does this work for RAR archives too?</h3><p>No. RAR compressed payloads use a proprietary codec that VERAQIS does not decode, so RAR payload recovery remains a measured NO-GO for us. VERAQIS can still read RAR5 inventory and extract stored (-m0) files exactly.</p></div>
       <div class="qa"><h3>Should I stop using solid compression?</h3><p>Not necessarily — it compresses better. But understand the trade: in a solid archive your loss depends on where damage lands, not just how much there is. For irreplaceable data, either disable solid mode or add a parity sidecar so position stops mattering.</p></div>
-    </div>
-  </div>
+    </div></div>
+</details>
+</div>
 </section>
 
 <section>
   <div class="wrap">
     <div class="prose">
-      <h2 id="cite">How to cite this</h2>
+      <details class="fold vlong"><summary><h2 id="cite">How to cite this</h2></summary>
+<div class="vlin">
       <p>Stable URL, dated, versioned. Quote the numbers with the method attached — every figure
         above is tied to the experiment that produced it.</p>
       <div class="terminal"><pre>VERAQIS (2026). One bit flip in a solid 7z archive: measuring what actually survives.
 VERAQIS Research. https://veraqis.tech/research/7z-solid-archive-bit-flip/
-Engine: VERAQIS 0.2.1 · Measured: 25 July 2026 · Experiment: EXP-7Z-PREFIX-SALVAGE</pre></div>
-    </div>
+Engine: VERAQIS 0.2.1 · Measured: 25 July 2026 · Experiment: EXP-7Z-PREFIX-SALVAGE</pre></div></div>
+</details>
+</div>
   </div>
 </section>
 

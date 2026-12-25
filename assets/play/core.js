@@ -63,6 +63,7 @@ const UI = {
   levels: 'Levels ', levelsTitle: 'Back to levels (Esc)',
   choose: 'Choose a level',
   levelAria: (n, name, open, stars) => `Level ${n}: ${name}${open ? '' : ' (locked)'}${stars != null ? `, ${stars} stars` : ''}`,
+  chapters: 'Chapters',
   levelTag: (n) => `LEVEL ${String(n).padStart(2, '0')}`,
   locked: '🔒 clear the level before',
   best: (s) => `best ${s}`,
@@ -639,9 +640,19 @@ export class Game {
       h('span', { class: 'lv-foot' },
         open ? h('span', { class: 'lv-best' }, p.endless ? ui('best', ui('int', p.endless)) : ui('noScore')) : h('span', { class: 'lv-lock' }, Number.isFinite(this.cfg.endless.unlockAfter) && this.cfg.endless.unlockAfter < this.cfg.levels.length ? ui('unlockAfter', this.cfg.endless.unlockAfter) : ui('unlockAll', this.cfg.levels.length)))));
     }
+    if (this.cfg.levels.filter((lv) => lv.chapter).length > 2) this.view.append(this.chapterTabs(grid, firstOpen));
     this.view.append(grid);
     if (this.cfg.howto) this.view.append(h('p', { class: 'g-dim lv-howto' }, txt(this.cfg.howto)));
     (firstOpen || grid.querySelector('.lv:not([disabled])'))?.focus({ preventScroll: true });
+  }
+
+  /** Many chapters: one is shown at a time, so that the list never becomes an endless page. It opens where the player goes on. */
+  chapterTabs(grid, next) {
+    const groups = []; for (const el of [...grid.children]) { if (el.classList.contains('lv--endless')) continue; if (el.classList.contains('nr-chart') || (el.classList.contains('lv-chapter') && !groups.at(-1)?.open)) groups.push({ els: [], open: true }); const g = groups.at(-1); if (!g) continue; g.els.push(el); if (el.classList.contains('lv')) g.open = false; }
+    const names = this.cfg.levels.filter((lv) => lv.chapter).map((lv) => txt(lv.chapter)), bar = h('div', { class: 'lv-tabs', role: 'group', 'aria-label': ui('chapters') });
+    const show = (n) => { groups.forEach((g, k) => { for (const el of g.els) el.hidden = k !== n; }); [...bar.children].forEach((b, k) => b.setAttribute('aria-pressed', String(k === n))); };
+    groups.forEach((g, k) => bar.append(h('button', { type: 'button', title: names[k], 'aria-label': names[k], class: g.els.some((e) => e.classList.contains('lv') && !e.disabled) ? null : 'lv-tab--shut', onclick: () => { sfx.click(); show(k); } }, String(k + 1))));
+    const lvs = [...grid.querySelectorAll('.lv')], played = Number.isInteger(this.cur) && lvs[this.cur], on = played && next !== lvs[this.cur + 1] ? played : next, at = on ? groups.findIndex((g) => g.els.includes(on)) : groups.length - 1; show(Math.max(0, at)); return bar;
   }
 
   levelOf(i) { return i === 'endless' ? this.cfg.endless : this.cfg.levels[i]; }

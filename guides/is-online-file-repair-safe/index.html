@@ -195,58 +195,70 @@
 <section>
   <div class="wrap">
     <div class="prose">
-      <h2 id="privacy">Question one: what you are handing over</h2>
+      <details class="fold vlong" open><summary><h2 id="privacy">Question one: what you are handing over</h2></summary>
+<div class="vlin">
       <p>Uploading a damaged archive uploads <strong>everything inside it</strong>. Not a description, not a fingerprint — the contents. And the archives people try hardest to repair are exactly the ones that hold the most: a backup, a photo export, a work handover, an accounts folder, a database dump.</p>
       <p>What follows from that is worth stating plainly rather than darkly. The file is on someone else's disk. It is subject to their retention policy, their jurisdiction, their staff access, their backups, and their next security incident. Deleting it from the interface afterwards does not undo any of that. If the archive contains other people's personal data, uploading it may itself be the reportable event, independently of anything the service does wrong.</p>
       <div class="callout warn">None of this requires the service to be dishonest. A completely well-run service still means your data has left your control, and the archives worth repairing are the ones where that matters most.</div>
-      <p>It is also unnecessary. Diagnosing a damaged archive is a local operation on local bytes — reading headers, checking structure, verifying checksums. There is no step in it that needs a server. A tool that requires an upload to tell you what is wrong with your file has made a product decision, not a technical one.</p>
-    </div>
+      <p>It is also unnecessary. Diagnosing a damaged archive is a local operation on local bytes — reading headers, checking structure, verifying checksums. There is no step in it that needs a server. A tool that requires an upload to tell you what is wrong with your file has made a product decision, not a technical one.</p></div>
+</details>
+</div>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap">
     <div class="prose">
-      <h2 id="correctness">Question two: how would you know it worked?</h2>
+      <details class="fold vlong"><summary><h2 id="correctness">Question two: how would you know it worked?</h2></summary>
+<div class="vlin">
       <p>This is the harder one, and it applies to local tools just as much as online ones. A repair tool hands you a file. The file exists, has a plausible size and may well open. None of that means the bytes are the bytes you lost.</p>
       <p>We built a benchmark that scores this directly, because it is not visible from the output. Every tool runs against damaged files with known correct answers, and each emitted byte is classified: correct <strong>and</strong> independently verified, correct by luck but unproven, or simply wrong.</p>
       <div class="table-scroll"><table><thead><tr><th scope="col">damage class</th><th scope="col">baseline: bytes wrong</th><th scope="col">baseline: proof</th><th scope="col">VERAQIS: bytes wrong</th><th scope="col">VERAQIS: proof</th></tr></thead><tbody><tr><td>bit flip (XZ), N = 48</td><td><strong>48</strong></td><td>0%</td><td>0</td><td>100%</td></tr><tr><td>erasure (ISO), N = 48</td><td><strong>1,383</strong></td><td>0%</td><td>0</td><td>100%</td></tr><tr><td>mid-stream corruption (BZIP2), N = 48</td><td><strong>1,368</strong></td><td>0%</td><td>0</td><td>100%</td></tr><tr><td>field corruption (ZIP), N = 24</td><td>0</td><td>0%</td><td>0</td><td>100%</td></tr><tr><td>truncation (GZIP), N = 48</td><td>0 — returned nothing, missed 862 recoverable bytes</td><td>0%</td><td>0</td><td>100%</td></tr><tr><td>header magic (7Z), N = 24</td><td>0 — returned nothing, missed 96 recoverable bytes</td><td>0%</td><td>0</td><td>100%</td></tr></tbody></table></div><p class="note">PCRB scorecard. "Proof" is the fraction of emitted bytes an independent third-party verifier can re-check without trusting the tool that produced them. The baseline is a modelled stock recovery posture so the comparison does not depend on which tools happen to be installed.</p>
       <div class="claim" id="claim-baseline-false"><p class="claim-text">Across three damage classes the modelled stock baseline emitted 2,799 bytes that differ from the original while reporting success, and 0% of everything it emitted could be independently re-checked. The ZIP row is the sharpest: it returned 3,243 bytes that were all correct, and could prove none of them.</p><p class="claim-src">PCRB scorecard (Proof-Carrying Recovery Benchmark) · falseB by class: XZ 48, ISO 1,383, BZIP2 1,368 · proof% = fraction re-checkable by the standalone independent verifier · VERAQIS 0.2.1</p></div>
-      <p>The ZIP row deserves the attention. The baseline got every byte right — and could not demonstrate it. "Correct by luck" and "correct with evidence" look identical in the output folder and are completely different when the archive matters.</p>
-    </div>
+      <p>The ZIP row deserves the attention. The baseline got every byte right — and could not demonstrate it. "Correct by luck" and "correct with evidence" look identical in the output folder and are completely different when the archive matters.</p></div>
+</details>
+</div>
   </div>
 </section>
 
 <section>
   <div class="wrap">
     <div class="prose">
-      <h2 id="what-good-looks-like">What a trustworthy tool looks like</h2>
+      <details class="fold vlong"><summary><h2 id="what-good-looks-like">What a trustworthy tool looks like</h2></summary>
+<div class="vlin">
       <p>Five things to check, in rough order of how much they tell you:</p>
       <ol><li><strong>It tells you what it could not do.</strong> A tool that reports success on every input is not measuring anything. Ours abstained outright on one benchmark case — a damaged xz stream with no safe block surface — and recovered nothing rather than emit unverifiable bytes.</li><li><strong>It separates verified from produced.</strong> Two different words for two different things. If the report has one bucket, it is hiding the distinction.</li><li><strong>It says what it verified against.</strong> "It opens now", "the checksum matches", "the parser accepted it" are all satisfiable by a wrong file. The answers that hold up refer to evidence the repair did not itself generate.</li><li><strong>It does not write to your original.</strong> Read-only source, output somewhere else. A failed in-place repair can destroy what was recoverable.</li><li><strong>It works without a network.</strong> If diagnosis needs an upload, ask which part of reading a local file required a server.</li></ol>
-      <div class="callout info"><strong>A useful test you can run on any tool:</strong> feed it a file that is genuinely beyond recovery — an encrypted archive without the password, or a few kilobytes of random bytes with a <code>.zip</code> extension. A tool that reports a successful repair has told you everything you need to know about its other results.</div>
-      <h2 id="when-ok">When online repair is fine</h2>
+      <div class="callout info"><strong>A useful test you can run on any tool:</strong> feed it a file that is genuinely beyond recovery — an encrypted archive without the password, or a few kilobytes of random bytes with a <code>.zip</code> extension. A tool that reports a successful repair has told you everything you need to know about its other results.</div></div>
+</details>
+<details class="fold vlong"><summary><h2 id="when-ok">When online repair is fine</h2></summary>
+<div class="vlin">
       <p>To be fair about it: if the archive contains nothing you would mind a stranger reading — a public dataset, a game mod, something already published — the privacy question largely evaporates. The correctness question does not, but it becomes a question about wasted time rather than exposure.</p>
-      <p>The rule of thumb: <strong>if you would not email the archive to someone you have never met, do not upload it to be repaired.</strong></p>
-      <h2 id="alternative">The local alternative</h2>
+      <p>The rule of thumb: <strong>if you would not email the archive to someone you have never met, do not upload it to be repaired.</strong></p></div>
+</details>
+<details class="fold vlong"><summary><h2 id="alternative">The local alternative</h2></summary>
+<div class="vlin">
       <p>Analysis is free and runs on your own machine. The original is opened read-only, nothing is written to it, nothing is transmitted, and there is no telemetry. What you get back is a per-entry verdict: verified, damaged, or unknown — with the rule ID and evidence behind each.</p>
       <div class="terminal"><pre>phx analyze archive.zip            # read-only, nothing leaves the machine
 phx recover archive.zip --output recovered/</pre></div>
-      <p>That verdict is usually the whole answer. Knowing that 38 of 40 entries are provably intact tells you what to do next, and it did not cost you the archive's contents to find out.</p>
-    </div>
+      <p>That verdict is usually the whole answer. Knowing that 38 of 40 entries are provably intact tells you what to do next, and it did not cost you the archive's contents to find out.</p></div>
+</details>
+</div>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap">
-    <h2 id="faq">Questions about repair services</h2>
+    <details class="fold vlong"><summary><h2 id="faq">Questions about repair services</h2></summary>
+<div class="vlin">
     <div class="faq">
       <div class="qa"><h3>Is it safe to upload a corrupted file to an online repair service?</h3><p>Uploading sends the full contents of the archive to a third party, where it is subject to their retention, jurisdiction, staff access and security. Deleting it afterwards does not undo that. Since diagnosing a damaged archive is a purely local operation on local bytes, the upload is usually unnecessary.</p></div>
       <div class="qa"><h3>How can I tell if a repair tool is lying about what it recovered?</h3><p>Ask what it verified against, and give it something unrecoverable. A tool that reports success on random bytes or an encrypted archive without the password has told you how much its other results are worth. In our benchmark the stock baseline emitted 2,799 bytes that differ from the original while reporting success.</p></div>
       <div class="qa"><h3>What does "verified" mean if a file opens correctly?</h3><p>Opening is not verification. A parser accepting a file, a plausible size, and a recomputed checksum can all be satisfied by wrong bytes. Verification means an independent check the repair did not itself produce — typically a checksum stored before the damage.</p></div>
       <div class="qa"><h3>Do local repair tools have the same correctness problem?</h3><p>Yes. Running locally solves privacy, not correctness. The correctness question is the same one either way: what did the tool check the result against, and can anyone else re-check it.</p></div>
       <div class="qa"><h3>Is free file repair software trustworthy?</h3><p>Price says nothing about it. What matters is whether the tool distinguishes verified data from produced data, states what it could not recover, and leaves your original untouched. A paid tool that reports success on everything is worse than a free one that abstains honestly.</p></div>
-    </div>
-  </div>
+    </div></div>
+</details>
+</div>
 </section>
 
 

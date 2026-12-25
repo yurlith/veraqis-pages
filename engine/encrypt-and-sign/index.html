@@ -193,13 +193,16 @@
 
 <section>
   <div class="wrap">
-    <h2 class="mt-0">Encrypt a file without sending it anywhere</h2>
-    <p>Online encryption tools usually mean uploading the very file you want to protect. Here the engine encrypts it inside your browser tab. <strong>Encrypt a file</strong> writes an AES-256-GCM container (<code>.phx</code>) using a password or a key file. GCM authenticates as well as encrypts: a wrong password or a changed byte gives no output at all, rather than garbage.</p>
-  </div>
+    <details class="fold vlong" open><summary><h2 class="mt-0">Encrypt a file without sending it anywhere</h2></summary>
+<div class="vlin">
+    <p>Online encryption tools usually mean uploading the very file you want to protect. Here the engine encrypts it inside your browser tab. <strong>Encrypt a file</strong> writes an AES-256-GCM container (<code>.phx</code>) using a password or a key file. GCM authenticates as well as encrypts: a wrong password or a changed byte gives no output at all, rather than garbage.</p></div>
+</details>
+</div>
 </section>
 <section class="band">
   <div class="wrap">
-    <h2>The functions</h2>
+    <details class="fold vlong"><summary><h2>The functions</h2></summary>
+<div class="vlin">
     <div class="table-scroll"><table>
       <thead><tr><th scope="col">Function</th><th scope="col">What it does</th></tr></thead>
       <tbody>
@@ -209,39 +212,48 @@
         <tr><td><a href="/studio/engine/#fn-protect_sign">Sign a file</a></td><td>Creates a detached Ed25519 signature (<code>.sig</code>). The page can generate a key pair in your browser.</td></tr>
         <tr><td><a href="/studio/engine/#fn-protect_verify">Check a signature</a></td><td>Checks a file against its <code>.sig</code> and the signer’s public key. One changed byte makes it fail.</td></tr>
       </tbody>
-    </table></div>
-  </div>
+    </table></div></div>
+</details>
+</div>
 </section>
 <section>
   <div class="wrap">
-    <h2>Two things to know before you encrypt</h2>
-    <div class="grid g2"><div class="card"><h3>There is no recovery</h3><p>Without the password or key file, a <code>.phx</code> cannot be opened — by you, by VERAQIS or by anyone. Keep the key somewhere safe.</p></div><div class="card"><h3>The name is not hidden</h3><p>The container records the original file name, size, algorithm and date, and <em>About an encrypted file</em> shows them without a password. If the name itself is sensitive, rename the file before encrypting.</p></div></div>
-  </div>
+    <details class="fold vlong"><summary><h2>Two things to know before you encrypt</h2></summary>
+<div class="vlin">
+    <div class="grid g2"><div class="card"><h3>There is no recovery</h3><p>Without the password or key file, a <code>.phx</code> cannot be opened — by you, by VERAQIS or by anyone. Keep the key somewhere safe.</p></div><div class="card"><h3>The name is not hidden</h3><p>The container records the original file name, size, algorithm and date, and <em>About an encrypted file</em> shows them without a password. If the name itself is sensitive, rename the file before encrypting.</p></div></div></div>
+</details>
+</div>
 </section>
 <section class="band">
   <div class="wrap">
-    <h2>Sign a file so changes are detectable</h2>
+    <details class="fold vlong"><summary><h2>Sign a file so changes are detectable</h2></summary>
+<div class="vlin">
     <div class="card"><ol><li>Open <a href="/studio/engine/#fn-protect_sign">Sign a file</a>. If you have no key, generate one: the page creates an Ed25519 key pair with your browser’s Web Crypto and offers the private key (<code>.ed25519</code>) and public key (<code>.pub</code>) as downloads.</li><li>Keep the private key secret. Share the public key.</li><li>Add the file and your private key, and press Run. Download the <code>.sig</code>.</li><li>Anyone can check it with <a href="/studio/engine/#fn-protect_verify">Check a signature</a>: the file, its <code>.sig</code> and your <code>.pub</code>.</li></ol></div>
-    <p class="note">If a browser cannot create Ed25519 keys, the page says so; a 32-byte key file made elsewhere works instead.</p>
-  </div>
+    <p class="note">If a browser cannot create Ed25519 keys, the page says so; a 32-byte key file made elsewhere works instead.</p></div>
+</details>
+</div>
 </section>
 <section>
   <div class="wrap">
-    <h2>Checksums versus signatures</h2>
-    <p>A CRC-32 catches accidental damage but can be forged deliberately in an instant — we built <a href="/research/crc32-collisions-that-pass-gzip-t/">CRC-32 collisions that pass gzip -t</a>. A signature is the right tool when the question is “did anyone change this?”. To also <em>rebuild</em> a damaged file, pair it with <a href="/engine/repair-data/">repair data</a>.</p>
-  </div>
+    <details class="fold vlong"><summary><h2>Checksums versus signatures</h2></summary>
+<div class="vlin">
+    <p>A CRC-32 catches accidental damage but can be forged deliberately in an instant — we built <a href="/research/crc32-collisions-that-pass-gzip-t/">CRC-32 collisions that pass gzip -t</a>. A signature is the right tool when the question is “did anyone change this?”. To also <em>rebuild</em> a damaged file, pair it with <a href="/engine/repair-data/">repair data</a>.</p></div>
+</details>
+</div>
 </section>
 
 <section class="band">
   <div class="wrap">
-    <h2 id="faq">Questions</h2>
+    <details class="fold vlong"><summary><h2 id="faq">Questions</h2></summary>
+<div class="vlin">
     <div class="faq">
       <div class="qa"><h3>Can I encrypt a file online without uploading it?</h3><p>Yes. <a href="/studio/engine/#fn-protect_encrypt">Encrypt a file</a> runs in your browser and gives you the <code>.phx</code> as a download.</p></div>
       <div class="qa"><h3>What if I forget the password?</h3><p>The file cannot be opened. There is no recovery or reset, by design.</p></div>
       <div class="qa"><h3>Can VERAQIS decrypt a ZIP, RAR or PDF whose password I lost?</h3><p>No. The engine never cracks, guesses or bypasses passwords. Archives open only with the password you type.</p></div>
       <div class="qa"><h3>What does an Ed25519 signature prove?</h3><p>That the file is byte-for-byte the one the key holder signed. One changed byte makes the check fail.</p></div>
-    </div>
-  </div>
+    </div></div>
+</details>
+</div>
 </section>
 
 <section class="band">

@@ -172,7 +172,8 @@
 
 <section>
   <div class="wrap">
-    <h2 class="mt-0">The five causes, most common first</h2>
+    <details class="fold vlong" open><summary><h2 class="mt-0">The five causes, most common first</h2></summary>
+<div class="vlin">
     <div class="grid g2"><div class="card"><h3>1. The download or copy was incomplete</h3><p>By far the most common cause. The
         transfer stopped early, so the end of the archive (including its index) never arrived. <strong>Fix:</strong>
         re-download or re-copy from the original source. A complete copy opens normally.</p></div><div class="card"><h3>2. Wrong or outdated app</h3><p>Some "ZIP" files use newer features (ZIP64, or
@@ -187,46 +188,54 @@
       known-complete, unencrypted, real ZIP still won't open, the bytes themselves are damaged — a missing
       central directory, a truncated tail, or a failing CRC on one entry. This is the only case where
       <em>recovery</em> is the right tool, and where a per-file verdict matters.
-      <a href="/guides/repair-corrupted-zip/">See what a corrupted ZIP recovery actually looks like →</a></p></div>
-  </div>
+      <a href="/guides/repair-corrupted-zip/">See what a corrupted ZIP recovery actually looks like →</a></p></div></div>
+</details>
+</div>
 </section>
 
 <section class="band">
   <div class="wrap">
-    <h2>How to tell corruption from the other four</h2>
+    <details class="fold vlong"><summary><h2>How to tell corruption from the other four</h2></summary>
+<div class="vlin">
     <div class="grid g3"><div class="card"><h3>Re-download test</h3><p>If a fresh, complete copy opens, the original was just
         truncated — not corrupted. Always the first thing to try.</p></div><div class="card"><h3>Size check</h3><p>If the local file is smaller than the source says, it's
         incomplete. A blunt "repair" can't invent the missing bytes.</p></div><div class="card"><h3>Signature check</h3><p>No <code>PK</code> at the start means it
         isn't a ZIP — a recovery tool for ZIPs won't help.</p></div></div>
-    <div class="zero mono">rule | <span class="good">only real, complete, unencrypted ZIPs that still fail need recovery</span></div>
-  </div>
+    <div class="zero mono">rule | <span class="good">only real, complete, unencrypted ZIPs that still fail need recovery</span></div></div>
+</details>
+</div>
 </section>
 
 <section>
   <div class="wrap">
-    <h2>If it really is corrupted: what VERAQIS proves</h2>
+    <details class="fold vlong"><summary><h2>If it really is corrupted: what VERAQIS proves</h2></summary>
+<div class="vlin">
     <div class="compare"><div class="side veraqis"><h3>What it can do</h3><ul><li>Rebuild a missing or broken central directory from surviving local headers.</li><li>Recover complete entries from a truncated archive, up to the cut.</li><li>Verify each recovered entry against its own CRC-32.</li><li>Label every entry <strong>Verified</strong>, <strong>Damaged</strong> or <strong>Unknown</strong>.</li></ul></div><div class="side"><h3>What it won't claim</h3><ul><li>No guaranteed full recovery — it depends on which bytes survived.</li><li>No guessing the contents of a damaged entry.</li><li>No decrypting or password bypass.</li><li>No "malware-free" claim — it checks structure, not contents.</li></ul></div></div>
     <p class="note mt-14">Analysis is free: you see the per-file verdict before deciding
       anything. <a href="/studio/new/">Studio</a> runs it in this browser tab with nothing to install, the
       <a href="/mobile.html">Android Archiver</a> can inspect ZIPs on-device, and you can
-      <a href="/testing.html">review the test record</a>.</p>
-  </div>
+      <a href="/testing.html">review the test record</a>.</p></div>
+</details>
+</div>
 </section>
 
 <section>
   <div class="wrap">
-    <h2>Go deeper</h2>
+    <details class="fold vlong"><summary><h2>Go deeper</h2></summary>
+<div class="vlin">
     <div class="grid g3"><a class="card link-card" href="/tools/zip-checker/"><h3>Check your own archive</h3><p>A browser-based integrity check: which entries are verified, damaged or unknown. The
           file is read locally and never uploaded.</p></a><a class="card link-card" href="/guides/repair-corrupted-zip/"><h3>If it really is corrupted</h3><p>What "corrupted" means in practice, when re-downloading beats recovery, and what can
           be verified rather than merely produced.</p></a><a class="card link-card" href="/formats/zip/"><h3>Why the index is at the end</h3><p>The layout decision behind most ZIP disasters — and why losing the index usually
           costs no file data at all.</p></a><a class="card link-card" href="/reference/glossary/"><h3>The terms, defined</h3><p>EOCD, central directory, local file header, ZIP64 and the rest — what each one is and
-          why it matters when a file is damaged.</p></a></div>
-  </div>
+          why it matters when a file is damaged.</p></a></div></div>
+</details>
+</div>
 </section>
 
 <section class="band">
   <div class="wrap">
-    <h2 id="faq">Common questions</h2>
+    <details class="fold vlong"><summary><h2 id="faq">Common questions</h2></summary>
+<div class="vlin">
     <div class="faq">
       <div class="qa"><h3>How do I know if my ZIP is corrupted or just failed to download?</h3><p>Compare
         the size to the source, or re-download and try the fresh copy. A truncated download is the most
@@ -241,8 +250,9 @@
       <div class="qa"><h3>Does any of this upload my file?</h3><p>No. VERAQIS works locally, opens the
         original read-only, and makes no network calls.</p></div>
     </div>
-    <div class="cta"><a class="btn primary" href="/guides/repair-corrupted-zip/">Recover a corrupted ZIP</a><a class="btn ghost" href="/download.html">View release status</a></div>
-  </div>
+    <div class="cta"><a class="btn primary" href="/guides/repair-corrupted-zip/">Recover a corrupted ZIP</a><a class="btn ghost" href="/download.html">View release status</a></div></div>
+</details>
+</div>
 </section>
 
 

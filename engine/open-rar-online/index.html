@@ -193,13 +193,16 @@
 
 <section>
   <div class="wrap">
-    <h2 class="mt-0">RAR in a browser tab, with nothing installed</h2>
-    <p>The engine page includes UnRAR 7.23 by Alexander Roshal, compiled to WebAssembly (0.2 MB). It can <strong>list</strong> a RAR archive, <strong>test</strong> it — decompress every file and check every checksum without writing anything — and <strong>extract</strong> all files or the ones you pick. The archive is read from your disk and never uploaded.</p>
-  </div>
+    <details class="fold vlong" open><summary><h2 class="mt-0">RAR in a browser tab, with nothing installed</h2></summary>
+<div class="vlin">
+    <p>The engine page includes UnRAR 7.23 by Alexander Roshal, compiled to WebAssembly (0.2 MB). It can <strong>list</strong> a RAR archive, <strong>test</strong> it — decompress every file and check every checksum without writing anything — and <strong>extract</strong> all files or the ones you pick. The archive is read from your disk and never uploaded.</p></div>
+</details>
+</div>
 </section>
 <section class="band">
   <div class="wrap">
-    <h2>What it handles</h2>
+    <details class="fold vlong"><summary><h2>What it handles</h2></summary>
+<div class="vlin">
     <div class="table-scroll"><table>
       <thead><tr><th scope="col">Case</th><th scope="col">Support</th></tr></thead>
       <tbody>
@@ -211,32 +214,39 @@
         <tr><td>Damaged archives</td><td>Reported as checksum failures, file by file.</td></tr>
       </tbody>
     </table></div>
-    <p class="note">Checked against all 29 reference archives of the VERAQIS Android app: every one extracts to its reference SHA-256. With encrypted-header fixtures, the right password opened, wrong passwords were refused every time, and three deliberately broken headers were refused even with the right password.</p>
-  </div>
+    <p class="note">Checked against all 29 reference archives of the VERAQIS Android app: every one extracts to its reference SHA-256. With encrypted-header fixtures, the right password opened, wrong passwords were refused every time, and three deliberately broken headers were refused even with the right password.</p></div>
+</details>
+</div>
 </section>
 <section>
   <div class="wrap">
-    <h2>Open a RAR file online, without uploading it</h2>
-    <div class="card"><ol><li>Open <a href="/studio/engine/#fn-rar">the full engine</a> and add the .rar file — for a multi-volume set, add every part.</li><li>Under <strong>RAR archives</strong>, open <strong>Open a RAR archive</strong>.</li><li>Type the password only if the archive is encrypted.</li><li>Press <strong>List</strong> to see the contents, <strong>Test</strong> to check every checksum, or <strong>Extract</strong> to download the files — all of them or only those you select.</li></ol></div>
-  </div>
+    <details class="fold vlong"><summary><h2>Open a RAR file online, without uploading it</h2></summary>
+<div class="vlin">
+    <div class="card"><ol><li>Open <a href="/studio/engine/#fn-rar">the full engine</a> and add the .rar file — for a multi-volume set, add every part.</li><li>Under <strong>RAR archives</strong>, open <strong>Open a RAR archive</strong>.</li><li>Type the password only if the archive is encrypted.</li><li>Press <strong>List</strong> to see the contents, <strong>Test</strong> to check every checksum, or <strong>Extract</strong> to download the files — all of them or only those you select.</li></ol></div></div>
+</details>
+</div>
 </section>
 <section class="band">
   <div class="wrap">
-    <h2>Damaged RAR: verified recovery</h2>
-    <p>For damaged archives the engine also has its own <strong>Verified RAR recovery</strong> method, labelled <strong>limited</strong> in its registry: it lists the verified RAR5 inventory and extracts <em>stored</em> (uncompressed) files exactly, with localisation of the archive’s recovery record. Recovery of compressed proprietary payload is not claimed. Run it under <strong>Recover contents → RAR archive</strong>.</p>
-  </div>
+    <details class="fold vlong"><summary><h2>Damaged RAR: verified recovery</h2></summary>
+<div class="vlin">
+    <p>For damaged archives the engine also has its own <strong>Verified RAR recovery</strong> method, labelled <strong>limited</strong> in its registry: it lists the verified RAR5 inventory and extracts <em>stored</em> (uncompressed) files exactly, with localisation of the archive’s recovery record. Recovery of compressed proprietary payload is not claimed. Run it under <strong>Recover contents → RAR archive</strong>.</p></div>
+</details>
+</div>
 </section>
 
 <section class="band">
   <div class="wrap">
-    <h2 id="faq">Questions</h2>
+    <details class="fold vlong"><summary><h2 id="faq">Questions</h2></summary>
+<div class="vlin">
     <div class="faq">
       <div class="qa"><h3>How do I open a RAR file without installing anything?</h3><p>Open <a href="/studio/engine/#fn-rar">the engine page</a> in any current browser, add the .rar file and press List or Extract. UnRAR runs inside the page; the file is never uploaded.</p></div>
       <div class="qa"><h3>Can it extract multi-volume RAR archives?</h3><p>Yes. Add every volume of the set. If one is missing, the engine names it.</p></div>
       <div class="qa"><h3>Can it open a password-protected RAR?</h3><p>Only with the password you type. It does not guess, crack or store passwords.</p></div>
       <div class="qa"><h3>How do I check whether a RAR is damaged?</h3><p>Press Test: every file is decompressed and its checksum checked, without writing anything. Damaged files are reported as checksum failures.</p></div>
-    </div>
-  </div>
+    </div></div>
+</details>
+</div>
 </section>
 
 <section class="band">

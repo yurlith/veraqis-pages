@@ -121,7 +121,8 @@
 
 <section>
   <div class="wrap prose">
-    <h2>Full engine in the browser — every function, free <span class="tag t-exact">published</span></h2>
+    <details class="fold vlong" open><summary><h2>Full engine in the browser — every function, free <span class="tag t-exact">published</span></h2></summary>
+<div class="vlin">
     <p class="note">22 November 2026 · <a href="/studio/engine/">veraqis.tech/studio/engine/</a> · source of
       the web version in <a href="https://github.com/yurlith/veraqis-pages/tree/main/web-engine">web-engine/</a></p>
     <ul class="checks">
@@ -139,9 +140,10 @@
         app's reference hashes; 59 of 59 checks through the page in headless Chromium.</li>
       <li>Pricing updated: every function is free in the browser. The Personal and Technician tiers stay
         a planned model and are not on sale.</li>
-    </ul>
-
-    <h2>VERAQIS Archiver Mobile 2.19.1 — PDF reflow repair <span class="tag t-beta">beta APK</span></h2>
+    </ul></div>
+</details>
+<details class="fold vlong"><summary><h2>VERAQIS Archiver Mobile 2.19.1 — PDF reflow repair <span class="tag t-beta">beta APK</span></h2></summary>
+<div class="vlin">
     <p class="note">6 December 2026 · versionCode 36 · package <code>tech.veraqis.archiver.mobile</code></p>
     <ul class="checks">
       <li>PDF Book view now groups glyphs by their baselines. Small punctuation marks stay with their sentence instead of becoming isolated lines.</li>
@@ -149,9 +151,10 @@
       <li>The 259-check instrumented suite passed with zero failures on Android 15 (API 35), with networking disabled. A PDF Book-view regression and reader-screen smoke check also passed.</li>
       <li>The full 11-suite UI and four gesture counts listed for 2.19.0 are its earlier release results; this focused 2.19.1 patch did not rerun those suites.</li>
       <li>Uses the same local beta certificate as Mobile 2.19.0, so Android can update that app. It remains separate from Pro 1.8.0.</li>
-    </ul>
-
-    <h2>VERAQIS Archiver Mobile 2.19.0 — post-quantum private files and reader polish <span class="tag t-beta">beta APK</span></h2>
+    </ul></div>
+</details>
+<details class="fold vlong"><summary><h2>VERAQIS Archiver Mobile 2.19.0 — post-quantum private files and reader polish <span class="tag t-beta">beta APK</span></h2></summary>
+<div class="vlin">
     <p class="note">5 December 2026 · versionCode 35 · package <code>tech.veraqis.archiver.mobile</code></p>
     <ul class="checks">
       <li>Private files use ML-KEM-768 post-quantum key encapsulation to establish per-file key material, AES-256-GCM for authenticated encryption, and Android Keystore protection for the private key. The implementation is offline and does not claim quantum-secure communications.</li>
@@ -161,9 +164,10 @@
       <li>All 14 shipped languages have matching 1,540-key tables, including 613 mobile interface strings per language. Machine-assisted translations received manual QA for terminology and placeholder integrity.</li>
       <li>Release checks: 258 instrumented checks passed, 11 UI suites passed, and four reader gesture checks passed on an Android 15 (API 35) emulator with networking disabled.</li>
       <li>Distributed as a beta-signed side-by-side APK. It cannot update Archiver Pro 1.8.0 because the original Pro release key is unavailable.</li>
-    </ul>
-
-    <h2>VERAQIS Archiver Mobile 2.10.0 — everyday file operations <span class="tag t-exact">published</span></h2>
+    </ul></div>
+</details>
+<details class="fold vlong"><summary><h2>VERAQIS Archiver Mobile 2.10.0 — everyday file operations <span class="tag t-exact">published</span></h2></summary>
+<div class="vlin">
     <p class="note">20 November 2026 · published on this site 21 November 2026 · versionCode 25 ·
       package <code>tech.veraqis.archiver.mobile</code></p>
     <ul class="checks">
@@ -184,18 +188,20 @@
         same window.</li>
       <li>764 instrumented checks and 71 UI check groups passed — see the
         <a href="/testing.html#android-release">test record</a>.</li>
-    </ul>
-
-    <h2>VERAQIS Archiver Mobile 2.9.0 — favourite and recent folders <span class="tag t-beta">built, not published separately</span></h2>
+    </ul></div>
+</details>
+<details class="fold vlong"><summary><h2>VERAQIS Archiver Mobile 2.9.0 — favourite and recent folders <span class="tag t-beta">built, not published separately</span></h2></summary>
+<div class="vlin">
     <p class="note">19 November 2026 · included in 2.10.0</p>
     <ul class="checks">
       <li>Favourite and recent folders from the path bar — up to 64 favourites and 20 recent folders.</li>
       <li>The scroll position of each folder is remembered, including after a restart.</li>
       <li>Access to a saved folder is checked before it opens; a removed or unavailable folder leaves
         the current one open.</li>
-    </ul>
-
-    <h2>VERAQIS Archiver Mobile 2.8.0 — navigation and layout <span class="tag t-beta">built, not published separately</span></h2>
+    </ul></div>
+</details>
+<details class="fold vlong"><summary><h2>VERAQIS Archiver Mobile 2.8.0 — navigation and layout <span class="tag t-beta">built, not published separately</span></h2></summary>
+<div class="vlin">
     <p class="note">18 November 2026 · included in 2.10.0</p>
     <ul class="checks">
       <li>Back and Forward move through history; Up always opens the parent folder; tapping the path
@@ -203,9 +209,10 @@
       <li>Storage details fold into one Storage control, and information cards hide on short screens or
         with a large font to leave room for the file list.</li>
       <li>Restyled buttons and tabs, with system animation settings respected.</li>
-    </ul>
-
-    <h2>VERAQIS Archiver Pro 1.8.0 — SQLite row-identity recovery <span class="tag t-beta">published, superseded by Mobile 2.10.0</span></h2>
+    </ul></div>
+</details>
+<details class="fold vlong"><summary><h2>VERAQIS Archiver Pro 1.8.0 — SQLite row-identity recovery <span class="tag t-beta">published, superseded by Mobile 2.10.0</span></h2></summary>
+<div class="vlin">
     <p class="note">26 August 2026</p>
     <ul class="checks">
       <li>The Android Pro app's on-device SQLite database recovery can now bound — and, where the bound
@@ -215,9 +222,10 @@
       <li>Row-level results now show the engine's own verified/partial/recovered-from-log labeling and
         recovery-quality counts, previously computed by every recovery but not shown on screen.</li>
       <li>versionName 1.7.0 → 1.8.0 (versionCode 12 → 13).</li>
-    </ul>
-
-    <h2>Unreleased — Protect-first <span class="tag t-beta">in source, next build</span></h2>
+    </ul></div>
+</details>
+<details class="fold vlong"><summary><h2>Unreleased — Protect-first <span class="tag t-beta">in source, next build</span></h2></summary>
+<div class="vlin">
     <p class="note">2 July 2026 · not yet in the hosted v0.2.1 artifacts</p>
     <ul class="checks">
       <li>Folder-level Shield: <code>veraqis protect shield &lt;dir&gt; --recursive</code> protects a whole
@@ -234,9 +242,10 @@
       <li>VERAQIS Archiver (Android) can now <em>verify</em> a file against its <code>.phxs</code> sidecar
         on-device — a golden-tested port of the engine's damage scan (verify-only; reconstruction
         stays on desktop/CLI, and the app says so honestly).</li>
-    </ul>
-
-    <h2>Public-beta access update <span class="tag t-beta">current source</span></h2>
+    </ul></div>
+</details>
+<details class="fold vlong"><summary><h2>Public-beta access update <span class="tag t-beta">current source</span></h2></summary>
+<div class="vlin">
     <p class="note">18 July 2026</p>
     <ul class="checks">
       <li>Every current VERAQIS Recovery capability is temporarily free during public beta so early
@@ -245,9 +254,10 @@
         salvage, reconcile, streaming, Shield or experimental exact-copy recovery.</li>
       <li>The offline license implementation remains in development for a later commercial release;
         activating paid enforcement requires a separate release decision.</li>
-    </ul>
-
-    <h2>Commercial-boundary implementation <span class="tag">superseded beta plan</span></h2>
+    </ul></div>
+</details>
+<details class="fold vlong"><summary><h2>Commercial-boundary implementation <span class="tag">superseded beta plan</span></h2></summary>
+<div class="vlin">
     <p class="note"><strong>Later correction:</strong> the entries below were written while a Windows
       desktop product and the ColdPass experiment were still planned. Both were cancelled. VERAQIS
       ships VERAQIS Studio, which runs in the browser, and the Android Archiver.</p>
@@ -260,9 +270,10 @@
         that plan until a separately approved commercial release.</li>
       <li>Recovery from an existing Shield sidecar remains Free so protected customer data is never
         held hostage. VERAQIS Archiver is a separate free product.</li>
-    </ul>
-
-    <h2>v0.2.1 — public beta</h2>
+    </ul></div>
+</details>
+<details class="fold vlong"><summary><h2>v0.2.1 — public beta</h2></summary>
+<div class="vlin">
     <p class="note">26 June 2026; Linux CLI artifact added 29 June 2026</p>
     <ul class="checks">
       <li>First public-beta launch surface: the VERAQIS site now documents the mobile, desktop and
@@ -270,9 +281,10 @@
       <li>Workspace and apps aligned at version 0.2.1; the non-Android release path passed Rust tests, formatting, clippy, Desktop UI audit, Desktop bundle creation, Linux CLI smoke testing and release hash checks.</li>
       <li>Licensing clarified: only exact-copy reconstruction is gated to a future paid tier; everything
         else, including Tier-3 semantic recovery, is free during beta.</li>
-    </ul>
-
-    <h2>0.2.0 — proof-carrying engines &amp; mobile</h2>
+    </ul></div>
+</details>
+<details class="fold vlong"><summary><h2>0.2.0 — proof-carrying engines &amp; mobile</h2></summary>
+<div class="vlin">
     <ul class="checks">
       <li>Proof-carrying infrastructure: the verified-recovery benchmark, self-contained certificates,
         a standalone re-verifier that shares no solver code, and a formally-checked emission invariant.</li>
@@ -282,9 +294,10 @@
       <li>VERAQIS Archiver (mobile): safety-scan-before-open, safe listing and SAF-scoped extraction, built
         on an Android-free safety facade and routed through a single audited seam.</li>
       <li>Localization: 7 interface languages including right-to-left Arabic.</li>
-    </ul>
-
-    <h2>Earlier milestones</h2>
+    </ul></div>
+</details>
+<details class="fold vlong"><summary><h2>Earlier milestones</h2></summary>
+<div class="vlin">
     <ul class="checks">
       <li>Tier-3 semantic recovery for SQLite, OPC/OOXML and PDF — verified rows, parts and objects,
         gated at zero false results.</li>
@@ -299,8 +312,9 @@
     <div class="callout info">
       Detailed, per-track results and gate outcomes live in <code>BENCHMARKS.md</code> in the source
       repository.
-    </div>
-  </div>
+    </div></div>
+</details>
+</div>
 </section>
 </main>
 

@@ -3285,6 +3285,7 @@ const SHELL_RU = {
   levels: 'Уровни ', levelsTitle: 'К уровням (Esc)',
   choose: 'Выбери уровень',
   levelAria: (n, name, open, stars) => `Уровень ${n}: ${name}${open ? '' : ' (закрыт)'}${stars != null ? `, звёзд: ${stars}` : ''}`,
+  chapters: 'Главы',
   levelTag: (n) => `УРОВЕНЬ ${String(n).padStart(2, '0')}`,
   locked: '🔒 сначала пройди предыдущий',
   best: (s) => `рекорд ${s}`,

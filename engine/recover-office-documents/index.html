@@ -201,40 +201,50 @@
 
 <section>
   <div class="wrap">
-    <h2 class="mt-0">A DOCX is a ZIP — and that is good news</h2>
+    <details class="fold vlong" open><summary><h2 class="mt-0">A DOCX is a ZIP — and that is good news</h2></summary>
+<div class="vlin">
     <p>Word, Excel and PowerPoint files (.docx, .xlsx, .pptx) are ZIP packages in the Open Packaging Conventions format: XML parts for the text, sheets and slides, media files, a <code>[Content_Types].xml</code> list and a web of relationship files tying them together. Each part is stored as a ZIP entry with its own CRC-32.</p>
-    <p>So when Office says a document is corrupt, the question is which parts still pass their checksum. The engine’s <strong>Office / OOXML semantic recovery</strong> answers it: it recovers every part whose CRC-32 matches, checks the content-type list and the relationship graph, and reports exactly which parts are missing or damaged.</p>
-  </div>
+    <p>So when Office says a document is corrupt, the question is which parts still pass their checksum. The engine’s <strong>Office / OOXML semantic recovery</strong> answers it: it recovers every part whose CRC-32 matches, checks the content-type list and the relationship graph, and reports exactly which parts are missing or damaged.</p></div>
+</details>
+</div>
 </section>
 <section class="band">
   <div class="wrap">
-    <h2>What it recovers — and what it will not invent</h2>
-    <div class="compare"><div class="side veraqis"><h3>What the engine proves</h3><ul><li>Every part whose bytes still match their CRC-32 — document XML, worksheets, slides, images and other media.</li><li>The content-type list and the relationship graph, checked for parts that are referenced but missing.</li><li>A report that names which parts are verified, damaged or absent.</li><li>The ZIP container itself, rebuilt by <a href="/engine/structural-repair/">structural repair</a> if its index is broken.</li></ul></div><div class="side"><h3>What it will not claim</h3><ul><li>It does not invent missing application content just to make the document open.</li><li>It does not rewrite damaged XML into something plausible.</li><li>It does not open password-protected (encrypted) Office files.</li><li>It does not guarantee that Word, Excel or PowerPoint will open the result.</li></ul></div></div>
-  </div>
+    <details class="fold vlong"><summary><h2>What it recovers — and what it will not invent</h2></summary>
+<div class="vlin">
+    <div class="compare"><div class="side veraqis"><h3>What the engine proves</h3><ul><li>Every part whose bytes still match their CRC-32 — document XML, worksheets, slides, images and other media.</li><li>The content-type list and the relationship graph, checked for parts that are referenced but missing.</li><li>A report that names which parts are verified, damaged or absent.</li><li>The ZIP container itself, rebuilt by <a href="/engine/structural-repair/">structural repair</a> if its index is broken.</li></ul></div><div class="side"><h3>What it will not claim</h3><ul><li>It does not invent missing application content just to make the document open.</li><li>It does not rewrite damaged XML into something plausible.</li><li>It does not open password-protected (encrypted) Office files.</li><li>It does not guarantee that Word, Excel or PowerPoint will open the result.</li></ul></div></div></div>
+</details>
+</div>
 </section>
 <section>
   <div class="wrap">
-    <h2>Recover a corrupted Word, Excel or PowerPoint file</h2>
-    <div class="card"><ol><li>Open <a href="/studio/engine/#fn-recover_semantic">the full engine</a> and add the .docx, .xlsx or .pptx file.</li><li>Run <strong>Analyze a file</strong> to see whether the container or individual parts are damaged.</li><li>If the ZIP index is broken, run <strong>Structural repair</strong> first.</li><li>Open <strong>Recover contents</strong>, choose <em>Office document (DOCX, XLSX, PPTX)</em> and press Run.</li><li>Download the verified parts and the report. In a Word file the text lives in <code>word/document.xml</code>; in Excel the sheets are under <code>xl/worksheets/</code>, in PowerPoint the slides under <code>ppt/slides/</code>, and images sit in each package’s <code>media</code> folder.</li></ol></div>
-  </div>
+    <details class="fold vlong"><summary><h2>Recover a corrupted Word, Excel or PowerPoint file</h2></summary>
+<div class="vlin">
+    <div class="card"><ol><li>Open <a href="/studio/engine/#fn-recover_semantic">the full engine</a> and add the .docx, .xlsx or .pptx file.</li><li>Run <strong>Analyze a file</strong> to see whether the container or individual parts are damaged.</li><li>If the ZIP index is broken, run <strong>Structural repair</strong> first.</li><li>Open <strong>Recover contents</strong>, choose <em>Office document (DOCX, XLSX, PPTX)</em> and press Run.</li><li>Download the verified parts and the report. In a Word file the text lives in <code>word/document.xml</code>; in Excel the sheets are under <code>xl/worksheets/</code>, in PowerPoint the slides under <code>ppt/slides/</code>, and images sit in each package’s <code>media</code> folder.</li></ol></div></div>
+</details>
+</div>
 </section>
 <section class="band">
   <div class="wrap">
-    <h2>Also works on other ZIP packages</h2>
-    <p>The same method applies to other ZIP-based packages, because the evidence is the same: a per-entry CRC-32. To look inside a document without extracting anything, use <a href="/studio/engine/#fn-inspect">Look inside</a>; to pull out individual entries safely, use <a href="/engine/safe-extraction/">safe extraction</a>.</p>
-  </div>
+    <details class="fold vlong"><summary><h2>Also works on other ZIP packages</h2></summary>
+<div class="vlin">
+    <p>The same method applies to other ZIP-based packages, because the evidence is the same: a per-entry CRC-32. To look inside a document without extracting anything, use <a href="/studio/engine/#fn-inspect">Look inside</a>; to pull out individual entries safely, use <a href="/engine/safe-extraction/">safe extraction</a>.</p></div>
+</details>
+</div>
 </section>
 
 <section class="band">
   <div class="wrap">
-    <h2 id="faq">Questions</h2>
+    <details class="fold vlong"><summary><h2 id="faq">Questions</h2></summary>
+<div class="vlin">
     <div class="faq">
       <div class="qa"><h3>Can I recover a corrupted Word document without uploading it?</h3><p>Yes. The engine runs in your browser and reads the .docx from your disk. It recovers every part whose CRC-32 still matches and gives you the parts as downloads.</p></div>
       <div class="qa"><h3>Will Word open the recovered file?</h3><p>Not necessarily, and the engine does not promise it. It returns what can be proven intact; it does not fill in missing parts to force the document to open. The text itself is in <code>word/document.xml</code>.</p></div>
       <div class="qa"><h3>What about Excel “we found a problem with some content”?</h3><p>Run Analyze first: it shows whether the container or specific parts are damaged. Recovery then returns the worksheets whose bytes verify.</p></div>
       <div class="qa"><h3>Can it open a password-protected Office file?</h3><p>No. Encrypted documents are detected and reported, not decrypted.</p></div>
-    </div>
-  </div>
+    </div></div>
+</details>
+</div>
 </section>
 
 <section class="band">

@@ -193,14 +193,17 @@
 
 <section>
   <div class="wrap">
-    <h2 class="mt-0">Why a broken PDF is usually a broken index</h2>
+    <details class="fold vlong" open><summary><h2 class="mt-0">Why a broken PDF is usually a broken index</h2></summary>
+<div class="vlin">
     <p>A PDF is a set of numbered objects plus a cross-reference table saying where each one starts. When a reader says the file is damaged, the table is usually what is damaged — and the table is the one part that can be rebuilt from the file itself, because every object announces its own number (<code>12 0 obj</code>) right next to its content.</p>
-    <p>The engine’s <strong>PDF semantic recovery</strong> scans the objects, rebuilds the object graph and the cross-reference table, and recovers the objects reachable from the document root. “Will not open” and “content destroyed” are almost unrelated conditions, and the first is far more common.</p>
-  </div>
+    <p>The engine’s <strong>PDF semantic recovery</strong> scans the objects, rebuilds the object graph and the cross-reference table, and recovers the objects reachable from the document root. “Will not open” and “content destroyed” are almost unrelated conditions, and the first is far more common.</p></div>
+</details>
+</div>
 </section>
 <section class="band">
   <div class="wrap">
-    <h2>Typical PDF faults the engine names</h2>
+    <details class="fold vlong"><summary><h2>Typical PDF faults the engine names</h2></summary>
+<div class="vlin">
     <div class="table-scroll"><table>
       <thead><tr><th scope="col">Rule</th><th scope="col">Fault</th><th scope="col">Severity</th><th scope="col">What it means</th></tr></thead>
       <tbody>
@@ -211,32 +214,39 @@
         <tr><td><code>PDF_HDR_001</code></td><td>%PDF- header missing</td><td>Catastrophic</td><td>The file no longer identifies as PDF.</td></tr>
       </tbody>
     </table></div>
-    <p class="note">PDF has 14 rules in total. All of them are in the <a href="/formats/pdf/">PDF format reference</a>.</p>
-  </div>
+    <p class="note">PDF has 14 rules in total. All of them are in the <a href="/formats/pdf/">PDF format reference</a>.</p></div>
+</details>
+</div>
 </section>
 <section>
   <div class="wrap">
-    <h2>Repair a damaged PDF in your browser</h2>
-    <div class="card"><ol><li>Open <a href="/studio/engine/#fn-recover_semantic">the full engine</a> and add the PDF.</li><li>Run <strong>Analyze a file</strong> to see which rules fire.</li><li>Open <strong>Recover contents</strong>, choose <em>PDF</em> and press Run.</li><li>Download the result and the report: recovered objects are the ones reachable from the recovered document root.</li></ol></div>
-  </div>
+    <details class="fold vlong"><summary><h2>Repair a damaged PDF in your browser</h2></summary>
+<div class="vlin">
+    <div class="card"><ol><li>Open <a href="/studio/engine/#fn-recover_semantic">the full engine</a> and add the PDF.</li><li>Run <strong>Analyze a file</strong> to see which rules fire.</li><li>Open <strong>Recover contents</strong>, choose <em>PDF</em> and press Run.</li><li>Download the result and the report: recovered objects are the ones reachable from the recovered document root.</li></ol></div></div>
+</details>
+</div>
 </section>
 <section class="band">
   <div class="wrap">
-    <h2>Honest limits</h2>
-    <div class="compare"><div class="side veraqis"><h3>What the engine proves</h3><ul><li>Rebuilds the cross-reference table from the objects themselves.</li><li>Recovers objects reachable from a recovered document root.</li><li>Works when an older xref section survives an incremental update.</li></ul></div><div class="side"><h3>What no tool can prove for PDF</h3><ul><li>A PDF stores no checksum over its content, so a flipped bit inside a page stream can go unnoticed — the page is quietly wrong.</li><li>Objects that are not reachable from the root are not labelled verified.</li><li>Encrypted PDFs are detected and refused.</li></ul></div></div>
-  </div>
+    <details class="fold vlong"><summary><h2>Honest limits</h2></summary>
+<div class="vlin">
+    <div class="compare"><div class="side veraqis"><h3>What the engine proves</h3><ul><li>Rebuilds the cross-reference table from the objects themselves.</li><li>Recovers objects reachable from a recovered document root.</li><li>Works when an older xref section survives an incremental update.</li></ul></div><div class="side"><h3>What no tool can prove for PDF</h3><ul><li>A PDF stores no checksum over its content, so a flipped bit inside a page stream can go unnoticed — the page is quietly wrong.</li><li>Objects that are not reachable from the root are not labelled verified.</li><li>Encrypted PDFs are detected and refused.</li></ul></div></div></div>
+</details>
+</div>
 </section>
 
 <section class="band">
   <div class="wrap">
-    <h2 id="faq">Questions</h2>
+    <details class="fold vlong"><summary><h2 id="faq">Questions</h2></summary>
+<div class="vlin">
     <div class="faq">
       <div class="qa"><h3>Can I repair a PDF online without uploading it?</h3><p>Yes. The engine runs in your browser, reads the PDF from your disk and returns the result as a download.</p></div>
       <div class="qa"><h3>Why does my PDF say “damaged and could not be repaired”?</h3><p>Usually because the cross-reference table or the startxref pointer is broken. Every object still names itself in the file, so the table can be rebuilt by scanning.</p></div>
       <div class="qa"><h3>Can it repair a password-protected PDF?</h3><p>No. Encrypted PDFs are detected and the engine abstains.</p></div>
       <div class="qa"><h3>Will every page come back?</h3><p>Pages whose objects survive and are reachable from the root come back. A PDF has no content checksum, so the engine cannot prove a page’s content is unchanged.</p></div>
-    </div>
-  </div>
+    </div></div>
+</details>
+</div>
 </section>
 
 <section class="band">
