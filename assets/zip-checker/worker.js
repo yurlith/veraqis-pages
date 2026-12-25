@@ -9,6 +9,7 @@
 
 import { analyzeArchive, readerFromBlob } from './zip-core.js';
 import { probePrepended } from './prepend-probe.js';
+import { secondLook } from './second-look.js';
 
 let controller = null;
 
@@ -50,7 +51,7 @@ self.onmessage = async (ev) => {
       onProgress,
       controller.signal
     );
-    self.postMessage({ type: 'result', result });
+    self.postMessage({ type: 'result', result: msg.verifyCrc === false ? result : await secondLook(file, result) });
   } catch (e) {
     if (e && e.name === 'AbortError') self.postMessage({ type: 'cancelled' });
     else self.postMessage({ type: 'error', message: String((e && e.message) || e).slice(0, 300) });

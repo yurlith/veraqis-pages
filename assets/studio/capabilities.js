@@ -91,22 +91,12 @@ const CAPABILITY_REGISTRY = {
     label: 'Experimental recovery',
     scope: 'Speculative reconstruction. Not implemented.',
   },
-  // Phase G / G4 (docs/web-studio/WASM_FEASIBILITY.md, owner-approved
-  // 2026-08-04): `wasmZipEngine` (wasm-engine.js) is a full `ArchiveEngine` —
-  // same contract as `engine.js`'s `zipEngine` — backed by the wasm32 build
-  // of phx_zip_core. Its verdict/status mapping (wasm-verdict.js) passes the
-  // 23-fixture parity contract against zip-core.js in Node AND in real
-  // Chrome, Edge and Firefox (tools/wasm-zip-core/browser-parity.mjs), under
-  // the real CSP. `enabled: true` and first in `engine.js`'s `REGISTRY`: this
-  // is now the live analysis engine for a real Studio user, whenever its own
-  // `detect()` claims the file — it refuses (falls through to `zipEngine`)
-  // above the device's recommended size bound (no chunked/streamed parse) or
-  // if the capability were ever disabled. `wasmEngine` in `featureMatrix`
-  // below now reflects this instead of a hardcoded CSP-blocked refusal.
+  // Off: this core reads the structure of a ZIP but compares no contents with their checksums, and it has no
+  // entry ids, so the verified download cannot work on its results. The JavaScript core does both.
   [CAPABILITY.WASM_ZIP_CORE]: {
-    enabled: true,
+    enabled: false,
     label: 'Rust/WASM analysis core',
-    scope: 'Single-source-of-truth ZIP structure walk, shared with the desktop recovery engine. Verified against the JavaScript reference core across 23 fixtures, in Node and in Chrome/Edge/Firefox.',
+    scope: 'Reads the structure of a ZIP. Compares no contents with checksums, so the Studio does not use it.',
   },
 };
 
@@ -264,17 +254,11 @@ export function featureMatrix(c) {
     opfsStaging: c.opfs
       ? { level: LEVEL.SUPPORTED, why: '' }
       : { level: LEVEL.UNSUPPORTED, why: 'The private origin filesystem is unavailable.' },
-    // Phase G / G4: the studio page class's CSP now permits WebAssembly, and
-    // wasmZipEngine is the live analysis engine whenever CAPABILITY.WASM_ZIP_CORE
-    // is enabled (it is, by default — see capabilities registry above) and the
-    // browser has WebAssembly at all. EXPERIMENTAL, not SUPPORTED: it is newly
-    // shipped, not yet used for extraction, and Safari is not yet verified —
-    // this matches the LEVEL vocabulary's own distinction, not an overclaim.
     wasmEngine: capabilityEnabled(CAPABILITY.WASM_ZIP_CORE)
       ? (c.wasm
-        ? { level: LEVEL.EXPERIMENTAL, why: 'The Rust/WASM analysis core is live for this session. Verified against the JavaScript reference core across 23 fixtures in Node, Chrome, Edge and Firefox; Safari not yet verified; not yet used for extraction.' }
+        ? { level: LEVEL.EXPERIMENTAL, why: 'The Rust/WASM core reads the structure of a ZIP; it compares no contents with checksums.' }
         : { level: LEVEL.UNSUPPORTED, why: 'This browser has no WebAssembly support.' })
-      : { level: LEVEL.UNSUPPORTED, why: "The site's security policy does not permit WebAssembly on this page." },
+      : { level: LEVEL.UNSUPPORTED, why: 'Not used here: the Studio reads ZIP files with its JavaScript core, which also compares every file with its checksum. The full engine page uses WebAssembly.' },
   };
 }
 
