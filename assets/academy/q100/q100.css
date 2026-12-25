@@ -66,3 +66,9 @@
 .q100 .qs3{min-width:520px}
 .q100 .qs4{width:100%;height:125px;background:#091725;color:#cce9fa;padding:10px}
 .q100 .qs5{color:#ffbe7a}
+/* the parts of the bench as steps (tools/q100_steps.py) */
+.q100 nav.q100-nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.q100 nav.q100-nav a{min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;white-space:nowrap}
+.q100 nav.q100-nav a[aria-current]{background:#73ecc9;color:#071521;font-weight:700}
+@media(max-width:700px){.q100 nav.q100-nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -14px 12px;padding:0 14px}}
+.q100 .st-bar{align-items:center;padding:10px 14px;flex-wrap:nowrap}
