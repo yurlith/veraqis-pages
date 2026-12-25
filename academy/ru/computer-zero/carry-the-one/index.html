@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Один в уме: машина, которая складывает | VERAQIS Academy</title>
+<meta name="description" content="Счёты, где на каждой спице есть место для одной косточки. Косточек две? Сними обе и поставь одну на соседнюю спицу. Вот и весь секрет сложения." />
+<link rel="canonical" href="https://veraqis.tech/academy/ru/computer-zero/carry-the-one/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/computer-zero/carry-the-one/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/computer-zero/carry-the-one/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/computer-zero/carry-the-one/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Один в уме: машина, которая складывает" />
+<meta property="og:description" content="Счёты, где на каждой спице есть место для одной косточки. Косточек две? Сними обе и поставь одну на соседнюю спицу. Вот и весь секрет сложения." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/ru/computer-zero/carry-the-one/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Академия", "item": "https://veraqis.tech/academy/ru/"}, {"@type": "ListItem", "position": 3, "name": "Компьютер с нуля", "item": "https://veraqis.tech/academy/ru/computer-zero/"}, {"@type": "ListItem", "position": 4, "name": "Один в уме: машина, которая складывает", "item": "https://veraqis.tech/academy/ru/computer-zero/carry-the-one/"}]}, {"@type": "LearningResource", "name": "Один в уме: машина, которая складывает", "description": "Счёты, где на каждой спице есть место для одной косточки. Косточек две? Сними обе и поставь одну на соседнюю спицу. Вот и весь секрет сложения.", "inLanguage": "ru", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Компьютер с нуля", "url": "https://veraqis.tech/academy/ru/computer-zero/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Перейти к содержимому</a>
+<header class="vh"><nav aria-label="Главное меню">
+<a class="vlogo" href="/ru/" aria-label="VERAQIS, главная"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/ru/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Курсы</span></a><a href="/academy/ru/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D-лаб</span></a><a href="/play/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Игры</span></a><a href="/news/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>Новости</span></a><a href="/tools/" hreflang="en"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Сервисы <small class="ven">EN</small></span></a></div>
+<div class="vactions"><a href="/academy/computer-zero/carry-the-one/" hreflang="en" lang="en" aria-label="EN: English version" title="English version">EN</a>
+<a href="/ru/#catalog" aria-label="Поиск в каталоге"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Меню" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Меню</span></button><a class="vfallback" href="/ru/#catalog">Все</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">Все разделы</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Закрыть">×</button></div><div class="vmenu"><a href="/ru/"><span>Главная</span></a><a href="/ru/#catalog"><span>Найти тему</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Учиться</p><div class="vmenu"><a href="/academy/ru/"><span>Все курсы</span></a><a href="/academy/ru/computer-zero/lamp-and-bit/"><span>Первый урок</span></a><a href="/academy/ru/qc-lab/lab3d/"><span>3D-лаборатория</span></a><a href="/academy/ru/qc-lab/q100/"><span>Симулятор Q100</span></a><a href="/academy/ru/code/"><span>Код: Python и JavaScript</span></a><a href="/academy/ru/profile/"><span>Мой прогресс</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Практика и игры</p><div class="vmenu"><a href="/play/neon-rift/ru/"><span>Neon Rift</span></a><a href="/play/ru/#arcade"><span>Мини-игры</span></a><a href="/chain/ru/"><span>Тестовый блокчейн</span></a><a href="/chain/ru/quantum/"><span>Квантовые атаки на блокчейн</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Сервисы</p><div class="vmenu"><a href="/studio/engine/" hreflang="en"><span>Восстановить файлы</span> <small class="ven">EN</small></a><a href="/contracts/"><span>Условия приёмки</span></a><a href="/contracts/builder/ru/"><span>Бесплатные смарт-контракты</span></a><a href="/mobile.html" hreflang="en"><span>Приложение для Android</span> <small class="ven">EN</small></a><a href="/download.html" hreflang="en"><span>Скачать</span> <small class="ven">EN</small></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Знания и помощь</p><div class="vmenu"><a href="/news/ru/"><span>Новости</span></a><a href="/guides/" hreflang="en"><span>Инструкции</span> <small class="ven">EN</small></a><a href="/research/" hreflang="en"><span>Исследования</span> <small class="ven">EN</small></a><a href="/docs.html" hreflang="en"><span>Документация</span> <small class="ven">EN</small></a><a href="/sqlite/" hreflang="en"><span>SQLite</span> <small class="ven">EN</small></a><a href="/archives/" hreflang="en"><span>Архивы</span> <small class="ven">EN</small></a><a href="/contact.html" hreflang="en"><span>Контакты</span> <small class="ven">EN</small></a><a href="/privacy.html" hreflang="en"><span>Конфиден­циальность</span> <small class="ven">EN</small></a></div></div>
+</div></div></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/ru/computer-zero/">Компьютер с нуля</a> · урок 5 / 8</p>
+<h1>Один в уме: машина, которая складывает</h1>
+<p class="lead">Счёты, где на каждой спице есть место для одной косточки. Косточек две? Сними обе и поставь одну на соседнюю спицу. Вот и весь секрет сложения.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/computer/carry-the-one.jpg" alt="Счёты с пятью вертикальными спицами, под ними цифры 16, 8, 4, 2 и 1. На спицах 8, 4 и 1 лежит по одной красной косточке." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">По одной косточке на спицах 8, 4 и 1. Счёты показывают 13.</figcaption></figure>
+<div class="ac-story"><p class="who">Зачем это нужно</p><p>На кассе бегут цены: 5, потом 2, потом ещё 12. Складывать — одна из самых частых работ компьютера, а под рукой у него только вентили. Помогает школьный приём: «один пишем, один в уме».</p><p><a href="#ac-widget">Хочешь сначала руками? Опусти косточку ↓</a></p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>Счёты, где на каждой спице помещается одна косточка. Пришла вторая — сними обе и поставь одну косточку на соседнюю спицу слева.</p></div>
+<div class="ac-tiny"><p>1 + 1. На спице «1» две косточки, одна лишняя. Снимаем обе и ставим одну на спицу «2». Читаем: <b>10</b>, то есть одна двойка и ни одной единицы.</p><p class="ac-formula">1 + 1 = 10</p></div>
+<h2>Столбик за столбиком</h2><p>Иди справа налево и считай косточки в каждом столбике:</p>
+<ul><li>ни одной: пишем 0;</li><li>одна: пишем 1;</li><li>две: пишем 0, и одна косточка уходит влево;</li><li>три: пишем 1, и одна косточка уходит влево.</li></ul>
+<p>Косточка, которая уходит влево, называется <strong>перенос</strong>. Вот 3 + 1:</p>
+<pre>  1 1      перенос
+  0 1 1    3
++ 0 0 1    1
+  1 0 0    4</pre>
+<h2>Два вентиля, которые складывают</h2><p>Посмотри на один столбик, куда приходят две косточки, A и B. Влево косточка уходит, только если пришли обе. Это И — сейф с двумя замками.</p>
+<p>А на месте косточка остаётся, если пришла ровно одна. Такой вентиль называется <strong>исключающее ИЛИ</strong> (по-английски XOR): или одна, или другая, но не обе сразу. Вместе эти два вентиля складывают два бита. Такая деталь называется <strong>полусумматор</strong>.</p>
+<h2>Четыре в ряд</h2><p>В среднем столбике появляется третий гость — перенос от соседа справа. Деталь, которая складывает три бита, называется <strong>сумматор</strong>. Поставь четыре таких в ряд — и машина складывает в пределах 15.</p>
+<p>А если последней косточке некуда идти? Она теряется: на четырёх спицах 15 + 1 даёт 0. Это называется <strong>переполнение</strong>. Так же старый счётчик пробега в машине перескакивает с 999999 на 000000.</p>
+<h2>Где это встречается сегодня</h2><p>Ты подбираешь монету в игре, и счёт подскакивает на 10. Только что сработал такой сумматор.</p>
+<div class="ac-remember"><p>Две косточки на одной спице: сними обе, одну поставь левее. 1 + 1 = 10.</p></div>
+<p class="ac-can">Сложить на бумаге любые два двоичных числа и сказать, какие вентили делают это в чипе. Дальше машине понадобится место, где хранить ответ.</p></div>
+<h2>Попробуй сам</h2>
+<div id="ac-widget"><noscript>Для этой части нужен JavaScript.</noscript></div>
+<h2>Задания</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Урок пройден. Теперь у тебя есть: <strong>сумматор</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/ru/computer-zero/locks-and-doors/">← Замки и двери: как машина решает</a><a class="btn primary" href="/academy/ru/computer-zero/the-latch/">Задвижка, которая помнит: память →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "computer-zero", "slug": "carry-the-one", "badge": "Мастер счётов", "bonus": 50, "widget": {"name": "k0-abacus", "opts": {}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "На спице уже лежит косточка, и приходит вторая. Что делать?", "level": 1, "options": ["Оставить обе: места хватит", "Снять обе и поставить одну на соседнюю спицу слева", "Снять обе, и всё", "Передвинуть обе на соседнюю спицу"], "digest": "4db5deff3c7938d500eb131ea4e3e8ee09e5a6b60881d343c94faa5e1ae967c7"}, {"id": "t2", "type": "input", "points": 5, "q": "В одном столбике встретились три косточки. Сколько останется там после обмена?", "hint": "Две из трёх уходят парой.", "level": 1, "kind": "num", "digest": "db173f70f00030155c9a3fecdb7e6fb188fef6bd5e1643227de8398c5617e771"}, {"id": "t3", "type": "input", "points": 10, "q": "Сложи <code>0101 + 0010</code>. Нужны четыре цифры.", "hint": "Ни в одном столбике нет двух косточек. Просто сложи их вместе.", "example": "<p>Сложим <code>0010 + 1000</code>.</p><ol><li>Справа: 0 + 0 = 0, 1 + 0 = 1.</li><li>Дальше 0 + 0 = 0 и 0 + 1 = 1.</li><li>Вместе: <b>1010</b>. Проверка: 2 + 8 = 10.</li></ol>", "level": 2, "kind": "bin", "digest": "c664a217fc68d9c03b0a112dcbe0c58962cca3855f25ce330fff9f9408603cce"}, {"id": "t4", "type": "input", "points": 15, "q": "Сложи <code>0110 + 0011</code>. На этот раз косточки будут переходить.", "hint": "Во втором столбике справа две косточки: пишем 0, одна уходит влево.", "example": "<p>Сложим <code>0011 + 0010</code>.</p><ol><li>Справа: 1 + 0 = <b>1</b>.</li><li>1 + 1 — две косточки: пишем <b>0</b>, одна уходит влево.</li><li>0 + 0 и перенос: <b>1</b>. Последний столбик: <b>0</b>.</li><li>Вместе: <b>0101</b>. Проверка: 3 + 2 = 5.</li></ol>", "level": 2, "kind": "bin", "digest": "445257680e5be06997169735778e84a70f10c55c21a3d9104ff27d7ae61f43a3"}, {"id": "t5", "type": "input", "points": 15, "q": "Сложи <code>1011 + 0110</code>. Ответу нужна пятая цифра. Запиши все пять.", "hint": "Проверь себя обычными числами: 11 + 6.", "explain": "На четырёх спицах левая единица потерялась бы, и машина показала бы 0001. Это переполнение.", "example": "<p>Сложим <code>1001 + 1010</code>.</p><ol><li>Справа: 1 + 0 = <b>1</b>, 0 + 1 = <b>1</b>, 0 + 0 = <b>0</b>.</li><li>1 + 1 — две косточки: пишем <b>0</b>, одна уходит на пятую спицу: <b>1</b>.</li><li>Вместе: <b>10011</b>. Проверка: 9 + 10 = 19 = 16 + 2 + 1.</li></ol>", "level": 2, "kind": "bin", "digest": "ac4d68baa4bf15f092ac51a678766663af4df0838cb4248017b1b63cf96cd0b8"}, {"id": "t6", "type": "code", "points": 20, "q": "Полусумматор в виде программы: один столбик, не больше двух косточек. Функция должна вернуть два числа: цифру, которая остаётся, и перенос. Перенос уже готов. А цифра пока всегда 0.", "hint": "Знак <code>%</code> даёт остаток от деления. <code>beads % 2</code> — то, что останется, когда уйдут пары.", "example": "<p>Яйца раскладывают в коробки по шесть.</p><ol><li>Яиц 20. Полных коробок: 20 разделить на 6 — это 3.</li><li>Остаток: <code>eggs % 6</code>, то есть 20 − 18 = 2.</li><li>Ответ: <b>3</b> коробки и ещё <b>2</b> яйца.</li></ol>", "level": 3, "starter": {"py": "def half_adder(a, b):\n    beads = a + b            # 0, 1 или 2 косточки\n    carry = beads // 2       # сколько пар уходит\n    digit = 0                # исправь эту строку: что останется, когда пары уйдут?\n    return [digit, carry]\n", "js": "function half_adder(a, b) {\n  const beads = a + b;                  // 0, 1 или 2 косточки\n  const carry = Math.floor(beads / 2);  // сколько пар уходит\n  const digit = 0;                      // исправь эту строку: что останется, когда пары уйдут?\n  return [digit, carry];\n}\n"}, "check": {"fn": "half_adder", "cases": [[[0, 0], [0, 0]], [[0, 1], [1, 0]], [[1, 0], [1, 0]], [[1, 1], [0, 1]]]}}, {"id": "t7", "type": "code", "points": 20, "q": "Сумматор. Программа та же, но приходит третий гость — перенос от соседа справа. Функция его получает, но не считает.", "hint": "Третьего гостя зовут <code>carry_in</code>.", "explain": "Соедини четыре таких — и получишь сумматор из урока.", "example": "<p>В лифт заходят люди с трёх этажей.</p><ol><li>Первый этаж — <code>a</code>, второй — <code>b</code>, третий — <code>c</code>.</li><li>Все вместе: <code>people = a + b + c</code>.</li><li>Проверка: 1, 2 и 2 — это <b>5</b>.</li></ol>", "level": 3, "starter": {"py": "def full_adder(a, b, carry_in):\n    beads = a + b            # исправь эту строку: посчитай и третьего гостя\n    return [beads % 2, beads // 2]\n", "js": "function full_adder(a, b, carry_in) {\n  const beads = a + b;       // исправь эту строку: посчитай и третьего гостя\n  return [beads % 2, Math.floor(beads / 2)];\n}\n"}, "check": {"fn": "full_adder", "cases": [[[0, 0, 0], [0, 0]], [[0, 0, 1], [1, 0]], [[0, 1, 0], [1, 0]], [[0, 1, 1], [0, 1]], [[1, 0, 0], [1, 0]], [[1, 0, 1], [0, 1]], [[1, 1, 0], [0, 1]], [[1, 1, 1], [1, 1]]]}}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/ru/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Инструменты безопасности, где всё доказуемо.</p>
+      </div>
+            <div>
+        <div class="colhead">Исправить ошибку</div>
+        <a href="/guides/repair-corrupted-zip/" hreflang="en">Повреждённый ZIP-файл</a>
+        <a href="/guides/zip-file-wont-open/" hreflang="en">ZIP не открывается</a>
+        <a href="/guides/central-directory-not-found/" hreflang="en">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/" hreflang="en">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/" hreflang="en">Unexpected end of archive</a>
+        <a href="/tools/zip-checker/" hreflang="en">Проверить ZIP в браузере</a>
+        <a href="/guides/" hreflang="en">Все руководства</a>
+      </div>
+      <div>
+        <div class="colhead">Продукты</div>
+        <a href="/studio/engine/" hreflang="en">Полный движок — бесплатно в браузере</a>
+        <a href="/engine/" hreflang="en">Как работает движок</a>
+        <a href="/recovery.html" hreflang="en">Проверяемое восстановление ZIP</a>
+        <a href="/mobile.html" hreflang="en">VERAQIS Archiver для Android</a>
+        <a href="/studio/" hreflang="en">VERAQIS Studio (в браузере)</a>
+        <a href="/download.html" hreflang="en">Загрузки и статус релизов</a>
+        <a href="/pricing.html" hreflang="en">Цены</a>
+      </div>
+      <div>
+        <div class="colhead">Доказательства</div>
+        <a href="/reference/evidence-model/" hreflang="en">Модель доказательств</a>
+        <a href="/testing.html" hreflang="en">Журнал тестов</a>
+        <a href="/research/" hreflang="en">Исследования</a>
+        <a href="/formats/zip/" hreflang="en">Справочник по формату ZIP</a>
+        <a href="/formats/" hreflang="en">Все справочники форматов</a>
+        <a href="/play/ru/">Игры о безопасности архивов</a>
+        <a href="/reference/" hreflang="en">Справочник и глоссарий</a>
+        <a href="/reports.html" hreflang="en">Отчёты и проверка</a>
+      </div>
+      <div>
+        <div class="colhead">Компания</div>
+        <a href="/about.html" hreflang="en">О VERAQIS</a>
+        <a href="/contact.html" hreflang="en">Контакты и поддержка</a>
+        <a href="/security.html" hreflang="en">Безопасность</a>
+        <a href="/changelog.html" hreflang="en">Журнал изменений</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · <span class="mono">v0.2.1 beta</span></p>
+  </div>
+</footer>
+</body>
+</html>

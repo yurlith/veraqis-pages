@@ -1,0 +1,119 @@
+/* News (assets/news/news.js, tools/make_news.py) — on top of veraqis.css and explore.css */
+.nw-head.page-head{padding:22px 0 24px}
+.nw-head h1{margin:4px 0 4px;font-size:clamp(30px,4vw,44px)}
+.nw-head .wrap,.nw .wrap{max-width:1168px}
+.nw-head .lead{margin:0;font-size:clamp(16px,1.6vw,18px);color:#e4e0fb;max-width:90ch}
+.nw{padding:20px 0 0;scroll-margin-top:0}
+.nw-tabs,.nw-months{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:0;padding:0;margin:0}
+.nw-tabs a{display:inline-flex;align-items:center;min-height:46px;padding:9px 18px;border-radius:13px;border:1px solid #c9c9de;background:#fff;color:#1a1931;font-weight:650;font-size:16px;line-height:1.25}
+.nw-tabs a:hover{border-color:#5731c3;text-decoration:none}
+.nw-tabs a[aria-current]{background:#262244;border-color:#262244;color:#fff}
+.nw-sec{padding:18px 0 0;border:0}
+.nw-sec>h2,.nw-sechead h2{font-size:clamp(23px,2.6vw,30px);letter-spacing:-.02em;margin:0;color:#1a1931}
+.nw-sechead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:6px 24px;margin-bottom:4px}
+.nw-sechead p{margin:2px 0 0;color:#585971;max-width:92ch}
+.nw-months{font-size:14.5px;color:#585971;gap:4px}
+.nw-months a{padding:10px 10px;min-height:44px;display:inline-flex;align-items:center;border-radius:10px;color:#5127bc;font-weight:600}
+.nw-months a[data-on]{background:#e8e2ff}
+.nw-month{margin:0 0 18px}
+.nw-month>h3{font-size:15px;font-weight:650;color:#585971;margin:14px 0 10px}
+.nw-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.nw-item{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid #dfdfed;border-radius:18px;overflow:hidden;min-width:0;scroll-margin-top:90px}
+.nw-item h4{font-size:18px;line-height:1.28;margin:4px 0 6px;letter-spacing:-.01em;overflow-wrap:break-word}
+.nw-item h4 a{color:#1a1931}
+.nw-item h4 a:hover{text-decoration:none}
+.nw-item h4 a::after{content:"";position:absolute;inset:0;border-radius:18px}
+.nw-item:hover{border-color:#8c74ef;box-shadow:0 10px 26px #1a193114}
+.nw-item h4 a:focus-visible{outline:none}
+.nw-item:has(h4 a:focus-visible){outline:3px solid #4724bd;outline-offset:2px}
+.nw-body{padding:14px 18px 18px;min-width:0}
+.nw-meta{margin:0;font-size:14px;line-height:1.4;color:#585971}
+.nw-meta b{font-weight:650;color:#5127bc}
+.nw-meta time{white-space:nowrap}
+.nw-text{margin:0;font-size:15.5px;line-height:1.55;color:#3d3d57}
+.nw-more{position:relative;z-index:1;margin-top:12px;font-size:15.5px;line-height:1.55;color:#3d3d57}
+.nw-more p{margin:0 0 10px}
+.nw-more a{text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere;color:#5127bc}
+.nw-why{border-left:3px solid #a78bfa;padding-left:14px}
+.nw-why strong,.nw-src strong{color:#1a1931}
+/* The picture, or, while there is none, the main number of the note on a coloured panel */
+.nw-pic{position:relative;aspect-ratio:2/1;margin:0;background:#1e184b;overflow:hidden;flex:none}
+.nw-pic img{display:block;width:100%;height:100%;object-fit:cover}
+.nw-num{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:16px 18px;color:#fff;background:radial-gradient(120% 140% at 88% 0,var(--a),transparent 62%),linear-gradient(160deg,var(--b),var(--c))}
+.nw-num b{font-size:clamp(34px,3.5vw,50px);line-height:1;letter-spacing:-.035em;font-weight:760;white-space:nowrap}
+.nw-num span{font-size:15px;line-height:1.35;max-width:26ch}
+.nw-num{--a:#6a4be0;--b:#2a1f66;--c:#151234}
+.nw-chips{--a:#1c8f97;--b:#0f4a5c;--c:#0b2233}
+.nw-programming{--a:#4668d8;--b:#22357e;--c:#12193f}
+.nw-ai,.nw-maths{--a:#8a49c9;--b:#4a2478;--c:#1d1138}
+.nw-supercomputers,.nw-standards{--a:#3d6f9e;--b:#1f3d63;--c:#0f1b33}
+.nw-history,.nw-archaeology{--a:#b26a35;--b:#6b3a1f;--c:#2b170f}
+.nw-languages,.nw-culture{--a:#b04a72;--b:#6d2446;--c:#2c1022}
+.nw-nature,.nw-health{--a:#2e8f63;--b:#17553f;--c:#0a251d}
+.nw-engineering{--a:#4d7f8c;--b:#29505e;--c:#101f29}
+.nw-space{--a:#46508f;--b:#1c2048;--c:#07091a}
+.nw-pic figcaption{display:none}
+.nw-kind{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13.5px;line-height:1.4;font-weight:600;background:#e6f4ec;color:#14603a}
+.nw-kind.nw-care{background:#fdf0d9;color:#7a4a06}
+/* Cards: with the script on, only the beginning of the text */
+.nw-on .nw-item:not(.nw-open) .nw-more{display:none}
+.nw-on .nw-item:not(.nw-open) .nw-text{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.nw [hidden]{display:none!important}
+/* One open note */
+.nw-reading .nw-grid{display:block}
+.nw-reading .nw-sechead,.nw-reading .nw-month>h3{display:none}
+.nw-open{max-width:860px;margin:0 auto;border-radius:22px}
+.nw-open:hover{box-shadow:none;border-color:#dfdfed}
+.nw-open h4{font-size:clamp(24px,3vw,34px);line-height:1.16;margin:8px 0 12px;letter-spacing:-.025em}
+.nw-open h4 a{pointer-events:none}
+.nw-open h4 a::after{content:none}
+.nw-open h4:focus{outline:none}
+.nw-open .nw-body{padding:20px clamp(18px,3vw,34px) 24px}
+.nw-open .nw-text,.nw-open .nw-more{font-size:17px;line-height:1.6;color:#2b2b45}
+.nw-open .nw-more{margin-top:16px}
+.nw-open .nw-more p{margin-bottom:14px}
+.nw-open .nw-src{font-size:15.5px}
+.nw-open .nw-pic{aspect-ratio:5/2}
+.nw-open .nw-num{aspect-ratio:7/2}
+.nw-open .nw-num{padding:22px clamp(18px,3vw,34px)}
+.nw-open .nw-num b{font-size:clamp(46px,7vw,76px)}
+.nw-open .nw-num span{font-size:clamp(16px,2vw,20px)}
+.nw-open .nw-pic figcaption{display:block;position:absolute;right:10px;bottom:10px;background:#14122ed9;color:#fff;font-size:13px;line-height:1.3;padding:5px 10px;border-radius:9px}
+.nw-sec h2:focus{outline:none}
+.nw-about{max-width:760px;padding-bottom:20px}
+.nw-about p,.nw-about li{color:#3d3d57;font-size:16.5px}
+.nw-about a{text-decoration:underline;text-underline-offset:2px}
+.nw-about ul{padding-left:20px;margin:8px 0 14px}
+.nw-about li{margin:6px 0}
+.nw-bar{position:sticky;bottom:0;z-index:6;display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:12px;min-height:0;margin:22px 0 0;padding:10px max(14px,calc((100% - 1120px)/2)) max(10px,env(safe-area-inset-bottom));background:#fff;border-top:1px solid #dcdcec;box-shadow:0 -8px 26px #1a19310f}
+.nw-bar a{display:inline-flex;align-items:center;min-height:46px;padding:9px 18px;border-radius:13px;border:1px solid #c9c9de;background:#fff;color:#1a1931;font-weight:650;font-size:15px;line-height:1.25}
+.nw-bar a:hover{text-decoration:none;border-color:#5731c3}
+.nw-bar a.nw-next{background:#5731c3;border-color:#5731c3;color:#fff;margin-left:auto}
+.nw-bar a.nw-next:hover{background:#4522a8}
+.nw-bar .nw-back{flex:none}
+.nw-bar a.nw-next span{white-space:pre-wrap}
+.nw-count{font-size:14px;color:#585971;white-space:nowrap}
+@media(max-width:960px){.nw-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){
+.nw-head.page-head{padding:16px 0 18px}
+.nw{padding-top:12px}.nw .wrap{padding:0 14px}.nw-head .wrap{padding:0 14px}
+.nw-sechead p{display:none}.nw-month>h3{margin:6px 0 8px}
+.nw-tabs{gap:6px}.nw-tabs a{font-size:15px;padding:8px 12px;min-height:44px}
+.nw-sec{padding-top:14px}
+.nw-grid{grid-template-columns:minmax(0,1fr);gap:10px}
+/* Phone: a small picture on the left, so six cards stay short; the note itself shows it large */
+.nw-on .nw-item:not(.nw-open){flex-direction:row;border-radius:15px;min-height:112px}
+.nw-on .nw-item:not(.nw-open) .nw-pic{width:112px;aspect-ratio:auto}
+.nw-on .nw-item:not(.nw-open) .nw-pic img{position:absolute;inset:0}
+.nw-on .nw-item:not(.nw-open) .nw-body{padding:11px 13px 12px;align-self:center}
+.nw-on .nw-item:not(.nw-open) h4{font-size:16.5px;margin:3px 0 0}
+.nw-on .nw-item:not(.nw-open) .nw-text,.nw-on .nw-item:not(.nw-open) .nw-num span{display:none}
+.nw-on .nw-item:not(.nw-open) .nw-num{justify-content:center;align-items:center;padding:8px;text-align:center}
+.nw-on .nw-item:not(.nw-open) .nw-num b{font-size:22px;white-space:normal;line-height:1.1;letter-spacing:-.02em}
+.nw-on .nw-item:not(.nw-open) .nw-meta{font-size:13px}
+.nw-open .nw-pic{aspect-ratio:16/9}.nw-open .nw-num{aspect-ratio:2/1}.nw-open .nw-pic figcaption{right:8px;bottom:8px;font-size:12px}
+.nw-bar{gap:8px;padding-left:12px;padding-right:12px}.nw-bar a{padding:8px 14px}
+.nw-reading .nw-next span{display:none}.nw-reading .nw-next{white-space:nowrap}
+}
+@media(max-width:374px){.nw-count{display:none}}
+@media print{.nw-bar,.nw-tabs{display:none}}

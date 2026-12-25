@@ -1,0 +1,27 @@
+// Shows a long page one step at a time: <… data-steps> holds elements with data-step="name" data-title="Title".
+// data-only="name other" marks things that belong to certain steps only (a heading, the opening picture), data-not the opposite.
+// Every step has its own address (#name), so the back button of the browser works. Without JavaScript, when printing, or with
+// ?all in the address the page is simply long.
+const RU = document.documentElement.lang === 'ru', name = (s) => s.dataset.step, make = (tag, props) => Object.assign(document.createElement(tag), props);
+export const whole = new URLSearchParams(location.search).has('all');
+/** after: { href, title } — where "next" leads from the last step. */
+export function steps(root, { after = null } = {}) {
+  const all = [...root.querySelectorAll('[data-step]')]; if (all.length < 2 || whole) { root.dispatchEvent(new CustomEvent('step', { detail: '*' })); return null; }
+  const tied = [...document.querySelectorAll('[data-only],[data-not]')], holders = [...root.querySelectorAll('section')].filter((s) => s.querySelector('[data-step]')), ways = [...root.querySelectorAll('nav a[href^="#"]')]; let at = -1;
+  const back = make('button', { type: 'button', className: 'st-back', innerHTML: `←<span>&nbsp;${RU ? 'Назад' : 'Back'}</span>` }), next = make('button', { type: 'button', className: 'st-next' }), on = make('a', { className: 'st-next' }), count = make('span', { className: 'st-count' }), bar = make('nav', { className: 'st-bar' });
+  back.setAttribute('aria-label', RU ? 'Назад' : 'Back'); bar.setAttribute('aria-label', RU ? 'Шаги' : 'Steps'); on.hidden = true; if (after) { on.href = after.href; on.textContent = `${RU ? 'Дальше' : 'Next'}: ${after.title} →`; } bar.append(back, count, next, on); root.append(bar); root.classList.add('st-on');
+  /** The step an address means: its own name, or something inside it. */
+  const find = (hash) => { const id = decodeURIComponent(hash.replace(/^#/, '')); if (!id) return -1; const i = all.findIndex((s) => name(s) === id); if (i >= 0) return i; const e = document.getElementById(id); return e ? all.findIndex((s) => s.contains(e) || e.contains(s)) : -1; };
+  const show = (i, move) => {
+    if (i < 0 || i >= all.length) return; at = i; const id = name(all[i]); all.forEach((s, k) => { s.hidden = k !== i; }); for (const e of tied) e.hidden = 'only' in e.dataset ? !e.dataset.only.split(' ').includes(id) : e.dataset.not.split(' ').includes(id); for (const s of holders) s.hidden = !s.contains(all[i]);
+    count.textContent = RU ? `${i + 1} из ${all.length}` : `${i + 1} of ${all.length}`; back.disabled = i === 0; const n = all[i + 1]; next.hidden = !n; on.hidden = !!n || !after; next.textContent = n ? `${RU ? 'Дальше' : 'Next'}: ${n.dataset.title} →` : ''; let mark = null; for (const a of ways) { const k = find(a.hash); if (k <= i) mark = a; a.removeAttribute('aria-current'); } mark?.setAttribute('aria-current', 'step'); mark?.scrollIntoView({ block: 'nearest', inline: 'center' });
+    root.dispatchEvent(new CustomEvent('step', { detail: id }));
+    if (move) { root.scrollIntoView({ block: 'start' }); const t = [...tied.filter((e) => !e.hidden && root.contains(e)), all[i]].map((e) => e.querySelector('h1,h2,h3')).find(Boolean); if (t) { t.tabIndex = -1; t.focus({ preventScroll: true }); } }
+  };
+  const go = (i) => { if (i === at || i < 0 || i >= all.length) return; history.pushState(null, '', `#${name(all[i])}`); show(i, true); };
+  back.onclick = () => go(at - 1); next.onclick = () => go(at + 1); addEventListener('popstate', () => { const i = find(location.hash); show(i < 0 ? 0 : i, true); });
+  document.addEventListener('click', (e) => { const a = e.target.closest?.('a[href^="#"]'); if (!a || e.defaultPrevented || e.ctrlKey || e.metaKey) return; const i = find(a.hash); if (i >= 0) { e.preventDefault(); go(i); } });
+  addEventListener('beforeprint', () => { for (const e of [...all, ...tied, ...holders]) e.hidden = false; }); addEventListener('afterprint', () => show(at));
+  const first = find(location.hash); show(first < 0 ? 0 : first, first > 0); return { go: (id) => go(all.findIndex((s) => name(s) === id)), bar };
+}
+for (const root of document.querySelectorAll('[data-steps]')) steps(root);

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Одна лампочка — один бит | VERAQIS Academy</title>
+<meta name="description" content="Самый маленький кусочек информации — лампочка, которая горит или не горит. Добавь вторую, потом третью и посчитай, сколько они могут рассказать." />
+<link rel="canonical" href="https://veraqis.tech/academy/ru/computer-zero/lamp-and-bit/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/computer-zero/lamp-and-bit/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/computer-zero/lamp-and-bit/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/computer-zero/lamp-and-bit/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Одна лампочка — один бит" />
+<meta property="og:description" content="Самый маленький кусочек информации — лампочка, которая горит или не горит. Добавь вторую, потом третью и посчитай, сколько они могут рассказать." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/ru/computer-zero/lamp-and-bit/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Академия", "item": "https://veraqis.tech/academy/ru/"}, {"@type": "ListItem", "position": 3, "name": "Компьютер с нуля", "item": "https://veraqis.tech/academy/ru/computer-zero/"}, {"@type": "ListItem", "position": 4, "name": "Одна лампочка — один бит", "item": "https://veraqis.tech/academy/ru/computer-zero/lamp-and-bit/"}]}, {"@type": "LearningResource", "name": "Одна лампочка — один бит", "description": "Самый маленький кусочек информации — лампочка, которая горит или не горит. Добавь вторую, потом третью и посчитай, сколько они могут рассказать.", "inLanguage": "ru", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Компьютер с нуля", "url": "https://veraqis.tech/academy/ru/computer-zero/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Перейти к содержимому</a>
+<header class="vh"><nav aria-label="Главное меню">
+<a class="vlogo" href="/ru/" aria-label="VERAQIS, главная"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/ru/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Курсы</span></a><a href="/academy/ru/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D-лаб</span></a><a href="/play/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Игры</span></a><a href="/news/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>Новости</span></a><a href="/tools/" hreflang="en"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Сервисы <small class="ven">EN</small></span></a></div>
+<div class="vactions"><a href="/academy/computer-zero/lamp-and-bit/" hreflang="en" lang="en" aria-label="EN: English version" title="English version">EN</a>
+<a href="/ru/#catalog" aria-label="Поиск в каталоге"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Меню" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Меню</span></button><a class="vfallback" href="/ru/#catalog">Все</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">Все разделы</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Закрыть">×</button></div><div class="vmenu"><a href="/ru/"><span>Главная</span></a><a href="/ru/#catalog"><span>Найти тему</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Учиться</p><div class="vmenu"><a href="/academy/ru/"><span>Все курсы</span></a><a href="/academy/ru/computer-zero/lamp-and-bit/" aria-current="page"><span>Первый урок</span></a><a href="/academy/ru/qc-lab/lab3d/"><span>3D-лаборатория</span></a><a href="/academy/ru/qc-lab/q100/"><span>Симулятор Q100</span></a><a href="/academy/ru/code/"><span>Код: Python и JavaScript</span></a><a href="/academy/ru/profile/"><span>Мой прогресс</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Практика и игры</p><div class="vmenu"><a href="/play/neon-rift/ru/"><span>Neon Rift</span></a><a href="/play/ru/#arcade"><span>Мини-игры</span></a><a href="/chain/ru/"><span>Тестовый блокчейн</span></a><a href="/chain/ru/quantum/"><span>Квантовые атаки на блокчейн</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Сервисы</p><div class="vmenu"><a href="/studio/engine/" hreflang="en"><span>Восстановить файлы</span> <small class="ven">EN</small></a><a href="/contracts/"><span>Условия приёмки</span></a><a href="/contracts/builder/ru/"><span>Бесплатные смарт-контракты</span></a><a href="/mobile.html" hreflang="en"><span>Приложение для Android</span> <small class="ven">EN</small></a><a href="/download.html" hreflang="en"><span>Скачать</span> <small class="ven">EN</small></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Знания и помощь</p><div class="vmenu"><a href="/news/ru/"><span>Новости</span></a><a href="/guides/" hreflang="en"><span>Инструкции</span> <small class="ven">EN</small></a><a href="/research/" hreflang="en"><span>Исследования</span> <small class="ven">EN</small></a><a href="/docs.html" hreflang="en"><span>Документация</span> <small class="ven">EN</small></a><a href="/sqlite/" hreflang="en"><span>SQLite</span> <small class="ven">EN</small></a><a href="/archives/" hreflang="en"><span>Архивы</span> <small class="ven">EN</small></a><a href="/contact.html" hreflang="en"><span>Контакты</span> <small class="ven">EN</small></a><a href="/privacy.html" hreflang="en"><span>Конфиден­циальность</span> <small class="ven">EN</small></a></div></div>
+</div></div></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/ru/computer-zero/">Компьютер с нуля</a> · урок 1 / 8</p>
+<h1>Одна лампочка — один бит</h1>
+<p class="lead">Самый маленький кусочек информации — лампочка, которая горит или не горит. Добавь вторую, потом третью и посчитай, сколько они могут рассказать.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/computer/lamp-and-bit.jpg" alt="Две лампочки на деревянных брусках. Левая не горит, рычажок опущен, на табличке 0. Правая горит, рычажок поднят, на табличке 1." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">Не горит — 0. Горит — 1. Ничего посередине.</figcaption></figure>
+<div class="ac-story"><p class="who">Зачем это нужно</p><p>Ты возвращаешься поздно и никого не хочешь будить. Дома договорились: кто пришёл последним, выключает свет в прихожей. Один взгляд на лампочку — и ясно, все ли дома. Без единого слова.</p><p><a href="#ac-widget">Хочешь сначала руками? Нажми на лампочку ↓</a></p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>Лампочка с выключателем. Она горит или не горит, и видно это даже с другой стороны улицы. «Почти горит» не бывает.</p></div>
+<div class="ac-tiny"><p>Одна лампочка: не горит или горит. «Не горит» запишем как <b>0</b>, «горит» — как <b>1</b>. Получилось два узора, других нет.</p></div>
+<h2>Самый маленький ответ</h2><p>Одна лампочка отвечает на один вопрос «да или нет». Все дома? Дверь закрыта? Игра закончилась?</p>
+<p>Такой самый маленький ответ называется <strong>бит</strong>. Слово сложили из английского <em>binary digit</em> — цифра, которая бывает только нулём или единицей.</p>
+<h2>Ещё одна лампочка — вдвое больше узоров</h2><p>Поставь рядом две лампочки. Узоров получится четыре: 00, 01, 10 и 11.</p>
+<p>Теперь добавь третью. Пока она не горит, первые две показывают свои четыре узора. Включи её — и они покажут те же четыре ещё раз. Четыре да четыре — восемь.</p>
+<p class="ac-formula">1 лампочка: 2 · 2 лампочки: 2 × 2 = 4 · 3 лампочки: 2 × 2 × 2 = 8</p>
+<p>С каждой новой лампочкой узоров становится вдвое больше. Десять лампочек дают уже 1024.</p>
+<h2>Почему только «горит» и «не горит»?</h2><p>Лампочка с десятью уровнями яркости сказала бы больше. Но попробуй в тумане, через улицу, отличить шестой уровень от седьмого! А горит она или нет, видно в любую погоду.</p>
+<p>В компьютере лампочки живут в чипе — тонкой пластинке размером с ноготь. Лампочка там — это провод, на который электричество либо давит, либо почти нет. Силу этого напора измеряют в вольтах.</p>
+<p>Туман — это электрические помехи: напор всё время чуть-чуть скачет. Поэтому многие чипы, которые работают от 3,3 вольта, всё, что ниже 0,8 вольта, читают как 0, а всё, что выше 2 вольт, — как 1. Широкий промежуток между ними оставлен для помех.</p>
+<h2>Где это встречается сегодня</h2><p>Посмотри на огонёк Caps Lock на клавиатуре. Это один бит: заглавные буквы — да или нет.</p>
+<div class="ac-remember"><p>Один бит — это одна лампочка: горит или нет, 1 или 0. Ещё одна лампочка — вдвое больше узоров.</p></div>
+<p class="ac-can">Сказать, сколько разных сообщений передаст любой ряд лампочек. Дальше лампочки научатся считать.</p></div>
+<h2>Попробуй сам</h2>
+<div id="ac-widget"><noscript>Для этой части нужен JavaScript.</noscript></div>
+<h2>Задания</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Урок пройден. Теперь у тебя есть: <strong>один бит</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/ru/computer-zero/">← Компьютер с нуля</a><a class="btn primary" href="/academy/ru/computer-zero/kitchen-weights/">Гирьки на весах: двоичные числа →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "computer-zero", "slug": "lamp-and-bit", "badge": "Хранитель лампочки", "bonus": 50, "widget": {"name": "k0-lamps", "opts": {}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "Лампочка горит. Что запишем?", "explain": "Горит — 1, не горит — 0. Это и есть один бит.", "level": 1, "options": ["0, потому что ничего не происходит", "Число, которое показывает, насколько ярко", "1", "10 — полная яркость"], "digest": "19bbd5473f964a7db0835efdc30cb64bbb4de5698d4eeb95b05c6bc321b0ae98"}, {"id": "t2", "type": "input", "points": 5, "q": "Две лампочки стоят рядом. Сколько разных узоров они могут показать?", "hint": "Выпиши их все: 00, 01, …", "level": 1, "kind": "num", "digest": "f8f8496407637fe78bbe584eab49dd85dbc660a4c3bad2c95bab3218b5d177e0"}, {"id": "t3", "type": "input", "points": 10, "q": "А сколько узоров покажут четыре лампочки?", "hint": "Три лампочки дают 8. Ещё одна удваивает.", "example": "<p>Сколько узоров у трёх лампочек?</p><ol><li>Одна лампочка: 2 узора.</li><li>Добавляем вторую: 2 × 2 = 4.</li><li>Добавляем третью: 4 × 2 = <b>8</b>.</li></ol>", "level": 2, "kind": "num", "digest": "b93e97911209031f2e5aefc5a18af7105bbd8a6712bba9437a6288c7063197a7"}, {"id": "t4", "type": "input", "points": 10, "q": "У каждого из семи дней недели должен быть свой узор. Какого наименьшего числа лампочек хватит?", "hint": "Две лампочки дают 4 узора. На семь дней этого мало.", "explain": "Один из восьми узоров останется лишним. Ничего страшного.", "example": "<p>Четыре времени года, у каждого свой узор.</p><ol><li>Одна лампочка: 2 узора. Мало.</li><li>Две лампочки: 4 узора. Ровно хватает.</li><li>Ответ: <b>2</b> лампочки.</li></ol>", "level": 2, "kind": "num", "digest": "10f3d451b562c7c4fc62f0a55c2961989bd18e4eeda12ba19eee5a527729cedf"}, {"id": "t5", "type": "input", "points": 15, "q": "На пульте 40 кнопок. Каждая мигает телевизору своим узором из битов. Сколько битов нужно в узоре, самое меньшее?", "hint": "Удваивай, пока не получится 40 или больше: 2, 4, 8, …", "example": "<p>В лифте 12 кнопок.</p><ol><li>Удваиваем: 1 бит — 2 узора, 2 бита — 4, 3 бита — 8. Мало.</li><li>4 бита — 16 узоров. На 12 кнопок хватит.</li><li>Ответ: <b>4</b> бита.</li></ol>", "level": 2, "kind": "num", "digest": "f783988ae970b2b63a81ff0ab6b4ed25317d4a48f9a40037420651a671979a14"}, {"id": "t6", "type": "code", "points": 20, "q": "Твоя первая программа — выключатель. <strong>Функция</strong> — это маленькая машинка с именем: что-то кладёшь внутрь, а слово <code>return</code> отдаёт результат. Положишь в неё 0 — должна вернуться 1. Положишь 1 — должен вернуться 0. А сейчас она возвращает то же, что получила. Исправь строку с <code>return</code>.", "hint": "Вычти лампочку из единицы. Сколько будет 1 − 0? А 1 − 1?", "explain": "Твоя первая программа работает: она переключает бит.", "example": "<p>Другая машинка говорит, сколько не хватает до 10.</p><ol><li>Имя и то, что кладём внутрь: <code>def to_ten(n):</code> (на JavaScript — <code>function to_ten(n) {</code>).</li><li>Что выходит: <code>return 10 - n</code>.</li><li>Проверка: <code>to_ten(3)</code> даёт <b>7</b>.</li></ol>", "level": 3, "starter": {"py": "def flip(lamp):          # машинка называется flip, внутрь кладём одну лампочку\n    return lamp          # исправь эту строку: 0 станет 1, а 1 станет 0\n", "js": "function flip(lamp) {    // машинка называется flip, внутрь кладём одну лампочку\n  return lamp;           // исправь эту строку: 0 станет 1, а 1 станет 0\n}\n"}, "check": {"fn": "flip", "cases": [[[0], 1], [[1], 0]]}}, {"id": "t7", "type": "code", "points": 20, "q": "Теперь удвоение. Функция получает число лампочек и должна вернуть число узоров. В обоих языках <code>2 ** 3</code> значит 2 × 2 × 2.", "hint": "Три лампочки должны дать 8. Сейчас функция даёт 2 × 3 = 6.", "example": "<p>На велосипедном замке колёсики по десять цифр. Сколько всего кодов?</p><ol><li>Одно колёсико: 10 кодов. Два: 10 × 10.</li><li>Значит, десяток нужно столько, сколько колёсиков: <code>return 10 ** wheels</code>.</li><li>Проверка: три колёсика дают 10 × 10 × 10 = <b>1000</b>.</li></ol>", "level": 3, "starter": {"py": "def patterns(lamps):\n    return 2 * lamps     # одна звёздочка умножает один раз, а двоек нужно столько, сколько лампочек\n", "js": "function patterns(lamps) {\n  return 2 * lamps;      // одна звёздочка умножает один раз, а двоек нужно столько, сколько лампочек\n}\n"}, "check": {"fn": "patterns", "cases": [[[1], 2], [[2], 4], [[3], 8], [[6], 64], [[10], 1024]]}}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/ru/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Инструменты безопасности, где всё доказуемо.</p>
+      </div>
+            <div>
+        <div class="colhead">Исправить ошибку</div>
+        <a href="/guides/repair-corrupted-zip/" hreflang="en">Повреждённый ZIP-файл</a>
+        <a href="/guides/zip-file-wont-open/" hreflang="en">ZIP не открывается</a>
+        <a href="/guides/central-directory-not-found/" hreflang="en">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/" hreflang="en">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/" hreflang="en">Unexpected end of archive</a>
+        <a href="/tools/zip-checker/" hreflang="en">Проверить ZIP в браузере</a>
+        <a href="/guides/" hreflang="en">Все руководства</a>
+      </div>
+      <div>
+        <div class="colhead">Продукты</div>
+        <a href="/studio/engine/" hreflang="en">Полный движок — бесплатно в браузере</a>
+        <a href="/engine/" hreflang="en">Как работает движок</a>
+        <a href="/recovery.html" hreflang="en">Проверяемое восстановление ZIP</a>
+        <a href="/mobile.html" hreflang="en">VERAQIS Archiver для Android</a>
+        <a href="/studio/" hreflang="en">VERAQIS Studio (в браузере)</a>
+        <a href="/download.html" hreflang="en">Загрузки и статус релизов</a>
+        <a href="/pricing.html" hreflang="en">Цены</a>
+      </div>
+      <div>
+        <div class="colhead">Доказательства</div>
+        <a href="/reference/evidence-model/" hreflang="en">Модель доказательств</a>
+        <a href="/testing.html" hreflang="en">Журнал тестов</a>
+        <a href="/research/" hreflang="en">Исследования</a>
+        <a href="/formats/zip/" hreflang="en">Справочник по формату ZIP</a>
+        <a href="/formats/" hreflang="en">Все справочники форматов</a>
+        <a href="/play/ru/">Игры о безопасности архивов</a>
+        <a href="/reference/" hreflang="en">Справочник и глоссарий</a>
+        <a href="/reports.html" hreflang="en">Отчёты и проверка</a>
+      </div>
+      <div>
+        <div class="colhead">Компания</div>
+        <a href="/about.html" hreflang="en">О VERAQIS</a>
+        <a href="/contact.html" hreflang="en">Контакты и поддержка</a>
+        <a href="/security.html" hreflang="en">Безопасность</a>
+        <a href="/changelog.html" hreflang="en">Журнал изменений</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · <span class="mono">v0.2.1 beta</span></p>
+  </div>
+</footer>
+</body>
+</html>

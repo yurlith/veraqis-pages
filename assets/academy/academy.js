@@ -194,9 +194,43 @@ function lessonPage() {
   const lesson = JSON.parse(el.textContent);
   const list = document.getElementById('ac-tasks');
   if (list) for (const t of lesson.tasks) list.append(taskCard(t, lesson));
-  mountWidget(lesson);
   checkLesson(lesson);
+  const root = lessonSteps(lesson); let ready = false;
+  const widget = () => { if (!ready) { ready = true; mountWidget(lesson); } };       // built when its step opens, so that it can measure its place
+  if (!root) { widget(); return true; }
+  document.head.append(h('link', { rel: 'stylesheet', href: '/assets/steps.css' }));
+  root.addEventListener('step', (e) => { if (e.detail === 'try' || e.detail === '*') widget(); if (e.detail === 'end') result(lesson); });
+  const on = document.querySelector('.ac-nav .btn.primary');
+  import('../steps.js').then((m) => m.steps(root, { after: on && { href: on.getAttribute('href'), title: on.textContent.replace(/\s*→\s*$/, '') } })).catch(widget);
   return true;
+}
+
+/** Cuts a lesson into steps with a logical order: the start, one idea after another, the thing to try, each task, the result. */
+function lessonSteps(lesson) {
+  const bar = document.querySelector('.ac-lesson-progress'), wrap = bar?.parentElement, tasks = document.getElementById('ac-tasks'), slot = document.getElementById('ac-widget'); if (!wrap || !tasks || !slot) return null;
+  const parts = [], open = (id, title) => { const e = h('div', { 'data-step': id, 'data-title': title }); parts.push(e); return e; }, title = (e) => e.textContent.replace(/\s+/g, ' ').trim();
+  let now = open('start', L('Start', 'Начало')), n = 0;
+  for (const e of [...wrap.children]) {
+    if (e === bar || (e.tagName === 'H2' && e.nextElementSibling === tasks)) { if (e !== bar) e.remove(); continue; }
+    if (e.matches('.ac-learn')) {      // short neighbouring ideas share a step
+      let box = null, size = 0;
+      for (const c of [...e.children]) {
+        if (c.tagName === 'H2') { let len = 0; for (let x = c.nextElementSibling; x && x.tagName !== 'H2'; x = x.nextElementSibling) len += x.textContent.length; if (!n || size + len > 620) { now = open(`idea-${++n}`, title(c)); box = null; size = 0; } size += len; }
+        if (!box) { box = h('div', { class: 'ac-learn' }); now.append(box); } box.append(c);
+      } continue;
+    }
+    if (e.tagName === 'H2' && e.nextElementSibling === slot) now = open('try', title(e));
+    if (e === tasks) { [...tasks.children].forEach((card, i, all) => { const st = open(card.id, L(`task ${i + 1}`, `задание ${i + 1}`)); st.append(h('p', { class: 'ac-where' }, L(`Task ${i + 1} of ${all.length}`, `Задание ${i + 1} из ${all.length}`)), card); }); tasks.remove(); now = open('end', L('your result', 'итог')); now.append(h('div', { id: 'ac-result' })); continue; }
+    now.append(e);
+  }
+  const head = document.querySelector('.page-head'), link = head?.querySelector('.kicker a'); if (head) head.dataset.only = 'start';
+  const where = h('p', { class: 'ac-where', 'data-not': 'start' }, link ? h('a', { href: link.getAttribute('href') }, link.textContent) : null, link ? ' · ' : null, document.querySelector('h1')?.textContent || '');
+  wrap.prepend(where); wrap.append(...parts); const root = wrap.closest('section'); root.classList.add('ac-steps'); return root;
+}
+/** The last step: how many tasks are solved, and a way back to the others. */
+function result(lesson) {
+  const box = document.getElementById('ac-result'); if (!box) return; const s = store.get().done, open = lesson.tasks.map((t, i) => [t, i]).filter(([t]) => !s[`${lesson.course}/${lesson.slug}/${t.id}`]), n = lesson.tasks.length;
+  box.replaceChildren(h('h2', {}, open.length ? L(`Solved: ${n - open.length} of ${n}`, `Решено: ${n - open.length} из ${n}`) : L('Everything is solved', 'Всё решено')), open.length ? h('p', {}, L('You can go on, or come back to these:', 'Можно идти дальше или вернуться к этим:')) : h('p', {}, L('Well done. The next lesson is waiting.', 'Отлично. Следующий урок ждёт.')), open.length ? h('div', { class: 'ac-row' }, open.map(([t, i]) => h('a', { class: 'btn ghost', href: `#task-${t.id}` }, L(`Task ${i + 1}`, `Задание ${i + 1}`)))) : '', h('p', { class: 'note' }, h('a', { href: `${location.pathname}?all` }, L('Show the whole lesson on one page', 'Показать весь урок одной страницей'))));
 }
 
 // ------------------------------------------------------------------ the course page and catalogue

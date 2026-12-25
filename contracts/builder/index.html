@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Free smart contract builder with a plain-language passport | VERAQIS</title>
+<meta name="description" content="Pick a template, fill in a few fields and get Solidity code, a passport in plain words, ready tests and the future address. In your browser, no wallet, no account." />
+<link rel="canonical" href="https://veraqis.tech/contracts/builder/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/contracts/builder/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/contracts/builder/ru/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/contracts/builder/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/explore.css" />
+<link rel="stylesheet" href="/assets/contracts/builder.css" />
+<noscript><link rel="stylesheet" href="/assets/contracts/noscript.css" /></noscript>
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content="Free smart contract builder with a plain-language passport" />
+<meta property="og:description" content="Pick a template, fill in a few fields and get Solidity code, a passport in plain words, ready tests and the future address. In your browser, no wallet, no account." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="https://veraqis.tech/contracts/builder/" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Free smart contract builder with a plain-language passport" />
+<meta name="twitter:description" content="Pick a template, fill in a few fields and get Solidity code, a passport in plain words, ready tests and the future address. In your browser, no wallet, no account." />
+<meta name="twitter:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<script type="application/ld+json" data-veraqis-schema="page">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://veraqis.tech/#organization",
+   "name": "VERAQIS",
+   "url": "https://veraqis.tech/",
+   "logo": "https://veraqis.tech/assets/favicon.svg"
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://veraqis.tech/#website",
+   "name": "VERAQIS",
+   "url": "https://veraqis.tech/",
+   "publisher": {
+    "@id": "https://veraqis.tech/#organization"
+   },
+   "inLanguage": "en"
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://veraqis.tech/contracts/builder/#webpage",
+   "url": "https://veraqis.tech/contracts/builder/",
+   "name": "Free smart contract builder with a plain-language passport",
+   "description": "Pick a template, fill in a few fields and get Solidity code, a passport in plain words, ready tests and the future address. In your browser, no wallet, no account.",
+   "isPartOf": {
+    "@id": "https://veraqis.tech/#website"
+   },
+   "datePublished": "2026-12-24",
+   "dateModified": "2026-12-24",
+   "inLanguage": "en"
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://veraqis.tech/contracts/builder/#app",
+   "name": "VERAQIS contract builder",
+   "applicationCategory": "DeveloperApplication",
+   "operatingSystem": "Any current web browser",
+   "url": "https://veraqis.tech/contracts/builder/",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "EUR"
+   },
+   "publisher": {
+    "@id": "https://veraqis.tech/#organization"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://veraqis.tech/contracts/builder/#breadcrumbs",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "VERAQIS",
+     "item": "https://veraqis.tech/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Contracts",
+     "item": "https://veraqis.tech/contracts/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Contract builder",
+     "item": "https://veraqis.tech/contracts/builder/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://veraqis.tech/contracts/builder/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is it really free?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The builder, the code (MIT licence), the passport and the tests cost nothing, and there is no fee for VERAQIS inside the contracts. Only the network takes money: a fee for the launch and for every action on a main network."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do you see my wallet or my data?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The page never asks for a wallet, a key or an account. Everything you type stays in this browser tab, and the page’s security policy forbids connections to any other site."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Has the code been audited?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The building blocks from OpenZeppelin have been audited. Our own part has not: it was tested, not audited by an outside firm. The results are on this page. For a large sum, order an audit first."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can a launched contract be fixed?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. That is the point: nobody can change it, neither you nor we. Practise on a test network first, and if the terms change, launch a new contract."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script type="module" src="/assets/contracts/app.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header class="vh"><nav aria-label="Main">
+<a class="vlogo" href="/" aria-label="VERAQIS home"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Courses</span></a><a href="/academy/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D Lab</span></a><a href="/play/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Games</span></a><a href="/news/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>News</span></a><a href="/tools/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Tools</span></a></div>
+<div class="vactions"><a href="/contracts/builder/ru/" hreflang="ru" lang="ru" aria-label="RU: Русская версия" title="Русская версия">RU</a>
+<a href="/#catalog" aria-label="Search catalog"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Menu" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button><a class="vfallback" href="/#catalog">All</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">All sections</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Close">×</button></div><div class="vmenu"><a href="/"><span>Home</span></a><a href="/#catalog"><span>Find a topic</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Learn</p><div class="vmenu"><a href="/academy/"><span>All courses</span></a><a href="/academy/computer-zero/lamp-and-bit/"><span>First lesson</span></a><a href="/academy/qc-lab/lab3d/"><span>3D lab</span></a><a href="/academy/qc-lab/q100/"><span>Q100 simulator</span></a><a href="/academy/code/"><span>Code: Python and JavaScript</span></a><a href="/academy/profile/"><span>My progress</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Practise and play</p><div class="vmenu"><a href="/play/neon-rift/"><span>Neon Rift</span></a><a href="/play/#arcade"><span>Mini-games</span></a><a href="/chain/"><span>Test blockchain</span></a><a href="/chain/quantum/"><span>Quantum attacks on blockchains</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Tools</p><div class="vmenu"><a href="/studio/engine/"><span>Recover files</span></a><a href="/contracts/" hreflang="ru"><span>Contracts</span> <small class="ven">RU / DE</small></a><a href="/contracts/builder/" aria-current="page"><span>Free smart contracts</span></a><a href="/mobile.html"><span>Android app</span></a><a href="/download.html"><span>Downloads</span></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Knowledge and help</p><div class="vmenu"><a href="/news/"><span>News</span></a><a href="/guides/"><span>Guides</span></a><a href="/research/"><span>Research</span></a><a href="/docs.html"><span>Documentation</span></a><a href="/sqlite/"><span>SQLite</span></a><a href="/archives/"><span>Archives</span></a><a href="/contact.html"><span>Contact</span></a><a href="/privacy.html"><span>Privacy</span></a></div></div>
+</div></div></header>
+<main id="content" class="vac cb">
+<div class="page-head"><div class="wrap">
+<h1>Make a smart contract you can check yourself</h1>
+<div class="cb-intro"><p class="lead">A smart contract is a small program in a shared network that keeps a promise without a middleman.</p>
+<ul class="cb-formula" aria-label="The formula"><li>your wish</li><li class="op">+</li><li>audited blocks</li><li class="op">+</li><li>tests</li><li class="op">−</li><li>secret powers</li></ul></div>
+</div></div>
+<nav class="cb-nav" aria-label="Parts of this page"><div class="wrap"><a href="#choose" data-flow="build">Build</a><a href="#check" data-flow="check">Check</a><a href="#file" data-flow="file">File</a><a href="#formula" data-flow="how">How it works</a></div></nav>
+<section class="cb-view on" data-view="choose" aria-labelledby="h-choose"><div class="wrap"><ol class="cb-line" aria-label="Steps"><li><a href="#choose" aria-current="step" data-step="choose"><b>1</b><span>Choose</span></a></li><li><a href="#terms" data-step="terms"><b>2</b><span>Terms</span></a></li><li><a href="#passport" data-step="passport"><b>3</b><span>Passport</span></a></li><li><a href="#result" data-step="result"><b>4</b><span>Take it</span></a></li></ol><h2 id="h-choose" tabindex="-1">What should it do?</h2><p id="cb-loading" class="note" role="status">Loading the templates …</p>
+<noscript><div class="callout warn"><strong>The builder needs JavaScript.</strong> The explanations below work without it.</div></noscript>
+<fieldset class="cb-cards" id="cb-cards"><legend class="zc-visually-hidden">Template</legend></fieldset>
+<p class="note cb-under">Free. No account, no wallet, no keys. Everything stays on your device.</p><div class="cb-bar"><span></span><button type="button" class="btn primary" id="cb-next-1">Next →</button></div></div></section>
+<section class="cb-view" data-view="terms" aria-labelledby="h-terms"><div class="wrap"><ol class="cb-line" aria-label="Steps"><li class="done"><a href="#choose" data-step="choose"><b>1</b><span>Choose</span></a></li><li><a href="#terms" aria-current="step" data-step="terms"><b>2</b><span>Terms</span></a></li><li><a href="#passport" data-step="passport"><b>3</b><span>Passport</span></a></li><li><a href="#result" data-step="result"><b>4</b><span>Take it</span></a></li></ol><h2 id="h-terms" tabindex="-1">Fill in the terms</h2><p class="cb-wish" id="cb-wish"></p>
+<div class="cb-box"><div class="cb-row cb-help"><button type="button" class="btn ghost" id="cb-practice">Fill in practice addresses</button>
+<details><summary>What is an address?</summary><div><p class="hint">An address is an account number in the network: 0x and 40 characters. A wallet app shows yours. It is public, you can share it. We never ask for the secret key or the 12 words. No wallet yet? Take the practice addresses.</p></div></details></div>
+<div id="cb-fields"></div><p id="cb-left" class="note" role="status" aria-live="polite"></p></div><div class="cb-bar"><a class="btn ghost" href="#choose">← Back</a><button type="button" class="btn primary" id="cb-next-2">Next →</button></div></div></section>
+<section class="cb-view" data-view="passport" aria-labelledby="h-passport"><div class="wrap"><ol class="cb-line" aria-label="Steps"><li class="done"><a href="#choose" data-step="choose"><b>1</b><span>Choose</span></a></li><li class="done"><a href="#terms" data-step="terms"><b>2</b><span>Terms</span></a></li><li><a href="#passport" aria-current="step" data-step="passport"><b>3</b><span>Passport</span></a></li><li><a href="#result" data-step="result"><b>4</b><span>Take it</span></a></li></ol><h2 id="h-passport" tabindex="-1">Read the passport</h2><p class="sub">What the code does, in plain words. Open every line, above all the limits.</p><div class="cb-box cb-pass" id="cb-passport"></div><div class="cb-bar"><a class="btn ghost" href="#terms">← Back</a><a class="btn primary" href="#result">All correct →</a></div></div></section>
+<section class="cb-view" data-view="result" aria-labelledby="h-result"><div class="wrap"><ol class="cb-line" aria-label="Steps"><li class="done"><a href="#choose" data-step="choose"><b>1</b><span>Choose</span></a></li><li class="done"><a href="#terms" data-step="terms"><b>2</b><span>Terms</span></a></li><li class="done"><a href="#passport" data-step="passport"><b>3</b><span>Passport</span></a></li><li><a href="#result" aria-current="step" data-step="result"><b>4</b><span>Take it</span></a></li></ol><h2 id="h-result" tabindex="-1">Your contract is ready</h2><div class="cb-address"><strong>Its address</strong><p class="big" id="cb-addr"></p><p class="note" id="cb-addr-why"></p>
+<div class="cb-row cb-four mt-14"><button type="button" class="btn ghost" id="cb-dl-zip">Everything (ZIP)</button><button type="button" class="btn ghost" id="cb-dl-json">Description file</button><button type="button" class="btn ghost" id="cb-dl-pass">Passport</button><button type="button" class="btn ghost" id="cb-copy-addr">Copy address</button></div></div>
+<div class="cb-tabs" role="tablist" aria-label="Parts of the contract"><button role="tab" id="tab-go" aria-controls="p-go" aria-selected="true" type="button">Launch</button><button role="tab" id="tab-code" aria-controls="p-code" aria-selected="false" tabindex="-1" type="button">Code</button><button role="tab" id="tab-tests" aria-controls="p-tests" aria-selected="false" tabindex="-1" type="button">Tests</button><button role="tab" id="tab-ton" aria-controls="p-ton" aria-selected="false" tabindex="-1" type="button" hidden>TON</button></div>
+<div class="cb-box cb-panel" role="tabpanel" id="p-go" aria-labelledby="tab-go" tabindex="0"><div class="cb-acc"><details name="launch" open><summary><b>1</b>Practise for free</summary><div><p>Remix is a free workshop for contracts in the browser. The link opens it with your code and the right settings. As environment choose “Remix VM”, a toy network with play money, and paste the starting values next to the Deploy button.</p><div class="cb-row"><a class="btn primary" id="cb-remix" href="https://app.remix.live/" target="_blank" rel="noopener noreferrer">Open in Remix</a><button type="button" class="btn ghost" id="cb-copy-args">Copy the starting values</button></div><details class="cb-inner"><summary>Show the values and settings</summary><pre class="cb-code wrapit" id="cb-args" tabindex="0"></pre><p class="note" id="cb-settings"></p></details></div></details><details name="launch"><summary><b>2</b>Rehearse on a test network</summary><div><p>A test network works like a real one, but its coins have no value and “faucet” sites give them away. For Ethereum the usual one today is Sepolia. In Remix choose your browser wallet as the environment and repeat the steps with the other side.</p></div></details><details name="launch"><summary><b>3</b>Launch at the address above</summary><div><p>Send one transaction from your wallet to the launch factory: amount 0, and the launch data in the “hex data” field. The factory is a tiny public contract with the same address on most EVM networks. First open that address in your network’s explorer: if there is no code, the factory is missing there.</p><p><code id="cb-factory"></code></p><button type="button" class="btn ghost" id="cb-copy-data">Copy the launch data</button><details class="cb-inner"><summary>Show the launch data</summary><pre class="cb-code wrapit" id="cb-calldata" tabindex="0"></pre></details><p class="note">A normal Deploy in Remix works too, but gives a random address.</p></div></details><details name="launch"><summary><b>4</b>Show the source</summary><div><p>Publish the code in the network’s explorer, so that everyone can read it. This is free and is called verification. In Remix use the plugin “Contract Verification”, or upload this file as “Standard JSON input”.</p><button type="button" class="btn ghost" id="cb-dl-verify">File for the explorer</button></div></details><details name="launch"><summary><b>5</b>Send the description file to the other side</summary><div><p>In <a href="#check">“Check”</a> they see for themselves that the address belongs to exactly these terms.</p></div></details></div></div>
+<div class="cb-box cb-panel" role="tabpanel" id="p-code" aria-labelledby="tab-code" tabindex="0" hidden><p class="mt-0">The same file we tested, to the byte. Your terms are the starting values and are stored at launch.</p><div class="cb-row"><button type="button" class="btn primary" id="cb-copy-code">Copy the code</button><button type="button" class="btn ghost" id="cb-dl-code">Download</button></div><pre class="cb-code" id="cb-code" tabindex="0"></pre></div>
+<div class="cb-box cb-panel" role="tabpanel" id="p-tests" aria-labelledby="tab-tests" tabindex="0" hidden><p class="mt-0">Tests try to break the contract, with your own terms inside. To run them, unpack the ZIP and type <code>npm install</code>, then <code>npm test</code> (Node.js needed).</p><div class="cb-row"><button type="button" class="btn primary" id="cb-copy-tests">Copy the tests</button><button type="button" class="btn ghost" id="cb-dl-tests">Download</button></div><pre class="cb-code" id="cb-tests" tabindex="0"></pre><details><summary>Network fee units for each action</summary><div><div class="table-scroll"><table><thead><tr><th scope="col">Action</th><th scope="col" class="num">Gas, measured</th></tr></thead><tbody id="cb-gas"></tbody></table></div><p class="note">Gas is the unit in which networks count work. Highest value of our runs under today’s Ethereum rules (Osaka) in a local network.</p></div></details></div>
+<div class="cb-box cb-panel" role="tabpanel" id="p-ton" aria-labelledby="tab-ton" tabindex="0" hidden><p class="mt-0">TON is a different kind of network, the one Telegram wallets use. The same description file gives a contract there too, with an address computed from code and terms.</p>
+<p><strong>Main network</strong><br><code id="ton-addr"></code></p><p><strong>Test network</strong><br><code id="ton-addr-test"></code></p>
+<div class="cb-field"><label for="ton-print">Fingerprint of your file</label><input id="ton-print" class="addr" type="text" maxlength="66" autocomplete="off" spellcheck="false" aria-describedby="ton-hint ton-err" /><p class="hint" id="ton-hint">64 characters. The section <a href="#file">“File”</a> computes them.</p><p class="err" id="ton-err" role="alert" hidden>This must be 64 characters: digits and letters from a to f.</p></div>
+<div class="cb-row"><a class="btn primary" id="ton-go-test">Open in my wallet: test network</a><a class="btn ghost" id="ton-go">Main network</a><button type="button" class="btn ghost" id="ton-copy">Copy the address</button></div><details name="ton"><summary>What the link does and what it costs</summary><div><ul><li>It prepares an ordinary transfer of 0.05 Gram (the coin of TON, called Toncoin until 2026) with the fingerprint as the comment. The first transfer also launches the contract. You confirm it in your wallet; not every wallet understands such links.</li><li>Next files: the same transfer with the next fingerprint as the comment. Everyone may add files, one at a time.</li><li>One stamp cost about 0.026 Gram in our local network: 0.02 stays inside as storage rent, the rest is the fee. The change comes back.</li><li>At the rates of that network, ten years of rent for one stamp took 0.0104 Gram. If the money runs out, TON can freeze the contract; the transfers stay in the history.</li></ul></div></details><details name="ton"><summary>Code for TON (language Tolk 1.5)</summary><div><button type="button" class="btn ghost" id="ton-dl">Download</button><pre class="cb-code" id="ton-code" tabindex="0"></pre></div></details></div><div class="cb-bar"><a class="btn ghost" href="#passport">← Back</a><a class="btn ghost" href="#check">Check it</a></div></div></section>
+<section class="cb-view" data-view="check" aria-labelledby="h-check"><div class="wrap"><h2 id="h-check" tabindex="-1">Check a contract</h2><p class="sub">Someone sent you a contract address? Ask for the description file and compare. Works offline.</p>
+<div class="cb-two"><div class="cb-box">
+<div class="cb-field"><label for="ck-file">Description file (.json)</label><input type="file" id="ck-file" accept=".json,application/json,text/plain" /></div>
+<div class="cb-field"><label for="ck-text">or paste its text</label><textarea id="ck-text" rows="3" spellcheck="false"></textarea></div>
+<div class="cb-field"><label for="ck-addr">The address you were given</label><input id="ck-addr" class="addr" type="text" maxlength="42" placeholder="0x…" autocomplete="off" spellcheck="false" /></div>
+<button type="button" class="btn primary" id="ck-run">Compare</button>
+<div id="ck-out" class="cb-verdict" role="status" aria-live="polite" hidden></div></div>
+<div><div class="cb-box" id="ck-help"><p class="mt-0"><strong class="cb-ok">✓ Match</strong><br>Code and terms at this address are exactly those in the file. Nothing else can be put there.</p><p><strong class="cb-bad">✕ No match</strong><br>It is another contract, or it was launched in the ordinary way, not through the factory. Then read its published source.</p></div><div class="cb-box cb-pass" id="ck-pass" hidden></div></div></div></div></section>
+<section class="cb-view" data-view="file" aria-labelledby="h-file"><div class="wrap"><ol class="cb-line" aria-label="Steps"><li><a href="#file" aria-current="step" data-step="file"><b>1</b><span>Fingerprint</span></a></li><li><a href="#proof" data-step="proof"><b>2</b><span>Proof file</span></a></li><li><a href="#verify" data-step="verify"><b>3</b><span>Check</span></a></li></ol><h2 id="h-file" tabindex="-1">Fingerprint of a file</h2><p class="sub">A fingerprint is 64 characters computed from a file. Change one byte and it is completely different. The file is read on your device and sent nowhere.</p>
+<div class="cb-box"><button type="button" class="cb-drop" id="pf-drop"><b>Choose or drop a file</b>Any type, any size</button><input type="file" id="pf-file" class="zc-visually-hidden" tabindex="-1" aria-hidden="true" />
+<div id="pf-result" hidden><p class="mt-14"><strong id="pf-name"></strong></p><div class="cb-hash" id="pf-hash" role="status" aria-live="polite"></div><button type="button" class="btn ghost" id="pf-copy">Copy for the contract (0x…)</button></div></div>
+<p class="note cb-under">Many files at once? <a href="/contracts/">Conditions for accepting work</a> makes one list of them. Take the fingerprint of its <code>root.txt</code>, and one entry covers the whole set.</p><div class="cb-bar"><span></span><a class="btn primary" href="#proof">Next →</a></div></div></section>
+<section class="cb-view" data-view="proof" aria-labelledby="h-proof"><div class="wrap"><ol class="cb-line" aria-label="Steps"><li class="done"><a href="#file" data-step="file"><b>1</b><span>Fingerprint</span></a></li><li><a href="#proof" aria-current="step" data-step="proof"><b>2</b><span>Proof file</span></a></li><li><a href="#verify" data-step="verify"><b>3</b><span>Check</span></a></li></ol><h2 id="h-proof" tabindex="-1">Keep the proof</h2><p class="sub">First stamp the fingerprint with the “File proof” contract. Then note here where the entry is.</p>
+<div class="cb-box"><p class="mt-0" id="pf-which"></p><div class="cb-field"><label for="pf-chain">Network</label><select id="pf-chain"></select></div><div class="cb-field"><label for="pf-ref">Transaction (for Bitcoin: block number)</label><input id="pf-ref" class="addr" type="text" autocomplete="off" spellcheck="false" /><p class="err" id="pf-err" role="alert" hidden></p></div><button type="button" class="btn primary" id="pf-save">Download the proof file</button><p class="note mt-14">No entry yet? Leave both fields empty. Such a proof shows that the file is unchanged, but not since when.</p></div><div class="cb-bar"><a class="btn ghost" href="#file">← Back</a><a class="btn primary" href="#verify">Next →</a></div></div></section>
+<section class="cb-view" data-view="verify" aria-labelledby="h-verify"><div class="wrap"><ol class="cb-line" aria-label="Steps"><li class="done"><a href="#file" data-step="file"><b>1</b><span>Fingerprint</span></a></li><li class="done"><a href="#proof" data-step="proof"><b>2</b><span>Proof file</span></a></li><li><a href="#verify" aria-current="step" data-step="verify"><b>3</b><span>Check</span></a></li></ol><h2 id="h-verify" tabindex="-1">Is this the same file?</h2><p class="sub">Choose the proof and the file. The answer comes offline.</p>
+<div class="cb-box"><div class="cb-field"><label for="pc-proof">Proof file</label><input type="file" id="pc-proof" accept=".json,application/json" /></div><div class="cb-field"><label for="pc-file">The file itself</label><input type="file" id="pc-file" /></div><div id="pc-out" class="cb-verdict" role="status" aria-live="polite" hidden></div>
+<p class="note mt-16">Whether the entry really is in the network, and since when, only the network’s explorer can show. The page tells you where to look and what must be written there. Without this page: <a href="/assets/contracts/check.py" download>check.py</a>.</p></div><div class="cb-bar"><a class="btn ghost" href="#proof">← Back</a><a class="btn ghost" href="#choose">Build a contract</a></div></div></section>
+<section class="cb-view" data-view="formula" aria-labelledby="h-formula"><div class="wrap"><ol class="cb-line" aria-label="Steps"><li><a href="#formula" aria-current="step" data-step="formula"><b>1</b><span>Formula</span></a></li><li><a href="#example" data-step="example"><b>2</b><span>Example</span></a></li><li><a href="#costs" data-step="costs"><b>3</b><span>Costs</span></a></li><li><a href="#networks" data-step="networks"><b>4</b><span>Networks</span></a></li><li><a href="#tested" data-step="tested"><b>5</b><span>Tests</span></a></li><li><a href="#questions" data-step="questions"><b>6</b><span>Questions</span></a></li></ol><h2 id="h-formula" tabindex="-1">The formula in seven steps</h2><ol class="cb-seven"><li><b>Say it in one sentence</b><span>Who gives what to whom, when, and what if not.</span></li><li><b>Answer five questions</b><span>Who? What? When? What if? Who can change it?</span></li><li><b>Take audited blocks</b><span>Payments and tokens from OpenZeppelin. Write only what is missing.</span></li><li><b>Remove powers</b><span>For every button: what if a bad person presses it?</span></li><li><b>Try to break it</b><span>Wrong person, too early, twice, zero, in the middle of a payment.</span></li><li><b>Rehearse</b><span>In Remix, then on a test network with free coins.</span></li><li><b>Show everything</b><span>Publish the code and hand over the passport.</span></li><li class="sum"><b>A contract you can check</b><span>Only the network charges money.</span></li></ol><div class="cb-bar"><span></span><a class="btn primary" href="#example">Next →</a></div></div></section>
+<section class="cb-view" data-view="example" aria-labelledby="h-example"><div class="wrap"><ol class="cb-line" aria-label="Steps"><li class="done"><a href="#formula" data-step="formula"><b>1</b><span>Formula</span></a></li><li><a href="#example" aria-current="step" data-step="example"><b>2</b><span>Example</span></a></li><li><a href="#costs" data-step="costs"><b>3</b><span>Costs</span></a></li><li><a href="#networks" data-step="networks"><b>4</b><span>Networks</span></a></li><li><a href="#tested" data-step="tested"><b>5</b><span>Tests</span></a></li><li><a href="#questions" data-step="questions"><b>6</b><span>Questions</span></a></li></ol><h2 id="h-example" tabindex="-1">One example from wish to code</h2><div class="cb-box cb-acc"><details name="ex" open><summary><b>1</b>The wish</summary><div><p>“I put money aside for my driving licence and cannot touch it before 1 June 2028. If something happens to me, my sister can take it half a year later.”</p></div></details><details name="ex"><summary><b>2</b>Five answers</summary><div><p>Who: me, and my sister as backup. What: all coins and tokens inside. When: 1 June 2028; for my sister 180 days later. What if I lose the key: she opens it. Who can change it: nobody.</p></div></details><details name="ex"><summary><b>3</b>Blocks</summary><div><p>From OpenZeppelin: <code>Address</code> sends coins, <code>SafeERC20</code> sends tokens, <code>ReentrancyGuard</code> stops a second withdrawal in the middle of the first. We only wrote the calendar:</p><pre class="cb-code">function _checkOpen() private view {
+    if (backup != address(0) &amp;&amp; msg.sender == backup) {
+        if (block.timestamp &lt; backupFrom) revert StillLocked(backupFrom);
+    } else {
+        if (msg.sender != owner) revert OnlyFor(owner);
+        if (block.timestamp &lt; opensAt) revert StillLocked(opensAt);
+    }
+}</pre></div></details><details name="ex"><summary><b>4</b>Powers we removed</summary><div><p>No emergency exit, no new date, no new owner, no pause. An emergency exit would be the first thing a thief or a weak moment uses.</p></div></details><details name="ex"><summary><b>5</b>Trying to break it</summary><div><p>One second too early, a stranger after 5,000 days, a second withdrawal in the middle of the first, the sister one second too early: all refused. 6 of 6 tests passed. Then we planted a bug that opens the capsule one second early, and the tests caught it.</p></div></details><details name="ex"><summary><b>6</b>Rehearsal and passport</summary><div><p>Choose “Time capsule”, take the practice addresses, and you hold the same contract with your own date. <a href="#choose">Try it</a></p></div></details></div><div class="cb-bar"><a class="btn ghost" href="#formula">← Back</a><a class="btn primary" href="#costs">Next →</a></div></div></section>
+<section class="cb-view" data-view="costs" aria-labelledby="h-costs"><div class="wrap"><ol class="cb-line" aria-label="Steps"><li class="done"><a href="#formula" data-step="formula"><b>1</b><span>Formula</span></a></li><li class="done"><a href="#example" data-step="example"><b>2</b><span>Example</span></a></li><li><a href="#costs" aria-current="step" data-step="costs"><b>3</b><span>Costs</span></a></li><li><a href="#networks" data-step="networks"><b>4</b><span>Networks</span></a></li><li><a href="#tested" data-step="tested"><b>5</b><span>Tests</span></a></li><li><a href="#questions" data-step="questions"><b>6</b><span>Questions</span></a></li></ol><h2 id="h-costs" tabindex="-1">What is free and what never is</h2><p><span class="cb-tag">free</span> This builder, the code, the tests, Remix, test networks, publishing the source (some explorers want a free account).</p>
+<p><span class="cb-tag pay">network fee</span> The launch and every action on a main network. The fee goes to the network, not to us.</p>
+<div class="table-scroll"><table><caption class="zc-visually-hidden">Network fees in dollars</caption><thead><tr><th scope="col">24 Dec 2026</th><th scope="col" class="num">Ethereum</th><th scope="col" class="num">Base</th><th scope="col" class="num">Arbitrum</th></tr></thead><tbody><tr><th scope="row">File proof, launch</th><td class="num">$0.039</td><td class="num">$0.0030</td><td class="num">$0.011</td></tr><tr><th scope="row">Safe deal, launch</th><td class="num">$0.121</td><td class="num">$0.0093</td><td class="num">$0.036</td></tr><tr><th scope="row">Pay in parts, launch</th><td class="num">$0.102</td><td class="num">$0.0079</td><td class="num">$0.030</td></tr><tr><th scope="row">Time capsule, launch</th><td class="num">$0.051</td><td class="num">$0.0040</td><td class="num">$0.015</td></tr><tr><th scope="row">Token without an owner, launch</th><td class="num">$0.059</td><td class="num">$0.0046</td><td class="num">$0.018</td></tr><tr><th scope="row">Stamp one file</th><td class="num">$0.0093</td><td class="num">$0.0007</td><td class="num">$0.0028</td></tr></tbody></table></div>
+<details name="cost"><summary>Prices jump</summary><div><p>That was a cheap day. At a gas price of 10 gwei, launching a “Safe deal” on Ethereum would cost about $18.13 instead of $0.121. The next Ethereum upgrade, Glamsterdam, makes storing data dearer: in our local network with its draft rules a launch needed 6.2 to 6.9 times as much gas.</p></div></details><details name="cost"><summary>Where the numbers come from</summary><div><p>Gas we measured × the gas price × the coin price shown by the network’s explorer: <a href="https://etherscan.io/gastracker" rel="noopener">Ethereum</a> 0.067 gwei, $1530.96; <a href="https://basescan.org/gastracker" rel="noopener">Base</a> 0.005 gwei, $1574.75; <a href="https://arbiscan.io/gastracker" rel="noopener">Arbitrum</a> 0.02 gwei, $1515.65. Ethereum and Base were read on 24 December, Arbitrum on 23 December 2026. Base adds a small charge for writing data to Ethereum.</p></div></details><details name="cost"><summary>Can someone else pay the fee?</summary><div><p>Yes, but it does not disappear. A <strong>paymaster</strong> is a contract that pays for other people’s actions from a sponsor’s deposit (<a href="https://docs.erc4337.io/paymasters/index.html" rel="noopener">ERC-4337</a>). It needs a smart wallet and a service behind it. Coinbase, for example, charges the gas plus 7% on Base (<a href="https://docs.cdp.coinbase.com/paymaster/faqs" rel="noopener">its FAQ, October 2026</a>). VERAQIS sponsors no fees.</p></div></details><div class="cb-bar"><a class="btn ghost" href="#example">← Back</a><a class="btn primary" href="#networks">Next →</a></div></div></section>
+<section class="cb-view" data-view="networks" aria-labelledby="h-networks"><div class="wrap"><ol class="cb-line" aria-label="Steps"><li class="done"><a href="#formula" data-step="formula"><b>1</b><span>Formula</span></a></li><li class="done"><a href="#example" data-step="example"><b>2</b><span>Example</span></a></li><li class="done"><a href="#costs" data-step="costs"><b>3</b><span>Costs</span></a></li><li><a href="#networks" aria-current="step" data-step="networks"><b>4</b><span>Networks</span></a></li><li><a href="#tested" data-step="tested"><b>5</b><span>Tests</span></a></li><li><a href="#questions" data-step="questions"><b>6</b><span>Questions</span></a></li></ol><h2 id="h-networks" tabindex="-1">One file, one passport, one address</h2><div class="cb-grid3">
+<div class="cb-box"><h3>The address is the proof</h3><p>It is a fingerprint of code and terms together. Whoever has the description file can compute it again. Nobody has to trust us.</p></div>
+<div class="cb-box"><h3>The same on EVM networks</h3><p>EVM is the common “engine” of Ethereum, Base, Arbitrum, Polygon and many others. The contracts do not know about each other: money on Base stays on Base.</p></div>
+<div class="cb-box"><h3>On any device</h3><p>A current browser is enough, offline too after the first visit. Without the page, a small Python program does the same check: <a href="/assets/contracts/check.py" download>check.py</a>.</p></div></div>
+<details name="net"><summary>What was tested</summary><div><p>All 19 sample contracts were launched through the factory under six generations of EVM rules (Paris, Shanghai, Cancun, Prague, Osaka and the coming Amsterdam) with six network numbers. The address was the predicted one every time. This was a local network inside our test program: we have launched nothing on a public network.</p></div></details><details name="net"><summary>What a network must have</summary><div><p>EVM rules of the Paris generation or newer, and the factory at <code>0x4e59b44847b379578588920cA78FbF26c0B4956C</code>. The proposed standard <a href="https://eips.ethereum.org/EIPS/eip-7997" rel="noopener">EIP-7997</a> says it is already on Ethereum Mainnet and most other networks. The OP Stack, on which Base and OP Mainnet are built, <a href="https://specs.optimism.io/protocol/preinstalls.html" rel="noopener">includes it from the start</a>.</p></div></details><details name="net"><summary>Where it is different</summary><div><ul><li>Contracts that use a token get another address on each network, because the token has another address there.</li><li>On networks that <a href="https://docs.zksync.io/zksync-protocol/era-vm/differences/contract-deployment" rel="noopener">launch contracts in their own way</a>, such as ZKsync Era, we tested nothing and promise nothing.</li><li>TON is not an EVM network and needs its own code. We wrote it for “File proof” that is open to everyone: 151 checks passed in a local TON network, 7 of 7 planted bugs were caught. The other templates do not exist for TON.</li><li>For Bitcoin and Solana there are no contracts here. A proof file can only note where a fingerprint was written.</li></ul></div></details><div class="cb-bar"><a class="btn ghost" href="#costs">← Back</a><a class="btn primary" href="#tested">Next →</a></div></div></section>
+<section class="cb-view" data-view="tested" aria-labelledby="h-tested"><div class="wrap"><ol class="cb-line" aria-label="Steps"><li class="done"><a href="#formula" data-step="formula"><b>1</b><span>Formula</span></a></li><li class="done"><a href="#example" data-step="example"><b>2</b><span>Example</span></a></li><li class="done"><a href="#costs" data-step="costs"><b>3</b><span>Costs</span></a></li><li class="done"><a href="#networks" data-step="networks"><b>4</b><span>Networks</span></a></li><li><a href="#tested" aria-current="step" data-step="tested"><b>5</b><span>Tests</span></a></li><li><a href="#questions" data-step="questions"><b>6</b><span>Questions</span></a></li></ol><h2 id="h-tested" tabindex="-1">How it was tested</h2><div class="cb-grid3 cb-nums">
+<div class="cb-box"><h3 class="cb-big">1,092</h3><p>checks of the published code and of this page’s computations in a local network. 0 failed.</p></div>
+<div class="cb-box"><h3 class="cb-big">137</h3><p>ready tests in 19 download kits, exactly as you get them. 0 failed.</p></div>
+<div class="cb-box"><h3 class="cb-big">22 of 22</h3><p>planted bugs caught. We broke the contracts on purpose to see whether the tests notice.</p></div></div>
+<h3 class="mt-22">What this builder refuses to make</h3><ul class="cb-no"><li>Hidden minting</li><li>Blacklists</li><li>Taxes on transfers</li><li>Trading switches</li><li>Pyramids and “guaranteed income”</li><li>Gambling</li><li>Mixers that hide money</li></ul>
+<details name="test"><summary>Why you can rely on that</summary><div><p>There are no such templates and no hidden switches. The passport names every action the code allows: our build stops if one is missing. A description file that promises something else is refused.</p></div></details><details name="test"><summary>Compiler, known bugs, random calls</summary><div><p>Compiler Solidity 0.8.39, OpenZeppelin Contracts 5.6.1 (the latest audited release). 3,654 random calls by random people at random times: no money was created, lost or sent to a third person. 0.8.39 has <a href="https://docs.soliditylang.org/en/latest/bugs.html" rel="noopener">three known bugs</a>. Two need features we do not use. The third sits in one optimizer step, and without that step our code comes out identical, so it is not affected.</p></div></details><div class="cb-bar"><a class="btn ghost" href="#networks">← Back</a><a class="btn primary" href="#questions">Next →</a></div></div></section>
+<section class="cb-view" data-view="questions" aria-labelledby="h-questions"><div class="wrap"><ol class="cb-line" aria-label="Steps"><li class="done"><a href="#formula" data-step="formula"><b>1</b><span>Formula</span></a></li><li class="done"><a href="#example" data-step="example"><b>2</b><span>Example</span></a></li><li class="done"><a href="#costs" data-step="costs"><b>3</b><span>Costs</span></a></li><li class="done"><a href="#networks" data-step="networks"><b>4</b><span>Networks</span></a></li><li class="done"><a href="#tested" data-step="tested"><b>5</b><span>Tests</span></a></li><li><a href="#questions" aria-current="step" data-step="questions"><b>6</b><span>Questions</span></a></li></ol><h2 id="h-questions" tabindex="-1">Questions</h2><div class="cb-box cb-acc"><details name="faq" open><summary>Is it really free?</summary><div><p>Yes. The builder, the code (MIT licence), the passport and the tests cost nothing, and there is no fee for VERAQIS inside the contracts. Only the network takes money: a fee for the launch and for every action on a main network.</p></div></details><details name="faq"><summary>Do you see my wallet or my data?</summary><div><p>No. The page never asks for a wallet, a key or an account. Everything you type stays in this browser tab, and the page’s security policy forbids connections to any other site.</p></div></details><details name="faq"><summary>Has the code been audited?</summary><div><p>The building blocks from OpenZeppelin have been audited. Our own part has not: it was tested, not audited by an outside firm. The results are on this page. For a large sum, order an audit first.</p></div></details><details name="faq"><summary>Can a launched contract be fixed?</summary><div><p>No. That is the point: nobody can change it, neither you nor we. Practise on a test network first, and if the terms change, launch a new contract.</p></div></details></div><p class="cb-under">We promise no profit and give no investment or legal advice.</p><div class="cb-bar"><a class="btn ghost" href="#tested">← Back</a><a class="btn ghost" href="#choose">Build a contract</a></div></div></section>
+<div id="cb-toast" class="cb-toast" role="status" hidden></div>
+</main>
+<footer><div class="wrap">VERAQIS　·　<a href="/">Home</a>　·　<a href="/privacy.html">Privacy</a>　·　<a href="/contact.html">Contact</a></div></footer>
+</body>
+</html>

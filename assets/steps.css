@@ -1,0 +1,14 @@
+/* One step at a time: the bar with back and next (assets/steps.js, the test blockchain) */
+.st-bar{position:sticky;bottom:0;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(14px,calc((100% - 1032px)/2)) max(10px,env(safe-area-inset-bottom));background:#fff;border:0;border-top:1px solid #dcdcec;border-radius:0;margin:26px 0 0;min-height:0;flex-wrap:nowrap;box-shadow:0 -8px 26px #1a19310f}
+.st-bar button,.st-bar a{font:650 15px/1.25 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:46px;border-radius:13px;padding:9px 18px;border:1px solid #c9c9de;background:#fff;color:#1a1931;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;text-align:left}
+.st-bar .st-next{background:#5731c3;border-color:#5731c3;color:#fff}
+.st-bar .st-next:hover{background:#4522a8}
+.st-bar button:disabled{visibility:hidden}
+.st-bar .st-count{font-size:14px;color:#585971;white-space:nowrap}
+.st-bar [hidden]{display:none}
+.st-on :is(h1,h2,h3)[tabindex="-1"]:focus{outline:none;box-shadow:none}
+[data-steps] [hidden],[data-only][hidden]{display:none!important}
+@media(max-width:560px){.st-bar{gap:10px;padding-left:12px;padding-right:12px}.st-bar button,.st-bar a{padding:8px 15px}.st-bar .st-back{flex:none}.st-bar .st-back span{display:none}}
+@media print{.st-bar{display:none}}
+/* under the site header where that one stays in place */
+@media(min-width:931px) and (min-height:541px){[data-steps]{scroll-margin-top:72px}}

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Carry the one: a machine that adds | VERAQIS Academy</title>
+<meta name="description" content="An abacus with room for one bead on each rod. Two beads? Take them off and push one onto the next rod. That is the whole secret of adding." />
+<link rel="canonical" href="https://veraqis.tech/academy/computer-zero/carry-the-one/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/computer-zero/carry-the-one/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/computer-zero/carry-the-one/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/computer-zero/carry-the-one/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Carry the one: a machine that adds" />
+<meta property="og:description" content="An abacus with room for one bead on each rod. Two beads? Take them off and push one onto the next rod. That is the whole secret of adding." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/computer-zero/carry-the-one/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Academy", "item": "https://veraqis.tech/academy/"}, {"@type": "ListItem", "position": 3, "name": "Computers from zero", "item": "https://veraqis.tech/academy/computer-zero/"}, {"@type": "ListItem", "position": 4, "name": "Carry the one: a machine that adds", "item": "https://veraqis.tech/academy/computer-zero/carry-the-one/"}]}, {"@type": "LearningResource", "name": "Carry the one: a machine that adds", "description": "An abacus with room for one bead on each rod. Two beads? Take them off and push one onto the next rod. That is the whole secret of adding.", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Computers from zero", "url": "https://veraqis.tech/academy/computer-zero/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header class="vh"><nav aria-label="Main">
+<a class="vlogo" href="/" aria-label="VERAQIS home"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Courses</span></a><a href="/academy/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D Lab</span></a><a href="/play/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Games</span></a><a href="/news/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>News</span></a><a href="/tools/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Tools</span></a></div>
+<div class="vactions"><a href="/academy/ru/computer-zero/carry-the-one/" hreflang="ru" lang="ru" aria-label="RU: Русская версия" title="Русская версия">RU</a>
+<a href="/#catalog" aria-label="Search catalog"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Menu" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button><a class="vfallback" href="/#catalog">All</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">All sections</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Close">×</button></div><div class="vmenu"><a href="/"><span>Home</span></a><a href="/#catalog"><span>Find a topic</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Learn</p><div class="vmenu"><a href="/academy/"><span>All courses</span></a><a href="/academy/computer-zero/lamp-and-bit/"><span>First lesson</span></a><a href="/academy/qc-lab/lab3d/"><span>3D lab</span></a><a href="/academy/qc-lab/q100/"><span>Q100 simulator</span></a><a href="/academy/code/"><span>Code: Python and JavaScript</span></a><a href="/academy/profile/"><span>My progress</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Practise and play</p><div class="vmenu"><a href="/play/neon-rift/"><span>Neon Rift</span></a><a href="/play/#arcade"><span>Mini-games</span></a><a href="/chain/"><span>Test blockchain</span></a><a href="/chain/quantum/"><span>Quantum attacks on blockchains</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Tools</p><div class="vmenu"><a href="/studio/engine/"><span>Recover files</span></a><a href="/contracts/" hreflang="ru"><span>Contracts</span> <small class="ven">RU / DE</small></a><a href="/contracts/builder/"><span>Free smart contracts</span></a><a href="/mobile.html"><span>Android app</span></a><a href="/download.html"><span>Downloads</span></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Knowledge and help</p><div class="vmenu"><a href="/news/"><span>News</span></a><a href="/guides/"><span>Guides</span></a><a href="/research/"><span>Research</span></a><a href="/docs.html"><span>Documentation</span></a><a href="/sqlite/"><span>SQLite</span></a><a href="/archives/"><span>Archives</span></a><a href="/contact.html"><span>Contact</span></a><a href="/privacy.html"><span>Privacy</span></a></div></div>
+</div></div></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/computer-zero/">Computers from zero</a> · lesson 5 / 8</p>
+<h1>Carry the one: a machine that adds</h1>
+<p class="lead">An abacus with room for one bead on each rod. Two beads? Take them off and push one onto the next rod. That is the whole secret of adding.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/computer/carry-the-one.jpg" alt="An abacus with five upright rods marked 16, 8, 4, 2 and 1. One red bead lies on each of the rods 8, 4 and 1." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">One bead on the rods 8, 4 and 1. The abacus shows 13.</figcaption></figure>
+<div class="ac-story"><p class="who">Why you need this</p><p>At the till the prices run up: 5, then 2, then 12 more. Adding is one of the most common jobs a computer has, and all it has for it are gates. A trick from school helps: carry the one.</p><p><a href="#ac-widget">Hands first? Drop a bead ↓</a></p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>An abacus where every rod has room for one bead. When a second bead comes, take both off and push one bead onto the next rod to the left.</p></div>
+<div class="ac-tiny"><p>1 + 1. Two beads on the rod “1” are one too many. Take both off and put one on the rod “2”. You read <b>10</b>: one two and no ones.</p><p class="ac-formula">1 + 1 = 10</p></div>
+<h2>Column by column</h2><p>Go from right to left and count the beads in every column:</p>
+<ul><li>no beads: write 0;</li><li>one bead: write 1;</li><li>two beads: write 0, and one bead moves to the left;</li><li>three beads: write 1, and one bead moves to the left.</li></ul>
+<p>The bead that moves on is called the <strong>carry</strong>. Here is 3 + 1:</p>
+<pre>  1 1      carry
+  0 1 1    3
++ 0 0 1    1
+  1 0 0    4</pre>
+<h2>Two gates that add</h2><p>Look at one column with two beads coming in, A and B. A bead moves on only when both are there. That is AND, the safe with two locks.</p>
+<p>One bead stays when there is exactly one, not both. This gate is called <strong>XOR</strong>: one or the other, but not both together. The two gates side by side add two bits. Such a part is called a <strong>half adder</strong>.</p>
+<h2>Four in a row</h2><p>A column in the middle has a third guest: the carry from its right neighbour. A part that adds three bits is called a <strong>full adder</strong>. Put four of them in a row, and the machine can add up to 15.</p>
+<p>And if the last bead has no rod to go to? It is lost: with four rods 15 + 1 gives 0. This is called <strong>overflow</strong>. An old mileage counter in a car does the same when it jumps from 999999 to 000000.</p>
+<h2>Where you meet it today</h2><p>You pick up a coin in a game, and the score jumps by 10. An adder like this one has just done its job.</p>
+<div class="ac-remember"><p>Two beads on one rod: take both off, push one to the left. 1 + 1 = 10.</p></div>
+<p class="ac-can">Add any two binary numbers on paper and say which gates do it in a chip. Next, the machine needs a place to keep the answer.</p></div>
+<h2>Try it</h2>
+<div id="ac-widget"><noscript>This part needs JavaScript.</noscript></div>
+<h2>Tasks</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Lesson complete. In your toolbox now: <strong>an adder</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/computer-zero/locks-and-doors/">← Locks and doors: how a machine decides</a><a class="btn primary" href="/academy/computer-zero/the-latch/">The bolt that remembers: memory →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "computer-zero", "slug": "carry-the-one", "badge": "Abacus master", "bonus": 50, "widget": {"name": "k0-abacus", "opts": {}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "A bead already lies on the rod, and a second one comes. What do you do?", "level": 1, "options": ["Leave both: there is room for more", "Take both off and push one onto the next rod to the left", "Take both off, and that is all", "Push both onto the next rod"], "digest": "4db5deff3c7938d500eb131ea4e3e8ee09e5a6b60881d343c94faa5e1ae967c7"}, {"id": "t2", "type": "input", "points": 5, "q": "Three beads have met in one column. How many stay there after the trade?", "hint": "Two of the three go away as a pair.", "level": 1, "kind": "num", "digest": "db173f70f00030155c9a3fecdb7e6fb188fef6bd5e1643227de8398c5617e771"}, {"id": "t3", "type": "input", "points": 10, "q": "Add <code>0101 + 0010</code>. Give four digits.", "hint": "No column has two beads. Just put them together.", "example": "<p>Let us add <code>0010 + 1000</code>.</p><ol><li>From the right: 0 + 0 = 0, 1 + 0 = 1.</li><li>Then 0 + 0 = 0 and 0 + 1 = 1.</li><li>Together: <b>1010</b>. Check: 2 + 8 = 10.</li></ol>", "level": 2, "kind": "bin", "digest": "c664a217fc68d9c03b0a112dcbe0c58962cca3855f25ce330fff9f9408603cce"}, {"id": "t4", "type": "input", "points": 15, "q": "Add <code>0110 + 0011</code>. This time some beads move.", "hint": "The second column from the right has two beads: write 0, carry 1.", "example": "<p>Let us add <code>0011 + 0010</code>.</p><ol><li>From the right: 1 + 0 = <b>1</b>.</li><li>1 + 1 is two beads: write <b>0</b>, carry 1.</li><li>0 + 0 and the carry: <b>1</b>. The last column: <b>0</b>.</li><li>Together: <b>0101</b>. Check: 3 + 2 = 5.</li></ol>", "level": 2, "kind": "bin", "digest": "445257680e5be06997169735778e84a70f10c55c21a3d9104ff27d7ae61f43a3"}, {"id": "t5", "type": "input", "points": 15, "q": "Add <code>1011 + 0110</code>. The answer needs a fifth digit. Write all five.", "hint": "Check yourself with ordinary numbers: 11 + 6.", "explain": "With only four rods the machine would lose the left 1 and show 0001. That is overflow.", "example": "<p>Let us add <code>1001 + 1010</code>.</p><ol><li>From the right: 1 + 0 = <b>1</b>, 0 + 1 = <b>1</b>, 0 + 0 = <b>0</b>.</li><li>1 + 1 is two beads: write <b>0</b>, and one moves to a fifth rod: <b>1</b>.</li><li>Together: <b>10011</b>. Check: 9 + 10 = 19 = 16 + 2 + 1.</li></ol>", "level": 2, "kind": "bin", "digest": "ac4d68baa4bf15f092ac51a678766663af4df0838cb4248017b1b63cf96cd0b8"}, {"id": "t6", "type": "code", "points": 20, "q": "A half adder as a program: one column, two beads at most. The function must return two numbers: the digit that stays and the carry. The carry is ready. The digit is still always 0.", "hint": "The sign <code>%</code> gives what is left over when you divide. <code>beads % 2</code> is what is left after taking out the pairs.", "example": "<p>Eggs are packed in boxes of six.</p><ol><li>There are 20 eggs. Full boxes: 20 divided by 6 gives 3.</li><li>What is left over: <code>eggs % 6</code>, that is 20 − 18 = 2.</li><li>Answer: <b>3</b> boxes and <b>2</b> eggs left.</li></ol>", "level": 3, "starter": {"py": "def half_adder(a, b):\n    beads = a + b            # 0, 1 or 2 beads\n    carry = beads // 2       # how many pairs go away\n    digit = 0                # fix this line: what is left when the pairs are gone?\n    return [digit, carry]\n", "js": "function half_adder(a, b) {\n  const beads = a + b;                  // 0, 1 or 2 beads\n  const carry = Math.floor(beads / 2);  // how many pairs go away\n  const digit = 0;                      // fix this line: what is left when the pairs are gone?\n  return [digit, carry];\n}\n"}, "check": {"fn": "half_adder", "cases": [[[0, 0], [0, 0]], [[0, 1], [1, 0]], [[1, 0], [1, 0]], [[1, 1], [0, 1]]]}}, {"id": "t7", "type": "code", "points": 20, "q": "A full adder. It is the same program, but a third guest comes: the carry from the right neighbour. The function gets it and does not count it.", "hint": "The third guest is called <code>carry_in</code>.", "explain": "Join four of these, and you have the adder from the lesson.", "example": "<p>People from three floors get into a lift.</p><ol><li>First floor <code>a</code>, second <code>b</code>, third <code>c</code>.</li><li>All together: <code>people = a + b + c</code>.</li><li>Check: 1, 2 and 2 make <b>5</b>.</li></ol>", "level": 3, "starter": {"py": "def full_adder(a, b, carry_in):\n    beads = a + b            # fix this line: count the third guest too\n    return [beads % 2, beads // 2]\n", "js": "function full_adder(a, b, carry_in) {\n  const beads = a + b;       // fix this line: count the third guest too\n  return [beads % 2, Math.floor(beads / 2)];\n}\n"}, "check": {"fn": "full_adder", "cases": [[[0, 0, 0], [0, 0]], [[0, 0, 1], [1, 0]], [[0, 1, 0], [1, 0]], [[0, 1, 1], [0, 1]], [[1, 0, 0], [1, 0]], [[1, 0, 1], [0, 1]], [[1, 1, 0], [0, 1]], [[1, 1, 1], [1, 1]]]}}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Proof-first safety tools.</p>
+      </div>
+      <div>
+        <div class="colhead">Fix an error</div>
+        <a href="/guides/repair-corrupted-zip/">Corrupted ZIP file</a>
+        <a href="/guides/zip-file-wont-open/">A ZIP that will not open</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/guides/compressed-zipped-folder-is-invalid/">“Compressed (zipped) Folder is invalid”</a>
+        <a href="/guides/7-zip-errors/">7-Zip error messages</a>
+        <a href="/guides/tar-gz-errors/">tar / gzip: unexpected end of file</a>
+        <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
+        <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Repair a file</div>
+        <a href="/engine/structural-repair/">ZIP, TAR, GZIP, ISO repair</a>
+        <a href="/engine/repair-pdf/">Repair a PDF</a>
+        <a href="/engine/recover-office-documents/">Recover DOCX, XLSX, PPTX</a>
+        <a href="/engine/recover-sqlite-database/">Recover a SQLite database</a>
+        <a href="/engine/7z-recovery/">Recover a 7z archive</a>
+        <a href="/engine/open-rar-online/">Open a RAR file online</a>
+        <a href="/engine/check-file-integrity/">Check if a file is corrupted</a>
+        <a href="/tools/">All browser tools</a>
+      </div>
+      <div>
+        <div class="colhead">Products</div>
+        <a href="/studio/engine/">Full engine — free in your browser</a>
+        <a href="/engine/">How the engine works</a>
+        <a href="/recovery.html">Verified ZIP recovery</a>
+        <a href="/mobile.html">VERAQIS Archiver for Android</a>
+        <a href="/studio/">VERAQIS Studio (in-browser)</a>
+        <a href="/download.html">Downloads &amp; release status</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <div class="colhead">Evidence</div>
+        <a href="/reference/evidence-model/">Evidence model</a>
+        <a href="/testing.html">Test record</a>
+        <a href="/research/">Research</a>
+        <a href="/formats/zip/">ZIP format reference</a>
+        <a href="/formats/">All format references</a>
+        <a href="/play/">Archive safety games</a>
+        <a href="/reference/">Reference &amp; glossary</a>
+        <a href="/reports.html">Reports &amp; verification</a>
+      </div>
+      <div>
+        <div class="colhead">Company</div>
+        <a href="/about.html">About VERAQIS</a>
+        <a href="/contact.html">Contact / Support</a>
+        <a href="/security.html">Security</a>
+        <a href="/changelog.html">Changelog</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · offline-first, no telemetry · <span class="mono">v0.2.1 beta</span> ·
+      this site is statically hosted and does not upload files or send telemetry.
+      <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>
