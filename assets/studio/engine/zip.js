@@ -3,6 +3,8 @@
 // check the bytes. Plain ZIP only, so the total must stay under 4 GiB and
 // 65,535 entries; beyond that the page offers the files one by one instead.
 
+import { t as text } from './messages.js';
+
 const TABLE = (() => {
   const t = new Uint32Array(256);
   for (let n = 0; n < 256; n++) {
@@ -27,7 +29,7 @@ function dosDateTime(d) {
 
 /** files: [{ name, bytes: Uint8Array }] → Blob (application/zip). */
 export function buildZip(files, now = new Date()) {
-  if (files.length > 0xffff) throw new Error('Too many files for one ZIP; download them one by one.');
+  if (files.length > 0xffff) throw new Error(text('zip.tooMany'));
   const enc = new TextEncoder();
   const { time, date } = dosDateTime(now);
   const body = [];
@@ -37,7 +39,7 @@ export function buildZip(files, now = new Date()) {
     const name = enc.encode(f.name);
     const size = f.bytes.length;
     if (size >= 0xffffffff || offset + 30 + name.length + size >= 0xffffffff) {
-      throw new Error('These files add up to more than 4 GiB; download them one by one.');
+      throw new Error(text('zip.tooBig'));
     }
     const crc = crc32(f.bytes);
     const lh = new DataView(new ArrayBuffer(30));

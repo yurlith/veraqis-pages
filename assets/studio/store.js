@@ -240,6 +240,8 @@ export async function deleteAllLocalData(store) {
       const r = indexedDB.deleteDatabase('veraqis-engine');
       r.onsuccess = r.onerror = r.onblocked = () => resolve();
     });
+    // An engine page that is open in another tab holds the same list in memory.
+    if (globalThis.BroadcastChannel) { const ch = new BroadcastChannel('veraqis-engine'); ch.postMessage('forget'); setTimeout(() => ch.close(), 500); }
     result.engineHistory = true;
   } catch (e) { result.errors.push('engine history: ' + (e && e.message)); }
   // The caches just cleared held the application shell, which is our code rather

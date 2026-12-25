@@ -8,12 +8,11 @@
 // No DOM, no network. Runs in the worker.
 
 import { analyzeArchive, readerFromBlob, STATUS } from '../zip-checker/zip-core.js';
+import { secondLook } from '../zip-checker/second-look.js';
 import { StudioError, ERR, toStudioError } from './errors.js';
 import { STAGE, ENGINE_RESULT_SCHEMA } from './protocol.js';
 import { extractVerifiedEntry as runExtraction, EXTRACT_ENGINE_VERSION, probeDeflateRaw } from './extract.js';
 import { classifyZipFamily, nestedArchivesOf, extOf } from './zip-family.js';
-import { wasmZipEngine } from './wasm-engine.js';
-export { wasmZipEngine };
 
 export { ENGINE_RESULT_SCHEMA };
 
@@ -96,6 +95,7 @@ export const zipEngine = {
         (p) => onProgress(mapStage(p)),
         signal
       );
+      if (options.verifyCrc !== false) raw = await secondLook(file, raw);
     } catch (e) {
       throw toStudioError(e, ERR.STRUCTURE_INVALID, STAGE.REPORT);
     }
@@ -157,14 +157,10 @@ function mapStage(p) {
 
 /* ------------------------------------------------------------------ registry */
 
-// Phase G / G4 (docs/web-studio/WASM_FEASIBILITY.md): wasmZipEngine first —
-// selectEngine() tries it before zipEngine, and its own detect() refuses
-// (claims:false) unless CAPABILITY.WASM_ZIP_CORE is enabled, so zipEngine is
-// what actually runs whenever the capability is off, the file exceeds the
-// size this engine keeps unbounded in memory, or detect() throws for any
-// other reason — the same fallback shape every other capability probe here
-// already uses, not new machinery.
-const REGISTRY = [wasmZipEngine, zipEngine];
+// One engine on purpose. The WebAssembly core (wasm-engine.js) reads the structure only: it compares no
+// contents with their checksums and gives entries no ids, so with it in front the content check, the setting
+// “Recompute checksums” and the verified download did nothing. It stays out until it can do all three.
+const REGISTRY = [zipEngine];
 
 export function listEngines() {
   return REGISTRY.map((e) => ({

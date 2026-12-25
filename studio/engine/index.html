@@ -7,12 +7,13 @@
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <link rel="alternate" type="application/atom+xml" title="VERAQIS Research" href="/feed.xml" />
 <title>The full VERAQIS engine, free in your browser | VERAQIS Studio</title>
-<meta name="description" content="The full VERAQIS engine, free in your browser: analysis, recovery, repair data, signatures, safe extraction and RAR. Runs on your device — nothing uploaded." />
+<meta name="description" content="Check a damaged ZIP, 7z, RAR, SQLite, Office or PDF file, get back what can be proven, and protect the rest. Free, in your browser, nothing uploaded." />
 <link rel="canonical" href="https://veraqis.tech/studio/engine/" />
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
 <link rel="manifest" href="/manifest.webmanifest" />
 <meta name="theme-color" content="#1b1233" />
 <link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/steps.css" />
 <link rel="stylesheet" href="/assets/studio/engine/engine.css" />
 <link rel="modulepreload" href="/assets/studio/engine/app.js" />
 <meta property="og:type" content="website" />
@@ -37,7 +38,7 @@
     {
       "@type": "WebPage", "@id": "https://veraqis.tech/studio/engine/#webpage", "url": "https://veraqis.tech/studio/engine/", "name": "The full VERAQIS engine, free in your browser | VERAQIS Studio",
       "description": "Every function of the VERAQIS engine — analysis, recovery, repair data, encryption, signatures, safe extraction and RAR — running on your own device in the browser. No upload, no account, no license, no charge.",
-      "isPartOf": { "@id": "https://veraqis.tech/#website" }, "dateModified": "2026-11-22", "inLanguage": "en"
+      "isPartOf": { "@id": "https://veraqis.tech/#website" }, "dateModified": "2026-12-25", "inLanguage": "en"
     },
     {
       "@type": "SoftwareApplication", "@id": "https://veraqis.tech/studio/engine/#app", "name": "VERAQIS full engine (web)",
@@ -77,91 +78,99 @@
 </div></div></header>
 
 <main id="content">
-<div class="page-head">
+<div class="page-head ex-head">
   <div class="wrap">
     <div class="crumb"><a href="/">VERAQIS</a> / <a href="/studio/">Studio</a> / Full engine</div>
-    <h1>The full engine, free in your browser</h1>
-    <p class="lead">Every function of the VERAQIS engine — analysis, recovery, repair data, encryption,
-      signatures, safe extraction and RAR — runs here, on your device. No upload, no account, no
-      license, no charge.</p>
-    <p id="ex-status" class="ex-status ex-status--loading" role="status">Loading the engine…</p>
-    <noscript><div class="callout warn"><strong>The engine needs JavaScript and WebAssembly.</strong>
-      Nothing on this page works without them; the explanation below still applies.</div></noscript>
+    <h1>Recover, check and protect files</h1>
+    <p class="lead">Damaged archives, databases and documents: find out what is broken, get back what can be proven,
+      and protect the rest. Free, in your browser. Nothing is uploaded.</p>
+    <noscript><div class="callout warn"><strong>This tool needs JavaScript and WebAssembly.</strong>
+      Nothing here works without them; the explanation below still applies.</div></noscript>
   </div>
 </div>
-<section>
-  <div class="wrap">
-    <h2 class="mt-0">1. Your files</h2>
-    <div id="ex-drop" class="ex-drop ex-files-panel">
-      <p><strong>Drop files or folders here</strong></p>
-      <p class="ex-buttons">
-        <button type="button" id="ex-pick-files" class="btn primary">Add files</button>
-        <button type="button" id="ex-pick-folder" class="btn ghost">Add a folder</button>
-        <button type="button" id="ex-pool-clear" class="btn ghost" hidden>Remove all</button>
-      </p>
-      <p class="note">Files are read where they are. Nothing is uploaded: this page is not allowed to
-        connect anywhere except veraqis.tech, and veraqis.tech only serves the page.</p>
-      <input type="file" id="ex-add-files" class="ex-hidden-input" multiple tabindex="-1" aria-hidden="true" />
-      <input type="file" id="ex-add-folder" class="ex-hidden-input" webkitdirectory multiple tabindex="-1" aria-hidden="true" />
+<section class="ex-toolbox">
+  <div class="wrap" id="tool">
+    <ol id="ex-steps" class="ex-steps"><li>Files</li><li>What to do</li><li>Options</li><li>Result</li></ol>
+    <div data-step="files">
+      <h2 class="mt-0">Your files</h2>
+      <div id="ex-drop" class="ex-drop">
+        <p><strong>Drop files or folders here</strong></p>
+        <p class="ex-buttons">
+          <button type="button" id="ex-pick-files" class="btn primary">Add files</button>
+          <button type="button" id="ex-pick-folder" class="btn ghost">Add a folder</button>
+          <button type="button" id="ex-pool-clear" class="btn ghost" hidden>Remove all</button>
+        </p>
+        <p class="note">Files stay on this device. They are read where they are and never changed.</p>
+        <input type="file" id="ex-add-files" class="ex-hidden-input" multiple tabindex="-1" aria-hidden="true" />
+        <input type="file" id="ex-add-folder" class="ex-hidden-input" webkitdirectory multiple tabindex="-1" aria-hidden="true" />
+      </div>
+      <ul id="ex-pool" aria-label="Your files"></ul>
     </div>
-    <ul id="ex-pool" aria-label="Your files"></ul>
-
-    <h2>2. Pick a function</h2>
-    <nav id="ex-jump" aria-label="Function groups"></nav>
-    <div class="ex-toggles">
-      <label><input type="checkbox" id="ex-experimental" /> Show experimental methods</label>
-      <label><input type="checkbox" id="ex-advanced" /> Show advanced and developer tools</label>
+    <div data-step="do" hidden>
+      <div id="ex-do"></div>
+      <div class="ex-toggles" id="ex-toggles" hidden>
+        <label><input type="checkbox" id="ex-experimental" /> Show experimental methods</label>
+        <label><input type="checkbox" id="ex-advanced" /> Show advanced and developer tools</label>
+      </div>
     </div>
-    <div id="ex-groups"></div>
+    <div data-step="fn" hidden><div id="ex-fn"></div></div>
+    <div data-step="result" hidden><div id="ex-result" class="ex-result" aria-live="off"></div></div>
+    <p id="ex-status" class="ex-status ex-status--loading" role="status">Loading the engine…</p>
+    <nav class="st-bar" aria-label="Back and next"><button type="button" class="st-back" id="ex-back" hidden>← Back</button><span class="st-count" id="ex-count">1 of 4</span><button type="button" class="st-next" id="ex-next" disabled>Add a file first</button></nav>
     <p id="ex-live" class="ex-live" aria-live="polite"></p>
     <p id="studio-busy" class="ex-live" hidden>A function is running.</p>
   </div>
 </section>
-<section class="band">
+<section class="ex-about">
   <div class="wrap prose">
-    <h2>How this works</h2>
-    <p>The page loads the VERAQIS engine once — about 1 MB — and runs it in a background thread of
-      your browser. It is the same Rust engine as the desktop and Android apps, compiled to
-      WebAssembly, and it answers every request the same way they do: checked against the native
-      build, 73 of 74 test requests gave identical answers, and the one difference is the honest
-      note below about isolation.</p>
-    <h3>Your files stay on your device</h3>
-    <p>Files are read directly from your disk in pieces; nothing is uploaded and no copy is sent
-      anywhere. The page's security policy forbids connections to any site but veraqis.tech, and
-      veraqis.tech is static hosting that cannot receive files. Results are created in the tab's
-      memory and reach your disk only when you press Download. Operations that must write beside
-      their input — a signature, repair data for a folder — work on a copy in memory.</p>
-    <p>The only thing kept between visits is the engine's history of what you analysed, in this
-      browser's storage. Clear it under “Your history on this device”, or with
-      <a href="/studio/settings/">Delete all local VERAQIS data</a>.</p>
-    <h3>What “verified” means here</h3>
-    <p>The engine marks a byte, row or object verified only when an independent check proves it, and
-      says “unknown” for the rest. Nothing is guessed to look complete. See
-      <a href="/reference/evidence-model/">the evidence model</a>.</p>
-    <h3>Limits of the browser</h3>
-    <ul>
-      <li>The engine can use up to 4 GB of memory. Some operations read a whole file at once, so very
-        large files may not fit; the desktop and Android apps have no such limit.</li>
-      <li>Each operation runs on one thread, so heavy analysis is slower than in the apps.</li>
-      <li>A browser has no operating-system sandbox to offer, so reports say “isolation: limits
-        only”. The engine's own guards — against zip bombs, paths that escape the folder and links —
-        work exactly as in the apps.</li>
-      <li>Results reach your disk as downloads — one file at a time, or all together as a ZIP. To
-        protect a folder, unpack the ZIP of repair data into that same folder.</li>
+<details class="fold vlong"><summary><h2>How this works</h2></summary>
+<div class="vlin"><p>The page loads the VERAQIS engine once, about 1 MB, and runs it in a background thread of your browser. It is the
+      Rust engine of the desktop and Android apps, compiled to WebAssembly.</p>
+    <p>For most kinds of files the page also makes its own check, without asking the engine: it reads the structure, unpacks
+      what it can and compares every stored checksum. After a repair it compares the new file with your original. What it says
+      about a result comes from that comparison. When the two disagree, the page shows the worse news.</p></div>
+</details>
+<details class="fold vlong"><summary><h2>Your files stay on your device</h2></summary>
+<div class="vlin"><p>Files are read directly from your disk; nothing is uploaded and no copy is sent anywhere. The security policy of
+      this page forbids connections to any site but veraqis.tech, and veraqis.tech is static hosting that cannot receive files.
+      Results are made in the tab’s memory and reach your disk only when you press Download. They are gone when you close the tab.</p>
+    <p>The only thing kept between visits is the engine’s history of the files you checked (name, size, result), in this
+      browser’s storage. Clear it under <a href="#fn-history">Your history on this device</a>, or with
+      <a href="/studio/settings/">Delete all local VERAQIS data</a>.</p></div>
+</details>
+<details class="fold vlong"><summary><h2>What the words in a result mean</h2></summary>
+<div class="vlin"><ul>
+      <li><strong>No damage found, checksums match:</strong> every file inside was unpacked and is exactly what its stored checksum describes.</li>
+      <li><strong>No damage found in the structure:</strong> nothing contradicts, but this kind of file stores no checksum of its contents (TAR, SQLite, PDF, ISO). A changed letter or number in it can go unnoticed.</li>
+      <li><strong>Damaged:</strong> something does not match, is cut off or is missing. The result names it.</li>
+      <li><strong>Not checked:</strong> this page cannot judge this kind of file. That says nothing about its health.</li>
+      <li><strong>-DAMAGED</strong> in the name of a download: the file opens again, but something in it is lost or wrong.</li>
     </ul>
-    <h3>Free, and the code is open</h3>
-    <p>Every function here is free, with no license file and no limit on use. The code of this web
-      version — the browser adapter, the build scripts and this page — is published in the
-      <a href="https://github.com/yurlith/veraqis-pages/tree/main/web-engine">web-engine folder of
-      the site's repository</a>. RAR support uses UnRAR by Alexander Roshal under its own license.</p>
-    <h3 id="guides">Guides to every function</h3>
-    <ul>
+    <p>A matching checksum shows that data did not change by accident. It is no protection against deliberate changes; a
+      <a href="#fn-protect_sign">signature</a> is. More in <a href="/reference/evidence-model/">the evidence model</a>.</p></div>
+</details>
+<details class="fold vlong"><summary><h2>Limits of the browser</h2></summary>
+<div class="vlin"><ul>
+      <li>Large files need a lot of memory: repairing a 400 MB archive took about 3 GB and 50 seconds in our test. The page warns above 250 MB and refuses such work above 1.9 GB.</li>
+      <li>This page’s own check reads files up to 300 MB. Larger ones get only the engine’s answer, and the page says so.</li>
+      <li>Each function runs on one thread, so heavy work is slower than in the apps.</li>
+      <li>In a browser the engine cannot look inside a PDF for scripts, and it has no operating-system sandbox. Its own guards against zip bombs, dangerous paths and links work as in the apps.</li>
+    </ul></div>
+</details>
+<details class="fold vlong"><summary><h2>Free, and the code is open</h2></summary>
+<div class="vlin"><p>Every function here is free, with no license file and no limit on use. The code of this web version (the browser
+      adapter, the build scripts and this page) is published in the
+      <a href="https://github.com/yurlith/veraqis-pages/tree/main/web-engine">web-engine folder of the site’s repository</a>.
+      RAR support uses UnRAR by Alexander Roshal under its own license.</p></div>
+</details>
+<details class="fold vlong"><summary><h2 id="guides">Guides to every function</h2></summary>
+<div class="vlin"><ul>
       <li><a href="/engine/">How the engine works</a></li>
       <li><a href="/engine/check-file-integrity/">Check if a file is corrupted</a></li>
-      <li><a href="/engine/structural-repair/">Repair archive structure (ZIP, TAR, GZIP, ISO)</a></li>
+      <li><a href="/engine/structural-repair/">Repair archive structure (ZIP, TAR, GZIP, SQLite, 7z)</a></li>
       <li><a href="/engine/recover-sqlite-database/">Recover a SQLite database</a></li>
       <li><a href="/engine/recover-office-documents/">Recover DOCX, XLSX and PPTX</a></li>
-      <li><a href="/engine/repair-pdf/">Repair a damaged PDF</a></li>
+      <li><a href="/engine/repair-pdf/">Recover the objects of a damaged PDF</a></li>
       <li><a href="/engine/7z-recovery/">Recover a 7z archive</a></li>
       <li><a href="/engine/open-rar-online/">Open, test and extract RAR</a></li>
       <li><a href="/engine/xz-bzip2-salvage/">Salvage .xz and .bz2 files</a></li>
@@ -169,7 +178,8 @@
       <li><a href="/engine/encrypt-and-sign/">Encrypt and sign files</a></li>
       <li><a href="/engine/safe-extraction/">Extract archives safely</a></li>
       <li><a href="/engine/how-it-was-tested/">How the engine was tested</a></li>
-    </ul>
+    </ul></div>
+</details>
   </div>
 </section>
 </main>
@@ -239,5 +249,6 @@
 </footer>
 <script src="/assets/studio/register-sw.js" type="module"></script>
 
+<script defer src="/assets/fold.js"></script>
 </body>
 </html>

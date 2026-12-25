@@ -11,15 +11,19 @@
 //   /in    the user's files, read in place (read-only)
 //   /work  a writable copy, only for operations that write beside their input
 //   /out   everything the operation writes
+// Besides the engine, the worker runs the page's own check (check.js): what a file
+// contains and whether its stored checksums match, found without asking the engine.
 // The engine's own history lives in /phx/history and is kept in this browser's
 // IndexedDB ("veraqis-engine") between visits; nothing else is kept.
-import createPhx from './phx_web.js';
+import { checkFile, lookInside, goodFiles, compareRepair, repairStrategy, rarForReading, safePath, readRar, finishRar, slim, MAX_CHECK } from './check.js';
+import { joinWal } from './wal.js';
 
 const HISTORY_DIR = '/phx/history';
 const DB_NAME = 'veraqis-engine';
 const STORE = 'history';
 const BLOCK = 4 * 1024 * 1024; // read-ahead block for files read in place
 const MAX_BLOCKS = 8;          // at most 32 MiB of read-ahead held at once
+const HEAVY = 200 * 1024 * 1024; // after a job this large the engine starts afresh, so its memory is given back
 
 let phx = null;
 let unrar = null;
@@ -107,14 +111,16 @@ function prepare(M, inputs, writable) {
   try { FS.unmount('/in'); } catch { /* not mounted */ }
   for (const d of ['/in', '/out', '/work']) rmrf(FS, d);
   for (const d of ['/in', '/out', '/work']) mkdirp(FS, d);
-  const copied = new Set();
+  const copied = new Map(); // path -> its time stamp and size, to notice what the operation changed
   if (writable) {
     const reader = new FileReaderSync();
     for (const { name, file } of inputs) {
       const p = '/work/' + name;
       mkdirp(FS, p.slice(0, p.lastIndexOf('/')));
       FS.writeFile(p, new Uint8Array(reader.readAsArrayBuffer(file)));
-      copied.add(p);
+      const time = file.lastModified && file.lastModified < Date.now() - 1000 ? file.lastModified : 1000;
+      FS.utime(p, time, time);
+      copied.set(p, { time: +FS.stat(p).mtime, size: file.size });
     }
   } else if (inputs.length) {
     FS.mount(M.WORKERFS, { blobs: inputs.map(({ name, file }) => ({ name, data: file })) }, '/in');
@@ -122,7 +128,7 @@ function prepare(M, inputs, writable) {
   return copied;
 }
 
-// Every file the job wrote: all of /out, plus new files in /work.
+// Every file the job wrote: all of /out, plus the files in /work that are new or were changed.
 function collect(M, copied) {
   const { FS } = M;
   const files = [];
@@ -133,7 +139,10 @@ function collect(M, copied) {
     transfer.push(bytes.buffer);
   };
   for (const p of walk(FS, '/out')) add(p, p.slice('/out/'.length));
-  for (const p of walk(FS, '/work')) if (!copied.has(p)) add(p, p.slice('/work/'.length));
+  for (const p of walk(FS, '/work')) {
+    const was = copied.get(p); const now = FS.stat(p);
+    if (!was || +now.mtime !== was.time || now.size !== was.size) add(p, p.slice('/work/'.length));
+  }
   return { files, transfer };
 }
 
@@ -191,17 +200,32 @@ async function restoreHistory(M) {
   }
 }
 
-async function clearHistory() {
-  if (phx) rmrf(phx.FS, HISTORY_DIR);
-  if (phx) mkdirp(phx.FS, HISTORY_DIR);
-  const db = await openDb();
-  await store(db, 'readwrite', (s) => s.clear());
-  db.close();
+// "Delete all local VERAQIS data" in Studio's settings also reaches a page that is already open.
+if (typeof BroadcastChannel !== 'undefined') new BroadcastChannel('veraqis-engine').onmessage = (e) => { if (e.data === 'forget' && phx) { rmrf(phx.FS, HISTORY_DIR); mkdirp(phx.FS, HISTORY_DIR); } };
+
+// SOURCE.json names the checksum of every engine file. The .js and the .wasm of one engine are asked for by that
+// checksum and compared with it, so files of two different builds are never used together — whatever a browser
+// cache, a server or an update in progress hands out.
+const hex = async (bytes) => (globalThis.crypto && crypto.subtle ? Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)), (x) => x.toString(16).padStart(2, '0')).join('') : null);
+async function pair(group, stem) {
+  let why = null;
+  for (let i = 0; i < 4; i++) {
+    if (i) await new Promise((r) => setTimeout(r, 400 * i));
+    try {
+      const get = async (path, cache) => { const r = await fetch(new URL(path, import.meta.url), { cache }); if (!r.ok) throw new Error(`${path.split('?')[0].slice(2)}: ${r.status}`); return r; };
+      const { files } = (await (await get('./SOURCE.json', i ? 'reload' : 'no-cache')).json())[group]; const url = (name) => `./${name}?b=${files[name].sha256.slice(0, 16)}`;
+      const [js, wasm] = await Promise.all([`${stem}.js`, `${stem}.wasm`].map(async (name) => { const bytes = await (await get(url(name), i ? 'reload' : 'default')).arrayBuffer(); const sum = await hex(bytes); return { bytes, ok: sum === null || sum === files[name].sha256 }; }));
+      if (js.ok && wasm.ok) return { create: (await import(url(`${stem}.js`))).default, wasmBinary: wasm.bytes };
+      why = 'its files belong to two different versions, a new one has probably just been published. Reload the page in a minute';
+    } catch (e) { why = (e && e.message) || String(e); }
+  }
+  throw new Error(why);
 }
 
 async function loadPhx() {
   if (phx) return phx;
-  const M = await createPhx({ print: remember, printErr: remember });
+  const { create, wasmBinary } = await pair('engine', 'phx_web');
+  const M = await create({ print: remember, printErr: remember, wasmBinary });
   M.clearReadAhead = addReadAhead(M);
   mkdirp(M.FS, HISTORY_DIR);
   await restoreHistory(M);
@@ -211,8 +235,8 @@ async function loadPhx() {
 
 async function loadUnrar() {
   if (unrar) return unrar;
-  const { default: createUnrar } = await import('./unrar.js');
-  const M = await createUnrar({ print: remember, printErr: remember });
+  const { create, wasmBinary } = await pair('unrar', 'unrar');
+  const M = await create({ print: remember, printErr: remember, wasmBinary });
   M.clearReadAhead = addReadAhead(M);
   unrar = M;
   return M;
@@ -238,29 +262,84 @@ async function runPhx(msg) {
   const out = collect(M, copied);
   release(M);
   await saveHistory(M);
+  if ((msg.inputs || []).reduce((n, x) => n + x.file.size, 0) > HEAVY) phx = null;
   return { envelope, ms, ...out };
 }
 
+// SQLite with its -wal file. An engine that ignores the file is asked again with the two joined.
+async function runWithWal(msg) {
+  const first = await runPhx(msg); const r = first.envelope.response || {};
+  const ignored = (r.warnings || []).some((w) => /WAL ignored|WAL header/i.test(w)) || !(r.summary && r.summary.wal_recovered_rows);
+  if (!ignored || r.result === 'error') return { ...first, wal: { by: 'engine' } };
+  const [db, wal] = msg.inputs; const j = await joinWal(db.file, wal.file); const { blob, ...info } = j;
+  if (j.status !== 'joined') return { ...first, wal: { by: null, ...info } };
+  const again = await runPhx({ ...msg, inputs: [{ name: db.name, file: blob }] });
+  return { ...again, wal: { by: 'page', ...info } };
+}
+
+/* ------------------------------------------------------- the page's own check */
+const readAll = async (blob) => new Uint8Array(await blob.arrayBuffer());
+async function lookAt(name, file, volumes, deep) {
+  if (file.size > MAX_CHECK) return { format: null, verdict: 'unchecked', files: [], problems: [], notes: [{ id: 'big', v: {} }], traps: [], counts: {}, tooBig: true };
+  const tools = { rar: async () => { try { const x = await runRar({ mode: 'test', archive: name, inputs: volumes && volumes.length ? volumes : [{ name, file }] }); return x.envelope.response; } catch { return null; } } };
+  const d = await readAll(file); const r = await checkFile(d, name, tools); if (deep) r.inner = await lookInside(d, r); return r;
+}
+
+// Structural repair: look first, ask the engine for a repair that keeps the stored checksums, then compare the
+// two files. What the page says about the result comes from that comparison.
+async function runRepair(msg) {
+  const [input] = msg.inputs; const before = await lookAt(input.name, input.file); const request = { ...msg.request }; let changed = null;
+  if (!request.strategy && !before.tooBig) {
+    const s = repairStrategy(before); if (s === 'skip') return { envelope: { v: 1, response: { result: 'recovery', success: false } }, ms: 0, files: [], transfer: [], before: slim(before), after: null, compare: null, skipped: true };
+    if (s) { request.strategy = s; changed = s; }
+  }
+  // A file without a fault is not repaired: rebuilding its structure can only lose something.
+  if (['confirmed', 'clean'].includes(before.verdict) && !before.extra) return { envelope: { v: 1, response: { result: 'recovery', success: false } }, ms: 0, files: [], transfer: [], before: slim(before), after: null, compare: null, whole: true };
+  const x = await runPhx({ ...msg, request }); const made = x.files.find((f) => /\.recovered$/.test(f.path)); let after = null; let compare = null;
+  if (made && !before.tooBig && made.size <= MAX_CHECK) { const was = await readAll(input.file); const now = new Uint8Array(made.bytes); if (was.length === now.length && was.every((b, i) => b === now[i])) return { ...x, files: [], transfer: [], before: slim(before), after: null, compare: null, same: true }; after = await checkFile(now, input.name, {}); compare = compareRepair(before, after); }
+  return { ...x, before: slim(before), after: slim(after), compare, strategy: changed };
+}
+
+// The intact files of a ZIP, 7z or TAR: found, unpacked and compared with their checksums by the page's own reader. It
+// also reads what the engine passes over: files the list of a ZIP no longer names, ZIP files packed with bzip2 or
+// LZMA, the files in front of the damage in a solid 7z. For an Office document the engine adds its report on the parts.
+async function runTake(msg) {
+  const [input] = msg.inputs; const kind = msg.request.kind; const engine = async (check) => (['opc', '7z'].includes(kind) ? { ...(await runPhx(msg)), check } : { envelope: { v: 1, response: { result: 'page' } }, ms: 0, files: [], transfer: [], check });
+  if (input.file.size > MAX_CHECK) return engine(slim(await lookAt(input.name, input.file)));
+  const t0 = performance.now(); const d = await readAll(input.file); const kept = []; let room = 600 * 1024 * 1024; const r = await checkFile(d, input.name, { keep: (f, b) => { room -= b.length; if (room > 0) kept.push([f, b]); } });
+  if (!['zip', '7z', 'tar'].includes(r.format) || room < 0 || (r.format === '7z' && (!kept.length || r.files.some((f) => f.state === 'open' || f.state === 'locked')))) return engine(slim(r));
+  const files = []; const transfer = []; let extra = 0; for (const g of goodFiles(d, r, kept)) { const b = g.bytes.byteOffset || g.bytes.length !== g.bytes.buffer.byteLength ? g.bytes.slice() : g.bytes; files.push({ path: `${kind}/${g.path}`, size: b.length, bytes: b.buffer }); transfer.push(b.buffer); if (!g.listed) extra++; } const count = files.length;
+  let envelope = { v: 1, response: { result: 'page' } }; if (r.format === 'zip' && r.entries.some((e) => e.name === '[Content_Types].xml')) { try { const x = await runPhx(msg); envelope = x.envelope; for (const f of x.files) if (/\/(health|missing|relationships)\.json$/.test(f.path)) { files.push({ ...f, path: 'opc/reports/' + f.path.split('/').pop() }); transfer.push(f.bytes); } } catch { /* the files are there without the engine's report */ } }
+  return { envelope, ms: performance.now() - t0, files, transfer, check: slim(r), take: { files: count, unlisted: extra, listLost: r.format === 'zip' && !!r.entries.length && !r.indexed } };
+}
+
 async function runRar(msg) {
-  const M = await loadUnrar();
-  prepare(M, msg.inputs || [], false);
+  // UnRAR reads a prepared view of the archive (see rarForReading); the real names come back afterwards.
+  const M = await loadUnrar(); const real = new Map(); const plain = new Map(); let known = [];
+  const inputs = await Promise.all((msg.inputs || []).map(async ({ name, file }) => { const v = await rarForReading(file); for (const f of v.files) { real.set(f.plain, f.real); if (!plain.has(f.real)) plain.set(f.real, []); plain.get(f.real).push(f.plain); if (!f.dir && !known.some((x) => x.plain === f.plain)) known.push(f); } return { name, file: v.file }; }));
+  const names = (list) => [...new Set(list.flatMap((n) => plain.get(n) || [n]))]; const wanted = (msg.selected || []).length ? new Set(names(msg.selected)) : null;
+  prepare(M, inputs, false);
   const t0 = performance.now();
-  const args = [msg.mode, '/in/' + msg.archive, '/out', msg.password || '', (msg.selected || []).join('\n')]
-    .map((s) => M.stringToNewUTF8(s));
-  let text;
-  try {
-    text = M.UTF8ToString(M._rar_run(...args));
-  } catch (err) {
-    unrar = null;
-    throw new Error('UnRAR stopped unexpectedly (' + ((err && err.message) || err) + '). It has been restarted — try again.');
-  } finally {
-    if (unrar) args.forEach((p) => M._free(p));
+  const call = (mode, selected) => {
+    const args = [mode, '/in/' + msg.archive, '/out', msg.password || '', selected.join('\n')].map((s) => M.stringToNewUTF8(s));
+    try { return JSON.parse(M.UTF8ToString(M._rar_run(...args))); } catch (err) { unrar = null; throw new Error('UnRAR stopped unexpectedly (' + ((err && err.message) || err) + '). It has been restarted — try again.'); } finally { if (unrar) args.forEach((p) => M._free(p)); }
+  };
+  const result = call(msg.mode, wanted ? [...wanted] : []);
+  // UnRAR ends at the first damaged file. The files after it are then asked for one by one.
+  if (msg.mode !== 'list' && !result.need_password && !result.missing_volume && !(result.entries || []).some((x) => x.result_code === 24)) {
+    const key = (x) => x.name; const seen = new Set((result.entries || []).map(key)); const rest = known.filter((f) => !seen.has(f.plain) && (!wanted || wanted.has(f.plain))); const until = performance.now() + 60000;
+    for (const f of rest) {
+      if (performance.now() > until || (result.archive && result.archive.volume)) break; const x = call('extract', [f.plain]); const e = (x.entries || []).find((q) => q.name === f.plain); if (!e) { if (x.need_password || !(x.entries || []).length) break; continue; }
+      result.entries.push(e); result.entries_processed = (result.entries_processed || 0) + 1; if (e.result_code) result.entries_failed = (result.entries_failed || 0) + 1; if (msg.mode === 'test') { rmrf(M.FS, '/out'); mkdirp(M.FS, '/out'); }
+    }
   }
   const ms = performance.now() - t0;
-  const result = JSON.parse(text);
-  const out = collect(M, new Set());
+  const out = collect(M, new Set()); for (const f of out.files) f.path = safePath(real.get(f.path) || f.path); for (const x of result.entries || []) x.name = real.get(x.name) || x.name;
+  const twice = new Map(); for (const f of out.files) { const n = (twice.get(f.path) || 0) + 1; twice.set(f.path, n); if (n > 1) f.path = f.path.replace(/(\.[^./]*)?$/, (x) => ` (${n})${x}`); }
   release(M);
-  return { envelope: { v: 1, response: { result: 'rar', ...result } }, ms, ...out };
+  let check = null; const one = msg.look && msg.mode !== 'list' && (msg.inputs || []).find((x) => x.name === msg.archive);
+  if (one && one.file.size <= MAX_CHECK && !(msg.selected || []).length) { try { check = slim(finishRar(readRar(await readAll(one.file)), result)); } catch { /* UnRAR's answer stands alone */ } }
+  return { envelope: { v: 1, response: { result: 'rar', ...result } }, ms, check, ...out };
 }
 
 self.onmessage = async (event) => {
@@ -268,17 +347,18 @@ self.onmessage = async (event) => {
   try {
     if (msg.type === 'init') {
       const t0 = performance.now();
+      // The browser frees this lock when the worker ends for any reason; that is how the page notices.
+      if (msg.lock && navigator.locks) navigator.locks.request(msg.lock, () => new Promise(() => {}));
       await loadPhx();
       self.postMessage({ type: 'ready', id: msg.id, ms: performance.now() - t0 });
     } else if (msg.type === 'run') {
-      const r = msg.engine === 'rar' ? await runRar(msg) : await runPhx(msg);
+      const r = msg.engine === 'rar' ? await runRar({ ...msg, look: true }) : msg.kind === 'repair' ? await runRepair(msg) : msg.kind === 'take' ? await runTake(msg) : msg.kind === 'wal' ? await runWithWal(msg) : await runPhx(msg);
       const { transfer, ...rest } = r;
       self.postMessage({ type: 'done', id: msg.id, ...rest }, transfer);
-    } else if (msg.type === 'history-clear') {
-      await clearHistory();
-      self.postMessage({ type: 'done', id: msg.id, envelope: { v: 1, response: { result: 'history_cleared' } }, files: [], ms: 0 });
-    } else if (msg.type === 'log') {
-      self.postMessage({ type: 'done', id: msg.id, log: quietLog.slice() });
+    } else if (msg.type === 'check') {
+      const t0 = performance.now();
+      const report = slim(await lookAt(msg.name, msg.file, msg.volumes, msg.deep));
+      self.postMessage({ type: 'done', id: msg.id, check: report, ms: performance.now() - t0 });
     }
   } catch (err) {
     self.postMessage({ type: 'failed', id: msg.id, message: String((err && err.message) || err) });

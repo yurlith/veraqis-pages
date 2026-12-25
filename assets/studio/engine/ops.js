@@ -1,321 +1,186 @@
 // VERAQIS Studio — the full engine's function catalog.
 //
-// One entry per function the page offers. "fields" describes the form;
-// "build" turns the form into exactly the protocol-v1 request the desktop and
-// Android apps send, plus the files to hand the engine. Inputs are read in place
-// under /in; an operation that must write beside its input gets a copy under
-// /work; everything an operation writes goes under /out. Entries with a "custom"
-// key have their own interface in app.js (lists to pick from, previews, ...).
+// One entry per function the page offers. "fields" describes the form; "build"
+// turns the form into exactly the protocol-v1 request the desktop and Android
+// apps send, plus the files to hand the engine. Inputs are read in place under
+// /in; an operation that must write beside its input gets a copy under /work;
+// everything an operation writes goes under /out. Entries with a "custom" key
+// have their own interface in app.js. "view" names how the result is shown, and
+// "look" the field whose file the page checks for itself. The texts of the
+// catalogue are at the end of this file, under the ids op.<function>.<field>.
+import { add, t } from './messages.js';
 
-export const GROUPS = [
-  { id: 'check', title: 'Check', blurb: 'Find out whether a file is healthy and exactly what is wrong with it. Nothing is changed.' },
-  { id: 'recover', title: 'Recover', blurb: 'Get back what the surviving bytes can prove. Your original is only read; results are new files you download.' },
-  { id: 'protect', title: 'Protect', blurb: 'Add repair data before anything goes wrong, check protected files later, and rebuild damaged ones.' },
-  { id: 'crypto', title: 'Encrypt and sign', blurb: 'Lock a file with a password or key, open it again, and sign files so changes are detectable.' },
-  { id: 'inspect', title: 'Inspect and extract safely', blurb: 'Look inside archives and documents without opening them in another program, and extract only safe entries.' },
-  { id: 'rar', title: 'RAR archives', blurb: 'List, test and extract RAR archives, including solid and multi-volume ones.' },
-  { id: 'engine', title: 'Engine, history and advanced', blurb: 'What the engine can do, its self-test, your local history, and developer tools.' },
-];
+export const GROUPS = ['check', 'recover', 'protect', 'crypto', 'inspect', 'rar', 'engine'];
 
 const HASHES = [['sha256', 'SHA-256'], ['sha3-512', 'SHA3-512']];
-const hashField = { key: 'hash', type: 'select', label: 'Hash', options: HASHES };
+const file = { key: 'file', type: 'file' };
+const hash = { key: 'hash', type: 'select', options: HASHES };
+const pass = { key: 'password', type: 'password' };
 const stem = (name) => name.replace(/\.[^./]+$/, '');
 const tail = (name) => name.split('/').pop();
+const one = (op, extra = () => ({})) => (v, h) => { const f = h.file(v.file); return { request: { op, path: '/in/' + f.name, ...extra(v, f) }, inputs: [f], name: f.name }; };
+const folderFiles = (d) => d.files.map((x) => ({ name: d.name + '/' + x.rel, file: x.file }));
+
+const KINDS = { sqlite: /\.(db|sqlite3?|db3)$/i, opc: /\.(docx|xlsx|pptx|zip|jar|apk|docm|xlsm|pptm)$/i, pdf: /\.pdf$/i, '7z': /\.7z$/i, rar: /\.rar$/i, tar: /\.tar$/i };
+const MARKS = [['sqlite', 'SQLite'], ['opc', 'PK'], ['pdf', '%PDF'], ['7z', '7z\xbc\xaf'], ['rar', 'Rar!']];
+/** The kind of a file for "Recover contents": by its first bytes, then by its name. */
+export async function kindOf(f) {
+  const head = String.fromCharCode(...new Uint8Array(await f.file.slice(0, 264).arrayBuffer())); if (head.slice(257, 262) === 'ustar') return 'tar';
+  const hit = MARKS.find(([, m]) => head.startsWith(m)) || Object.entries(KINDS).find(([, re]) => re.test(f.name)); return hit ? hit[0] : null;
+}
+/** A list of checksums (SHA256SUMS, name.sha256, a bare checksum, or a JSON record) → the one for this file. */
+export function sumFor(textOf, name) {
+  const lines = textOf.replace(/^\uFEFF/, '').split(/\r?\n/); const base = tail(name); let bare = null; let any = 0; const H = '[0-9a-fA-F]{64}(?:[0-9a-fA-F]{64})?';
+  for (const line of lines) {
+    let m = new RegExp(`^\\\\?(${H})[ \\t]+[ *]?(.+?)\\s*$`).exec(line); if (m) { any++; if (tail(m[2].replace(/\\/g, '/')) === base) return { sum: m[1].toLowerCase() }; continue; }
+    m = new RegExp(`^SHA-?(?:256|3-512|512)\\s*\\((.+)\\)\\s*=\\s*(${H})\\s*$`, 'i').exec(line); if (m) { any++; if (tail(m[1]) === base) return { sum: m[2].toLowerCase() }; continue; }
+    m = new RegExp(`^\\s*(${H})\\s*$`).exec(line); if (m) bare = bare === null ? m[1].toLowerCase() : false;
+  }
+  if (bare && !any) return { sum: bare }; if (any) return { missing: true };
+  try { const o = JSON.parse(textOf); const v = o.output_sha256 || o.sha256; if (typeof v === 'string' && new RegExp(`^${H}$`).test(v)) return { sum: v.toLowerCase() }; } catch { /* not JSON */ }
+  return { unknown: true };
+}
 
 export const OPS = [
-  // ---------------------------------------------------------------- Check
+  // ---------------------------------------------------------------- check
+  { id: 'analyze', group: 'check', look: 'file', view: 'analyze', fields: [file, { key: 'recursive', type: 'check' }, { key: 'strict', type: 'check' }, hash], build: one('analyze', (v) => ({ recursive: v.recursive, strict: v.strict, hash: v.hash })) },
   {
-    id: 'analyze', group: 'check', title: 'Analyze a file',
-    desc: 'Health score, every detected problem with its evidence, and how likely recovery is.',
-    fields: [
-      { key: 'file', type: 'file', label: 'File' },
-      { key: 'recursive', type: 'check', label: 'Also look inside archives that are inside it' },
-      { key: 'strict', type: 'check', label: 'Strict mode (report borderline findings too)' },
-      hashField,
-    ],
-    build: (v, h) => {
-      const f = h.file(v.file);
-      return { request: { op: 'analyze', path: '/in/' + f.name, recursive: v.recursive, strict: v.strict, hash: v.hash }, inputs: [f] };
+    id: 'verify', group: 'check', view: 'verify', fields: [file, { key: 'manifest', type: 'file', optional: true, prefer: /(\.sha(256|512|3-512)|SHA\d*SUMS[^/]*|\.phxr\.json)$/i }, hash],
+    build: async (v, h) => {
+      const f = h.file(v.file); const m = h.optFile(v.manifest); const job = { request: { op: 'verify', path: '/in/' + f.name, hash: v.hash }, inputs: [f], name: f.name };
+      if (m) {
+        if (m.name === f.name) throw new Error(t('op.verify.err.same')); if (m.size > 5e6) throw new Error(t('op.verify.err.kind'));
+        const found = sumFor(await m.file.text(), f.name); job.list = { name: m.name, ...found };
+        // A long checksum is SHA3-512 here. The engine reads a list only under this name, one line per file.
+        if (found.sum) { if (found.sum.length === 128) job.request.hash = 'sha3-512'; else { job.request.hash = 'sha256'; job.inputs.push({ name: f.name + '.sha256', file: new File([`${found.sum}  ${tail(f.name)}\n`], 'list.sha256') }); } }
+      } return job;
     },
   },
+  { id: 'score', group: 'check', look: 'file', view: 'analyze', fields: [file], build: one('analyze') },
+  { id: 'render', group: 'check', look: 'file', view: 'report', fields: [file, { key: 'format', type: 'select', options: ['console', 'md', 'html', 'json'] }, hash], build: one('render', (v) => ({ format: v.format, hash: v.hash, color: false })), format: (v) => v.format },
+  { id: 'report', group: 'check', look: 'file', view: 'report', fields: [file, { key: 'format', type: 'select', options: ['html', 'md', 'json'] }], build: one('render', (v) => ({ format: v.format, color: false })), save: true, format: (v) => v.format },
+  { id: 'safety_scan', group: 'check', look: 'file', view: 'safety', fields: [file], build: one('safety_scan') },
+
+  // -------------------------------------------------------------- recover
+  { id: 'hub', group: 'recover', custom: 'hub', look: 'file', view: 'hub', fields: [file], build: (v, h) => { const f = h.file(v.file); return { request: { op: 'recovery_preflight', source: '/in/' + f.name, experimental_enabled: h.experimental() }, inputs: [f], name: f.name }; } },
+  { id: 'recover_plan', group: 'recover', look: 'file', view: 'plan', fields: [file], build: one('recover_plan') },
   {
-    id: 'verify', group: 'check', title: 'Verify integrity',
-    desc: 'Hash the file and, if you have one, check it against a manifest.',
-    fields: [
-      { key: 'file', type: 'file', label: 'File' },
-      { key: 'manifest', type: 'file', label: 'Manifest (optional)', optional: true },
-      hashField,
-    ],
-    build: (v, h) => {
-      const f = h.file(v.file);
-      const m = h.optFile(v.manifest);
-      const request = { op: 'verify', path: '/in/' + f.name, hash: v.hash };
-      if (m) request.manifest = '/in/' + m.name;
-      return { request, inputs: m ? [f, m] : [f] };
+    id: 'recover', group: 'recover', heavy: true, view: 'repair', fields: [file, { key: 'strategy', type: 'select', options: ['', 'zip-rebuild', 'tar-checksum-fix', 'tar-terminator-append', 'tar-size-resync', 'tar-continuation-salvage', 'gz-magic-restore', 'gz-member-salvage', 'gz-partial-inflate', 'sqlite-magic-restore', 'sqlite-page-size-infer', 'sqlite-truncation-salvage', 'sevenz-signature-restore', 'sevenz-start-header-repair'] }, { key: 'aggressive', type: 'check' }, { key: 'dry_run', type: 'check' }],
+    build: (v, h) => { const f = h.file(v.file); const request = { op: 'recover', path: '/in/' + f.name, output: '/out', aggressive: v.aggressive, dry_run: v.dry_run }; if (v.strategy) request.strategy = v.strategy; return { request, inputs: [f], name: f.name, kind: 'repair' }; },
+  },
+  {
+    id: 'recover_semantic', group: 'recover', heavy: true, look: 'file', view: 'contents', fields: [file, { key: 'kind', type: 'select', options: ['', 'opc', '7z', 'tar', 'sqlite', 'pdf', 'rar'] }, { key: 'wal', type: 'file', optional: true, prefer: /-wal$/i, only: /-wal$/i }],
+    build: async (v, h) => {
+      const f = h.file(v.file); const kind = v.kind || await kindOf(f); if (!kind) throw new Error(t('op.recover_semantic.err.kind')); const job = { request: { op: 'recover_semantic', path: '/in/' + f.name, kind, output: '/out/' + kind }, inputs: [f], name: f.name, content: kind };
+      if (kind === 'sqlite') { const w = h.optFile(v.wal) || h.named(f.name + '-wal'); if (w) { job.inputs.push({ name: f.name + '-wal', file: w.file }); job.kind = 'wal'; } } if (['opc', '7z', 'tar'].includes(kind)) job.kind = 'take'; return job;
     },
   },
+  { id: 'recover_salvage', group: 'recover', heavy: true, view: 'salvage', fields: [file], build: one('recover_salvage', () => ({ output: '/out/salvage' })) },
+  { id: 'recover_reconcile', group: 'recover', view: 'reconcile', fields: [file], build: one('recover_reconcile', () => ({ output: '/out/reconcile' })) },
+  { id: 'recover_shield', group: 'recover', heavy: true, view: 'restored', fields: [file, { key: 'sidecar', type: 'file', prefer: /\.phxs$/i }], build: (v, h) => { const f = h.file(v.file); const s = h.file(v.sidecar); return { request: { op: 'recover_shield', path: '/in/' + f.name, sidecar: '/in/' + s.name, output: '/out' }, inputs: [f, s], name: f.name }; } },
   {
-    id: 'score', group: 'check', title: 'Health score only',
-    desc: 'Just the numbers: health out of 100 and the recoverability estimate.',
-    fields: [{ key: 'file', type: 'file', label: 'File' }, hashField],
-    build: (v, h) => { const f = h.file(v.file); return { request: { op: 'score', path: '/in/' + f.name, hash: v.hash }, inputs: [f] }; },
-  },
-  {
-    id: 'render', group: 'check', title: 'Readable report on screen',
-    desc: 'The full analysis as text, Markdown, HTML or JSON — shown here and ready to download.',
-    fields: [
-      { key: 'file', type: 'file', label: 'File' },
-      { key: 'format', type: 'select', label: 'Format', options: [['console', 'Plain text'], ['md', 'Markdown'], ['html', 'HTML'], ['json', 'JSON']] },
-      hashField,
-    ],
-    build: (v, h) => { const f = h.file(v.file); return { request: { op: 'render', path: '/in/' + f.name, format: v.format, hash: v.hash, color: false }, inputs: [f], name: f.name }; },
-    view: 'rendered',
-  },
-  {
-    id: 'report', group: 'check', title: 'Save a report file',
-    desc: 'Writes the analysis report as a file you can keep or send.',
-    fields: [
-      { key: 'file', type: 'file', label: 'File' },
-      { key: 'format', type: 'select', label: 'Format', options: [['html', 'HTML'], ['md', 'Markdown'], ['json', 'JSON']] },
-    ],
-    build: (v, h) => {
-      const f = h.file(v.file);
-      return { request: { op: 'report', path: '/in/' + f.name, output: `/out/${tail(f.name)}.report.${v.format}`, format: v.format }, inputs: [f] };
-    },
-  },
-  {
-    id: 'safety_scan', group: 'check', title: 'Is it safe to open?',
-    desc: 'Looks for zip bombs, paths that escape the folder, links and other traps before anything is extracted.',
-    fields: [{ key: 'file', type: 'file', label: 'File' }],
-    build: (v, h) => { const f = h.file(v.file); return { request: { op: 'safety_scan', path: '/in/' + f.name }, inputs: [f] }; },
+    id: 'recover_xcr', group: 'recover', experimental: true, view: 'xcr', fields: [file, { key: 'manifest', type: 'file', prefer: /\.phxx\.json$/i }, { key: 'index', type: 'folder' }],
+    build: (v, h) => { const f = h.file(v.file); const m = h.file(v.manifest); const dir = h.folder(v.index); return { request: { op: 'recover_xcr', path: '/in/' + f.name, index: '/in/owner-index', output: '/out' }, inputs: [f, { name: f.name + '.phxx.json', file: m.file }, ...dir.files.map((x) => ({ name: 'owner-index/' + x.rel, file: x.file }))], name: f.name }; },
   },
 
-  // -------------------------------------------------------------- Recover
-  { id: 'hub', group: 'recover', title: 'Recovery assistant', custom: 'hub',
-    desc: 'Checks the file, shows which recovery methods apply to it, and runs the one you pick.' },
-  {
-    id: 'recover_plan', group: 'recover', title: 'Repair plan (dry look)',
-    desc: 'Which repairs the engine would make and how risky each is — without writing anything.',
-    fields: [{ key: 'file', type: 'file', label: 'File' }],
-    build: (v, h) => { const f = h.file(v.file); return { request: { op: 'recover_plan', path: '/in/' + f.name }, inputs: [f] }; },
-  },
-  {
-    id: 'recover', group: 'recover', title: 'Structural repair',
-    desc: 'Repairs headers, directories and checksums (ZIP, TAR, GZIP, ISO, SQLite, 7z) and writes a repaired copy with a signed repair manifest.',
-    fields: [
-      { key: 'file', type: 'file', label: 'Damaged file' },
-      { key: 'strategy', type: 'text', label: 'Strategy (optional — leave empty to let the engine choose)', placeholder: 'e.g. zip-rebuild' },
-      { key: 'aggressive', type: 'check', label: 'Aggressive: also try repairs that are less certain' },
-      { key: 'dry_run', type: 'check', label: 'Dry run: plan and check, write nothing' },
-    ],
-    build: (v, h) => {
-      const f = h.file(v.file);
-      const request = { op: 'recover', path: '/in/' + f.name, output: '/out', aggressive: v.aggressive, dry_run: v.dry_run };
-      if (v.strategy.trim()) request.strategy = v.strategy.trim();
-      return { request, inputs: [f] };
-    },
-  },
-  {
-    id: 'recover_semantic', group: 'recover', title: 'Recover contents (rows, parts, objects)',
-    desc: 'Rebuilds what is inside: SQLite tables and rows, Office document parts, PDF objects, 7z and RAR inventories. Only provable items are marked verified.',
-    fields: [
-      { key: 'file', type: 'file', label: 'Damaged file' },
-      { key: 'kind', type: 'select', label: 'Kind of file', options: [['sqlite', 'SQLite database'], ['opc', 'Office document (DOCX, XLSX, PPTX)'], ['pdf', 'PDF'], ['7z', '7-Zip archive'], ['rar', 'RAR archive']] },
-    ],
-    build: (v, h) => { const f = h.file(v.file); return { request: { op: 'recover_semantic', path: '/in/' + f.name, kind: v.kind, output: '/out/' + v.kind }, inputs: [f] }; },
-  },
-  {
-    id: 'recover_salvage', group: 'recover', title: 'Salvage a damaged .bz2 or .xz',
-    desc: 'Recovers every block of a damaged bzip2 or xz stream that still passes its own checksum.',
-    fields: [{ key: 'file', type: 'file', label: 'Damaged .bz2 or .xz file' }],
-    build: (v, h) => { const f = h.file(v.file); return { request: { op: 'recover_salvage', path: '/in/' + f.name, output: '/out/salvage' }, inputs: [f] }; },
-  },
-  {
-    id: 'recover_reconcile', group: 'recover', title: 'Reconcile duplicate records (ZIP, ISO)',
-    desc: 'Uses the copies a format keeps of its own records to fix fields that disagree — only where at least two independent copies agree.',
-    fields: [{ key: 'file', type: 'file', label: 'Damaged ZIP or ISO' }],
-    build: (v, h) => { const f = h.file(v.file); return { request: { op: 'recover_reconcile', path: '/in/' + f.name, output: '/out/reconcile' }, inputs: [f] }; },
-  },
-  {
-    id: 'recover_shield', group: 'recover', title: 'Restore from repair data (.phxs)',
-    desc: 'Rebuilds a damaged file byte for byte from the repair data made earlier with “Add repair data”.',
-    fields: [
-      { key: 'file', type: 'file', label: 'Damaged file' },
-      { key: 'sidecar', type: 'file', label: 'Its repair data (.phxs)', prefer: /\.phxs$/i },
-    ],
-    build: (v, h) => {
-      const f = h.file(v.file); const s = h.file(v.sidecar);
-      return { request: { op: 'recover_shield', path: '/in/' + f.name, sidecar: '/in/' + s.name, output: '/out' }, inputs: [f, s] };
-    },
-  },
-  {
-    id: 'recover_xcr', group: 'recover', experimental: true, title: 'Rebuild from your own earlier copy (experimental)',
-    desc: 'Copies damaged regions back from an earlier copy of the same file that you own — only where the bytes match exactly and an independent checksum confirms the placement.',
-    fields: [
-      { key: 'file', type: 'file', label: 'Damaged file' },
-      { key: 'manifest', type: 'file', label: 'Its region manifest (.phxx.json)', prefer: /\.phxx\.json$/i },
-      { key: 'index', type: 'folder', label: 'Folder with your earlier copies' },
-    ],
-    build: (v, h) => {
-      const f = h.file(v.file); const m = h.file(v.manifest); const dir = h.folder(v.index);
-      const inputs = [f, { name: f.name + '.phxx.json', file: m.file }, ...dir.files.map((x) => ({ name: 'owner-index/' + x.rel, file: x.file }))];
-      return { request: { op: 'recover_xcr', path: '/in/' + f.name, index: '/in/owner-index', output: '/out' }, inputs };
-    },
-  },
+  // -------------------------------------------------------------- protect
+  { id: 'protect_shield', group: 'protect', heavy: true, look: 'file', view: 'shield', fields: [file, { key: 'budget', type: 'number', value: 10, min: 1, max: 100, step: 1 }], build: (v, h) => { const f = h.file(v.file); return { request: { op: 'protect_shield', path: '/in/' + f.name, output: `/out/${tail(f.name)}.phxs`, budget: Number(v.budget) }, inputs: [f], name: f.name }; } },
+  { id: 'protect_batch', group: 'protect', heavy: true, view: 'folder', fields: [{ key: 'folder', type: 'folder' }, { key: 'budget', type: 'number', value: 10, min: 1, max: 100, step: 1 }, { key: 'update', type: 'check' }], build: (v, h) => { const d = h.folder(v.folder); return { request: { op: 'protect_batch', path: '/work/' + d.name, budget: Number(v.budget), update: v.update }, inputs: folderFiles(d), writable: true, zipName: d.name + '-repair-data.zip' }; } },
+  { id: 'protect_check', group: 'protect', view: 'folderCheck', fields: [{ key: 'folder', type: 'folder' }], build: (v, h) => { const d = h.folder(v.folder); return { request: { op: 'protect_check', path: '/in/' + d.name }, inputs: folderFiles(d) }; } },
+  { id: 'protect_repair', group: 'protect', heavy: true, view: 'folderRepair', fields: [{ key: 'folder', type: 'folder' }], build: (v, h) => { const d = h.folder(v.folder); return { request: { op: 'protect_repair', path: '/in/' + d.name, output: '/out/repaired' }, inputs: folderFiles(d), zipName: d.name + '-repaired.zip' }; } },
 
-  // -------------------------------------------------------------- Protect
+  // ------------------------------------------------------- encrypt and sign
   {
-    id: 'protect_shield', group: 'protect', title: 'Add repair data to a file',
-    desc: 'Creates a small .phxs file next to yours. Keep both: if the file is damaged later, it can be rebuilt byte for byte.',
-    fields: [
-      { key: 'file', type: 'file', label: 'File to protect' },
-      { key: 'budget', type: 'number', label: 'Repair data size (% of the file)', value: 10, min: 1, max: 100, step: 1 },
-    ],
+    id: 'protect_encrypt', group: 'crypto', heavy: true, view: 'locked', fields: [file, pass, { key: 'again', type: 'password' }, { key: 'key', type: 'file', optional: true, prefer: /\.key$/i }],
     build: (v, h) => {
-      const f = h.file(v.file);
-      return { request: { op: 'protect_shield', path: '/in/' + f.name, output: `/out/${tail(f.name)}.phxs`, budget: Number(v.budget) }, inputs: [f] };
+      const f = h.file(v.file); const k = h.optFile(v.key); const request = { op: 'protect_encrypt', path: '/in/' + f.name, output: `/out/${tail(f.name)}.phx` }; secret(request, v, k, true); if (!k && v.password !== v.again) throw new Error(t('op.protect_encrypt.err.again'));
+      if (k && k.name === f.name) throw new Error(t('op.protect_encrypt.err.self')); return { request, inputs: k ? [f, k] : [f], name: f.name, keyName: k && k.name };
     },
   },
   {
-    id: 'protect_batch', group: 'protect', title: 'Protect a whole folder',
-    desc: 'Adds repair data for every file in a folder plus a manifest. You get a ZIP with the new files — unpack it into the same folder.',
-    fields: [
-      { key: 'folder', type: 'folder', label: 'Folder' },
-      { key: 'budget', type: 'number', label: 'Repair data size (% of each file)', value: 10, min: 1, max: 100, step: 1 },
-      { key: 'update', type: 'check', label: 'Update: only redo files that changed since last time' },
-    ],
-    build: (v, h) => {
-      const d = h.folder(v.folder);
-      return {
-        request: { op: 'protect_batch', path: '/work/' + d.name, budget: Number(v.budget), update: v.update },
-        inputs: d.files.map((x) => ({ name: d.name + '/' + x.rel, file: x.file })), writable: true, zipName: d.name + '-repair-data.zip',
-      };
-    },
+    id: 'protect_decrypt', group: 'crypto', heavy: true, view: 'opened', fields: [{ ...file, prefer: /\.phx$/i }, pass, { key: 'key', type: 'file', optional: true, prefer: /\.key$/i }],
+    build: (v, h) => { const f = h.file(v.file); const k = h.optFile(v.key); const out = /\.phx$/i.test(f.name) ? stem(tail(f.name)) : tail(f.name) + '.decrypted'; const request = { op: 'protect_decrypt', path: '/in/' + f.name, output: '/out/' + out }; secret(request, v, k, false); return { request, inputs: k ? [f, k] : [f], name: f.name }; },
   },
-  {
-    id: 'protect_check', group: 'protect', title: 'Check a protected folder',
-    desc: 'Finds files that changed, rotted or went missing since the folder was protected. Read-only.',
-    fields: [{ key: 'folder', type: 'folder', label: 'Protected folder (with its .phxs files and manifest)' }],
-    build: (v, h) => {
-      const d = h.folder(v.folder);
-      return { request: { op: 'protect_check', path: '/in/' + d.name }, inputs: d.files.map((x) => ({ name: d.name + '/' + x.rel, file: x.file })) };
-    },
-  },
-  {
-    id: 'protect_repair', group: 'protect', title: 'Repair a protected folder',
-    desc: 'Rebuilds damaged files of a protected folder byte for byte. Your folder is not touched; repaired files come back as downloads.',
-    fields: [{ key: 'folder', type: 'folder', label: 'Protected folder' }],
-    build: (v, h) => {
-      const d = h.folder(v.folder);
-      return { request: { op: 'protect_repair', path: '/in/' + d.name, output: '/out/repaired' }, inputs: d.files.map((x) => ({ name: d.name + '/' + x.rel, file: x.file })) };
-    },
-  },
+  { id: 'protect_info', group: 'crypto', view: 'plain', fields: [{ ...file, prefer: /\.phx$/i }], build: one('protect_info') },
+  { id: 'protect_sign', group: 'crypto', custom: 'keygen', view: 'signed', fields: [file, { key: 'key', type: 'file', prefer: /\.ed25519$/i }], build: (v, h) => { const f = h.file(v.file); const k = h.file(v.key); if (k.size !== 32) throw new Error(t('op.protect_sign.err.key')); const name = tail(f.name); const key = name === 'signing.key' ? 'signing-.key' : 'signing.key'; return { request: { op: 'protect_sign', path: '/work/' + name, key: '/work/' + key }, inputs: [{ name, file: f.file }, { name: key, file: k.file }], writable: true, name }; } },
+  { id: 'protect_verify', group: 'crypto', view: 'signature', fields: [file, { key: 'sig', type: 'file', prefer: /\.sig$/i }, { key: 'key', type: 'file', prefer: /\.pub$/i }], build: (v, h) => { const f = h.file(v.file); const s = h.file(v.sig); const k = h.file(v.key); const name = tail(f.name); return { request: { op: 'protect_verify', path: '/in/' + name, key: '/in/signer.pub' }, inputs: [{ name, file: f.file }, { name: name + '.sig', file: s.file }, { name: 'signer.pub', file: k.file }], name }; } },
 
-  // ------------------------------------------------------- Encrypt and sign
-  {
-    id: 'protect_encrypt', group: 'crypto', title: 'Encrypt a file',
-    desc: 'AES-256-GCM container (.phx). Use a password or a key file. Without it the file cannot be opened — there is no recovery.',
-    fields: [
-      { key: 'file', type: 'file', label: 'File' },
-      { key: 'password', type: 'password', label: 'Password' },
-      { key: 'key', type: 'file', label: 'Or a key file instead of a password', optional: true },
-    ],
-    build: (v, h) => {
-      const f = h.file(v.file); const k = h.optFile(v.key);
-      const request = { op: 'protect_encrypt', path: '/in/' + f.name, output: `/out/${tail(f.name)}.phx` };
-      if (k) request.key_file = '/in/' + k.name; else if (v.password) request.password = v.password;
-      else throw new Error('Enter a password or choose a key file.');
-      return { request, inputs: k ? [f, k] : [f] };
-    },
-  },
-  {
-    id: 'protect_decrypt', group: 'crypto', title: 'Decrypt a .phx file',
-    desc: 'Opens a container made with “Encrypt a file”. A wrong password gives no output at all.',
-    fields: [
-      { key: 'file', type: 'file', label: 'Encrypted .phx file', prefer: /\.phx$/i },
-      { key: 'password', type: 'password', label: 'Password' },
-      { key: 'key', type: 'file', label: 'Or its key file', optional: true },
-    ],
-    build: (v, h) => {
-      const f = h.file(v.file); const k = h.optFile(v.key);
-      const out = /\.phx$/i.test(f.name) ? stem(tail(f.name)) : tail(f.name) + '.decrypted';
-      const request = { op: 'protect_decrypt', path: '/in/' + f.name, output: '/out/' + out };
-      if (k) request.key_file = '/in/' + k.name; else if (v.password) request.password = v.password;
-      else throw new Error('Enter the password or choose the key file.');
-      return { request, inputs: k ? [f, k] : [f] };
-    },
-  },
-  {
-    id: 'protect_info', group: 'crypto', title: 'About an encrypted file',
-    desc: 'Shows the original name, size, algorithm and date of a .phx container — no password needed.',
-    fields: [{ key: 'file', type: 'file', label: 'Encrypted .phx file', prefer: /\.phx$/i }],
-    build: (v, h) => { const f = h.file(v.file); return { request: { op: 'protect_info', path: '/in/' + f.name }, inputs: [f] }; },
-  },
-  {
-    id: 'protect_sign', group: 'crypto', title: 'Sign a file', custom: 'keygen',
-    desc: 'Creates a detached Ed25519 signature (.sig). Anyone with your public key can check the file was not changed.',
-    fields: [
-      { key: 'file', type: 'file', label: 'File to sign' },
-      { key: 'key', type: 'file', label: 'Your private signing key (32 bytes)', prefer: /\.ed25519$/i },
-    ],
-    build: (v, h) => {
-      const f = h.file(v.file); const k = h.file(v.key);
-      const name = tail(f.name);
-      return { request: { op: 'protect_sign', path: '/work/' + name, key: '/work/signing.key' }, inputs: [{ name, file: f.file }, { name: 'signing.key', file: k.file }], writable: true };
-    },
-  },
-  {
-    id: 'protect_verify', group: 'crypto', title: 'Check a signature',
-    desc: 'Checks a file against its .sig and the signer’s public key. One changed byte makes it fail.',
-    fields: [
-      { key: 'file', type: 'file', label: 'Signed file' },
-      { key: 'sig', type: 'file', label: 'Its signature (.sig)', prefer: /\.sig$/i },
-      { key: 'key', type: 'file', label: 'Signer’s public key (32 bytes)', prefer: /\.pub$/i },
-    ],
-    build: (v, h) => {
-      const f = h.file(v.file); const s = h.file(v.sig); const k = h.file(v.key);
-      const name = tail(f.name);
-      return { request: { op: 'protect_verify', path: '/in/' + name, key: '/in/signer.pub' }, inputs: [{ name, file: f.file }, { name: name + '.sig', file: s.file }, { name: 'signer.pub', file: k.file }] };
-    },
-  },
+  // ---------------------------------------------------- inspect and extract
+  { id: 'inspect', group: 'inspect', look: 'file', view: 'inspect', fields: [file, pass], build: one('inspect', (v) => (v.password ? { password: v.password } : {})) },
+  { id: 'safe_extract', group: 'inspect', look: 'file', view: 'safeList', fields: [file, pass], build: one('list_safe_entries', (v) => (v.password ? { password: v.password } : {})) },
 
-  // ---------------------------------------------------- Inspect and extract
-  { id: 'inspect', group: 'inspect', title: 'Look inside', custom: 'inspect',
-    desc: 'Shows the tree of an archive or document and previews entries without extracting anything.' },
-  { id: 'safe_extract', group: 'inspect', title: 'Extract safe entries', custom: 'safe_extract',
-    desc: 'Lists what can be extracted safely, lets you pick, and extracts only those — traps are refused.' },
+  // ------------------------------------------------------------------- rar
+  { id: 'rar', group: 'rar', view: 'rar', fields: [{ key: 'file', type: 'file', prefer: /(\.part0*1\.rar|\.rar)$/i }, pass, { key: 'mode', type: 'select', options: ['list', 'test', 'extract'] }], build: (v, h) => { const f = h.file(v.file); return h.rarJob(f, v.mode, v.password, []); } },
 
-  // ----------------------------------------------------------------- RAR
-  { id: 'rar', group: 'rar', title: 'Open a RAR archive', custom: 'rar',
-    desc: 'List, test (decompress and check every checksum) or extract. For multi-volume archives add every volume.' },
-
-  // --------------------------------------------------------------- Engine
-  { id: 'capabilities', group: 'engine', title: 'What this engine can do', custom: 'capabilities',
-    desc: 'Every recovery method with its maturity and the kind of proof behind its results.' },
-  { id: 'self_test', group: 'engine', title: 'Self-test', custom: 'simple', request: { op: 'self_test' },
-    desc: 'Runs the engine’s own start-up checks in this browser.' },
-  { id: 'history', group: 'engine', title: 'Your history on this device', custom: 'history',
-    desc: 'A summary of what you analysed here. It is stored only in this browser, and you can clear it.' },
-  {
-    id: 'license_info', group: 'engine', title: 'Read a license file', advanced: true,
-    desc: 'Not needed here — every function on this page is already open. Shows what a VERAQIS license file contains.',
-    fields: [{ key: 'file', type: 'file', label: 'License file' }],
-    build: (v, h) => { const f = h.file(v.file); return { request: { op: 'license_info', path: '/in/' + f.name }, inputs: [f] }; },
-  },
-  {
-    id: 'license_verify', group: 'engine', title: 'Check a license signature', advanced: true,
-    desc: 'Not needed here. Checks a license file’s signature against a public key (64 hex characters).',
-    fields: [
-      { key: 'file', type: 'file', label: 'License file' },
-      { key: 'key', type: 'text', label: 'Public key, 64 hex characters', placeholder: '0123…' },
-    ],
-    build: (v, h) => {
-      const f = h.file(v.file);
-      const request = { op: 'license_verify', path: '/in/' + f.name };
-      if (v.key.trim()) request.key = v.key.trim();
-      return { request, inputs: [f] };
-    },
-  },
-  { id: 'raw', group: 'engine', title: 'Developer: send any request', custom: 'raw', advanced: true,
-    desc: 'Send a protocol-v1 request exactly as the apps do. Your files are at /in/<name>; write under /out.' },
+  // ---------------------------------------------------------------- engine
+  { id: 'capabilities', group: 'engine', view: 'capabilities', fields: [], build: () => ({ request: { op: 'capabilities' }, inputs: [] }) },
+  { id: 'self_test', group: 'engine', view: 'selftest', fields: [], build: () => ({ request: { op: 'self_test' }, inputs: [] }) },
+  { id: 'history', group: 'engine', custom: 'history', view: 'history', fields: [], build: () => ({ request: { op: 'history_summary', recent_limit: 50 }, inputs: [] }) },
+  { id: 'license_info', group: 'engine', advanced: true, view: 'plain', fields: [file], build: one('license_info') },
+  { id: 'license_verify', group: 'engine', advanced: true, view: 'plain', fields: [file, { key: 'key', type: 'text' }], build: one('license_verify', (v) => (v.key.trim() ? { key: v.key.trim() } : {})) },
+  { id: 'raw', group: 'engine', advanced: true, view: 'plain', fields: [{ key: 'request', type: 'area', value: '{ "op": "capabilities" }' }, { key: 'mount', type: 'check', value: true }], build: (v, h) => { let request; try { request = JSON.parse(v.request); } catch (e) { throw new Error(t('err.json', { why: e.message })); } return { request, inputs: v.mount ? h.everything() : [] }; } },
 ];
+
+function secret(request, v, k, strict) {
+  if (k && v.password) throw new Error(t('op.protect_encrypt.err.both')); if (!k && !v.password) throw new Error(t(strict ? 'op.protect_encrypt.err.none' : 'op.protect_decrypt.err.none'));
+  if (k && strict && k.size < 16) throw new Error(t(k.size ? 'op.protect_encrypt.err.short' : 'op.protect_encrypt.err.empty')); if (k) request.key_file = '/in/' + k.name; else request.password = v.password;
+}
+
+add({
+  'group.check': 'Check a file', 'group.check.desc': 'Find out whether a file is damaged and where. Nothing is changed.',
+  'group.recover': 'Recover a damaged file', 'group.recover.desc': 'Get back what the surviving data can prove. Your original is only read; results are new files.',
+  'group.protect': 'Protect against damage', 'group.protect.desc': 'Make repair data while files are healthy, and rebuild them later if something breaks.',
+  'group.crypto': 'Encrypt and sign', 'group.crypto.desc': 'Lock a file with a password or key, open it again, or sign it so that changes show.',
+  'group.inspect': 'Look inside, unpack safely', 'group.inspect.desc': 'See what an archive contains before anything is unpacked, and take out what is safe.',
+  'group.rar': 'RAR archives', 'group.rar.desc': 'List, test and unpack RAR archives, including solid ones and sets of several parts.',
+  'group.engine': 'About the engine', 'group.engine.desc': 'What it can do, its self-test, and your history on this device.',
+  'fld.file': 'File', 'fld.hash': 'Checksum method', 'fld.password': 'Password', 'fld.format': 'Format', 'fld.folder': 'Folder', 'fld.budget': 'Size of the repair data (% of the file)', 'fld.key': 'Key',
+  'opt.console': 'Plain text', 'opt.md': 'Markdown', 'opt.html': 'HTML', 'opt.json': 'JSON',
+
+  'op.analyze': 'Is this file damaged?', 'op.analyze.desc': 'Checks the structure and every stored checksum, names each problem and says what can be done.', 'op.analyze.recursive': 'Let the engine look into the archives inside it as well', 'op.analyze.strict': 'Strict mode of the engine (also report borderline findings)',
+  'op.verify': 'Compare with a known checksum', 'op.verify.desc': 'Calculates the checksum of the file and compares it with a list, if you have one.', 'op.verify.manifest': 'List of checksums (optional: SHA256SUMS, .sha256, a plain checksum)', 'op.verify.err.same': 'The file and the list are the same file. Choose two different ones.', 'op.verify.err.kind': 'This does not look like a list of checksums.',
+  'verify.match': 'The file matches the checksum in “{list}”.', 'verify.differ': 'The file does not match the checksum in “{list}”. It was changed or damaged, or it is a different file.', 'verify.missing': '“{list}” has no entry for “{name}”, so nothing could be compared.', 'verify.unknown': '“{list}” is not a list of SHA-256 or SHA3-512 checksums, so nothing could be compared.', 'verify.only': 'This is the checksum of the file. Compare it with the one from the publisher.',
+  'op.score': 'Health in one number', 'op.score.desc': 'Only the verdict and the engine’s health score.',
+  'op.render': 'Readable report on screen', 'op.render.desc': 'The full check as text, Markdown, HTML or JSON, shown here and ready to save.', 'op.report': 'Save a report file', 'op.report.desc': 'The same report as a file you can keep or send.',
+  'op.safety_scan': 'Is it safe to unpack?', 'op.safety_scan.desc': 'Looks for zip bombs, paths that leave the folder, links, double names and other traps. It does not look for viruses.',
+  'safe.yes': 'No traps found. It is safe to unpack.', 'safe.no': 'Not safe to unpack.', 'safe.care': 'Unpack with care.', 'safe.kind': 'This kind of file is not covered by the safety check. It knows ZIP and TAR archives.', 'safe.unreadable': 'The archive could not be read, so its safety is unknown.', 'safe.note': 'The check looks at the structure, not at what the files do. A safe archive can still contain a harmful program.', 'safe.facts': (v) => `${v.n} entries, ${v.size} when unpacked.`,
+
+  'op.hub': 'Recovery assistant', 'op.hub.desc': 'Looks at the file and shows which recovery functions fit it.', 'hub.title': 'These functions fit this file', 'hub.none': 'No recovery function fits this file.', 'hub.best': 'suggested', 'hub.use': 'Use this', 'hub.off': 'Not possible for this file: {why}', 'hub.shield': 'You have repair data for this file. This is the surest way: it rebuilds the file byte for byte.', 'hub.head': 'The beginning of this file is damaged, so the engine’s assistant does not recognise it. These functions may still work.', 'hub.fine': 'The page found no damage in this file. There may be nothing to recover.',
+  'op.recover_plan': 'What would be repaired?', 'op.recover_plan.desc': 'Shows the repairs the engine would make, without making them.', 'plan.none': 'The engine sees nothing to repair in the structure.', 'plan.some': (v) => `The engine would try ${v.n} ${v.n === 1 ? 'repair' : 'repairs'}.`, 'plan.crc': 'One of them would write a new checksum over the old one. That hides damage, so this page does not use it.', 'plan.unchecked': 'The engine does not look for repairs in this kind of file, so this does not mean that it is healthy.', 'plan.technique': 'Repair', 'plan.risk': 'Risk',
+  'op.recover': 'Repair the structure', 'op.recover.desc': 'Rebuilds lists, headers and end marks of ZIP, TAR, GZIP, SQLite and 7z files and writes a repaired copy. Then this page compares the copy with your original and says what is intact.', 'op.recover.file': 'Damaged file', 'op.recover.strategy': 'Repair method', 'op.recover.aggressive': 'Also try less certain repairs', 'op.recover.dry_run': 'Trial run: write nothing', 'opt.auto': 'Choose automatically',
+  'opt.zip-rebuild': 'ZIP: rebuild the list of files', 'opt.tar-checksum-fix': 'TAR: recalculate header checksums', 'opt.tar-terminator-append': 'TAR: add the end mark', 'opt.tar-size-resync': 'TAR: work out sizes again', 'opt.tar-continuation-salvage': 'TAR: continue after the damaged spot', 'opt.gz-magic-restore': 'GZIP: restore the first bytes', 'opt.gz-member-salvage': 'GZIP: keep the intact parts', 'opt.gz-partial-inflate': 'GZIP: unpack up to the damaged spot', 'opt.sqlite-magic-restore': 'SQLite: restore the first bytes', 'opt.sqlite-page-size-infer': 'SQLite: work out the page size', 'opt.sqlite-truncation-salvage': 'SQLite: accept a cut-off file', 'opt.sevenz-signature-restore': '7z: restore the first bytes', 'opt.sevenz-start-header-repair': '7z: rebuild the start record',
+  'op.recover_semantic': 'Take out what is intact', 'op.recover_semantic.desc': 'The files of a ZIP that still match their checksums, even if its list of files is gone. Also the parts of an Office document, files of a 7z, TAR or RAR archive, tables of a SQLite database and objects of a PDF.', 'op.recover_semantic.file': 'Damaged file', 'op.recover_semantic.kind': 'Kind of file', 'op.recover_semantic.wal': 'Its “-wal” file (SQLite only, optional)', 'op.recover_semantic.err.kind': 'The kind of this file was not recognised. Choose it from the list.', 'opt.detect': 'Recognise automatically', 'opt.sqlite': 'SQLite database', 'opt.opc': 'ZIP archive or Office document (DOCX, XLSX, PPTX)', 'opt.pdf': 'PDF', 'opt.7z': '7z archive', 'opt.tar': 'TAR archive', 'opt.rar': 'RAR archive',
+  'con.sqlite': (v) => `${v.rows} rows from ${v.tables} ${v.tables === 1 ? 'table' : 'tables'} recovered.`, 'con.sqlite.valid': 'SQLite stores no checksums: each row is complete and well-formed, but a changed value in it would not show.', 'con.sqlite.unread': (v) => `Not read: ${v.names}. ${v.n === 1 ? 'This table exists' : 'These tables exist'} in the database, but ${v.n === 1 ? 'its' : 'their'} kind (WITHOUT ROWID) is not supported or ${v.n === 1 ? 'its' : 'their'} pages are lost.`, 'con.sqlite.none': 'No rows could be recovered.', 'con.sqlite.hurt': 'The database is damaged. Rows on the damaged pages are missing here, and SQLite does not record how many there were.', 'con.wal.engine': 'The newest changes from the “-wal” file are included.', 'con.wal.page': (v) => `The newest changes from the “-wal” file are included (${v.n} completed ${v.n === 1 ? 'change' : 'changes'}).`, 'con.wal.broken': 'The “-wal” file is damaged further on. Changes after that spot are missing.', 'con.wal.no': 'The “-wal” file was not used: it is damaged or belongs to another database. The newest changes are missing here.', 'con.wal.empty': 'The “-wal” file holds no completed changes.', 'con.wal.absent': 'If there was a second file with the same name and “-wal” at the end, add it too. Without it the newest changes are missing.',
+  'con.opc': (v) => `${v.ok} of ${v.all} ${v.all === 1 ? 'file' : 'files'} taken out, each matching its checksum.`, 'con.tar': (v) => `${v.ok} of ${v.all} ${v.all === 1 ? 'file' : 'files'} taken out. TAR stores no checksum of the contents, so damage inside them cannot be seen.`, 'con.opc.none': 'No file inside is intact.', 'con.opc.bad': 'Damaged, so not taken out: {names}.', 'con.opc.shut': (v) => `${v.n} ${v.n === 1 ? 'file is' : 'files are'} encrypted or packed in a way this page cannot read.`, 'con.opc.unlisted': (v) => `${v.n} of them ${v.n === 1 ? 'was' : 'were'} found in the data but ${v.n === 1 ? 'is' : 'are'} not in the list of the archive (folder “not-in-the-list”). ${v.n === 1 ? 'It' : 'They'} may have been deleted on purpose.`, 'con.opc.text': 'The text of a Word document is in word/document.xml, tables of Excel are under xl/worksheets/, slides under ppt/slides/. These are the parts, not a finished document.', 'con.pdf': (v) => `${v.n} objects on ${v.pages} ${v.pages === 1 ? 'page' : 'pages'} recovered.`, 'con.pdf.packed': 'Most objects of this PDF are stored in compressed blocks, which the engine does not open. So no page was found, although the document has pages.', 'con.pdf.text': 'You get lists of the objects and their raw data, for further work with other tools. This function does not produce a new PDF.', 'con.pdf.locked': 'This PDF is encrypted, so nothing is taken out of it. Open it with its password in a PDF reader and save it without one.',
+  'con.arch': (v) => `${v.ok} of ${v.all} files recovered, each matching its checksum.`, 'con.arch.none': 'No file could be recovered.', 'con.arch.missing': 'Not recovered: {names}.', 'con.rar.hint': 'The engine takes only files out of a RAR that were stored without compression. Use “RAR archives” for the others.', 'con.nothing': 'Nothing could be recovered: {why}',
+  'op.recover_salvage': 'Rescue a damaged .bz2 or .xz', 'op.recover_salvage.desc': 'Unpacks every block that still matches its own checksum and skips the damaged ones.', 'op.recover_salvage.file': 'Damaged .bz2 or .xz file', 'sal.all': (v) => `All ${v.n} blocks recovered.`, 'sal.some': (v) => `${v.n} ${v.n === 1 ? 'block' : 'blocks'} recovered, ${v.lost} lost.`, 'sal.gap': 'The joined file has a gap where the lost blocks were. Programs may refuse it or stop there.', 'sal.unknown': (v) => `${v.n} blocks recovered. Whether more were in the file cannot be said.`, 'sal.joined': 'all recovered blocks in one file', 'sal.none': 'Nothing could be recovered: {why}',
+  'op.recover_reconcile': 'Compare values that are stored twice', 'op.recover_reconcile.desc': 'ZIP and ISO files keep some values twice. This finds the ones that disagree and says which is right. It writes a report; it does not change or repair the file.', 'op.recover_reconcile.file': 'ZIP or ISO file', 'rec.none': 'All values that are stored twice agree.', 'rec.some': (v) => `${v.n} ${v.n === 1 ? 'value disagrees' : 'values disagree'} with ${v.n === 1 ? 'its' : 'their'} second copy, and the right one is known.`, 'rec.open': (v) => `${v.n} ${v.n === 1 ? 'value' : 'values'} could not be decided.`, 'rec.wrong': 'This is neither a ZIP archive nor an ISO image, so there is nothing to compare.',
+  'op.recover_shield': 'Rebuild with repair data (.phxs)', 'op.recover_shield.desc': 'Rebuilds a damaged file byte for byte from the repair data that was made while it was healthy.', 'op.recover_shield.file': 'Damaged file', 'op.recover_shield.sidecar': 'Its repair data (.phxs)', 'shi.done': 'Rebuilt byte for byte. The result matches the checksum of the protected original.', 'shi.hint': 'Either more is damaged than this repair data can rebuild, or the repair data belongs to another file.',
+  'op.recover_xcr': 'Rebuild from your own earlier copy', 'op.recover_xcr.desc': 'Copies damaged places back from an earlier copy of the same file, only where a checksum confirms them. Needs a list of regions (.phxx.json) made by the engine’s command-line version.', 'op.recover_xcr.file': 'Damaged file', 'op.recover_xcr.manifest': 'Its list of regions (.phxx.json)', 'op.recover_xcr.index': 'Folder with your earlier copies', 'xcr.done': (v) => `${v.n} of ${v.all} regions rebuilt.`, 'xcr.none': 'No region could be rebuilt.',
+
+  'op.protect_shield': 'Make repair data for a file', 'op.protect_shield.desc': 'Creates a small .phxs file. Keep both: if the file is damaged later, it can be rebuilt byte for byte.', 'op.protect_shield.file': 'File to protect', 'pro.done': 'Repair data made. Keep it together with the file.', 'pro.hurt': 'Repair data was made, but this file is already damaged. It would protect the damage. Repair the file first, or use a healthy copy.',
+  'op.protect_batch': 'Protect a whole folder', 'op.protect_batch.desc': 'Makes repair data for every file in a folder, plus a list. You get a ZIP with the new files: unpack it into the same folder.', 'op.protect_batch.budget': 'Size of the repair data (% of each file)', 'op.protect_batch.update': 'Update: only files that changed since last time', 'fol.done': (v) => `${v.n} ${v.n === 1 ? 'file' : 'files'} protected.`, 'fol.update': (v) => `${v.added} added, ${v.updated} updated, ${v.same} unchanged.`, 'fol.unpack': 'Unpack the ZIP into the folder “{name}” and replace the files that are already there. The list (phx-shield.manifest.json) must be replaced too.', 'fol.failed': 'Some files could not be protected.', 'fol.nothing': 'Nothing has changed since last time.',
+  'op.protect_check': 'Check a protected folder', 'op.protect_check.desc': 'Finds files that were changed, damaged or lost since the folder was protected. Nothing is changed.', 'op.protect_check.folder': 'Protected folder (with its .phxs files and list)', 'chk.ok': (v) => `All ${v.n} files are unchanged.`, 'chk.bad': (v) => `${v.n} of ${v.all} files are different, damaged or missing.`, 'chk.own': 'If you changed a file yourself, run “Protect a whole folder” with “Update”. If you did not, it is damaged and can be repaired.',
+  'op.protect_repair': 'Repair a protected folder', 'op.protect_repair.desc': 'Rebuilds the files of a protected folder as they were when it was protected. Your folder is not touched; the rebuilt files come as downloads.', 'op.protect_repair.folder': 'Protected folder', 'fre.done': (v) => `${v.n} ${v.n === 1 ? 'file' : 'files'} rebuilt byte for byte.`, 'fre.none': 'No file needed to be rebuilt.', 'fre.failed': (v) => `${v.n} ${v.n === 1 ? 'file' : 'files'} could not be rebuilt.`, 'fre.old': 'A rebuilt file is the version from the day it was protected. If you changed a file yourself since then, do not replace it: your changes would be lost.', 'fre.what': 'Rebuilt', 'fre.not': 'Not rebuilt',
+
+  'op.protect_encrypt': 'Encrypt a file', 'op.protect_encrypt.desc': 'Locks a file with AES-256-GCM (.phx). Without the password or key nobody can open it again, neither you nor we.', 'op.protect_encrypt.again': 'The same password again', 'op.protect_encrypt.key': 'Or a key file instead of a password', 'op.protect_encrypt.err.none': 'Enter a password or choose a key file.', 'op.protect_encrypt.err.both': 'Use either a password or a key file, not both. The engine would use only the key file, and the password would not open the file later.', 'op.protect_encrypt.err.again': 'The two passwords are different. Type the same password twice.', 'op.protect_encrypt.err.empty': 'This key file is empty. Anyone could open the result.', 'op.protect_encrypt.err.short': 'This key file is shorter than 16 bytes and easy to guess. Choose a longer one.', 'op.protect_encrypt.err.self': 'The file and the key are the same file. Choose two different ones.', 'enc.done': 'Encrypted.', 'enc.keep.pw': 'Keep the password. Without it this file cannot be opened by anyone.', 'enc.keep.key': 'Keep the key file “{name}”. Without it this file cannot be opened by anyone.', 'enc.test': 'Test it before you delete the original: open the .phx file with “Decrypt a .phx file”.', 'enc.name': 'The original name, size and date can be read without the password.',
+  'op.protect_decrypt': 'Decrypt a .phx file', 'op.protect_decrypt.desc': 'Opens a file made with “Encrypt a file”. A wrong password gives nothing at all.', 'op.protect_decrypt.file': 'Encrypted .phx file', 'op.protect_decrypt.key': 'Or its key file', 'op.protect_decrypt.err.none': 'Enter the password or choose the key file.', 'dec.done': 'Decrypted. The contents are exactly what was encrypted.',
+  'op.protect_info': 'About an encrypted file', 'op.protect_info.desc': 'Shows the original name, size, method and date of a .phx file. No password needed.', 'op.protect_info.file': 'Encrypted .phx file',
+  'op.protect_sign': 'Sign a file', 'op.protect_sign.desc': 'Makes a signature (.sig, Ed25519). Anyone with your public key can see whether the file was changed.', 'op.protect_sign.file': 'File to sign', 'op.protect_sign.key': 'Your private key (32 bytes)', 'op.protect_sign.err.key': 'A private key has exactly 32 bytes. This file does not.', 'sig.made': 'Signed. Give others the file, the .sig and your public key.',
+  'op.protect_verify': 'Check a signature', 'op.protect_verify.desc': 'Checks a file against its .sig and the signer’s public key. One changed byte is enough to fail.', 'op.protect_verify.file': 'Signed file', 'op.protect_verify.sig': 'Its signature (.sig)', 'op.protect_verify.key': 'The signer’s public key (32 bytes)', 'sig.ok': 'The signature is valid. The file is exactly the one that was signed.', 'sig.bad': 'The signature is not valid. The file was changed, or the signature or key belongs to something else.',
+  'key.make': 'Create a new key pair', 'key.none': 'No key yet?', 'key.made': 'Key pair created and added to your files.', 'key.keep': 'Keep the private key secret. Give the public key to others.', 'key.priv': 'Save the private key', 'key.pub': 'Save the public key', 'key.old': 'This browser cannot create Ed25519 keys. Use a 32-byte key file made elsewhere.',
+
+  'op.inspect': 'Look inside', 'op.inspect.desc': 'Shows what a ZIP, Office or TAR file contains and previews its parts, without unpacking anything.', 'op.inspect.password': 'Password, only for an encrypted ZIP', 'ins.title': 'Contents', 'ins.ok': 'This is what is inside.', 'ins.none': 'The engine cannot list what is inside this kind of file.', 'ins.pdf': 'In a browser the engine cannot look into a PDF. Scripts or actions in it can therefore not be ruled out.', 'ins.preview': 'Preview', 'ins.previewOf': 'Preview: {name}', 'ins.blocked': 'The archive contains a trap. Do not unpack it with a program that trusts it.', 'ins.pwOk': 'The password is right.', 'ins.pwBad': 'The password is wrong.', 'ins.pwNeed': 'The archive is encrypted. Enter its password to look inside.', 'ins.pwNo': 'The archive uses an encryption that is not supported here (AES or strong encryption).',
+  'op.safe_extract': 'Unpack what is safe', 'op.safe_extract.desc': 'Checks a ZIP, Office or TAR file and unpacks the files you choose. If the archive contains a dangerous entry, the engine refuses all of it.', 'op.safe_extract.password': 'Password, only for an encrypted ZIP', 'ext.pick': 'Choose what to unpack.', 'ext.all': 'Select all', 'ext.go': 'Unpack selected', 'ext.more': (v) => `Only the first ${v.n} are shown. “Select all” includes the others.`, 'ext.refused': 'The engine refuses to unpack this archive.', 'ext.link': 'Links are left out:', 'ext.done': (v) => `${v.n} ${v.n === 1 ? 'file' : 'files'} unpacked, each matching its checksum.`, 'ext.doneTar': (v) => `${v.n} ${v.n === 1 ? 'file' : 'files'} unpacked. TAR has no checksums to compare them with.`, 'ext.some': (v) => `${v.n} unpacked, ${v.bad} refused because ${v.bad === 1 ? 'it is' : 'they are'} damaged or could not be opened.`, 'ext.nothing': 'Nothing could be unpacked.', 'ext.pwBad': 'Nothing could be unpacked. The password is probably wrong.', 'ext.twin': 'Two entries have the same name, so only the last one is here.',
+
+  'op.rar': 'Open a RAR archive', 'op.rar.desc': 'Lists, tests or unpacks a RAR archive. For an archive in several parts, add all of them.', 'op.rar.file': 'RAR archive (of several parts: the first)', 'op.rar.password': 'Password, only if it is encrypted', 'op.rar.mode': 'What to do', 'opt.list': 'Show what is inside', 'opt.test': 'Test every file', 'opt.extract': 'Unpack all files', 'rar.about': 'RAR support uses UnRAR by Alexander Roshal, compiled to WebAssembly. A password is used only for this run; nothing is guessed or stored.',
+  'rar.need': 'This archive is encrypted. Go back, type its password and run it again.', 'rar.wrong': 'The password is wrong.', 'rar.gap': 'The part “{name}” is missing. Add all parts of the archive under “Your files”.', 'rar.stop': 'The archive could not be read: {why}.', 'rar.empty': 'No file was found in this archive. It is cut off or empty.', 'rar.tested': (v) => `All ${v.n} files unpack correctly and match their checksums.`, 'rar.done': (v) => `${v.n} ${v.n === 1 ? 'file' : 'files'} unpacked, each matching its checksum.`, 'rar.some': (v) => `${v.bad} of ${v.n} files are damaged.`, 'rar.kept': 'Damaged files are not kept.', 'rar.dict': 'A file needs more memory than a browser can give.', 'rar.list': 'This is what is inside.', 'rar.notFirst': 'This is not the first part. Choose the first one to see everything.', 'rar.cut': 'The archive itself is damaged, so files may be missing from this list.', 'rar.skip': 'not selected', 'rar.good': 'intact',
+
+  'op.capabilities': 'What the engine can do', 'op.capabilities.desc': 'Its list of recovery methods, how mature each is and what kind of proof stands behind it.', 'cap.title': 'Methods', 'cap.name': 'Method', 'cap.life': 'Maturity', 'cap.proof': 'Proof', 'cap.formats': 'Kinds of file',
+  'op.self_test': 'Self-test', 'op.self_test.desc': 'Runs the engine’s own checks in this browser.', 'self.ok': (v) => `${v.pass} checks passed, none failed.`, 'self.bad': (v) => `${v.fail} checks failed.`, 'self.skip': (v) => `${v.n} do not apply in a browser.`,
+  'op.history': 'Your history on this device', 'op.history.desc': 'What the engine remembers about the files you checked. It is stored only in this browser.', 'his.empty': 'The history is empty.', 'his.some': (v) => `${v.n} ${v.n === 1 ? 'check' : 'checks'} remembered.`, 'his.note': 'The health numbers are the engine’s own. For kinds of files it does not check it writes 100.', 'his.clear': 'Clear the history', 'his.sure': 'Click again to clear it', 'his.cleared': 'The history is cleared.', 'his.recent': 'Last checks',
+  'op.license_info': 'Read a license file', 'op.license_info.desc': 'Not needed here: every function on this page is open. Shows what a VERAQIS license file contains.', 'op.license_info.file': 'License file', 'op.license_verify': 'Check a license signature', 'op.license_verify.desc': 'Not needed here. Checks the signature of a license file.', 'op.license_verify.file': 'License file', 'op.license_verify.key': 'Public key, 64 hex characters',
+  'op.raw': 'Developer: send any request', 'op.raw.desc': 'Sends a protocol-v1 request exactly as the apps do. Your files are at /in/<name>; write under /out. The answer is the engine’s own, without this page’s check.', 'op.raw.request': 'Request (the “request” object of a protocol-v1 envelope)', 'op.raw.mount': 'Give the engine all my files (each at /in/<name>, folders at /in/<folder>/…)',
+  'plain.done': 'The engine answered.',
+  'rpt.check': 'Check by veraqis.tech/studio/engine/', 'rpt.engineFalse': 'The engine’s own report is left out here, because it names damage that the page’s check, which reads the whole file, does not find.', 'rpt.engineOut': 'The engine’s own report is left out here, because it calls this file healthy and the page’s check does not.', 'rpt.done': 'This is the report.', 'rpt.saved': 'The report is ready to save.',
+});
