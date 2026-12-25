@@ -474,7 +474,10 @@ html[lang=en] .ac-can::before{content:"Now you can"}html[lang=ru] .ac-can::befor
 .ac-steps .ac-where{font-size:14.5px;color:var(--mut,#585971);margin:0 0 12px}
 .ac-steps .ac-lesson-progress{margin-bottom:18px}
 .ac-steps [data-step]>.ac-learn:first-child>h2:first-child,.ac-steps [data-step]>h2:first-child{margin-top:4px}
-.ac-steps [data-step]{min-height:46vh}
+.ac-steps.st-on [data-step]{min-height:46vh}
+@media print{.ac-steps [data-step]{min-height:0!important}.ac-task .ac-row,.ac-nav{display:none}}
+.ac-locked{background:#fff7e0;border:1px solid #e7cf8b;border-radius:12px;padding:12px 14px;margin:0 0 12px}
+.ac-prog{margin:4px 0 10px}.ac-prog summary{cursor:pointer;color:#5127bc;font-weight:650;padding:10px 0}
 .ac-steps .ac-task{margin-top:0}
 .ac-steps .ac-nav .primary{display:none}
 @media(max-width:560px){.page-head[data-only]{padding:22px 0 14px}}

@@ -53,7 +53,7 @@
 <div class="ac-story"><p class="who">Recovery lab, 13:00</p><p>One photo is still missing: the aurora over the tower, taken the night before the storm. It was taken after October, so the old image does not have it. It is fragmented, its chain is gone, and the soup landed somewhere in the middle of the card. This one is yours.</p></div>
 <div class="ac-learn"><h2>Clues inside the data</h2><p>With no table and no chain, two kinds of clues are left. The first is in the bytes: a JPEG starts with <code>FF D8 FF</code> and ends with <code>FF D9</code>. Many cameras also put <strong>restart markers</strong> into the picture data — <code>FF D0</code>, <code>FF D1</code>, <code>FF D2</code> and so on up to <code>FF D7</code>, counting up in order. If you see them, they tell you which piece comes next.</p>
 <h2>And clues in the picture</h2><p>The second clue is the image itself. A photo is stored top to bottom, so each cluster holds a band of it. The right next piece continues the band above without a seam: the same sky, the same curve of the aurora. Professional recovery tools do this automatically, scoring every candidate cluster by how well its edge matches. Here you do it with your eyes.</p>
-<h2>Then check the numbers</h2><p>The tasks below check that your photo is complete: how many clusters it should have, what its last bytes are, and how not to need any of this next time.</p></div>
+<h2>Then check the numbers</h2><p>The tasks in the next steps check that your photo is complete: how many clusters it should have, what its last bytes are, and how not to need any of this next time.</p></div>
 <h2>The card</h2>
 <div id="ac-widget"><noscript>This part needs JavaScript.</noscript></div>
 <h2>Six checks</h2>

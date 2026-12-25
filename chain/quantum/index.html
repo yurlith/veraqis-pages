@@ -85,7 +85,7 @@
 <div><table class="qk-designs"><thead><tr><th scope="col">Published design</th><th scope="col">Size</th><th scope="col">Time per key</th></tr></thead><tbody>
 <tr><th scope="row">Google<small>spring 2026, superconducting chips</small></th><td>under 500,000 qubits</td><td>18 or 23 min; 9 min if half is prepared in advance</td></tr>
 <tr><th scope="row">IonQ<small>September 2026, trapped ions</small></th><td>about 20,000 qubits</td><td>about 26 days</td></tr>
-<tr><th scope="row">Google, KTH<small>December 2026, preprint</small></th><td>13 to 37 large machines working together</td><td>about 21 s after the key is seen</td></tr>
+<tr><th scope="row">Google, KTH<small>December 2026, preprint</small></th><td>up to 13 large machines joined by quantum links, or up to 37 joined by ordinary ones</td><td>about 21 s after the key is seen</td></tr>
 </tbody></table></div></div>
 <details><summary>What does “under 1,200 logical qubits” mean?</summary><p>A logical qubit is one reliable qubit built out of hundreds of faulty ones. The Google design needs fewer than 1,200 of them and 90 million Toffoli gates, or fewer than 1,450 and 70 million. A Toffoli gate is a basic step of quantum arithmetic.</p><p>The authors did not publish their circuits. They proved the result with a zero-knowledge proof: a way to show that you know something without giving it away.</p></details>
 <details><summary>Has a real machine ever broken such a key?</summary><p>In April 2026 a <a href="https://thequantuminsider.com/2026/04/24/project-eleven-q-day-prize-quantum-ecc-attack/" rel="noopener">prize</a> went to a 15-bit key found with an IBM processor. Critics then replaced the quantum computer with <a href="https://news.bitcoin.com/ibm-quantum-hardware-cracks-15-bit-ecc-key-but-bitcoin-devs-say-random-bits-match-the-result/" rel="noopener">random bits</a> and found the same key. So that run does not show that the quantum part helped.</p></details>
@@ -132,6 +132,7 @@
 </div>
 <div data-step="mining" data-title="And mining?">
 <!--pic:mining-->
+<figure class="qk-pic"><img src="/assets/chain/pics/q-mining.webp" srcset="/assets/chain/pics/q-mining-s.webp 640w, /assets/chain/pics/q-mining.webp 1200w" sizes="(max-width:1200px) 100vw, 1120px" alt="A rack of metal boxes with fans" width="1200" height="675" loading="lazy" decoding="async" /></figure>
 <div class="qk-box">
 <h3>So could a quantum computer take over mining?</h3>
 <div class="qk-mining"><div class="qk-bar m1"><span>One ordinary mining device (Antminer S19 Pro)</span><div><i></i></div><b>110 TH/s</b></div><div class="qk-bar m2"><span>A quantum miner with an impossibly fast clock</span><div><i></i></div><b>0.25 TH/s</b></div></div>
@@ -145,10 +146,12 @@
 <p class="intro">A signature proves that a payment comes from you. Signatures without a known quantum attack already exist and are standardised. They are just much bigger.</p></div>
 <div data-step="defence" data-title="New signatures">
 <!--pic:defence-->
+<figure class="qk-pic"><img src="/assets/chain/pics/q-price.webp" srcset="/assets/chain/pics/q-price-s.webp 640w, /assets/chain/pics/q-price.webp 1200w" sizes="(max-width:1200px) 100vw, 1120px" alt="A tiny envelope next to a large parcel, both sealed" width="1200" height="675" loading="lazy" decoding="async" /></figure>
 <div class="qk-box" id="qk-price"><noscript><p>This part needs JavaScript: your browser does all the calculations itself.</p></noscript></div>
 </div>
 <div data-step="two" data-title="Why two at once">
 <!--pic:two-->
+<figure class="qk-pic"><img src="/assets/chain/pics/q-two.webp" srcset="/assets/chain/pics/q-two-s.webp 640w, /assets/chain/pics/q-two.webp 1200w" sizes="(max-width:1200px) 100vw, 1120px" alt="Two different locks on one wooden door, one open and one shut" width="1200" height="675" loading="lazy" decoding="async" /></figure>
 <div class="qk-box" id="qk-broken"><h3>Why use two signatures at once?</h3><p>Because nobody can promise that a new scheme has no flaw. Break something and see what holds.</p><noscript><p>This part needs JavaScript: your browser does all the calculations itself.</p></noscript></div>
 </div>
 <div data-step="plan" data-title="Where the change stands">
@@ -158,10 +161,12 @@
 </div>
 <div data-step="late" data-title="When it is too late">
 <!--pic:late-->
+<figure class="qk-pic"><img src="/assets/chain/pics/q-late.webp" srcset="/assets/chain/pics/q-late-s.webp 640w, /assets/chain/pics/q-late.webp 1200w" sizes="(max-width:1200px) 100vw, 1120px" alt="An hourglass almost run out beside a half-packed crate" width="1200" height="675" loading="lazy" decoding="async" /></figure>
 <div class="qk-box" id="qk-plan"><h3>When is it too late?</h3><p><a href="https://eprint.iacr.org/2015/1075" rel="noopener">Michele Mosca’s rule</a>: if x + y is more than z, you started too late. In a <a href="https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/" rel="noopener">2025 survey</a>, experts gave such a machine a chance of 28–49% within ten years.</p><noscript><p>This part needs JavaScript: your browser does all the calculations itself.</p></noscript></div>
 </div>
 <div data-step="today" data-title="What you can do today">
 <!--pic:today-->
+<figure class="qk-pic"><img src="/assets/chain/pics/q-today.webp" srcset="/assets/chain/pics/q-today-s.webp 640w, /assets/chain/pics/q-today.webp 1200w" sizes="(max-width:1200px) 100vw, 1120px" alt="A new key beside clean envelopes" width="1200" height="675" loading="lazy" decoding="async" /></figure>
 <div class="qk-box"><h3>What you can do today</h3>
 <ul class="qk-tips"><li>Receive each payment on a fresh address. Most Bitcoin wallets do this by themselves.</li><li>Keep the wallet app up to date, and move your coins once your network really offers new signatures.</li><li>Nobody needs your recovery words to “protect you from quantum computers”. Whoever asks for them wants to steal.</li></ul></div>
 </div>

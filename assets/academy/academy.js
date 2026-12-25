@@ -153,7 +153,7 @@ function lockSteps(lesson) {
   const s = store.get(); let open = true;
   for (const t of lesson.tasks) {
     const box = document.getElementById(`task-${t.id}`); if (!box) continue;
-    box.classList.toggle('locked', !open); box.inert = !open;
+    box.classList.toggle('locked', !open); box.inert = !open; const n = lesson.tasks.indexOf(t); const step = box.closest('[data-step]'); step?.querySelector('.ac-locked')?.remove(); if (!open && step) box.before(h('p', { class: 'ac-locked' }, L('This step is still locked: ', 'Этот шаг пока закрыт: '), h('a', { href: `#task-${lesson.tasks[n - 1].id}` }, L(`solve step ${n} first`, `сначала реши шаг ${n}`)), '.'));
     open = open && !!s.done[`${lesson.course}/${lesson.slug}/${t.id}`];
   }
 }
@@ -195,7 +195,7 @@ function lessonPage() {
   const list = document.getElementById('ac-tasks');
   if (list) for (const t of lesson.tasks) list.append(taskCard(t, lesson));
   checkLesson(lesson);
-  const root = lessonSteps(lesson); let ready = false;
+  const root = lessonSteps(lesson); lockSteps(lesson); let ready = false;
   const widget = () => { if (!ready) { ready = true; mountWidget(lesson); } };       // built when its step opens, so that it can measure its place
   if (!root) { widget(); return true; }
   document.head.append(h('link', { rel: 'stylesheet', href: '/assets/steps.css' }));
@@ -229,8 +229,8 @@ function lessonSteps(lesson) {
 }
 /** The last step: how many tasks are solved, and a way back to the others. */
 function result(lesson) {
-  const box = document.getElementById('ac-result'); if (!box) return; const s = store.get().done, open = lesson.tasks.map((t, i) => [t, i]).filter(([t]) => !s[`${lesson.course}/${lesson.slug}/${t.id}`]), n = lesson.tasks.length;
-  box.replaceChildren(h('h2', {}, open.length ? L(`Solved: ${n - open.length} of ${n}`, `Решено: ${n - open.length} из ${n}`) : L('Everything is solved', 'Всё решено')), open.length ? h('p', {}, L('You can go on, or come back to these:', 'Можно идти дальше или вернуться к этим:')) : h('p', {}, L('Well done. The next lesson is waiting.', 'Отлично. Следующий урок ждёт.')), open.length ? h('div', { class: 'ac-row' }, open.map(([t, i]) => h('a', { class: 'btn ghost', href: `#task-${t.id}` }, L(`Task ${i + 1}`, `Задание ${i + 1}`)))) : '', h('p', { class: 'note' }, h('a', { href: `${location.pathname}?all` }, L('Show the whole lesson on one page', 'Показать весь урок одной страницей'))));
+  const box = document.getElementById('ac-result'); if (!box) return; const s = store.get().done, open = lesson.tasks.map((t, i) => [t, i]).filter(([t]) => !s[`${lesson.course}/${lesson.slug}/${t.id}`]), n = lesson.tasks.length, tryIt = lesson.widget?.goal && !s[`${lesson.course}/${lesson.slug}/widget`];
+  box.replaceChildren(h('h2', {}, open.length ? L(`Solved: ${n - open.length} of ${n}`, `Решено: ${n - open.length} из ${n}`) : tryIt ? L('All tasks are solved', 'Все задания решены') : L('Everything is solved', 'Всё решено')), tryIt ? h('p', {}, L('One thing is left: ', 'Осталось одно: '), h('a', { class: 'btn ghost', href: '#try' }, L('Try it yourself', 'Попробуй сам')), L(' Then the lesson counts as complete.', ' Тогда урок засчитается целиком.')) : '', open.length ? h('p', {}, L('You can go on, or come back to these:', 'Можно идти дальше или вернуться к этим:')) : h('p', {}, L('Well done. The next lesson is waiting.', 'Отлично. Следующий урок ждёт.')), open.length ? h('div', { class: 'ac-row' }, open.map(([t, i]) => h('a', { class: 'btn ghost', href: `#task-${t.id}` }, L(`Task ${i + 1}`, `Задание ${i + 1}`)))) : '', h('p', { class: 'note' }, h('a', { href: `${location.pathname}?all` }, L('Show the whole lesson on one page', 'Показать весь урок одной страницей'))));
 }
 
 // ------------------------------------------------------------------ the course page and catalogue

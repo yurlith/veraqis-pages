@@ -12,7 +12,7 @@ export const CHAINS = [
   { id: 'doge', name: 'Dogecoin', T: 60, kind: 'random', pub: { spring: { lt: 1 / 8000 }, dec: { eq: 0.706 } } },
   { id: 'eth', name: 'Ethereum', T: 12, kind: 'fixed', pub: { dec: { eq: 0.098, measured: true } } },
   { id: 'sol', name: 'Solana', T: 0.2, kind: 'fixed', pub: {} },
-  { id: 'test', name: null, T: 2, kind: 'fixed', pub: {} },
+  { id: 'test', name: null, T: 5, kind: 'fixed', pub: {} },
 ];
 // Attack time from the moment the public key is seen, with the first half of the work done in advance ("primed").
 export const DESIGNS = { spring: { t: 540 }, dec: { t: 21 } };
