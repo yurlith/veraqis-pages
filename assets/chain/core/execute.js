@@ -3,9 +3,9 @@
 import { createEVM, createCustomCommon, Mainnet, Account, Address } from '../vendor/evm.js';
 import { EMPTY, Reader, Reject, Writer, ZERO32, hex, need, unhex } from './bytes.js';
 import { SCHEME, commitment, hash, verify } from './crypto.js';
-import { CREATE, NEWKEY, baseGas, checkTx, txId } from './tx.js';
+import { CHAIN_NUMBER, ETHEREUM, NEWKEY, baseGas, checkTx, ethBinding, floorGas, isCreate, txId } from './tx.js';
 
-export const CHAIN_NUMBER = 5651001;      // block.chainid inside contracts; not registered anywhere, because this network is not public
+export { CHAIN_NUMBER };
 // There are no blobs here, so the proof check of the precompile 0x0a always says no: a call to it fails and costs its gas, as with a wrong proof.
 const common = createCustomCommon({ chainId: CHAIN_NUMBER, name: 'veraqis-test' }, Mainnet, { hardfork: 'osaka', customCrypto: { kzg: { verifyProof: () => false } } });
 const PRECOMPILES = [...Array.from({ length: 17 }, (_, i) => i + 1), 256].map((n) => { const b = new Uint8Array(20); b[18] = n >> 8; b[19] = n & 255; return b; });
@@ -14,10 +14,10 @@ const big = (b) => { let x = 0n; for (const v of b) x = (x << 8n) | BigInt(v); r
 const header = (c) => ({ number: BigInt(c.height), timestamp: BigInt(Math.floor(c.time / 1000)), coinbase: new Address(new Uint8Array(20)), difficulty: 0n, prevRandao: hash('VQ/random/1', c.parent), gasLimit: BigInt(c.gasLimit), baseFeePerGas: 0n, getBlobGasPrice: () => 1n, getNextBlobGasPrice: () => 1n });
 const why = (e) => (e ? String(e.error || e.message || e) : '');
 
-/** Runs one checked transaction. Returns { ok, gas, created, output, logs, error }; the fee is paid in every case. */
-export async function runTx(state, t, block) {
+/** Runs one checked transaction. Returns { ok, gas, created, output, logs, error }; the fee is paid in every case. `watch` gets the machine before it starts. */
+export async function runTx(state, t, block, watch = null) {
   const from = new Address(t.from), a = (await state.getAccount(from)) || new Account(); a.nonce += 1n; a.balance -= t.gas * t.price; await state.putAccount(from, a);
-  if (!state.key(t.from)) state.setKey(t.from, commitment(t.scheme, t.pub));      // from now on the account is bound to the full 32 bytes
+  if (!state.key(t.from)) state.setKey(t.from, t.kind === ETHEREUM ? ethBinding(t.from) : commitment(t.scheme, t.pub));      // from now on the account is bound to the full 32 bytes
   const base = baseGas(t); let out = { ok: true, gas: base, created: null, output: EMPTY, logs: [], error: '' };
   if (t.kind === NEWKEY) {
     try {
@@ -27,13 +27,13 @@ export async function runTx(state, t, block) {
   } else {
     // Whatever goes wrong inside the machine is a failed payment, the same on every node. It must never stop a node.
     const before = state.save(); try {
-      const evm = await createEVM({ common, stateManager: state }); for (const p of [t.from, new Uint8Array(20), ...PRECOMPILES, ...(t.to.length ? [t.to] : [])]) evm.journal.addWarmedAddress(p);
+      const evm = await createEVM({ common, stateManager: state }); for (const p of [t.from, new Uint8Array(20), ...PRECOMPILES, ...(t.to.length ? [t.to] : [])]) evm.journal.addWarmedAddress(p); for (const a of t.access || []) { evm.journal.addWarmedAddress(a.address); for (const k of a.keys) evm.journal.addWarmedStorage(a.address, k); } if (watch) watch(evm);
       const r = await evm.runCall({ block: { header: header(block) }, gasPrice: t.price, origin: from, caller: from, gasLimit: t.gas - base, to: t.to.length ? new Address(t.to) : undefined, value: t.value, data: t.data, skipNonceIncrement: true }), x = r.execResult;
       let used = base + x.executionGasUsed; const back = x.gasRefund || 0n; if (!x.exceptionError) used -= back < used / 5n ? back : used / 5n;
-      let floor = 21000n; for (const b of t.data) floor += b ? 40n : 10n; if (used < floor) used = floor;      // data has a minimum price (EIP-7623)
+      const floor = floorGas(t); if (used < floor) used = floor;
       for (const dead of (x.selfdestruct || new Map()).keys()) if (x.createdAddresses?.has(dead)) await state.deleteAccount(new Address(unhex(dead)));      // only contracts born in the same transaction disappear (EIP-6780)
       await evm.journal.cleanup(); state.originalStorageCache.clear();
-      out = { ok: !x.exceptionError, gas: used > t.gas ? t.gas : used, created: t.kind === CREATE && !x.exceptionError ? r.createdAddress.bytes : null, output: x.returnValue || EMPTY, logs: (x.logs || []).map(([ad, topics, data]) => ({ address: ad, topics, data })), error: x.exceptionError ? why(x.exceptionError) : '' };
+      out = { ok: !x.exceptionError, gas: used > t.gas ? t.gas : used, created: isCreate(t) && !x.exceptionError ? r.createdAddress.bytes : null, output: x.returnValue || EMPTY, logs: (x.logs || []).map(([ad, topics, data]) => ({ address: ad, topics, data })), error: x.exceptionError ? why(x.exceptionError) : '' };
     } catch (e) { state.restore(before); out = { ok: false, gas: t.gas, created: null, output: EMPTY, logs: [], error: 'machine' }; }
   }
   const b = await state.getAccount(from); b.balance += (t.gas - out.gas) * t.price; await state.putAccount(from, b); return out;

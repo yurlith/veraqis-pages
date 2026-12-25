@@ -105,6 +105,8 @@ export class Node {
     for (const [id, t] of this.pool) if (done.has(id) || t.nonce < next.state.nonce(t.from) || t.until <= BigInt(next.height)) this.pool.delete(id);
     this.evidence = this.evidence.filter((e) => next.validators[e.a.index].power > 0); this.log('block', { height: next.height, id: next.id, block, commit, receipts: next.receipts }); this.oldVotes = this.votes; this.reset(); await this.round0();
   }
+  /** Takes over final blocks that were already checked, for example from the disk. Before start(). */
+  load({ raw, commit, next }) { next.commit = commit; this.tip = next; this.blocks.push(raw); this.commits.push(commit); this.ids.push(next.id); }
   /** Blocks this node has missed. Each one is checked like a new one, and its commit must carry enough signatures. */
   async catchUp(m) { need(Array.isArray(m.list) && m.list.length <= 50, 'message/form'); for (const { block: raw, commit } of m.list) { const b = decodeBlock(raw), id = blockId(b.header); if (b.header.height !== this.height) continue; checkCommit(commit, this.tip.validators, this.tip.chain, { height: this.height, id }); await this.accept(raw, b, commit, await applyBlock(this.tip, b)); } }
 
