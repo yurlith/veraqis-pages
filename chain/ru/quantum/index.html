@@ -85,7 +85,7 @@
 <div><table class="qk-designs"><thead><tr><th scope="col">Опубликованный расчёт</th><th scope="col">Размер</th><th scope="col">Время на ключ</th></tr></thead><tbody>
 <tr><th scope="row">Google<small>весна 2026, сверхпроводящие чипы</small></th><td>меньше 500 000 кубитов</td><td>18 или 23 мин; 9 мин, если половина готова заранее</td></tr>
 <tr><th scope="row">IonQ<small>сентябрь 2026, ионы в ловушке</small></th><td>около 20 000 кубитов</td><td>около 26 дней</td></tr>
-<tr><th scope="row">Google, KTH<small>декабрь 2026, препринт</small></th><td>от 13 до 37 больших машин вместе</td><td>около 21 с после появления ключа</td></tr>
+<tr><th scope="row">Google, KTH<small>декабрь 2026, препринт</small></th><td>до 13 больших машин с квантовой связью между ними или до 37 с обычной</td><td>около 21 с после появления ключа</td></tr>
 </tbody></table></div></div>
 <details><summary>Что значит «меньше 1200 логических кубитов»?</summary><p>Логический кубит — это один надёжный кубит, собранный из сотен ненадёжных. Расчёту Google нужно меньше 1200 таких и 90 миллионов вентилей Тоффоли — или меньше 1450 и 70 миллионов. Вентиль Тоффоли — элементарный шаг квантовой арифметики.</p><p>Свои схемы авторы не опубликовали. Они подтвердили результат доказательством с нулевым разглашением: так можно показать, что ты что-то знаешь, не раскрывая этого.</p></details>
 <details><summary>А настоящая машина уже взламывала такой ключ?</summary><p>В апреле 2026 года <a href="https://thequantuminsider.com/2026/04/24/project-eleven-q-day-prize-quantum-ecc-attack/" rel="noopener">приз</a> дали за ключ на 15 бит, найденный с процессором IBM. Критики заменили квантовый компьютер <a href="https://news.bitcoin.com/ibm-quantum-hardware-cracks-15-bit-ecc-key-but-bitcoin-devs-say-random-bits-match-the-result/" rel="noopener">случайными битами</a> и нашли тот же ключ. Так что этот запуск не доказывает, что квантовая часть помогла.</p></details>
@@ -132,6 +132,7 @@
 </div>
 <div data-step="mining" data-title="А майнинг?">
 <!--pic:mining-->
+<figure class="qk-pic"><img src="/assets/chain/pics/q-mining.webp" srcset="/assets/chain/pics/q-mining-s.webp 640w, /assets/chain/pics/q-mining.webp 1200w" sizes="(max-width:1200px) 100vw, 1120px" alt="Стойка металлических блоков с вентиляторами" width="1200" height="675" loading="lazy" decoding="async" /></figure>
 <div class="qk-box">
 <h3>Значит, квантовый компьютер захватит майнинг?</h3>
 <div class="qk-mining"><div class="qk-bar m1"><span>Один обычный майнер (Antminer S19 Pro)</span><div><i></i></div><b>110 TH/с</b></div><div class="qk-bar m2"><span>Квантовый майнер с невозможно быстрым тактом</span><div><i></i></div><b>0,25 TH/с</b></div></div>
@@ -145,10 +146,12 @@
 <p class="intro">Подпись доказывает, что платёж — от тебя. Подписи, против которых нет известной квантовой атаки, уже есть и стандартизированы. Просто они намного больше.</p></div>
 <div data-step="defence" data-title="Новые подписи">
 <!--pic:defence-->
+<figure class="qk-pic"><img src="/assets/chain/pics/q-price.webp" srcset="/assets/chain/pics/q-price-s.webp 640w, /assets/chain/pics/q-price.webp 1200w" sizes="(max-width:1200px) 100vw, 1120px" alt="Крошечный конверт рядом с большой посылкой, оба запечатаны" width="1200" height="675" loading="lazy" decoding="async" /></figure>
 <div class="qk-box" id="qk-price"><noscript><p>Для этой части нужен JavaScript: все расчёты делает твой браузер.</p></noscript></div>
 </div>
 <div data-step="two" data-title="Зачем две сразу">
 <!--pic:two-->
+<figure class="qk-pic"><img src="/assets/chain/pics/q-two.webp" srcset="/assets/chain/pics/q-two-s.webp 640w, /assets/chain/pics/q-two.webp 1200w" sizes="(max-width:1200px) 100vw, 1120px" alt="Два разных замка на одной двери, один открыт, другой закрыт" width="1200" height="675" loading="lazy" decoding="async" /></figure>
 <div class="qk-box" id="qk-broken"><h3>Зачем две подписи сразу?</h3><p>Потому что никто не обещает, что в новой схеме нет слабости. Сломай что-нибудь и посмотри, что устоит.</p><noscript><p>Для этой части нужен JavaScript: все расчёты делает твой браузер.</p></noscript></div>
 </div>
 <div data-step="plan" data-title="На каком этапе переход">
@@ -158,10 +161,12 @@
 </div>
 <div data-step="late" data-title="Когда уже поздно">
 <!--pic:late-->
+<figure class="qk-pic"><img src="/assets/chain/pics/q-late.webp" srcset="/assets/chain/pics/q-late-s.webp 640w, /assets/chain/pics/q-late.webp 1200w" sizes="(max-width:1200px) 100vw, 1120px" alt="Песочные часы почти вытекли, рядом наполовину собранный ящик" width="1200" height="675" loading="lazy" decoding="async" /></figure>
 <div class="qk-box" id="qk-plan"><h3>Когда уже поздно?</h3><p><a href="https://eprint.iacr.org/2015/1075" rel="noopener">Правило Микеле Моски</a>: если x + y больше z, ты начал слишком поздно. В <a href="https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/" rel="noopener">опросе 2025 года</a> эксперты дали такой машине 28–49 % на ближайшие десять лет.</p><noscript><p>Для этой части нужен JavaScript: все расчёты делает твой браузер.</p></noscript></div>
 </div>
 <div data-step="today" data-title="Что сделать сегодня">
 <!--pic:today-->
+<figure class="qk-pic"><img src="/assets/chain/pics/q-today.webp" srcset="/assets/chain/pics/q-today-s.webp 640w, /assets/chain/pics/q-today.webp 1200w" sizes="(max-width:1200px) 100vw, 1120px" alt="Новый ключ рядом с чистыми конвертами" width="1200" height="675" loading="lazy" decoding="async" /></figure>
 <div class="qk-box"><h3>Что можно сделать уже сегодня</h3>
 <ul class="qk-tips"><li>Принимай каждый платёж на новый адрес. Большинство биткоин-кошельков делают это сами.</li><li>Обновляй приложение кошелька и переведи монеты, когда твоя сеть действительно введёт новые подписи.</li><li>Никому не нужны твои секретные слова, чтобы «защитить от квантового компьютера». Кто их просит, хочет украсть.</li></ul></div>
 </div>

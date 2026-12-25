@@ -215,3 +215,6 @@
 .c-map .c-cards{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(min-width:900px){.c-pic img{aspect-ratio:4.6/1}}
 @media(min-width:931px) and (min-height:541px){#chain-app{scroll-margin-top:72px}#chain-app nav.c-tabs,.c-doc nav.c-tabs{top:72px}}
+/* the tabs stay at the top: keep focused things below them */
+html:has(#chain-app:not([hidden])){scroll-padding-top:80px;scroll-padding-bottom:96px}
+@media(max-height:480px) and (orientation:landscape){.c-pic{display:none}}

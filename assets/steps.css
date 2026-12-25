@@ -12,3 +12,5 @@
 @media print{.st-bar{display:none}}
 /* under the site header where that one stays in place */
 @media(min-width:931px) and (min-height:541px){[data-steps]{scroll-margin-top:72px}}
+/* the bar never covers what has the focus */
+html:has(.st-bar){scroll-padding-bottom:96px}
