@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Locks and doors: how a machine decides | VERAQIS Academy</title>
+<meta name="description" content="A safe with two locks, a room with two doors and the light in your fridge. From these three things a computer builds all its decisions." />
+<link rel="canonical" href="https://veraqis.tech/academy/computer-zero/locks-and-doors/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/computer-zero/locks-and-doors/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/computer-zero/locks-and-doors/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/computer-zero/locks-and-doors/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Locks and doors: how a machine decides" />
+<meta property="og:description" content="A safe with two locks, a room with two doors and the light in your fridge. From these three things a computer builds all its decisions." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/computer-zero/locks-and-doors/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Academy", "item": "https://veraqis.tech/academy/"}, {"@type": "ListItem", "position": 3, "name": "Computers from zero", "item": "https://veraqis.tech/academy/computer-zero/"}, {"@type": "ListItem", "position": 4, "name": "Locks and doors: how a machine decides", "item": "https://veraqis.tech/academy/computer-zero/locks-and-doors/"}]}, {"@type": "LearningResource", "name": "Locks and doors: how a machine decides", "description": "A safe with two locks, a room with two doors and the light in your fridge. From these three things a computer builds all its decisions.", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Computers from zero", "url": "https://veraqis.tech/academy/computer-zero/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header class="vh"><nav aria-label="Main">
+<a class="vlogo" href="/" aria-label="VERAQIS home"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Courses</span></a><a href="/academy/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D Lab</span></a><a href="/play/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Games</span></a><a href="/news/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>News</span></a><a href="/tools/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Tools</span></a></div>
+<div class="vactions"><a href="/academy/ru/computer-zero/locks-and-doors/" hreflang="ru" lang="ru" aria-label="RU: Русская версия" title="Русская версия">RU</a>
+<a href="/#catalog" aria-label="Search catalog"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Menu" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button><a class="vfallback" href="/#catalog">All</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">All sections</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Close">×</button></div><div class="vmenu"><a href="/"><span>Home</span></a><a href="/#catalog"><span>Find a topic</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Learn</p><div class="vmenu"><a href="/academy/"><span>All courses</span></a><a href="/academy/computer-zero/lamp-and-bit/"><span>First lesson</span></a><a href="/academy/qc-lab/lab3d/"><span>3D lab</span></a><a href="/academy/qc-lab/q100/"><span>Q100 simulator</span></a><a href="/academy/code/"><span>Code: Python and JavaScript</span></a><a href="/academy/profile/"><span>My progress</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Practise and play</p><div class="vmenu"><a href="/play/neon-rift/"><span>Neon Rift</span></a><a href="/play/#arcade"><span>Mini-games</span></a><a href="/chain/"><span>Test blockchain</span></a><a href="/chain/quantum/"><span>Quantum attacks on blockchains</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Tools</p><div class="vmenu"><a href="/studio/engine/"><span>Recover files</span></a><a href="/contracts/" hreflang="ru"><span>Contracts</span> <small class="ven">RU / DE</small></a><a href="/contracts/builder/"><span>Free smart contracts</span></a><a href="/mobile.html"><span>Android app</span></a><a href="/download.html"><span>Downloads</span></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Knowledge and help</p><div class="vmenu"><a href="/news/"><span>News</span></a><a href="/guides/"><span>Guides</span></a><a href="/research/"><span>Research</span></a><a href="/docs.html"><span>Documentation</span></a><a href="/sqlite/"><span>SQLite</span></a><a href="/archives/"><span>Archives</span></a><a href="/contact.html"><span>Contact</span></a><a href="/privacy.html"><span>Privacy</span></a></div></div>
+</div></div></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/computer-zero/">Computers from zero</a> · lesson 4 / 8</p>
+<h1>Locks and doors: how a machine decides</h1>
+<p class="lead">A safe with two locks, a room with two doors and the light in your fridge. From these three things a computer builds all its decisions.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/computer/locks-and-doors.jpg" alt="A green safe with two locks. A key is in each lock, both are turned, and the door is open. Gold bars lie inside." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">Two locks, two keys. The safe opens only when both are turned.</figcaption></figure>
+<div class="ac-story"><p class="who">Why you need this</p><p>A washing machine starts only when its door is shut and the button is pressed. Nobody stands next to it and thinks. A few wires decide. How can wires decide anything?</p><p><a href="#ac-widget">Hands first? Turn a key in the safe ↓</a></p></div>
+<div class="ac-learn"><div class="ac-assoc"><p><strong>AND</strong> is a safe with two locks: it opens only when both keys are turned.</p><p><strong>OR</strong> is a room with two doors: either one lets you in.</p><p><strong>NOT</strong> is the button in a fridge: the shut door presses it, and the light goes out.</p></div>
+<div class="ac-tiny"><p>One key is turned, the other is not: 1 and 0. The safe stays shut: 0. Both are turned: 1 and 1. It opens: 1.</p></div>
+<h2>A list of all cases</h2><p>Two keys make four patterns, just like two lamps. So we can write down what happens in each case. Such a list is called a <strong>truth table</strong>.</p>
+<table class="k0-t"><tr><th>A</th><th>B</th><th>AND (safe)</th><th>OR (room)</th></tr><tr><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td></tr></table>
+<p>Look at the last row. Both doors are open, and OR still gives 1, not 2. It answers the question “can you get in?”, and the answer is yes.</p>
+<h2>NOT turns the answer over</h2><p>Button pressed, 1: the light is off, 0. Button free, 0: the light is on, 1. Whatever goes in, the opposite comes out.</p>
+<h2>Inside a chip</h2><p>A part of a chip that works like the safe, the room or the fridge button is called a <strong>logic gate</strong>. It is made of <strong>transistors</strong>: tiny switches with no moving parts, turned on and off by electricity.</p>
+<p>Put two switches one after the other. Electricity gets through only when both are on: that is AND. Put them side by side, and one is enough: that is OR. The main chip of a top phone holds more than ten billion transistors.</p>
+<h2>Where you meet it today</h2><p>A car beeps when somebody sits in the seat AND the belt is NOT fastened. Two gates, one beep.</p>
+<div class="ac-remember"><p>AND: two locks on one safe. OR: two doors to one room. NOT: the button in the fridge, pressed means dark.</p></div>
+<p class="ac-can">Turn a rule in plain words into a table that a machine can follow. Next, two gates learn to add.</p></div>
+<h2>Try it</h2>
+<div id="ac-widget"><noscript>This part needs JavaScript.</noscript></div>
+<h2>Tasks</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Lesson complete. In your toolbox now: <strong>gates that decide</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/computer-zero/letters-and-colours/">← A coat check for letters and colours</a><a class="btn primary" href="/academy/computer-zero/carry-the-one/">Carry the one: a machine that adds →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "computer-zero", "slug": "locks-and-doors", "badge": "Gatekeeper", "bonus": 50, "widget": {"name": "k0-doors", "opts": {}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "The safe has two locks. Only one key is turned. What happens?", "level": 1, "options": ["Nothing: it stays shut", "It opens halfway", "It opens if it is the right-hand key", "It opens, but slowly"], "digest": "da4b67039c7ca8ed14115bb85bc65f336f31da1753be32d6e411519e5998c971"}, {"id": "t2", "type": "input", "points": 5, "q": "Both doors of the room are open. What does OR give: 0, 1 or 2?", "hint": "The question is only “can you get in?”.", "level": 1, "kind": "num", "digest": "db173f70f00030155c9a3fecdb7e6fb188fef6bd5e1643227de8398c5617e771"}, {"id": "t3", "type": "input", "points": 10, "q": "Work out AND for the four cases 00, 01, 10, 11. Write the four answers in a row.", "hint": "The safe opens in one case only.", "example": "<p>Another rule: the lamp is on only when <em>neither</em> key is turned.</p><ol><li>00: neither is turned, so <b>1</b>.</li><li>01 and 10: one is turned, so <b>0</b> and <b>0</b>.</li><li>11: both are turned, so <b>0</b>.</li><li>In a row: <b>1000</b>.</li></ol>", "level": 2, "kind": "text", "digest": "82f84818542615863520c166903afed44e9cea776085c714aa361ae4f5868ac6"}, {"id": "t4", "type": "input", "points": 10, "q": "Now OR for the same cases: 00, 01, 10, 11.", "hint": "In only one case you cannot get in.", "example": "<p>A rule for two switches: the lamp is on when both stand the <em>same</em> way.</p><ol><li>00: the same, so <b>1</b>.</li><li>01 and 10: different, so <b>0</b> and <b>0</b>.</li><li>11: the same, so <b>1</b>.</li><li>In a row: <b>1001</b>.</li></ol>", "level": 2, "kind": "text", "digest": "614405e871ae9826227f54059be91e3ffa86f45f711d813a105d47e70c78101c"}, {"id": "t5", "type": "input", "points": 15, "q": "A fridge with two doors. A shut door presses its button: 1. The light is on if at least one door is open. That is NOT (A AND B). Write the answers for 00, 01, 10, 11.", "hint": "First write A AND B for every case. Then turn every digit over.", "explain": "The light is off only when both doors are shut.", "example": "<p>Let us work out NOT (A OR B).</p><ol><li>First A OR B: <b>0 1 1 1</b>.</li><li>NOT turns every digit over: <b>1 0 0 0</b>.</li><li>Answer: <b>1000</b>.</li></ol>", "level": 2, "kind": "text", "digest": "22609000ddc112523e4b854ce0ece6fe550f67f37ff813df2f90786cb6cc8adb"}, {"id": "t6", "type": "code", "points": 20, "q": "The safe as a program. Here the keys are not 0 and 1 but “yes” and “no”: <code>True</code> and <code>False</code> in Python, <code>true</code> and <code>false</code> in JavaScript. Now one key is enough to open the safe. Fix that.", "hint": "In Python AND is written <code>and</code>, in JavaScript <code>&amp;&amp;</code>.", "example": "<p>The room with two doors.</p><ol><li>One door is enough, so we need OR.</li><li>In Python: <code>return door1 or door2</code>. In JavaScript: <code>return door1 || door2</code>.</li><li>Check: the first is shut, the second is open. The answer is <b>yes</b>.</li></ol>", "level": 3, "starter": {"py": "def safe_opens(key1, key2):\n    return key1                # fix this line: both keys must be turned\n", "js": "function safe_opens(key1, key2) {\n  return key1;                 // fix this line: both keys must be turned\n}\n"}, "check": {"fn": "safe_opens", "cases": [[[true, true], true], [[true, false], false], [[false, true], false], [[false, false], false]]}}, {"id": "t7", "type": "code", "points": 20, "q": "The belt alarm in a car. It must beep when somebody is sitting AND the belt is NOT fastened. Now it beeps at people who did fasten it.", "hint": "In Python NOT is written <code>not</code>, in JavaScript it is an exclamation mark: <code>!</code>.", "example": "<p>Shall we take an umbrella? Yes, if it is not dry outside.</p><ol><li>The answer is the opposite of “dry”.</li><li>In Python: <code>return not dry</code>. In JavaScript: <code>return !dry</code>.</li><li>Check: it is dry, so the answer is <b>no</b>.</li></ol>", "level": 3, "starter": {"py": "def belt_alarm(sitting, fastened):\n    return sitting and fastened        # fix this line: one small word is missing\n", "js": "function belt_alarm(sitting, fastened) {\n  return sitting && fastened;          // fix this line: one small word is missing\n}\n"}, "check": {"fn": "belt_alarm", "cases": [[[true, false], true], [[true, true], false], [[false, false], false], [[false, true], false]]}}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Proof-first safety tools.</p>
+      </div>
+      <div>
+        <div class="colhead">Fix an error</div>
+        <a href="/guides/repair-corrupted-zip/">Corrupted ZIP file</a>
+        <a href="/guides/zip-file-wont-open/">A ZIP that will not open</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/guides/compressed-zipped-folder-is-invalid/">“Compressed (zipped) Folder is invalid”</a>
+        <a href="/guides/7-zip-errors/">7-Zip error messages</a>
+        <a href="/guides/tar-gz-errors/">tar / gzip: unexpected end of file</a>
+        <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
+        <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Repair a file</div>
+        <a href="/engine/structural-repair/">ZIP, TAR, GZIP, ISO repair</a>
+        <a href="/engine/repair-pdf/">Repair a PDF</a>
+        <a href="/engine/recover-office-documents/">Recover DOCX, XLSX, PPTX</a>
+        <a href="/engine/recover-sqlite-database/">Recover a SQLite database</a>
+        <a href="/engine/7z-recovery/">Recover a 7z archive</a>
+        <a href="/engine/open-rar-online/">Open a RAR file online</a>
+        <a href="/engine/check-file-integrity/">Check if a file is corrupted</a>
+        <a href="/tools/">All browser tools</a>
+      </div>
+      <div>
+        <div class="colhead">Products</div>
+        <a href="/studio/engine/">Full engine — free in your browser</a>
+        <a href="/engine/">How the engine works</a>
+        <a href="/recovery.html">Verified ZIP recovery</a>
+        <a href="/mobile.html">VERAQIS Archiver for Android</a>
+        <a href="/studio/">VERAQIS Studio (in-browser)</a>
+        <a href="/download.html">Downloads &amp; release status</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <div class="colhead">Evidence</div>
+        <a href="/reference/evidence-model/">Evidence model</a>
+        <a href="/testing.html">Test record</a>
+        <a href="/research/">Research</a>
+        <a href="/formats/zip/">ZIP format reference</a>
+        <a href="/formats/">All format references</a>
+        <a href="/play/">Archive safety games</a>
+        <a href="/reference/">Reference &amp; glossary</a>
+        <a href="/reports.html">Reports &amp; verification</a>
+      </div>
+      <div>
+        <div class="colhead">Company</div>
+        <a href="/about.html">About VERAQIS</a>
+        <a href="/contact.html">Contact / Support</a>
+        <a href="/security.html">Security</a>
+        <a href="/changelog.html">Changelog</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · offline-first, no telemetry · <span class="mono">v0.2.1 beta</span> ·
+      this site is statically hosted and does not upload files or send telemetry.
+      <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Kitchen weights: binary numbers | VERAQIS Academy</title>
+<meta name="description" content="With four weights, 8, 4, 2 and 1, you can weigh anything from 1 to 15, and every number in only one way. This is how a computer writes numbers." />
+<link rel="canonical" href="https://veraqis.tech/academy/computer-zero/kitchen-weights/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/computer-zero/kitchen-weights/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/computer-zero/kitchen-weights/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/computer-zero/kitchen-weights/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Kitchen weights: binary numbers" />
+<meta property="og:description" content="With four weights, 8, 4, 2 and 1, you can weigh anything from 1 to 15, and every number in only one way. This is how a computer writes numbers." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/computer-zero/kitchen-weights/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Academy", "item": "https://veraqis.tech/academy/"}, {"@type": "ListItem", "position": 3, "name": "Computers from zero", "item": "https://veraqis.tech/academy/computer-zero/"}, {"@type": "ListItem", "position": 4, "name": "Kitchen weights: binary numbers", "item": "https://veraqis.tech/academy/computer-zero/kitchen-weights/"}]}, {"@type": "LearningResource", "name": "Kitchen weights: binary numbers", "description": "With four weights, 8, 4, 2 and 1, you can weigh anything from 1 to 15, and every number in only one way. This is how a computer writes numbers.", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Computers from zero", "url": "https://veraqis.tech/academy/computer-zero/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header class="vh"><nav aria-label="Main">
+<a class="vlogo" href="/" aria-label="VERAQIS home"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Courses</span></a><a href="/academy/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D Lab</span></a><a href="/play/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Games</span></a><a href="/news/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>News</span></a><a href="/tools/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Tools</span></a></div>
+<div class="vactions"><a href="/academy/ru/computer-zero/kitchen-weights/" hreflang="ru" lang="ru" aria-label="RU: Русская версия" title="Русская версия">RU</a>
+<a href="/#catalog" aria-label="Search catalog"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Menu" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button><a class="vfallback" href="/#catalog">All</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">All sections</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Close">×</button></div><div class="vmenu"><a href="/"><span>Home</span></a><a href="/#catalog"><span>Find a topic</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Learn</p><div class="vmenu"><a href="/academy/"><span>All courses</span></a><a href="/academy/computer-zero/lamp-and-bit/"><span>First lesson</span></a><a href="/academy/qc-lab/lab3d/"><span>3D lab</span></a><a href="/academy/qc-lab/q100/"><span>Q100 simulator</span></a><a href="/academy/code/"><span>Code: Python and JavaScript</span></a><a href="/academy/profile/"><span>My progress</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Practise and play</p><div class="vmenu"><a href="/play/neon-rift/"><span>Neon Rift</span></a><a href="/play/#arcade"><span>Mini-games</span></a><a href="/chain/"><span>Test blockchain</span></a><a href="/chain/quantum/"><span>Quantum attacks on blockchains</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Tools</p><div class="vmenu"><a href="/studio/engine/"><span>Recover files</span></a><a href="/contracts/" hreflang="ru"><span>Contracts</span> <small class="ven">RU / DE</small></a><a href="/contracts/builder/"><span>Free smart contracts</span></a><a href="/mobile.html"><span>Android app</span></a><a href="/download.html"><span>Downloads</span></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Knowledge and help</p><div class="vmenu"><a href="/news/"><span>News</span></a><a href="/guides/"><span>Guides</span></a><a href="/research/"><span>Research</span></a><a href="/docs.html"><span>Documentation</span></a><a href="/sqlite/"><span>SQLite</span></a><a href="/archives/"><span>Archives</span></a><a href="/contact.html"><span>Contact</span></a><a href="/privacy.html"><span>Privacy</span></a></div></div>
+</div></div></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/computer-zero/">Computers from zero</a> · lesson 2 / 8</p>
+<h1>Kitchen weights: binary numbers</h1>
+<p class="lead">With four weights, 8, 4, 2 and 1, you can weigh anything from 1 to 15, and every number in only one way. This is how a computer writes numbers.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/computer/kitchen-weights.jpg" alt="A brass balance. A sack marked 5 is on the left pan, the weights 4 and 1 are on the right pan. The weights 8 and 2 stand aside on the table." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">The sack weighs 5. On the pan are 4 and 1; the 8 and the 2 are left aside.</figcaption></figure>
+<div class="ac-story"><p class="who">Why you need this</p><p>A market seller with an old balance does not carry a separate weight for every bag of apples. A small box of weights is enough for all of them. A computer has the same problem: it has nothing but lamps, and it must write down any number with them.</p><p><a href="#ac-widget">Hands first? Weigh the little sack ↓</a></p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>A box with four weights: 8, 4, 2 and 1, one of each. Every weight is either on the pan or left aside. Like a lamp: on or off.</p></div>
+<div class="ac-tiny"><p>The sack weighs 5. We need 4 and 1. So: 8 aside, 4 on, 2 aside, 1 on. We write it as <b>0101</b>.</p><p class="ac-formula">0101 = 4 + 1 = 5</p></div>
+<h2>Reading: add up what is on the pan</h2><p>Always line the weights up in the same order, the heaviest on the left. Write 1 under a weight that is on the pan and 0 under one that is aside.</p>
+<table class="k0-t"><tr><th>8</th><th>4</th><th>2</th><th>1</th><th></th></tr><tr><td>1</td><td>0</td><td>1</td><td>1</td><td>8 + 2 + 1 = 11</td></tr></table>
+<p>Writing a number with only 0 and 1 like this is called <strong>binary</strong>. In a chip there are lamps instead of weights, and each lamp has a price: 8, 4, 2, 1.</p>
+<h2>Writing: start with the heaviest</h2><p>How do we weigh 13? Take the heaviest weight that fits: 8. That leaves 5. The 4 fits, that leaves 1. The 2 is too heavy. The 1 fits, and nothing is left. So 13 is <b>1101</b>.</p>
+<p>There is never a second way. All the smaller weights together, 4 + 2 + 1 = 7, are lighter than the 8. If the 8 fits, you cannot do without it.</p>
+<h2>Eight weights make a byte</h2><p>Keep doubling: 16, 32, 64, 128. A row of eight bits is called a <strong>byte</strong>. Leave everything aside, and it says 0. Put everything on, and it says 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = 255.</p>
+<h2>Where you meet it today</h2><p>In old video games many counters stopped at 255: coins, lives, levels. The byte was full.</p>
+<div class="ac-remember"><p>8, 4, 2, 1. On the pan is 1, aside is 0. To write a number, start with the heaviest weight that fits.</p></div>
+<p class="ac-can">Read and write any number from 0 to 255 the way a computer does. Next, numbers turn into letters and colours.</p></div>
+<h2>Try it</h2>
+<div id="ac-widget"><noscript>This part needs JavaScript.</noscript></div>
+<h2>Tasks</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Lesson complete. In your toolbox now: <strong>numbers made of 0 and 1</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/computer-zero/lamp-and-bit/">← One lamp, one bit</a><a class="btn primary" href="/academy/computer-zero/letters-and-colours/">A coat check for letters and colours →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "computer-zero", "slug": "kitchen-weights", "badge": "Master of weights", "bonus": 50, "widget": {"name": "k0-weights", "opts": {}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "You have one of each weight: 8, 4, 2 and 1. Which ones weigh 3?", "explain": "2 + 1 = 3, written as 0011.", "level": 1, "options": ["The 1, taken three times", "The 2 and the 1", "The 4, it is almost the same", "None: there is no weight 3"], "digest": "4db5deff3c7938d500eb131ea4e3e8ee09e5a6b60881d343c94faa5e1ae967c7"}, {"id": "t2", "type": "input", "points": 5, "q": "The row says <code>0110</code>. The weights are 8, 4, 2, 1. What number is it?", "hint": "The two in the middle are on the pan.", "level": 1, "kind": "num", "digest": "808c2175f183a500d5845fc4df6e7d31f339ee7bab05c9e74ae4514122f7f683"}, {"id": "t3", "type": "input", "points": 10, "q": "Write 14 with the weights 8, 4, 2 and 1. Give four digits.", "hint": "The 8 fits, and 6 is left. Does the 4 fit?", "example": "<p>Let us write 10.</p><ol><li>The 8 fits: <b>1</b>. That leaves 2.</li><li>The 4 is too heavy: <b>0</b>.</li><li>The 2 fits: <b>1</b>. Nothing is left.</li><li>The 1 is not needed: <b>0</b>. Together: <b>1010</b>.</li></ol>", "level": 2, "kind": "bin", "digest": "172764fd9e9c3ff40b6842180fcf37f6d9b0e695573926f6ffe2847d1a3afe74"}, {"id": "t4", "type": "input", "points": 15, "q": "A whole byte: <code>0100 1000</code>. The weights are 128, 64, 32, 16, 8, 4, 2, 1. What number is it?", "hint": "Write the weights above the digits. Only two of them are on the pan.", "example": "<p>Let us read <code>0001 0100</code>.</p><ol><li>Write the weights above the digits: 128, 64, 32, 16, 8, 4, 2, 1.</li><li>The ones stand under 16 and under 4.</li><li>16 + 4 = <b>20</b>.</li></ol>", "level": 2, "kind": "num", "digest": "8930d4a6707dd4d84de2f0a30d8924e6d5eb01c3247d59fc710ead7de270fe1d"}, {"id": "t5", "type": "input", "points": 15, "q": "Now write 100 as a byte: eight digits.", "hint": "The 128 is too heavy: 0. The 64 fits, and 36 is left.", "example": "<p>Let us write 50.</p><ol><li>128 and 64 are too heavy: <b>0 0</b>.</li><li>32 fits, 18 is left: <b>1</b>. 16 fits, 2 is left: <b>1</b>.</li><li>8 and 4 are too heavy: <b>0 0</b>.</li><li>2 fits, nothing is left: <b>1</b>. The 1 stays aside: <b>0</b>.</li><li>Together: <b>0011 0010</b>.</li></ol>", "level": 2, "kind": "bin", "digest": "4419bd8486de9f89a08de49bb07f869ddcd61c60138e7d942dc007b1f90d3ae3"}, {"id": "t6", "type": "code", "points": 20, "q": "A scale that reads. The function gets four digits, each 0 or 1, and must return the number. Now it counts every weight as 1. Let every digit count as much as its weight.", "hint": "The star multiplies. <code>8 * b8</code> is 8 when the weight is on the pan and 0 when it is not.", "example": "<p>Count money: some tens, some fives, some ones.</p><ol><li>A ten is worth 10, so we multiply: <code>10 * tens</code>. In the same way <code>5 * fives</code>.</li><li>Add everything up: <code>return 10 * tens + 5 * fives + ones</code>.</li><li>Check: 2 tens, 1 five and 3 ones make 20 + 5 + 3 = <b>28</b>.</li></ol>", "level": 3, "starter": {"py": "def weigh(b8, b4, b2, b1):\n    return b8 + b4 + b2 + b1      # fix this line: b8 is worth 8, b4 is worth 4 …\n", "js": "function weigh(b8, b4, b2, b1) {\n  return b8 + b4 + b2 + b1;       // fix this line: b8 is worth 8, b4 is worth 4 …\n}\n"}, "check": {"fn": "weigh", "cases": [[[0, 1, 0, 1], 5], [[1, 0, 1, 1], 11], [[1, 1, 1, 0], 14], [[1, 1, 1, 1], 15], [[0, 0, 0, 0], 0]]}}, {"id": "t7", "type": "code", "points": 25, "q": "A scale that writes. It does just what you did on paper: it goes through the weights, and if one fits, it writes 1. But it forgets to take the weight away from what is left. The letter <code>n</code> is what is still left to weigh. Fix the marked line.", "hint": "Read the line from right to left: what should be left when the weight is on the pan? <code>n - weight</code>.", "example": "<p>There were 7 apples in a basket, and 3 were eaten.</p><ol><li><code>apples = 7</code> means: put 7 into a jar with the label “apples”.</li><li><code>apples = apples - 3</code> means: take what is in the jar, subtract 3, put the result back.</li><li>Now the jar holds <b>4</b>.</li></ol>", "level": 3, "starter": {"py": "def to_binary(n):\n    digits = \"\"\n    for weight in [8, 4, 2, 1]:       # do this for every weight, the heaviest first\n        if n >= weight:               # does it fit?\n            digits = digits + \"1\"\n            n = n                     # fix this line: take the weight away from n\n        else:\n            digits = digits + \"0\"\n    return digits\n", "js": "function to_binary(n) {\n  let digits = \"\";\n  for (const weight of [8, 4, 2, 1]) {   // do this for every weight, the heaviest first\n    if (n >= weight) {                   // does it fit?\n      digits = digits + \"1\";\n      n = n;                             // fix this line: take the weight away from n\n    } else {\n      digits = digits + \"0\";\n    }\n  }\n  return digits;\n}\n"}, "check": {"fn": "to_binary", "cases": [[[5], "0101"], [[14], "1110"], [[10], "1010"], [[0], "0000"], [[15], "1111"], [[1], "0001"]]}}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Proof-first safety tools.</p>
+      </div>
+      <div>
+        <div class="colhead">Fix an error</div>
+        <a href="/guides/repair-corrupted-zip/">Corrupted ZIP file</a>
+        <a href="/guides/zip-file-wont-open/">A ZIP that will not open</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/guides/compressed-zipped-folder-is-invalid/">“Compressed (zipped) Folder is invalid”</a>
+        <a href="/guides/7-zip-errors/">7-Zip error messages</a>
+        <a href="/guides/tar-gz-errors/">tar / gzip: unexpected end of file</a>
+        <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
+        <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Repair a file</div>
+        <a href="/engine/structural-repair/">ZIP, TAR, GZIP, ISO repair</a>
+        <a href="/engine/repair-pdf/">Repair a PDF</a>
+        <a href="/engine/recover-office-documents/">Recover DOCX, XLSX, PPTX</a>
+        <a href="/engine/recover-sqlite-database/">Recover a SQLite database</a>
+        <a href="/engine/7z-recovery/">Recover a 7z archive</a>
+        <a href="/engine/open-rar-online/">Open a RAR file online</a>
+        <a href="/engine/check-file-integrity/">Check if a file is corrupted</a>
+        <a href="/tools/">All browser tools</a>
+      </div>
+      <div>
+        <div class="colhead">Products</div>
+        <a href="/studio/engine/">Full engine — free in your browser</a>
+        <a href="/engine/">How the engine works</a>
+        <a href="/recovery.html">Verified ZIP recovery</a>
+        <a href="/mobile.html">VERAQIS Archiver for Android</a>
+        <a href="/studio/">VERAQIS Studio (in-browser)</a>
+        <a href="/download.html">Downloads &amp; release status</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <div class="colhead">Evidence</div>
+        <a href="/reference/evidence-model/">Evidence model</a>
+        <a href="/testing.html">Test record</a>
+        <a href="/research/">Research</a>
+        <a href="/formats/zip/">ZIP format reference</a>
+        <a href="/formats/">All format references</a>
+        <a href="/play/">Archive safety games</a>
+        <a href="/reference/">Reference &amp; glossary</a>
+        <a href="/reports.html">Reports &amp; verification</a>
+      </div>
+      <div>
+        <div class="colhead">Company</div>
+        <a href="/about.html">About VERAQIS</a>
+        <a href="/contact.html">Contact / Support</a>
+        <a href="/security.html">Security</a>
+        <a href="/changelog.html">Changelog</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · offline-first, no telemetry · <span class="mono">v0.2.1 beta</span> ·
+      this site is statically hosted and does not upload files or send telemetry.
+      <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Повар и рецепт: процессор | VERAQIS Academy</title>
+<meta name="description" content="Повар читает одну строку рецепта, делает, что сказано, и передвигает палец на следующую. Процессор — такой же повар, только очень-очень быстрый." />
+<link rel="canonical" href="https://veraqis.tech/academy/ru/computer-zero/cook-and-recipe/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/computer-zero/cook-and-recipe/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/computer-zero/cook-and-recipe/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/computer-zero/cook-and-recipe/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Повар и рецепт: процессор" />
+<meta property="og:description" content="Повар читает одну строку рецепта, делает, что сказано, и передвигает палец на следующую. Процессор — такой же повар, только очень-очень быстрый." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/ru/computer-zero/cook-and-recipe/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Академия", "item": "https://veraqis.tech/academy/ru/"}, {"@type": "ListItem", "position": 3, "name": "Компьютер с нуля", "item": "https://veraqis.tech/academy/ru/computer-zero/"}, {"@type": "ListItem", "position": 4, "name": "Повар и рецепт: процессор", "item": "https://veraqis.tech/academy/ru/computer-zero/cook-and-recipe/"}]}, {"@type": "LearningResource", "name": "Повар и рецепт: процессор", "description": "Повар читает одну строку рецепта, делает, что сказано, и передвигает палец на следующую. Процессор — такой же повар, только очень-очень быстрый.", "inLanguage": "ru", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Компьютер с нуля", "url": "https://veraqis.tech/academy/ru/computer-zero/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Перейти к содержимому</a>
+<header class="vh"><nav aria-label="Главное меню">
+<a class="vlogo" href="/ru/" aria-label="VERAQIS, главная"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/ru/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Курсы</span></a><a href="/academy/ru/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D-лаб</span></a><a href="/play/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Игры</span></a><a href="/news/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>Новости</span></a><a href="/tools/" hreflang="en"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Сервисы <small class="ven">EN</small></span></a></div>
+<div class="vactions"><a href="/academy/computer-zero/cook-and-recipe/" hreflang="en" lang="en" aria-label="EN: English version" title="English version">EN</a>
+<a href="/ru/#catalog" aria-label="Поиск в каталоге"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Меню" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Меню</span></button><a class="vfallback" href="/ru/#catalog">Все</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">Все разделы</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Закрыть">×</button></div><div class="vmenu"><a href="/ru/"><span>Главная</span></a><a href="/ru/#catalog"><span>Найти тему</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Учиться</p><div class="vmenu"><a href="/academy/ru/"><span>Все курсы</span></a><a href="/academy/ru/computer-zero/lamp-and-bit/"><span>Первый урок</span></a><a href="/academy/ru/qc-lab/lab3d/"><span>3D-лаборатория</span></a><a href="/academy/ru/qc-lab/q100/"><span>Симулятор Q100</span></a><a href="/academy/ru/code/"><span>Код: Python и JavaScript</span></a><a href="/academy/ru/profile/"><span>Мой прогресс</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Практика и игры</p><div class="vmenu"><a href="/play/neon-rift/ru/"><span>Neon Rift</span></a><a href="/play/ru/#arcade"><span>Мини-игры</span></a><a href="/chain/ru/"><span>Тестовый блокчейн</span></a><a href="/chain/ru/quantum/"><span>Квантовые атаки на блокчейн</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Сервисы</p><div class="vmenu"><a href="/studio/engine/" hreflang="en"><span>Восстановить файлы</span> <small class="ven">EN</small></a><a href="/contracts/"><span>Условия приёмки</span></a><a href="/contracts/builder/ru/"><span>Бесплатные смарт-контракты</span></a><a href="/mobile.html" hreflang="en"><span>Приложение для Android</span> <small class="ven">EN</small></a><a href="/download.html" hreflang="en"><span>Скачать</span> <small class="ven">EN</small></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Знания и помощь</p><div class="vmenu"><a href="/news/ru/"><span>Новости</span></a><a href="/guides/" hreflang="en"><span>Инструкции</span> <small class="ven">EN</small></a><a href="/research/" hreflang="en"><span>Исследования</span> <small class="ven">EN</small></a><a href="/docs.html" hreflang="en"><span>Документация</span> <small class="ven">EN</small></a><a href="/sqlite/" hreflang="en"><span>SQLite</span> <small class="ven">EN</small></a><a href="/archives/" hreflang="en"><span>Архивы</span> <small class="ven">EN</small></a><a href="/contact.html" hreflang="en"><span>Контакты</span> <small class="ven">EN</small></a><a href="/privacy.html" hreflang="en"><span>Конфиден­циальность</span> <small class="ven">EN</small></a></div></div>
+</div></div></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/ru/computer-zero/">Компьютер с нуля</a> · урок 7 / 8</p>
+<h1>Повар и рецепт: процессор</h1>
+<p class="lead">Повар читает одну строку рецепта, делает, что сказано, и передвигает палец на следующую. Процессор — такой же повар, только очень-очень быстрый.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/computer/cook-and-recipe.jpg" alt="Карточка с рецептом из четырёх строк: LOAD [1], ADD [2], OUT, HALT. Латунная стрелка указывает на вторую. Рядом миска с венчиком, два яйца и метроном." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">Стрелка показывает, какую строку выполняют сейчас. Метроном задаёт темп.</figcaption></figure>
+<div class="ac-story"><p class="who">Зачем это нужно</p><p>Нажимаешь «стирка», и машина набирает воду, греет её, крутит барабан, сливает. Никто не подсказывает, что дальше. Она идёт по списку, строка за строкой, и так же работает всё, внутри чего есть чип.</p><p><a href="#ac-widget">Хочешь сначала руками? Выполни первую строку рецепта ↓</a></p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>Повар с рецептом. Он читает одну строку, делает ровно то, что сказано, и ставит палец на следующую. Вперёд не заглядывает и не спрашивает, зачем.</p></div>
+<div class="ac-tiny"><p>В ящике 1 лежит 2, в ящике 2 — 3. Рецепт: возьми в миску число из ящика 1. Прибавь число из ящика 2. Покажи миску. На табло <b>5</b>.</p></div>
+<h2>Кухня</h2><p>У повара одна миска. В ней число, с которым он сейчас работает. В настоящем чипе такая миска называется <strong>регистр</strong>. Рядом — улица ящиков из прошлого урока, то есть память.</p>
+<p>На столе лежит рецепт. Рецепт для машины называется <strong>программа</strong>, а повар, который его выполняет, — <strong>процессор</strong>.</p>
+<h2>Шесть приказов, которые понимает повар</h2><table class="k0-t k0-ins"><tr><th><code>LOAD [n]</code></th><td>скопировать число из ящика n в миску</td></tr><tr><th><code>ADD [n]</code></th><td>прибавить к миске число из ящика n</td></tr><tr><th><code>SUB [n]</code></th><td>вычесть из миски число из ящика n</td></tr><tr><th><code>STORE [n]</code></th><td>скопировать миску в ящик n</td></tr><tr><th><code>OUT</code></th><td>показать миску на табло</td></tr><tr><th><code>HALT</code></th><td>остановиться</td></tr></table>
+<p>Один такой приказ называется <strong>команда</strong>. Квадратные скобки говорят: это адрес. <code>LOAD [5]</code> берёт то, что лежит в ящике 5, а не число пять. Вот тот же маленький рецепт:</p><pre>1 LOAD [1]   в миске 2
+2 ADD [2]    в миске 5
+3 OUT        на табло 5
+4 HALT</pre>
+<p>В миске и в каждом ящике помещается один байт, то есть число от 0 до 255.</p>
+<h2>Метроном</h2><p>Повар работает под ритм. Одна деталь чипа тикает, как метроном — прибор, который отбивает ритм музыкантам. Она называется <strong>тактовый генератор</strong>, а один «тик» — такт. С каждым тактом работа продвигается на шаг.</p>
+<p>«3&nbsp;ГГц» — это три миллиарда тактов в секунду. За один такт даже свет успевает пролететь только около 10&nbsp;сантиметров.</p>
+<h2>Где это встречается сегодня</h2><p>Ты нажимаешь на калькуляторе 2 + 3 =. Внутри крошечный повар берёт первое число, прибавляет второе и показывает ответ.</p>
+<div class="ac-remember"><p>Прочитал строку, выполнил, пошёл дальше. Процессор не умный, он быстрый.</p></div>
+<p class="ac-can">Выполнить в уме небольшую программу, строка за строкой. Дальше рецепт научится повторяться сам.</p></div>
+<h2>Попробуй сам</h2>
+<div id="ac-widget"><noscript>Для этой части нужен JavaScript.</noscript></div>
+<h2>Задания</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Урок пройден. Теперь у тебя есть: <strong>процессор</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/ru/computer-zero/the-latch/">← Задвижка, которая помнит: память</a><a class="btn primary" href="/academy/ru/computer-zero/railway-switch/">Стрелка на рельсах: условия и циклы →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "computer-zero", "slug": "cook-and-recipe", "badge": "Шеф-повар", "bonus": 50, "widget": {"name": "k0-cook", "opts": {}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "Повар закончил строку 2. Что он сделает теперь?", "level": 1, "options": ["Перечитает весь рецепт, чтобы не ошибиться", "Подождёт, пока кто-нибудь скажет, что делать", "Выполнит строку 3", "Выберет самую важную строку"], "digest": "19bbd5473f964a7db0835efdc30cb64bbb4de5698d4eeb95b05c6bc321b0ae98"}, {"id": "t2", "type": "input", "points": 5, "q": "Метроном тикает два раза в секунду. За каждый такт повар выполняет одну строку. Сколько строк он выполнит за 10 секунд?", "level": 1, "kind": "num", "digest": "dcfcaa1965ee249aa0059108c08b5e7f981e0c55cb484ea812f696f0ff27b004"}, {"id": "t3", "type": "input", "points": 10, "q": "В ящике 1 лежит 4, в ящике 2 — 3. Что покажет табло?<pre>1 LOAD [1]\n2 ADD [1]\n3 ADD [2]\n4 OUT\n5 HALT</pre>", "hint": "Записывай, что в миске после каждой строки. После первой в ней 4.", "example": "<p>В ящике 1 лежит 6, в ящике 2 — 1. Программа: LOAD [2], ADD [1], ADD [2], OUT, HALT.</p><ol><li>LOAD [2]: в миске 1.</li><li>ADD [1]: 1 + 6 = 7.</li><li>ADD [2]: 7 + 1 = 8.</li><li>OUT: на табло <b>8</b>.</li></ol>", "level": 2, "kind": "num", "digest": "33d75e59446c8b412b0e0bddb02180ac6cad0610e244326c43a5b9253c236182"}, {"id": "t4", "type": "input", "points": 15, "q": "В ящике 1 лежит 9, в ящике 2 — 4. Что покажет табло?<pre>1 LOAD [1]\n2 SUB [2]\n3 STORE [1]\n4 ADD [1]\n5 OUT\n6 HALT</pre>", "hint": "Строка 3 меняет ящик 1. Что лежит в нём, когда приходит очередь строки 4?", "example": "<p>В ящике 1 лежит 2, в ящике 2 — 5. Программа: LOAD [1], ADD [2], STORE [2], ADD [2], OUT, HALT.</p><ol><li>LOAD [1]: в миске 2. ADD [2]: 7.</li><li>STORE [2]: теперь и в ящике 2 лежит 7. Пятёрка пропала.</li><li>ADD [2]: 7 + 7 = 14.</li><li>OUT: на табло <b>14</b>.</li></ol>", "level": 2, "kind": "num", "digest": "65cd45fcf40f0c27a5f4abd5d0186c62a91606ca96a67c86c972ad346ed91666"}, {"id": "t5", "type": "input", "points": 15, "q": "В ящике 1 лежит 8, в ящике 2 — 5, ящик 3 пустой. Что в конце лежит в ящике 2?<pre>1 LOAD [1]\n2 STORE [3]\n3 LOAD [2]\n4 STORE [1]\n5 LOAD [3]\n6 STORE [2]\n7 HALT</pre>", "hint": "Нарисуй четыре столбика: миска, ящик 1, ящик 2, ящик 3. После каждой строки заполняй новый ряд.", "explain": "Программа поменяла ящики местами. Ящик 3 был запасной чашкой.", "example": "<p>В ящике 1 лежит 6, в ящике 2 — 9. Программа: LOAD [1], STORE [2], HALT.</p><ol><li>LOAD [1]: в миске 6. В ящике 1 тоже осталось 6: LOAD делает копию.</li><li>STORE [2]: в ящике 2 теперь 6. Девятка пропала.</li><li>В конце в ящике 2 лежит <b>6</b>.</li></ol>", "level": 2, "kind": "num", "digest": "88197339b2cd6644fb8b23708c73b81558c76d6f2576daa79ccf0d829cd85e00"}, {"id": "t6", "type": "code", "points": 30, "q": "Теперь повара пишешь ты. Эта программа выполняет программы для нашего игрушечного процессора! Каждая строка — это пара: имя и номер. Например, ADD [2] записывается как <code>[\"ADD\", 2]</code>. LOAD и OUT уже работают. Научи повара командам ADD и STORE.", "hint": "<code>boxes[n]</code> — это число в ящике n. Для ADD нужна миска плюс это число. Для STORE миска отправляется в ящик.", "explain": "Это твой собственный процессор. Игрушечный, но программы на нём работают настоящие.", "example": "<p>Как научить повара команде SUB?</p><ol><li>SUB [n] вычитает из миски число из ящика n.</li><li>Число в ящике — это <code>boxes[n]</code>.</li><li>Значит, строка такая: <code>bowl = bowl - boxes[n]</code>. Возьми миску, вычти, положи результат обратно в миску.</li></ol>", "level": 3, "starter": {"py": "def run(program, boxes):\n    bowl = 0\n    shown = []                       # всё, что показало табло\n    for name, n in program:          # берём строки одну за другой\n        if name == \"LOAD\":\n            bowl = boxes[n]\n        if name == \"ADD\":\n            bowl = bowl              # исправь 1: прибавь число из ящика n\n        if name == \"STORE\":\n            boxes[n] = boxes[n]      # исправь 2: положи миску в ящик n\n        if name == \"OUT\":\n            shown.append(bowl)\n        if name == \"HALT\":\n            break                    # стоп\n    return shown\n", "js": "function run(program, boxes) {\n  let bowl = 0;\n  const shown = [];                       // всё, что показало табло\n  for (const [name, n] of program) {      // берём строки одну за другой\n    if (name === \"LOAD\") bowl = boxes[n];\n    if (name === \"ADD\") bowl = bowl;               // исправь 1: прибавь число из ящика n\n    if (name === \"STORE\") boxes[n] = boxes[n];     // исправь 2: положи миску в ящик n\n    if (name === \"OUT\") shown.push(bowl);\n    if (name === \"HALT\") break;           // стоп\n  }\n  return shown;\n}\n"}, "check": {"fn": "run", "cases": [[[[["LOAD", 1], ["ADD", 2], ["OUT", 0], ["HALT", 0]], [0, 2, 3]], [5]], [[[["LOAD", 1], ["ADD", 1], ["ADD", 2], ["OUT", 0], ["HALT", 0]], [0, 4, 3]], [11]], [[[["LOAD", 1], ["ADD", 2], ["STORE", 3], ["LOAD", 2], ["ADD", 3], ["OUT", 0], ["HALT", 0]], [0, 5, 2, 0]], [9]]]}}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/ru/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Инструменты безопасности, где всё доказуемо.</p>
+      </div>
+            <div>
+        <div class="colhead">Исправить ошибку</div>
+        <a href="/guides/repair-corrupted-zip/" hreflang="en">Повреждённый ZIP-файл</a>
+        <a href="/guides/zip-file-wont-open/" hreflang="en">ZIP не открывается</a>
+        <a href="/guides/central-directory-not-found/" hreflang="en">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/" hreflang="en">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/" hreflang="en">Unexpected end of archive</a>
+        <a href="/tools/zip-checker/" hreflang="en">Проверить ZIP в браузере</a>
+        <a href="/guides/" hreflang="en">Все руководства</a>
+      </div>
+      <div>
+        <div class="colhead">Продукты</div>
+        <a href="/studio/engine/" hreflang="en">Полный движок — бесплатно в браузере</a>
+        <a href="/engine/" hreflang="en">Как работает движок</a>
+        <a href="/recovery.html" hreflang="en">Проверяемое восстановление ZIP</a>
+        <a href="/mobile.html" hreflang="en">VERAQIS Archiver для Android</a>
+        <a href="/studio/" hreflang="en">VERAQIS Studio (в браузере)</a>
+        <a href="/download.html" hreflang="en">Загрузки и статус релизов</a>
+        <a href="/pricing.html" hreflang="en">Цены</a>
+      </div>
+      <div>
+        <div class="colhead">Доказательства</div>
+        <a href="/reference/evidence-model/" hreflang="en">Модель доказательств</a>
+        <a href="/testing.html" hreflang="en">Журнал тестов</a>
+        <a href="/research/" hreflang="en">Исследования</a>
+        <a href="/formats/zip/" hreflang="en">Справочник по формату ZIP</a>
+        <a href="/formats/" hreflang="en">Все справочники форматов</a>
+        <a href="/play/ru/">Игры о безопасности архивов</a>
+        <a href="/reference/" hreflang="en">Справочник и глоссарий</a>
+        <a href="/reports.html" hreflang="en">Отчёты и проверка</a>
+      </div>
+      <div>
+        <div class="colhead">Компания</div>
+        <a href="/about.html" hreflang="en">О VERAQIS</a>
+        <a href="/contact.html" hreflang="en">Контакты и поддержка</a>
+        <a href="/security.html" hreflang="en">Безопасность</a>
+        <a href="/changelog.html" hreflang="en">Журнал изменений</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · <span class="mono">v0.2.1 beta</span></p>
+  </div>
+</footer>
+</body>
+</html>

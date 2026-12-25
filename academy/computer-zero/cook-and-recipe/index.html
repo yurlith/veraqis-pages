@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>The cook and the recipe: the processor | VERAQIS Academy</title>
+<meta name="description" content="A cook reads one line of the recipe, does it, and moves a finger to the next line. A processor is such a cook, only very, very fast." />
+<link rel="canonical" href="https://veraqis.tech/academy/computer-zero/cook-and-recipe/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/computer-zero/cook-and-recipe/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/computer-zero/cook-and-recipe/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/computer-zero/cook-and-recipe/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="The cook and the recipe: the processor" />
+<meta property="og:description" content="A cook reads one line of the recipe, does it, and moves a finger to the next line. A processor is such a cook, only very, very fast." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/computer-zero/cook-and-recipe/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Academy", "item": "https://veraqis.tech/academy/"}, {"@type": "ListItem", "position": 3, "name": "Computers from zero", "item": "https://veraqis.tech/academy/computer-zero/"}, {"@type": "ListItem", "position": 4, "name": "The cook and the recipe: the processor", "item": "https://veraqis.tech/academy/computer-zero/cook-and-recipe/"}]}, {"@type": "LearningResource", "name": "The cook and the recipe: the processor", "description": "A cook reads one line of the recipe, does it, and moves a finger to the next line. A processor is such a cook, only very, very fast.", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Computers from zero", "url": "https://veraqis.tech/academy/computer-zero/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header class="vh"><nav aria-label="Main">
+<a class="vlogo" href="/" aria-label="VERAQIS home"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Courses</span></a><a href="/academy/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D Lab</span></a><a href="/play/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Games</span></a><a href="/news/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>News</span></a><a href="/tools/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Tools</span></a></div>
+<div class="vactions"><a href="/academy/ru/computer-zero/cook-and-recipe/" hreflang="ru" lang="ru" aria-label="RU: Русская версия" title="Русская версия">RU</a>
+<a href="/#catalog" aria-label="Search catalog"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Menu" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button><a class="vfallback" href="/#catalog">All</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">All sections</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Close">×</button></div><div class="vmenu"><a href="/"><span>Home</span></a><a href="/#catalog"><span>Find a topic</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Learn</p><div class="vmenu"><a href="/academy/"><span>All courses</span></a><a href="/academy/computer-zero/lamp-and-bit/"><span>First lesson</span></a><a href="/academy/qc-lab/lab3d/"><span>3D lab</span></a><a href="/academy/qc-lab/q100/"><span>Q100 simulator</span></a><a href="/academy/code/"><span>Code: Python and JavaScript</span></a><a href="/academy/profile/"><span>My progress</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Practise and play</p><div class="vmenu"><a href="/play/neon-rift/"><span>Neon Rift</span></a><a href="/play/#arcade"><span>Mini-games</span></a><a href="/chain/"><span>Test blockchain</span></a><a href="/chain/quantum/"><span>Quantum attacks on blockchains</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Tools</p><div class="vmenu"><a href="/studio/engine/"><span>Recover files</span></a><a href="/contracts/" hreflang="ru"><span>Contracts</span> <small class="ven">RU / DE</small></a><a href="/contracts/builder/"><span>Free smart contracts</span></a><a href="/mobile.html"><span>Android app</span></a><a href="/download.html"><span>Downloads</span></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Knowledge and help</p><div class="vmenu"><a href="/news/"><span>News</span></a><a href="/guides/"><span>Guides</span></a><a href="/research/"><span>Research</span></a><a href="/docs.html"><span>Documentation</span></a><a href="/sqlite/"><span>SQLite</span></a><a href="/archives/"><span>Archives</span></a><a href="/contact.html"><span>Contact</span></a><a href="/privacy.html"><span>Privacy</span></a></div></div>
+</div></div></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/computer-zero/">Computers from zero</a> · lesson 7 / 8</p>
+<h1>The cook and the recipe: the processor</h1>
+<p class="lead">A cook reads one line of the recipe, does it, and moves a finger to the next line. A processor is such a cook, only very, very fast.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/computer/cook-and-recipe.jpg" alt="A recipe card with four lines: LOAD [1], ADD [2], OUT, HALT. A brass arrow points at line 2. Next to it are a bowl with a whisk, two eggs and a metronome." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">The arrow shows which line is being done. The metronome sets the beat.</figcaption></figure>
+<div class="ac-story"><p class="who">Why you need this</p><p>You press “wash”, and the machine takes in water, heats it, turns the drum and drains it. Nobody tells it what comes next. It goes down a list, line by line, and so does everything with a chip inside.</p><p><a href="#ac-widget">Hands first? Do the first line of a recipe ↓</a></p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>A cook with a recipe. The cook reads one line, does just that, and puts a finger on the next line. No looking ahead, no asking why.</p></div>
+<div class="ac-tiny"><p>Box 1 holds 2, box 2 holds 3. The recipe says: take box 1 into the bowl. Add box 2. Show the bowl. The display shows <b>5</b>.</p></div>
+<h2>The kitchen</h2><p>The cook has one bowl. In it is the number being worked on. In a real chip this bowl is called a <strong>register</strong>. Next to it is the street of boxes from the last lesson, the memory.</p>
+<p>On the table lies the recipe. A recipe for a machine is called a <strong>program</strong>, and the cook who carries it out is the <strong>processor</strong>.</p>
+<h2>Six orders the cook understands</h2><table class="k0-t k0-ins"><tr><th><code>LOAD [n]</code></th><td>copy the number from box n into the bowl</td></tr><tr><th><code>ADD [n]</code></th><td>add the number from box n to the bowl</td></tr><tr><th><code>SUB [n]</code></th><td>take the number in box n away from the bowl</td></tr><tr><th><code>STORE [n]</code></th><td>copy the bowl into box n</td></tr><tr><th><code>OUT</code></th><td>show the bowl on the display</td></tr><tr><th><code>HALT</code></th><td>stop</td></tr></table>
+<p>One such order is called an <strong>instruction</strong>. The square brackets say: this is an address. <code>LOAD [5]</code> takes what lies in box 5, not the number five. Here is the tiny recipe again:</p><pre>1 LOAD [1]   the bowl holds 2
+2 ADD [2]    the bowl holds 5
+3 OUT        the display shows 5
+4 HALT</pre>
+<p>The bowl and every box hold one byte, so numbers from 0 to 255.</p>
+<h2>The metronome</h2><p>The cook works to a beat. A part of the chip ticks like a metronome, the thing that gives musicians the beat. It is called the <strong>clock</strong>. At every tick the work moves on one step.</p>
+<p>“3 GHz” means three billion ticks a second. In the time of one tick, light travels only about 10 centimetres.</p>
+<h2>Where you meet it today</h2><p>You press 2 + 3 = on a pocket calculator. Inside, a tiny cook takes the first number, adds the second and shows the result.</p>
+<div class="ac-remember"><p>Read a line, do it, move on. A processor is not clever, it is fast.</p></div>
+<p class="ac-can">Run a small program in your head, line by line. Next, a recipe learns to repeat itself.</p></div>
+<h2>Try it</h2>
+<div id="ac-widget"><noscript>This part needs JavaScript.</noscript></div>
+<h2>Tasks</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Lesson complete. In your toolbox now: <strong>a processor</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/computer-zero/the-latch/">← The bolt that remembers: memory</a><a class="btn primary" href="/academy/computer-zero/railway-switch/">The railway switch: conditions and loops →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "computer-zero", "slug": "cook-and-recipe", "badge": "Head cook", "bonus": 50, "widget": {"name": "k0-cook", "opts": {}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "The cook has finished line 2. What does the cook do now?", "level": 1, "options": ["Reads the whole recipe again, to be sure", "Waits until somebody says what to do", "Does line 3", "Picks the most important line"], "digest": "19bbd5473f964a7db0835efdc30cb64bbb4de5698d4eeb95b05c6bc321b0ae98"}, {"id": "t2", "type": "input", "points": 5, "q": "The metronome ticks twice a second. At every tick the cook does one line. How many lines are done in 10 seconds?", "level": 1, "kind": "num", "digest": "dcfcaa1965ee249aa0059108c08b5e7f981e0c55cb484ea812f696f0ff27b004"}, {"id": "t3", "type": "input", "points": 10, "q": "Box 1 holds 4, box 2 holds 3. What does the display show?<pre>1 LOAD [1]\n2 ADD [1]\n3 ADD [2]\n4 OUT\n5 HALT</pre>", "hint": "Write down the bowl after every line. After line 1 it holds 4.", "example": "<p>Box 1 holds 6, box 2 holds 1. The program: LOAD [2], ADD [1], ADD [2], OUT, HALT.</p><ol><li>LOAD [2]: the bowl holds 1.</li><li>ADD [1]: 1 + 6 = 7.</li><li>ADD [2]: 7 + 1 = 8.</li><li>OUT: the display shows <b>8</b>.</li></ol>", "level": 2, "kind": "num", "digest": "33d75e59446c8b412b0e0bddb02180ac6cad0610e244326c43a5b9253c236182"}, {"id": "t4", "type": "input", "points": 15, "q": "Box 1 holds 9, box 2 holds 4. What does the display show?<pre>1 LOAD [1]\n2 SUB [2]\n3 STORE [1]\n4 ADD [1]\n5 OUT\n6 HALT</pre>", "hint": "Line 3 changes box 1. What lies there when line 4 comes?", "example": "<p>Box 1 holds 2, box 2 holds 5. The program: LOAD [1], ADD [2], STORE [2], ADD [2], OUT, HALT.</p><ol><li>LOAD [1]: the bowl holds 2. ADD [2]: 7.</li><li>STORE [2]: now box 2 holds 7 as well. The 5 is gone.</li><li>ADD [2]: 7 + 7 = 14.</li><li>OUT: the display shows <b>14</b>.</li></ol>", "level": 2, "kind": "num", "digest": "65cd45fcf40f0c27a5f4abd5d0186c62a91606ca96a67c86c972ad346ed91666"}, {"id": "t5", "type": "input", "points": 15, "q": "Box 1 holds 8, box 2 holds 5, box 3 is empty. What is in box 2 at the end?<pre>1 LOAD [1]\n2 STORE [3]\n3 LOAD [2]\n4 STORE [1]\n5 LOAD [3]\n6 STORE [2]\n7 HALT</pre>", "hint": "Draw four columns: bowl, box 1, box 2, box 3. Fill in a row after every line.", "explain": "The program has swapped the two boxes. Box 3 was the spare cup.", "example": "<p>Box 1 holds 6, box 2 holds 9. The program: LOAD [1], STORE [2], HALT.</p><ol><li>LOAD [1]: the bowl holds 6. Box 1 still holds 6 too, LOAD only makes a copy.</li><li>STORE [2]: box 2 holds 6. The 9 is gone.</li><li>At the end box 2 holds <b>6</b>.</li></ol>", "level": 2, "kind": "num", "digest": "88197339b2cd6644fb8b23708c73b81558c76d6f2576daa79ccf0d829cd85e00"}, {"id": "t6", "type": "code", "points": 30, "q": "Now you write the cook. This program carries out programs for our toy processor! Every line is a pair: a name and a number. For example, ADD [2] is written <code>[\"ADD\", 2]</code>. LOAD and OUT already work. Teach the cook ADD and STORE.", "hint": "<code>boxes[n]</code> is the number in box n. For ADD take the bowl plus that number. For STORE the bowl goes into the box.", "explain": "This is your own processor. A toy one, but real programs run on it.", "example": "<p>How would we teach the cook SUB?</p><ol><li>SUB [n] takes the number in box n away from the bowl.</li><li>The number in the box is <code>boxes[n]</code>.</li><li>So the line is <code>bowl = bowl - boxes[n]</code>: take the bowl, subtract, put the result back into the bowl.</li></ol>", "level": 3, "starter": {"py": "def run(program, boxes):\n    bowl = 0\n    shown = []                       # everything the display has shown\n    for name, n in program:          # take the lines one after another\n        if name == \"LOAD\":\n            bowl = boxes[n]\n        if name == \"ADD\":\n            bowl = bowl              # fix 1: add the number from box n\n        if name == \"STORE\":\n            boxes[n] = boxes[n]      # fix 2: put the bowl into box n\n        if name == \"OUT\":\n            shown.append(bowl)\n        if name == \"HALT\":\n            break                    # stop\n    return shown\n", "js": "function run(program, boxes) {\n  let bowl = 0;\n  const shown = [];                       // everything the display has shown\n  for (const [name, n] of program) {      // take the lines one after another\n    if (name === \"LOAD\") bowl = boxes[n];\n    if (name === \"ADD\") bowl = bowl;               // fix 1: add the number from box n\n    if (name === \"STORE\") boxes[n] = boxes[n];     // fix 2: put the bowl into box n\n    if (name === \"OUT\") shown.push(bowl);\n    if (name === \"HALT\") break;           // stop\n  }\n  return shown;\n}\n"}, "check": {"fn": "run", "cases": [[[[["LOAD", 1], ["ADD", 2], ["OUT", 0], ["HALT", 0]], [0, 2, 3]], [5]], [[[["LOAD", 1], ["ADD", 1], ["ADD", 2], ["OUT", 0], ["HALT", 0]], [0, 4, 3]], [11]], [[[["LOAD", 1], ["ADD", 2], ["STORE", 3], ["LOAD", 2], ["ADD", 3], ["OUT", 0], ["HALT", 0]], [0, 5, 2, 0]], [9]]]}}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Proof-first safety tools.</p>
+      </div>
+      <div>
+        <div class="colhead">Fix an error</div>
+        <a href="/guides/repair-corrupted-zip/">Corrupted ZIP file</a>
+        <a href="/guides/zip-file-wont-open/">A ZIP that will not open</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/guides/compressed-zipped-folder-is-invalid/">“Compressed (zipped) Folder is invalid”</a>
+        <a href="/guides/7-zip-errors/">7-Zip error messages</a>
+        <a href="/guides/tar-gz-errors/">tar / gzip: unexpected end of file</a>
+        <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
+        <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Repair a file</div>
+        <a href="/engine/structural-repair/">ZIP, TAR, GZIP, ISO repair</a>
+        <a href="/engine/repair-pdf/">Repair a PDF</a>
+        <a href="/engine/recover-office-documents/">Recover DOCX, XLSX, PPTX</a>
+        <a href="/engine/recover-sqlite-database/">Recover a SQLite database</a>
+        <a href="/engine/7z-recovery/">Recover a 7z archive</a>
+        <a href="/engine/open-rar-online/">Open a RAR file online</a>
+        <a href="/engine/check-file-integrity/">Check if a file is corrupted</a>
+        <a href="/tools/">All browser tools</a>
+      </div>
+      <div>
+        <div class="colhead">Products</div>
+        <a href="/studio/engine/">Full engine — free in your browser</a>
+        <a href="/engine/">How the engine works</a>
+        <a href="/recovery.html">Verified ZIP recovery</a>
+        <a href="/mobile.html">VERAQIS Archiver for Android</a>
+        <a href="/studio/">VERAQIS Studio (in-browser)</a>
+        <a href="/download.html">Downloads &amp; release status</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <div class="colhead">Evidence</div>
+        <a href="/reference/evidence-model/">Evidence model</a>
+        <a href="/testing.html">Test record</a>
+        <a href="/research/">Research</a>
+        <a href="/formats/zip/">ZIP format reference</a>
+        <a href="/formats/">All format references</a>
+        <a href="/play/">Archive safety games</a>
+        <a href="/reference/">Reference &amp; glossary</a>
+        <a href="/reports.html">Reports &amp; verification</a>
+      </div>
+      <div>
+        <div class="colhead">Company</div>
+        <a href="/about.html">About VERAQIS</a>
+        <a href="/contact.html">Contact / Support</a>
+        <a href="/security.html">Security</a>
+        <a href="/changelog.html">Changelog</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · offline-first, no telemetry · <span class="mono">v0.2.1 beta</span> ·
+      this site is statically hosted and does not upload files or send telemetry.
+      <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>

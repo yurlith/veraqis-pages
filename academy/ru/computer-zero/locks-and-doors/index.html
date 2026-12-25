@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Замки и двери: как машина решает | VERAQIS Academy</title>
+<meta name="description" content="Сейф с двумя замками, комната с двумя дверями и лампочка в холодильнике. Из этих трёх вещей складываются все решения компьютера." />
+<link rel="canonical" href="https://veraqis.tech/academy/ru/computer-zero/locks-and-doors/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/computer-zero/locks-and-doors/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/computer-zero/locks-and-doors/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/computer-zero/locks-and-doors/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Замки и двери: как машина решает" />
+<meta property="og:description" content="Сейф с двумя замками, комната с двумя дверями и лампочка в холодильнике. Из этих трёх вещей складываются все решения компьютера." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/ru/computer-zero/locks-and-doors/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Академия", "item": "https://veraqis.tech/academy/ru/"}, {"@type": "ListItem", "position": 3, "name": "Компьютер с нуля", "item": "https://veraqis.tech/academy/ru/computer-zero/"}, {"@type": "ListItem", "position": 4, "name": "Замки и двери: как машина решает", "item": "https://veraqis.tech/academy/ru/computer-zero/locks-and-doors/"}]}, {"@type": "LearningResource", "name": "Замки и двери: как машина решает", "description": "Сейф с двумя замками, комната с двумя дверями и лампочка в холодильнике. Из этих трёх вещей складываются все решения компьютера.", "inLanguage": "ru", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Компьютер с нуля", "url": "https://veraqis.tech/academy/ru/computer-zero/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Перейти к содержимому</a>
+<header class="vh"><nav aria-label="Главное меню">
+<a class="vlogo" href="/ru/" aria-label="VERAQIS, главная"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/ru/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Курсы</span></a><a href="/academy/ru/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D-лаб</span></a><a href="/play/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Игры</span></a><a href="/news/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>Новости</span></a><a href="/tools/" hreflang="en"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Сервисы <small class="ven">EN</small></span></a></div>
+<div class="vactions"><a href="/academy/computer-zero/locks-and-doors/" hreflang="en" lang="en" aria-label="EN: English version" title="English version">EN</a>
+<a href="/ru/#catalog" aria-label="Поиск в каталоге"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Меню" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Меню</span></button><a class="vfallback" href="/ru/#catalog">Все</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">Все разделы</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Закрыть">×</button></div><div class="vmenu"><a href="/ru/"><span>Главная</span></a><a href="/ru/#catalog"><span>Найти тему</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Учиться</p><div class="vmenu"><a href="/academy/ru/"><span>Все курсы</span></a><a href="/academy/ru/computer-zero/lamp-and-bit/"><span>Первый урок</span></a><a href="/academy/ru/qc-lab/lab3d/"><span>3D-лаборатория</span></a><a href="/academy/ru/qc-lab/q100/"><span>Симулятор Q100</span></a><a href="/academy/ru/code/"><span>Код: Python и JavaScript</span></a><a href="/academy/ru/profile/"><span>Мой прогресс</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Практика и игры</p><div class="vmenu"><a href="/play/neon-rift/ru/"><span>Neon Rift</span></a><a href="/play/ru/#arcade"><span>Мини-игры</span></a><a href="/chain/ru/"><span>Тестовый блокчейн</span></a><a href="/chain/ru/quantum/"><span>Квантовые атаки на блокчейн</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Сервисы</p><div class="vmenu"><a href="/studio/engine/" hreflang="en"><span>Восстановить файлы</span> <small class="ven">EN</small></a><a href="/contracts/"><span>Условия приёмки</span></a><a href="/contracts/builder/ru/"><span>Бесплатные смарт-контракты</span></a><a href="/mobile.html" hreflang="en"><span>Приложение для Android</span> <small class="ven">EN</small></a><a href="/download.html" hreflang="en"><span>Скачать</span> <small class="ven">EN</small></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Знания и помощь</p><div class="vmenu"><a href="/news/ru/"><span>Новости</span></a><a href="/guides/" hreflang="en"><span>Инструкции</span> <small class="ven">EN</small></a><a href="/research/" hreflang="en"><span>Исследования</span> <small class="ven">EN</small></a><a href="/docs.html" hreflang="en"><span>Документация</span> <small class="ven">EN</small></a><a href="/sqlite/" hreflang="en"><span>SQLite</span> <small class="ven">EN</small></a><a href="/archives/" hreflang="en"><span>Архивы</span> <small class="ven">EN</small></a><a href="/contact.html" hreflang="en"><span>Контакты</span> <small class="ven">EN</small></a><a href="/privacy.html" hreflang="en"><span>Конфиден­циальность</span> <small class="ven">EN</small></a></div></div>
+</div></div></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/ru/computer-zero/">Компьютер с нуля</a> · урок 4 / 8</p>
+<h1>Замки и двери: как машина решает</h1>
+<p class="lead">Сейф с двумя замками, комната с двумя дверями и лампочка в холодильнике. Из этих трёх вещей складываются все решения компьютера.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/computer/locks-and-doors.jpg" alt="Зелёный сейф с двумя замками. В обоих замках повёрнутые ключи, дверца открыта. Внутри лежат золотые слитки." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">Два замка, два ключа. Сейф откроется, только если повернуть оба.</figcaption></figure>
+<div class="ac-story"><p class="who">Зачем это нужно</p><p>Стиральная машина включается, только если дверца закрыта и кнопка нажата. Рядом никто не стоит и не думает. Решают несколько проводов. Как провода могут что-то решать?</p><p><a href="#ac-widget">Хочешь сначала руками? Поверни ключ в сейфе ↓</a></p></div>
+<div class="ac-learn"><div class="ac-assoc"><p><strong>И</strong> — сейф с двумя замками: он откроется, только если повернуть оба ключа.</p><p><strong>ИЛИ</strong> — комната с двумя дверями: войти можно через любую.</p><p><strong>НЕ</strong> — кнопка в холодильнике: закрытая дверца нажимает её, и свет гаснет.</p></div>
+<div class="ac-tiny"><p>Один ключ повёрнут, другой нет: 1 и 0. Сейф закрыт: 0. Повёрнуты оба: 1 и 1. Сейф открылся: 1.</p></div>
+<h2>Список всех случаев</h2><p>Два ключа дают четыре узора, как и две лампочки. Значит, можно выписать, что будет в каждом случае. Такой список называется <strong>таблицей истинности</strong>.</p>
+<table class="k0-t"><tr><th>A</th><th>B</th><th>И (сейф)</th><th>ИЛИ (комната)</th></tr><tr><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td></tr></table>
+<p>Посмотри на последнюю строку. Открыты обе двери, а ИЛИ всё равно даёт 1, а не 2. Оно отвечает на вопрос «можно ли войти?», и ответ — да.</p>
+<h2>НЕ переворачивает ответ</h2><p>Кнопка нажата, 1 — свет не горит, 0. Кнопка отпущена, 0 — свет горит, 1. Что бы ни вошло, выйдет наоборот.</p>
+<h2>Внутри чипа</h2><p>Деталь чипа, которая работает как сейф, комната или кнопка в холодильнике, называется <strong>логический вентиль</strong>. Собрана она из <strong>транзисторов</strong> — крошечных выключателей без движущихся частей, которыми управляет само электричество.</p>
+<p>Поставь два выключателя друг за другом. Электричество пройдёт, только если включены оба: это И. Поставь их рядом — хватит любого: это ИЛИ. В главном чипе мощного телефона больше десяти миллиардов транзисторов.</p>
+<h2>Где это встречается сегодня</h2><p>Машина пищит, если на сиденье кто-то сидит И ремень НЕ пристёгнут. Два вентиля, один писк.</p>
+<div class="ac-remember"><p>И — два замка на одном сейфе. ИЛИ — две двери в одну комнату. НЕ — кнопка в холодильнике: нажата — темно.</p></div>
+<p class="ac-can">Превратить правило, сказанное обычными словами, в таблицу, по которой сработает машина. Дальше два вентиля научатся складывать.</p></div>
+<h2>Попробуй сам</h2>
+<div id="ac-widget"><noscript>Для этой части нужен JavaScript.</noscript></div>
+<h2>Задания</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Урок пройден. Теперь у тебя есть: <strong>вентили, которые решают</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/ru/computer-zero/letters-and-colours/">← Гардероб для букв и цветов</a><a class="btn primary" href="/academy/ru/computer-zero/carry-the-one/">Один в уме: машина, которая складывает →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "computer-zero", "slug": "locks-and-doors", "badge": "Хранитель замков", "bonus": 50, "widget": {"name": "k0-doors", "opts": {}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "У сейфа два замка. Повёрнут только один ключ. Что будет?", "level": 1, "options": ["Ничего: сейф закрыт", "Он приоткроется наполовину", "Он откроется, если это правый ключ", "Он откроется, но медленно"], "digest": "da4b67039c7ca8ed14115bb85bc65f336f31da1753be32d6e411519e5998c971"}, {"id": "t2", "type": "input", "points": 5, "q": "Обе двери комнаты открыты. Что даст ИЛИ: 0, 1 или 2?", "hint": "Вопрос только один: «можно ли войти?»", "level": 1, "kind": "num", "digest": "db173f70f00030155c9a3fecdb7e6fb188fef6bd5e1643227de8398c5617e771"}, {"id": "t3", "type": "input", "points": 10, "q": "Посчитай И для четырёх случаев: 00, 01, 10, 11. Запиши четыре ответа подряд.", "hint": "Сейф открывается только в одном случае.", "example": "<p>Другое правило: лампочка горит, только если <em>ни один</em> ключ не повёрнут.</p><ol><li>00: не повёрнут ни один, значит, <b>1</b>.</li><li>01 и 10: один повёрнут, значит, <b>0</b> и <b>0</b>.</li><li>11: повёрнуты оба, значит, <b>0</b>.</li><li>Подряд: <b>1000</b>.</li></ol>", "level": 2, "kind": "text", "digest": "82f84818542615863520c166903afed44e9cea776085c714aa361ae4f5868ac6"}, {"id": "t4", "type": "input", "points": 10, "q": "Теперь ИЛИ для тех же случаев: 00, 01, 10, 11.", "hint": "Не войти можно только в одном случае.", "example": "<p>Правило для двух выключателей: лампочка горит, если они стоят <em>одинаково</em>.</p><ol><li>00: одинаково, значит, <b>1</b>.</li><li>01 и 10: по-разному, значит, <b>0</b> и <b>0</b>.</li><li>11: одинаково, значит, <b>1</b>.</li><li>Подряд: <b>1001</b>.</li></ol>", "level": 2, "kind": "text", "digest": "614405e871ae9826227f54059be91e3ffa86f45f711d813a105d47e70c78101c"}, {"id": "t5", "type": "input", "points": 15, "q": "Холодильник с двумя дверцами. Закрытая дверца нажимает свою кнопку: 1. Свет горит, если открыта хотя бы одна. Это НЕ (A И B). Запиши ответы для 00, 01, 10, 11.", "hint": "Сначала выпиши A И B для каждого случая. Потом переверни каждую цифру.", "explain": "Темно, только когда закрыты обе дверцы.", "example": "<p>Посчитаем НЕ (A ИЛИ B).</p><ol><li>Сначала A ИЛИ B: <b>0 1 1 1</b>.</li><li>НЕ переворачивает каждую цифру: <b>1 0 0 0</b>.</li><li>Ответ: <b>1000</b>.</li></ol>", "level": 2, "kind": "text", "digest": "22609000ddc112523e4b854ce0ece6fe550f67f37ff813df2f90786cb6cc8adb"}, {"id": "t6", "type": "code", "points": 20, "q": "Сейф в виде программы. Ключи здесь — не 1 и 0, а «да» и «нет»: в Python это <code>True</code> и <code>False</code>, в JavaScript — <code>true</code> и <code>false</code>. Сейчас сейф открывается одним ключом. Исправь.", "hint": "В Python «И» пишется <code>and</code>, а в JavaScript — <code>&amp;&amp;</code>.", "example": "<p>Комната с двумя дверями.</p><ol><li>Хватит одной двери, значит, нужно ИЛИ.</li><li>В Python: <code>return door1 or door2</code>. В JavaScript: <code>return door1 || door2</code>.</li><li>Проверка: первая закрыта, вторая открыта. Ответ — <b>да</b>.</li></ol>", "level": 3, "starter": {"py": "def safe_opens(key1, key2):\n    return key1                # исправь эту строку: повёрнуты должны быть оба ключа\n", "js": "function safe_opens(key1, key2) {\n  return key1;                 // исправь эту строку: повёрнуты должны быть оба ключа\n}\n"}, "check": {"fn": "safe_opens", "cases": [[[true, true], true], [[true, false], false], [[false, true], false], [[false, false], false]]}}, {"id": "t7", "type": "code", "points": 20, "q": "Сигнал ремня в машине. Он должен пищать, если кто-то сидит И ремень НЕ пристёгнут. Сейчас он пищит на тех, кто как раз пристегнулся.", "hint": "В Python «НЕ» пишется <code>not</code>, а в JavaScript это восклицательный знак: <code>!</code>.", "example": "<p>Брать ли зонт? Да, если на улице не сухо.</p><ol><li>Ответ противоположен слову «сухо».</li><li>В Python: <code>return not dry</code>. В JavaScript: <code>return !dry</code>.</li><li>Проверка: сухо, значит, ответ — <b>нет</b>.</li></ol>", "level": 3, "starter": {"py": "def belt_alarm(sitting, fastened):\n    return sitting and fastened        # исправь эту строку: не хватает одного маленького слова\n", "js": "function belt_alarm(sitting, fastened) {\n  return sitting && fastened;          // исправь эту строку: не хватает одного маленького слова\n}\n"}, "check": {"fn": "belt_alarm", "cases": [[[true, false], true], [[true, true], false], [[false, false], false], [[false, true], false]]}}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/ru/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Инструменты безопасности, где всё доказуемо.</p>
+      </div>
+            <div>
+        <div class="colhead">Исправить ошибку</div>
+        <a href="/guides/repair-corrupted-zip/" hreflang="en">Повреждённый ZIP-файл</a>
+        <a href="/guides/zip-file-wont-open/" hreflang="en">ZIP не открывается</a>
+        <a href="/guides/central-directory-not-found/" hreflang="en">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/" hreflang="en">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/" hreflang="en">Unexpected end of archive</a>
+        <a href="/tools/zip-checker/" hreflang="en">Проверить ZIP в браузере</a>
+        <a href="/guides/" hreflang="en">Все руководства</a>
+      </div>
+      <div>
+        <div class="colhead">Продукты</div>
+        <a href="/studio/engine/" hreflang="en">Полный движок — бесплатно в браузере</a>
+        <a href="/engine/" hreflang="en">Как работает движок</a>
+        <a href="/recovery.html" hreflang="en">Проверяемое восстановление ZIP</a>
+        <a href="/mobile.html" hreflang="en">VERAQIS Archiver для Android</a>
+        <a href="/studio/" hreflang="en">VERAQIS Studio (в браузере)</a>
+        <a href="/download.html" hreflang="en">Загрузки и статус релизов</a>
+        <a href="/pricing.html" hreflang="en">Цены</a>
+      </div>
+      <div>
+        <div class="colhead">Доказательства</div>
+        <a href="/reference/evidence-model/" hreflang="en">Модель доказательств</a>
+        <a href="/testing.html" hreflang="en">Журнал тестов</a>
+        <a href="/research/" hreflang="en">Исследования</a>
+        <a href="/formats/zip/" hreflang="en">Справочник по формату ZIP</a>
+        <a href="/formats/" hreflang="en">Все справочники форматов</a>
+        <a href="/play/ru/">Игры о безопасности архивов</a>
+        <a href="/reference/" hreflang="en">Справочник и глоссарий</a>
+        <a href="/reports.html" hreflang="en">Отчёты и проверка</a>
+      </div>
+      <div>
+        <div class="colhead">Компания</div>
+        <a href="/about.html" hreflang="en">О VERAQIS</a>
+        <a href="/contact.html" hreflang="en">Контакты и поддержка</a>
+        <a href="/security.html" hreflang="en">Безопасность</a>
+        <a href="/changelog.html" hreflang="en">Журнал изменений</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · <span class="mono">v0.2.1 beta</span></p>
+  </div>
+</footer>
+</body>
+</html>

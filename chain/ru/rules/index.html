@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Правила для тех, кто ломает: тестовый блокчейн | VERAQIS</title>
+<meta name="description" content="Что можно делать, что считается находкой, как запустить свой узел и из чего сделан тестовый блокчейн VERAQIS." />
+<link rel="canonical" href="https://veraqis.tech/chain/ru/rules/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/chain/rules/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/chain/ru/rules/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/chain/rules/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Правила для тех, кто ломает: тестовый блокчейн" />
+<meta property="og:description" content="Что можно делать, что считается находкой, как запустить свой узел и из чего сделан тестовый блокчейн VERAQIS." />
+<meta property="og:image" content="https://veraqis.tech/assets/chain/og.jpg" />
+<meta property="og:url" content="https://veraqis.tech/chain/ru/rules/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/explore.css" />
+<link rel="stylesheet" href="/assets/chain/chain.css?v=69c9286f" />
+<link rel="stylesheet" href="/assets/steps.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/ru/"}, {"@type": "ListItem", "position": 2, "name": "Тестовый блокчейн", "item": "https://veraqis.tech/chain/ru/"}, {"@type": "ListItem", "position": 3, "name": "Правила для тех, кто ломает", "item": "https://veraqis.tech/chain/ru/rules/"}]}]}</script>
+<script type="module" src="/assets/steps.js"></script>
+</head>
+<body class="c-page">
+<a class="skip-link" href="#content">Перейти к содержимому</a>
+<header class="vh"><nav aria-label="Главное меню">
+<a class="vlogo" href="/ru/" aria-label="VERAQIS, главная"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Курсы</span></a><a href="/academy/ru/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D-лаб</span></a><a href="/play/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Игры</span></a><a href="/news/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>Новости</span></a><a href="/tools/" hreflang="en" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Сервисы <small class="ven">EN</small></span></a></div>
+<div class="vactions"><a href="/chain/rules/" hreflang="en" lang="en" aria-label="EN: English version" title="English version">EN</a>
+<a href="/ru/#catalog" aria-label="Поиск в каталоге"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Меню" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Меню</span></button><a class="vfallback" href="/ru/#catalog">Все</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">Все разделы</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Закрыть">×</button></div><div class="vmenu"><a href="/ru/"><span>Главная</span></a><a href="/ru/#catalog"><span>Найти тему</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Учиться</p><div class="vmenu"><a href="/academy/ru/"><span>Все курсы</span></a><a href="/academy/ru/computer-zero/lamp-and-bit/"><span>Первый урок</span></a><a href="/academy/ru/qc-lab/lab3d/"><span>3D-лаборатория</span></a><a href="/academy/ru/qc-lab/q100/"><span>Симулятор Q100</span></a><a href="/academy/ru/code/"><span>Код: Python и JavaScript</span></a><a href="/academy/ru/profile/"><span>Мой прогресс</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Практика и игры</p><div class="vmenu"><a href="/play/neon-rift/ru/"><span>Neon Rift</span></a><a href="/play/ru/#arcade"><span>Мини-игры</span></a><a href="/chain/ru/"><span>Тестовый блокчейн</span></a><a href="/chain/ru/quantum/"><span>Квантовые атаки на блокчейн</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Сервисы</p><div class="vmenu"><a href="/studio/engine/" hreflang="en"><span>Восстановить файлы</span> <small class="ven">EN</small></a><a href="/contracts/"><span>Условия приёмки</span></a><a href="/contracts/builder/ru/"><span>Бесплатные смарт-контракты</span></a><a href="/mobile.html" hreflang="en"><span>Приложение для Android</span> <small class="ven">EN</small></a><a href="/download.html" hreflang="en"><span>Скачать</span> <small class="ven">EN</small></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Знания и помощь</p><div class="vmenu"><a href="/news/ru/"><span>Новости</span></a><a href="/guides/" hreflang="en"><span>Инструкции</span> <small class="ven">EN</small></a><a href="/research/" hreflang="en"><span>Исследования</span> <small class="ven">EN</small></a><a href="/docs.html" hreflang="en"><span>Документация</span> <small class="ven">EN</small></a><a href="/sqlite/" hreflang="en"><span>SQLite</span> <small class="ven">EN</small></a><a href="/archives/" hreflang="en"><span>Архивы</span> <small class="ven">EN</small></a><a href="/contact.html" hreflang="en"><span>Контакты</span> <small class="ven">EN</small></a><a href="/privacy.html" hreflang="en"><span>Конфиден­циальность</span> <small class="ven">EN</small></a></div></div>
+</div></div></header>
+<main id="content">
+<div data-steps class="c-doc">
+<nav class="c-tabs c-ways" aria-label="Разделы"><div class="wrap"><a href="#rules">Правила</a><a href="#finding">Находки</a><a href="#node">Свой узел</a><a href="#made">Из чего сделана</a><a href="#not">Чем это не является</a></div></nav>
+<section data-step="rules" data-title="Правила"><div class="wrap"><div class="c-pic"><img src="/assets/chain/pics/chain-break.webp" srcset="/assets/chain/pics/chain-break-s.webp 640w, /assets/chain/pics/chain-break.webp 1200w" sizes="(max-width:1200px) 100vw, 1100px" alt="" width="1200" height="675" loading="lazy" decoding="async" /></div><h1>Правила для тех, кто ломает</h1><p>Общей сети нет. У каждого посетителя своя копия, поэтому атаковать её можно без спроса.</p><div class="c-cols"><div><h3>Можно</h3><ul><li>делать со своей копией что угодно: менять код, подделывать подписи, заставлять проверяющих лгать, слать случайные байты</li><li>рассказывать о находках в этом коде, когда мы успели их исправить</li><li>брать архив на уроки и соревнования</li></ul></div><div><h3>Не трогай, пожалуйста</h3><ul><li>этот сайт, GitHub, вход и игровой сервер: без нагрузочных тестов и сканеров</li><li>других людей: их аккаунты, данные и устройства</li><li>настоящие блокчейны. Здесь нет ничего, что сделано для атак на них</li></ul></div></div></div></section>
+<section data-step="finding" data-title="Находки"><div class="wrap"><div class="c-pic"><img src="/assets/chain/pics/chain-check.webp" srcset="/assets/chain/pics/chain-check-s.webp 640w, /assets/chain/pics/chain-check.webp 1200w" sizes="(max-width:1200px) 100vw, 1100px" alt="" width="1200" height="675" loading="lazy" decoding="async" /></div><h2>Что считается находкой</h2><ul><li>два разных окончательных блока на одной высоте, когда лжёт не больше одного из четырёх</li><li>трое честных на связи, а сеть всё равно стоит навсегда</li><li>монеты из ничего или платёж, который хозяин не подписывал</li><li>ложное доказательство или испорченный файл цепочки, который прошёл проверку</li><li>узлы с одинаковыми блоками пришли к разным итогам</li><li>сообщение, от которого узел падает или зависает</li></ul><p>Не находка: то, что описано в разделе «Где защита кончается», медленный браузер и ошибки в контракте, который ты написал сам.</p><h3>Как сообщить</h3><p>Пиши на <a href="mailto:support@veraqis.tech">support@veraqis.tech</a>: что ты сделал, что ответила сеть, и приложи файл цепочки, если он есть. Пожалуйста, не публикуй до исправления. Если захочешь, назовём тебя автором находки. Денег не обещаем. Общие правила связи — на <a href="/security.html" hreflang="en">странице безопасности</a> (по-английски).</p></div></section>
+<section data-step="node" data-title="Свой узел"><div class="wrap"><div class="c-pic"><img src="/assets/chain/pics/chain-contracts.webp" srcset="/assets/chain/pics/chain-contracts-s.webp 640w, /assets/chain/pics/chain-contracts.webp 1200w" sizes="(max-width:1200px) 100vw, 1100px" alt="" width="1200" height="675" loading="lazy" decoding="async" /></div><h2>Запусти на своём компьютере</h2><p>Один архив, 244 КБ. Нужен только Node.js 20 или новее, интернет не нужен.</p><p><a class="btn primary" href="/assets/chain/veraqis-test-chain.zip" download>Скачать узел и проверки</a></p><pre><code># все проверки, около минуты
+node chain/node/test.mjs
+
+# 500 случайных сетей с лжецами
+node chain/node/test.mjs safety 500
+
+# сеть на 127.0.0.1:5651
+node chain/node/node.mjs</code></pre><p>Узел отвечает только на твоём компьютере (127.0.0.1), список команд печатает на первой странице. Присылай ему любые байты.</p><p class="c-sha">SHA-256: <code>9dbe659ecfa23744c3bc1d357eacb6784f92ba5a27d9646d0397eff47748c56f</code> · <a href="/assets/chain/vendor/LICENSES.txt">Лицензии</a></p></div></section>
+<section data-step="made" data-title="Из чего сделана"><div class="wrap"><h2>Из чего она сделана</h2><p>Самодельной криптографии здесь нет. Каждая часть сделана по опубликованному стандарту, а код не сжат: что читаешь, то и работает.</p><dl class="c-made"><div><dt>Подписи</dt><dd>На каждом голосе и на каждом платеже из кошелька их две сразу: Ed25519 (RFC 8032) и ML-DSA-65 (FIPS 204). Чтобы подделать, надо сломать обе. Вторая создана так, чтобы устоять перед квантовым компьютером. Платёж с одной только Ed25519 сеть на этой странице не примет.</dd></div><div><dt>Отпечатки</dt><dd>SHA3-256 (FIPS 202). У платежей, блоков и голосов своя метка, поэтому одно никогда не выдать за другое.</dd></div><div><dt>Договорённость</dt><dd>Алгоритм Tendermint (<a href="https://arxiv.org/abs/1807.04938">arXiv:1807.04938</a>). Три подписи из четырёх — и блок сразу окончательный. Двух разных окончательных блоков не бывает, пока лжёт меньше трети проверяющих.</dd></div><div><dt>Контракты</dt><dd>Виртуальная машина Ethereum, <code>@ethereumjs/evm</code> 10.2.0, правила Osaka. Обычные контракты на Solidity работают без переделки.</dd></div><div><dt>Адреса</dt><dd>bech32m (BIP-350) с началом <code>vqt1</code>. Опечатка сразу заметна, и ни один кошелёк настоящей сети такой адрес не примет.</dd></div><div><dt>Сборы</dt><dd>Сгорают, проверяющим от них ничего не достаётся. Сборы нужны, чтобы сеть нельзя было завалить мусором.</dd></div><div><dt>Проверено</dt><dd>Автоматических проверок 1 798 при каждом запуске и отдельно 500 случайных сетей с лжецами, потерянными сообщениями и обрывами связи. Двух разных окончательных блоков на одной высоте не появилось ни разу. Это испытания, а не доказательство, и независимой проверки кода ещё не было.</dd></div></dl></div></section>
+<section data-step="not" data-title="Чем это не является"><div class="wrap"><h2>Чем это не является</h2><ul><li><strong>Это не деньги.</strong> Монеты живут в памяти твоей страницы и исчезают, когда ты её закрываешь. Мы их не продаём, не раздаём и не меняем. Регламент ЕС о криптоактивах (MiCA, 2023/1114) говорит о предложении таких активов другим людям, и даже там статья 4(3)(a) не трогает бесплатные, если взамен не просят личные данные.</li><li><strong>Это не место для личных данных.</strong> Из твоего браузера ничего не уходит. В настоящем блокчейне запись остаётся навсегда, поэтому европейские органы защиты данных советуют не хранить в нём личные данные (<a href="https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-022025-processing-personal-data-through-blockchain_en" hreflang="en">руководство EDPB 02/2025</a>). Поэтому и доказательство файла хранит только отпечаток.</li><li><strong>Это не готовый продукт.</strong> Код новый, независимой проверки не было. Не используй его ни для чего ценного.</li><li>Это объяснение, а не юридическая консультация.</li></ul><p><a class="btn ghost" href="/chain/ru/">← Тестовый блокчейн</a></p></div></section>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/ru/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Инструменты безопасности, где всё доказуемо.</p>
+      </div>
+            <div>
+        <div class="colhead">Исправить ошибку</div>
+        <a href="/guides/repair-corrupted-zip/" hreflang="en">Повреждённый ZIP-файл</a>
+        <a href="/guides/zip-file-wont-open/" hreflang="en">ZIP не открывается</a>
+        <a href="/guides/central-directory-not-found/" hreflang="en">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/" hreflang="en">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/" hreflang="en">Unexpected end of archive</a>
+        <a href="/tools/zip-checker/" hreflang="en">Проверить ZIP в браузере</a>
+        <a href="/guides/" hreflang="en">Все руководства</a>
+      </div>
+      <div>
+        <div class="colhead">Продукты</div>
+        <a href="/studio/engine/" hreflang="en">Полный движок — бесплатно в браузере</a>
+        <a href="/engine/" hreflang="en">Как работает движок</a>
+        <a href="/recovery.html" hreflang="en">Проверяемое восстановление ZIP</a>
+        <a href="/mobile.html" hreflang="en">VERAQIS Archiver для Android</a>
+        <a href="/studio/" hreflang="en">VERAQIS Studio (в браузере)</a>
+        <a href="/download.html" hreflang="en">Загрузки и статус релизов</a>
+        <a href="/pricing.html" hreflang="en">Цены</a>
+      </div>
+      <div>
+        <div class="colhead">Доказательства</div>
+        <a href="/reference/evidence-model/" hreflang="en">Модель доказательств</a>
+        <a href="/testing.html" hreflang="en">Журнал тестов</a>
+        <a href="/research/" hreflang="en">Исследования</a>
+        <a href="/formats/zip/" hreflang="en">Справочник по формату ZIP</a>
+        <a href="/formats/" hreflang="en">Все справочники форматов</a>
+        <a href="/play/ru/">Игры о безопасности архивов</a>
+        <a href="/reference/" hreflang="en">Справочник и глоссарий</a>
+        <a href="/reports.html" hreflang="en">Отчёты и проверка</a>
+      </div>
+      <div>
+        <div class="colhead">Компания</div>
+        <a href="/about.html" hreflang="en">О VERAQIS</a>
+        <a href="/contact.html" hreflang="en">Контакты и поддержка</a>
+        <a href="/security.html" hreflang="en">Безопасность</a>
+        <a href="/changelog.html" hreflang="en">Журнал изменений</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · <span class="mono">v0.2.1 beta</span></p>
+  </div>
+</footer>
+</body>
+</html>

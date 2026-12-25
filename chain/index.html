@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>A test blockchain you are allowed to break | VERAQIS</title>
+<meta name="description" content="Four validators, play coins, smart contracts and 17 real attacks, all inside your browser. Signatures that withstand a quantum computer. Free, no account." />
+<link rel="canonical" href="https://veraqis.tech/chain/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/chain/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/chain/ru/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/chain/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="A test blockchain you are allowed to break" />
+<meta property="og:description" content="Four validators, play coins, smart contracts and 17 real attacks, all inside your browser. Signatures that withstand a quantum computer. Free, no account." />
+<meta property="og:image" content="https://veraqis.tech/assets/chain/og.jpg" />
+<meta property="og:url" content="https://veraqis.tech/chain/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/explore.css" />
+<link rel="stylesheet" href="/assets/chain/chain.css?v=69c9286f" />
+<link rel="stylesheet" href="/assets/steps.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Test blockchain", "item": "https://veraqis.tech/chain/"}]}, {"@type": "WebApplication", "name": "A test blockchain you are allowed to break", "description": "Four validators, play coins, smart contracts and 17 real attacks, all inside your browser. Signatures that withstand a quantum computer. Free, no account.", "url": "https://veraqis.tech/chain/", "inLanguage": "en", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "browserRequirements": "JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "VERAQIS", "url": "https://veraqis.tech/"}}]}</script>
+<script type="module" src="/assets/chain/app/app.js?v=69c9286f"></script>
+</head>
+<body class="c-page">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="vh"><nav aria-label="Main">
+<a class="vlogo" href="/" aria-label="VERAQIS home"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Courses</span></a><a href="/academy/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D Lab</span></a><a href="/play/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Games</span></a><a href="/news/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>News</span></a><a href="/tools/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Tools</span></a></div>
+<div class="vactions"><a href="/chain/ru/" hreflang="ru" lang="ru" aria-label="RU: Русская версия" title="Русская версия">RU</a>
+<a href="/#catalog" aria-label="Search catalog"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Menu" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button><a class="vfallback" href="/#catalog">All</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">All sections</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Close">×</button></div><div class="vmenu"><a href="/"><span>Home</span></a><a href="/#catalog"><span>Find a topic</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Learn</p><div class="vmenu"><a href="/academy/"><span>All courses</span></a><a href="/academy/computer-zero/lamp-and-bit/"><span>First lesson</span></a><a href="/academy/qc-lab/lab3d/"><span>3D lab</span></a><a href="/academy/qc-lab/q100/"><span>Q100 simulator</span></a><a href="/academy/code/"><span>Code: Python and JavaScript</span></a><a href="/academy/profile/"><span>My progress</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Practise and play</p><div class="vmenu"><a href="/play/neon-rift/"><span>Neon Rift</span></a><a href="/play/#arcade"><span>Mini-games</span></a><a href="/chain/" aria-current="page"><span>Test blockchain</span></a><a href="/chain/quantum/"><span>Quantum attacks on blockchains</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Tools</p><div class="vmenu"><a href="/studio/engine/"><span>Recover files</span></a><a href="/contracts/" hreflang="ru"><span>Contracts</span> <small class="ven">RU / DE</small></a><a href="/contracts/builder/"><span>Free smart contracts</span></a><a href="/mobile.html"><span>Android app</span></a><a href="/download.html"><span>Downloads</span></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Knowledge and help</p><div class="vmenu"><a href="/news/"><span>News</span></a><a href="/guides/"><span>Guides</span></a><a href="/research/"><span>Research</span></a><a href="/docs.html"><span>Documentation</span></a><a href="/sqlite/"><span>SQLite</span></a><a href="/archives/"><span>Archives</span></a><a href="/contact.html"><span>Contact</span></a><a href="/privacy.html"><span>Privacy</span></a></div></div>
+</div></div></header>
+<main id="content">
+<div id="c-start">
+<div class="c-hero"><img src="/assets/chain/pics/chain-hero.webp" srcset="/assets/chain/pics/chain-hero-s.webp 640w, /assets/chain/pics/chain-hero.webp 1200w" sizes="100vw" alt="Four open ledgers with the same lines around a brass token, three of them sealed with wax" width="1200" height="675" decoding="async" />
+<div class="wrap"><h1>A test blockchain you are allowed to break</h1><p>A blockchain is a book kept by several people at once: nobody can quietly change a page. Here is a small complete one, running in your browser.</p><a class="c-go" href="#net">See how it works</a><noscript><p>The network runs in the page itself, so this page needs JavaScript.</p></noscript></div></div>
+<section class="c-map"><div class="wrap"><h2>Where would you like to go?</h2><div class="c-cards"><a class="c-card" href="#net"><div class="c-thumb"><img src="/assets/chain/pics/chain-hero.webp" srcset="/assets/chain/pics/chain-hero-s.webp 640w, /assets/chain/pics/chain-hero.webp 1200w" sizes="(max-width:700px) 50vw, 360px" alt="" width="1200" height="675" loading="lazy" decoding="async" /></div><b>Network</b><span>Four validators write a common book. Put one to sleep or make it lie.</span></a><a class="c-card" href="#wallet"><div class="c-thumb"><img src="/assets/chain/pics/chain-wallet.webp" srcset="/assets/chain/pics/chain-wallet-s.webp 640w, /assets/chain/pics/chain-wallet.webp 1200w" sizes="(max-width:700px) 50vw, 360px" alt="" width="1200" height="675" loading="lazy" decoding="async" /></div><b>Wallet</b><span>Send play coins and follow the payment.</span></a><a class="c-card" href="#contracts"><div class="c-thumb"><img src="/assets/chain/pics/scene-deal.webp" srcset="/assets/chain/pics/scene-deal-s.webp 640w, /assets/chain/pics/scene-deal.webp 1200w" sizes="(max-width:700px) 50vw, 360px" alt="" width="1200" height="675" loading="lazy" decoding="async" /></div><b>Contracts</b><span>Four stories in which the contract holds the money.</span></a><a class="c-card" href="#break"><div class="c-thumb"><img src="/assets/chain/pics/chain-break.webp" srcset="/assets/chain/pics/chain-break-s.webp 640w, /assets/chain/pics/chain-break.webp 1200w" sizes="(max-width:700px) 50vw, 360px" alt="" width="1200" height="675" loading="lazy" decoding="async" /></div><b>Break it</b><span>17 real attacks and a bench for your own.</span></a><a class="c-card" href="#check"><div class="c-thumb"><img src="/assets/chain/pics/chain-check.webp" srcset="/assets/chain/pics/chain-check-s.webp 640w, /assets/chain/pics/chain-check.webp 1200w" sizes="(max-width:700px) 50vw, 360px" alt="" width="1200" height="675" loading="lazy" decoding="async" /></div><b>Check it</b><span>Prove a balance yourself and find a damaged copy.</span></a><a class="c-card" href="/chain/quantum/"><div class="c-thumb"><img src="/assets/chain/pics/q-exposed.webp" srcset="/assets/chain/pics/q-exposed-s.webp 640w, /assets/chain/pics/q-exposed.webp 1200w" sizes="(max-width:700px) 50vw, 360px" alt="" width="1200" height="675" loading="lazy" decoding="async" /></div><b>Quantum attack</b><span>What would a quantum computer do to a wallet?</span></a><a class="c-card" href="/contracts/builder/"><div class="c-thumb"><img src="/assets/chain/pics/chain-contracts.webp" srcset="/assets/chain/pics/chain-contracts-s.webp 640w, /assets/chain/pics/chain-contracts.webp 1200w" sizes="(max-width:700px) 50vw, 360px" alt="" width="1200" height="675" loading="lazy" decoding="async" /></div><b>Contract builder</b><span>Make a contract of your own for a real network, free.</span></a><a class="c-card" href="/chain/rules/"><div class="c-thumb"><img src="/assets/chain/pics/scene-proof.webp" srcset="/assets/chain/pics/scene-proof-s.webp 640w, /assets/chain/pics/scene-proof.webp 1200w" sizes="(max-width:700px) 50vw, 360px" alt="" width="1200" height="675" loading="lazy" decoding="async" /></div><b>Rules for testers</b><span>What counts as a finding and how to run your own node.</span></a></div></div></section>
+</div>
+<div id="chain-app" data-v="69c9286f" hidden><div class="wrap"><p class="c-load">The network is starting. It is about 600 KB, once.</p></div></div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Proof-first safety tools.</p>
+      </div>
+      <div>
+        <div class="colhead">Fix an error</div>
+        <a href="/guides/repair-corrupted-zip/">Corrupted ZIP file</a>
+        <a href="/guides/zip-file-wont-open/">A ZIP that will not open</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/guides/compressed-zipped-folder-is-invalid/">“Compressed (zipped) Folder is invalid”</a>
+        <a href="/guides/7-zip-errors/">7-Zip error messages</a>
+        <a href="/guides/tar-gz-errors/">tar / gzip: unexpected end of file</a>
+        <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
+        <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Repair a file</div>
+        <a href="/engine/structural-repair/">ZIP, TAR, GZIP, ISO repair</a>
+        <a href="/engine/repair-pdf/">Repair a PDF</a>
+        <a href="/engine/recover-office-documents/">Recover DOCX, XLSX, PPTX</a>
+        <a href="/engine/recover-sqlite-database/">Recover a SQLite database</a>
+        <a href="/engine/7z-recovery/">Recover a 7z archive</a>
+        <a href="/engine/open-rar-online/">Open a RAR file online</a>
+        <a href="/engine/check-file-integrity/">Check if a file is corrupted</a>
+        <a href="/tools/">All browser tools</a>
+      </div>
+      <div>
+        <div class="colhead">Products</div>
+        <a href="/studio/engine/">Full engine — free in your browser</a>
+        <a href="/engine/">How the engine works</a>
+        <a href="/recovery.html">Verified ZIP recovery</a>
+        <a href="/mobile.html">VERAQIS Archiver for Android</a>
+        <a href="/studio/">VERAQIS Studio (in-browser)</a>
+        <a href="/download.html">Downloads &amp; release status</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <div class="colhead">Evidence</div>
+        <a href="/reference/evidence-model/">Evidence model</a>
+        <a href="/testing.html">Test record</a>
+        <a href="/research/">Research</a>
+        <a href="/formats/zip/">ZIP format reference</a>
+        <a href="/formats/">All format references</a>
+        <a href="/play/">Archive safety games</a>
+        <a href="/reference/">Reference &amp; glossary</a>
+        <a href="/reports.html">Reports &amp; verification</a>
+      </div>
+      <div>
+        <div class="colhead">Company</div>
+        <a href="/about.html">About VERAQIS</a>
+        <a href="/contact.html">Contact / Support</a>
+        <a href="/security.html">Security</a>
+        <a href="/changelog.html">Changelog</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · offline-first, no telemetry · <span class="mono">v0.2.1 beta</span> ·
+      this site is statically hosted and does not upload files or send telemetry.
+      <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>
