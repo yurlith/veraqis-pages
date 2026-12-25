@@ -154,7 +154,8 @@
 
 <section>
   <div class="wrap">
-    <h2>The two-axis evidence model</h2>
+    <details class="fold vlong" open><summary><h2>The two-axis evidence model</h2></summary>
+<div class="vlin">
     <p class="sub">Every emitted byte, row or object carries an evidence record on one of two
       orthogonal axes. They are never collapsed into a single score, and a checksum the solver was
       fitted to counts for nothing (the tautology rule).</p>
@@ -171,13 +172,15 @@
         SQLite page consistent with exactly one schema. Validated empirically at
         <span class="mono">false = 0</span> on a differential corpus. Health never rises on a guess.</p>
       </div>
-    </div>
-  </div>
+    </div></div>
+</details>
+</div>
 </section>
 
 <section class="band">
   <div class="wrap">
-    <h2>Reports you can read and machines can parse</h2>
+    <details class="fold vlong"><summary><h2>Reports you can read and machines can parse</h2></summary>
+<div class="vlin">
     <p class="sub">The auditor produces a human console report and machine-readable output, written to
       a file or stdout.</p>
     <div class="grid g3">
@@ -190,13 +193,15 @@
     </div>
 <pre class="mt-20"><span class="c"># machine-readable report to a file</span>
 <span class="p">VERAQIS</span> analyze backup.zip <span class="a">--format</span> json <span class="a">--output</span> report.json
-<span class="p">VERAQIS</span> report  backup.zip <span class="a">--format</span> html <span class="a">--output</span> report.html</pre>
-  </div>
+<span class="p">VERAQIS</span> report  backup.zip <span class="a">--format</span> html <span class="a">--output</span> report.html</pre></div>
+</details>
+</div>
 </section>
 
 <section id="real-report-demo">
   <div class="wrap">
-    <h2>Real report from a damaged file</h2>
+    <details class="fold vlong"><summary><h2>Real report from a damaged file</h2></summary>
+<div class="vlin">
     <p class="sub">This is a live CLI-generated HTML report for
       <code>testdata/zip/truncated/ZIP_0006.zip</code>. VERAQIS detected the missing ZIP end-of-central-directory
       signature, scored health at <code>15/100</code>, and the recovery run rebuilt the central directory.</p>
@@ -210,13 +215,15 @@
       <figcaption>Generated locally with <code>veraqis report</code>. See the full
         <a href="assets/demo-zip0006-report.html">HTML report</a> or the full
         <a href="testing.html">benchmark statistics page</a>.</figcaption>
-    </figure>
-  </div>
+    </figure></div>
+</details>
+</div>
 </section>
 
 <section>
   <div class="wrap">
-    <h2>Proof-carrying certificates</h2>
+    <details class="fold vlong"><summary><h2>Proof-carrying certificates</h2></summary>
+<div class="vlin">
     <p class="sub">Recovery tracks that compete on verified-correctness emit a self-contained
       certificate. The point is independence: a separate verifier re-checks it, and that verifier
       shares no code with the solver.</p>
@@ -237,13 +244,15 @@
 <pre class="mt-20"><span class="c"># re-verify a certificate independently of the recovery tool</span>
 <span class="p">phx-verify-cert</span> cert.json <span class="a">--against</span> damaged.bin <span class="a">--recovered</span> out.bin</pre>
     <p class="note mt-14">Certificate emission is wired per recovery path and expands
-      during beta. The benchmark and certificate tooling are standing infrastructure today.</p>
-  </div>
+      during beta. The benchmark and certificate tooling are standing infrastructure today.</p></div>
+</details>
+</div>
 </section>
 
 <section class="band">
   <div class="wrap">
-    <h2>Verification questions</h2>
+    <details class="fold vlong"><summary><h2>Verification questions</h2></summary>
+<div class="vlin">
     <p class="sub">Core proof terms, stated directly.</p>
     <div class="faq">
       <div class="qa">
@@ -258,8 +267,9 @@
         <h3>What is a proof-carrying certificate?</h3>
         <p>It is a self-contained recovery certificate that a standalone verifier can re-check against the damaged input and recovered output without trusting the recovery solver.</p>
       </div>
-    </div>
-  </div>
+    </div></div>
+</details>
+</div>
 </section>
 </main>
 

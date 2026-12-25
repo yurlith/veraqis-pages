@@ -154,25 +154,35 @@
   <div class="wrap">
     <div class="prose">
       <div class="cap-card"><h3>7z — current capability</h3><dl class="cap-list"><div class="cap-row"><dt>Browser detection</dt><dd>Yes — by magic at offset 0</dd></div><div class="cap-row"><dt>Browser analysis</dt><dd>Yes — in the <a href="/studio/engine/">full engine</a>, free. The quick ZIP check reads ZIP only</dd></div><div class="cap-row"><dt>Engine rules</dt><dd>Three. That number is a property of the format, not of the effort spent</dd></div><div class="cap-row"><dt>Independent payload verifier</dt><dd>CRC-32 per file, stored in the end header</dd></div><div class="cap-row"><dt>Salvage past damage</dt><dd>No. Prefix only — files stored before the damage, measured, with false recoveries at zero</dd></div></dl><p class="note">The prefix salvage is a shipped path, not a plan. What it does <strong>not</strong> do is recover anything after the damage in a solid block, because nothing in the format makes that possible.</p></div>
-      <h2 id="three-rules">Why only three rules</h2>
+      <details class="fold vlong" open><summary><h2 id="three-rules">Why only three rules</h2></summary>
+<div class="vlin">
       <p>Rule count tracks how much of a format can be checked against itself. A ZIP states every entry twice — once in a local header, once in the central directory — and ends with a record saying where that index begins. Those copies can disagree, and each disagreement is a finding with a name.</p>
       <p>A 7z states things once. There is a signature header at the front, one end header at the back describing everything, and between them a compressed stream. There is no second opinion to compare against, so there are three things that can be said: the signature is wrong, the end header is unreachable, or a CRC failed.</p>
-      <div class="claim" id="undefined"><p class="claim-text">Two of those three carry <code>recoverable_hint: false</code>. Only <code>7Z_MAGIC_001</code> — a damaged signature over an otherwise intact archive — is marked recoverable, because it is the one fault where the data was never touched.</p><p class="claim-src">undefined</p></div>
-      <h2 id="solid">What a solid block does to damage</h2>
+      <div class="claim" id="undefined"><p class="claim-text">Two of those three carry <code>recoverable_hint: false</code>. Only <code>7Z_MAGIC_001</code> — a damaged signature over an otherwise intact archive — is marked recoverable, because it is the one fault where the data was never touched.</p><p class="claim-src">undefined</p></div></div>
+</details>
+<details class="fold vlong"><summary><h2 id="solid">What a solid block does to damage</h2></summary>
+<div class="vlin">
       <p>We measured this rather than reasoned about it: one bit flipped inside a solid archive, and the question of how much survives.</p>
       <ul class="source-list"><li><a href="/research/7z-solid-archive-bit-flip/">A single bit flip in a solid 7z archive</a></li></ul>
       <p>The finding that matters for recovery is negative and worth stating as such: <strong>self-healing past the flip does not work</strong>, at any reset level we tried. LZMA2 decoding is all-or-nothing in the library we use, and there is no resync point in a solid folder to restart from. What <em>did</em> work is narrower and real — re-terminating the LZMA2 chunk at a boundary before the damage, which recovers the files stored up to that point and nothing beyond.</p>
       <div class="callout">That is the honest shape of 7z recovery: a prefix, measured, with no false recoveries — not a repaired archive. A tool promising the files after the damage in a solid block is promising something the encoding does not permit.</div>
-      <p>Non-solid 7z archives behave differently, and better: each file compressed independently is each file recoverable independently. The ratio is worse. That trade is the whole decision, and it is made at compression time, long before anyone needs to recover anything.</p>
-      <h2 id="crc">Where the CRCs live, and why it matters</h2>
+      <p>Non-solid 7z archives behave differently, and better: each file compressed independently is each file recoverable independently. The ratio is worse. That trade is the whole decision, and it is made at compression time, long before anyone needs to recover anything.</p></div>
+</details>
+<details class="fold vlong"><summary><h2 id="crc">Where the CRCs live, and why it matters</h2></summary>
+<div class="vlin">
       <p>7z does store a CRC-32 per file — in the <strong>end header</strong>, along with the file names, sizes and the description of how the stream is laid out. So the checksums that would tell you which files survived are in the part of the file most likely to be lost to truncation.</p>
-      <p>That is what <code>7Z_TRUNC_001</code> is: the end header points beyond the end of the file. It is rated Catastrophic not because much data is gone — a 1% truncation can do it — but because losing that header costs the inventory, the checksums and the layout at once. A ZIP truncated the same way loses its index too, but its local headers survive scattered through the file and can be found by scanning. A 7z has no equivalent.</p>
-      <h2 id="rules">Every fault the engine names</h2>
+      <p>That is what <code>7Z_TRUNC_001</code> is: the end header points beyond the end of the file. It is rated Catastrophic not because much data is gone — a 1% truncation can do it — but because losing that header costs the inventory, the checksums and the layout at once. A ZIP truncated the same way loses its index too, but its local headers survive scattered through the file and can be found by scanning. A 7z has no equivalent.</p></div>
+</details>
+<details class="fold vlong"><summary><h2 id="rules">Every fault the engine names</h2></summary>
+<div class="vlin">
       <div class="rule-filter"><a href="#fmt-7z">7Z (3)</a></div><h3 id="fmt-7z">7Z — 3 rules</h3><div class="rule" id="7z_magic_001"><h3>7Z_MAGIC_001</h3><p>7z signature header corrupted.</p><dl><dt>field</dt><dd>signature</dd><dt>category</dt><dd>Structural Corruption</dd><dt>severity</dt><dd class="sev-Catastrophic">Catastrophic</dd><dt>evidence</dt><dd>Signature Mismatch</dd></dl></div><div class="rule" id="7z_crc_001"><h3>7Z_CRC_001</h3><p>7z CRC mismatch.</p><dl><dt>field</dt><dd>trailer.checksum</dd><dt>category</dt><dd>Checksum Mismatch</dd><dt>severity</dt><dd class="sev-Major">Major</dd><dt>evidence</dt><dd>Checksum Mismatch</dd></dl></div><div class="rule" id="7z_trunc_001"><h3>7Z_TRUNC_001</h3><p>7z end header beyond EOF (truncated).</p><dl><dt>field</dt><dd>stream.tail</dd><dt>category</dt><dd>Truncation</dd><dt>severity</dt><dd class="sev-Catastrophic">Catastrophic</dd><dt>evidence</dt><dd>Truncation Marker</dd></dl></div>
-      <p class="note">Three format rules, plus the fourteen that apply to any container — generic truncation and bit-flip findings, and the security set. See the <a href="/reference/rule-ids/">rule ID reference</a>.</p>
-      <h2 id="limits">Honest limits</h2>
-      <ul><li>The browser check names 7z and declines to read it. Everything here comes from the desktop engine.</li><li>The bit-flip result is from that experiment and its corpus. It is a strong negative — self-healing did not work at any reset level tested — not a proof that no method could ever exist.</li><li>Prefix salvage is scoped to LZMA2 solid folders. Other codecs inside a 7z container were not measured.</li></ul>
-    </div>
+      <p class="note">Three format rules, plus the fourteen that apply to any container — generic truncation and bit-flip findings, and the security set. See the <a href="/reference/rule-ids/">rule ID reference</a>.</p></div>
+</details>
+<details class="fold vlong"><summary><h2 id="limits">Honest limits</h2></summary>
+<div class="vlin">
+      <ul><li>The browser check names 7z and declines to read it. Everything here comes from the desktop engine.</li><li>The bit-flip result is from that experiment and its corpus. It is a strong negative — self-healing did not work at any reset level tested — not a proof that no method could ever exist.</li><li>Prefix salvage is scoped to LZMA2 solid folders. Other codecs inside a 7z container were not measured.</li></ul></div>
+</details>
+</div>
   </div>
 </section>
 

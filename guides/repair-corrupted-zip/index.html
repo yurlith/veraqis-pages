@@ -173,7 +173,8 @@
 
 <section>
   <div class="wrap">
-    <h2 class="mt-0">What "corrupted ZIP" usually means</h2>
+    <details class="fold vlong" open><summary><h2 class="mt-0">What "corrupted ZIP" usually means</h2></summary>
+<div class="vlin">
     <p class="sub">A ZIP is a set of compressed <em>entries</em> plus an index (the "central directory")
       at the very end that lists them. "Corrupted" almost always means one of a few concrete failures —
       not that the whole file is gone.</p>
@@ -182,26 +183,31 @@
         earlier in the file.</p></div><div class="card"><h3>Truncated / unexpected end of archive</h3><p>The download or copy stopped
         early. The final entries and the index never arrived, but the complete earlier entries are intact.</p></div><div class="card"><h3>CRC error on extract</h3><p>An entry's stored CRC-32 doesn't match its bytes.
         That single entry is damaged; the others may be perfectly fine.</p></div><div class="card"><h3>Partially readable</h3><p>Some entries open, others fail. A blunt "repair"
-        can hide which is which — the useful answer is a per-file verdict.</p></div></div>
-  </div>
+        can hide which is which — the useful answer is a per-file verdict.</p></div></div></div>
+</details>
+</div>
 </section>
 
 <section class="band">
   <div class="wrap">
-    <h2>When to re-download, and when recovery helps</h2>
+    <details class="fold vlong"><summary><h2>When to re-download, and when recovery helps</h2></summary>
+<div class="vlin">
     <div class="grid g2"><div class="card"><h3>Re-download is the better fix when…</h3><ul><li>the file came from a source you still have access to;</li><li>it was truncated mid-download (a fresh copy is byte-perfect);</li><li>you're not sure the local copy is the only one.</li></ul><p class="note">A clean original always beats any recovery. VERAQIS will tell you honestly when
           re-downloading is the smarter move.</p></div><div class="card"><h3>Recovery makes sense when…</h3><ul><li>the original source is gone (deleted export, old backup, one-time link);</li><li>a Google Takeout or backup ZIP is damaged and can't be regenerated;</li><li>you only need the files that can be <em>proven</em> intact, not a guess at the rest.</li></ul><p class="note">Recovery is worth it precisely when the file is irreplaceable and you need a
-          truthful account of what survived.</p></div></div>
-  </div>
+          truthful account of what survived.</p></div></div></div>
+</details>
+</div>
 </section>
 
 <section>
   <div class="wrap">
-    <h2>What VERAQIS can verify — and what it won't claim</h2>
+    <details class="fold vlong"><summary><h2>What VERAQIS can verify — and what it won't claim</h2></summary>
+<div class="vlin">
     <div class="compare"><div class="side veraqis"><h3>What it can prove</h3><ul><li>Rebuild a missing/broken central directory by scanning surviving local headers.</li><li>Recover complete entries from a truncated archive, up to the truncation point.</li><li>Verify each recovered entry against its own CRC-32 (independent of the repair).</li><li>Give every entry a clear verdict: <strong>Verified</strong>, <strong>Damaged</strong> or
             <strong>Unknown</strong>.</li><li>Write a signed recovery manifest recording exactly what was and wasn't recovered.</li></ul></div><div class="side"><h3>What it will not do</h3><ul><li>It does not guarantee full recovery — that depends on which bytes survived.</li><li>It does not invent or "guess" the contents of a damaged entry.</li><li>It does not mark an Unknown entry as recovered.</li><li>It does not decrypt, recover passwords, or bypass an encrypted archive.</li><li>It never claims a file is malware-free — it checks structure, not contents.</li></ul></div></div>
-    <div class="zero mono">ship rule | <span class="good">verified means proven — never guessed</span></div>
-  </div>
+    <div class="zero mono">ship rule | <span class="good">verified means proven — never guessed</span></div></div>
+</details>
+</div>
 </section>
 
 <section class="band">
@@ -218,28 +224,33 @@
 
 <section>
   <div class="wrap">
-    <h2>Local, read-only, no uploads</h2>
+    <details class="fold vlong"><summary><h2>Local, read-only, no uploads</h2></summary>
+<div class="vlin">
     <div class="grid g3"><div class="card"><h3>Your file stays put</h3><p>The original is opened read-only and never
         uploaded. Recovery output goes to a separate location you choose.</p></div><div class="card"><h3>No telemetry</h3><p>VERAQIS makes no network calls to analyze or recover.
         Nothing about your archive is sent anywhere.</p></div><div class="card"><h3>Honest even when it abstains</h3><p>If nothing can be proven, VERAQIS says so
-        and tells you why — that's still a useful, truthful answer.</p></div></div>
-  </div>
+        and tells you why — that's still a useful, truthful answer.</p></div></div></div>
+</details>
+</div>
 </section>
 
 <section>
   <div class="wrap">
-    <h2>Go deeper</h2>
+    <details class="fold vlong"><summary><h2>Go deeper</h2></summary>
+<div class="vlin">
     <div class="grid g3"><a class="card link-card" href="/tools/zip-checker/"><h3>Check your own archive</h3><p>A browser-based integrity check: which entries are verified, damaged or unknown. The
           file is read locally and never uploaded.</p></a><a class="card link-card" href="/guides/zip-file-wont-open/"><h3>Diagnose it first</h3><p>Five reasons a ZIP won't open, most common first. Only one of them is actual
           corruption — check that before running any repair.</p></a><a class="card link-card" href="/formats/zip/"><h3>How ZIP breaks</h3><p>The seven failure modes, the rule ID each one raises, and an honest column for what
           is provably recoverable from each.</p></a><a class="card link-card" href="/research/crc32-collisions-that-pass-gzip-t/"><h3>What "verified" is worth</h3><p>We built CRC-32 collisions that pass <code>unzip -t</code>. What a passing
-          checksum proves, and what it cannot.</p></a></div>
-  </div>
+          checksum proves, and what it cannot.</p></a></div></div>
+</details>
+</div>
 </section>
 
 <section class="band">
   <div class="wrap">
-    <h2 id="faq">Corrupted-ZIP questions</h2>
+    <details class="fold vlong"><summary><h2 id="faq">Corrupted-ZIP questions</h2></summary>
+<div class="vlin">
     <div class="faq">
       <div class="qa"><h3>Can a corrupted ZIP always be repaired?</h3><p>No. It depends entirely on which
         bytes survived. VERAQIS recovers what surviving bytes can prove and clearly marks the rest as
@@ -252,8 +263,9 @@
       <div class="qa"><h3>What about a password-protected ZIP?</h3><p>VERAQIS detects encryption and
         reports it, but it does not decrypt, recover passwords, or bypass protection.</p></div>
     </div>
-    <div class="cta"><a class="btn primary" href="/studio/new/">See what's recoverable</a><a class="btn ghost" href="/studio/new/">Open Studio</a></div>
-  </div>
+    <div class="cta"><a class="btn primary" href="/studio/new/">See what's recoverable</a><a class="btn ghost" href="/studio/new/">Open Studio</a></div></div>
+</details>
+</div>
 </section>
 
 

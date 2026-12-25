@@ -234,18 +234,21 @@
   <div class="wrap">
     <div class="prose">
       <div class="callout warn"><strong>VERAQIS is not NIST certified, approved, validated or compliant.</strong> It was tested internally, by us, using the published CFTT methodology. Only NIST can make a CFTT statement about a tool, and we have not submitted to the programme. Everything below is a self-administered test whose fixtures, harness and results are in the repository.</div>
-      <h2 id="why">Why run someone else's specification against yourself</h2>
+      <details class="fold vlong" open><summary><h2 id="why">Why run someone else's specification against yourself</h2></summary>
+<div class="vlin">
       <p>A vendor's own benchmark chooses its own questions, and the questions are where the flattery hides. A published specification written by someone else does not: it asks what <em>it</em> considers necessary, in an order it chose, and a tool either answers or does not.</p>
       <p>The CFTT SQLite Data Recovery specification (version 1.0, April 2021) defines 13 core assertions and 8 optional ones — page size, text encoding, journal mode, table and column names, row counts, recoverable rows in the database and in its companion files, the source file each recovered element came from, its byte offset, and whether the source artifacts were altered by the examination.</p>
-      <div class="table-scroll"><table><thead><tr><th scope="col"></th><th scope="col">value</th></tr></thead><tbody><tr><th scope="row">Methodology</th><td>NIST/DHS CFTT <em>SQLite Data Recovery Specification, Test Assertions, and Test Cases</em>, v1.0, April 2021</td></tr><tr><th scope="row">Specification hash</th><td><code>f9d7ce83…07b804c0</code> — the copy we read, hashed locally</td></tr><tr><th scope="row">Tool under test</th><td>VERAQIS Recovery CLI <code>phx</code> 0.2.1 — the binary's SHA-256 is recorded in the results file beside every run</td></tr><tr><th scope="row">Fixtures</th><td>6, built from the specification's own Test Actions with sqlite3 3.53.2</td></tr><tr><th scope="row">Results</th><td>126 fixture × assertion outcomes</td></tr><tr><th scope="row">Source mutation</th><td><strong>0</strong> — every artifact byte-identical before and after, across 6 fixtures and 2 repeat runs</td></tr></tbody></table></div><p class="note">The harness never links the engine. An assertion asks whether <em>the tool reports</em> something, so a fact reachable only from an internal API is not reachable by an examiner and does not count as a pass.</p>
-    </div>
+      <div class="table-scroll"><table><thead><tr><th scope="col"></th><th scope="col">value</th></tr></thead><tbody><tr><th scope="row">Methodology</th><td>NIST/DHS CFTT <em>SQLite Data Recovery Specification, Test Assertions, and Test Cases</em>, v1.0, April 2021</td></tr><tr><th scope="row">Specification hash</th><td><code>f9d7ce83…07b804c0</code> — the copy we read, hashed locally</td></tr><tr><th scope="row">Tool under test</th><td>VERAQIS Recovery CLI <code>phx</code> 0.2.1 — the binary's SHA-256 is recorded in the results file beside every run</td></tr><tr><th scope="row">Fixtures</th><td>6, built from the specification's own Test Actions with sqlite3 3.53.2</td></tr><tr><th scope="row">Results</th><td>126 fixture × assertion outcomes</td></tr><tr><th scope="row">Source mutation</th><td><strong>0</strong> — every artifact byte-identical before and after, across 6 fixtures and 2 repeat runs</td></tr></tbody></table></div><p class="note">The harness never links the engine. An assertion asks whether <em>the tool reports</em> something, so a fact reachable only from an internal API is not reachable by an examiner and does not count as a pass.</p></div>
+</details>
+</div>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap">
     <div class="prose">
-      <h2 id="result">Result — and the two assertions we fail</h2>
+      <details class="fold vlong"><summary><h2 id="result">Result — and the two assertions we fail</h2></summary>
+<div class="vlin">
       <div class="table-scroll"><table><thead><tr><th scope="col">assertion</th><th scope="col">outcome</th><th scope="col">observed</th></tr></thead><tbody><tr><td>CA-01 artifacts unaltered</td><td><strong>PASS</strong> ×6</td><td>every artifact byte-identical before and after</td></tr><tr><td>CA-02 companion not deleted</td><td><strong>PASS</strong> ×6</td><td>all companion files present</td></tr><tr><td>CA-03 page size</td><td><strong>PASS</strong> ×6</td><td>1024 / 4096 / 8192 all correct</td></tr><tr><td>CA-04/05 journal mode</td><td>PASS ×6 licensed · NOT_EXPOSED ×6 unlicensed</td><td>the two raw header version bytes</td></tr><tr><td>CA-06 page count</td><td><strong>PASS</strong> ×6</td><td>declared and actual both reported</td></tr><tr><td>CA-07 text encoding</td><td><strong>PASS</strong> ×6</td><td>UTF-8, UTF-16LE, UTF-16BE all correct</td></tr><tr><td>CA-08/09/10 schema and counts</td><td><strong>PASS</strong> ×6</td><td>table names, column names, 100/100 and 1900/1900 exact</td></tr><tr><td>CA-11 recoverable rows in the database</td><td><strong>FAIL</strong> ×1, N/A ×5</td><td>0 of 111 on the PERSIST fixture</td></tr><tr><td>CA-12 recoverable rows in the companion</td><td>PASS ×1, <strong>FAIL</strong> ×1, N/A ×4</td><td>WAL 200/200 · PERSIST 0/200</td></tr><tr><td>CA-13 source file name</td><td><strong>PASS</strong> ×6</td><td>per-value attribution plus an artifact map</td></tr></tbody></table></div><p class="note">Six FAIL cells and 23 NOT_EXPOSED across 126 results, each listed individually in the source document. Optional assertions add two more failures: delete-versus-update origin is not derived at all, in either the database or the companion.</p>
       <div class="claim" id="claim-score"><p class="claim-text">Against the CFTT SQLite methodology run internally, VERAQIS passes 9 of 13 core assertions on every applicable fixture without a licence, and 11 of 13 with one — the difference being two header fields that a licensed build publishes and an unlicensed build withholds. Both builds recovered byte-identical rows, and all 19 other assertion outcomes were identical between them.</p><p class="claim-src">VERAQIS-SQL-VAL-001 · phx 0.2.1 · 6 fixtures, 126 results, 0 source mutations · first run 2026-08-14, CA-04/CA-05 re-measured 2026-08-15</p></div>
       <p>The two core failures are the same failure twice, and it is a design position rather than a bug. <strong>VERAQIS recovers history through the transactional record, and not at all through scavenging.</strong> Where a no-longer-active row exists in a write-ahead log, it is recovered exactly. Where it exists only as bytes left behind in the free space of the database file, we return nothing.</p>
@@ -253,25 +256,29 @@
 <svg viewBox="0 0 368 114" width="100%" role="img" aria-labelledby="mx-17yitn8" preserveAspectRatio="xMinYMin meet"><title id="mx-17yitn8">Where the 200 no-longer-active rows live, and what was recovered</title><desc>Per storage class on the SFT-03 fixtures: how many rows are physically present, and how many were returned. The zero rows are not detection failures — the data is findable in the raw bytes and is deliberately not returned.</desc><text x="224" y="17" font-size="11" text-anchor="middle" fill="var(--mut)" font-family="ui-monospace,Menlo,Consolas,monospace">present</text><text x="320" y="17" font-size="11" text-anchor="middle" fill="var(--mut)" font-family="ui-monospace,Menlo,Consolas,monospace">recovered</text><text x="0" y="44" font-size="12" fill="var(--ink)" font-family="ui-monospace,Menlo,Consolas,monospace">WAL frames</text><rect x="178" y="28" width="92" height="22" rx="3" fill="var(--recovery-accent)" opacity="1.00"/><text x="224" y="44" font-size="11" font-weight="600" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Menlo,Consolas,monospace">200</text><rect x="274" y="28" width="92" height="22" rx="3" fill="var(--recovery-accent)" opacity="1.00"/><text x="320" y="44" font-size="11" font-weight="600" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Menlo,Consolas,monospace">200</text><text x="0" y="72" font-size="12" fill="var(--ink)" font-family="ui-monospace,Menlo,Consolas,monospace">freelist + unallocated</text><rect x="178" y="56" width="92" height="22" rx="3" fill="var(--recovery-accent)" opacity="0.56"/><text x="224" y="72" font-size="11" font-weight="600" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Menlo,Consolas,monospace">111</text><rect x="274" y="56" width="92" height="22" rx="3" fill="var(--bad)" opacity="0.08"/><text x="320" y="72" font-size="11" font-weight="600" text-anchor="middle" fill="var(--ink)" font-family="ui-monospace,Menlo,Consolas,monospace">0</text><text x="0" y="100" font-size="12" fill="var(--ink)" font-family="ui-monospace,Menlo,Consolas,monospace">rollback journal (cold)</text><rect x="178" y="84" width="92" height="22" rx="3" fill="var(--recovery-accent)" opacity="1.00"/><text x="224" y="100" font-size="11" font-weight="600" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Menlo,Consolas,monospace">200</text><rect x="274" y="84" width="92" height="22" rx="3" fill="var(--bad)" opacity="0.08"/><text x="320" y="100" font-size="11" font-weight="600" text-anchor="middle" fill="var(--ink)" font-family="ui-monospace,Menlo,Consolas,monospace">0</text></svg>
 <figcaption>Per storage class on the SFT-03 fixtures: how many rows are physically present, and how many were returned. The zero rows are not detection failures — the data is findable in the raw bytes and is deliberately not returned.</figcaption>
 </figure>
-      <p>That choice is deliberate and it is written into the project's own rules: resurrecting deleted content from free space is off by default and gated behind an explicit, risk-marked opt-in, because a row scavenged from unallocated space carries no evidence of when it was live, which table it belonged to, or whether it was ever committed. The specification asks for those rows, and on this methodology the position costs two assertions. We would rather report the cost than change the answer to score better.</p>
-    </div>
+      <p>That choice is deliberate and it is written into the project's own rules: resurrecting deleted content from free space is off by default and gated behind an explicit, risk-marked opt-in, because a row scavenged from unallocated space carries no evidence of when it was live, which table it belonged to, or whether it was ever committed. The specification asks for those rows, and on this methodology the position costs two assertions. We would rather report the cost than change the answer to score better.</p></div>
+</details>
+</div>
   </div>
 </section>
 
 <section>
   <div class="wrap">
     <div class="prose">
-      <h2 id="journal-mode">The assertion we got wrong first</h2>
+      <details class="fold vlong"><summary><h2 id="journal-mode">The assertion we got wrong first</h2></summary>
+<div class="vlin">
       <p>The specification's journal-mode assertions ask a tool to report how the database handles rollback — WAL, PERSIST, DELETE, OFF. At the first measurement we deviated on it: we published a <strong>derived classification</strong> instead of the two raw header bytes the specification asks for.</p>
-      <p>It is a fair thing to be caught by, because the assertion asks for exactly the information a tool is tempted to throw away. The two bytes are read, interpreted into a friendlier label, and then the bytes themselves are gone from the report — which is convenient right up until an examiner needs to say what the file actually contained rather than what a tool concluded about it. We now report both raw header version bytes.</p>
-    </div>
+      <p>It is a fair thing to be caught by, because the assertion asks for exactly the information a tool is tempted to throw away. The two bytes are read, interpreted into a friendlier label, and then the bytes themselves are gone from the report — which is convenient right up until an examiner needs to say what the file actually contained rather than what a tool concluded about it. We now report both raw header version bytes.</p></div>
+</details>
+</div>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap">
     <div class="prose">
-      <h2 id="boundary">What the specification cannot ask</h2>
+      <details class="fold vlong"><summary><h2 id="boundary">What the specification cannot ask</h2></summary>
+<div class="vlin">
       <p>Passing an assertion grid measures whether a tool answers the questions someone thought to write down. It is worth measuring what falls outside them — so we took a database with a single flipped bit inside a row payload and asked both SQLite and our own analyzer what they made of it.</p>
       <div class="terminal"><pre>$ sqlite3 testdata/sqlite/bitflip_payload/SQ_0022.db "PRAGMA integrity_check;"
 ok
@@ -302,20 +309,26 @@ database disk image is malformed
 $ phx analyze testdata/sqlite/bitflip_payload/SQ_0050.db
   health : 100/100 (Perfect)
   no corruptions detected</pre></div>
-      <div class="callout warn"><strong>This one is not "nothing to detect".</strong> SQLite found structural damage — a rowid out of order, a byte claimed by two cells — with no reference file and no checksum, from the same evidence available to us. Our analyzer missed it. The cause is not established, it is not a calibration threshold, and it is not fixed at the time of writing: it is a detection gap in the structural analyzer, recorded here because finding it while checking our own claim is exactly when it is least convenient and most necessary to say so.</div>
-    </div>
+      <div class="callout warn"><strong>This one is not "nothing to detect".</strong> SQLite found structural damage — a rowid out of order, a byte claimed by two cells — with no reference file and no checksum, from the same evidence available to us. Our analyzer missed it. The cause is not established, it is not a calibration threshold, and it is not fixed at the time of writing: it is a detection gap in the structural analyzer, recorded here because finding it while checking our own claim is exactly when it is least convenient and most necessary to say so.</div></div>
+</details>
+</div>
   </div>
 </section>
 
 <section>
   <div class="wrap">
     <div class="prose">
-      <h2 id="forbidden">Conclusions this experiment does not support</h2>
+      <details class="fold vlong"><summary><h2 id="forbidden">Conclusions this experiment does not support</h2></summary>
+<div class="vlin">
       <p>The source document keeps a list of claims the measurement must not be used for. Publishing it is more useful than publishing another headline, because it is the part a reader cannot check for themselves.</p>
-      <ul><li>That VERAQIS is <strong>better than, or outperforms, any other tool</strong>. This is a single tool measured against a specification — no comparative run exists, and none is reported here.</li><li>That VERAQIS is <strong>NIST certified, approved, validated or compliant</strong>. It has not been submitted to the programme.</li><li>That passing the source-filename and byte-offset assertions says anything about the quality of our provenance model in general — those assertions ask for a filename and an offset, nothing more.</li><li>That a <strong>9-of-13 score is a grade</strong>. It is the count of assertions answered on this methodology, on six fixtures, by this version.</li></ul>
-      <h2 id="limits">Limits</h2>
-      <ul><li><strong>Six fixtures.</strong> That is what the specification defines. It is a methodology, not a large corpus.</li><li><strong>Two recorded deviations from the literal text</strong>: row selection uses a fixed stride rather than a random draw, for reproducibility, and the WAL fixture is captured from inside the open session rather than by killing the process.</li><li><strong>Our harness was wrong three times before it was right.</strong> Each error would have produced a flattering but false result, and each was caught by checking a number that looked too good. The record is in the findings document beside the results.</li><li><strong>One unresolved detection gap</strong>, found while checking the claim above: on <code>SQ_0050</code> SQLite reports structural corruption and our analyzer reports nothing. Not root-caused, not fixed, and not excluded from this page.</li></ul>
-      <h2 id="reproduce">Reproduce it</h2>
+      <ul><li>That VERAQIS is <strong>better than, or outperforms, any other tool</strong>. This is a single tool measured against a specification — no comparative run exists, and none is reported here.</li><li>That VERAQIS is <strong>NIST certified, approved, validated or compliant</strong>. It has not been submitted to the programme.</li><li>That passing the source-filename and byte-offset assertions says anything about the quality of our provenance model in general — those assertions ask for a filename and an offset, nothing more.</li><li>That a <strong>9-of-13 score is a grade</strong>. It is the count of assertions answered on this methodology, on six fixtures, by this version.</li></ul></div>
+</details>
+<details class="fold vlong"><summary><h2 id="limits">Limits</h2></summary>
+<div class="vlin">
+      <ul><li><strong>Six fixtures.</strong> That is what the specification defines. It is a methodology, not a large corpus.</li><li><strong>Two recorded deviations from the literal text</strong>: row selection uses a fixed stride rather than a random draw, for reproducibility, and the WAL fixture is captured from inside the open session rather than by killing the process.</li><li><strong>Our harness was wrong three times before it was right.</strong> Each error would have produced a flattering but false result, and each was caught by checking a number that looked too good. The record is in the findings document beside the results.</li><li><strong>One unresolved detection gap</strong>, found while checking the claim above: on <code>SQ_0050</code> SQLite reports structural corruption and our analyzer reports nothing. Not root-caused, not fixed, and not excluded from this page.</li></ul></div>
+</details>
+<details class="fold vlong"><summary><h2 id="reproduce">Reproduce it</h2></summary>
+<div class="vlin">
       <div class="terminal"><pre># the harness builds each fixture from the specification's own Test Actions,
 # then drives the shipped CLI the way an examiner would
 cargo run --release -p nist-sqlite-harness
@@ -326,34 +339,39 @@ phx recover &lt;db&gt; --semantic sqlite --output &lt;dir&gt; --evidence all
 # results, per fixture and per assertion
 docs/validation/nist-sqlite/veraqis-results.json
 docs/validation/nist-sqlite/assertions.json</pre></div>
-      <ul class="source-list"><li><a href="/research/nist-cftt-sqlite-validation/data.json">data.json</a> — every fixture × assertion outcome from both runs</li><li><a href="/formats/sqlite/">SQLite format reference</a> — the structures these assertions ask about</li><li><a href="/reference/evidence-model/">The evidence model</a> — why an unwitnessed payload byte cannot be verified</li><li><a href="/research/experiments/">Experiment ledger</a> — every measurement behind this site</li></ul>
-    </div>
+      <ul class="source-list"><li><a href="/research/nist-cftt-sqlite-validation/data.json">data.json</a> — every fixture × assertion outcome from both runs</li><li><a href="/formats/sqlite/">SQLite format reference</a> — the structures these assertions ask about</li><li><a href="/reference/evidence-model/">The evidence model</a> — why an unwitnessed payload byte cannot be verified</li><li><a href="/research/experiments/">Experiment ledger</a> — every measurement behind this site</li></ul></div>
+</details>
+</div>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap">
-    <h2 id="faq">Questions about forensic validation</h2>
+    <details class="fold vlong"><summary><h2 id="faq">Questions about forensic validation</h2></summary>
+<div class="vlin">
     <div class="faq">
       <div class="qa"><h3>Is VERAQIS NIST certified?</h3><p>No. It has not been submitted to the CFTT programme, and only NIST can make a CFTT statement about a tool. What this page reports is an internal run of the published CFTT SQLite methodology against our own tool, with the harness, fixtures and per-assertion results in the repository.</p></div>
       <div class="qa"><h3>Why does the tool fail the recoverable-rows assertion?</h3><p>Because it does not scavenge. Rows are recovered through the transactional record — from a write-ahead log, recall was 200 of 200 — and not from freelist or unallocated space, where 111 findable values were returned as zero. A row lifted from free space carries no evidence of when it was live or whether it was ever committed, so resurrecting it is a separate, explicitly risk-marked mode rather than the default.</p></div>
       <div class="qa"><h3>Can a SQLite database be corrupted without any tool noticing?</h3><p>Yes, when the damage lands where the format keeps no evidence. A bit flipped inside a row payload leaves the file structurally perfect: SQLite's own integrity check returns ok and our analyzer reports no findings. A bit flipped on a page type byte is caught immediately by both, because that byte has a declared set of legal values.</p></div>
       <div class="qa"><h3>What does a health score of 100 actually mean?</h3><p>That nothing detectable is wrong, given the evidence the format carries — not that the data is correct. For formats with checksums the two are close together; for a checksum-less SQLite payload they are not. This is why recovery results carry what each byte was verified against rather than a single confidence number.</p></div>
       <div class="qa"><h3>Does this show VERAQIS is better than other recovery tools?</h3><p>No, and that conclusion is explicitly excluded. This is one tool measured against a published specification on six fixtures it built itself. No comparative run exists here, no other tool was run, and an assertion count is not a ranking.</p></div>
-    </div>
-  </div>
+    </div></div>
+</details>
+</div>
 </section>
 
 <section>
   <div class="wrap">
     <div class="prose">
-      <h2 id="cite">How to cite this</h2>
+      <details class="fold vlong"><summary><h2 id="cite">How to cite this</h2></summary>
+<div class="vlin">
       <p>Stable URL, dated, versioned. Quote the numbers with the method attached — every figure
         above is tied to the experiment that produced it.</p>
       <div class="terminal"><pre>VERAQIS (2026). We ran the federal SQLite forensics specification against our own tool.
 VERAQIS Research. https://veraqis.tech/research/nist-cftt-sqlite-validation/
-Engine: VERAQIS 0.2.1 · Measured: 4 September 2026 · Experiment: VERAQIS-SQL-VAL-001</pre></div>
-    </div>
+Engine: VERAQIS 0.2.1 · Measured: 4 September 2026 · Experiment: VERAQIS-SQL-VAL-001</pre></div></div>
+</details>
+</div>
   </div>
 </section>
 
@@ -370,14 +388,16 @@ Engine: VERAQIS 0.2.1 · Measured: 4 September 2026 · Experiment: VERAQIS-SQL-V
 
 <section class="band">
   <div class="wrap">
-    <h2>Check a database before you rely on it</h2>
+    <details class="fold vlong"><summary><h2>Check a database before you rely on it</h2></summary>
+<div class="vlin">
     <p class="sub">VERAQIS opens the file read-only, reports what is provable from the artifacts you supply, and says so when the latest committed state cannot be proven at all. Nothing is uploaded.</p>
     <div class="chips">
       <a class="btn primary" href="/studio/new/">See what's recoverable</a>
       <a class="btn ghost" href="/testing.html">Read the test record</a>
       <a class="btn ghost" href="/contact.html">Join the beta</a>
-    </div>
-  </div>
+    </div></div>
+</details>
+</div>
 </section>
 
 </article>

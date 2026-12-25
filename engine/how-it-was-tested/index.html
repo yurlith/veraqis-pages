@@ -181,7 +181,8 @@
 
 <section>
   <div class="wrap">
-    <h2 class="mt-0">The browser build, compared with the native build</h2>
+    <details class="fold vlong" open><summary><h2 class="mt-0">The browser build, compared with the native build</h2></summary>
+<div class="vlin">
     <div class="table-scroll"><table>
       <thead><tr><th scope="col">Check (22 November 2026)</th><th scope="col">Result</th></tr></thead>
       <tbody>
@@ -192,43 +193,52 @@
         <tr><td>Encrypted RAR headers</td><td>Right password opens; wrong passwords refused every time; three deliberately broken headers refused even with the right password</td></tr>
         <tr><td>The page, through its own controls, in headless Chromium</td><td>59 of 59 checks pass</td></tr>
       </tbody>
-    </table></div>
-  </div>
+    </table></div></div>
+</details>
+</div>
 </section>
 <section class="band">
   <div class="wrap">
-    <h2>What the 59 page checks cover</h2>
-    <div class="grid g3"><div class="card"><h3>Every function</h3><p>Each one run through the page’s own buttons, as a visitor would.</p></div><div class="card"><h3>Repair data</h3><p>Byte-exact restores from repair data; a protected folder damaged and repaired.</p></div><div class="card"><h3>Crypto</h3><p>Encryption with right and wrong passwords; signatures made and checked.</p></div><div class="card"><h3>RAR and history</h3><p>Multi-volume RAR; history surviving a reload.</p></div><div class="card"><h3>Security policy</h3><p>No console errors and no Content-Security-Policy violations.</p></div><div class="card"><h3>Phones</h3><p>No horizontal scrolling at phone width.</p></div></div>
-  </div>
+    <details class="fold vlong"><summary><h2>What the 59 page checks cover</h2></summary>
+<div class="vlin">
+    <div class="grid g3"><div class="card"><h3>Every function</h3><p>Each one run through the page’s own buttons, as a visitor would.</p></div><div class="card"><h3>Repair data</h3><p>Byte-exact restores from repair data; a protected folder damaged and repaired.</p></div><div class="card"><h3>Crypto</h3><p>Encryption with right and wrong passwords; signatures made and checked.</p></div><div class="card"><h3>RAR and history</h3><p>Multi-volume RAR; history surviving a reload.</p></div><div class="card"><h3>Security policy</h3><p>No console errors and no Content-Security-Policy violations.</p></div><div class="card"><h3>Phones</h3><p>No horizontal scrolling at phone width.</p></div></div></div>
+</details>
+</div>
 </section>
 <section>
   <div class="wrap">
-    <h2>Reproducible build</h2>
+    <details class="fold vlong"><summary><h2>Reproducible build</h2></summary>
+<div class="vlin">
     <div class="table-scroll"><table>
       <thead><tr><th scope="col">Module</th><th scope="col">SHA-256</th><th scope="col">Size</th></tr></thead>
       <tbody>
         <tr><td><code>phx_web.wasm</code> (engine)</td><td><code>d855c1086f7f60c73fe178cf102e7760833038f896a7215f8b669679c2694d8c</code></td><td>2,247,917 bytes</td></tr>
         <tr><td><code>unrar.wasm</code></td><td><code>b80483e7935b5161731099aa723bb2f6a421e384efc8399dff5a5411a49711e8</code></td><td>230,503 bytes</td></tr>
       </tbody>
-    </table></div>    <p>Built from the engine workspace at commit <code>3b8b356d</code> with rustc 1.100.0, Emscripten 4.0.9 and binaryen 123; UnRAR 7.23. Rebuilt from a clean copy with the published scripts, both modules came out byte-identical. Provenance: <a href="/assets/studio/engine/SOURCE.json">SOURCE.json</a>; scripts and adapter: <a href="https://github.com/yurlith/veraqis-pages/tree/main/web-engine">web-engine</a>.</p>
-  </div>
+    </table></div>    <p>Built from the engine workspace at commit <code>3b8b356d</code> with rustc 1.100.0, Emscripten 4.0.9 and binaryen 123; UnRAR 7.23. Rebuilt from a clean copy with the published scripts, both modules came out byte-identical. Provenance: <a href="/assets/studio/engine/SOURCE.json">SOURCE.json</a>; scripts and adapter: <a href="https://github.com/yurlith/veraqis-pages/tree/main/web-engine">web-engine</a>.</p></div>
+</details>
+</div>
 </section>
 <section class="band">
   <div class="wrap">
-    <h2>The engine’s own gates</h2>
-    <p>Behind the browser build sit the engine’s release gates: the Rust workspace test suite, <code>cargo fmt</code> and <code>clippy</code> with warnings denied, and a recovery rule that a method returning one wrong byte does not ship (<code>false_recovered_bytes = 0</code>). Published measurements, negative results included, are in <a href="/research/">research</a>; the release-level record is the <a href="/testing.html">test record</a>.</p>
-  </div>
+    <details class="fold vlong"><summary><h2>The engine’s own gates</h2></summary>
+<div class="vlin">
+    <p>Behind the browser build sit the engine’s release gates: the Rust workspace test suite, <code>cargo fmt</code> and <code>clippy</code> with warnings denied, and a recovery rule that a method returning one wrong byte does not ship (<code>false_recovered_bytes = 0</code>). Published measurements, negative results included, are in <a href="/research/">research</a>; the release-level record is the <a href="/testing.html">test record</a>.</p></div>
+</details>
+</div>
 </section>
 
 <section class="band">
   <div class="wrap">
-    <h2 id="faq">Questions</h2>
+    <details class="fold vlong"><summary><h2 id="faq">Questions</h2></summary>
+<div class="vlin">
     <div class="faq">
       <div class="qa"><h3>Is the browser engine the same as the native engine?</h3><p>Yes — the same Rust code, with two documented changes for the browser (no thread pool; a ready-made policy). 73 of 74 requests gave identical answers.</p></div>
       <div class="qa"><h3>Can I verify the WebAssembly myself?</h3><p>Yes. Compare the SHA-256 of the files your browser loads with SOURCE.json, or rebuild them with the published scripts.</p></div>
       <div class="qa"><h3>Can I run the checks in my browser?</h3><p>The engine’s start-up checks, yes: <a href="/studio/engine/#fn-self_test">Self-test</a>. The 59-check page suite and the native comparison ran in our environment.</p></div>
-    </div>
-  </div>
+    </div></div>
+</details>
+</div>
 </section>
 
 <section class="band">

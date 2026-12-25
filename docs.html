@@ -155,7 +155,8 @@
 
 <section class="band">
   <div class="wrap">
-    <h2>The <code>VERAQIS</code> command surface</h2>
+    <details class="fold vlong" open><summary><h2>The <code>VERAQIS</code> command surface</h2></summary>
+<div class="vlin">
     <p class="note">The engine behind these commands also runs free in your browser, with nothing installed: <a href="/studio/engine/">the full engine</a> (the standalone <code>phx-verify-cert</code> is not part of it). Each function is explained in <a href="/engine/">How the engine works</a>.</p>
     <p class="sub">Recovery is opt-in and gated by default. <code>analyze</code> is the permanently-free,
       read-only auditor.</p>
@@ -180,13 +181,15 @@
     </table></div>
     </div>
     <p class="note mt-14">Optional modes are never enabled silently. Semantic
-      recovery, salvage, reconciliation and exact-copy reconstruction require their explicit flags.</p>
-  </div>
+      recovery, salvage, reconciliation and exact-copy reconstruction require their explicit flags.</p></div>
+</details>
+</div>
 </section>
 
 <section>
   <div class="wrap">
-    <h2>Concepts</h2>
+    <details class="fold vlong"><summary><h2>Concepts</h2></summary>
+<div class="vlin">
     <div class="grid g3">
       <a class="card link-card" href="reports.html"><h3 class="fs-17">Evidence model</h3><p>Two
         orthogonal axes; the tautology rule; why <code>false_recovered_bytes = 0</code> is a hard gate.</p></a>
@@ -194,13 +197,15 @@
         what is recoverable per format — including measured NO-GO cases.</p></a>
       <a class="card link-card" href="security.html"><h3 class="fs-17">Safety model</h3><p>Read-only
         source, sandboxing, encryption → abstain, no telemetry.</p></a>
-    </div>
-  </div>
+    </div></div>
+</details>
+</div>
 </section>
 
 <section>
   <div class="wrap">
-    <h2>Safe recovery workflow</h2>
+    <details class="fold vlong"><summary><h2>Safe recovery workflow</h2></summary>
+<div class="vlin">
     <p class="sub">The source file stays read-only. Every write goes to a separate output location.</p>
     <div class="grid g3">
       <div class="card"><div class="ic">01</div><h3>Analyze</h3><p>Detect the format, encryption state,
@@ -212,13 +217,15 @@
     </div>
     <div class="callout warn mt-18"><strong>Encryption is not bypassed.</strong>
       Unknown passwords, unsupported encryption and encrypted formats outside the narrowly supported
-      user-supplied traditional-ZIP opening path are detected and refused.</div>
-  </div>
+      user-supplied traditional-ZIP opening path are detected and refused.</div></div>
+</details>
+</div>
 </section>
 
 <section class="band">
   <div class="wrap">
-    <h2>Recovery modes</h2>
+    <details class="fold vlong"><summary><h2>Recovery modes</h2></summary>
+<div class="vlin">
     <p class="sub">Higher-trust methods run first. A mode emits only what its verifier can support;
       otherwise it reports an unknown region.</p>
     <div class="card">
@@ -233,13 +240,15 @@
         <tr><td><strong>Exact-copy research</strong></td><td><code>--xcr --index owner-set</code></td><td>Exact same-owner duplicate chunks with independent placement confirmation and a certificate.</td><td>Experimental; same-owner only; no cross-user search.</td></tr>
       </tbody>
     </table></div>
-    </div>
-  </div>
+    </div></div>
+</details>
+</div>
 </section>
 
 <section>
   <div class="wrap">
-    <h2>Formats and current limits</h2>
+    <details class="fold vlong"><summary><h2>Formats and current limits</h2></summary>
+<div class="vlin">
     <p class="sub">Support is damage-dependent. A listed format is not a promise that every damaged
       file can be recovered.</p>
     <div class="card">
@@ -257,13 +266,15 @@
         <tr><td class="f">RAR</td><td>RAR4/RAR5 detection, verified inventory and stored-entry extraction.</td><td>Compressed proprietary payload recovery is not claimed.</td></tr>
       </tbody>
     </table></div>
-    </div>
-  </div>
+    </div></div>
+</details>
+</div>
 </section>
 
 <section class="band">
   <div class="wrap">
-    <h2>Reports, manifests and certificates</h2>
+    <details class="fold vlong"><summary><h2>Reports, manifests and certificates</h2></summary>
+<div class="vlin">
     <div class="grid g3">
       <div class="card"><h3>Analysis report</h3><p>JSON, Markdown and self-contained HTML reports
         contain rule IDs, severity, byte ranges and calibrated health or recoverability information.</p></div>
@@ -282,14 +293,16 @@
 <span class="p">phx-verify-cert</span> cert.json <span class="a">--against</span> damaged.bin <span class="a">--recovered</span> recovered.bin</pre>
     </div>
     <p class="note mt-14">Without the original ground truth, VERAQIS reports the
-      evidence bound and certificate result. It does not claim measured correctness in the field.</p>
-  </div>
+      evidence bound and certificate result. It does not claim measured correctness in the field.</p></div>
+</details>
+</div>
 </section>
 
 
 <section>
   <div class="wrap">
-    <h2>Documentation questions</h2>
+    <details class="fold vlong"><summary><h2>Documentation questions</h2></summary>
+<div class="vlin">
     <p class="sub">Fast entry points for developers and evaluators.</p>
     <div class="faq">
       <div class="qa">
@@ -307,8 +320,9 @@
         <p>Yes. Build <code>phx-verify-cert</code> from the source workspace as a separate executable.
           It is not part of the current public download.</p>
       </div>
-    </div>
-  </div>
+    </div></div>
+</details>
+</div>
 </section>
 </main>
 

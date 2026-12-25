@@ -182,19 +182,24 @@
 <section class="band">
   <div class="wrap">
     <div class="prose">
-      <h2 id="table">The messages, by layer</h2>
-      <div class="table-scroll"><table><thead><tr><th scope="col">Message</th><th scope="col">Layer</th><th scope="col">What it means</th></tr></thead><tbody><tr><td><code>gzip: stdin: unexpected end of file</code></td><td>gzip</td><td>The compressed stream stops early: the file is truncated. Everything decompressed before that point is correct.</td></tr><tr><td><code>tar: Unexpected EOF in archive</code></td><td>tar</td><td>tar ran out of input in the middle of a member. Almost always the consequence of the gzip line above it.</td></tr><tr><td><code>tar: Error is not recoverable: exiting now</code></td><td>tar</td><td>tar stops here. It is a summary, not a separate problem.</td></tr><tr><td><code>gzip: stdin: not in gzip format</code></td><td>gzip</td><td>The file is not gzip at all: a plain tar with a <code>.gz</code> name, an HTML page, or a download your browser already decompressed.</td></tr><tr><td><code>invalid compressed data--format violated</code></td><td>gzip</td><td>The deflate stream contains bytes that cannot be valid. The data was changed in the middle — classically by a text-mode (ASCII) FTP transfer that rewrote line endings.</td></tr><tr><td><code>invalid compressed data--crc error</code></td><td>gzip</td><td>Decompression finished but the result fails the CRC-32 stored at the end of the stream.</td></tr><tr><td><code>tar: Skipping to next header</code></td><td>tar</td><td>tar met a damaged header and is scanning forward for the next good one. Members after it can still come out.</td></tr><tr><td><code>tar: This does not look like a tar archive</code></td><td>tar</td><td>The input is not tar — often still compressed with something tar was not told about (xz, zstd, bzip2).</td></tr><tr><td><code>tar: A lone zero block at …</code></td><td>tar</td><td>The archive ends with one zero block instead of the usual two. Mostly harmless; sometimes the sign of a cut.</td></tr></tbody></table></div>
-    </div>
+      <details class="fold vlong" open><summary><h2 id="table">The messages, by layer</h2></summary>
+<div class="vlin">
+      <div class="table-scroll"><table><thead><tr><th scope="col">Message</th><th scope="col">Layer</th><th scope="col">What it means</th></tr></thead><tbody><tr><td><code>gzip: stdin: unexpected end of file</code></td><td>gzip</td><td>The compressed stream stops early: the file is truncated. Everything decompressed before that point is correct.</td></tr><tr><td><code>tar: Unexpected EOF in archive</code></td><td>tar</td><td>tar ran out of input in the middle of a member. Almost always the consequence of the gzip line above it.</td></tr><tr><td><code>tar: Error is not recoverable: exiting now</code></td><td>tar</td><td>tar stops here. It is a summary, not a separate problem.</td></tr><tr><td><code>gzip: stdin: not in gzip format</code></td><td>gzip</td><td>The file is not gzip at all: a plain tar with a <code>.gz</code> name, an HTML page, or a download your browser already decompressed.</td></tr><tr><td><code>invalid compressed data--format violated</code></td><td>gzip</td><td>The deflate stream contains bytes that cannot be valid. The data was changed in the middle — classically by a text-mode (ASCII) FTP transfer that rewrote line endings.</td></tr><tr><td><code>invalid compressed data--crc error</code></td><td>gzip</td><td>Decompression finished but the result fails the CRC-32 stored at the end of the stream.</td></tr><tr><td><code>tar: Skipping to next header</code></td><td>tar</td><td>tar met a damaged header and is scanning forward for the next good one. Members after it can still come out.</td></tr><tr><td><code>tar: This does not look like a tar archive</code></td><td>tar</td><td>The input is not tar — often still compressed with something tar was not told about (xz, zstd, bzip2).</td></tr><tr><td><code>tar: A lone zero block at …</code></td><td>tar</td><td>The archive ends with one zero block instead of the usual two. Mostly harmless; sometimes the sign of a cut.</td></tr></tbody></table></div></div>
+</details>
+</div>
   </div>
 </section>
 
 <section>
   <div class="wrap">
     <div class="prose">
-      <h2 id="why">Why one layer forgives and the other does not</h2>
+      <details class="fold vlong"><summary><h2 id="why">Why one layer forgives and the other does not</h2></summary>
+<div class="vlin">
       <p>A tar archive is a flat row of 512-byte blocks. Every member starts with its own header, so a reader that loses its place can find the next member by scanning — that is what <em>Skipping to next header</em> means. tar, however, has no checksum over file contents at all.</p>
-      <p>gzip is the opposite: one compressed stream, one CRC-32 and one length at the very end, and no points where decoding can restart. Damage in the middle of a gzip stream stops decompression there, and nothing after it can be decoded with standard tools. A <code>.tar.gz</code> therefore inherits gzip's fragility: everything before the damage is easy to get back, everything after it is hard. <a href="/formats/gzip-tar/">gzip and tar — opposite blind spots</a> goes into the layout.</p>
-      <h2 id="truncated">Truncated: unexpected end of file</h2>
+      <p>gzip is the opposite: one compressed stream, one CRC-32 and one length at the very end, and no points where decoding can restart. Damage in the middle of a gzip stream stops decompression there, and nothing after it can be decoded with standard tools. A <code>.tar.gz</code> therefore inherits gzip's fragility: everything before the damage is easy to get back, everything after it is hard. <a href="/formats/gzip-tar/">gzip and tar — opposite blind spots</a> goes into the layout.</p></div>
+</details>
+<details class="fold vlong"><summary><h2 id="truncated">Truncated: unexpected end of file</h2></summary>
+<div class="vlin">
       <p>This is the common case — an interrupted download, a full disk while writing a backup, a copy that stopped. Compare the size with the source first; if a complete copy exists, use it. If not, decompress what is there and let tar extract every member that is completely inside it:</p>
       <div class="terminal"><pre># decompress as far as the data goes (gzip reports the cut and stops)
 gzip -dc backup.tar.gz &gt; partial.tar
@@ -202,36 +207,45 @@ gzip -dc backup.tar.gz &gt; partial.tar
 # list, then extract every complete member
 tar -tvf partial.tar
 tar -xvf partial.tar</pre></div>
-      <p>The last member before the cut comes out short and should be treated as broken; every member before it is exactly what was written. Because gzip's checksum sits at the end, the stream as a whole can no longer be verified — the members are correct because decoding was continuous up to the cut, not because a checksum confirmed it.</p>
-      <h2 id="not-gzip">Not in gzip format</h2>
-      <p>Look at the first two bytes: gzip always begins with <code>1F 8B</code>. If yours do not, it is not gzip. Run <code>file backup.tar.gz</code>; if it says <em>POSIX tar archive</em>, extract it with <code>tar -xvf</code> and no <code>-z</code>. A frequent surprise: some browsers transparently decompress a <code>.gz</code> they download, keep the name and save a plain tar. An HTML or JSON file means the download was an error page.</p>
-      <h2 id="format-violated">Format violated or CRC error — damage in the middle</h2>
+      <p>The last member before the cut comes out short and should be treated as broken; every member before it is exactly what was written. Because gzip's checksum sits at the end, the stream as a whole can no longer be verified — the members are correct because decoding was continuous up to the cut, not because a checksum confirmed it.</p></div>
+</details>
+<details class="fold vlong"><summary><h2 id="not-gzip">Not in gzip format</h2></summary>
+<div class="vlin">
+      <p>Look at the first two bytes: gzip always begins with <code>1F 8B</code>. If yours do not, it is not gzip. Run <code>file backup.tar.gz</code>; if it says <em>POSIX tar archive</em>, extract it with <code>tar -xvf</code> and no <code>-z</code>. A frequent surprise: some browsers transparently decompress a <code>.gz</code> they download, keep the name and save a plain tar. An HTML or JSON file means the download was an error page.</p></div>
+</details>
+<details class="fold vlong"><summary><h2 id="format-violated">Format violated or CRC error — damage in the middle</h2></summary>
+<div class="vlin">
       <p>Here bytes inside the stream changed. Standard tools stop at the first bad block, and nothing after it is decoded. If the file passed through FTP, transfer it again in binary mode; that alone fixes many of these. If the damaged file is all you have, recovery tools can try to resynchronise past the damage, but anything they produce after the damaged point has no checksum covering it, so treat it as unverified rather than recovered.</p>
-      <div class="callout warn">Do not "repair" by rewriting the CRC at the end of the gzip file so that the check passes. That makes the error disappear and proves nothing about the data.</div>
-    </div>
+      <div class="callout warn">Do not "repair" by rewriting the CRC at the end of the gzip file so that the check passes. That makes the error disappear and proves nothing about the data.</div></div>
+</details>
+</div>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap">
     <div class="prose">
-      <h2 id="what-to-do">What to do, in order</h2>
+      <details class="fold vlong"><summary><h2 id="what-to-do">What to do, in order</h2></summary>
+<div class="vlin">
       <ol>
         <li><strong>Read the first error line.</strong> A gzip line means the compression layer failed; tar lines after it are consequences.</li>
         <li><strong>Test without extracting:</strong> <code>gzip -t backup.tar.gz</code> checks the whole stream and its CRC.</li>
         <li><strong>Compare the size</strong> with the source and get a complete copy if one exists.</li>
         <li><strong>Save what is before the damage</strong> with <code>gzip -dc … &gt; partial.tar</code>, then extract the complete members.</li>
         <li><strong>Get an exact inventory.</strong> The <a href="/studio/engine/">VERAQIS engine</a> reads the archive in your browser, reports where gzip and tar each stop and which members are complete, and recovers them without claiming more than the data proves — see <a href="/engine/structural-repair/">structural repair for ZIP, TAR, GZIP and ISO</a>.</li>
-      </ol>
-    </div>
+      </ol></div>
+</details>
+</div>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap">
-    <h2 id="faq">Questions about tar and gzip errors</h2>
-    <div class="faq"><div class="qa"><h3>What does &quot;gzip: stdin: unexpected end of file&quot; mean?</h3><p>The gzip file is truncated: the compressed stream stops before its end. Everything decompressed up to that point is correct; what was after the cut is missing.</p></div><div class="qa"><h3>Can I extract files from a truncated tar.gz?</h3><p>Yes, the members that are completely inside the surviving part. Decompress what is there with gzip -dc into a .tar file, then extract it with tar; only the last member, which was cut, is incomplete.</p></div><div class="qa"><h3>Why does tar say &quot;Unexpected EOF in archive&quot;?</h3><p>tar ran out of input in the middle of a member. With a .tar.gz this is almost always because gzip stopped first, so look at the gzip message above it.</p></div><div class="qa"><h3>What does &quot;not in gzip format&quot; mean?</h3><p>The file is not gzip-compressed. It may be a plain tar, an error page saved under a .gz name, or a download the browser already decompressed. A gzip file always starts with the bytes 1F 8B.</p></div><div class="qa"><h3>Can a gzip file with &quot;invalid compressed data&quot; be fixed?</h3><p>Standard tools cannot decode past the damaged point. If it was transferred by FTP in text mode, transfer it again in binary mode. Otherwise only the data before the damage can be recovered with certainty.</p></div></div>
-  </div>
+    <details class="fold vlong"><summary><h2 id="faq">Questions about tar and gzip errors</h2></summary>
+<div class="vlin">
+    <div class="faq"><div class="qa"><h3>What does &quot;gzip: stdin: unexpected end of file&quot; mean?</h3><p>The gzip file is truncated: the compressed stream stops before its end. Everything decompressed up to that point is correct; what was after the cut is missing.</p></div><div class="qa"><h3>Can I extract files from a truncated tar.gz?</h3><p>Yes, the members that are completely inside the surviving part. Decompress what is there with gzip -dc into a .tar file, then extract it with tar; only the last member, which was cut, is incomplete.</p></div><div class="qa"><h3>Why does tar say &quot;Unexpected EOF in archive&quot;?</h3><p>tar ran out of input in the middle of a member. With a .tar.gz this is almost always because gzip stopped first, so look at the gzip message above it.</p></div><div class="qa"><h3>What does &quot;not in gzip format&quot; mean?</h3><p>The file is not gzip-compressed. It may be a plain tar, an error page saved under a .gz name, or a download the browser already decompressed. A gzip file always starts with the bytes 1F 8B.</p></div><div class="qa"><h3>Can a gzip file with &quot;invalid compressed data&quot; be fixed?</h3><p>Standard tools cannot decode past the damaged point. If it was transferred by FTP in text mode, transfer it again in binary mode. Otherwise only the data before the damage can be recovered with certainty.</p></div></div></div>
+</details>
+</div>
 </section>
 
 <section>

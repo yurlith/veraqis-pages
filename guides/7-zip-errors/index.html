@@ -182,36 +182,51 @@
 <section class="band">
   <div class="wrap">
     <div class="prose">
-      <h2 id="table">All messages at a glance</h2>
-      <div class="table-scroll"><table><thead><tr><th scope="col">Message</th><th scope="col">What it means</th><th scope="col">Is data lost?</th></tr></thead><tbody><tr><td><code>CRC Failed : file</code></td><td>That file decompressed, but the result does not match the CRC-32 stored when the archive was made. Its bytes changed after packing.</td><td>That one file is wrong. Others are judged separately.</td></tr><tr><td><code>CRC Failed in encrypted file. Wrong password?</code></td><td>The same check failed on an encrypted file. With a wrong password the output is garbage, so 7-Zip cannot tell a bad password from damage.</td><td>Try the password again first — mistyped passwords are the usual cause.</td></tr><tr><td><code>Data Error : file</code></td><td>The compressed stream for that file could not be decoded at all: the decompressor hit bytes that are invalid for its format.</td><td>That file, and in a solid archive often the files after it.</td></tr><tr><td><code>Data Error in encrypted file. Wrong password?</code></td><td>Decoding failed on encrypted data — again either a wrong password or damage.</td><td>Check the password first.</td></tr><tr><td><code>Unexpected end of data</code> / <code>Unexpected end of archive</code></td><td>The file ends before the archive does: it was truncated by an interrupted download, copy or write.</td><td>Everything after the cut. Everything before it is usually intact.</td></tr><tr><td><code>Headers Error</code></td><td>The archive’s own bookkeeping — headers, sizes, the index — is damaged or inconsistent.</td><td>Depends on where; often the data is fine and only the index is broken.</td></tr><tr><td><code>There are some data after the end of the payload data</code></td><td>A warning: 7-Zip found extra bytes after the end of the archive — padding, a signature or data appended by the program that made it.</td><td>Usually nothing, if it is the only message.</td></tr><tr><td><code>Can not open the file as archive</code> / <code>Is not archive</code></td><td>7-Zip could not find a structure it recognises: it is not an archive, it is a different type than the name says, or its start and end are both damaged.</td><td>Unknown until you check what the file actually is.</td></tr><tr><td><code>Unsupported Method</code></td><td>The archive uses a compression or encryption method this 7-Zip build does not implement.</td><td>No — the archive may be fine; use the tool that created it or a newer version.</td></tr></tbody></table></div>
-    </div>
+      <details class="fold vlong" open><summary><h2 id="table">All messages at a glance</h2></summary>
+<div class="vlin">
+      <div class="table-scroll"><table><thead><tr><th scope="col">Message</th><th scope="col">What it means</th><th scope="col">Is data lost?</th></tr></thead><tbody><tr><td><code>CRC Failed : file</code></td><td>That file decompressed, but the result does not match the CRC-32 stored when the archive was made. Its bytes changed after packing.</td><td>That one file is wrong. Others are judged separately.</td></tr><tr><td><code>CRC Failed in encrypted file. Wrong password?</code></td><td>The same check failed on an encrypted file. With a wrong password the output is garbage, so 7-Zip cannot tell a bad password from damage.</td><td>Try the password again first — mistyped passwords are the usual cause.</td></tr><tr><td><code>Data Error : file</code></td><td>The compressed stream for that file could not be decoded at all: the decompressor hit bytes that are invalid for its format.</td><td>That file, and in a solid archive often the files after it.</td></tr><tr><td><code>Data Error in encrypted file. Wrong password?</code></td><td>Decoding failed on encrypted data — again either a wrong password or damage.</td><td>Check the password first.</td></tr><tr><td><code>Unexpected end of data</code> / <code>Unexpected end of archive</code></td><td>The file ends before the archive does: it was truncated by an interrupted download, copy or write.</td><td>Everything after the cut. Everything before it is usually intact.</td></tr><tr><td><code>Headers Error</code></td><td>The archive’s own bookkeeping — headers, sizes, the index — is damaged or inconsistent.</td><td>Depends on where; often the data is fine and only the index is broken.</td></tr><tr><td><code>There are some data after the end of the payload data</code></td><td>A warning: 7-Zip found extra bytes after the end of the archive — padding, a signature or data appended by the program that made it.</td><td>Usually nothing, if it is the only message.</td></tr><tr><td><code>Can not open the file as archive</code> / <code>Is not archive</code></td><td>7-Zip could not find a structure it recognises: it is not an archive, it is a different type than the name says, or its start and end are both damaged.</td><td>Unknown until you check what the file actually is.</td></tr><tr><td><code>Unsupported Method</code></td><td>The archive uses a compression or encryption method this 7-Zip build does not implement.</td><td>No — the archive may be fine; use the tool that created it or a newer version.</td></tr></tbody></table></div></div>
+</details>
+</div>
   </div>
 </section>
 
 <section>
   <div class="wrap">
     <div class="prose">
-      <h2 id="crc">CRC Failed — a verdict on one file</h2>
+      <details class="fold vlong"><summary><h2 id="crc">CRC Failed — a verdict on one file</h2></summary>
+<div class="vlin">
       <p>Most archive formats store a CRC-32 for every file. After extracting a file, 7-Zip computes the checksum again; a mismatch means the bytes that came out are not the bytes that went in. That is a precise statement about <strong>one file</strong>. In a ZIP or a non-solid 7z the files next to it have their own checksums and are checked independently — "Everything is Ok" for them is real evidence.</p>
-      <p>By default 7-Zip deletes a file that fails its check instead of leaving a broken copy on disk. The extract dialog has a <em>Keep broken files</em> option that keeps it. Use it to look, not to trust: the file is known to be wrong, and nothing tells you where.</p>
-      <h2 id="data-error">Data Error — the decoder gave up</h2>
-      <p>A Data Error comes earlier than a CRC failure: the compressed bytes themselves are invalid, so decoding stops. In a <strong>solid</strong> 7z archive many files share one compressed stream, so a Data Error in the middle usually takes every later file in that stream with it, while the files before the damage are intact and CRC-verifiable. We measured this: in a real 541-file solid archive, a single flipped bit at 95% of the payload still left 501 files recoverable byte-exact — <a href="/research/7z-solid-archive-bit-flip/">the full measurement</a>.</p>
-      <h2 id="end-of-data">Unexpected end of data — the file is short</h2>
-      <p>The archive simply stops. Compare its size with the source: if your copy is smaller, you have a truncated file, which is the best kind of damage to have — everything written before the cut is unchanged. 7-Zip can often still extract the files that are completely inside the surviving part. When a ZIP is cut, the index at the end is lost first, which is why the same file says <em>Can not open the file as archive</em> in other tools; <a href="/guides/unexpected-end-of-zip/">how to recover a truncated archive</a> explains what survives.</p>
-      <h2 id="headers">Headers Error — the bookkeeping disagrees</h2>
-      <p>Headers describe the data: names, sizes, offsets, checksums. When they are damaged, or two copies of the same information disagree, 7-Zip reports a Headers Error. In a ZIP the local header in front of each file and the central directory at the end both describe it, so one can be rebuilt from the other. Some ZIP writers also produce archives whose headers are inconsistent but whose data is fine — such files extract in other tools while 7-Zip complains. If another archiver extracts everything and the files work, the data was never damaged.</p>
-      <h2 id="payload">"There are some data after the end of the payload data"</h2>
-      <p>This is a warning, not an error. 7-Zip found where the archive ends, and there were still bytes after it. Installers, self-extracting archives, files that had a signature or padding appended, and some archive writers all leave such bytes. If it is the <strong>only</strong> message and the summary ends with <em>Everything is Ok</em> or the files work, you can ignore it. If it appears together with CRC Failed, Data Error or Unexpected end of data, the other message is the one that matters.</p>
-      <h2 id="not-archive">Can not open the file as archive</h2>
-      <p>7-Zip identifies archives by their structure, not by the extension. This message means it found nothing it recognises: the file may be an HTML error page saved under an archive name, a different format, the wrong part of a multi-volume set (open the <code>.001</code> or <code>.part1</code> file), or damaged at both ends. Look at the first bytes — <a href="/formats/identification/">how to tell what a file actually is</a> lists the signatures.</p>
-    </div>
+      <p>By default 7-Zip deletes a file that fails its check instead of leaving a broken copy on disk. The extract dialog has a <em>Keep broken files</em> option that keeps it. Use it to look, not to trust: the file is known to be wrong, and nothing tells you where.</p></div>
+</details>
+<details class="fold vlong"><summary><h2 id="data-error">Data Error — the decoder gave up</h2></summary>
+<div class="vlin">
+      <p>A Data Error comes earlier than a CRC failure: the compressed bytes themselves are invalid, so decoding stops. In a <strong>solid</strong> 7z archive many files share one compressed stream, so a Data Error in the middle usually takes every later file in that stream with it, while the files before the damage are intact and CRC-verifiable. We measured this: in a real 541-file solid archive, a single flipped bit at 95% of the payload still left 501 files recoverable byte-exact — <a href="/research/7z-solid-archive-bit-flip/">the full measurement</a>.</p></div>
+</details>
+<details class="fold vlong"><summary><h2 id="end-of-data">Unexpected end of data — the file is short</h2></summary>
+<div class="vlin">
+      <p>The archive simply stops. Compare its size with the source: if your copy is smaller, you have a truncated file, which is the best kind of damage to have — everything written before the cut is unchanged. 7-Zip can often still extract the files that are completely inside the surviving part. When a ZIP is cut, the index at the end is lost first, which is why the same file says <em>Can not open the file as archive</em> in other tools; <a href="/guides/unexpected-end-of-zip/">how to recover a truncated archive</a> explains what survives.</p></div>
+</details>
+<details class="fold vlong"><summary><h2 id="headers">Headers Error — the bookkeeping disagrees</h2></summary>
+<div class="vlin">
+      <p>Headers describe the data: names, sizes, offsets, checksums. When they are damaged, or two copies of the same information disagree, 7-Zip reports a Headers Error. In a ZIP the local header in front of each file and the central directory at the end both describe it, so one can be rebuilt from the other. Some ZIP writers also produce archives whose headers are inconsistent but whose data is fine — such files extract in other tools while 7-Zip complains. If another archiver extracts everything and the files work, the data was never damaged.</p></div>
+</details>
+<details class="fold vlong"><summary><h2 id="payload">"There are some data after the end of the payload data"</h2></summary>
+<div class="vlin">
+      <p>This is a warning, not an error. 7-Zip found where the archive ends, and there were still bytes after it. Installers, self-extracting archives, files that had a signature or padding appended, and some archive writers all leave such bytes. If it is the <strong>only</strong> message and the summary ends with <em>Everything is Ok</em> or the files work, you can ignore it. If it appears together with CRC Failed, Data Error or Unexpected end of data, the other message is the one that matters.</p></div>
+</details>
+<details class="fold vlong"><summary><h2 id="not-archive">Can not open the file as archive</h2></summary>
+<div class="vlin">
+      <p>7-Zip identifies archives by their structure, not by the extension. This message means it found nothing it recognises: the file may be an HTML error page saved under an archive name, a different format, the wrong part of a multi-volume set (open the <code>.001</code> or <code>.part1</code> file), or damaged at both ends. Look at the first bytes — <a href="/formats/identification/">how to tell what a file actually is</a> lists the signatures.</p></div>
+</details>
+</div>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap">
     <div class="prose">
-      <h2 id="what-to-do">What to do, in order</h2>
+      <details class="fold vlong"><summary><h2 id="what-to-do">What to do, in order</h2></summary>
+<div class="vlin">
       <ol>
         <li><strong>Run Test, not Extract.</strong> In 7-Zip choose <em>Test</em>, or run <code>7z t archive.7z</code>. You get a list of exactly which files fail, without writing anything.</li>
         <li><strong>Rule out the password.</strong> Any message that ends in “Wrong password?” is most often exactly that.</li>
@@ -224,16 +239,19 @@
 7z t archive.7z
 
 # the same for a ZIP; every entry has its own CRC-32
-7z t archive.zip</pre></div>
-    </div>
+7z t archive.zip</pre></div></div>
+</details>
+</div>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap">
-    <h2 id="faq">Questions about 7-Zip errors</h2>
-    <div class="faq"><div class="qa"><h3>What does &quot;CRC Failed&quot; mean in 7-Zip?</h3><p>The file was decompressed, but its contents do not match the CRC-32 checksum stored when the archive was created, so its bytes changed after packing. It is a verdict on that one file; other files in the archive are checked separately.</p></div><div class="qa"><h3>Is &quot;There are some data after the end of the payload data&quot; an error?</h3><p>No, it is a warning. 7-Zip found extra bytes after the end of the archive. If it is the only message and the files work, it is harmless.</p></div><div class="qa"><h3>What is the difference between Data Error and CRC Failed?</h3><p>A Data Error means the compressed data could not be decoded at all. CRC Failed means decoding worked but the result does not match the stored checksum. Both say the file is wrong; a Data Error in a solid archive usually affects the files after it as well.</p></div><div class="qa"><h3>How do I fix &quot;Unexpected end of data&quot;?</h3><p>The archive is truncated. Get a complete copy if one exists. If not, the files stored before the cut are usually intact and can be extracted and verified; what was after the cut is gone.</p></div><div class="qa"><h3>Why does 7-Zip delete files with errors?</h3><p>To avoid leaving a file that is known to be wrong. The Keep broken files option in the extract dialog keeps it, but the file is still damaged and should not be trusted.</p></div></div>
-  </div>
+    <details class="fold vlong"><summary><h2 id="faq">Questions about 7-Zip errors</h2></summary>
+<div class="vlin">
+    <div class="faq"><div class="qa"><h3>What does &quot;CRC Failed&quot; mean in 7-Zip?</h3><p>The file was decompressed, but its contents do not match the CRC-32 checksum stored when the archive was created, so its bytes changed after packing. It is a verdict on that one file; other files in the archive are checked separately.</p></div><div class="qa"><h3>Is &quot;There are some data after the end of the payload data&quot; an error?</h3><p>No, it is a warning. 7-Zip found extra bytes after the end of the archive. If it is the only message and the files work, it is harmless.</p></div><div class="qa"><h3>What is the difference between Data Error and CRC Failed?</h3><p>A Data Error means the compressed data could not be decoded at all. CRC Failed means decoding worked but the result does not match the stored checksum. Both say the file is wrong; a Data Error in a solid archive usually affects the files after it as well.</p></div><div class="qa"><h3>How do I fix &quot;Unexpected end of data&quot;?</h3><p>The archive is truncated. Get a complete copy if one exists. If not, the files stored before the cut are usually intact and can be extracted and verified; what was after the cut is gone.</p></div><div class="qa"><h3>Why does 7-Zip delete files with errors?</h3><p>To avoid leaving a file that is known to be wrong. The Keep broken files option in the extract dialog keeps it, but the file is still damaged and should not be trusted.</p></div></div></div>
+</details>
+</div>
 </section>
 
 <section>

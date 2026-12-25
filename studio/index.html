@@ -156,7 +156,8 @@
 
 <section class="band">
   <div class="wrap prose">
-    <h2 id="what">What Studio does</h2>
+    <details class="fold vlong" open><summary><h2 id="what">What Studio does</h2></summary>
+<div class="vlin">
     <p>Studio is the workspace form of the <a href="/tools/zip-checker/">ZIP integrity check</a>.
       The quick checker answers one question about one file. Studio keeps the result as a project you
       can name, save, export, re-open and compare — still without a server.</p>
@@ -171,9 +172,10 @@
       <li><strong>Export</strong> a machine-readable JSON report, a standalone HTML report, or the
         whole project as a portable file.</li>
       <li><strong>Re-open</strong> a report later, on any machine, without the original archive.</li>
-    </ul>
-
-    <h2 id="privacy">How local processing is enforced</h2>
+    </ul></div>
+</details>
+<details class="fold vlong"><summary><h2 id="privacy">How local processing is enforced</h2></summary>
+<div class="vlin">
     <p>"Nothing is uploaded" is a claim worth checking rather than trusting. Four things make it true
       here, and you can verify each yourself:</p>
     <ul>
@@ -191,9 +193,10 @@
         gone when you reload. Saving is a separate, explicit action.</li>
     </ul>
     <p>Open your browser's developer tools, switch to the Network tab, and analyse a file. The only
-      request is Studio loading its own worker script.</p>
-
-    <h2 id="evidence">What the statuses mean</h2>
+      request is Studio loading its own worker script.</p></div>
+</details>
+<details class="fold vlong"><summary><h2 id="evidence">What the statuses mean</h2></summary>
+<div class="vlin">
     <div class="table-scroll">
       <table>
         <thead><tr><th scope="col">Status</th><th scope="col">Meaning</th><th scope="col">What established it</th></tr></thead>
@@ -214,9 +217,10 @@
     <p>These are <em>evidence</em> statuses. Extraction carries a separate <em>operation</em>
       status, so an extracted entry never silently becomes a verified one — and a failed extraction
       never makes a verified entry stop being verified. The two axes answer different questions:
-      what the archive proves, and what you asked Studio to do.</p>
-
-    <h2 id="extraction">Download individually verified files</h2>
+      what the archive proves, and what you asked Studio to do.</p></div>
+</details>
+<details class="fold vlong"><summary><h2 id="extraction">Download individually verified files</h2></summary>
+<div class="vlin">
     <p>Select one entry that is already <strong>Verified</strong> and Studio will read it back out of
       the archive, decompress it if it is compressed, recompute its CRC-32 over exactly the bytes it
       is about to hand you, and offer a download only if that checksum matches the value the archive
@@ -242,9 +246,10 @@
         extracted bytes are the bytes the archive recorded. It is not a cryptographic authenticity
         guarantee, and <a href="/research/crc32-collisions-that-pass-gzip-t/">we built the collisions
         that prove the difference</a>.</li>
-    </ul>
-
-    <h2 id="limits">What Studio does not do</h2>
+    </ul></div>
+</details>
+<details class="fold vlong"><summary><h2 id="limits">What Studio does not do</h2></summary>
+<div class="vlin">
     <ul class="checks">
       <li class="no"><strong>This workspace does not repair or rewrite anything.</strong> It analyses, and it
         can hand you one verified file at a time — repair and every other engine function are on the
@@ -265,9 +270,10 @@
         <a href="/research/crc32-collisions-that-pass-gzip-t/">we built the collisions that prove it</a>.</li>
       <li><strong>It works offline</strong> once the page has loaded, because no application
         backend was ever in the loop.</li>
-    </ul>
-
-    <h2 id="browsers">Browser support</h2>
+    </ul></div>
+</details>
+<details class="fold vlong"><summary><h2 id="browsers">Browser support</h2></summary>
+<div class="vlin">
     <p>Studio needs module Web Workers and, for compressed entries,
       <code>DecompressionStream('deflate-raw')</code>. Saving projects needs IndexedDB; offline use
       needs Service Workers. Where a feature is missing, Studio disables that control and says why —
@@ -277,9 +283,9 @@
       gap in our evidence, not a claim about Safari: we do not mark a browser as supported on the
       strength of a compatibility table.</p>
     <p>The File System Access API is <strong>not</strong> required: Firefox does not implement it, so
-      exports fall back to ordinary downloads and no capability is lost.</p>
-
-    <h2 id="next">Related</h2>
+      exports fall back to ordinary downloads and no capability is lost.</p></div>
+</details>
+<h2 id="next">Related</h2>
     <ul>
       <li><a href="/tools/zip-checker/">Quick ZIP integrity check</a> — one file, one answer.</li>
       <li><a href="/recovery.html">How verified recovery works</a> — what can be proven, and what cannot.</li>
@@ -358,5 +364,6 @@
 
 <script src="/assets/studio/app.js" type="module"></script>
 <script src="/assets/studio/register-sw.js" type="module"></script>
+<script defer src="/assets/fold.js"></script>
 </body>
 </html>

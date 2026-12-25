@@ -158,7 +158,8 @@
 <!-- 1. THE PROBLEM -->
 <section>
   <div class="wrap prose">
-    <h2 id="problem">What is actually wrong with your archive</h2>
+    <details class="fold vlong" open><summary><h2 id="problem">What is actually wrong with your archive</h2></summary>
+<div class="vlin">
     <p>A ZIP is not one blob. It is a sequence of stored files, each with its own header and its own
       checksum, followed by an index at the very end that lists where everything is. Damage almost
       never destroys all of that at once — it destroys one part of it. Which part decides everything
@@ -192,14 +193,16 @@
           split archive missing its other parts. Four of the five common causes are not damage.</p>
         <p class="note mt-10"><a href="/guides/zip-file-wont-open/">Diagnose it first →</a></p>
       </div>
-    </div>
-  </div>
+    </div></div>
+</details>
+</div>
 </section>
 
 <!-- 2. HOW IT READS THE ARCHIVE -->
 <section class="band">
   <div class="wrap prose">
-    <h2 id="structure">How VERAQIS reads a damaged ZIP</h2>
+    <details class="fold vlong"><summary><h2 id="structure">How VERAQIS reads a damaged ZIP</h2></summary>
+<div class="vlin">
     <p>A working ZIP reader starts at the end, reads the central directory, and trusts it. That is
       fast and correct for a healthy file — and useless for a damaged one, because the index is the
       part most likely to be missing.</p>
@@ -230,14 +233,16 @@
       <a href="/research/crc32-collisions-that-pass-gzip-t/">built archives whose contents differ
       from the original but whose CRC-32 still matches</a>, and the standard tools call them healthy.
       Accidental damage is what a CRC catches, and that is what it is used for here.
-    </div>
-  </div>
+    </div></div>
+</details>
+</div>
 </section>
 
 <!-- 3. VERIFIED VS UNKNOWN -->
 <section>
   <div class="wrap prose">
-    <h2 id="verified">Recovered, damaged, unknown — kept separate</h2>
+    <details class="fold vlong"><summary><h2 id="verified">Recovered, damaged, unknown — kept separate</h2></summary>
+<div class="vlin">
     <p>The single design decision behind this product: a result is only called verified when
       something <em>independent of the repair</em> confirms it. A structural fix does not get to
       certify its own output.</p>
@@ -273,14 +278,16 @@
       documents are quietly wrong.</p>
     <p class="mt-16">The full definition of what counts as evidence — and the rule that a checksum a
       repair was fitted to proves nothing — is written up in the
-      <a href="/reference/evidence-model/">evidence model</a>.</p>
-  </div>
+      <a href="/reference/evidence-model/">evidence model</a>.</p></div>
+</details>
+</div>
 </section>
 
 <!-- 4. PROCESS -->
 <section class="band">
   <div class="wrap prose">
-    <h2 id="process">Analyze → preview → recover → report</h2>
+    <details class="fold vlong"><summary><h2 id="process">Analyze → preview → recover → report</h2></summary>
+<div class="vlin">
     <div class="flow">
       <div class="flow-step">
         <div class="num">1 · analyze</div>
@@ -316,14 +323,16 @@
     <p class="mt-22">Analysis and preview are free. Findings carry rule IDs from the same registry
       the engine uses internally — all <a href="/reference/rule-ids/">87 of them are published</a>,
       so a finding on your screen can be looked up rather than taken on trust. Example reports are
-      on the <a href="/reports.html">reports page</a>.</p>
-  </div>
+      on the <a href="/reports.html">reports page</a>.</p></div>
+</details>
+</div>
 </section>
 
 <!-- 5. MEASURED EXAMPLE -->
 <section>
   <div class="wrap prose">
-    <h2 id="example">A measured example</h2>
+    <details class="fold vlong"><summary><h2 id="example">A measured example</h2></summary>
+<div class="vlin">
     <p>From the published test record, on a ZIP whose end-of-central-directory record was destroyed
       by truncation:</p>
     <div class="claim" id="claim-eocd">
@@ -340,14 +349,16 @@
     <p class="mt-16">Two more measurements, both including a negative result we published anyway:
       <a href="/research/7z-solid-archive-bit-flip/">what survives a single bit flip in a solid
       archive</a>, and <a href="/research/joint-verifier-surface-is-empty/">an engine we cancelled
-      after measuring that it had nothing to work on</a>.</p>
-  </div>
+      after measuring that it had nothing to work on</a>.</p></div>
+</details>
+</div>
 </section>
 
 <!-- 6. LIMITS -->
 <section class="band">
   <div class="wrap prose">
-    <h2 id="limits">What this cannot do</h2>
+    <details class="fold vlong"><summary><h2 id="limits">What this cannot do</h2></summary>
+<div class="vlin">
     <p>Every recovery tool has these limits. Most do not print them.</p>
     <ul class="checks">
       <li class="no"><strong>Data that is gone stays gone.</strong> If the bytes were truncated away
@@ -374,14 +385,16 @@
       untouched and unmodified somewhere safe. A repair that overwrites your only copy can turn a
       recoverable archive into an unrecoverable one, and that is a far more common way to lose data
       than the original damage. VERAQIS opens sources read-only for exactly this reason.
-    </div>
-  </div>
+    </div></div>
+</details>
+</div>
 </section>
 
 <!-- 7. PRIVACY -->
 <section>
   <div class="wrap prose">
-    <h2 id="offline">Your files do not leave your machine</h2>
+    <details class="fold vlong"><summary><h2 id="offline">Your files do not leave your machine</h2></summary>
+<div class="vlin">
     <p>Recovery runs locally. There is no upload step, no account, and no telemetry — not as a
       setting you can turn on, but as an absence of the code that would do it.</p>
     <p>This matters more than it sounds. A damaged archive is often the one containing something you
@@ -393,14 +406,16 @@
     <p class="note">This page describes the desktop product. The website itself is fully static: it
       runs no JavaScript, sets no cookies, and its Content-Security-Policy forbids it from contacting
       any other host. See <a href="/security.html">the security model</a> and
-      <a href="/privacy.html">the privacy policy</a>.</p>
-  </div>
+      <a href="/privacy.html">the privacy policy</a>.</p></div>
+</details>
+</div>
 </section>
 
 <!-- 8. FAQ -->
 <section class="band">
   <div class="wrap">
-    <h2 id="faq">Common questions</h2>
+    <details class="fold vlong"><summary><h2 id="faq">Common questions</h2></summary>
+<div class="vlin">
     <div class="faq">
       <div class="qa">
         <h3>Can VERAQIS recover any corrupted ZIP file?</h3>
@@ -432,8 +447,9 @@
           and nothing uploaded. The Android app, VERAQIS Archiver Mobile, is available now as a
           signed APK.</p>
       </div>
-    </div>
-  </div>
+    </div></div>
+</details>
+</div>
 </section>
 
 <!-- 9. CTA -->

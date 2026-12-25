@@ -209,14 +209,17 @@
 
 <section>
   <div class="wrap">
-    <h2 class="mt-0">Most “corrupted” archives have a broken index, not broken data</h2>
+    <details class="fold vlong" open><summary><h2 class="mt-0">Most “corrupted” archives have a broken index, not broken data</h2></summary>
+<div class="vlin">
     <p>Archive formats keep their bookkeeping — the ZIP central directory, the TAR end marker, the ISO volume descriptor, the SQLite header — in a few small places. Damage there makes every ordinary tool refuse the file while the data itself is untouched. <strong>Structural repair</strong> rebuilds that bookkeeping from what survives and writes a repaired copy, checked byte for byte, with a signed repair manifest that records what changed and why.</p>
-    <p>Your original is opened read-only and never edited. The repaired file is a new download.</p>
-  </div>
+    <p>Your original is opened read-only and never edited. The repaired file is a new download.</p></div>
+</details>
+</div>
 </section>
 <section class="band">
   <div class="wrap">
-    <h2>Formats and what gets repaired</h2>
+    <details class="fold vlong"><summary><h2>Formats and what gets repaired</h2></summary>
+<div class="vlin">
     <p class="sub">The engine’s registry lists automatic structural repair as production for ZIP, OPC, TAR, GZIP, ISO and SQLite; the 7z signature repair belongs to its limited 7z method.</p>
     <div class="table-scroll"><table>
       <thead><tr><th scope="col">Format</th><th scope="col">What the engine can repair</th><th scope="col">Main limit</th></tr></thead>
@@ -228,32 +231,41 @@
         <tr><td>SQLite</td><td>Header and structure repair; content is rebuilt by <a href="/engine/recover-sqlite-database/">SQLite recovery</a>.</td><td>Deleted content is excluded by default.</td></tr>
         <tr><td>7z</td><td>Signature and start-header repair.</td><td>Solid LZMA payload corruption is not recoverable — see <a href="/engine/7z-recovery/">7z recovery</a>.</td></tr>
       </tbody>
-    </table></div>
-  </div>
+    </table></div></div>
+</details>
+</div>
 </section>
 <section>
   <div class="wrap">
-    <h2>Three functions, one workflow</h2>
-    <div class="grid g2"><div class="card"><h3>1. Repair plan (dry look)</h3><p><a href="/studio/engine/#fn-recover_plan">Repair plan</a> lists the rule-keyed repairs the engine would make and how risky each one is — without writing anything.</p></div><div class="card"><h3>2. Structural repair</h3><p><a href="/studio/engine/#fn-recover">Structural repair</a> performs them. Leave the strategy empty and the engine chooses (for example <code>zip-rebuild</code>). <em>Aggressive</em> also tries less certain repairs; <em>dry run</em> plans and checks without writing.</p></div><div class="card"><h3>3. Reconcile duplicate records</h3><p><a href="/studio/engine/#fn-recover_reconcile">Reconciliation</a> uses the copies a format keeps of its own records — ZIP’s local header versus its central directory, ISO’s duplicated descriptors and path tables — and fixes a field only where at least two independent copies agree.</p></div><div class="card"><h3>Or let the assistant choose</h3><p>The <a href="/studio/engine/#fn-hub">Recovery assistant</a> checks the file, shows which recovery methods apply and runs the one you pick.</p></div></div>
-  </div>
+    <details class="fold vlong"><summary><h2>Three functions, one workflow</h2></summary>
+<div class="vlin">
+    <div class="grid g2"><div class="card"><h3>1. Repair plan (dry look)</h3><p><a href="/studio/engine/#fn-recover_plan">Repair plan</a> lists the rule-keyed repairs the engine would make and how risky each one is — without writing anything.</p></div><div class="card"><h3>2. Structural repair</h3><p><a href="/studio/engine/#fn-recover">Structural repair</a> performs them. Leave the strategy empty and the engine chooses (for example <code>zip-rebuild</code>). <em>Aggressive</em> also tries less certain repairs; <em>dry run</em> plans and checks without writing.</p></div><div class="card"><h3>3. Reconcile duplicate records</h3><p><a href="/studio/engine/#fn-recover_reconcile">Reconciliation</a> uses the copies a format keeps of its own records — ZIP’s local header versus its central directory, ISO’s duplicated descriptors and path tables — and fixes a field only where at least two independent copies agree.</p></div><div class="card"><h3>Or let the assistant choose</h3><p>The <a href="/studio/engine/#fn-hub">Recovery assistant</a> checks the file, shows which recovery methods apply and runs the one you pick.</p></div></div></div>
+</details>
+</div>
 </section>
 <section class="band">
   <div class="wrap">
-    <h2>Repair a corrupted ZIP in your browser</h2>
-    <div class="card"><ol><li>Open <a href="/studio/engine/#fn-recover_plan">the full engine</a> and add the damaged archive.</li><li>Run <strong>Repair plan</strong> to see what would change. Nothing is written.</li><li>Run <strong>Structural repair</strong>. Leave <em>Aggressive</em> off for the first attempt.</li><li>Download the repaired copy and its repair manifest. Keep the original until you have checked the result.</li><li>Open the repaired archive, or run <strong>Analyze a file</strong> on it: every entry that passed its CRC-32 is verified; anything else stays labelled.</li></ol></div>
-  </div>
+    <details class="fold vlong"><summary><h2>Repair a corrupted ZIP in your browser</h2></summary>
+<div class="vlin">
+    <div class="card"><ol><li>Open <a href="/studio/engine/#fn-recover_plan">the full engine</a> and add the damaged archive.</li><li>Run <strong>Repair plan</strong> to see what would change. Nothing is written.</li><li>Run <strong>Structural repair</strong>. Leave <em>Aggressive</em> off for the first attempt.</li><li>Download the repaired copy and its repair manifest. Keep the original until you have checked the result.</li><li>Open the repaired archive, or run <strong>Analyze a file</strong> on it: every entry that passed its CRC-32 is verified; anything else stays labelled.</li></ol></div></div>
+</details>
+</div>
 </section>
 <section>
   <div class="wrap">
-    <h2>What the result proves</h2>
-    <div class="compare"><div class="side veraqis"><h3>What the engine proves</h3><ul><li>Every repaired byte is checked against the format’s own checksum or parser, independent of the repair.</li><li>Each ZIP entry is verified against its own CRC-32 after the rebuild.</li><li>A signed repair manifest records exactly what was changed, and why.</li><li>Where nothing can be proven, the engine abstains and says why.</li></ul></div><div class="side"><h3>What it will not claim</h3><ul><li>It does not guess the contents of a damaged entry.</li><li>It does not mark an entry recovered because the archive now opens.</li><li>It does not decrypt or bypass encryption.</li><li>It does not claim more than the surviving bytes support.</li></ul></div></div>
-  </div>
+    <details class="fold vlong"><summary><h2>What the result proves</h2></summary>
+<div class="vlin">
+    <div class="compare"><div class="side veraqis"><h3>What the engine proves</h3><ul><li>Every repaired byte is checked against the format’s own checksum or parser, independent of the repair.</li><li>Each ZIP entry is verified against its own CRC-32 after the rebuild.</li><li>A signed repair manifest records exactly what was changed, and why.</li><li>Where nothing can be proven, the engine abstains and says why.</li></ul></div><div class="side"><h3>What it will not claim</h3><ul><li>It does not guess the contents of a damaged entry.</li><li>It does not mark an entry recovered because the archive now opens.</li><li>It does not decrypt or bypass encryption.</li><li>It does not claim more than the surviving bytes support.</li></ul></div></div></div>
+</details>
+</div>
 </section>
 <section class="band">
   <div class="wrap">
-    <h2 id="exact-copy">Exact-copy reconstruction (experimental)</h2>
-    <p>If you still own an earlier copy of the same file — a backup, an older version — the experimental <strong>Rebuild from your own earlier copy</strong> function copies damaged regions back from it, only where the bytes match exactly and a checksum independent of the search confirms the placement. It is same-owner only and never searches anyone else’s data. It is hidden until you tick <em>Show experimental methods</em> on the engine page.</p>
-  </div>
+    <details class="fold vlong"><summary><h2 id="exact-copy">Exact-copy reconstruction (experimental)</h2></summary>
+<div class="vlin">
+    <p>If you still own an earlier copy of the same file — a backup, an older version — the experimental <strong>Rebuild from your own earlier copy</strong> function copies damaged regions back from it, only where the bytes match exactly and a checksum independent of the search confirms the placement. It is same-owner only and never searches anyone else’s data. It is hidden until you tick <em>Show experimental methods</em> on the engine page.</p></div>
+</details>
+</div>
 </section>
 <section>
   <div class="wrap">
@@ -264,15 +276,17 @@
 
 <section class="band">
   <div class="wrap">
-    <h2 id="faq">Questions</h2>
+    <details class="fold vlong"><summary><h2 id="faq">Questions</h2></summary>
+<div class="vlin">
     <div class="faq">
       <div class="qa"><h3>Can I repair a corrupted ZIP online without uploading it?</h3><p>Yes. The <a href="/studio/engine/#fn-recover">full engine</a> runs in your browser tab. It reads the ZIP from your disk, rebuilds the central directory from surviving local headers and gives you the repaired copy as a download. Nothing is sent anywhere.</p></div>
       <div class="qa"><h3>Will every file in the archive come back?</h3><p>Only those the surviving bytes can prove. Each entry is checked against its own CRC-32; entries that fail stay labelled damaged, and entries past a truncation point are gone.</p></div>
       <div class="qa"><h3>What is the repair manifest?</h3><p>A sidecar file written with every repair. It records which repairs were made, why, and to which byte ranges, and it is signed so the record cannot be quietly changed.</p></div>
       <div class="qa"><h3>What does “aggressive” do?</h3><p>It allows repairs that are less certain. Results are still labelled by the evidence behind them; aggressive mode never turns a guess into a verified result.</p></div>
       <div class="qa"><h3>Does it work on 7z and RAR?</h3><p>7z gets signature and start-header repair plus <a href="/engine/7z-recovery/">limited content recovery</a>. RAR is handled by <a href="/engine/open-rar-online/">RAR support</a>.</p></div>
-    </div>
-  </div>
+    </div></div>
+</details>
+</div>
 </section>
 
 <section class="band">

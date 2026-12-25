@@ -258,47 +258,56 @@
 <section>
   <div class="wrap">
     <div class="prose">
-      <h2 id="why-two-axes">Why one confidence number is not enough</h2>
+      <details class="fold vlong" open><summary><h2 id="why-two-axes">Why one confidence number is not enough</h2></summary>
+<div class="vlin">
       <p>Consider two recovered items. The first is a file whose CRC-32 matched after repair. The second is a database row that fits exactly one recovered schema and no other. Both feel like "high confidence" — but they can fail in completely different ways.</p>
       <p>The first can fail by collision, and the chance of that is calculable: about one in four billion for a random error. The second cannot fail by collision at all; it fails if our model of the format is incomplete — if some structure exists that we did not consider. There is no honest number for that, only an empirical record of how often it has been wrong on a corpus with known answers.</p>
       <p>Averaging those into one score destroys the information a careful reader needs. So they stay separate, permanently.</p>
-      <div class="grid g3"><div class="card"><h3>Axis P — counted in bits</h3><p>Independent checksums and hashes. Fails by collision, at a rate you can bound. CRC-32 = 32 bits; a cryptographic hash over the emitted region = 256.</p></div><div class="card"><h3>Axis L — no bits, ever</h3><p>Structural uniqueness. Fails by model incompleteness, not collision, so any bit value would be fiction. Validated by a zero-false record on a differential corpus.</p></div><div class="card"><h3>Axis S — a suggestion</h3><p>Synthesised content that makes a file open. Never verified, never raises health, always labelled.</p></div></div>
-    </div>
+      <div class="grid g3"><div class="card"><h3>Axis P — counted in bits</h3><p>Independent checksums and hashes. Fails by collision, at a rate you can bound. CRC-32 = 32 bits; a cryptographic hash over the emitted region = 256.</p></div><div class="card"><h3>Axis L — no bits, ever</h3><p>Structural uniqueness. Fails by model incompleteness, not collision, so any bit value would be fiction. Validated by a zero-false record on a differential corpus.</p></div><div class="card"><h3>Axis S — a suggestion</h3><p>Synthesised content that makes a file open. Never verified, never raises health, always labelled.</p></div></div></div>
+</details>
+</div>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap">
     <div class="prose">
-      <h2 id="tautology">The tautology rule</h2>
+      <details class="fold vlong"><summary><h2 id="tautology">The tautology rule</h2></summary>
+<div class="vlin">
       <p>This is the rule that does the most work, and the one most often missing elsewhere.</p>
       <div class="claim" id="claim-tautology"><p class="claim-text">A checksum that the solver targeted contributes zero evidence bits. If a repair was constructed to make a CRC match, that CRC matching afterwards tells you nothing — a full-rank solve satisfies it by construction. Only a verifier from outside the solved-against set can confirm the result.</p><p class="claim-src">VERAQIS evidence model, governing rule. Enforced by a machine-checked emission invariant and by the certificate verifier, which rejects tautology smuggling.</p></div>
       <p>It is easy to violate this accidentally and it looks like success while you do. A tool reconstructs a damaged region by solving for the bytes that make the stored checksum match, then reports "checksum verified". The check is real; the inference is empty. The tool has verified its own arithmetic.</p>
-      <p>Which is why every VERAQIS result records two separate lists: <code>independent_verifiers</code> — what was actually <em>checked</em> — and <code>solved_against</code> — what was targeted and therefore counts for nothing. A certificate that tries to move an entry from the second list to the first is rejected by the standalone verifier; that specific forgery is one of the seven we <a href="/research/crc32-collisions-that-pass-gzip-t/">test against ourselves</a>.</p>
-    </div>
+      <p>Which is why every VERAQIS result records two separate lists: <code>independent_verifiers</code> — what was actually <em>checked</em> — and <code>solved_against</code> — what was targeted and therefore counts for nothing. A certificate that tries to move an entry from the second list to the first is rejected by the standalone verifier; that specific forgery is one of the seven we <a href="/research/crc32-collisions-that-pass-gzip-t/">test against ourselves</a>.</p></div>
+</details>
+</div>
   </div>
 </section>
 
 <section>
   <div class="wrap">
     <div class="prose">
-      <h2 id="health-rule">When a health score is allowed to improve</h2>
+      <details class="fold vlong"><summary><h2 id="health-rule">When a health score is allowed to improve</h2></summary>
+<div class="vlin">
       <p>A recovery tool that raises its own health score on the strength of guessed bytes is grading its own homework. The rule is narrow on purpose. Health may increase only from:</p>
       <ul><li>an <strong>exact erasure</strong> resolved against a trusted, corroborated checksum; or</li><li>Axis-P evidence of <strong>at least 32 bits</strong> with at least one independent verifier; or</li><li>Axis-L <strong>structural uniqueness</strong> that passed its uniqueness gate with a clean differential record.</li></ul>
-      <p>It may never increase from zero evidence bits, from a merely-best structural guess, or from a suggestion. Inferred bytes never move the score. Neither do bytes justified only by a checksum that was solved against.</p>
-      <h2 id="threat-models">Two threat models, kept apart</h2>
+      <p>It may never increase from zero evidence bits, from a merely-best structural guess, or from a suggestion. Inferred bytes never move the score. Neither do bytes justified only by a checksum that was solved against.</p></div>
+</details>
+<details class="fold vlong"><summary><h2 id="threat-models">Two threat models, kept apart</h2></summary>
+<div class="vlin">
       <p>The same evidence means different things depending on who you are defending against, so a claim whose meaning changes between the two must say which one it answers.</p>
       <div class="table-scroll"><table><thead><tr><th scope="col"></th><th scope="col">Accidental damage</th><th scope="col">Adversarial tampering</th></tr></thead><tbody><tr><th scope="row">The question</th><td>Did a bit flip, a truncated download or a bad sector change these bytes?</td><td>Could someone have deliberately substituted these bytes?</td></tr><tr><th scope="row">CRC-class evidence</th><td>Sufficient — about 32 bits</td><td><strong>Never sufficient</strong> — CRC-32 is forgeable by direct construction</td></tr><tr><th scope="row">What is required</th><td>An independent checksum the solver did not target</td><td>A cryptographic witness that existed <strong>before</strong> the repair</td></tr><tr><th scope="row">Qualifying witnesses</th><td>CRC-32, CRC-64, Adler-32</td><td>A prior SHA-256 manifest, a signed parity sidecar, an acquisition hash, an exact-copy source hash</td></tr></tbody></table></div>
       <div class="callout warn"><strong>Anti-self-witness.</strong> Evidence regenerated from the repaired file cannot witness that file's own correctness. A checksum recomputed after the repair, a parser that now opens the file, or metadata rebuilt from the candidate all prove that the repair is self-consistent — never that it is right.</div>
-      <p>An unlabelled result defaults to the weaker, accidental reading. Silence never upgrades a claim.</p>
-    </div>
+      <p>An unlabelled result defaults to the weaker, accidental reading. Silence never upgrades a claim.</p></div>
+</details>
+</div>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap">
     <div class="prose">
-      <h2 id="definitions">Definitions</h2>
+      <details class="fold vlong"><summary><h2 id="definitions">Definitions</h2></summary>
+<div class="vlin">
       <div class="term" id="axis-p"><h3>Axis P — probabilistic evidence</h3>
 <p>Evidence quantified in bits: <code>evidence_bits = −log₂(upper bound on P(false accept))</code>, summed over verifiers that are mutually independent <em>and</em> independent of whatever produced the candidate.</p>
 <p class="note">CRC-32 = 32 bits · a second independent CRC-32 = +32 · Adler-32 ≈ 32 · a cryptographic hash over the exact emitted region = 256.</p></div>
@@ -323,21 +332,24 @@
 <p>Emitted bytes that differ from the original. A hard gate fixed at zero on every recovery layer. A method that returns more data at the cost of one wrong byte does not ship.</p></div>
 
 <div class="term" id="abstention"><h3>Abstention</h3>
-<p>Returning <em>unknown</em> is a legal, and often correct, output. Abstention is not failure; an unlabelled guess is.</p></div>
-    </div>
+<p>Returning <em>unknown</em> is a legal, and often correct, output. Abstention is not failure; an unlabelled guess is.</p></div></div>
+</details>
+</div>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap">
-    <h2 id="faq">Questions about the evidence model</h2>
+    <details class="fold vlong"><summary><h2 id="faq">Questions about the evidence model</h2></summary>
+<div class="vlin">
     <div class="faq">
       <div class="qa"><h3>What are evidence bits?</h3><p>A count of how much independent checking a recovered region received, expressed as the negative log base 2 of an upper bound on the chance of accepting something wrong. A verified CRC-32 is 32 bits; a cryptographic hash over exactly the emitted region is 256. Only verifiers independent of the process that produced the candidate may be counted.</p></div>
       <div class="qa"><h3>What is the tautology rule?</h3><p>If a solver constructed a candidate specifically so that a checksum would match, that checksum matching afterwards proves nothing — the solve satisfies it by construction. Such a checksum contributes zero evidence bits, and a result must be confirmed by a verifier from outside the set it was solved against.</p></div>
       <div class="qa"><h3>What is the difference between recovered and verified data?</h3><p>Recovered means bytes were produced. Verified means an independent check confirmed them. VERAQIS keeps these separate in every report: verified entries carry their evidence, recovered-but-unverified entries are labelled as such, and unknown regions stay unknown.</p></div>
       <div class="qa"><h3>Why does structural evidence get no bit value?</h3><p>Because it does not fail by collision. A structurally unique candidate is wrong only if our model of the format missed a possibility, and there is no principled number for that. Instead it is held to an empirical standard: zero false results on a corpus where the right answer is known.</p></div>
-    </div>
-  </div>
+    </div></div>
+</details>
+</div>
 </section>
 
 

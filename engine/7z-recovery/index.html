@@ -189,44 +189,56 @@
 
 <section>
   <div class="wrap">
-    <h2 class="mt-0">What 7z recovery can and cannot do</h2>
-    <p>A solid 7z archive compresses many files as one continuous stream. That is why it beats ZIP on ratio — and why one flipped bit stops decoding at the damage instead of stepping over it. The engine’s 7z method is labelled <strong>limited</strong> in its own registry, and this page says exactly where the limits are.</p>
-  </div>
+    <details class="fold vlong" open><summary><h2 class="mt-0">What 7z recovery can and cannot do</h2></summary>
+<div class="vlin">
+    <p>A solid 7z archive compresses many files as one continuous stream. That is why it beats ZIP on ratio — and why one flipped bit stops decoding at the damage instead of stepping over it. The engine’s 7z method is labelled <strong>limited</strong> in its own registry, and this page says exactly where the limits are.</p></div>
+</details>
+</div>
 </section>
 <section class="band">
   <div class="wrap">
-    <h2>What the engine does for 7z</h2>
-    <div class="grid g2"><div class="card"><h3>Repair the signature header</h3><p>If the 32-byte signature or start header at the front is corrupted (<code>7Z_MAGIC_001</code>) while the data is intact, the engine restores it. This is the one 7z fault where no data was touched.</p></div><div class="card"><h3>List the verified inventory</h3><p>7z stores a CRC-32 per file in its end header. Files whose checksum verifies are listed as verified.</p></div><div class="card"><h3>Extract intact non-solid folders</h3><p>Each independently compressed folder is independently recoverable.</p></div><div class="card"><h3>Salvage a solid prefix</h3><p>In a solid LZMA2 folder, files stored before the damage can be recovered byte-exact — measured, with false recoveries at zero.</p></div></div>
-  </div>
+    <details class="fold vlong"><summary><h2>What the engine does for 7z</h2></summary>
+<div class="vlin">
+    <div class="grid g2"><div class="card"><h3>Repair the signature header</h3><p>If the 32-byte signature or start header at the front is corrupted (<code>7Z_MAGIC_001</code>) while the data is intact, the engine restores it. This is the one 7z fault where no data was touched.</p></div><div class="card"><h3>List the verified inventory</h3><p>7z stores a CRC-32 per file in its end header. Files whose checksum verifies are listed as verified.</p></div><div class="card"><h3>Extract intact non-solid folders</h3><p>Each independently compressed folder is independently recoverable.</p></div><div class="card"><h3>Salvage a solid prefix</h3><p>In a solid LZMA2 folder, files stored before the damage can be recovered byte-exact — measured, with false recoveries at zero.</p></div></div></div>
+</details>
+</div>
 </section>
 <section>
   <div class="wrap">
-    <h2>Measured: one bit flip in a solid archive</h2>
-    <p>In a real 541-file solid archive, a flip at 95% of the payload still left 501 files (92.6%) recoverable byte-exact and CRC-verified; a flip at 20% left 87. <code>false_files = 0</code> in every cell. Data after the flip was not recoverable: across 15 encoder configurations, liblzma emitted no internal resync point. <a href="/research/7z-solid-archive-bit-flip/">Read the experiment</a>.</p>
-  </div>
+    <details class="fold vlong"><summary><h2>Measured: one bit flip in a solid archive</h2></summary>
+<div class="vlin">
+    <p>In a real 541-file solid archive, a flip at 95% of the payload still left 501 files (92.6%) recoverable byte-exact and CRC-verified; a flip at 20% left 87. <code>false_files = 0</code> in every cell. Data after the flip was not recoverable: across 15 encoder configurations, liblzma emitted no internal resync point. <a href="/research/7z-solid-archive-bit-flip/">Read the experiment</a>.</p></div>
+</details>
+</div>
 </section>
 <section class="band">
   <div class="wrap">
-    <h2>Recover a damaged 7z in your browser</h2>
-    <div class="card"><ol><li>Open <a href="/studio/engine/#fn-analyze">the full engine</a> and add the .7z file.</li><li>Run <strong>Analyze a file</strong>: 7z has three rules — signature damaged, CRC mismatch, end header beyond end of file.</li><li>For a damaged signature, run <strong>Structural repair</strong>.</li><li>For contents, open <strong>Recover contents</strong> and choose <em>7-Zip archive</em>.</li></ol></div>
-  </div>
+    <details class="fold vlong"><summary><h2>Recover a damaged 7z in your browser</h2></summary>
+<div class="vlin">
+    <div class="card"><ol><li>Open <a href="/studio/engine/#fn-analyze">the full engine</a> and add the .7z file.</li><li>Run <strong>Analyze a file</strong>: 7z has three rules — signature damaged, CRC mismatch, end header beyond end of file.</li><li>For a damaged signature, run <strong>Structural repair</strong>.</li><li>For contents, open <strong>Recover contents</strong> and choose <em>7-Zip archive</em>.</li></ol></div></div>
+</details>
+</div>
 </section>
 <section>
   <div class="wrap">
-    <h2>Not recoverable by the current engine</h2>
-    <p>Corruption inside a solid LZMA payload (past the prefix), a truncated end header — which takes the inventory, checksums and layout with it — and encrypted headers. If a 7z matters, turn solid mode off for the parts you cannot lose, or add <a href="/engine/repair-data/">repair data</a> so damage position stops mattering.</p>
-  </div>
+    <details class="fold vlong"><summary><h2>Not recoverable by the current engine</h2></summary>
+<div class="vlin">
+    <p>Corruption inside a solid LZMA payload (past the prefix), a truncated end header — which takes the inventory, checksums and layout with it — and encrypted headers. If a 7z matters, turn solid mode off for the parts you cannot lose, or add <a href="/engine/repair-data/">repair data</a> so damage position stops mattering.</p></div>
+</details>
+</div>
 </section>
 
 <section class="band">
   <div class="wrap">
-    <h2 id="faq">Questions</h2>
+    <details class="fold vlong"><summary><h2 id="faq">Questions</h2></summary>
+<div class="vlin">
     <div class="faq">
       <div class="qa"><h3>Can a corrupted 7z archive be repaired?</h3><p>Partly, depending on where the damage is. A damaged signature header is repairable. Files whose CRC-32 verifies can be listed and extracted, and in a solid folder the files before the damage can be salvaged. Data after damage in a solid block cannot.</p></div>
       <div class="qa"><h3>Why is 7z harder to recover than ZIP?</h3><p>ZIP stores every entry twice and compresses each independently. A solid 7z states things once and compresses files as one stream, so there is no second copy to compare and no resync point after damage.</p></div>
       <div class="qa"><h3>Can it open an encrypted 7z?</h3><p>No. Encrypted headers remain unrecoverable by the current engine.</p></div>
-    </div>
-  </div>
+    </div></div>
+</details>
+</div>
 </section>
 
 <section class="band">

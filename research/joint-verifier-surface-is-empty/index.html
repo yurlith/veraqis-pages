@@ -214,30 +214,35 @@
 <section>
   <div class="wrap">
     <div class="prose">
-      <h2 id="idea">The idea worth testing</h2>
+      <details class="fold vlong" open><summary><h2 id="idea">The idea worth testing</h2></summary>
+<div class="vlin">
       <p>If some bytes of a file are gone but you know <em>which</em> ones are gone, recovery becomes algebra. Each surviving checksum that covers the missing region is a constraint. Enough independent constraints, and the missing bytes have exactly one solution — no guessing, no model, no probability.</p>
       <p>One 32-bit CRC gives 32 bits of constraint, which pins down four missing bytes and no more. But formats often carry several checksums. If two or three of them independently covered the same region, you could <strong>combine</strong> them and solve for much larger gaps. That is a genuinely attractive engine, and it is the kind of thing a recovery vendor would happily announce before checking.</p>
-      <div class="callout"><strong>The rule we work under:</strong> no recovery solver is built before the size of its addressable surface has been measured. A guessed percentage is never a justification. If the measurement comes back empty, the correct output is a cancelled project and a published number.</div>
-    </div>
+      <div class="callout"><strong>The rule we work under:</strong> no recovery solver is built before the size of its addressable surface has been measured. A guessed percentage is never a justification. If the measurement comes back empty, the correct output is a cancelled project and a published number.</div></div>
+</details>
+</div>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap">
     <div class="prose">
-      <h2 id="method">Method</h2>
+      <details class="fold vlong"><summary><h2 id="method">Method</h2></summary>
+<div class="vlin">
       <p>For each format we inventoried every checksum that attests payload data, then modelled a known erasure of <code>E</code> bytes. An erasure of <code>E</code> bytes has <code>E × 8</code> degrees of freedom, so a verifier is <em>sufficient</em> if its width in bits reaches that number.</p>
       <ul><li><strong>single</strong> — one independent verifier is wide enough on its own.</li><li><strong>joint</strong> — no single verifier suffices, but the combined set does, with one verifier held back as an independent confirmer <em>outside</em> the set being solved against.</li><li><strong>insufficient</strong> — neither.</li></ul>
       <p>Holding one verifier back is not a formality. A solver that fits a candidate to a checksum will always satisfy that checksum afterwards — the check proves nothing about the answer. Evidence only counts when it comes from a verifier the solver did not target. Without that reservation this experiment would have "succeeded" trivially and dishonestly.</p>
-      <p>We ran two independence models: a <strong>strict</strong> one (the honest payload-region model, which is the gate) and a deliberately <strong>generous</strong> one that counts every data-covering checksum with no region or copy filter. A NO-GO that holds under the generous over-count is robust. Gate: a format is GO only if the joint share reaches τ = 0.10 <strong>and</strong> the controls come back empty.</p>
-    </div>
+      <p>We ran two independence models: a <strong>strict</strong> one (the honest payload-region model, which is the gate) and a deliberately <strong>generous</strong> one that counts every data-covering checksum with no region or copy filter. A NO-GO that holds under the generous over-count is robust. Gate: a format is GO only if the joint share reaches τ = 0.10 <strong>and</strong> the controls come back empty.</p></div>
+</details>
+</div>
   </div>
 </section>
 
 <section>
   <div class="wrap">
     <div class="prose">
-      <h2 id="result">Result</h2>
+      <details class="fold vlong"><summary><h2 id="result">Result</h2></summary>
+<div class="vlin">
       <div class="table-scroll"><table><thead><tr><th scope="col">format</th><th scope="col">independent payload verifiers</th><th scope="col">max single (bits)</th><th scope="col">single %</th><th scope="col">joint % (strict)</th><th scope="col">insufficient %</th><th scope="col">joint % (generous)</th><th scope="col">verdict</th></tr></thead><tbody><tr><td>ZIP</td><td>1 × 32 bits</td><td>32</td><td>0.27</td><td><strong>0.00</strong></td><td>0.73</td><td>0.00</td><td>NO-GO</td></tr><tr><td>7Z</td><td>1 × 32 bits</td><td>32</td><td>0.27</td><td><strong>0.00</strong></td><td>0.73</td><td>0.20</td><td>NO-GO</td></tr><tr><td>BZIP2</td><td>1 × 32 bits</td><td>32</td><td>0.27</td><td><strong>0.00</strong></td><td>0.73</td><td>0.00</td><td>NO-GO</td></tr><tr><td>XZ</td><td>1 × 64 bits</td><td>64</td><td>0.47</td><td><strong>0.00</strong></td><td>0.53</td><td>0.00</td><td>NO-GO</td></tr><tr><td>GZIP</td><td>1 × 32 bits</td><td>32</td><td>0.27</td><td><strong>0.00</strong></td><td>0.73</td><td>0.00</td><td>NO-GO</td></tr><tr><td>RAR</td><td>1 × 32 bits</td><td>32</td><td>0.27</td><td><strong>0.00</strong></td><td>0.73</td><td>0.00</td><td>NO-GO</td></tr><tr><td>ISO</td><td>0</td><td>0</td><td>0.00</td><td><strong>0.00</strong></td><td>1.00</td><td>0.00</td><td>NO-GO</td></tr><tr><td>SQLite</td><td>0</td><td>0</td><td>0.00</td><td><strong>0.00</strong></td><td>1.00</td><td>0.00</td><td>NO-GO</td></tr><tr><td>PDF</td><td>0</td><td>0</td><td>0.00</td><td><strong>0.00</strong></td><td>1.00</td><td>0.00</td><td>NO-GO</td></tr><tr><td>TAR</td><td>0</td><td>0</td><td>0.00</td><td><strong>0.00</strong></td><td>1.00</td><td>0.00</td><td>NO-GO</td></tr><tr><td>ZSTD</td><td>0</td><td>0</td><td>0.00</td><td><strong>0.00</strong></td><td>1.00</td><td>0.00</td><td>NO-GO</td></tr><tr><td>LZ4</td><td>0</td><td>0</td><td>0.00</td><td><strong>0.00</strong></td><td>1.00</td><td>0.00</td><td>NO-GO</td></tr></tbody></table></div><p class="note">Table JMV-0, generated by <code>phx-exp0-jmv</code>. τ = 0.10. The single non-zero generous figure — 7Z at 0.20 — is an artefact of the deliberate over-count: 7z's header-region CRCs do not intersect a payload erasure at all, so counting them was never legitimate.</p>
       <figure class="chart">
 <svg viewBox="0 0 720 288" width="100%" role="img" aria-labelledby="ct-wiz172" preserveAspectRatio="xMinYMin meet"><title id="ct-wiz172">Share of erasure cases solvable by combining independent verifiers</title><desc>The joint-sufficient share under the strict model, per format. Every bar is zero. The gate threshold τ = 0.10 was never approached in any format.</desc><text x="0" y="28" font-size="13" fill="var(--mut)" font-family="ui-monospace,Menlo,Consolas,monospace">ZIP</text><rect x="150" y="15" width="474" height="16" rx="3" fill="var(--bg2)"/><rect x="150" y="15" width="2" height="16" rx="3" fill="var(--recovery-accent)" opacity="0.82"/><text x="634" y="28" font-size="13" font-weight="600" fill="var(--ink)" font-family="ui-monospace,Menlo,Consolas,monospace">0.00</text><text x="0" y="62" font-size="13" fill="var(--mut)" font-family="ui-monospace,Menlo,Consolas,monospace">7Z</text><rect x="150" y="49" width="474" height="16" rx="3" fill="var(--bg2)"/><rect x="150" y="49" width="2" height="16" rx="3" fill="var(--recovery-accent)" opacity="0.82"/><text x="634" y="62" font-size="13" font-weight="600" fill="var(--ink)" font-family="ui-monospace,Menlo,Consolas,monospace">0.00</text><text x="0" y="96" font-size="13" fill="var(--mut)" font-family="ui-monospace,Menlo,Consolas,monospace">XZ</text><rect x="150" y="83" width="474" height="16" rx="3" fill="var(--bg2)"/><rect x="150" y="83" width="2" height="16" rx="3" fill="var(--recovery-accent)" opacity="0.82"/><text x="634" y="96" font-size="13" font-weight="600" fill="var(--ink)" font-family="ui-monospace,Menlo,Consolas,monospace">0.00</text><text x="0" y="130" font-size="13" fill="var(--mut)" font-family="ui-monospace,Menlo,Consolas,monospace">GZIP</text><rect x="150" y="117" width="474" height="16" rx="3" fill="var(--bg2)"/><rect x="150" y="117" width="2" height="16" rx="3" fill="var(--recovery-accent)" opacity="0.82"/><text x="634" y="130" font-size="13" font-weight="600" fill="var(--ink)" font-family="ui-monospace,Menlo,Consolas,monospace">0.00</text><text x="0" y="164" font-size="13" fill="var(--mut)" font-family="ui-monospace,Menlo,Consolas,monospace">BZIP2 / RAR</text><rect x="150" y="151" width="474" height="16" rx="3" fill="var(--bg2)"/><rect x="150" y="151" width="2" height="16" rx="3" fill="var(--recovery-accent)" opacity="0.82"/><text x="634" y="164" font-size="13" font-weight="600" fill="var(--ink)" font-family="ui-monospace,Menlo,Consolas,monospace">0.00</text><text x="0" y="198" font-size="13" fill="var(--mut)" font-family="ui-monospace,Menlo,Consolas,monospace">ISO / SQLite / PDF</text><rect x="150" y="185" width="474" height="16" rx="3" fill="var(--bg2)"/><rect x="150" y="185" width="2" height="16" rx="3" fill="var(--recovery-accent)" opacity="0.82"/><text x="634" y="198" font-size="13" font-weight="600" fill="var(--ink)" font-family="ui-monospace,Menlo,Consolas,monospace">0.00</text><text x="0" y="232" font-size="13" fill="var(--mut)" font-family="ui-monospace,Menlo,Consolas,monospace">TAR / ZSTD / LZ4</text><rect x="150" y="219" width="474" height="16" rx="3" fill="var(--bg2)"/><rect x="150" y="219" width="2" height="16" rx="3" fill="var(--recovery-accent)" opacity="0.82"/><text x="634" y="232" font-size="13" font-weight="600" fill="var(--ink)" font-family="ui-monospace,Menlo,Consolas,monospace">0.00</text><text x="0" y="266" font-size="13" fill="var(--mut)" font-family="ui-monospace,Menlo,Consolas,monospace">gate threshold τ</text><rect x="150" y="253" width="474" height="16" rx="3" fill="var(--bg2)"/><rect x="150" y="253" width="474" height="16" rx="3" fill="var(--brand-primary)" opacity="1"/><text x="634" y="266" font-size="13" font-weight="600" fill="var(--ink)" font-family="ui-monospace,Menlo,Consolas,monospace">0.10</text></svg>
@@ -245,62 +250,75 @@
 </figure>
       <div class="claim" id="claim-empty-surface"><p class="claim-text">Across all twelve supported formats the joint-sufficient share is 0.00. Every one of them carries at most one independent linear checksum over any single payload region, so no erasure ever needs — or can use — a combination of independent verifiers.</p><p class="claim-src">EXP-0-JMV, Table JMV-0, generated by <code>phx-exp0-jmv</code> · strict and generous independence models · τ = 0.10 · controls empty · VERAQIS 0.2.1</p></div>
       <h3 id="controls">Controls</h3>
-      <div class="table-scroll"><table><thead><tr><th scope="col">control</th><th scope="col">verifiers found</th><th scope="col">joint %</th><th scope="col">empty as required?</th></tr></thead><tbody><tr><td>encrypted content</td><td>0</td><td>0.00</td><td>yes</td></tr><tr><td>maximum-entropy content</td><td>0</td><td>0.00</td><td>yes</td></tr><tr><td>tautology (one verifier, gap wider than its bits)</td><td>1</td><td>0.00</td><td>yes</td></tr></tbody></table></div><p class="note">The controls exist to catch a harness that finds structure where none exists. All three came back empty, so the zeros above are a property of the formats and not of the measurement.</p>
-    </div>
+      <div class="table-scroll"><table><thead><tr><th scope="col">control</th><th scope="col">verifiers found</th><th scope="col">joint %</th><th scope="col">empty as required?</th></tr></thead><tbody><tr><td>encrypted content</td><td>0</td><td>0.00</td><td>yes</td></tr><tr><td>maximum-entropy content</td><td>0</td><td>0.00</td><td>yes</td></tr><tr><td>tautology (one verifier, gap wider than its bits)</td><td>1</td><td>0.00</td><td>yes</td></tr></tbody></table></div><p class="note">The controls exist to catch a harness that finds structure where none exists. All three came back empty, so the zeros above are a property of the formats and not of the measurement.</p></div>
+</details>
+</div>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap">
     <div class="prose">
-      <h2 id="why">Why formats are built this way</h2>
+      <details class="fold vlong"><summary><h2 id="why">Why formats are built this way</h2></summary>
+<div class="vlin">
       <p>The zeros are not an accident of our sample. Checksums in archive formats are designed for <strong>error detection</strong>, and one checksum per region is exactly enough for that job. Adding a second independent checksum over the same bytes costs space and buys nothing a format designer wanted. Error <em>correction</em> is deliberately left to a separate layer — parity files, RAID, filesystem checksums, recovery records.</p>
       <p>The two columns of zeros on the right of the table say something sharper. ISO, SQLite, PDF, TAR, ZSTD and LZ4 carry <strong>no</strong> independent payload verifier at all. For those formats, byte-level recovery of an erased region cannot be <em>proven</em> by any internal evidence — which is why our work on them is structural and object-level instead: reachability, schema, page and object graphs, rather than arithmetic on bytes.</p>
-      <p>The single-verifier column is worth reading too. Even where a checksum exists, it only ever pins about four bytes (32 bits) or eight (XZ's CRC-64). That is why the <em>single</em> share tops out at 0.47 for XZ and 0.27 elsewhere: most real erasures are simply wider than any one checksum can determine.</p>
-    </div>
+      <p>The single-verifier column is worth reading too. Even where a checksum exists, it only ever pins about four bytes (32 bits) or eight (XZ's CRC-64). That is why the <em>single</em> share tops out at 0.47 for XZ and 0.27 elsewhere: most real erasures are simply wider than any one checksum can determine.</p></div>
+</details>
+</div>
   </div>
 </section>
 
 <section>
   <div class="wrap">
     <div class="prose">
-      <h2 id="instead">What we did instead</h2>
+      <details class="fold vlong"><summary><h2 id="instead">What we did instead</h2></summary>
+<div class="vlin">
       <p>The budget that would have gone into a joint solver went into methods whose surface we had measured and found non-empty:</p>
-      <div class="grid g3"><div class="card"><h3>Prefix salvage</h3><p>A damaged solid archive is recoverable up to the damage — measured at 87 to 501 of 541 files, zero false files.</p><p class="note">Read the measurement →  /research/7z-solid-archive-bit-flip/</p></div><div class="card"><h3>Block-independent salvage</h3><p>Where a format does have per-block checksums, whole blocks can be recovered past a corrupted one and re-verified independently.</p><p class="note">Read the measurement →  /research/recovering-past-corruption-xz-bzip2/</p></div><div class="card"><h3>Exact-copy reconstruction</h3><p>Bytes restored from the owner's own earlier version or duplicate file — exact, never inferred.</p></div></div>
-      <h2 id="why-publish">Why publish a negative result</h2>
+      <div class="grid g3"><div class="card"><h3>Prefix salvage</h3><p>A damaged solid archive is recoverable up to the damage — measured at 87 to 501 of 541 files, zero false files.</p><p class="note">Read the measurement →  /research/7z-solid-archive-bit-flip/</p></div><div class="card"><h3>Block-independent salvage</h3><p>Where a format does have per-block checksums, whole blocks can be recovered past a corrupted one and re-verified independently.</p><p class="note">Read the measurement →  /research/recovering-past-corruption-xz-bzip2/</p></div><div class="card"><h3>Exact-copy reconstruction</h3><p>Bytes restored from the owner's own earlier version or duplicate file — exact, never inferred.</p></div></div></div>
+</details>
+<details class="fold vlong"><summary><h2 id="why-publish">Why publish a negative result</h2></summary>
+<div class="vlin">
       <p>Three reasons, in order of how much they matter to someone evaluating recovery software.</p>
       <ol><li><strong>It is the honest state of the art.</strong> If you are wondering whether some tool can algebraically reconstruct erased bytes from an archive's own checksums, the answer is that the formats do not carry the redundancy for it. That is useful whether or not you ever use our product.</li><li><strong>It is a check on us.</strong> A vendor that only publishes successes is publishing marketing. The measurement that cancels a project is the one that shows the gates are real.</li><li><strong>It saves someone else the work.</strong> The measurement harness and its pre-registration are in the repository. If a format ever ships two independent payload checksums, the number moves and the solver becomes worth building.</li></ol>
-      <div class="callout info">The rule stands even though the surface is empty: if any future case does combine verifiers, the confirming one must come from outside the set that was solved against. An empty result does not retire the principle.</div>
-      <h2 id="reproduce">Reproduce it</h2>
+      <div class="callout info">The rule stands even though the surface is empty: if any future case does combine verifiers, the confirming one must come from outside the set that was solved against. An empty result does not retire the principle.</div></div>
+</details>
+<details class="fold vlong"><summary><h2 id="reproduce">Reproduce it</h2></summary>
+<div class="vlin">
       <div class="terminal"><pre>cargo run -p phx_recovery --bin phx-exp0-jmv --release
 # regenerates Table JMV-0 in BENCHMARKS.md, including the controls</pre></div>
-      <ul class="source-list"><li><a href="/research/joint-verifier-surface-is-empty/data.json">data.json</a> — Table JMV-0, machine-readable</li><li><a href="/reference/evidence-model/">The evidence model</a> — independence, tautology and the bit budget</li></ul>
-    </div>
+      <ul class="source-list"><li><a href="/research/joint-verifier-surface-is-empty/data.json">data.json</a> — Table JMV-0, machine-readable</li><li><a href="/reference/evidence-model/">The evidence model</a> — independence, tautology and the bit budget</li></ul></div>
+</details>
+</div>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap">
-    <h2 id="faq">Questions about format redundancy</h2>
+    <details class="fold vlong"><summary><h2 id="faq">Questions about format redundancy</h2></summary>
+<div class="vlin">
     <div class="faq">
       <div class="qa"><h3>Can lost bytes be reconstructed from a file format's own checksums?</h3><p>Only within the width of a single checksum — about four bytes for a CRC-32, eight for a CRC-64 — and only when you know exactly which bytes are missing. Combining several checksums to solve a wider gap does not work in practice: across twelve formats we measured, every one carries at most one independent checksum over any given payload region.</p></div>
       <div class="qa"><h3>Which formats carry no payload checksum at all?</h3><p>Of the twelve measured, ISO, SQLite, PDF, TAR, ZSTD and LZ4 have no independent payload verifier. Recovery in those formats has to be structural — object graphs, schemas, page and directory structure — rather than arithmetic on bytes.</p></div>
       <div class="qa"><h3>Why does a checksum only pin four bytes?</h3><p>A 32-bit CRC provides 32 bits of constraint. Four missing bytes are also 32 bits of unknown, so the system has exactly one solution. Five missing bytes are 40 bits of unknown against 32 bits of constraint — 256 candidates, no way to choose, and no honest tool will pick one.</p></div>
       <div class="qa"><h3>Why publish an experiment that failed?</h3><p>It did not fail — it returned a clear answer, which is that the opportunity is not there. Publishing it documents the real limits of format-internal redundancy, and it demonstrates that our decision gates cancel projects rather than rationalising them.</p></div>
-    </div>
-  </div>
+    </div></div>
+</details>
+</div>
 </section>
 
 <section>
   <div class="wrap">
     <div class="prose">
-      <h2 id="cite">How to cite this</h2>
+      <details class="fold vlong"><summary><h2 id="cite">How to cite this</h2></summary>
+<div class="vlin">
       <p>Stable URL, dated, versioned. Quote the numbers with the method attached — every figure
         above is tied to the experiment that produced it.</p>
       <div class="terminal"><pre>VERAQIS (2026). We measured 12 file formats for a recovery engine, then cancelled it.
 VERAQIS Research. https://veraqis.tech/research/joint-verifier-surface-is-empty/
-Engine: VERAQIS 0.2.1 · Measured: 20 July 2026 · Experiment: EXP-0-JMV</pre></div>
-    </div>
+Engine: VERAQIS 0.2.1 · Measured: 20 July 2026 · Experiment: EXP-0-JMV</pre></div></div>
+</details>
+</div>
   </div>
 </section>
 
@@ -317,14 +335,16 @@ Engine: VERAQIS 0.2.1 · Measured: 20 July 2026 · Experiment: EXP-0-JMV</pre></
 
 <section class="band">
   <div class="wrap">
-    <h2>Measure your own file instead of guessing</h2>
+    <details class="fold vlong"><summary><h2>Measure your own file instead of guessing</h2></summary>
+<div class="vlin">
     <p class="sub">VERAQIS reports what the surviving bytes can prove and marks the rest unknown. Analysis is free, runs locally, and abstains out loud when the evidence is not there.</p>
     <div class="chips">
       <a class="btn primary" href="/studio/new/">See what's recoverable</a>
       <a class="btn ghost" href="/testing.html">Read the test record</a>
       <a class="btn ghost" href="/contact.html">Join the beta</a>
-    </div>
-  </div>
+    </div></div>
+</details>
+</div>
 </section>
 
 </article>

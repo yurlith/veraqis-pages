@@ -207,7 +207,8 @@
 <section>
   <div class="wrap">
     <div class="prose">
-      <h2 id="contents">What is actually in an index</h2>
+      <details class="fold vlong" open><summary><h2 id="contents">What is actually in an index</h2></summary>
+<div class="vlin">
       <p>An index b-tree stores one record per row: the columns being indexed, followed by the key of the table row they belong to. Nothing else. For a table of messages indexed on a timestamp, the whole index is five pairs:</p>
       <div class="terminal"><pre>CREATE INDEX idx_messages_ts ON messages(ts);
 
@@ -216,15 +217,17 @@
   each entry proves:  a row with rowid 5 existed, and its ts was 4500
   each entry says about the body column:  nothing whatsoever</pre></div>
       <p>That distinction is the whole subject. The index is genuine, independent evidence about <strong>existence</strong> and about <strong>the indexed columns</strong> — and it is silent about every other column in the row. A recovery tool that blurs the two produces something far worse than a gap: a row that looks recovered and is mostly invented.</p>
-      <div class="callout info">This is why index findings are reported in their own section and never enter the recovered-rows list. Not as a presentation choice — as a containment rule. A value that reached the report through the index can never be mistaken for a value that came out of the table.</div>
-    </div>
+      <div class="callout info">This is why index findings are reported in their own section and never enter the recovered-rows list. Not as a presentation choice — as a containment rule. A value that reached the report through the index can never be mistaken for a value that came out of the table.</div></div>
+</details>
+</div>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap">
     <div class="prose">
-      <h2 id="result">The result that matters</h2>
+      <details class="fold vlong"><summary><h2 id="result">The result that matters</h2></summary>
+<div class="vlin">
       <p>The test is the case where the index is all that is left. The table's leaf page was emptied, so the row data is genuinely gone; the index was left intact.</p>
       <figure class="chart">
 <svg viewBox="0 0 720 130" width="100%" role="img" aria-labelledby="cg-81m193" preserveAspectRatio="xMinYMin meet"><title id="cg-81m193">Table emptied, index intact — what comes back</title><desc>On the damaged-table fixture the row recovery is zero and the existence recovery is complete: five rows proven to have existed, with their indexed key, and no payload produced for any of them.</desc><rect x="0" y="4" width="11" height="11" rx="2" fill="var(--recovery-accent)"/><text x="17" y="14" font-size="12" fill="var(--mut)" font-family="ui-monospace,Menlo,Consolas,monospace">entries</text><text x="0" y="37" font-size="13" font-weight="600" fill="var(--ink)" font-family="ui-monospace,Menlo,Consolas,monospace">rows recovered</text><rect x="168" y="24" width="448" height="13" rx="2" fill="var(--bg2)"/><rect x="168" y="24" width="0" height="13" rx="2" fill="var(--recovery-accent)"/><text x="625" y="35" font-size="12" font-weight="600" fill="var(--ink)" font-family="ui-monospace,Menlo,Consolas,monospace">0</text><text x="0" y="62" font-size="13" font-weight="600" fill="var(--ink)" font-family="ui-monospace,Menlo,Consolas,monospace">existence proven</text><rect x="168" y="49" width="448" height="13" rx="2" fill="var(--bg2)"/><rect x="168" y="49" width="448" height="13" rx="2" fill="var(--recovery-accent)"/><text x="625" y="60" font-size="12" font-weight="600" fill="var(--ink)" font-family="ui-monospace,Menlo,Consolas,monospace">5</text><text x="0" y="87" font-size="13" font-weight="600" fill="var(--ink)" font-family="ui-monospace,Menlo,Consolas,monospace">payloads supplied</text><rect x="168" y="74" width="448" height="13" rx="2" fill="var(--bg2)"/><rect x="168" y="74" width="0" height="13" rx="2" fill="var(--recovery-accent)"/><text x="625" y="85" font-size="12" font-weight="600" fill="var(--ink)" font-family="ui-monospace,Menlo,Consolas,monospace">0</text><text x="0" y="112" font-size="13" font-weight="600" fill="var(--ink)" font-family="ui-monospace,Menlo,Consolas,monospace">fabricated values</text><rect x="168" y="99" width="448" height="13" rx="2" fill="var(--bg2)"/><rect x="168" y="99" width="0" height="13" rx="2" fill="var(--recovery-accent)"/><text x="625" y="110" font-size="12" font-weight="600" fill="var(--ink)" font-family="ui-monospace,Menlo,Consolas,monospace">0</text></svg>
@@ -233,15 +236,17 @@
       <div class="claim" id="claim-existence"><p class="claim-text">With the table b-tree yielding nothing, the index still proved that all five rows existed and what each of their timestamps was, and still refused to supply their contents. That is complete recall of existence with zero recall of content — and the report says so explicitly rather than presenting five partial rows.</p><p class="claim-src">EXP-SQL-015, criterion X5 · fixture SQL_GT_006, table leaf emptied · 0 rows recovered, 5 index-only existence entries, rowids 1–5, no fabricated payload, warned explicitly</p></div>
       <p>The undamaged direction is checked too, and it is the more common one in practice: when the table <em>is</em> readable, the index becomes corroboration. All five entries matched rows the table b-tree had already produced independently, which is a second witness to the same fact rather than a new one.</p>
       <div class="table-scroll"><table><thead><tr><th scope="col">fixture</th><th scope="col">rows recovered</th><th scope="col">index confirms a row</th><th scope="col">index-only existence</th></tr></thead><tbody><tr><td><code>index_corroborates_rows</code></td><td>3</td><td><strong>3</strong></td><td>0</td></tr><tr><td><code>index_only_existence</code></td><td><strong>0</strong></td><td>0</td><td><strong>3</strong></td></tr></tbody></table></div><p class="note">Two fixtures, deliberately mirrored. The second asserts a claim the gates can falsify: the table gives nothing, the index gives existence, and the payload column stays empty. A dash and a zero are kept distinct throughout — "this fixture does not exercise that claim" is not the same fact as "it exercised it and found none".</p>
-      <p>The rule is enforced rather than intended. Every index entry reports its content as <em>not reached</em>, corroborated or not; no index entry can populate a row's values; and the property is asserted under fuzzing — 4,000 mutated inputs in the in-repo sweep plus a continuous target — with a check that no input can make an entry claim a payload.</p>
-    </div>
+      <p>The rule is enforced rather than intended. Every index entry reports its content as <em>not reached</em>, corroborated or not; no index entry can populate a row's values; and the property is asserted under fuzzing — 4,000 mutated inputs in the in-repo sweep plus a continuous target — with a check that no input can make an entry claim a payload.</p></div>
+</details>
+</div>
   </div>
 </section>
 
 <section>
   <div class="wrap">
     <div class="prose">
-      <h2 id="traps">Two ways to read an index wrongly</h2>
+      <details class="fold vlong"><summary><h2 id="traps">Two ways to read an index wrongly</h2></summary>
+<div class="vlin">
       <p>Index pages look enough like table pages to invite reusing the table code on them. Both differences below are silent when got wrong — no error, no malformed structure, just quietly incorrect output.</p>
       <h3 id="threshold">1. The overflow threshold is a different formula</h3>
       <p>A record too large for its page spills onto overflow pages, and the size at which that happens is computed differently for index pages than for table leaves. The constants are close enough to be mistaken for each other.</p>
@@ -253,39 +258,48 @@
 </svg><figcaption>A table cell keeps the row key in the cell; an index cell has no such field, and the key is the last column of the record instead. Reading the second as the first produces values, not errors.</figcaption></figure>
       <p>A table-leaf cell is <code>[length][rowid][payload]</code>. An index leaf cell is <code>[length][payload]</code> — no rowid varint at all. The row key is instead the <strong>last column of the record</strong>, because an index key is "the indexed columns followed by the key of the corresponding table row".</p>
       <div class="callout warn"><strong>And that trailing column is a rowid only for rowid tables.</strong> For a <code>WITHOUT ROWID</code> table the index b-tree <em>is</em> the table, and its last column is ordinary data. Reading it as a rowid would fabricate row identities — on exactly the kind of table that already needs special handling. So a rowid is extracted only when the indexed table was independently confirmed to be a rowid table, decided from the root page's type byte rather than from what the schema text calls it.</div>
-      <p>That last clause is the same decision, made in the same place, as the one behind <a href="/sqlite/without-rowid-tables/">the tables our recovery looked past</a> — the byte on the page is the fact, the schema text is the description. Getting it right once fixed a missing table; getting it right here prevented inventing identities.</p>
-      <h2 id="cost">Why it is not on by default</h2>
-      <p>Reading indexes means a second walk over the b-trees, and it is not free: <strong>+18.0%</strong> on the fixture, 14.2 to 16.8 microseconds. The standing rule is that the default path does not pay for capability most runs will not use, so index evidence is requested explicitly. Its cost is measured and reported separately rather than folded into the headline.</p>
-      <h2 id="limits">Limits</h2>
+      <p>That last clause is the same decision, made in the same place, as the one behind <a href="/sqlite/without-rowid-tables/">the tables our recovery looked past</a> — the byte on the page is the fact, the schema text is the description. Getting it right once fixed a missing table; getting it right here prevented inventing identities.</p></div>
+</details>
+<details class="fold vlong"><summary><h2 id="cost">Why it is not on by default</h2></summary>
+<div class="vlin">
+      <p>Reading indexes means a second walk over the b-trees, and it is not free: <strong>+18.0%</strong> on the fixture, 14.2 to 16.8 microseconds. The standing rule is that the default path does not pay for capability most runs will not use, so index evidence is requested explicitly. Its cost is measured and reported separately rather than folded into the headline.</p></div>
+</details>
+<details class="fold vlong"><summary><h2 id="limits">Limits</h2></summary>
+<div class="vlin">
       <ul><li><strong>An index can never return a row.</strong> Existence and the indexed columns are the ceiling; nothing else in the record is in the index to recover.</li><li><strong>Index keys that spill onto overflow pages are skipped and counted</strong>, not decoded from the fragment that fits on the page. An abstention, recorded.</li><li><strong>Corroboration is not independence in every sense.</strong> An index entry confirms a row the table produced, which is a real second witness — but both live in the same file, so neither is evidence against the file having been altered as a whole.</li><li><strong>One fixture family.</strong> This measures the rule and the format handling, not how often an intact index outlives its table in the field.</li></ul>
-      <ul class="source-list"><li><a href="/sqlite/without-rowid-tables/">The table a recovery tool looks past</a> — where the same root-page-type decision was the whole bug</li><li><a href="/sqlite/">SQLite recovery</a> — the rest of the section</li><li><a href="/reference/evidence-model/">The evidence model</a> — why "existence proven, payload unknown" needs to be sayable</li><li><a href="/formats/sqlite/">SQLite format reference</a> — pages, cells and b-trees</li></ul>
-    </div>
+      <ul class="source-list"><li><a href="/sqlite/without-rowid-tables/">The table a recovery tool looks past</a> — where the same root-page-type decision was the whole bug</li><li><a href="/sqlite/">SQLite recovery</a> — the rest of the section</li><li><a href="/reference/evidence-model/">The evidence model</a> — why "existence proven, payload unknown" needs to be sayable</li><li><a href="/formats/sqlite/">SQLite format reference</a> — pages, cells and b-trees</li></ul></div>
+</details>
+</div>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap">
-    <h2 id="faq">Questions about index evidence</h2>
+    <details class="fold vlong"><summary><h2 id="faq">Questions about index evidence</h2></summary>
+<div class="vlin">
     <div class="faq">
       <div class="qa"><h3>Can a SQLite index be used to recover deleted or lost rows?</h3><p>It can prove that a row existed and what its indexed columns contained — nothing more. On a fixture with the table emptied, the index proved all five rows had existed and gave their timestamps, and supplied no other column. An index holds only the indexed columns plus the row key, so the rest of the row is not there to recover.</p></div>
       <div class="qa"><h3>What is stored in a SQLite index b-tree?</h3><p>One record per row, made of the columns being indexed followed by the key of the corresponding table row. For an index on a timestamp column, each entry is a timestamp and a rowid. There is no copy of the other columns anywhere in the index.</p></div>
       <div class="qa"><h3>Is an index entry independent evidence that a row existed?</h3><p>Yes, in the useful sense: it is written separately from the table b-tree, so when both agree they corroborate each other. It is not independent in the stronger sense — both live in the same file, so an index cannot testify that the file as a whole was not altered.</p></div>
       <div class="qa"><h3>Why do index pages need different parsing from table pages?</h3><p>Two differences that are silent when got wrong. The overflow threshold uses a different formula, so the table rule applied to an index mis-classifies which records spill and truncates keys. And an index cell has no rowid varint — the row key is the last column of the record instead.</p></div>
       <div class="qa"><h3>Does the last column of an index entry always give the rowid?</h3><p>No. For a WITHOUT ROWID table the index b-tree is the table itself and the trailing column is ordinary data. Reading it as a rowid would invent row identities, so it is only treated as one when the indexed table has been independently confirmed to be a rowid table from its root page type byte.</p></div>
-    </div>
-  </div>
+    </div></div>
+</details>
+</div>
 </section>
 
 <section>
   <div class="wrap">
     <div class="prose">
-      <h2 id="cite">How to cite this</h2>
+      <details class="fold vlong"><summary><h2 id="cite">How to cite this</h2></summary>
+<div class="vlin">
       <p>Stable URL, dated, versioned. Quote the numbers with the method attached — every figure
         above is tied to the experiment that produced it.</p>
       <div class="terminal"><pre>VERAQIS (2026). What an index proves when the table is gone.
 VERAQIS Research. https://veraqis.tech/sqlite/what-an-index-proves/
-Engine: VERAQIS 0.2.1 · Measured: 4 September 2026 · Experiment: EXP-SQL-015</pre></div>
-    </div>
+Engine: VERAQIS 0.2.1 · Measured: 4 September 2026 · Experiment: EXP-SQL-015</pre></div></div>
+</details>
+</div>
   </div>
 </section>
 
@@ -302,14 +316,16 @@ Engine: VERAQIS 0.2.1 · Measured: 4 September 2026 · Experiment: EXP-SQL-015</
 
 <section class="band">
   <div class="wrap">
-    <h2>See what a database can still prove</h2>
+    <details class="fold vlong"><summary><h2>See what a database can still prove</h2></summary>
+<div class="vlin">
     <p class="sub">VERAQIS reports rows with the evidence behind each one, and reports separately what only survived as existence — never the two mixed together.</p>
     <div class="chips">
       <a class="btn primary" href="/studio/new/">See what's recoverable</a>
       <a class="btn ghost" href="/testing.html">Read the test record</a>
       <a class="btn ghost" href="/contact.html">Join the beta</a>
-    </div>
-  </div>
+    </div></div>
+</details>
+</div>
 </section>
 
 </article>

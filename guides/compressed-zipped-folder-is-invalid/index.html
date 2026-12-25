@@ -182,37 +182,44 @@
 <section>
   <div class="wrap">
     <div class="prose">
-      <h2 id="message">The message, and its relatives</h2>
+      <details class="fold vlong" open><summary><h2 id="message">The message, and its relatives</h2></summary>
+<div class="vlin">
       <div class="terminal"><pre>Compressed (zipped) Folders Error
 Windows cannot open the folder.
 The Compressed (zipped) Folder 'C:\Users\you\Downloads\photos.zip' is invalid.</pre></div>
       <p>The same handler also produces <em>Windows cannot complete the extraction</em> and <em>The compressed (zipped) folder is empty</em> for some of the same causes. None of these messages says <strong>which</strong> part of the archive it could not read, so the useful first step is not a repair — it is finding out which of the causes below you have.</p>
-      <p>Two facts explain most of what follows. A ZIP keeps its table of contents, the <em>central directory</em>, at the very <strong>end</strong> of the file, so anything that cuts the file short removes the index first. And the ZIP support built into File Explorer is old code that implements only the common subset of the format.</p>
-    </div>
+      <p>Two facts explain most of what follows. A ZIP keeps its table of contents, the <em>central directory</em>, at the very <strong>end</strong> of the file, so anything that cuts the file short removes the index first. And the ZIP support built into File Explorer is old code that implements only the common subset of the format.</p></div>
+</details>
+</div>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap">
     <div class="prose">
-      <h2 id="causes">Six causes, most common first</h2>
+      <details class="fold vlong"><summary><h2 id="causes">Six causes, most common first</h2></summary>
+<div class="vlin">
       <div class="table-scroll"><table><thead><tr><th scope="col">Cause</th><th scope="col">How to recognise it</th><th scope="col">Fix</th></tr></thead><tbody><tr><td><strong>1. The download or copy did not finish</strong></td><td>The file is smaller than the source says, or the browser left a <code>.crdownload</code> / <code>.part</code> file. The end of the archive — its index — never arrived.</td><td>Download or copy it again. Nothing on your side can recreate bytes that were never sent, but everything that did arrive is still readable — see <a href="/guides/unexpected-end-of-zip/">unexpected end of archive</a>.</td></tr><tr><td><strong>2. A path inside is too long</strong></td><td>Explorer refuses the whole archive although other tools list it fine. The archive contains deeply nested folders or very long file names.</td><td>Move the ZIP to a short location such as <code>C:\z\</code> and extract there, or use 7-Zip, which is not limited to 260-character paths.</td></tr><tr><td><strong>3. A ZIP feature Explorer does not support</strong></td><td>It was made by 7-Zip, WinZip or a server, often with a password. Other tools open it without complaint.</td><td>Use a full archive tool. AES encryption and compression methods such as LZMA or BZip2 are common reasons; see below.</td></tr><tr><td><strong>4. It is not really a ZIP</strong></td><td>The download was an error page, or the file is another format with a <code>.zip</code> name. A real ZIP starts with the bytes <code>50 4B</code> — the letters <code>PK</code>.</td><td>Check the first bytes. Our <a href="/tools/zip-checker/">ZIP checker</a> does this for you in the browser; <a href="/formats/identification/">how to tell what a file actually is</a> covers the rest.</td></tr><tr><td><strong>5. It was cut at 4 GB</strong></td><td>The ZIP is larger than 4 GB and was saved or copied to a USB stick or card formatted as FAT32, which cannot hold a file that large.</td><td>Copy it to an NTFS or exFAT drive from the original source.</td></tr><tr><td><strong>6. The archive really is damaged</strong></td><td>A complete, unencrypted, real ZIP that also fails in 7-Zip, usually with <em>CRC failed</em>, <em>Headers Error</em> or <em>Can not open the file as archive</em>.</td><td>Recover what can be proven intact — <a href="/guides/repair-corrupted-zip/">what a corrupted ZIP recovery actually looks like</a>.</td></tr></tbody></table></div>
-      <p class="note">Restarting Explorer, running the file troubleshooter or SFC does not change a single byte of the ZIP. If one of those seemed to help, the cause was elsewhere — usually a download that finished in the meantime.</p>
-    </div>
+      <p class="note">Restarting Explorer, running the file troubleshooter or SFC does not change a single byte of the ZIP. If one of those seemed to help, the cause was elsewhere — usually a download that finished in the meantime.</p></div>
+</details>
+</div>
   </div>
 </section>
 
 <section>
   <div class="wrap">
     <div class="prose">
-      <h2 id="check">Five minutes to the real cause</h2>
+      <details class="fold vlong"><summary><h2 id="check">Five minutes to the real cause</h2></summary>
+<div class="vlin">
       <ol>
         <li><strong>Compare the size.</strong> Right-click the file, <em>Properties</em>, and compare <em>Size</em> with what the website, the sender or the original folder shows. Smaller means cause 1 or 5, and nothing else needs checking.</li>
         <li><strong>Try a second tool.</strong> Open the file in 7-Zip or another full archiver. If it opens there, the archive is fine and Explorer is the problem: cause 2 or 3.</li>
         <li><strong>Look at the first bytes.</strong> Drop the file on the <a href="/tools/zip-checker/">ZIP checker</a>. It reads the file in your browser — nothing is uploaded — and tells you whether it is a ZIP at all, whether the central directory is there and which entries pass their CRC-32.</li>
         <li><strong>Only then think about repair.</strong> If the checker finds a missing or damaged index, or entries that fail their checksum, you are in cause 6.</li>
-      </ol>
-      <h2 id="explorer-limits">What the built-in ZIP support does not handle</h2>
+      </ol></div>
+</details>
+<details class="fold vlong"><summary><h2 id="explorer-limits">What the built-in ZIP support does not handle</h2></summary>
+<div class="vlin">
       <p>The ZIP format has grown for more than thirty years; the Compressed Folders code in Windows implements its core. Depending on your Windows version, these are the usual reasons a perfectly healthy archive is called invalid:</p>
       <ul>
         <li><strong>AES encryption.</strong> Password-protected ZIPs made by 7-Zip or WinZip with AES are not opened by the built-in handler on many Windows versions; only the old ZipCrypto scheme is. You still need the password — a different tool only changes whether you can type it in.</li>
@@ -220,19 +227,24 @@ The Compressed (zipped) Folder 'C:\Users\you\Downloads\photos.zip' is invalid.</
         <li><strong>Paths of 260 characters or more.</strong> The classic Windows <code>MAX_PATH</code> limit, counted from the folder you extract into — which is why extracting to <code>C:\z\</code> instead of a deep Downloads folder sometimes fixes it.</li>
         <li><strong>Very large or very old archives.</strong> ZIP64 archives above 4 GB, and archives from unusual writers that bend the format, are handled less reliably than by dedicated tools.</li>
       </ul>
-      <p>Newer Windows 11 builds have broadened archive support, so the same file can open on one PC and be "invalid" on another. That alone is a strong sign the archive is fine.</p>
-      <h2 id="damaged">If it is genuinely damaged</h2>
+      <p>Newer Windows 11 builds have broadened archive support, so the same file can open on one PC and be "invalid" on another. That alone is a strong sign the archive is fine.</p></div>
+</details>
+<details class="fold vlong"><summary><h2 id="damaged">If it is genuinely damaged</h2></summary>
+<div class="vlin">
       <p>Damage and an incomplete download look the same to Explorer and are very different underneath. In a ZIP every entry carries its own CRC-32, so entries that were written completely can be <strong>proven</strong> intact even when the index at the end is gone — the local headers in front of each entry are enough to find them again. That is what VERAQIS does: it rebuilds the inventory from what survives, extracts only entries whose checksum verifies and labels the rest unknown instead of handing you plausible-looking broken files.</p>
-      <div class="callout info">Work on a copy, keep the original untouched, and if the file came from a download, try downloading it again first. A fresh complete copy beats any recovery.</div>
-    </div>
+      <div class="callout info">Work on a copy, keep the original untouched, and if the file came from a download, try downloading it again first. A fresh complete copy beats any recovery.</div></div>
+</details>
+</div>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap">
-    <h2 id="faq">Questions about the &quot;invalid&quot; ZIP message</h2>
-    <div class="faq"><div class="qa"><h3>Does &quot;The Compressed (zipped) Folder is invalid&quot; mean the files are lost?</h3><p>Usually not. Most often the download or copy is incomplete, a path inside is too long for Explorer, or the ZIP uses a feature the built-in extractor does not support. Try a second tool and compare the file size before assuming damage.</p></div><div class="qa"><h3>Why does the ZIP open in 7-Zip but not in Windows?</h3><p>Because the archive is fine and the limitation is in File Explorer: typically AES encryption, a compression method other than Deflate, or a path longer than 260 characters. Extract it with the tool that opens it.</p></div><div class="qa"><h3>Can I fix an invalid ZIP without uploading it anywhere?</h3><p>Yes. The VERAQIS ZIP checker and engine run in your browser: the file is read locally and never leaves your device. They show which entries verify, and recover those with their checksums as evidence.</p></div><div class="qa"><h3>Will restarting Explorer or running SFC fix it?</h3><p>They do not change the ZIP file, so they cannot repair it. If the error disappears afterwards, the file was most likely still being downloaded or copied the first time.</p></div><div class="qa"><h3>The ZIP is password-protected and Windows calls it invalid. What now?</h3><p>It is probably AES-encrypted, which the built-in handler on many Windows versions cannot open. Use 7-Zip or another full archiver and enter the password there. No tool can honestly open it without the password.</p></div></div>
-  </div>
+    <details class="fold vlong"><summary><h2 id="faq">Questions about the &quot;invalid&quot; ZIP message</h2></summary>
+<div class="vlin">
+    <div class="faq"><div class="qa"><h3>Does &quot;The Compressed (zipped) Folder is invalid&quot; mean the files are lost?</h3><p>Usually not. Most often the download or copy is incomplete, a path inside is too long for Explorer, or the ZIP uses a feature the built-in extractor does not support. Try a second tool and compare the file size before assuming damage.</p></div><div class="qa"><h3>Why does the ZIP open in 7-Zip but not in Windows?</h3><p>Because the archive is fine and the limitation is in File Explorer: typically AES encryption, a compression method other than Deflate, or a path longer than 260 characters. Extract it with the tool that opens it.</p></div><div class="qa"><h3>Can I fix an invalid ZIP without uploading it anywhere?</h3><p>Yes. The VERAQIS ZIP checker and engine run in your browser: the file is read locally and never leaves your device. They show which entries verify, and recover those with their checksums as evidence.</p></div><div class="qa"><h3>Will restarting Explorer or running SFC fix it?</h3><p>They do not change the ZIP file, so they cannot repair it. If the error disappears afterwards, the file was most likely still being downloaded or copied the first time.</p></div><div class="qa"><h3>The ZIP is password-protected and Windows calls it invalid. What now?</h3><p>It is probably AES-encrypted, which the built-in handler on many Windows versions cannot open. Use 7-Zip or another full archiver and enter the password there. No tool can honestly open it without the password.</p></div></div></div>
+</details>
+</div>
 </section>
 
 <section>
