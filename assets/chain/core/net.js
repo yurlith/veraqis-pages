@@ -17,6 +17,8 @@ export class Net {
       const d = this.delay[0] + this.rnd() * (this.delay[1] - this.delay[0]); if (this.watch) this.watch({ from, to: name, m, at: this.time, arrives: this.time + d }); this.at(d, () => (this.linked(from, name) ? node.do(() => node.receive(m).catch((e) => { if (e.name !== 'Reject') throw e; })) : 0));
     }
   }
+  /** The world sleeps: the clock jumps, and everything that was planned happens later by the same time. */
+  skip(ms) { this.time += ms; for (const e of this.events) e.t += ms; }
   /** Runs everything that happens until this moment. */
   async run(until) { while (this.events.length && this.events[0].t <= until) { const e = this.next(); this.time = Math.max(this.time, e.t); await e.fn(); } this.time = Math.max(this.time, until); }
   // the events wait in a heap: the earliest one, and among equals the one that was entered first, is always at the top
