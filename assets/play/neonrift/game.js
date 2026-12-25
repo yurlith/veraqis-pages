@@ -27,6 +27,7 @@ import { JOINT } from './joint.js';
 import { attachOnline, withOnline } from './online.js';
 import { createCh6, wants6, modelsWith6, CAST6, FACES6 } from './ch6.js';
 import { createEnvironment } from './environment.js';
+import { withCourse, openLock, lockWaits } from './course.js';
 
 // ---------- physics and hero tuning (level design depends on the contract's numbers) ----------
 const G = 26;                 // gravity, m/s²
@@ -1103,7 +1104,7 @@ function play(api) {
   let touchUI = touchFirst();
   const inp = { wx: 0, wz: 0, mag: 0, jumpHeld: false, jumpPressed: false, actionPressed: false, dashPressed: false, kickPressed: false, guardHeld: false, camYaw: 0, camPitch: 0 };
 
-  const playing = () => mode === 'play' && !paused && !over;
+  const playing = () => mode === 'play' && !paused && !over && gate !== 1;
   function clearInput() {
     keys.clear(); jumpTouch = false; restStick(); touches.clear(); pinch = 0; mouse = null;
     press.jump = press.action = press.dash = press.kick = false;
@@ -1111,7 +1112,7 @@ function play(api) {
     jumpBtn.classList.remove('on'); actBtn.classList.remove('on'); actTouch = false; guardTouch = false;
   }
   function onDown(e) {
-    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.altKey || e.ctrlKey || e.metaKey || gate === 1) return;
     if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
     if (mode === 'intro' && !paused && !e.repeat && !['Escape', 'f', 'F', 'm', 'M', 'Shift', 'Control', 'Alt', 'Meta'].includes(e.key)) {
       e.preventDefault(); skipIntro(); return;
@@ -2653,7 +2654,7 @@ function play(api) {
           if (!au.play('crumble', { at: ev.pos || null, vol: 1, ref: 6 })) { sfx.noise(0.45, 0.16, 1100); sfx.tone(90, 0.3, 'sine', 0.08, 50); }
           shakeCam(0.3);
           break;
-        case 'exit': win(); break;
+        case 'exit': reachExit(); break;
         case 'shot': if (mode !== 'intro') au.shot(ev); break;
         case 'bounce': {
           const i = heroIndex(ev.hero);
@@ -2841,7 +2842,7 @@ function play(api) {
   // ---------- pause ----------
   function togglePause(force) {
     const want = typeof force === 'boolean' ? force : !paused;
-    if (want === paused || over || !W) return;
+    if (want === paused || over || !W || gate === 1) return;
     paused = want;
     au.pause(paused);
     pauseEl.hidden = !paused;
@@ -2856,6 +2857,16 @@ function play(api) {
       if (!touchUI) resumeBtn.focus({ preventScroll: true });
     } else api.stage.focus({ preventScroll: true });
     api.say(paused ? L('Paused.', 'Пауза.') : L('Resumed.', 'Продолжаем.'));
+  }
+
+  // ---------- the portal's lock (course.js): a small question about this level's lesson before the heroes go through ----------
+  let gate = 0;                  // 1 = the lock is open on the screen and the world stands still, 2 = answered
+  let closeGate = null;
+  function reachExit() {
+    if (over || gate === 1) return;
+    if (gate === 2 || N || !Number.isInteger(api.index) || !lockWaits(api.index + 1)) { win(); return; }
+    gate = 1; clearInput(); au.pause(true); api.toasts.textContent = '';
+    try { closeGate = openLock({ host: view, level: api.index + 1, say: (t) => api.say(t), onDone: () => { gate = 2; closeGate = null; au.pause(false); api.stage.focus({ preventScroll: true }); win(); } }); } catch (err) { console.warn('Neon Rift: portal lock off', err); gate = 2; au.pause(false); win(); }
   }
 
   // ---------- win ----------
@@ -2964,7 +2975,7 @@ function play(api) {
   // ---------- frame ----------
   function frame(dt) {
     pollPad();
-    if (paused && !N) {     // online the pause menu opens but the shared world keeps running
+    if ((paused && !N) || gate === 1) {     // online the pause menu opens but the shared world keeps running
       if (needRender) { needRender = false; try { R.render(0); } catch { /* ignore */ } }
       return;
     }
@@ -3224,6 +3235,7 @@ function play(api) {
       fall: (id) => fell({ type: 'void', hero: id || heroes[active].id }),
       emit: (ev) => onEvents([ev]),
       win: () => win(),
+      lock: () => reachExit(),
       raycast: (o, d, m, opt) => W.raycast(new THREE.Vector3(...o), new THREE.Vector3(...d).normalize(), m, opt),
     };
   }
@@ -3346,7 +3358,7 @@ function briefArt(i) {
 const root = document.getElementById('game');
 if (root) {
   root.lang = LANG;
-  const game = new (withBuild(withOnline(withEconomy(Game))))(root, {   // hideout.js: the Hideout and joint missions   // economy.js adds the wallet, quests, shop and level-end chest; online.js the Online menu
+  const game = new (withBuild(withOnline(withEconomy(withCourse(Game)))))(root, {   // hideout.js: the Hideout and joint missions   // economy.js adds the wallet, quests, shop and level-end chest; online.js the Online menu
     id: 'neon-rift',
     title: 'Neon Rift',
     levels: LEVELS,

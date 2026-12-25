@@ -495,3 +495,169 @@
 @media (prefers-reduced-motion:reduce){.nr-mis.is-warn,.nr-mis.is-shake{animation:none}}
 /* on a phone the pictures lie in one row that moves sideways, instead of one below the other */
 @media(max-width:560px){.nr-gallery,.nr-gallery--clips{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:8px;-webkit-overflow-scrolling:touch}.nr-gallery>*{flex:0 0 82%;scroll-snap-align:start;margin:0}}
+
+/* ---------- the course: the portal's lock (course.js) and the lesson on the cards ---------- */
+.nk{position:absolute;inset:0;z-index:8;display:flex;padding:14px;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;background:rgba(6,4,16,.8);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+.nk-card{width:min(860px,100%);margin:auto;padding:18px 22px 20px;border-radius:18px;background:linear-gradient(165deg,#241a4a,#120c28);border:1px solid rgba(167,139,250,.4);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.nk-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.nk-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:10px 26px;align-items:center;margin:10px 0 16px}
+.nk-right{min-width:0}
+.stage .nk-idea{margin:0 0 12px;font-size:15px;line-height:1.5;color:#cfc6ee}
+.stage .nk-card h3{margin:0;font-size:19px;line-height:1.38;color:#fff;font-weight:700}
+.nk-card h3:focus{outline:none}
+.nk-board{min-width:0}
+.nk-pips{display:inline-flex;gap:6px;flex:none}
+.nk-pips i{width:9px;height:9px;border-radius:50%;border:1.5px solid #7f72ae;background:transparent}
+.nk-pips i.on{background:#5eead4;border-color:#5eead4}
+.nk-pips i.now{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.16)}
+.nk-note{min-height:22px;margin-top:12px;font-size:15px;line-height:1.5;color:#e6defc}
+.nk-note:empty{margin:0;min-height:0}
+.nk-note b{color:#fff}
+.nk-note--good b{color:#6ee7b7}.nk-note--bad b{color:#ffb4a8}.nk-note--show b{color:#ffd98a}
+.nk-acts{display:flex;flex-wrap:wrap;gap:10px}
+.nk-gem{color:#a5f3fc}
+.nk [hidden]{display:none!important}
+.stage .nk-read{margin:10px 0 0;text-align:center;font-size:14.5px;color:#d9d0f5}
+.stage .nk-read--big{font-size:16px;color:#fff;font-weight:600;min-height:46px}
+.nk :focus-visible{outline:3px solid var(--g-cyan);outline-offset:3px}
+.nk h3:focus-visible{outline:none}
+.nk-shake{animation:nk-shake .32s ease}
+@keyframes nk-shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+/* lamps: glass over a filament */
+.nk-lamp-row{display:flex;justify-content:center;gap:12px}
+.nk-lamp{display:grid;justify-items:center;gap:5px;padding:0;min-width:52px;border:0;background:none;color:#cfc6ee;font:600 14px/1.2 var(--sans);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.nk-lamp i{width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.5),rgba(255,255,255,0) 26%),radial-gradient(circle at 50% 60%,#3b3551,#191429 70%);box-shadow:inset 0 0 0 2px #5b5180,inset 0 -8px 14px rgba(0,0,0,.45);transition:box-shadow .16s,background .16s}
+.nk-lamp[aria-pressed=true] i,.nk-row-b i.on{background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.95),rgba(255,255,255,0) 26%),radial-gradient(circle at 50% 52%,#fff3c9,#f5b63f 52%,#b86a12)}
+.nk-lamp[aria-pressed=true] i{box-shadow:inset 0 0 0 2px #ffdf95,0 0 26px rgba(255,190,80,.6)}
+.nk-lamp b{font:700 17px/1 var(--mono);color:#fff}
+.nk-lamp span{padding:3px 9px;border-radius:7px;background:rgba(255,255,255,.09);color:#fff}
+.nk-lamp:disabled{cursor:default}
+.nk-lamps--many .nk-lamp-row{gap:4px}.nk-lamps--many .nk-lamp{min-width:0;flex:1 1 0;max-width:46px}.nk-lamps--many .nk-lamp i{width:min(36px,100%);height:auto;aspect-ratio:1}
+.nk-rows{display:grid;gap:8px;margin-bottom:14px}
+.nk-row{display:grid;justify-items:center;gap:4px}
+.nk-row-n:not(:empty){font-size:14px;color:#cfc6ee}
+.nk-row-b{display:flex;gap:12px}
+.nk-row-b i{margin:0 10px;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;font:700 14px/1 var(--mono);font-style:normal;color:#cfc6ee;background:#221a3d;box-shadow:inset 0 0 0 1.5px #54497c}
+.nk-row-b i.on{color:#3a2000;box-shadow:none}
+.nk-rows--many .nk-row{justify-items:stretch;text-align:center}.nk-rows--many .nk-row-b{justify-content:center;gap:4px}.nk-rows--many .nk-row-b i{flex:1 1 0;margin:0 4px;max-width:38px;width:auto;height:auto;aspect-ratio:1}
+/* switches and the door's lamp */
+.nk-gate{display:grid;justify-items:center;gap:14px}
+.nk-switches{display:flex;gap:16px}
+.nk-switch{display:grid;justify-items:center;gap:7px;padding:4px;border:0;background:none;color:#fff;font:700 15px/1 var(--mono);cursor:pointer}
+.nk-switch-k{position:relative;width:42px;height:70px;border-radius:10px;background:linear-gradient(180deg,#e9e6ef,#b9b4c6);box-shadow:inset 0 0 0 1px #fff,0 4px 10px rgba(0,0,0,.45)}
+.nk-switch-k::after{content:'';position:absolute;left:8px;right:8px;top:36px;height:26px;border-radius:5px;background:linear-gradient(180deg,#8f889f,#d5d1dd);box-shadow:0 1px 3px rgba(0,0,0,.5);transition:top .14s}
+.nk-switch[aria-pressed=true] .nk-switch-k::after{top:8px;background:linear-gradient(180deg,#fff,#7ed6b2)}
+.stage .nk-door code{font-size:16px;padding:8px 14px;border-radius:9px;color:#fff;background:rgba(255,255,255,.08)}
+.nk-bulb{width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.5),rgba(255,255,255,0) 26%),radial-gradient(circle at 50% 60%,#3b3551,#191429 70%);box-shadow:inset 0 0 0 2px #5b5180}
+.nk-bulb.on{background:radial-gradient(circle at 34% 28%,#fff,rgba(255,255,255,0) 26%),radial-gradient(circle at 50% 52%,#fff3c9,#f5b63f 52%,#b86a12);box-shadow:0 0 30px rgba(255,190,80,.65)}
+.nk-bulb--q::after{content:'?';display:grid;place-items:center;height:100%;font:700 22px/1 var(--sans);color:#a99bd8}
+/* letters, options, lines */
+.nk-word{display:flex;justify-content:center;gap:10px;margin-bottom:14px}
+.nk-cell{display:grid;justify-items:center;gap:4px;width:58px;padding:8px 4px;border-radius:10px;border:2px solid #5b5180;background:#1a1330;color:#fff;font:700 24px/1.1 var(--sans);cursor:pointer}
+.nk-cell.on{border-color:var(--g-cyan)}
+.nk-cell span{font:600 14px/1 var(--mono);color:#ffd98a}
+.nk-keys{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px}
+.nk-key{display:grid;justify-items:center;align-content:center;min-height:42px;padding:3px 0;border-radius:8px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#fff;font:700 16px/1.1 var(--sans);cursor:pointer}
+.nk-key span{min-height:11px;font:600 11px/1 var(--mono);color:#b9aee0}
+.nk-opts{display:grid;gap:9px}
+.nk-opts--short{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
+.nk-opts--cols{grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.nk-opt,.nk-line{min-height:48px;padding:10px 14px;border-radius:11px;border:1.5px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font:600 16px/1.35 var(--sans);text-align:left;cursor:pointer}
+.nk-opts--short .nk-opt{text-align:center}
+.nk-opt--col{display:grid;justify-items:center;gap:8px;padding:10px 0;font:700 19px/1 var(--mono)}
+.nk-opt:not(:disabled):hover,.nk-line:not(:disabled):hover,.nk-key:not(:disabled):hover{border-color:var(--g-accent)}
+.nk-opt[aria-pressed=true],.nk-line[aria-pressed=true],.nk-opt.good{border-color:#5eead4;background:rgba(45,160,135,.3)}
+.nk-opt.bad,.nk-opt:disabled:not(.good):not([aria-pressed=true]){opacity:.5}
+.nk-lines{display:grid;gap:8px;margin-top:10px}
+.nk-line{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:center}
+.nk-line-n{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1.5px dashed #7f72ae;font:700 14px/1 var(--mono)}
+.nk-line[aria-pressed=true] .nk-line-n{border:0;background:#5eead4;color:#052420}
+.nk-code{font-family:var(--mono)}
+.nk-chips{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:0 0 14px;padding:0}
+.nk-chips li{padding:7px 11px;border-radius:8px;background:rgba(255,255,255,.09);color:#fff;font-size:15px}
+.nk-chips--code{display:grid;gap:3px;justify-content:stretch;counter-reset:l;padding:9px 12px;border-radius:10px;background:#0c0820}
+.nk-chips--code li{padding:2px 0;background:none;font:600 15px/1.5 var(--mono);counter-increment:l}
+.nk-chips--code li::before{content:counter(l);display:inline-block;width:26px;color:#8d80bb}
+.nk-table{margin:0 auto 14px;border-collapse:collapse;font:600 16px/1 var(--mono);color:#fff}
+.nk-table th,.nk-table td{padding:7px 18px;border-bottom:1px solid rgba(255,255,255,.14);text-align:center}
+.nk-table th{color:#ffd98a}
+/* dials, rings, sliders */
+.nk-ringrow{display:flex;align-items:center;justify-content:center;gap:12px}
+.nk-pm{flex:none;width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(255,255,255,.24);background:rgba(255,255,255,.08);color:#fff;font:600 24px/1 var(--sans);cursor:pointer}
+.nk-pm:disabled{opacity:.4;cursor:default}
+.nk-clock,.nk-ring{width:min(226px,54vw);height:auto;flex:none;touch-action:none}
+.nk-clock{cursor:pointer;border-radius:50%}
+.nk-ring-o{fill:#1b1433;stroke:#6b5f97;stroke-width:1.5}
+.nk-tick{stroke:#8d80bb;stroke-width:1.6}
+.nk svg text{fill:#fff;text-anchor:middle;dominant-baseline:central;font-family:var(--sans)}
+.nk svg .nk-hour{font-size:14px;fill:#dcd4f6}
+.nk svg .nk-ring-k{font-size:26px;font-weight:700}
+.nk-hand{stroke:#ffc861;stroke-width:4;stroke-linecap:round;transform-origin:110px 110px;transition:transform .12s ease-out}
+.nk-hub{fill:#2d2352;stroke:#ffc861;stroke-width:2}
+.nk-ring-in{transform-origin:110px 110px;transition:transform .16s ease-out}
+.nk-ring-in circle{fill:#2d2352;stroke:#a08ee0;stroke-width:1.5}
+.nk svg .nk-ring-p{font-size:13px;font-weight:700}.nk svg .nk-ring-c{font-size:11.5px;fill:#ffd98a}
+.stage .nk-secret{margin:0 0 10px;text-align:center;font:700 16px/1.4 var(--mono);letter-spacing:1px;color:#ffd98a;overflow-wrap:anywhere}
+.stage .nk-open{margin:10px 0 0;min-height:46px;text-align:center;font:700 17px/1.4 var(--mono);letter-spacing:1px;color:#fff}
+.nk-num{display:block;margin-bottom:8px;text-align:center;font:700 34px/1.1 var(--mono);color:#fff}
+.nk-range{width:100%;min-width:0;height:40px;accent-color:#ffc861;touch-action:none}
+.nk-plot{display:block;width:100%;height:auto;border-radius:10px;background:#0c0820}
+.nk-curve{fill:none;stroke:#5ee7ff;stroke-width:2.2}
+.nk-axis{stroke:#6b5f97;stroke-width:1.4}
+.nk-dot{fill:#ffc861}
+/* qubits */
+.nk-q{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:14px;align-items:center}
+.nk-compass{width:100%;height:auto}
+.nk svg .nk-pole{font-size:20px;font-weight:700;fill:#ffd98a}
+.nk-eq{fill:none;stroke:#6b5f97;stroke-dasharray:3 4}
+.nk-arrow{transform-origin:110px 110px;transition:transform .3s ease}
+.nk-arrow line{stroke:#ffc861;stroke-width:4;stroke-linecap:round}.nk-arrow path{fill:#ffc861}
+.nk-track{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:46px;padding:7px 9px;border-radius:10px;background:#0c0820}
+.nk-track-0{font:600 14px/1 var(--mono);color:#cfc6ee}
+.nk-track-g,.nk-track-e,.nk-gatebtn{min-width:38px;height:36px;display:grid;place-items:center;padding:0 7px;border-radius:7px;font:700 15px/1 var(--mono)}
+.nk-track-g{background:#5ee7ff;color:#06222b}
+.nk-track-e{border:1.5px dashed #54497c}
+.nk-track-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.nk-gatebtn{min-width:48px;height:46px;border:1.5px solid #5ee7ff;background:rgba(94,231,255,.1);color:#fff;cursor:pointer}
+.nk-gatebtn:disabled{opacity:.4;cursor:default}
+.nk-bars{display:flex;gap:8px;align-items:stretch;height:150px;margin-top:12px}
+.nk-bar{flex:1 1 0;min-width:0;display:grid;grid-template-rows:auto 1fr auto;gap:4px;justify-items:center;padding:3px 0;border:0;border-radius:8px;background:none;color:#fff;font:700 16px/1 var(--mono);cursor:pointer}
+.nk-bar--p{cursor:default}
+.nk-bar-c{white-space:nowrap;font:600 12px/1 var(--mono);color:#cfc6ee;min-height:12px}
+.nk-bar-b{display:flex;align-items:flex-end;width:100%;max-width:44px;border-bottom:1.5px solid #6b5f97}
+.nk-bar-b i{display:block;width:100%;min-height:1px;border-radius:4px 4px 0 0;background:#8f7bea;transition:height .25s ease}
+.nk-bar--mark .nk-bar-b i{background:#ffc861}
+button.nk-bar:not(:disabled):hover .nk-bar-b i{background:#b7a6ff}
+button.nk-bar.good .nk-bar-b i{background:#5eead4}
+.nk-bars--many{gap:3px}.nk-bars--many .nk-bar{font-size:12px}
+/* the lesson on the level card, the start card and the result */
+.lv-course{display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px;width:100%;padding-top:7px;border-top:1px solid rgba(255,255,255,.12);font-size:13px;line-height:1.35;color:#c9f7ee}
+.lv-course b{color:#5eead4}.lv-course.done b::after{content:' ✓'}
+.lv-course .nk-pips{margin-left:auto}.lv-course .nk-pips i{width:7px;height:7px}
+.lv-learn{display:block;margin-top:4px;font:600 14px/1.4 var(--sans);letter-spacing:0;text-transform:none;color:#c9f7ee}
+.stage .nk-way{margin:14px 0 0;font-size:15px}
+.nk-lesson{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 18px;align-items:center;margin:14px 0 0;padding:14px 16px;border-radius:14px;text-align:left;background:rgba(14,60,62,.62);border:1px solid rgba(94,234,212,.42)}
+.stage .nk-lesson .g-kicker{color:#7ff0dd;text-shadow:none}
+.nk-lesson b{display:block;margin:3px 0;font-size:17px;color:#fff}
+.stage .nk-lesson p:not(.g-kicker){margin:4px 0 0;font-size:14.5px;line-height:1.5;color:#dff8f3}
+.stage a.g-btn{text-decoration:none;color:#fff}
+.nk-lesson--won{max-width:700px;margin:18px auto 0;grid-template-columns:1fr}
+.nk-links{display:flex;flex-wrap:wrap;gap:10px}
+@media (max-width:640px){
+  .nk{padding:8px}
+  .nk-card{padding:14px 14px 16px}
+  .nk-main{grid-template-columns:minmax(0,1fr);gap:16px}
+  .nk-keys{grid-template-columns:repeat(8,minmax(0,1fr))}
+  .stage .nk-card h3{font-size:18px}
+  .nk-lesson{grid-template-columns:1fr}
+  .nk-lesson .g-btn{width:100%}
+  .nk-acts .g-btn{flex:1 1 auto}
+}
+@media (max-height:500px){
+  .nk{padding:6px}.nk-card{padding:10px 16px 12px;width:min(1000px,100%)}
+  .nk-main{margin:6px 0 10px;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:8px 22px}
+  .stage .nk-card h3{font-size:16.5px}.stage .nk-idea{font-size:14px;margin-bottom:8px}
+  .nk-clock,.nk-ring{width:min(190px,48vh)}
+  .nk-bars{height:112px}
+}
+@media (prefers-reduced-motion:reduce){.nk-shake{animation:none}.nk-hand,.nk-ring-in,.nk-arrow,.nk-bar-b i{transition:none}}
