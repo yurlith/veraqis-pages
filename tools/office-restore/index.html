@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Restore Office files from an earlier copy | VERAQIS</title>
+<meta name="description" content="Restore damaged DOCX, XLSX or PPTX content locally using an earlier copy. Download only after the whole file matches your trusted SHA-256.">
+<link rel="canonical" href="https://veraqis.tech/tools/office-restore/">
+<link rel="stylesheet" href="/assets/veraqis.css">
+<link rel="stylesheet" href="/assets/explore.css">
+<link rel="stylesheet" href="./office.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+
+<a class="skip-link" href="#content">Skip to main content</a>
+<header class="vh"><nav aria-label="Main">
+<a class="vlogo" href="/" aria-label="VERAQIS home"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Courses</span></a><a href="/academy/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D Lab</span></a><a href="/play/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Games</span></a><a href="/news/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>News</span></a><a href="/tools/" aria-current="page"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Tools</span></a></div>
+<div class="vactions"><a href="/ru/" hreflang="ru" lang="ru" aria-label="RU: главная страница на русском. Эта страница есть только на английском" title="главная страница на русском. Эта страница есть только на английском">RU</a>
+<a href="/#catalog" aria-label="Search catalog"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Menu" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button><a class="vfallback" href="/#catalog">All</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">All sections</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Close">×</button></div><div class="vmenu"><a href="/"><span>Home</span></a><a href="/#catalog"><span>Find a topic</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Learn</p><div class="vmenu"><a href="/academy/"><span>All courses</span></a><a href="/academy/computer-zero/lamp-and-bit/"><span>First lesson</span></a><a href="/academy/qc-lab/lab3d/"><span>3D lab</span></a><a href="/academy/qc-lab/q100/"><span>Q100 simulator</span></a><a href="/academy/code/"><span>Code: Python and JavaScript</span></a><a href="/academy/profile/"><span>My progress</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Practise and play</p><div class="vmenu"><a href="/play/neon-rift/"><span>Neon Rift</span></a><a href="/play/#arcade"><span>Mini-games</span></a><a href="/chain/"><span>Test blockchain</span></a><a href="/chain/quantum/"><span>Quantum attacks on blockchains</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Tools</p><div class="vmenu"><a href="/studio/engine/"><span>Recover files</span></a><a href="/contracts/" hreflang="ru"><span>Contracts</span> <small class="ven">RU / DE</small></a><a href="/contracts/builder/"><span>Free smart contracts</span></a><a href="/mobile.html"><span>Android app</span></a><a href="/download.html"><span>Downloads</span></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Knowledge and help</p><div class="vmenu"><a href="/news/"><span>News</span></a><a href="/guides/"><span>Guides</span></a><a href="/research/"><span>Research</span></a><a href="/docs.html"><span>Documentation</span></a><a href="/sqlite/"><span>SQLite</span></a><a href="/archives/"><span>Archives</span></a><a href="/contact.html"><span>Contact</span></a><a href="/privacy.html"><span>Privacy</span></a></div></div>
+</div></div></header>
+<main id="content" class="wrap">
+<p class="crumb"><a href="/tools/">Browser tools</a> / Office Restore</p>
+<p class="kicker">Office Restore · Beta 1.0</p>
+<h1>Restore an Office document</h1>
+<p class="lead">Use an earlier copy to replace damaged parts. A download appears only if the complete file matches the SHA-256 you saved before the damage.</p>
+<div class="layout">
+<form class="card" id="repair">
+<label for="current">1. Damaged document</label>
+<input id="current" type="file" accept=".docx,.xlsx,.pptx" required>
+<label for="previous">2. Earlier copy of the same document</label>
+<input id="previous" type="file" accept=".docx,.xlsx,.pptx" required>
+<label for="expected">3. Trusted SHA-256 of the version you want</label>
+<input id="expected" placeholder="64 hexadecimal characters" autocomplete="off" spellcheck="false" required maxlength="80">
+<p>Use a separate record from before the damage. The earlier copy usually has a different hash.</p>
+<div class="actions"><button class="btn primary">Restore and verify</button><button class="btn ghost" type="reset">Clear</button></div>
+<div role="status" id="status"></div>
+<a class="btn primary" id="save" hidden>Download verified copy</a>
+</form>
+<aside>
+<h2>Files stay on this device</h2>
+<p>No uploads or changes to your originals. Only select files you trust. A matching hash does not check for malware or recalculate formulas.</p>
+<p>DOCX, XLSX and PPTX up to 32 MiB each. Requires intact ZIP headers and directory, with identical replacement parts in the earlier copy. No encrypted or ZIP64 files.</p>
+<h2>No original hash?</h2>
+<p><a href="/studio/engine/#fn-recover_semantic">Inspect surviving parts in Studio</a>. You can also record a hash today for future recovery.</p>
+<details><summary>Record a hash for future use</summary>
+<label for="clean">Known good original</label>
+<input type="file" id="clean" accept=".docx,.xlsx,.pptx">
+<output id="digest" for="clean"></output>
+<p>Save this value separately with the document name and version. Never use a hash calculated from a damaged file as proof of the original.</p></details>
+</aside></div>
+<p class="note"><a href="/android/archiver/">Android Archiver</a> · <a href="/engine/recover-office-documents/">Office recovery guide</a> · <a href="/privacy.html">Privacy</a></p>
+</main></body></html>
