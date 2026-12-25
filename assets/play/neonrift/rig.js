@@ -71,6 +71,8 @@ export function makeRigHero(id, makeFallback) {
   const model = {
     root, id, radius: fallback.radius, height: fallback.height, anchors, rig: null,
     update: (t, dt, s) => fallback.update(t, dt, s),
+    // the contacts of its feet this frame (motion.js), for the footsteps and the dust
+    get steps() { return built ? built.steps : fallback.steps; }, get nSteps() { return built ? built.nSteps : fallback.nSteps; },
     dispose() { disposed = true; try { fallback.dispose(); } catch { /* ignore */ } if (built) built.dispose(); root.removeFromParent(); },
   };
   let disposed = false;

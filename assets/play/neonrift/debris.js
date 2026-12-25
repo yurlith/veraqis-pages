@@ -618,6 +618,18 @@ export function createDebris({ scene, fx = {}, raycast, world = null, camera = n
       core.impulse(pos.x, pos.y, pos.z, Math.max(sx, sz) + 1.5, 4 * power, 0.6);
     },
     splash,
+    // a foot comes down at c (x, y, z): two or three small puffs in the colour of the ground, drops on wet ground
+    step(c, size) {
+      const k = amount(c.x, c.y, c.z);
+      if (!k) return;
+      const h = floorHit(c.x, c.y + 0.1, c.z, 0.5);
+      if (!h) return;
+      const kind = groundKind(h);
+      if (kind === 'metal' || kind === 'ice') { if (size < 0.3) return; }
+      const m = String((h.ref && h.ref.src && h.ref.src.m) || '');
+      if (kind === 'wet') { for (let i = 0, n = N(2 + 5 * size, k); i < n; i++) { const a = rnd() * 6.2832; waterDrop(c.x, c.y + 0.03, c.z, Math.cos(a) * 0.8, 1 + rnd(), Math.sin(a) * 0.8, 0.005 + rnd() * 0.006); } return; }
+      puffs(N(1.5 + 3 * size, k), c.x, c.y + 0.03, c.z, kind === 'snow' ? '#f4fbff' : kind === 'ash' ? '#4a3a36' : DUST[m] ? lin(DUST[m]) : dustCol, { speed: 0.35 + size, up: 0.25, s0: 0.05 + 0.1 * size, s1: 0.16 + 0.55 * size, life: 0.55 + 0.4 * size, alpha: 0.32, drag: 3, r: 0.05 });
+    },
     // a hero lands: speed = how fast it came down (m/s), who = hero id
     land(pos, speed, who) {
       if (!pos || speed < 4) return;

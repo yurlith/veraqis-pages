@@ -11,6 +11,7 @@ import { Game, h, hud, loop, toast, reducedMotion, touchFirst, relabelShell } fr
 import { LANG, tr, plural, setLang, fmtNum } from './i18n.js';
 import * as render from './render.js';
 import * as models from './models.js';
+import * as MO from './motion.js';
 import { buildWorld } from './world.js';
 import { LEVELS, ARENA } from './levels.js';
 import { createPickups, POWER, WEAPONS } from './pickups.js';
@@ -441,6 +442,15 @@ function play(api) {
 
   // ---------- heroes ----------
   const ids = (W.heroes && W.heroes.length ? W.heroes : def.heroes || ['vera']).filter((id) => HEROES[id]);
+  // the motion layer (motion.js) feels the level through rays: the ground under every foot, walls for a limp body
+  const mo3 = new THREE.Vector3(); const md3 = new THREE.Vector3();
+  MO.env.calm = reducedMotion(); MO.env.t = 0;
+  MO.env.cast = (x, y, z, dx, dy, dz, len) => {
+    const hit = W.raycast(mo3.set(x, y, z), md3.set(dx, dy, dz), len);
+    if (!hit) return -1;
+    MO.N.x = hit.normal.x; MO.N.y = hit.normal.y; MO.N.z = hit.normal.z;
+    return hit.dist;
+  };
   const heroes = ids.map((id) => {
     const S = heroStats(id, HEROES[id]);   // with the equipment the player wears (economy.js)
     const model = makeRigHero(id, models.makeHero);   // the Blender hero (the procedural one until it loads)
@@ -457,7 +467,8 @@ function play(api) {
       kickT: 0, kickCd: 0, kickHit: false, rollT: 0, slideT: 0, slideV: 0, slideHit: 0, moveDir: new THREE.Vector3(), guard: false,
       glideFuel: GLIDE_TIME, gliding: false, pound: null, poundT: 0, zapT: 0, zapCd: 0, sniffCd: 0,
       speedSm: 0, prev: new THREE.Vector3(), hintShown: false, pw: { shield: 0, speed: 0, magnet: 0, blaster: 0, scatter: 0, rail: 0, frost: 0, nova: 0, arc: 0 }, ammo: 0, bag: {}, guns: new Map(), recoil: 0, swapT: 0,
-      s: { speed: 0, vy: 0, grounded: true, action: 'idle', active: false, blink: false, guard: false },
+      s: { speed: 0, vy: 0, grounded: true, action: 'idle', active: false, blink: false, guard: false, wind: null, want: 0, gdx: 0, gdy: 0, gdz: 0, hitN: 0, hitX: 0, hitZ: 0, hitT: 9, hitBig: false, face: 0, faceTop: 0 },
+      ride: null, rideX: 0, rideY: 0, rideZ: 0, stepT: 0,
     };
   });
   nearFade(scene);
@@ -780,7 +791,11 @@ function play(api) {
   // the last shot's direction: blood and debris fly the way the shot went
   // (wk: the gun, or 'zap'; at: where the last explosion went off)
   const shot = { dir: new THREE.Vector3(0, 0, 1), t: -9, wk: '', at: null };
-  const hitBits = (h, end) => { if (debris && h && h.kind === 'enemy' && h.ref && (h.effect === 'stun' || h.effect === 'damage')) debris.hit(end, h.ref.type, h.ref.variant, shot.dir, shot.wk); };
+  const PUSH_K = { scatter: 5, rail: 9, nova: 8, frost: 1.5, slide: 6, kick: 7 };
+  const hitBits = (h, end) => {
+    if (h && h.kind === 'enemy') MO.push(end.x, end.y, end.z, shot.dir.x, shot.dir.y, shot.dir.z, PUSH_K[shot.wk] || 3.5);
+    if (debris && h && h.kind === 'enemy' && h.ref && (h.effect === 'stun' || h.effect === 'damage')) debris.hit(end, h.ref.type, h.ref.variant, shot.dir, shot.wk);
+  };
   // the target reticle: a ring over whatever the next shot would hit (Vera, or anyone with a blaster)
   const reticle = (() => {
     const cv = document.createElement('canvas'); cv.width = cv.height = 128;
@@ -1786,6 +1801,7 @@ function play(api) {
     const b = hh.body;
     hh.pound = 'land'; hh.poundT = 0.28;
     let n = 0;
+    MO.push(b.pos.x, b.pos.y, b.pos.z, 0, 1, 0, 9, POUND_RADIUS + 1);
     try { n = W.pound(b.pos.clone(), POUND_RADIUS) || 0; } catch { n = 0; }
     if (hh.active) dipCam(1);
     fx.shockwave?.(b.pos.clone().setY(b.pos.y + 0.05), '#ffb347', 3);
@@ -1904,6 +1920,7 @@ function play(api) {
       if (gun.boom) {
         let n = 0;
         shot.at = end.clone();
+        MO.push(end.x, end.y, end.z, 0, 1, 0, 11, gun.boom);
         try { n = W.blast(end, gun.boom, gun.dmg); } catch { n = 0; }
         if (debris) { try { debris.blast(end, gun.boom); } catch { /* ignore */ } }
         fx.shockwave?.(end.clone(), col, gun.boom * 0.6);
@@ -2206,6 +2223,7 @@ function play(api) {
     b.vel.x = tB.x * KNOCK_H * (hh.S.heavy ? 0.6 : 1);
     b.vel.z = tB.z * KNOCK_H * (hh.S.heavy ? 0.6 : 1);
     b.vel.y = KNOCK_V * (hh.S.heavy ? 0.7 : 1);
+    hh.s.hitN++; hh.s.hitT = 0; hh.s.hitBig = dmg > 1 || /^(sweep|ring|train|boss|slam|blast|storm)/.test(ev.kind || ''); hh.s.hitX = tB.x * (hh.S.heavy ? 3 : 6.5); hh.s.hitZ = tB.z * (hh.S.heavy ? 3 : 6.5);     // the body gives way (motion.js)
     b.grounded = false; hh.jumped = true; hh.cut = false; hh.sinceGround = COYOTE + 1;
     fx.burst?.(b.pos.clone().setY(b.pos.y + hh.S.height * 0.6), '#ff5f6d', 18, 4);
     sfx.bad();
@@ -2987,7 +3005,7 @@ function play(api) {
       view.classList.toggle('nr-low', !!(live && motion && ah.hearts === 1 && ah.S.hearts > 1));
       view.classList.toggle('nr-fast', !!(live && motion && (ah.dashT > 0 || ah.slideT > 0 || ah.rollT > 0 || pwLeft(ah, 'speed') > 0)));
     }
-    clock += dt;
+    clock += dt; MO.env.t += dt;
     if (mode === 'play' && !over) st.time += dt;
     shardT = Math.max(0, shardT - dt);
     updWind(dt);
@@ -3048,6 +3066,17 @@ function play(api) {
     try { R.render(dt); } catch (err) { if (debug) console.warn(err); }
     needRender = false;
   }
+  // every real contact of a foot: a sound by surface and weight, a puff of dust when it comes down hard
+  function footsteps(hh, dt) {
+    hh.stepT -= dt;
+    const n = hh.model.nSteps || 0;
+    if (!n || !hh.alive || !near(hh)) return;
+    const light = hh.id === 'pix'; let top = 0;
+    for (let i = 0; i < n; i++) { const c = hh.model.steps[i]; top = Math.max(top, c.v); if (debris && c.v > (light ? 1.3 : hh.S.heavy ? 0.7 : 1.05) && hh.sinceGround < 0.05) { try { debris.step(c, hh.S.heavy ? 0.42 : light ? 0.12 : 0.18); } catch { /* ignore */ } } }
+    if (hh.stepT > 0 || hh.speedSm < 0.6 || hh.dashT > 0 || hh.rollT > 0 || hh.slideT > 0) return;
+    hh.stepT = 0.115;
+    au.footstep(hh, clamp(0.55 + 0.35 * top, 0.5, 1.15));
+  }
   function animateHero(hh, dt) {
     const b = hh.body;
     const air = !b.grounded && (hh.sinceGround > 0.09 || b.vel.y > 0.5);
@@ -3068,9 +3097,27 @@ function play(api) {
     const s = hh.s;
     s.speed = hh.speedSm; s.vy = b.vel.y; s.grounded = !!b.grounded; s.action = a; s.active = hh.active; s.blink = hh.inv > 0;
     s.gun = !!weaponOf(hh); s.firing = hh.zapT > 0; s.wind = wind; s.guard = hh.guard;
+    s.want = hh.yaw; s.hitT += dt;
+    // what the hero stands on, and how far that moved since the last frame (platforms, lifts, crates, other heroes)
+    const g = b.grounded ? b.ground : null;
+    s.gdx = s.gdy = s.gdz = 0;
+    if (g && g.kind !== 'static' && typeof g.x === 'number') {
+      if (g === hh.ride) { s.gdx = g.x - hh.rideX; s.gdy = g.y - hh.rideY; s.gdz = g.z - hh.rideZ; if (Math.abs(s.gdx) + Math.abs(s.gdy) + Math.abs(s.gdz) > 2) s.gdx = s.gdy = s.gdz = 0; }
+      hh.ride = g; hh.rideX = g.x; hh.rideY = g.y; hh.rideZ = g.z;
+    } else {
+      hh.ride = null;
+      if (N && b.grounded && hh.speedSm < 0.3) { s.gdx = b.pos.x - hh.root.position.x; s.gdy = b.pos.y - hh.root.position.y; s.gdz = b.pos.z - hh.root.position.z; if (Math.abs(s.gdx) + Math.abs(s.gdy) + Math.abs(s.gdz) > 0.6) s.gdx = s.gdy = s.gdz = 0; }   // a team-mate online, standing on something that moves
+    }
+    // pushing: where the face of the crate is, for the hands
+    if (a === 'push') {
+      const fx0 = Math.sin(hh.yawVis); const fz0 = Math.cos(hh.yawVis);
+      const hit = W.raycast(mo3.set(b.pos.x, b.pos.y + 0.55, b.pos.z), md3.set(fx0, 0, fz0), b.radius + 0.9);
+      s.face = hit ? hit.dist : 0; s.faceTop = hit && hit.ref && Number.isFinite(hit.ref.maxY) ? hit.ref.maxY - b.pos.y : 1;
+    }
     hh.root.position.copy(b.pos);
     hh.root.rotation.y = hh.yawVis;
     try { hh.model.update(clock, dt, s); } catch (err) { if (debug) console.warn(err); }
+    footsteps(hh, dt);
     try { paintGun(hh, dt); } catch (err) { if (debug) console.warn(err); }
     au.hero(hh, dt);
   }
