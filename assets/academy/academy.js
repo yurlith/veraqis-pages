@@ -4,6 +4,8 @@
 // SHA-256 digests in the page, progress lives in localStorage ('veraqis.academy'). The optional cloud save
 // (cloud.js) contacts the account service only after the learner signs in.
 
+import { LADDER } from './ranks.js';
+import { draw as drawPhoto, isPhoto } from './photo.js';
 import { levelOf, levelHref, pathHref, progress as pathProgress } from './path.js';
 
 const KEY = 'veraqis.academy';
@@ -11,13 +13,7 @@ const LANG = (document.documentElement.lang || 'en').slice(0, 2) === 'ru' ? 'ru'
 const T = (o) => (o && typeof o === 'object' ? (o[LANG] ?? o.en ?? '') : (o ?? ''));
 const L = (en, ru) => (LANG === 'ru' ? ru : en);
 
-export const RANKS = [
-  [0, { en: 'Intern', ru: 'Стажёр' }],
-  [150, { en: 'Technician', ru: 'Техник' }],
-  [400, { en: 'Recovery engineer', ru: 'Инженер восстановления' }],
-  [800, { en: 'Specialist', ru: 'Специалист' }],
-  [1400, { en: 'Chief recovery officer', ru: 'Главный по восстановлению' }],
-];
+export const RANKS = LADDER;
 
 // ------------------------------------------------------------------ the store
 function load() {
@@ -39,7 +35,7 @@ export function rankOf(points) {
   return { name: T(r[1]), at: r[0], next: next ? { name: T(next[1]), at: next[0] } : null };
 }
 
-function award(id, pts) {
+export function award(id, pts) {
   let got = 0;
   store.set((s) => {
     if (s.done[id]) return;
@@ -273,6 +269,7 @@ function chip() {
     slot.replaceChildren(h('a', { href: (LANG === 'ru' ? '/academy/ru/profile/' : '/academy/profile/') + '?back=' + encodeURIComponent(here), class: 'ac-chip' },
       h('span', { class: 'ac-ava', 'aria-hidden': 'true' }, s.avatar), h('span', {}, s.name || L('Your profile', 'Твой профиль')),
       h('span', { class: 'ac-chip-pts' }, `${s.points} · ${r.name}`)));
+    if (isPhoto(s.photo)) drawPhoto(s.photo, 56, 'ac-photo mini').then((c) => { if (c) slot.querySelector('.ac-ava')?.replaceChildren(c); });
   };
   draw(); addEventListener('academy:change', draw);
   addEventListener('academy:cloud', (e) => { cloud = e.detail; cloud.onStatus(draw); });
@@ -282,44 +279,9 @@ function chip() {
 
 const AVATARS = ['🛰️', '🦊', '🪨', '🔮', '🧭', '🧪', '🛡️', '🗝️', '🐙', '🦉', '⚡', '❄️'];
 function profilePage() {
-  const root = document.getElementById('ac-profile');
-  if (!root) return;
-  const draw = () => {
-    const s = store.get(); const r = rankOf(s.points);
-    const nameIn = h('input', { class: 'ac-input', maxlength: '24', value: s.name, placeholder: L('Nickname', 'Ник'), 'aria-label': L('Nickname', 'Ник') });
-    nameIn.addEventListener('change', () => store.set((x) => { x.name = nameIn.value.replace(/[<>]/g, '').slice(0, 24).trim(); x.metaAt = Date.now(); }));
-    const avas = h('div', { class: 'ac-avas', role: 'group', 'aria-label': L('Avatar', 'Аватар') },
-      AVATARS.map((a) => h('button', { type: 'button', class: 'ac-ava-btn' + (a === s.avatar ? ' on' : ''), 'aria-pressed': String(a === s.avatar), onclick: () => store.set((x) => { x.avatar = a; x.metaAt = Date.now(); }) }, a)));
-    const toNext = r.next ? Math.round((100 * (s.points - r.at)) / (r.next.at - r.at)) : 100;
-    const badges = Object.keys(s.badges);
-    root.replaceChildren(
-      h('div', { class: 'grid g2' },
-        h('div', { class: 'card' }, h('h2', {}, L('You', 'Ты')), h('p', { class: 'ac-big' }, s.avatar, ' ', s.name || L('Anonymous rescuer', 'Безымянный спасатель')),
-          nameIn, avas),
-        h('div', { class: 'card' }, h('h2', {}, L('Progress', 'Прогресс')),
-          h('p', { class: 'ac-big' }, `${s.points} `, h('small', {}, L('points', 'баллов'))),
-          h('p', {}, L('Rank: ', 'Звание: '), h('strong', {}, r.name)),
-          h('div', { class: 'ac-bar', style: `--p:${toNext}%`, role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(toNext) }, h('span', {}, r.next ? L(`${r.next.at - s.points} to ${r.next.name}`, `${r.next.at - s.points} до звания «${r.next.name}»`) : L('Top rank', 'Высшее звание'))),
-          h('p', {}, L('Lessons completed: ', 'Пройдено уроков: '), String(Object.keys(s.lessons).length), ' · ', L('Days in a row: ', 'Дней подряд: '), String(s.streak.n || 0)))),
-      h('h2', {}, L('Badges', 'Значки')),
-      badges.length ? h('ul', { class: 'ac-badges' }, badges.map((b) => h('li', {}, '🏅 ', s.badges[b]))) : h('p', { class: 'note' }, L('Finish a lesson to earn its badge.', 'Пройди урок, чтобы получить его значок.')),
-      h('h2', {}, L('Your data', 'Твои данные')),
-      h('p', { class: 'note' }, L('Progress is kept in this browser. Sign in below to keep it in the cloud too, or export it to move it by hand.', 'Прогресс хранится в этом браузере. Войди ниже, чтобы он сохранялся и в облаке, или экспортируй его, чтобы перенести вручную.')),
-      h('div', { class: 'ac-row' },
-        h('button', { type: 'button', class: 'btn', onclick: () => {
-          const blob = JSON.stringify(store.get());
-          navigator.clipboard?.writeText(blob).then(() => toast(L('Copied to the clipboard', 'Скопировано в буфер обмена')), () => prompt(L('Copy your progress:', 'Скопируй прогресс:'), blob));
-        } }, L('Export progress', 'Экспорт прогресса')),
-        h('button', { type: 'button', class: 'btn ghost', onclick: () => {
-          const t = prompt(L('Paste exported progress:', 'Вставь экспортированный прогресс:'));
-          if (!t) return;
-          try { const o = JSON.parse(t); if (typeof o !== 'object' || typeof o.points !== 'number') throw 0; save({ ...load(), ...o }); dispatchEvent(new CustomEvent('academy:change')); toast(L('Imported', 'Импортировано')); } catch { toast(L('That is not exported progress', 'Это не экспорт прогресса')); }
-        } }, L('Import', 'Импорт')),
-        h('button', { type: 'button', class: 'btn ghost', onclick: () => { if (confirm(L('Erase all progress in this browser?', 'Стереть весь прогресс в этом браузере?'))) { localStorage.removeItem(KEY); dispatchEvent(new CustomEvent('academy:reset')); dispatchEvent(new CustomEvent('academy:change')); } } }, L('Reset', 'Сбросить'))),
-    );
-  };
-  draw(); addEventListener('academy:change', draw);
+  const root = document.getElementById('ac-profile'); if (!root) return;
   root.after(h('div', { id: 'ac-cloud', class: 'card ac-cloud', hidden: true }));
+  import('./profile.js').then((m) => m.mountProfile(root, { store, L, T, h, toast, AVATARS, KEY })).catch((e) => { root.textContent = L('The profile could not load.', 'Профиль не загрузился.'); console.warn('academy profile', e); });
 }
 
 function boot() {
