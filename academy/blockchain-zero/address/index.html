@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; connect-src 'self' https://ethereum-sepolia-rpc.publicnode.com https://base-sepolia-rpc.publicnode.com https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <title>Who sent the coins? | VERAQIS Academy</title>
-<meta name="description" content="Кошелёк подписывает поручение, а сеть проверяет подпись. Отправь Ане перевод и найди в журнале оба адреса и тип подписи. При новом опыте создаются новые уч">
+<meta name="description" content="An address tells a letter carrier where to deliver a letter. A network address identifies an account. A wallet is a tool that signs instructions with a sec">
 <link rel="canonical" href="https://veraqis.tech/academy/blockchain-zero/address/">
 <link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/blockchain-zero/address/">
 <link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/blockchain-zero/address/">
@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="/assets/academy/academy.css" />
 <script type="module" src="/assets/academy/academy.js"></script>
 <link rel="stylesheet" href="/assets/explore.css">
-<link rel="stylesheet" href="/assets/academy/blockchain/course.css"></head>
+<link rel="stylesheet" href="/assets/academy/blockchain/course.css"><script src="/assets/academy/blockchain/start.js" defer></script></head>
 <body>
 <a class="skip-link" href="#content">Skip to main content</a>
 <header class="vh"><nav aria-label="Main">
@@ -32,14 +32,14 @@
 <div role="group" aria-labelledby="vg3"><p id="vg3">Tools</p><div class="vmenu"><a href="/studio/engine/"><span>Recover files</span></a><a href="/contracts/" hreflang="ru"><span>Contracts</span> <small class="ven">RU / DE</small></a><a href="/contracts/builder/"><span>Free smart contracts</span></a><a href="/contracts/check/"><span>Check a smart contract</span></a><a href="/mobile.html"><span>Android app</span></a><a href="/download.html"><span>Downloads</span></a></div></div>
 <div role="group" aria-labelledby="vg4"><p id="vg4">Knowledge and help</p><div class="vmenu"><a href="/news/"><span>News</span></a><a href="/articles/"><span>Articles, one a day</span></a><a href="/guides/"><span>Guides</span></a><a href="/research/"><span>Research</span></a><a href="/docs.html"><span>Documentation</span></a><a href="/sqlite/"><span>SQLite</span></a><a href="/archives/"><span>Archives</span></a><a href="/contact.html"><span>Contact</span></a><a href="/privacy.html"><span>Privacy</span></a></div></div>
 </div></div><script type="module" src="/assets/account.js"></script></header>
-<main class="bc" id="content"><div class="bc-top"><a href="/academy/blockchain-zero/">← Blockchain from zero</a>　<small>02 / 12</small><h1>Who sent the coins?</h1><p>Кошелёк подписывает поручение, а сеть проверяет подпись. Отправь Ане перевод и найди в журнале оба адреса и тип подписи. При новом опыте создаются новые учебные ключи.</p></div>
-<section><h2>1 · Run it locally</h2><p>A fresh VERAQIS network starts on every run. VQT are practice coins. No wallet is needed.</p>
+<main class="bc" id="content"><div class="bc-top"><a href="/academy/blockchain-zero/">← Blockchain from zero</a>　<small>02 / 12</small><h1>Who sent the coins?</h1><p>An address tells a letter carrier where to deliver a letter. A network address identifies an account. A wallet is a tool that signs instructions with a secret key. Others can check the signature without seeing the key.</p><a class="learn-lang" hreflang="ru" href="/academy/ru/blockchain-zero/address/">Читать на русском</a></div><section class="first-step"><h2>Try it without a network</h2><p>What can you share to receive coins?</p><div><button data-right="1">Public address</button><button data-right="0">Secret key</button></div><p role="status" data-why="The sender needs your address. The secret key lets someone sign instructions."></p></section>
+<section><h2>1 · Run it locally</h2><p>A wallet signs an instruction and the network checks it. Send Anya a payment. Find both addresses and the signature type. Each run creates fresh practice keys.</p><p>A fresh VERAQIS network starts on every run. VQT are practice coins. No wallet is needed.</p>
 <div id="ac-widget"></div><noscript>Enable JavaScript for live experiments.</noscript></section>
-<section><h2>2 · Read the public network</h2><p>Найди from и to первой транзакции блока. Пустой to означает создание контракта.</p>
+<section><h2>2 · Read the public network</h2><p>Find from and to on the first transaction. A null to indicates contract creation.</p>
 <p><small>Optional. PublicNode sees your IP and read requests. No local transactions, keys or documents are sent. This is one provider’s view.</small></p>
 <button id="bc-read">Read Sepolia</button><div id="bc-public" role="status"></div></section>
 <div class="bc-bottom"><a class="bc-next" id="bc-next" hidden href="/academy/blockchain-zero/payment/">Next lesson →</a><a href="/chain/">Explore the full tool</a><a href="/academy/blockchain-zero/">All lessons</a></div>
-<script type="application/json" id="lesson-data">{"course": "blockchain-zero", "slug": "address", "badge": "Who sent the coins?", "bonus": 10, "tasks": [], "widget": {"name": "blockchain", "goal": true, "points": 20, "opts": {"n": 2, "question": "Что подтверждает подпись платежа?", "correct": "Поручение подписано соответствующим ключом", "wrong": "Паспортное имя отправителя", "explain": "Связь ключа с человеком требует отдельного подтверждения."}}}</script></main>
+<script type="application/json" id="lesson-data">{"course": "blockchain-zero", "slug": "address", "badge": "Who sent the coins?", "bonus": 10, "tasks": [], "widget": {"name": "blockchain", "goal": true, "points": 20, "opts": {"n": 2, "question": "What does the payment signature establish?", "correct": "The instruction was signed with the matching key", "wrong": "The legal name of the sender", "explain": "Linking a key to a person needs separate evidence."}}}</script></main>
 <footer>
   <div class="wrap">
     <div class="cols">

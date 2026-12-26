@@ -1,3 +1,4 @@
+import {field} from '../blockchain/fields.js';
 import {observe} from '../blockchain/public.js';
 const add=(p,tag,t='')=>{const x=document.createElement(tag);x.textContent=t;p.append(x);return x};
 const coins=v=>{const s=String(v).padStart(19,'0');return (s.slice(0,-18)+'.'+s.slice(-18)).replace(/\.?0+$/,'')+' VQT'};
@@ -11,6 +12,14 @@ function display(p,n,r,L){
   const actions={'deposit':'Взнос','early withdrawal':'Раннее снятие','delivery':'Сдача работы','accept':'Приёмка','withdraw':'Выплата','stamp':'Отметка','stamp by Anya':'Отметка Ани','repeat stamp':'Повторная отметка'};
   for(const t of r.trace)row(p,'#'+t.height+' · '+L(t.action,actions[t.action]),(t.ok?yes:no)+(n===10?'':' · '+coins(t.held)));
   if(n===10){show('Text','Текст',r.document);row(p,'SHA-256',r.sha256);show('After adding !','После добавления !',r.changed)}
+  return;
+ }
+ if(n===1){
+  show('Before','До перевода',coins(r.recipientBefore));
+  show('Added','Прибавили',coins(BigInt(r.recipientAfter)-BigInt(r.recipientBefore)));
+  show('After','После перевода',coins(r.recipientAfter));
+  add(p,'p',L('Each computer has a page number. A number alone cannot tell you what is written there.','У каждого компьютера есть номер страницы. По одному номеру нельзя узнать, что написано на странице.'));
+  for(const node of r.nodes)row(p,node.name,'#'+node.height);
   return;
  }
  if(r.nodes)for(const node of r.nodes)row(p,node.name,node.off?L('Offline','Отключён'):'#'+node.height);
@@ -80,9 +89,8 @@ export function mount(slot,{n,L,question,correct,wrong,explain},api){
    const {o,log}=await observe(n,c.signal);
    if(c!==ctrl)return;
    out.replaceChildren();add(out,'b','Ethereum Sepolia · '+new Date().toISOString().slice(11,19)+' UTC');
-   for(const [k,v] of Object.entries(o))row(out,k,v??L('Contract creation','Создание контракта'));
-   const a=add(out,'a',L('Open in explorer ↗','Открыть в обозревателе ↗'));
-   a.href='https://sepolia.etherscan.io/'+(o.transaction?'tx/'+o.transaction:'block/'+o.block);a.rel='noreferrer noopener';a.target='_blank';
+   for(const [k,v] of Object.entries(o))row(out,field(k,L(false,true)),v??L('Contract creation','Создание контракта'));
+   if(o.status) add(out,'p',o.status==='0x1'?L('Execution succeeded. Check who received what.','Исполнение успешно. Проверь получателя и сумму.'):L('Execution failed.','Исполнение завершилось ошибкой.'));
    raw(out,L('RPC methods','Методы RPC'),log);
   }catch{if(c===ctrl)out.textContent=L('No consistent RPC response. Retry or continue locally.','Не удалось получить согласованный ответ RPC. Повтори запрос или продолжи локально.')}
   finally{clearTimeout(t);if(c===ctrl)load.disabled=false}

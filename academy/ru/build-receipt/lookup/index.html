@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; connect-src 'self' https://ethereum-rpc.publicnode.com https://base-rpc.publicnode.com https://ethereum-sepolia-rpc.publicnode.com https://base-sepolia-rpc.publicnode.com https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
-<title>Проследи операцию | VERAQIS Academy</title><meta name="description" content="Оставь ссылку пустой для выбора операции из недавнего блока. Открой обозреватель и вставь полную ссылку обратно. Включённая в блок операция может завершить"><link rel="canonical" href="https://veraqis.tech/academy/ru/build-receipt/lookup/">
+<title>Проследи операцию | VERAQIS Academy</title><meta name="description" content="Блокчейн — общий журнал. Команду в нём называют транзакцией. Как у посылки, у неё есть номер отслеживания. Результат выполнения записан в квитанции. Прилож"><link rel="canonical" href="https://veraqis.tech/academy/ru/build-receipt/lookup/">
 <link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/build-receipt/lookup/">
 <link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/build-receipt/lookup/">
 <link rel="icon" href="/assets/favicon.svg">
@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="/assets/academy/academy.css" />
 <script type="module" src="/assets/academy/academy.js"></script>
 <link rel="stylesheet" href="/assets/explore.css">
-<link rel="stylesheet" href="/assets/academy/blockchain/course.css"><link rel="stylesheet" href="/assets/academy/build/workbench.css"></head>
+<link rel="stylesheet" href="/assets/academy/blockchain/course.css"><link rel="stylesheet" href="/assets/academy/build/workbench.css"><script src="/assets/academy/blockchain/start.js" defer></script></head>
 <body>
 <a class="skip-link" href="#content">Перейти к содержимому</a>
 <header class="vh"><nav aria-label="Главное меню">
@@ -30,10 +30,10 @@
 <div role="group" aria-labelledby="vg3"><p id="vg3">Сервисы</p><div class="vmenu"><a href="/studio/engine/" hreflang="en"><span>Восстановить файлы</span> <small class="ven">EN</small></a><a href="/contracts/"><span>Условия приёмки</span></a><a href="/contracts/builder/ru/"><span>Бесплатные смарт-контракты</span></a><a href="/contracts/check/ru/"><span>Проверка смарт-контракта</span></a><a href="/mobile.html" hreflang="en"><span>Приложение для Android</span> <small class="ven">EN</small></a><a href="/download.html" hreflang="en"><span>Скачать</span> <small class="ven">EN</small></a></div></div>
 <div role="group" aria-labelledby="vg4"><p id="vg4">Знания и помощь</p><div class="vmenu"><a href="/news/ru/"><span>Новости</span></a><a href="/articles/ru/"><span>Статьи, одна в день</span></a><a href="/guides/" hreflang="en"><span>Инструкции</span> <small class="ven">EN</small></a><a href="/research/" hreflang="en"><span>Исследования</span> <small class="ven">EN</small></a><a href="/docs.html" hreflang="en"><span>Документация</span> <small class="ven">EN</small></a><a href="/sqlite/" hreflang="en"><span>SQLite</span> <small class="ven">EN</small></a><a href="/archives/" hreflang="en"><span>Архивы</span> <small class="ven">EN</small></a><a href="/contact.html" hreflang="en"><span>Контакты</span> <small class="ven">EN</small></a><a href="/privacy.html" hreflang="en"><span>Конфиден­циальность</span> <small class="ven">EN</small></a></div></div>
 </div></div><script type="module" src="/assets/account.js"></script></header>
-<main class="bc" id="content"><div class="bc-top"><a href="/academy/ru/build-receipt/">← Проверка транзакций</a>　<small>01 / 04</small><h1>Проследи операцию</h1><p>Оставь ссылку пустой для выбора операции из недавнего блока. Открой обозреватель и вставь полную ссылку обратно. Включённая в блок операция может завершиться отказом.</p></div>
-<section><h2>Собери и проверь</h2><p>Выведи подпись статуса в своём проекте. Проверь отказ при ссылке другой сети. Используй только публичные ссылки обозревателя.</p>
+<main class="bc" id="content"><div class="bc-top"><a href="/academy/ru/build-receipt/">← Проверка транзакций</a>　<small>01 / 04</small><h1>Проследи операцию</h1><p>Блокчейн — общий журнал. Команду в нём называют транзакцией. Как у посылки, у неё есть номер отслеживания. Результат выполнения записан в квитанции. Приложение само найдёт пример.</p><a class="learn-lang" hreflang="en" href="/academy/build-receipt/lookup/">Read in English</a></div><section class="first-step"><h2>Попробуй без сети</h2><p>Что говорит об исполнении команды?</p><div><button data-right="1">Статус в квитанции</button><button data-right="0">Номер отправления</button></div><p role="status" data-why="1 означает успешное исполнение, 0 — ошибку. Получателя и сумму проверяют отдельно."></p></section>
+<details><summary>Для тех, кто пишет код</summary><section><h2>Собери и проверь</h2><p>Выведи подпись статуса в своём проекте. Проверь отказ при ссылке другой сети. Используй только публичные ссылки обозревателя.</p>
 <pre>out.status === 1 ? &#x27;Executed&#x27; : &#x27;Failed&#x27;</pre><p class="lab-label">JavaScript · После успешного запроса найди эти поля в исходниках.</p>
-<p><b>Задание</b>　Какой статус исполнения получен, 0 или 1?</p></section>
+<p><b>Задание</b>　Какой статус исполнения получен, 0 или 1?</p></section></details><p>Параметры уже заполнены. Нажми «Запросить данные». Найди выделенное число и введи его в поле ответа.</p>
 <section><div id="ac-widget"></div><noscript>Для работы с сетью включи JavaScript.</noscript></section>
 <div class="bc-bottom"><a class="bc-next" id="dev-next" hidden href="/academy/ru/build-receipt/logs/">Дальше →</a><a href="/academy/ru/build-receipt/">Все задания</a></div>
 <script type="application/json" id="lesson-data">{"course": "build-receipt", "slug": "lookup", "badge": "Проследи операцию", "bonus": 20, "tasks": [], "widget": {"name": "build", "goal": true, "points": 30, "opts": {"n": 1, "kind": "receipt", "name": "Проверка транзакций", "question": "Какой статус исполнения получен, 0 или 1?", "tip": "1 означает успешное исполнение. 0 означает отказ."}}}</script></main>

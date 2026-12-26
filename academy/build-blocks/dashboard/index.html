@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; connect-src 'self' https://ethereum-rpc.publicnode.com https://base-rpc.publicnode.com https://ethereum-sepolia-rpc.publicnode.com https://base-sepolia-rpc.publicnode.com https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
-<title>Ship the monitor | VERAQIS Academy</title><meta name="description" content="Watch gasUsed. Set a threshold relevant to the block you see and check both sides of it. A gas ratio measures execution capacity used, not a price or a net"><link rel="canonical" href="https://veraqis.tech/academy/build-blocks/dashboard/">
+<title>Ship the monitor | VERAQIS Academy</title><meta name="description" content="Gas measures computational work. A block has a work limit. Utilisation tells you how much of that limit was used."><link rel="canonical" href="https://veraqis.tech/academy/build-blocks/dashboard/">
 <link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/build-blocks/dashboard/">
 <link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/build-blocks/dashboard/">
 <link rel="icon" href="/assets/favicon.svg">
@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="/assets/academy/academy.css" />
 <script type="module" src="/assets/academy/academy.js"></script>
 <link rel="stylesheet" href="/assets/explore.css">
-<link rel="stylesheet" href="/assets/academy/blockchain/course.css"><link rel="stylesheet" href="/assets/academy/build/workbench.css"></head>
+<link rel="stylesheet" href="/assets/academy/blockchain/course.css"><link rel="stylesheet" href="/assets/academy/build/workbench.css"><script src="/assets/academy/blockchain/start.js" defer></script></head>
 <body>
 <a class="skip-link" href="#content">Skip to main content</a>
 <header class="vh"><nav aria-label="Main">
@@ -30,10 +30,10 @@
 <div role="group" aria-labelledby="vg3"><p id="vg3">Tools</p><div class="vmenu"><a href="/studio/engine/"><span>Recover files</span></a><a href="/contracts/" hreflang="ru"><span>Contracts</span> <small class="ven">RU / DE</small></a><a href="/contracts/builder/"><span>Free smart contracts</span></a><a href="/contracts/check/"><span>Check a smart contract</span></a><a href="/mobile.html"><span>Android app</span></a><a href="/download.html"><span>Downloads</span></a></div></div>
 <div role="group" aria-labelledby="vg4"><p id="vg4">Knowledge and help</p><div class="vmenu"><a href="/news/"><span>News</span></a><a href="/articles/"><span>Articles, one a day</span></a><a href="/guides/"><span>Guides</span></a><a href="/research/"><span>Research</span></a><a href="/docs.html"><span>Documentation</span></a><a href="/sqlite/"><span>SQLite</span></a><a href="/archives/"><span>Archives</span></a><a href="/contact.html"><span>Contact</span></a><a href="/privacy.html"><span>Privacy</span></a></div></div>
 </div></div><script type="module" src="/assets/account.js"></script></header>
-<main class="bc" id="content"><div class="bc-top"><a href="/academy/build-blocks/">← Block monitor</a>　<small>04 / 04</small><h1>Ship the monitor</h1><p>Watch gasUsed. Set a threshold relevant to the block you see and check both sides of it. A gas ratio measures execution capacity used, not a price or a network outage.</p></div>
-<section><h2>Build and test</h2><p>Export your HTML, open it and refresh. Add a percent sign to usagePercent in your copy. This is a manual snapshot, with no background alerts.</p>
+<main class="bc" id="content"><div class="bc-top"><a href="/academy/build-blocks/">← Block monitor</a>　<small>04 / 04</small><h1>Ship the monitor</h1><p>Gas measures computational work. A block has a work limit. Utilisation tells you how much of that limit was used.</p><a class="learn-lang" hreflang="ru" href="/academy/ru/build-blocks/dashboard/">Читать на русском</a></div><section class="first-step"><h2>Try it without a network</h2><p>50 out of 100 used. What percentage is that?</p><div><button data-right="1">50%</button><button data-right="0">100%</button></div><p role="status" data-why="Divide usage by the limit and multiply by 100."></p></section>
+<details><summary>For developers</summary><section><h2>Build and test</h2><p>Export your HTML, open it and refresh. Add a percent sign to usagePercent in your copy. This is a manual snapshot, with no background alerts.</p>
 <pre>BigInt(out.gasUsed) * 10000n / BigInt(out.gasLimit)</pre><p class="lab-label">JavaScript · Find the matching fields in the source after a successful read.</p>
-<p><b>Your task</b>　What percentage of the gas limit was used? Truncate to two decimals without the % sign.</p></section>
+<p><b>Your task</b>　What percentage of the gas limit was used? Truncate to two decimals without the % sign.</p></section></details><p>The example is ready. Select “Read network”. Find the highlighted number and enter it in the answer box.</p>
 <section><div id="ac-widget"></div><noscript>Enable JavaScript for the live project.</noscript></section>
 <div class="bc-bottom"><a class="bc-next" id="dev-next" hidden href="/academy/build-blocks/">Course overview →</a><a href="/academy/build-blocks/">All tasks</a></div>
 <script type="application/json" id="lesson-data">{"course": "build-blocks", "slug": "dashboard", "badge": "Ship the monitor", "bonus": 20, "tasks": [], "widget": {"name": "build", "goal": true, "points": 30, "opts": {"n": 4, "kind": "blocks", "name": "Block monitor", "question": "What percentage of the gas limit was used? Truncate to two decimals without the % sign.", "tip": "Use gasUsed × 100 divided by gasLimit. Keep both decimal places."}}}</script></main>

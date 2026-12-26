@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; connect-src 'self' https://ethereum-sepolia-rpc.publicnode.com https://base-sepolia-rpc.publicnode.com https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <title>Когда запись окончательна? | VERAQIS Academy</title>
-<meta name="description" content="In the local model a committed block is final immediately. Send a payment. The experiment verifies a balance proof against the block state root. That check">
+<meta name="description" content="Черновик можно заменить. Окончательной называют запись, которую правила сети считают закреплённой. В нашей модели это происходит сразу после подтверждения ">
 <link rel="canonical" href="https://veraqis.tech/academy/ru/blockchain-zero/finality/">
 <link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/blockchain-zero/finality/">
 <link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/blockchain-zero/finality/">
@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="/assets/academy/academy.css" />
 <script type="module" src="/assets/academy/academy.js"></script>
 <link rel="stylesheet" href="/assets/explore.css">
-<link rel="stylesheet" href="/assets/academy/blockchain/course.css"></head>
+<link rel="stylesheet" href="/assets/academy/blockchain/course.css"><script src="/assets/academy/blockchain/start.js" defer></script></head>
 <body>
 <a class="skip-link" href="#content">Перейти к содержимому</a>
 <header class="vh"><nav aria-label="Главное меню">
@@ -32,14 +32,14 @@
 <div role="group" aria-labelledby="vg3"><p id="vg3">Сервисы</p><div class="vmenu"><a href="/studio/engine/" hreflang="en"><span>Восстановить файлы</span> <small class="ven">EN</small></a><a href="/contracts/"><span>Условия приёмки</span></a><a href="/contracts/builder/ru/"><span>Бесплатные смарт-контракты</span></a><a href="/contracts/check/ru/"><span>Проверка смарт-контракта</span></a><a href="/mobile.html" hreflang="en"><span>Приложение для Android</span> <small class="ven">EN</small></a><a href="/download.html" hreflang="en"><span>Скачать</span> <small class="ven">EN</small></a></div></div>
 <div role="group" aria-labelledby="vg4"><p id="vg4">Знания и помощь</p><div class="vmenu"><a href="/news/ru/"><span>Новости</span></a><a href="/articles/ru/"><span>Статьи, одна в день</span></a><a href="/guides/" hreflang="en"><span>Инструкции</span> <small class="ven">EN</small></a><a href="/research/" hreflang="en"><span>Исследования</span> <small class="ven">EN</small></a><a href="/docs.html" hreflang="en"><span>Документация</span> <small class="ven">EN</small></a><a href="/sqlite/" hreflang="en"><span>SQLite</span> <small class="ven">EN</small></a><a href="/archives/" hreflang="en"><span>Архивы</span> <small class="ven">EN</small></a><a href="/contact.html" hreflang="en"><span>Контакты</span> <small class="ven">EN</small></a><a href="/privacy.html" hreflang="en"><span>Конфиден­циальность</span> <small class="ven">EN</small></a></div></div>
 </div></div><script type="module" src="/assets/account.js"></script></header>
-<main class="bc" id="content"><div class="bc-top"><a href="/academy/ru/blockchain-zero/">← Блокчейн с нуля</a>　<small>06 / 12</small><h1>Когда запись окончательна?</h1><p>In the local model a committed block is final immediately. Send a payment. The experiment verifies a balance proof against the block state root. That check is separate from finality.</p></div>
-<section><h2>1 · Выполни на устройстве</h2><p>Каждый запуск создаёт новую сеть VERAQIS. VQT — учебные монеты. Кошелёк не нужен.</p>
+<main class="bc" id="content"><div class="bc-top"><a href="/academy/ru/blockchain-zero/">← Блокчейн с нуля</a>　<small>06 / 12</small><h1>Когда запись окончательна?</h1><p>Черновик можно заменить. Окончательной называют запись, которую правила сети считают закреплённой. В нашей модели это происходит сразу после подтверждения блока. Корень состояния — отпечаток данных счетов на этот момент.</p><a class="learn-lang" hreflang="en" href="/academy/blockchain-zero/finality/">Read in English</a></div><section class="first-step"><h2>Попробуй без сети</h2><p>С чем сверять доказательство остатка?</p><div><button data-right="1">С отпечатком подтверждённых данных</button><button data-right="0">С черновиком</button></div><p role="status" data-why="Для проверки нужна точка отсчёта, которой ты доверяешь."></p></section>
+<section><h2>1 · Выполни на устройстве</h2><p>В локальной модели блок фиксируется сразу после согласования. Проведи перевод. Опыт сверит доказательство баланса с корнем состояния блока. Это отдельная проверка от самой финальности.</p><p>Каждый запуск создаёт новую сеть VERAQIS. VQT — учебные монеты. Кошелёк не нужен.</p>
 <div id="ac-widget"></div><noscript>Включи JavaScript для опытов.</noscript></section>
-<section><h2>2 · Прочитай публичную сеть</h2><p>Compare block and finalized. These are separate node queries. The latest block may still await finality.</p>
+<section><h2>2 · Прочитай публичную сеть</h2><p>Сравни block и finalized. Это два отдельных запроса к узлу. Последний известный блок может ещё ждать финальности.</p>
 <p><small>По желанию. PublicNode увидит IP и запросы чтения. Местные транзакции, ключи и документы не передаются. Ответ показывает данные одного провайдера.</small></p>
 <button id="bc-read">Запросить Sepolia</button><div id="bc-public" role="status"></div></section>
 <div class="bc-bottom"><a class="bc-next" id="bc-next" hidden href="/academy/ru/blockchain-zero/fees/">Следующий урок →</a><a href="/chain/ru/">Открыть полный инструмент</a><a href="/academy/ru/blockchain-zero/">Все уроки</a></div>
-<script type="application/json" id="lesson-data">{"course": "blockchain-zero", "slug": "finality", "badge": "Когда запись окончательна?", "bonus": 10, "tasks": [], "widget": {"name": "blockchain", "goal": true, "points": 20, "opts": {"n": 6, "question": "What must you trust for a balance proof?", "correct": "The state root of the intended confirmed block", "wrong": "Any root sent with the answer", "explain": "The proof binds a balance to one root. You still need a trusted source for that root."}}}</script></main>
+<script type="application/json" id="lesson-data">{"course": "blockchain-zero", "slug": "finality", "badge": "Когда запись окончательна?", "bonus": 10, "tasks": [], "widget": {"name": "blockchain", "goal": true, "points": 20, "opts": {"n": 6, "question": "Что требуется для доверия доказательству баланса?", "correct": "Корень состояния нужного подтверждённого блока", "wrong": "Любой корень, присланный вместе с ответом", "explain": "Доказательство связывает баланс с конкретным корнем. Сам корень нужно получить из проверенного источника."}}}</script></main>
 <footer>
   <div class="wrap">
     <div class="cols">

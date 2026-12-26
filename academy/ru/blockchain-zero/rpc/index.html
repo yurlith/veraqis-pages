@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; connect-src 'self' https://ethereum-sepolia-rpc.publicnode.com https://base-sepolia-rpc.publicnode.com https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <title>Спроси узел | VERAQIS Academy</title>
-<meta name="description" content="RPC lets programs ask questions. After a payment the app reads Anya’s balance, converts the hexadecimal reply into base units and compares it with the loca">
+<meta name="description" content="Приложение спрашивает компьютер сети о балансе. Такой запрос называют RPC. Ответ может быть записан в другой системе счисления. Например, 0xA означает деся">
 <link rel="canonical" href="https://veraqis.tech/academy/ru/blockchain-zero/rpc/">
 <link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/blockchain-zero/rpc/">
 <link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/blockchain-zero/rpc/">
@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="/assets/academy/academy.css" />
 <script type="module" src="/assets/academy/academy.js"></script>
 <link rel="stylesheet" href="/assets/explore.css">
-<link rel="stylesheet" href="/assets/academy/blockchain/course.css"></head>
+<link rel="stylesheet" href="/assets/academy/blockchain/course.css"><script src="/assets/academy/blockchain/start.js" defer></script></head>
 <body>
 <a class="skip-link" href="#content">Перейти к содержимому</a>
 <header class="vh"><nav aria-label="Главное меню">
@@ -32,14 +32,14 @@
 <div role="group" aria-labelledby="vg3"><p id="vg3">Сервисы</p><div class="vmenu"><a href="/studio/engine/" hreflang="en"><span>Восстановить файлы</span> <small class="ven">EN</small></a><a href="/contracts/"><span>Условия приёмки</span></a><a href="/contracts/builder/ru/"><span>Бесплатные смарт-контракты</span></a><a href="/contracts/check/ru/"><span>Проверка смарт-контракта</span></a><a href="/mobile.html" hreflang="en"><span>Приложение для Android</span> <small class="ven">EN</small></a><a href="/download.html" hreflang="en"><span>Скачать</span> <small class="ven">EN</small></a></div></div>
 <div role="group" aria-labelledby="vg4"><p id="vg4">Знания и помощь</p><div class="vmenu"><a href="/news/ru/"><span>Новости</span></a><a href="/articles/ru/"><span>Статьи, одна в день</span></a><a href="/guides/" hreflang="en"><span>Инструкции</span> <small class="ven">EN</small></a><a href="/research/" hreflang="en"><span>Исследования</span> <small class="ven">EN</small></a><a href="/docs.html" hreflang="en"><span>Документация</span> <small class="ven">EN</small></a><a href="/sqlite/" hreflang="en"><span>SQLite</span> <small class="ven">EN</small></a><a href="/archives/" hreflang="en"><span>Архивы</span> <small class="ven">EN</small></a><a href="/contact.html" hreflang="en"><span>Контакты</span> <small class="ven">EN</small></a><a href="/privacy.html" hreflang="en"><span>Конфиден­циальность</span> <small class="ven">EN</small></a></div></div>
 </div></div><script type="module" src="/assets/account.js"></script></header>
-<main class="bc" id="content"><div class="bc-top"><a href="/academy/ru/blockchain-zero/">← Блокчейн с нуля</a>　<small>08 / 12</small><h1>Спроси узел</h1><p>RPC lets programs ask questions. After a payment the app reads Anya’s balance, converts the hexadecimal reply into base units and compares it with the local state.</p></div>
-<section><h2>1 · Выполни на устройстве</h2><p>Каждый запуск создаёт новую сеть VERAQIS. VQT — учебные монеты. Кошелёк не нужен.</p>
+<main class="bc" id="content"><div class="bc-top"><a href="/academy/ru/blockchain-zero/">← Блокчейн с нуля</a>　<small>08 / 12</small><h1>Спроси узел</h1><p>Приложение спрашивает компьютер сети о балансе. Такой запрос называют RPC. Ответ может быть записан в другой системе счисления. Например, 0xA означает десять. Буква A обозначает 10, а 0x указывает на шестнадцатеричную запись.</p><a class="learn-lang" hreflang="en" href="/academy/blockchain-zero/rpc/">Read in English</a></div><section class="first-step"><h2>Попробуй без сети</h2><p>0xA и 10 в одинаковых единицах равны?</p><div><button data-right="1">Да</button><button data-right="0">Нет</button></div><p role="status" data-why="Меняется запись числа. Количество остаётся тем же."></p></section>
+<section><h2>1 · Выполни на устройстве</h2><p>RPC — способ задать программе вопрос. После платежа запроси баланс Ани. Программа переведёт шестнадцатеричный ответ в целые минимальные единицы и сравнит его с состоянием сети.</p><p>Каждый запуск создаёт новую сеть VERAQIS. VQT — учебные монеты. Кошелёк не нужен.</p>
 <div id="ac-widget"></div><noscript>Включи JavaScript для опытов.</noscript></section>
-<section><h2>2 · Прочитай публичную сеть</h2><p>Find senderBalanceWei. The query pins the selected block height and returns the sender balance at the end of that block.</p>
+<section><h2>2 · Прочитай публичную сеть</h2><p>Найди senderBalanceWei. Запрос использует высоту выбранного блока. Это баланс отправителя в состоянии на конец блока.</p>
 <p><small>По желанию. PublicNode увидит IP и запросы чтения. Местные транзакции, ключи и документы не передаются. Ответ показывает данные одного провайдера.</small></p>
 <button id="bc-read">Запросить Sepolia</button><div id="bc-public" role="status"></div></section>
 <div class="bc-bottom"><a class="bc-next" id="bc-next" hidden href="/academy/ru/blockchain-zero/escrow/">Следующий урок →</a><a href="/chain/ru/requests/">Открыть полный инструмент</a><a href="/academy/ru/blockchain-zero/">Все уроки</a></div>
-<script type="application/json" id="lesson-data">{"course": "blockchain-zero", "slug": "rpc", "badge": "Спроси узел", "bonus": 10, "tasks": [], "widget": {"name": "blockchain", "goal": true, "points": 20, "opts": {"n": 8, "question": "Can hexadecimal and decimal represent one balance?", "correct": "Yes, after converting the number base and units", "wrong": "No, different strings always mean different amounts", "explain": "Convert the number first, then its unit. One VQT contains 10¹⁸ base units."}}}</script></main>
+<script type="application/json" id="lesson-data">{"course": "blockchain-zero", "slug": "rpc", "badge": "Спроси узел", "bonus": 10, "tasks": [], "widget": {"name": "blockchain", "goal": true, "points": 20, "opts": {"n": 8, "question": "Могут ли HEX и привычное число показывать один баланс?", "correct": "Да, если учесть систему счисления и единицы", "wrong": "Нет, разные строки всегда означают разные суммы", "explain": "Сначала преобразуй число, затем учти масштаб единицы. Здесь 1 VQT содержит 10¹⁸ минимальных единиц."}}}</script></main>
 <footer>
   <div class="wrap">
     <div class="cols">

@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; connect-src 'self' https://ethereum-sepolia-rpc.publicnode.com https://base-sepolia-rpc.publicnode.com https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <title>Two independent networks | VERAQIS Academy</title>
-<meta name="description" content="Переведи Ане монеты в сети A. Затем открой независимую сеть B с новым набором учебных счетов. Сравни идентификаторы и балансы. Мост в этом опыте не запуска">
+<meta name="description" content="Two schools keep separate grade books. A grade in one does not appear automatically in the other. Separate networks work the same way. Each has a network I">
 <link rel="canonical" href="https://veraqis.tech/academy/blockchain-zero/networks/">
 <link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/blockchain-zero/networks/">
 <link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/blockchain-zero/networks/">
@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="/assets/academy/academy.css" />
 <script type="module" src="/assets/academy/academy.js"></script>
 <link rel="stylesheet" href="/assets/explore.css">
-<link rel="stylesheet" href="/assets/academy/blockchain/course.css"></head>
+<link rel="stylesheet" href="/assets/academy/blockchain/course.css"><script src="/assets/academy/blockchain/start.js" defer></script></head>
 <body>
 <a class="skip-link" href="#content">Skip to main content</a>
 <header class="vh"><nav aria-label="Main">
@@ -32,14 +32,14 @@
 <div role="group" aria-labelledby="vg3"><p id="vg3">Tools</p><div class="vmenu"><a href="/studio/engine/"><span>Recover files</span></a><a href="/contracts/" hreflang="ru"><span>Contracts</span> <small class="ven">RU / DE</small></a><a href="/contracts/builder/"><span>Free smart contracts</span></a><a href="/contracts/check/"><span>Check a smart contract</span></a><a href="/mobile.html"><span>Android app</span></a><a href="/download.html"><span>Downloads</span></a></div></div>
 <div role="group" aria-labelledby="vg4"><p id="vg4">Knowledge and help</p><div class="vmenu"><a href="/news/"><span>News</span></a><a href="/articles/"><span>Articles, one a day</span></a><a href="/guides/"><span>Guides</span></a><a href="/research/"><span>Research</span></a><a href="/docs.html"><span>Documentation</span></a><a href="/sqlite/"><span>SQLite</span></a><a href="/archives/"><span>Archives</span></a><a href="/contact.html"><span>Contact</span></a><a href="/privacy.html"><span>Privacy</span></a></div></div>
 </div></div><script type="module" src="/assets/account.js"></script></header>
-<main class="bc" id="content"><div class="bc-top"><a href="/academy/blockchain-zero/">← Blockchain from zero</a>　<small>11 / 12</small><h1>Two independent networks</h1><p>Переведи Ане монеты в сети A. Затем открой независимую сеть B с новым набором учебных счетов. Сравни идентификаторы и балансы. Мост в этом опыте не запускается.</p></div>
-<section><h2>1 · Run it locally</h2><p>A fresh VERAQIS network starts on every run. VQT are practice coins. No wallet is needed.</p>
+<main class="bc" id="content"><div class="bc-top"><a href="/academy/blockchain-zero/">← Blockchain from zero</a>　<small>11 / 12</small><h1>Two independent networks</h1><p>Two schools keep separate grade books. A grade in one does not appear automatically in the other. Separate networks work the same way. Each has a network ID.</p><a class="learn-lang" hreflang="ru" href="/academy/ru/blockchain-zero/networks/">Читать на русском</a></div><section class="first-step"><h2>Try it without a network</h2><p>Does a transfer recorded on A automatically appear on B?</p><div><button data-right="1">No</button><button data-right="0">Yes</button></div><p role="status" data-why="Check the other network separately."></p></section>
+<section><h2>1 · Run it locally</h2><p>Pay Anya on network A, then start a separate network B with fresh practice accounts. Compare identifiers and balances. No bridge runs in this experiment.</p><p>A fresh VERAQIS network starts on every run. VQT are practice coins. No wallet is needed.</p>
 <div id="ac-widget"></div><noscript>Enable JavaScript for live experiments.</noscript></section>
-<section><h2>2 · Read the public network</h2><p>Сравни chainId и baseSepoliaId. Высоты двух сетей нельзя использовать как общий счётчик времени.</p>
+<section><h2>2 · Read the public network</h2><p>Compare chainId and baseSepoliaId. The two heights are not a shared clock.</p>
 <p><small>Optional. PublicNode sees your IP and read requests. No local transactions, keys or documents are sent. This is one provider’s view.</small></p>
 <button id="bc-read">Read Sepolia and Base</button><div id="bc-public" role="status"></div></section>
 <div class="bc-bottom"><a class="bc-next" id="bc-next" hidden href="/academy/blockchain-zero/mission/">Next lesson →</a><a href="/chain/">Explore the full tool</a><a href="/academy/blockchain-zero/">All lessons</a></div>
-<script type="application/json" id="lesson-data">{"course": "blockchain-zero", "slug": "networks", "badge": "Two independent networks", "bonus": 10, "tasks": [], "widget": {"name": "blockchain", "goal": true, "points": 20, "opts": {"n": 11, "question": "Достаточно ли квитанции сети A для подтверждения доставки в B?", "correct": "Нет, нужна подтверждённая обработка в B", "wrong": "Да, достаточно одинаковой подписи «Аня»", "explain": "Перенос сообщения требует отдельного механизма. Сверяют исходное событие и результат на целевой стороне."}}}</script></main>
+<script type="application/json" id="lesson-data">{"course": "blockchain-zero", "slug": "networks", "badge": "Two independent networks", "bonus": 10, "tasks": [], "widget": {"name": "blockchain", "goal": true, "points": 20, "opts": {"n": 11, "question": "Does a receipt on A establish delivery on B?", "correct": "No, processing on B must be confirmed", "wrong": "Yes, the same Anya label is enough", "explain": "Relaying needs a separate mechanism. Check both the source event and destination outcome."}}}</script></main>
 <footer>
   <div class="wrap">
     <div class="cols">
