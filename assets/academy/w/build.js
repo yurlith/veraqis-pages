@@ -1,3 +1,4 @@
+import {levels} from '../build/levels.js';
 import {chains,readProject} from '../build/client.js';
 
 // The exported page runs exactly the same client and view, without an Academy dependency.
@@ -96,6 +97,7 @@ function source(config,style){
  return '<!doctype html><html lang="'+(config.ru?'ru':'en')+'"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; connect-src '+hosts+'; base-uri \'none\'; form-action \'none\'"><title>VERAQIS · Web3</title><style>body{background:#f5f6fc;font:16px/1.5 system-ui;margin:0}*{box-sizing:border-box}'+style+'</style><main class="bc"><section id="app"></section></main><script>\nconst chains='+JSON.stringify(chains)+';\nconst config='+data+';\n'+readProject.toString()+'\n'+save.toString()+'\n'+project.toString()+'\ndocument.title=config.name;project(document.getElementById("app"),config);\n</script></html>';
 }
 export function mount(slot,{kind,n,name,lang,L,question,tip},api){
+ const practice=levels(slot,kind,n,L,api);
  const root=document.createElement('div'),extra=document.createElement('div');slot.append(root,extra);
  const next=document.getElementById('dev-next');
  next.hidden=!api.isSolved();
@@ -110,14 +112,16 @@ export function mount(slot,{kind,n,name,lang,L,question,tip},api){
    receipt:[o.status,o.logCount,o.executionFeeWei,o.depth]
   }[kind][n-1];
   const task=add(extra,'div');task.className='challenge';
-  const label=add(task,'label',question),input=add(label,'input');input.className='answer';input.autocomplete='off';input.inputMode='text';
+  const label=add(task,'label','01 · '+question),input=add(label,'input');input.className='answer';input.autocomplete='off';input.inputMode='text';
   const check=add(task,'button',L('Check answer','Проверить ответ')),feedback=add(task,'p');feedback.setAttribute('role','status');
   check.onclick=()=>{
    const value=input.value.trim().replace(',','.');
    if(value!==String(expected)){feedback.textContent=tip;return}
-   api.solved();feedback.textContent=L('Correct. Now change one parameter and compare.','Верно. Теперь измени один параметр и сравни.');check.disabled=true;input.disabled=true;next.hidden=false;
+   api.solved();practice.refresh();advanced.hidden=false;feedback.textContent=L('Correct. Now change one parameter and compare.','Верно. Теперь измени один параметр и сравни.');check.disabled=true;input.disabled=true;next.hidden=false;
   };
   input.onkeydown=e=>{if(e.key==='Enter')check.click()};
+  const advanced=add(extra,"div");advanced.hidden=!api.isSolved();
+  practice.start(advanced,o);
   const style=Array.from(document.styleSheets).filter(s=>/blockchain\/course\.css|build\/workbench\.css/.test(s.href)).map(s=>Array.from(s.cssRules,r=>r.cssText).join('\n')).join('\n');
   const html=source(opts,style);
   const exportBtn=add(extra,'button',L('Download my app · HTML','Скачать своё приложение · HTML'));exportBtn.className='export';

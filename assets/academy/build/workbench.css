@@ -18,3 +18,16 @@
 .bc .lab-title{font:700 24px system-ui;margin:0 0 12px}
 .bc .bc-top .micro{letter-spacing:1.5px;color:#aef8e3;font-size:13px}
 @media(max-width:660px){.bc .lab-grid{grid-template-columns:1fr;gap:6px}.bc .lab-out{grid-template-columns:repeat(2,1fr)}.lab-out b{font-size:15px}.lab-out div{padding:10px}}
+.bc .practice-strip{display:flex;flex-wrap:wrap;gap:6px}
+.bc .practice-strip span,.bc .practice-score{display:inline-block;background:#e2f6ee;color:#104b43;font:650 14px/1.4 system-ui;padding:7px 10px;border-radius:10px}
+.bc .practice-strip+small{display:block;margin:8px 0 18px}
+.bc .practice{margin:18px 0;padding:18px;border:1px solid #cfccec;border-radius:16px;background:#f6f5ff;color:#201849;overflow-wrap:anywhere}
+.bc .practice h3{margin:0 0 10px}
+.bc .practice .goal,.bc .practice output{display:block;font-weight:700;overflow-wrap:anywhere}
+.bc .practice output{font-family:monospace;background:#17333d;color:#9bf9d9;padding:12px;border-radius:10px}
+.bc .practice input[type=range]{display:block;width:100%;height:44px;accent-color:#443186;padding:0}
+.bc .practice .again,.bc .practice .choices button{background:white;border:1px solid #78729b;color:#2c245d}
+.bc .practice .choices{display:grid;gap:8px}
+.bc .practice .choices button{text-align:left;white-space:normal;overflow-wrap:anywhere;margin:0}
+.bc .practice .choices button:disabled{opacity:.72}
+.bc .practice .choices button:focus-visible,.bc .practice input:focus-visible{outline:3px solid #107461;outline-offset:3px}
