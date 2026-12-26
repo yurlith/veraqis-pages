@@ -1,3 +1,4 @@
+import {practice} from './practice.js';
 import {cases} from './cases.js';
 const root=document.getElementById('incident');
 const ru=document.documentElement.lang.startsWith('ru');
@@ -111,10 +112,12 @@ if(home){
  }
  reset();
 }
+practice(root,cases);
+if(location.hash==='#practice')document.getElementById('practice').scrollIntoView({block:'start'});
 if(location.hash==='#incident')root.scrollIntoView({block:'start'});
 function syncLanguage(){
  const link=document.querySelector('.learn-lang');
- if(link)link.hash=location.hash==='#incident'?'incident':'';
+ if(link)link.hash=['#incident','#practice'].includes(location.hash)?location.hash:'';
 }
 window.addEventListener('hashchange',syncLanguage);
 syncLanguage();
