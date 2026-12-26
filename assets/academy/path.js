@@ -42,7 +42,7 @@ export const PARTS = [
   { from: 9, to: 12, name: T('First secrets', 'Первые секреты') },
   { from: 13, to: 16, name: T('A secret agreed in the open', 'Секрет, о котором договорились при всех') },
   { from: 17, to: 20, name: T('Fingerprints, seals, a safe channel', 'Отпечатки, печати, защищённый канал') },
-  { from: 21, to: 24, name: T('Qubits', 'Кубиты') },
+  { from: 21, to: 24, name: T('Qubits', 'Кубиты'), before: ['quantum-zero', T('Quantum from zero: ten slow lessons', 'Кванты с нуля: десять неспешных уроков')] },
   { from: 25, to: 28, name: T('What quantum does to locks', 'Что квант делает с замками') },
   { from: 29, to: 30, name: T('Inside the machine', 'Внутри машины') },
 ];

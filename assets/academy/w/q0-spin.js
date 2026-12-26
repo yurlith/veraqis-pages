@@ -1,0 +1,12 @@
+// Lesson 2: a spinning coin has no answer yet; looking makes one, and it stays.
+import { bench } from './c0-kit.js';
+import { coin, bars, h, draw, css } from './q0-kit.js';
+export function mount(el, o, api) {
+  css(); const { L } = o, ui = bench(el, o, api, 4); ui.redo = () => mount(el, o, api);
+  const c = coin(), row = h('div', { class: 'q0-row' }), t = h('p', { class: 'q0-big' }); ui.stage.append(h('div', { class: 'q0-col' }, c.el, t, row)); let looks = 0, value = null, busy = false;
+  const put = (v) => { const x = coin('s'); x.set(v); row.append(x.el); };
+  ui.step(1, L('Set the coin spinning.', 'Закрути монету.')); ui.use(ui.btn(L('Spin', 'Закрутить'), () => { c.spin(); t.textContent = '0? 1?'; ui.ok(L('While it spins, the question “0 or 1?” has no answer.', 'Пока она крутится, на вопрос «0 или 1?» ответа нет.')); ui.step(2, L('Now look: clap your hand on it.', 'А теперь посмотри: прихлопни её ладонью.')); ui.use(ui.btn(L('Look', 'Посмотреть'), first, 'c0-go')); }, 'c0-go'));
+  async function first() { ui.use(); value = draw(0.5); await c.land(value); t.textContent = String(value); put(value); ui.ok(L(`The answer is ${value}. The coin does not spin any more.`, `Ответ: ${value}. Монета больше не крутится.`)); ui.step(3, L('Look again, three times. Will the answer change?', 'Посмотри ещё три раза. Изменится ли ответ?')); ui.use(ui.btn(L('Look again', 'Посмотреть ещё'), () => { looks++; put(value); if (looks < 3) ui.no(L(`Again ${value}.`, `Снова ${value}.`)); else fourth(); }, 'c0-go')); }
+  function fourth() { ui.ok(L(`Always ${value}. The first look decided, the others only read it.`, `Всё время ${value}. Решил первый взгляд, остальные только читают готовый ответ.`)); ui.step(4, L('For a new surprise the coin has to spin again. Do it eight times: spin, then look.', 'Для нового сюрприза монету надо закрутить заново. Сделай так восемь раз: закрутил — посмотрел.')); const b = bars(['0', '1'], { max: 8 }); row.replaceChildren(b.el); let n = 0, one = 0;
+    ui.use(ui.btn(L('Spin and look', 'Закрутить и посмотреть'), async () => { if (busy || n >= 8) return; busy = true; const v = draw(0.5); await c.land(v, 420); busy = false; t.textContent = String(v); n++; one += v; b.set([n - one, one]); if (n === 8) ui.finish(L('Spinning means no answer yet. Looking gives one answer and stops the spinning.', 'Крутится — ответа ещё нет. Посмотрел — ответ появился, и кручение кончилось.'), L('A quantum bit behaves like this too. It is called a qubit.', 'Так ведёт себя и квантовый бит. Его называют кубитом.')); }, 'c0-go')); }
+}

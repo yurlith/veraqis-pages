@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <title>Two switches, one lamp: a cipher you can flip | VERAQIS Academy</title>
 <meta name="description" content="One switch is one bit, the smallest piece of information. Two switches on one lamp make the little machine that modern ciphers are built from." />
@@ -25,6 +25,7 @@
 <!--story--><link rel="stylesheet" href="/assets/academy/story/scene.css"><script type="module" src="/assets/academy/story/scene.js"></script><!--/story-->
 <script type="module" src="/assets/academy/academy.js"></script>
 <link rel="stylesheet" href="/assets/explore.css">
+<!--short--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "The smallest cipher in the world", "description": "Two switches, one lamp, like on your stairs at home. Flip either one, and the lamp changes. This is called exclusive or. Now a trick. One switch is your message, the other one is a secret key. A stranger sees only the lamp. Was the message on or off? He cannot know. Flip with the same key once more, and the message is back.", "thumbnailUrl": "https://veraqis.tech/assets/academy/shorts/crypto-zero--two-switches.jpg", "uploadDate": "2026-12-26T08:00:00Z", "duration": "PT24S", "contentUrl": "https://veraqis.tech/assets/academy/shorts/crypto-zero--two-switches.mp4", "inLanguage": "en", "transcript": "Two switches, one lamp, like on your stairs at home. Flip either one, and the lamp changes. This is called exclusive or. Now a trick. One switch is your message, the other one is a secret key. A stranger sees only the lamp. Was the message on or off? He cannot know. Flip with the same key once more, and the message is back."}</script><!--/short-->
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to main content</a>
@@ -57,6 +58,7 @@
 <div class="wrap">
 <div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
 <figure class="ac-scene ac-pic"><img src="/assets/academy/zero/crypto/two-switches.jpg" alt="Two old porcelain switches on a wall: the left lever points up, the right one points down. The bulb between them is lit." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">The levers point different ways, and the lamp is lit. Turn both the same way, and it goes dark.</figcaption></figure>
+<!--short--><details class="fold ac-short"><summary><h2>Film: 24 seconds</h2></summary><video controls playsinline preload="none" width="720" height="1280" poster="/assets/academy/shorts/crypto-zero--two-switches.jpg" src="/assets/academy/shorts/crypto-zero--two-switches.mp4" aria-label="The smallest cipher in the world"></video></details><!--/short-->
 <div class="ac-story"><p class="who">Why you need this</p><p>A long corridor has a switch at each end. You turn the light on at one end, walk through and turn it off at the other. How does the lamp know what to do?</p><p><a href="#ac-widget">Hands first? Flip a switch ↓</a></p></div>
 <div class="ac-learn"><div class="ac-assoc"><p>A corridor lamp with two switches. Both in the same position: the lamp is dark. In different positions: the lamp is lit. One switch is your message, the other is your key, and the lamp is all that a stranger sees.</p></div>
 <div class="ac-tiny"><p>Write 1 for “up” or “lit” and 0 for “down” or “dark”. The sign ⊕ means “two switches on one lamp”. The message is 1 and the key is 1. The switches are the same, so the lamp is dark:</p><p class="ac-formula">1 ⊕ 1 = 0</p><p>Your friend receives 0 and flips in the same key: 0 ⊕ 1 = 1. The message is back.</p></div>

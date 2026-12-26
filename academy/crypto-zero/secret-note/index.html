@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <title>A secret note: message, cipher, key | VERAQIS Academy</title>
 <meta name="description" content="A note, a box with a lock and a key: the whole of cryptography in miniature. Move one letter one step, and you have made your first cipher." />
@@ -25,6 +25,7 @@
 <!--story--><link rel="stylesheet" href="/assets/academy/story/scene.css"><script type="module" src="/assets/academy/story/scene.js"></script><!--/story-->
 <script type="module" src="/assets/academy/academy.js"></script>
 <link rel="stylesheet" href="/assets/explore.css">
+<!--short--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Your first cipher", "description": "How do you send a secret note through a room full of strangers? Put it in a box, lock it, and give your friend the key. That is all of cryptography. Your first lock is made of letters: move every letter one step. Hello becomes i, f, m, m, p. The strangers read nonsense. Your friend knows the key, one step, and moves the letters back.", "thumbnailUrl": "https://veraqis.tech/assets/academy/shorts/crypto-zero--secret-note.jpg", "uploadDate": "2026-12-26T08:00:00Z", "duration": "PT24S", "contentUrl": "https://veraqis.tech/assets/academy/shorts/crypto-zero--secret-note.mp4", "inLanguage": "en", "transcript": "How do you send a secret note through a room full of strangers? Put it in a box, lock it, and give your friend the key. That is all of cryptography. Your first lock is made of letters: move every letter one step. Hello becomes i, f, m, m, p. The strangers read nonsense. Your friend knows the key, one step, and moves the letters back."}</script><!--/short-->
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to main content</a>
@@ -57,6 +58,7 @@
 <div class="wrap">
 <div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
 <figure class="ac-scene ac-pic"><img src="/assets/academy/zero/crypto/secret-note.jpg" alt="A small wooden box with brass corners stands open, and a folded note sticks out of it. An open brass padlock and a key lie next to the box." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">The note is the message. The box with its lock is the cipher. The key is what you do not give to strangers.</figcaption></figure>
+<!--short--><details class="fold ac-short"><summary><h2>Film: 24 seconds</h2></summary><video controls playsinline preload="none" width="720" height="1280" poster="/assets/academy/shorts/crypto-zero--secret-note.jpg" src="/assets/academy/shorts/crypto-zero--secret-note.mp4" aria-label="Your first cipher"></video></details><!--/short-->
 <div class="ac-story"><p class="who">Why you need this</p><p>Your note travels to a friend through five pairs of hands, and any of them can unfold it. How do you write it so that only your friend understands?</p><p><a href="#ac-widget">Hands first? Turn the brass wheel ↓</a></p></div>
 <div class="ac-learn"><div class="ac-assoc"><p>A note in a box with a lock. The <strong>note</strong> is your message. The <strong>box with the lock</strong> is the cipher, the way of hiding it. The <strong>key</strong> is a small secret that only you and your friend have. Anyone may carry the box: without the key it is just a box.</p></div>
 <div class="ac-tiny"><p>In place of every letter write the next one in the alphabet: C → D, A → B, T → U.</p><p class="ac-formula">CAT → DBU</p><p>Your friend takes one step back and reads: DBU → CAT.</p></div>

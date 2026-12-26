@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <title>Секретная записка: сообщение, шифр, ключ | VERAQIS Academy</title>
 <meta name="description" content="Записка, коробка с замком и ключ — вся криптография в миниатюре. Сдвинь одну букву на один шаг, и твой первый шифр готов." />
@@ -25,6 +25,7 @@
 <!--story--><link rel="stylesheet" href="/assets/academy/story/scene.css"><script type="module" src="/assets/academy/story/scene.js"></script><!--/story-->
 <script type="module" src="/assets/academy/academy.js"></script>
 <link rel="stylesheet" href="/assets/explore.css">
+<!--short--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Your first cipher", "description": "How do you send a secret note through a room full of strangers? Put it in a box, lock it, and give your friend the key. That is all of cryptography. Your first lock is made of letters: move every letter one step. Hello becomes i, f, m, m, p. The strangers read nonsense. Your friend knows the key, one step, and moves the letters back.", "thumbnailUrl": "https://veraqis.tech/assets/academy/shorts/crypto-zero--secret-note.jpg", "uploadDate": "2026-12-26T08:00:00Z", "duration": "PT24S", "contentUrl": "https://veraqis.tech/assets/academy/shorts/crypto-zero--secret-note.mp4", "inLanguage": "en", "transcript": "How do you send a secret note through a room full of strangers? Put it in a box, lock it, and give your friend the key. That is all of cryptography. Your first lock is made of letters: move every letter one step. Hello becomes i, f, m, m, p. The strangers read nonsense. Your friend knows the key, one step, and moves the letters back."}</script><!--/short-->
 </head>
 <body>
 <a class="skip-link" href="#content">Перейти к содержимому</a>
@@ -57,6 +58,7 @@
 <div class="wrap">
 <div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
 <figure class="ac-scene ac-pic"><img src="/assets/academy/zero/crypto/secret-note.jpg" alt="Деревянная шкатулка с латунными уголками открыта, из неё выглядывает сложенная записка. Рядом — открытый латунный замок и ключ." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">Записка — это сообщение. Коробка с замком — шифр. Ключ — то, что не дают чужим.</figcaption></figure>
+<!--short--><details class="fold ac-short"><summary><h2>Видео на 24 секунд, на английском</h2></summary><video controls playsinline preload="none" width="720" height="1280" poster="/assets/academy/shorts/crypto-zero--secret-note.jpg" src="/assets/academy/shorts/crypto-zero--secret-note.mp4" aria-label="Your first cipher"></video></details><!--/short-->
 <div class="ac-story"><p class="who">Зачем это нужно</p><p>Твоя записка идёт к другу через пять пар чужих рук, и каждый может её развернуть. Как написать её так, чтобы понял только друг?</p><p><a href="#ac-widget">Хочешь сначала руками? Поверни латунное колесо ↓</a></p></div>
 <div class="ac-learn"><div class="ac-assoc"><p>Записка в коробке с замком. <strong>Записка</strong> — это сообщение. <strong>Коробка с замком</strong> — шифр, то есть способ его спрятать. <strong>Ключ</strong> — маленький секрет, который есть только у вас двоих. Нести коробку может кто угодно: без ключа это просто коробка.</p></div>
 <div class="ac-tiny"><p>Вместо каждой буквы напишем следующую по алфавиту: К → Л, О → П, Т → У.</p><p class="ac-formula">КОТ → ЛПУ</p><p>Друг шагнёт на одну букву назад и прочитает: ЛПУ → КОТ.</p></div>

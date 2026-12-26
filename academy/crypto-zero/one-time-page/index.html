@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <title>A page used once: the cipher nobody can break | VERAQIS Academy</title>
 <meta name="description" content="There is a cipher that no computer will ever break, however fast it is. It needs a page of random bits that is used once and then burned." />
@@ -25,6 +25,7 @@
 <!--story--><link rel="stylesheet" href="/assets/academy/story/scene.css"><script type="module" src="/assets/academy/story/scene.js"></script><!--/story-->
 <script type="module" src="/assets/academy/academy.js"></script>
 <link rel="stylesheet" href="/assets/explore.css">
+<!--short--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "The cipher nobody can break", "description": "There is a cipher that no computer will ever break. Not even a quantum one. Take a page of random zeros and ones, as long as your message. Mix them with exclusive or. The result is as random as the page. Now every message of this length is equally possible. There is nothing to guess. One rule: use the page once, and burn it. Use it twice, and the secret is gone.", "thumbnailUrl": "https://veraqis.tech/assets/academy/shorts/crypto-zero--one-time-page.jpg", "uploadDate": "2026-12-26T08:00:00Z", "duration": "PT27S", "contentUrl": "https://veraqis.tech/assets/academy/shorts/crypto-zero--one-time-page.mp4", "inLanguage": "en", "transcript": "There is a cipher that no computer will ever break. Not even a quantum one. Take a page of random zeros and ones, as long as your message. Mix them with exclusive or. The result is as random as the page. Now every message of this length is equally possible. There is nothing to guess. One rule: use the page once, and burn it. Use it twice, and the secret is gone."}</script><!--/short-->
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to main content</a>
@@ -57,6 +58,7 @@
 <div class="wrap">
 <div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
 <figure class="ac-scene ac-pic"><img src="/assets/academy/zero/crypto/one-time-page.jpg" alt="A notepad with a page full of zeros and ones. In an iron dish next to it, a page just like it is burning." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">This page has done its job. Nobody will use it again.</figcaption></figure>
+<!--short--><details class="fold ac-short"><summary><h2>Film: 27 seconds</h2></summary><video controls playsinline preload="none" width="720" height="1280" poster="/assets/academy/shorts/crypto-zero--one-time-page.jpg" src="/assets/academy/shorts/crypto-zero--one-time-page.mp4" aria-label="The cipher nobody can break"></video></details><!--/short-->
 <div class="ac-story"><p class="who">Why you need this</p><p>You and a friend are going away for the summer. Each of you packs the same notepad with pages of random zeros and ones. One letter, one page, and into the fire.</p><p><a href="#ac-widget">Hands first? Lay the page on the picture ↓</a></p></div>
 <div class="ac-learn"><div class="ac-assoc"><p>A notepad whose pages are burned after use. There are only two copies, yours and your friend’s. One page hides one message, and nobody will ever use that page again.</p></div>
 <div class="ac-tiny"><p>The message is 1011, the page is 0110. Two switches for every column, as in lesson 4:</p><p class="ac-formula">1011 ⊕ 0110 = 1101</p><p>Your friend lays the same page on top: 1101 ⊕ 0110 = 1011. Then both pages go into the fire.</p></div>
