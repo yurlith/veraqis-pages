@@ -1,0 +1,67 @@
+/* The story over the path: a full-width living picture before a lesson (.sc) and its answer on the last step (.sc-fin) */
+.sc{position:relative;isolation:isolate;overflow:hidden;background:#050507;color:#f3ece0;--ser:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Charter,Georgia,serif}
+.sc-still,.sc-view,.sc-view canvas{position:absolute;inset:0;width:100%;height:100%;max-width:none;border-radius:0;margin:0}
+.sc-still{object-fit:cover;filter:brightness(.55)}
+.sc-view canvas{opacity:0;transition:opacity .9s}
+.sc.seen .sc-view canvas{opacity:1}
+.sc-view{touch-action:pan-y;cursor:pointer}
+.sc-box{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;min-height:min(620px,86svh);padding:28px max(22px,calc((100% - 1180px)/2)) 26px;background:radial-gradient(90% 74% at 12% 100%,#050507f0 0,#050507cc 40%,#05050752 72%,#05050700 100%),linear-gradient(0deg,#050507d9 0,#05050700 26%);pointer-events:none}
+.sc-box>*{pointer-events:auto}
+.sc-time{position:absolute;top:24px;left:max(22px,calc((100% - 1180px)/2));text-shadow:0 1px 10px #000c;font:650 13px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.09em;color:#d9b98c;margin:0;font-variant-numeric:tabular-nums}
+.sc-time b{color:#fff;font-weight:700}
+.sc-lines{display:flex;flex-direction:column;justify-content:flex-end;gap:.42em;font-family:var(--ser);max-width:760px}
+.sc .sc-lines p{font:400 clamp(20px,1.1vw + 14.5px,30px)/1.36 var(--ser);color:#fbf5ea;margin:0;text-wrap:pretty;text-shadow:0 1px 14px #000c;max-width:none}
+.sc.live .sc-lines{height:min(250px,34svh);overflow:hidden;-webkit-mask:linear-gradient(0deg,#000 84%,#0000);mask:linear-gradient(0deg,#000 84%,#0000)}
+.sc-lines p[hidden],.sc-lines p.gone{display:none}
+.sc.live .sc-lines p.old{color:#d6cdbfb8;font-size:clamp(17px,.7vw + 12.5px,22px);transition:color 1s}
+.sc .sc-lines p.hook{color:#ffdca6}
+.sc.live .sc-lines p span{display:inline-block;opacity:0}
+.sc.live .sc-lines p.on span{animation:sc-word .75s calc(var(--i)*62ms) cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes sc-word{from{opacity:0;filter:blur(7px);transform:translateY(.32em)}to{opacity:1;filter:none;transform:none}}
+.sc-keys{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}
+.sc-keys :is(button,a){font:650 16px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:48px;padding:12px 20px;border-radius:14px;border:1px solid #ffffff3d;background:#0b0b10b8;color:#fff;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;gap:9px}
+.sc-keys :is(button,a):hover{border-color:#ffffff8f}
+.sc-keys :is(button,a):focus-visible{outline:3px solid #ffc978;outline-offset:3px}
+.sc-keys .sc-next,.sc-keys .sc-on{background:#f4c078;border-color:#f4c078;color:#1b1206}
+.sc-keys .sc-next:hover,.sc-keys .sc-on:hover{background:#ffd596}
+.sc-keys [hidden],.sc.live .sc-go{display:none}
+.sc-snd{margin-left:auto}
+.sc-snd svg{flex:none}
+.sc-snd .w{opacity:0}.sc-snd[aria-pressed=true] .w{opacity:1}
+.sc-dots{display:flex;gap:7px;height:3px}
+.sc-dots i{flex:0 1 46px;border-radius:3px;background:#ffffff33;transition:background .5s}
+.sc-dots i.on{background:#f4c078}
+.sc-bits{position:absolute;z-index:1;left:0;right:0;top:12%;display:flex;justify-content:center;gap:clamp(18px,4vw,56px);pointer-events:none}
+.sc-bits b{font:400 clamp(58px,10vw,132px)/1 var(--ser);color:#8d8577;opacity:0;transition:opacity .35s,color .35s,text-shadow .5s;font-variant-numeric:lining-nums}
+.sc-bits b.on{opacity:.8}.sc-bits b.on.one{color:#ffd08a;opacity:1;text-shadow:0 0 34px #ff9d3c8c}
+.sc-bits b.now.one{color:#fff1d6;text-shadow:0 0 46px #ffab4d}
+.sc-h{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* as a step of the lesson: it fills the window under the header; the bar of the steps waits */
+.ac-steps:has(>.sc){padding-top:0!important}
+.ac-steps>.sc+.wrap{padding-top:18px}
+.sc-on .ac-steps>.wrap,.sc-on .ac-steps>.st-bar,.sc-on .st-one{display:none}
+.sc-on .ac-steps>.sc .sc-box{min-height:max(520px,calc(100svh - var(--top,72px)))}
+.sc-on main~footer{margin-top:0}
+/* nothing of the lesson flashes up before its steps are cut; if the script does not come, the page shows after a moment */
+@media(scripting:enabled){main:has(section>.sc[data-step]):not(:has(.ac-steps)) :is(.page-head,section>.wrap){animation:sc-late 0s 3.5s both}}
+@keyframes sc-late{from{position:absolute;visibility:hidden;height:0;overflow:hidden}to{position:static;visibility:visible;height:auto}}
+/* the answer on the last step */
+.sc-fin{border-radius:20px;margin:0 0 26px}
+.sc-fin .sc-box{min-height:min(560px,76svh)}
+.sc-fin .sc-lines p{font-size:clamp(19px,.9vw + 14px,27px)}
+.sc-shut{font:400 20px/1.45 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;color:#fbf5ea;background:#0b0b10;border-left:3px solid #f4c078;border-radius:4px 14px 14px 4px;padding:16px 20px;margin:0 0 22px}
+@media(max-width:700px){.sc-on .ac-steps>.sc .sc-box{min-height:max(500px,calc(100svh - var(--top,117px)))}
+.sc-view,.sc-still{height:62%;bottom:auto}
+.sc-still{object-position:var(--x,50%) 50%}
+.sc-view::after{content:"";position:absolute;inset:auto 0 0;height:42%;background:linear-gradient(0deg,#050507 3%,#0505079e 40%,#05050700)}
+.sc-box{background:none;padding:18px 18px 20px;gap:13px}.sc:not(.live) .sc-box{padding-top:44vw;background:linear-gradient(0deg,#050507 45%,#05050799 62%,#05050700)}.sc-time{top:16px;left:18px}
+.sc.live .sc-lines{height:min(268px,33svh)}
+.sc-keys{gap:9px}.sc-keys :is(button,a){padding:11px 15px;font-size:15.5px}
+.sc-keys .sc-next{flex:1 1 100%;justify-content:center}
+.sc-keys .sc-skip{flex:1 1 auto;justify-content:center}
+.sc-fin{border-radius:0;margin:0 calc(50% - 50vw) 24px}
+.sc-fin .sc-box{min-height:min(640px,80svh)}.sc-fin .sc-keys .sc-on{flex:1 1 100%;justify-content:center}
+.sc-bits{top:9%}}
+@media(max-height:560px) and (min-width:701px){.sc.live .sc-lines{height:38svh}.sc-on .ac-steps>.sc .sc-box{min-height:calc(100svh - 60px)}.sc .sc-lines p{font-size:19px}}
+@media(prefers-reduced-motion:reduce){.sc *{animation:none!important;transition:none!important}.sc.live .sc-lines{height:auto;overflow:visible;-webkit-mask:none;mask:none}.sc.live .sc-lines p span{opacity:1}.sc .sc-lines p,.sc.live .sc-lines p.old{font-size:clamp(17px,1vw + 11px,22px);line-height:1.32}.sc-bits b{opacity:.85}}
+@media print{.sc-keys,.sc-view{display:none}.sc-box{min-height:0;background:none}.sc .sc-lines p{color:#000;display:block!important}}
