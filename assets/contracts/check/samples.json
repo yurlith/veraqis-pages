@@ -1,0 +1,51 @@
+[
+ {
+  "id": "piggy",
+  "en": "A piggy bank",
+  "ru": "Копилка",
+  "file": "PiggyBank.sol",
+  "code": "// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\n\ncontract PiggyBank {\n    mapping(address => uint256) public savings;\n\n    function put() external payable {\n        savings[msg.sender] += msg.value;\n    }\n\n    function take() external {\n        uint256 amount = savings[msg.sender];\n        require(amount > 0, \"nothing here\");\n        (bool ok, ) = msg.sender.call{value: amount}(\"\");\n        require(ok, \"payment failed\");\n        savings[msg.sender] = 0;\n    }\n}\n"
+ },
+ {
+  "id": "shop",
+  "en": "A shop with an owner",
+  "ru": "Магазин с владельцем",
+  "file": "Shop.sol",
+  "code": "// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\n\ncontract Shop {\n    address public owner;\n    uint256 public price = 1 ether;\n\n    event Sold(address buyer);\n    event NewOwner(address owner);\n\n    modifier onlyOwner() {\n        bool allowed = msg.sender == owner;\n        allowed;\n        _;\n    }\n\n    constructor() {\n        owner = msg.sender;\n    }\n\n    function buy() external payable {\n        require(msg.value == price, \"wrong price\");\n        emit Sold(msg.sender);\n    }\n\n    function changeOwner(address next) external onlyOwner {\n        owner = next;\n        emit NewOwner(next);\n    }\n\n    function collect() external {\n        require(msg.sender == owner, \"owner only\");\n        (bool ok, ) = owner.call{value: address(this).balance}(\"\");\n        require(ok, \"payment failed\");\n    }\n}\n"
+ },
+ {
+  "id": "auction",
+  "en": "An auction",
+  "ru": "Аукцион",
+  "file": "Auction.sol",
+  "code": "// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\n\ncontract Auction {\n    address public immutable seller = msg.sender;\n    uint256 public immutable end = block.timestamp + 3 days;\n    address public leader;\n    uint256 public highest;\n\n    function bid() external payable {\n        require(block.timestamp < end, \"over\");\n        require(msg.value > highest, \"too low\");\n        address before = leader;\n        uint256 back = highest;\n        leader = msg.sender;\n        highest = msg.value;\n        if (before != address(0)) {\n            (bool ok, ) = before.call{value: back}(\"\");\n            require(ok, \"refund failed\");\n        }\n    }\n\n    function finish() external {\n        require(block.timestamp >= end, \"still running\");\n        uint256 sum = highest;\n        highest = 0;\n        (bool ok, ) = seller.call{value: sum}(\"\");\n        require(ok, \"payment failed\");\n    }\n}\n"
+ },
+ {
+  "id": "booking",
+  "en": "Booking with a refund",
+  "ru": "Бронь с возвратом",
+  "file": "Booking.sol",
+  "code": "// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\n\ncontract Booking {\n    uint256 public constant PRICE = 1 ether;\n    mapping(address => uint256) public paid;\n    mapping(address => bool) public cancelled;\n\n    function book() external payable {\n        require(msg.value == PRICE, \"wrong price\");\n        paid[msg.sender] += PRICE;\n    }\n\n    function cancel() external {\n        require(paid[msg.sender] >= PRICE, \"not booked\");\n        paid[msg.sender] -= PRICE;\n        cancelled[msg.sender] = true;\n        _pay(PRICE);\n    }\n\n    function lateRefund() external {\n        require(cancelled[msg.sender], \"not cancelled\");\n        cancelled[msg.sender] = false;\n        _pay(PRICE / 2);\n    }\n\n    function _pay(uint256 sum) private {\n        (bool ok, ) = msg.sender.call{value: sum}(\"\");\n        require(ok, \"payment failed\");\n    }\n}\n"
+ },
+ {
+  "id": "voucher",
+  "en": "Vouchers with a signature",
+  "ru": "Ваучеры с подписью",
+  "file": "Vouchers.sol",
+  "code": "// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\n\ncontract Vouchers {\n    address public signer;\n    mapping(address => uint256) public points;\n\n    constructor(address signer_) {\n        signer = signer_;\n    }\n\n    function redeem(uint256 amount, uint8 v, bytes32 r, bytes32 s) external {\n        bytes32 text = keccak256(abi.encode(msg.sender, amount));\n        require(ecrecover(text, v, r, s) == signer, \"not signed\");\n        points[msg.sender] += amount;\n    }\n}\n"
+ },
+ {
+  "id": "tokenbank",
+  "en": "A bank for tokens (OpenZeppelin)",
+  "ru": "Банк для токенов (OpenZeppelin)",
+  "file": "TokenBank.sol",
+  "code": "// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\n\nimport {IERC20} from \"@openzeppelin/contracts/token/ERC20/IERC20.sol\";\nimport {SafeERC20} from \"@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol\";\n\ncontract TokenBank {\n    using SafeERC20 for IERC20;\n\n    IERC20 public immutable token;\n    mapping(address => uint256) public balances;\n\n    constructor(IERC20 token_) {\n        token = token_;\n    }\n\n    function depositFor(address payer, uint256 amount) external {\n        token.safeTransferFrom(payer, address(this), amount);\n        balances[msg.sender] += amount;\n    }\n\n    function withdraw(uint256 amount) external {\n        balances[msg.sender] -= amount;\n        token.safeTransfer(msg.sender, amount);\n    }\n}\n"
+ },
+ {
+  "id": "clean",
+  "en": "A bank with its own rule",
+  "ru": "Банк со своим правилом",
+  "file": "Bank.sol",
+  "code": "// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\n\ncontract Bank {\n    mapping(address => uint256) public balances;\n    uint256 public total;\n\n    event Deposited(address indexed who, uint256 amount);\n    event Withdrawn(address indexed who, uint256 amount);\n\n    function deposit() external payable {\n        balances[msg.sender] += msg.value;\n        total += msg.value;\n        emit Deposited(msg.sender, msg.value);\n    }\n\n    function withdraw(uint256 amount) external {\n        require(balances[msg.sender] >= amount, \"not enough\");\n        balances[msg.sender] -= amount;\n        total -= amount;\n        emit Withdrawn(msg.sender, amount);\n        (bool ok, ) = msg.sender.call{value: amount}(\"\");\n        require(ok, \"payment failed\");\n    }\n\n    // your own rule: must be true after every call\n    function check_everybody_can_be_paid() external view returns (bool) {\n        return address(this).balance >= total;\n    }\n}\n"
+ }
+]

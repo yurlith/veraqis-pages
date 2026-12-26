@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Проверка смарт-контракта: найди слабые места и атакуй | VERAQIS</title>
+<meta name="description" content="Вставь свой контракт на Solidity. Страница скомпилирует его на твоём устройстве, покажет слабые места с номерами строк и атакует на локальной цепочке. Бесплатно, без кошелька." />
+<link rel="canonical" href="https://veraqis.tech/contracts/check/ru/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/contracts/check/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/contracts/check/ru/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/contracts/check/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:locale" content="ru_RU" />
+<meta property="og:title" content="Проверка смарт-контракта: найди слабые места и атакуй" />
+<meta property="og:description" content="Вставь свой контракт на Solidity. Страница скомпилирует его на твоём устройстве, покажет слабые места с номерами строк и атакует на локальной цепочке. Бесплатно, без кошелька." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/contracts/check/ru/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/explore.css" />
+<link rel="stylesheet" href="/assets/chain/quantum.css" />
+<link rel="stylesheet" href="/assets/steps.css" />
+<link rel="stylesheet" href="/assets/contracts/check/check.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Конструктор контрактов", "item": "https://veraqis.tech/contracts/builder/ru/"}, {"@type": "ListItem", "position": 3, "name": "Проверка смарт-контракта: найди слабые места и атакуй", "item": "https://veraqis.tech/contracts/check/ru/"}]}, {"@type": "SoftwareApplication", "name": "Проверка смарт-контракта: найди слабые места и атакуй", "description": "Вставь свой контракт на Solidity. Страница скомпилирует его на твоём устройстве, покажет слабые места с номерами строк и атакует на локальной цепочке. Бесплатно, без кошелька.", "url": "https://veraqis.tech/contracts/check/ru/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any current web browser", "isAccessibleForFree": true, "inLanguage": "ru", "dateModified": "2026-12-25", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "VERAQIS", "url": "https://veraqis.tech/"}}]}</script>
+<script type="module" src="/assets/contracts/check/app.js"></script>
+<script type="module" src="/assets/steps.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">К содержанию</a>
+<header class="vh"><nav aria-label="Главное меню">
+<a class="vlogo" href="/ru/" aria-label="VERAQIS, главная"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Курсы</span></a><a href="/academy/ru/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D-лаб</span></a><a href="/play/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Игры</span></a><a href="/news/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>Новости</span></a><a href="/tools/" hreflang="en" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Сервисы <small class="ven">EN</small></span></a></div>
+<div class="vactions"><a href="/contracts/check/" hreflang="en" lang="en" aria-label="EN: English version" title="English version">EN</a>
+<a href="/ru/#catalog" aria-label="Поиск в каталоге"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Меню" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Меню</span></button><a class="vfallback" href="/ru/#catalog">Все</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">Все разделы</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Закрыть">×</button></div><div class="vmenu"><a href="/ru/"><span>Главная</span></a><a href="/ru/#catalog"><span>Найти тему</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Учиться</p><div class="vmenu"><a href="/academy/ru/"><span>Все курсы</span></a><a href="/academy/ru/path/"><span>Путь: уроки и игра</span></a><a href="/academy/ru/computer-zero/lamp-and-bit/"><span>Первый урок</span></a><a href="/academy/ru/qc-lab/lab3d/"><span>3D-лаборатория</span></a><a href="/academy/ru/qc-lab/q100/"><span>Симулятор Q100</span></a><a href="/academy/ru/code/"><span>Код: Python и JavaScript</span></a><a href="/academy/ru/profile/"><span>Мой прогресс</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Практика и игры</p><div class="vmenu"><a href="/play/neon-rift/ru/"><span>Neon Rift</span></a><a href="/play/ru/#arcade"><span>Мини-игры</span></a><a href="/chain/ru/"><span>Тестовый блокчейн</span></a><a href="/chain/ru/requests/"><span>Запросы к блокчейну</span></a><a href="/chain/ru/quantum/"><span>Квантовые атаки на блокчейн</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Сервисы</p><div class="vmenu"><a href="/studio/engine/" hreflang="en"><span>Восстановить файлы</span> <small class="ven">EN</small></a><a href="/contracts/"><span>Условия приёмки</span></a><a href="/contracts/builder/ru/"><span>Бесплатные смарт-контракты</span></a><a href="/contracts/check/ru/" aria-current="page"><span>Проверка смарт-контракта</span></a><a href="/mobile.html" hreflang="en"><span>Приложение для Android</span> <small class="ven">EN</small></a><a href="/download.html" hreflang="en"><span>Скачать</span> <small class="ven">EN</small></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Знания и помощь</p><div class="vmenu"><a href="/news/ru/"><span>Новости</span></a><a href="/guides/" hreflang="en"><span>Инструкции</span> <small class="ven">EN</small></a><a href="/research/" hreflang="en"><span>Исследования</span> <small class="ven">EN</small></a><a href="/docs.html" hreflang="en"><span>Документация</span> <small class="ven">EN</small></a><a href="/sqlite/" hreflang="en"><span>SQLite</span> <small class="ven">EN</small></a><a href="/archives/" hreflang="en"><span>Архивы</span> <small class="ven">EN</small></a><a href="/contact.html" hreflang="en"><span>Контакты</span> <small class="ven">EN</small></a><a href="/privacy.html" hreflang="en"><span>Конфиден­циальность</span> <small class="ven">EN</small></a></div></div>
+</div></div></header>
+<main id="content" class="qk ck">
+<div data-steps>
+<div class="qk-top" data-step="start" data-title="Начало"><div class="in">
+<div>
+<a class="back" href="/contracts/builder/ru/">← Конструктор контрактов</a>
+<h1>Атакуй свой контракт раньше других</h1>
+<p>Вставь программу на Solidity. Страница прочитает её, покажет слабые места, а потом тысячи случайных вызовов попробуют её ограбить на маленькой цепочке прямо в браузере. Ничего не покидает твоё устройство.</p>
+<a class="qk-btn go" href="#code">Выбрать программу</a>
+</div>
+<ol><li><strong>Компиляция</strong><span>Официальный компилятор Solidity работает в твоём браузере.</span></li><li><strong>Чтение</strong><span>36 правил ищут известные слабые места и говорят, как их исправить.</span></li><li><strong>Атака</strong><span>Мэлори нападает: вызывает всё подряд в любом порядке, даже пока ей платят.</span></li></ol>
+</div></div>
+<nav class="qk-way" aria-label="Части проверки"><ol class="in"><li><a href="#code"><b>1</b> Программа</a></li><li><a href="#weak"><b>2</b> Слабые места</a></li><li><a href="#attack"><b>3</b> Атака</a></li><li><a href="#report"><b>4</b> Отчёт</a></li><li><a href="#quality"><b>5</b> Насколько точно?</a></li></ol></nav>
+<section id="code"><div class="in">
+<div data-step="code" data-title="Программа">
+<h2>Твоя программа</h2>
+<p class="intro">Возьми пример со спрятанной ошибкой или вставь вместо него свой контракт.</p>
+<div class="qk-box">
+<div class="ck-head"><label>Пример<select id="ck-sample"></select></label><div class="ck-files" id="ck-files" role="group" aria-label="Файлы"></div></div>
+<div class="ck-row"><button type="button" class="qk-btn go" id="ck-go" disabled>Проверить программу</button><p class="ck-status" id="ck-status" role="status"></p></div>
+<progress class="ck-bar" id="ck-bar" max="1" hidden aria-label="Ход загрузки"></progress>
+<div id="ck-errors" role="alert"></div>
+<div id="ck-editor"><noscript><p>Здесь нужен JavaScript: всю работу делает твой браузер.</p></noscript></div>
+<p class="qk-note">Компилятор загружается один раз, когда ты нажмёшь кнопку: 10,9 МБ, в сжатом виде около 8 МБ. Потом страница работает и без интернета. Программа остаётся в этом браузере.</p>
+<details class="ck-more"><summary>Добавить своё правило</summary><div><p>Напиши в контракте функцию, имя которой начинается с <code>check_</code>. После каждого вызова она должна отвечать «да». Атака спрашивает её снова и снова и покажет самый короткий путь к «нет».</p><pre class="ck-piece" tabindex="0">function check_all_paid() external view returns (bool) {
+    return address(this).balance &gt;= total;
+}</pre></div></details>
+</div>
+</div>
+</div></section>
+<section id="weak"><div class="in">
+<div data-step="weak" data-title="Слабые места">
+<h2>Что написано в программе</h2>
+<p class="intro">36 правил проходят каждую функцию насквозь, вместе с модификаторами и вспомогательными функциями, и ищут известные ошибки.</p>
+<div id="ck-weak"><noscript><p>Здесь нужен JavaScript: всю работу делает твой браузер.</p></noscript></div>
+</div>
+</div></section>
+<section id="attack"><div class="in">
+<div data-step="attack" data-title="Атака">
+<h2>Можно ли его ограбить?</h2>
+<p class="intro">Контракт запускается на чистой локальной цепочке с игрушечными деньгами. Потом владелец, посетители и нападающая вызывают его функции в случайном порядке.</p>
+<div id="ck-attack"><noscript><p>Здесь нужен JavaScript: всю работу делает твой браузер.</p></noscript></div>
+</div>
+</div></section>
+<section id="report"><div class="in">
+<div data-step="report" data-title="Отчёт">
+<h2>Что мы теперь знаем, а что нет</h2>
+<p class="intro">Забери его файлом. Там написано, что найдено, что не найдено и что вообще не проверялось.</p>
+<div id="ck-report"><noscript><p>Здесь нужен JavaScript: всю работу делает твой браузер.</p></noscript></div>
+</div>
+</div></section>
+<section id="quality"><div class="in">
+<div data-step="quality" data-title="Насколько точно?">
+<h2>Насколько точна проверка?</h2>
+<p class="intro">Мы спрятали в контрактах ошибки и посчитали. Числа взяты из первого запуска на контрактах, которых правила раньше не видели.</p>
+<div class="qk-box">
+<div class="ck-nums"><div><b>27 из 31</b><span>спрятанной ошибки нашли правила</span></div><div><b>13 из 20</b><span>ошибок нашли в чужих учебных контрактах</span></div><div><b>0,3</b><span>ложного сигнала на контракт без ошибок: 6 на 19</span></div><div><b>14 из 17</b><span>уязвимых контрактов взломала атака</span></div></div>
+<details class="ck-more" open><summary>Все измерения</summary><div><div class="table-x"><table><thead><tr><th scope="col">Контракты</th><th scope="col">Найдено</th><th scope="col">Сигналы там, где ошибок нет</th></tr></thead><tbody><tr><th scope="row">Наши, нетронутая половина<small>31 со спрятанной ошибкой, 19 без ошибок</small></th><td>27 из 31</td><td>6 на 19</td></tr><tr><th scope="row">DeFiVulnLabs и справочник Solidity<small>20 с ошибкой, которую правила должны знать, 20 исправленных или верных</small></th><td>13 из 20</td><td>12 на 20</td></tr><tr><th scope="row">SmartBugs, переведены скриптом на нынешний язык<small>30 старых контрактов с описанной ошибкой</small></th><td>22 из 30</td><td>не измеряли</td></tr><tr><th scope="row">Атака: наши, нетронутая половина<small>17 можно взломать цепочкой вызовов, 19 без ошибок</small></th><td>14 из 17</td><td>0 на 19</td></tr></tbody></table></div><p>Каждую группу мы измерили один раз, до любых исправлений по её итогам. Из 12 сигналов в 20 чужих контрактах 9 мы считаем другими слабыми местами, которые там правда есть, а 3 ложными или спорными. Атака в этих 20 контрактах ложной тревоги не подняла. Из 30 чужих контрактов с ошибкой она взломала 10: в остальных в основном ошибки, которых она не ищет.</p><p>Потом мы исправили правила. В тех же контрактах они теперь находят 61 из 61 и 18 из 20, сигналов 0 на 38 наших контрактов без ошибок и 11 на 20 чужих. Это выглядит лучше, чем есть на самом деле: теперь правила эти контракты уже видели.</p><p>Наши 108 тестовых контрактов и скрипт открыты: <a href="/assets/contracts/check/tests/corpus.json">контракты</a>, <a href="/assets/contracts/check/tests/measure.mjs">скрипт</a>.</p></div></details>
+<details class="ck-more"><summary>Чего проверка не видит</summary><div><ul class="ck-facts"><li>Ошибок в самой идее: неверных цен, нечестных наград, правил, которые спорят друг с другом.</li><li>Сумм, которые теряются при округлении, если потом ничего не умножается.</li><li>Подписей, которые проверяются только в читающей функции.</li><li>Зависимости от часов, если от них не зависит случай.</li><li>Атак с займом, сдвинутой рыночной ценой или особым порядком платежей в блоке.</li><li>Кражи крошечными шагами: округление на одну единицу в нашем тесте осталось незамеченным.</li><li>Длинных цепочек вызовов, на которые случайные попытки не попадают. Больше вызовов помогает, но ничего не доказывает.</li><li>Assembly правила понимают только частично, а чужие контракты заменены простыми заменителями.</li></ul></div></details>
+<details class="ck-more"><summary>Сравнение со Slither</summary><div><p><a href="https://github.com/crytic/slither" target="_blank" rel="noopener noreferrer" hreflang=en>Slither</a> — известная бесплатная программа для проверки. Мы дали версии 0.11.6 те же контракты и считали так же. Она нашла 14 из 31 и 8 из 20 и дала 10 сигналов высокого и среднего веса в наших 19 контрактах без ошибок и 11 в 20 чужих.</p><p>Сравнение в нашу пользу: виды ошибок мы взяли из своего списка, и для 12 из 31 у Slither нет правила. Зато он знает многое, чего не знаем мы, и читает целые проекты. Пользуйся обоими.</p></div></details>
+<details class="ck-more"><summary>Как устроена атака</summary><div><p>У каждого есть 1000 игрушечных монет. Владелец запускает контракт. Алиса и Боб — обычные посетители, Нину, Оскара и Павла называют при запуске, Норман отказывается принимать деньги, а Мэлори хочет всех ограбить. Она может вызвать контракт снова, пока ей платят, и заманить владельца в свой контракт.</p><p>После каждого вызова страница спрашивает: забрал ли посторонний больше, чем внёс? Сменил ли он владельца? Может ли каждый получить то, что за ним записано? Не появились ли монеты из ничего? Если ответ плохой, шаги убираются по одному, пока не останутся только нужные.</p><p>С тем же начальным числом атака повторится точно. Нападающие — готовые помощники для тестов, они работают только на этой локальной цепочке. Загрузить сюда контракт из настоящей сети нельзя.</p></div></details>
+<details class="ck-more"><summary>Из чего сделано, лицензии</summary><div><ul class="ck-facts"><li><a href="https://github.com/argotorg/solidity/tree/v0.8.39" target="_blank" rel="noopener noreferrer">Компилятор Solidity 0.8.39</a>, без изменений, <a href="/assets/contracts/check/solc/LICENSE.txt">GPL-3.0</a></li><li><a href="https://github.com/OpenZeppelin/openzeppelin-contracts/tree/v5.6.1" target="_blank" rel="noopener noreferrer">OpenZeppelin Contracts 5.6.1</a>, <a href="/assets/contracts/check/openzeppelin-LICENSE.txt">MIT</a></li><li>Контракты выполняет EthereumJS, <a href="/assets/chain/vendor/LICENSES.txt">MPL-2.0 и другие</a></li><li>Категории взяты из <a href="https://github.com/OWASP/www-project-smart-contract-top-10" target="_blank" rel="noopener noreferrer">OWASP Smart Contract Top 10, 2026</a>, а какое правило куда относится, решили мы.</li></ul></div></details>
+</div>
+</div>
+</div></section>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/ru/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Инструменты безопасности, где всё доказуемо.</p>
+      </div>
+            <div>
+        <div class="colhead">Исправить ошибку</div>
+        <a href="/guides/repair-corrupted-zip/" hreflang="en">Повреждённый ZIP-файл</a>
+        <a href="/guides/zip-file-wont-open/" hreflang="en">ZIP не открывается</a>
+        <a href="/guides/central-directory-not-found/" hreflang="en">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/" hreflang="en">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/" hreflang="en">Unexpected end of archive</a>
+        <a href="/tools/zip-checker/" hreflang="en">Проверить ZIP в браузере</a>
+        <a href="/guides/" hreflang="en">Все руководства</a>
+      </div>
+      <div>
+        <div class="colhead">Продукты</div>
+        <a href="/studio/engine/" hreflang="en">Полный движок — бесплатно в браузере</a>
+        <a href="/engine/" hreflang="en">Как работает движок</a>
+        <a href="/recovery.html" hreflang="en">Проверяемое восстановление ZIP</a>
+        <a href="/mobile.html" hreflang="en">VERAQIS Archiver для Android</a>
+        <a href="/studio/" hreflang="en">VERAQIS Studio (в браузере)</a>
+        <a href="/download.html" hreflang="en">Загрузки и статус релизов</a>
+        <a href="/pricing.html" hreflang="en">Цены</a>
+      </div>
+      <div>
+        <div class="colhead">Доказательства</div>
+        <a href="/reference/evidence-model/" hreflang="en">Модель доказательств</a>
+        <a href="/testing.html" hreflang="en">Журнал тестов</a>
+        <a href="/research/" hreflang="en">Исследования</a>
+        <a href="/formats/zip/" hreflang="en">Справочник по формату ZIP</a>
+        <a href="/formats/" hreflang="en">Все справочники форматов</a>
+        <a href="/play/ru/">Игры о безопасности архивов</a>
+        <a href="/reference/" hreflang="en">Справочник и глоссарий</a>
+        <a href="/reports.html" hreflang="en">Отчёты и проверка</a>
+      </div>
+      <div>
+        <div class="colhead">Компания</div>
+        <a href="/about.html" hreflang="en">О VERAQIS</a>
+        <a href="/contact.html" hreflang="en">Контакты и поддержка</a>
+        <a href="/security.html" hreflang="en">Безопасность</a>
+        <a href="/changelog.html" hreflang="en">Журнал изменений</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · <span class="mono">v0.2.1 beta</span></p>
+  </div>
+</footer>
+</body>
+</html>
