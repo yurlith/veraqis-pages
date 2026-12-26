@@ -1,1 +1,0 @@
-const q = new URLSearchParams(location.search); const m = await import('/assets/academy/3d/lab3d.min.js?t=' + Date.now()); window.lab = m.mount(document.getElementById('m'), { lang: q.get('lang') || 'ru', focus: q.get('focus') || 'lab', capture: true, still: true }); await lab.ready; window.ok = true;
