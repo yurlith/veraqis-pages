@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none">
+<defs>
+ <linearGradient id="paper" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#c8c7ff"/></linearGradient>
+ <linearGradient id="jade" x2=".8" y2="1"><stop stop-color="#b7ffe6"/><stop offset="1" stop-color="#31c9c5"/></linearGradient>
+ <linearGradient id="gold" x2=".6" y2="1"><stop stop-color="#fff6ad"/><stop offset="1" stop-color="#ffac41"/></linearGradient>
+ <linearGradient id="iris" x2=".7" y2="1"><stop stop-color="#cfc2ff"/><stop offset="1" stop-color="#8364ff"/></linearGradient>
+</defs>
+<g id="coin">
+ <circle cx="53" cy="56" r="36" fill="#e28934"/><circle cx="49" cy="50" r="36" fill="url(#gold)"/>
+ <circle cx="49" cy="50" r="27" stroke="#dd8a2a" stroke-width="3" fill="none"/>
+ <path d="M36 39l13 24 13-24" stroke="#995124" stroke-width="7" fill="none"/>
+ <path d="M76 6l3 10 10 3-10 3-3 10-3-10-10-3 10-3z" fill="white" stroke="none"/>
+</g>
+<g id="funds">
+ <path d="M14 37V25Q14 17 22 17H74V42" fill="url(#iris)"/><path d="M22 37l37-24 14 25" fill="url(#jade)"/>
+ <rect x="10" y="33" width="78" height="53" rx="11" fill="url(#iris)"/>
+ <path d="M22 42h47" stroke="#eae8ff"/>
+ <rect x="58" y="49" width="34" height="21" rx="6" fill="url(#jade)"/><circle cx="68" cy="59" r="3" fill="#171738"/>
+</g>
+<g id="page">
+ <path d="M22 9h47l13 14v65H22Q13 88 13 79V18Q13 9 22 9Z" fill="#7561cf"/>
+ <path d="M24 7h43l18 18v58H24Z" fill="url(#paper)"/><path d="M67 7v18h18" fill="url(#iris)"/>
+ <path d="M10 25h17M10 43h17M10 61h17M10 77h17M38 34h29M38 48h34M38 62h21" fill="none"/>
+</g>
+<g id="block">
+ <path d="M9 30L50 7l41 23-41 23Z" fill="#c8bdff"/><path d="M9 30l41 23v41L9 71Z" fill="url(#iris)"/>
+ <path d="M50 53l41-23v41L50 94Z" fill="#5a42ba"/><path d="M21 50l16 9m-16 2 10 6" stroke="#f4ebff"/>
+ <path d="M61 58l18-10v10L61 68Z" fill="#96ffe0"/>
+</g>
+<g id="node">
+ <rect x="8" y="13" width="84" height="61" rx="10" fill="url(#iris)"/><rect x="15" y="20" width="70" height="44" rx="5" fill="#202354"/>
+ <path d="M42 74l-3 11H30v5h40v-5h-9l-3-11Z" fill="url(#paper)"/>
+ <path d="M28 33l10 9-10 9M48 51h20" fill="none" stroke="#a2fddc" stroke-width="5"/>
+</g>
+<g id="key">
+ <path d="M48 49L81 16l10 1 1 13-8 8-9-1 1 9-9-1-1 8-9 8a25 25 0 1 1-9-12Z" fill="url(#gold)"/>
+ <circle cx="28" cy="75" r="7" fill="#302866"/>
+</g>
+<g id="letter">
+ <rect x="7" y="20" width="86" height="63" rx="9" fill="url(#paper)"/>
+ <path d="M10 78L47 43h7l35 35" fill="url(#iris)"/><path d="M9 24l41 33 41-33" fill="url(#jade)"/>
+ <circle cx="50" cy="54" r="9" fill="url(#gold)"/>
+</g>
+<g id="timer">
+ <circle cx="49" cy="53" r="38" fill="url(#gold)"/><circle cx="49" cy="53" r="29" fill="#fff4d5"/>
+ <path d="M49 32v21l14 7M39 8h20M49 8v6M78 24l6-7" fill="none" stroke-width="5"/>
+</g>
+<g id="ok">
+ <path d="M50 6Q66 19 87 19v25Q87 75 50 94Q13 75 13 44V19Q34 19 50 6Z" fill="url(#jade)"/>
+ <path d="M31 48l14 14 24-28" fill="none" stroke-width="8"/>
+</g>
+<g id="lock">
+ <path d="M29 45V30a21 21 0 0 1 42 0v15" fill="none" stroke="#ddd6ff" stroke-width="11"/>
+ <rect x="15" y="39" width="70" height="51" rx="10" fill="url(#gold)"/>
+ <circle cx="50" cy="60" r="7" fill="#231e4a"/><path d="M50 60v14" stroke-width="7"/>
+</g>
+<g id="mesh">
+ <path d="M50 16L13 76h74ZM50 16v37L13 76m37-23 37 23" stroke="#c4baff" fill="none" stroke-width="5"/>
+ <circle cx="50" cy="16" r="12" fill="url(#iris)"/><circle cx="13" cy="76" r="12" fill="url(#iris)"/>
+ <circle cx="87" cy="76" r="12" fill="url(#iris)"/><circle cx="50" cy="53" r="13" fill="url(#jade)"/>
+</g>
+<g id="three"><use href="#mesh"/><circle cx="50" cy="16" r="15" fill="#ff928d"/><path d="M44 10l12 12M44 22l12-12"/></g>
+<g id="lens"><circle cx="41" cy="40" r="31" fill="url(#jade)"/><circle cx="41" cy="40" r="22" fill="#21214d"/>
+ <path d="M25 40Q30 23 41 25" stroke="white" fill="none"/><path d="M59 66l8-8 26 24-10 11Z" fill="url(#gold)"/>
+</g>
+<g id="code"><use href="#node"/><rect x="19" y="25" width="62" height="36" fill="#202354" stroke="none"/><path d="M35 33l-10 9 10 9m30-18 10 9-10 9M55 30L45 55" stroke="#a4ffe1" fill="none" stroke-width="4"/></g>
+<g id="ticket">
+ <path d="M17 7h66v86L72 85l-11 8-11-8-11 8-11-8-11 8Z" fill="url(#paper)"/><path d="M29 22h42M29 33h29M29 44h42"/>
+ <path d="M37 61l10 9 17-17" stroke="#158474" stroke-width="6" fill="none"/>
+</g>
+<g id="hash">
+ <path d="M8 29L50 7l42 22v43L50 94 8 72Z" fill="url(#iris)"/>
+ <path d="M42 27L33 74M66 27L57 74M27 42h47M24 59h47" stroke="#fff" stroke-width="6" fill="none"/>
+</g>
+<g id="meter">
+ <path d="M10 74a40 40 0 1 1 80 0Z" fill="#34336d" stroke="#b1a0ff" stroke-width="8"/>
+ <path d="M10 74a40 40 0 0 1 40-40" fill="none" stroke="#79fedc" stroke-width="8"/>
+ <path d="M50 74V42" stroke="#fff" stroke-width="5"/><circle cx="50" cy="74" r="9" fill="url(#gold)"/>
+</g>
+<g id="split"><use href="#coin"/><path d="M49 14v72M13 50h72" stroke="#332754" stroke-width="4"/></g>
+<g id="stop"><circle cx="50" cy="50" r="36" fill="#ff9994"/><path d="M35 35l30 30M35 65l30-30" stroke-width="8"/></g>
+<g id="stack"><use href="#block" transform="translate(0 22) scale(.76)"/><use href="#block" transform="translate(24 2) scale(.76)"/></g>
+</svg>
