@@ -88,7 +88,7 @@ export function createBench(options) {
   // ---- parts
   const status = h('p', { class: 'vc-status', role: 'status' });
   const say = (text, kind = '') => { status.className = `vc-status ${kind}`; status.replaceChildren(...[text].flat()); };
-  const editor = createEditor({ lang, value: first(lang), label: L(`Code, ${NAME[lang]}`, `Код, ${NAME[lang]}`), describedBy: `${id}-hint`, keysLabel: L('Keys', 'Клавиши'), onInput: later, onRun: () => run() });
+  const editor = createEditor({ lang, value: first(lang), label: L(`Code, ${NAME[lang]}`, `Код, ${NAME[lang]}`), describedBy: `${id}-hint`, keysLabel: L('Keys', 'Клавиши'), onInput: () => { later(); options.onInput?.(); }, onRun: () => run() });
   const file = h('span', { class: 'vc-file' }, FILE[lang]);
   const switches = langs.length > 1 ? h('div', { class: 'vc-langs', role: 'group', 'aria-label': L('Language of the program', 'Язык программы') }, langs.map((l) => h('button', { type: 'button', 'data-lang': l, onclick: () => setLang(l) }, NAME[l]))) : null;
   const go = h('button', { type: 'button', class: 'vc-btn main vc-run', onclick: () => press() });
@@ -136,11 +136,16 @@ export function createBench(options) {
     start: L('Python could not start in this browser. A newer browser version usually helps.', 'Python не запустился в этом браузере. Обычно помогает более новая версия браузера.'),
   };
 
-  let busy = false, since = 0;
+  let busy = false, since = 0, quiet = null;
+  /** Runs the program without a word, only if that costs nothing: for the scene that follows the typing. Null if it was not run. */
+  async function peek(limit = 1500) {
+    const l = lang, r = runner(l); if (busy || quiet || r.busy || (l === 'py' && !r.warm)) return null;
+    quiet = r.run(editor.value, { check: options.check?.(l) ?? null, timeoutMs: limit, onStatus: () => {}, onOutput: () => {} }); const result = await quiet.catch(() => null); quiet = null; return lang === l && !busy ? result : null;
+  }
   function press() { if (!busy) run(); else if (performance.now() - since > 350) runner(lang).stop(); }      // the second half of a double click must not stop what the first half started
   async function run() {
     if (busy) return;
-    const l = lang, r = runner(l); busy = true; since = performance.now(); if (r.busy) r.stop();
+    const l = lang, r = runner(l); busy = true; if (quiet) await quiet; since = performance.now(); if (r.busy) r.stop();
     save(); clear(); label(true); el.classList.add('vc-busy'); options.begin?.(l);
     let started = 0, clock = 0; const cold = l === 'py' && !r.warm;
     say(cold ? L('Starting Python…', 'Запускаю Python…') : L('Running…', 'Выполняется…'));
@@ -154,7 +159,7 @@ export function createBench(options) {
         clock = setInterval(() => say(L(`Running… ${Math.round((performance.now() - started) / 1000)}${nb}s`, `Выполняется… ${Math.round((performance.now() - started) / 1000)}${nb}с`)), 1000);
       }
     };
-    const result = await r.run(editor.value, { stdin: options.input?.() ?? [], check: options.check?.(l) ?? null, timeoutMs, helpers: helpers && l === 'js', onStatus, onOutput: (parts) => { if (lang === l) { panel.hidden = false; output.write(parts); } } });
+    const result = await r.run(editor.value, { stdin: options.input?.() ?? [], check: options.check?.(l) ?? null, timeoutMs, helpers: helpers && l === 'js', onStatus, onOutput: (parts) => { options.onOutput?.(parts); if (lang === l) { panel.hidden = false; output.write(parts); } } });
     clearInterval(clock); busy = false; load.hidden = true; label(false); el.classList.remove('vc-busy');
     if (lang !== l) return;      // switched to the other language meanwhile
     if (task && output.empty) title.hidden = output.el.hidden = true;
@@ -176,7 +181,7 @@ export function createBench(options) {
 
   label(false); paint(); empty(); idle();
   return {
-    el, editor, notes, panel, output, say, run, setLang, save, errorBox,
+    el, act: go.parentElement, editor, notes, panel, output, say, run, peek, setLang, save, errorBox,
     get lang() { return lang; }, get busy() { return busy; },
     stop() { if (busy) runner(lang).stop(); },
     clear() { clear(); empty(); },
