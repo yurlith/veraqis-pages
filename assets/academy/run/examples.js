@@ -3,6 +3,7 @@
 // tools/run_tests/examples_real.mjs runs all of them in a real python3 and node.
 
 export const GROUPS = [
+  ['lamps', 'See your program: lamps', 'Программа, которую видно: лампочки'],
   ['first', 'First steps', 'Первые шаги'],
   ['count', 'How computers count', 'Как считает компьютер'],
   ['crypto', 'Cryptography in toy sizes', 'Криптография в игрушечных размерах'],
@@ -10,6 +11,62 @@ export const GROUPS = [
 ];
 
 const LIBRARY = [
+  { id: 'blink', group: 'lamps', title: ['Blinker', 'Мигалка'], about: ['One lamp: on, off, on, off.', 'Одна лампочка: горит, не горит, горит.'],
+    py: `# ⟦Each printed number switches the lamp: 1 is on, 0 is off.¦Каждое напечатанное число щёлкает лампочкой: 1 — горит, 0 — нет.⟧
+for step in range(6):
+    print(1)
+    print(0)
+`, js: `// ⟦Each printed number switches the lamp: 1 is on, 0 is off.¦Каждое напечатанное число щёлкает лампочкой: 1 — горит, 0 — нет.⟧
+for (let step = 0; step < 6; step++) {
+  console.log(1);
+  console.log(0);
+}
+` },
+  { id: 'sos', group: 'lamps', title: ['SOS', 'Сигнал SOS'], about: ['Three short, three long, three short.', 'Три коротких, три длинных, три коротких.'],
+    py: `# ⟦A dot is one step of light, a dash is three.¦Точка светит один шаг, тире — три.⟧
+signal = "... --- ..."
+for sign in signal:
+    if sign == ".":
+        print(1)
+    if sign == "-":
+        print(1)
+        print(1)
+        print(1)
+    print(0)
+`, js: `// ⟦A dot is one step of light, a dash is three.¦Точка светит один шаг, тире — три.⟧
+const signal = "... --- ...";
+for (const sign of signal) {
+  if (sign === ".") console.log(1);
+  if (sign === "-") {
+    console.log(1);
+    console.log(1);
+    console.log(1);
+  }
+  console.log(0);
+}
+` },
+  { id: 'running', group: 'lamps', title: ['Running light', 'Бегущий огонь'], about: ['Eight lamps, the light runs through them.', 'Восемь лампочек, огонёк бежит по ним.'],
+    py: `# ⟦A number lights the lamps it is made of. Doubling moves the light.¦Число зажигает лампочки, из которых сложено. Удвоение сдвигает огонёк.⟧
+light = 1
+while light < 256:
+    print(light)
+    light = light * 2
+`, js: `// ⟦A number lights the lamps it is made of. Doubling moves the light.¦Число зажигает лампочки, из которых сложено. Удвоение сдвигает огонёк.⟧
+let light = 1;
+while (light < 256) {
+  console.log(light);
+  light = light * 2;
+}
+` },
+  { id: 'lampcount', group: 'lamps', title: ['Counting with lamps', 'Счёт на лампочках'], about: ['From 0 to 15 in binary.', 'От 0 до 15 двоичными числами.'],
+    py: `# ⟦Watch the lamp on the right: it blinks at every step.¦Следи за правой лампочкой: она мигает на каждом шаге.⟧
+for number in range(16):
+    print(format(number, "04b"))
+`, js: `// ⟦Watch the lamp on the right: it blinks at every step.¦Следи за правой лампочкой: она мигает на каждом шаге.⟧
+for (let number = 0; number < 16; number++) {
+  console.log(number.toString(2).padStart(4, "0"));
+}
+` },
   { id: 'hello', group: 'first', title: ['Print', 'Напечатать'], about: ['Text in quotes, sums without them.', 'Текст — в кавычках, вычисления — без них.'],
     py: `# ⟦A computer reads a program from top to bottom.¦Компьютер читает программу сверху вниз.⟧
 print("⟦Hello!¦Привет!⟧")

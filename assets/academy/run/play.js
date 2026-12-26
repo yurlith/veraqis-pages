@@ -3,6 +3,7 @@
 // visitor opens, or the library.
 import { createBench, h, store, FILE } from './bench.js';
 import { examples } from './examples.js';
+import { createBoard } from '../live/board.js';
 
 const KEY = 'veraqis.code.play', STDIN = 'veraqis.code.play.stdin', MAX = 200_000;
 const ui = document.documentElement.lang === 'ru' ? 'ru' : 'en', L = (en, ru) => (ui === 'ru' ? ru : en);
@@ -18,10 +19,11 @@ const tool = (text, name, action) => h('button', { type: 'button', class: 'vc-bt
 const undo = tool(L('Bring back my code', 'Вернуть мой код'), L('Bring back my code', 'Вернуть мой код'), () => bringBack()); undo.hidden = true;
 const tools = [undo, tool(L('Clear', 'Очистить'), L('Clear the output', 'Очистить вывод'), () => bench.clear()), tool(L('Open', 'Открыть'), L('Open a file', 'Открыть файл'), () => picker.click()), tool(L('Save', 'Сохранить'), L('Save as a file', 'Сохранить в файл'), () => saveFile()), picker];
 
+const board = createBoard(L); let printed = '';
 const bench = createBench({
   ui, langs: ['py', 'js'], starter: { py: first.py, js: first.js }, key: KEY, rows: 16, timeoutMs: 60_000, helpers: true, tools, below,
   input: () => { const l = stdin.value.replace(/\r\n?/g, '\n').split('\n'); if (l.at(-1) === '') l.pop(); return l; },
-  onLang: () => { undo.hidden = true; paint(); ask(); },
+  onLang: () => { undo.hidden = true; paint(); ask(); board.idle(); }, begin: () => { printed = ''; }, onOutput: (parts) => { for (const p of parts) if (p[0] === 'out' && printed.length < 40_000) printed += p[1]; }, end: () => board.show(printed),
 });
 
 // The input field is there only for programs that read something.
@@ -65,4 +67,4 @@ function saveFile() {
   document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 10_000);
 }
 
-root.replaceChildren(bench.el); paint(); ask();
+bench.act.after(board.el); root.replaceChildren(bench.el); paint(); ask();
