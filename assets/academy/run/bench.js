@@ -79,7 +79,7 @@ export function createBench(options) {
   const id = `vc-${Math.random().toString(36).slice(2, 8)}`;
 
   // ---- drafts
-  let unsaved = 0;
+  let unsaved = 0, busy = false, show = null;
   const save = () => { clearTimeout(unsaved); unsaved = 0; store.set(draftKey(lang), editor.value === (starter[lang] ?? '') ? null : editor.value); };
   const later = () => { clearTimeout(unsaved); unsaved = setTimeout(save, 250); };
   addEventListener('pagehide', () => { if (unsaved) save(); });
@@ -93,14 +93,15 @@ export function createBench(options) {
   const switches = langs.length > 1 ? h('div', { class: 'vc-langs', role: 'group', 'aria-label': L('Language of the program', 'Язык программы') }, langs.map((l) => h('button', { type: 'button', 'data-lang': l, onclick: () => setLang(l) }, NAME[l]))) : null;
   const go = h('button', { type: 'button', class: 'vc-btn main vc-run', onclick: () => press() });
   const label = (running) => { go.classList.toggle('main', !running); go.classList.toggle('stop', running); go.replaceChildren(h('span', { 'aria-hidden': 'true' }, running ? '■' : '▶'), running ? L('Stop', 'Стоп') : L('Run', 'Запустить')); };
+  const walk = h('button', { type: 'button', class: 'vc-btn vc-walk', onclick: () => { if (!busy) run(true); } }, L('Line by line', 'По строчкам'));
   const loadText = h('p'), loadBar = h('span'), track = h('div', { class: 'vc-track', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-label': L('Python download', 'Загрузка Python') }, loadBar), load = h('div', { class: 'vc-load', hidden: true }, loadText, track);
   const output = createOutput(L('What the program printed', 'Что напечатала программа')), notes = h('div', { class: 'vc-notes', 'aria-live': 'polite' });
   const title = h('p', { class: 'vc-title' }, L('Output', 'Вывод')), panel = h('div', { class: 'vc-panel', hidden: task }, title, output.el, notes);
   const hint = h('p', { class: boxes++ ? 'vc-hide' : 'vc-hint', id: `${id}-hint` }, h('kbd', {}, 'Ctrl'), '+', h('kbd', {}, 'Enter'), L(' runs the program. ', ' запускает программу. '), h('kbd', {}, 'Tab'), L(' indents; to leave the editor, press ', ' делает отступ; чтобы выйти из редактора, нажми '), h('kbd', {}, 'Esc'), L(', then ', ', затем '), h('kbd', {}, 'Tab'), '.');
   const gap = h('span', { class: 'vc-gap' }), tools = options.tools || null;
   const el = h('div', { class: `vc ${task ? 'vc-task' : 'vc-play'}` }, task
-    ? [h('div', { class: 'vc-bar' }, switches, file, gap, tools), editor.el, h('div', { class: 'vc-bar vc-act' }, go, status), load, hint, panel]
-    : [h('div', { class: 'vc-bar' }, switches, file, gap, tools), h('div', { class: 'vc-bar vc-act' }, go, status), load, editor.el, panel, options.below || null, hint]);
+    ? [h('div', { class: 'vc-bar' }, switches, file, gap, tools), editor.el, h('div', { class: 'vc-bar vc-act' }, go, walk, status), load, hint, panel]
+    : [h('div', { class: 'vc-bar' }, switches, file, gap, tools), h('div', { class: 'vc-bar vc-act' }, go, walk, status), load, editor.el, panel, options.below || null, hint]);
   el.style.setProperty('--vc-rows', String(rows));
 
   const idle = () => {      // before anything ran: what the first run is going to cost
@@ -108,10 +109,10 @@ export function createBench(options) {
   };
   function paint() {
     switches?.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
-    file.textContent = FILE[lang]; editor.setLabel(L(`Code, ${NAME[lang]}`, `Код, ${NAME[lang]}`));
+    walk.hidden = lang !== 'py'; file.textContent = FILE[lang]; editor.setLabel(L(`Code, ${NAME[lang]}`, `Код, ${NAME[lang]}`));
   }
   function clear() {
-    output.clear(); notes.replaceChildren(); editor.mark(0); title.hidden = output.el.hidden = false; if (task) panel.hidden = true;
+    show?.stop(); show?.el.remove(); show = null; output.clear(); notes.replaceChildren(); editor.mark(0); title.hidden = output.el.hidden = false; if (task) panel.hidden = true;
   }
   const empty = () => { if (!task) output.note(L('What the program prints appears here.', 'Здесь появится то, что напечатает программа.')); };
   const reveal = () => { if (!panel.hidden && panel.getBoundingClientRect().top > innerHeight - 110) panel.scrollIntoView({ block: 'nearest' }); };      // on a phone the output is below the fold
@@ -136,17 +137,18 @@ export function createBench(options) {
     start: L('Python could not start in this browser. A newer browser version usually helps.', 'Python не запустился в этом браузере. Обычно помогает более новая версия браузера.'),
   };
 
-  let busy = false, since = 0, quiet = null;
+  let since = 0, quiet = null;
   /** Runs the program without a word, only if that costs nothing: for the scene that follows the typing. Null if it was not run. */
   async function peek(limit = 1500) {
     const l = lang, r = runner(l); if (busy || quiet || r.busy || (l === 'py' && !r.warm)) return null;
     quiet = r.run(editor.value, { check: options.check?.(l) ?? null, timeoutMs: limit, onStatus: () => {}, onOutput: () => {} }); const result = await quiet.catch(() => null); quiet = null; return lang === l && !busy ? result : null;
   }
   function press() { if (!busy) run(); else if (performance.now() - since > 350) runner(lang).stop(); }      // the second half of a double click must not stop what the first half started
-  async function run() {
-    if (busy) return;
+  /** slow: do not only run the program but show it one line at a time (steps.js). */
+  async function run(slow = false) {
+    if (busy) return; slow = slow === true;
     const l = lang, r = runner(l); busy = true; if (quiet) await quiet; since = performance.now(); if (r.busy) r.stop();
-    save(); clear(); label(true); el.classList.add('vc-busy'); options.begin?.(l);
+    save(); clear(); label(true); el.classList.add('vc-busy'); if (!slow) options.begin?.(l);
     let started = 0, clock = 0; const cold = l === 'py' && !r.warm;
     say(cold ? L('Starting Python…', 'Запускаю Python…') : L('Running…', 'Выполняется…'));
     const onStatus = (state, info) => {
@@ -159,9 +161,13 @@ export function createBench(options) {
         clock = setInterval(() => say(L(`Running… ${Math.round((performance.now() - started) / 1000)}${nb}s`, `Выполняется… ${Math.round((performance.now() - started) / 1000)}${nb}с`)), 1000);
       }
     };
-    const result = await r.run(editor.value, { stdin: options.input?.() ?? [], check: options.check?.(l) ?? null, timeoutMs, helpers: helpers && l === 'js', onStatus, onOutput: (parts) => { options.onOutput?.(parts); if (lang === l) { panel.hidden = false; output.write(parts); } } });
+    const result = await r.run(editor.value, { stdin: options.input?.() ?? [], check: options.check?.(l) ?? null, timeoutMs, helpers: helpers && l === 'js', steps: slow ? { at: options.failed?.() ?? 0 } : null, onStatus, onOutput: (parts) => { if (slow) return; options.onOutput?.(parts); if (lang === l) { panel.hidden = false; output.write(parts); } } });
     clearInterval(clock); busy = false; load.hidden = true; label(false); el.classList.remove('vc-busy');
     if (lang !== l) return;      // switched to the other language meanwhile
+    if (slow && (result.status === 'ok' || result.status === 'error') && (result.steps?.length || !result.error)) {
+      if (result.missing) { say(L('The function from the task was not found.', 'Функция из задания не найдена.'), 'no'); return; }
+      const m = await import('./steps.js'); show = m.player({ code: editor.value, result, L, onClose: () => { show = null; say(''); } }); act.after(show.el); say(''); show.el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return;
+    }
     if (task && output.empty) title.hidden = output.el.hidden = true;
 
     const { status: s, error } = result, loop = L('Is there a loop that never ends?', 'Нет ли в ней бесконечного цикла?');
@@ -179,9 +185,9 @@ export function createBench(options) {
     options.end?.(result, l); reveal();
   }
 
-  label(false); paint(); empty(); idle();
+  const act = go.parentElement; label(false); paint(); empty(); idle();
   return {
-    el, act: go.parentElement, editor, notes, panel, output, say, run, peek, setLang, save, errorBox,
+    el, act, editor, notes, panel, output, say, run, peek, setLang, save, errorBox,
     get lang() { return lang; }, get busy() { return busy; },
     stop() { if (busy) runner(lang).stop(); },
     clear() { clear(); empty(); },

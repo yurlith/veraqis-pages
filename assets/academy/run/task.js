@@ -62,7 +62,9 @@ export async function mountCode(slot, task, ctx) {
   const follow = () => { clearTimeout(later); if (!live || live.el.classList.contains('idle') || /\bwhile\b|\bfor\s*\(\s*;/.test(bench.editor.value)) return; later = setTimeout(async () => { const r = await bench.peek(); if (!r || (r.status !== 'ok' && r.status !== 'error')) return; live.show(r); bench.panel.hidden = true;      // the older report is out of date
     if (passed(r, check)) { bench.say(L('It works: all checks passed.', 'Работает: все проверки пройдены.'), 'ok'); ctx.finish(true, bench.lang); } else bench.say(L('The scene follows your typing.', 'Картинка меняется вместе с кодом.')); }, 550); };
 
+  let bad = 0;      // the check that went wrong last: this one is shown line by line
   function end(result, lang) {
+    bad = Math.max(0, (result.cases || []).findIndex((c) => !c.ok));
     live?.show(result);
     if (result.status === 'stopped' || result.status === 'failed') return;      // not an attempt
     const ok = passed(result, check), rows = [];
@@ -81,7 +83,7 @@ export async function mountCode(slot, task, ctx) {
   }
 
   const reset = h('button', { type: 'button', class: 'vc-btn', onclick: () => { bench.replace(starter[bench.lang]); bench.editor.focus(); } }, L('Reset', 'Сбросить'));
-  const bench = createBench({ ui: ctx.lang, langs, starter, key: `veraqis.code.${task.uid}`, rows: Math.min(18, Math.max(6, ...Object.values(starter).map((s) => s.split('\n').length + 1))), task: true, tools: reset, check: () => text, end, onInput: follow });
+  const bench = createBench({ ui: ctx.lang, langs, starter, key: `veraqis.code.${task.uid}`, rows: Math.min(18, Math.max(6, ...Object.values(starter).map((s) => s.split('\n').length + 1))), task: true, tools: reset, check: () => text, failed: () => bad, end, onInput: follow });
   slot.replaceChildren(bench.el);
   import('../live/code.js').then((m) => m.mountLive({ uid: task.uid, check, L })).then((x) => { if (x) { live = x; bench.act.after(x.el); } }).catch((e) => console.warn('academy live', e));
   if (ctx.solved()) bench.say(L('Solved. You can keep experimenting.', 'Решено. Можно экспериментировать дальше.'), 'ok');
