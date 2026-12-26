@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>The letter that was never itself: the flaw of Enigma | VERAQIS</title>
+<meta name="description" content="Enigma could turn an A into any letter except an A. This small flaw helped to break the most famous cipher machine of the war. Try the method yourself." />
+<link rel="canonical" href="https://veraqis.tech/articles/enigma-flaw/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/articles/enigma-flaw/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/articles/ru/enigma-flaw/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/articles/enigma-flaw/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="The letter that was never itself: the flaw of Enigma" />
+<meta property="og:description" content="Enigma could turn an A into any letter except an A. This small flaw helped to break the most famous cipher machine of the war. Try the method yourself." />
+<meta property="og:image" content="https://veraqis.tech/assets/articles/pics/enigma-flaw.jpg" />
+<meta property="og:url" content="https://veraqis.tech/articles/enigma-flaw/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/steps.css" />
+<link rel="stylesheet" href="/assets/articles/articles.css?v=b789c106" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "The letter that was never itself: the flaw of Enigma", "description": "Enigma could turn an A into any letter except an A. This small flaw helped to break the most famous cipher machine of the war. Try the method yourself.", "image": ["https://veraqis.tech/assets/articles/pics/enigma-flaw.jpg"], "datePublished": "2026-12-29", "dateModified": "2026-12-29", "inLanguage": "en", "isAccessibleForFree": true, "mainEntityOfPage": "https://veraqis.tech/articles/enigma-flaw/", "author": {"@type": "Organization", "name": "VERAQIS", "url": "https://veraqis.tech/"}, "publisher": {"@type": "Organization", "name": "VERAQIS", "url": "https://veraqis.tech/"}, "citation": ["https://codesandciphers.org.uk/anoraks/vulns.htm", "https://alan-turing-institute.github.io/summer-experience-challenges/cryptography/enigma.html"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://veraqis.tech/articles/"}, {"@type": "ListItem", "position": 3, "name": "The letter that was never itself: the flaw of Enigma", "item": "https://veraqis.tech/articles/enigma-flaw/"}]}]}</script>
+<script type="module" src="/assets/articles/article.js?v=b789c106"></script>
+<script type="module" src="/assets/steps.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header class="vh"><nav aria-label="Main">
+<a class="vlogo" href="/" aria-label="VERAQIS home"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Courses</span></a><a href="/academy/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D Lab</span></a><a href="/play/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Games</span></a><a href="/news/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>News</span></a><a href="/tools/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Tools</span></a></div>
+<div class="vactions"><a href="/articles/ru/enigma-flaw/" hreflang="ru" lang="ru" aria-label="RU: Русская версия" title="Русская версия">RU</a>
+<a class="vlogin" href="/academy/profile/#login" data-in="Profile"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9z M3.5 21q0-6 8.5-6t8.5 6"/></svg><span>Sign in</span></a>
+<a href="/#catalog" aria-label="Search catalog"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Menu" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button><a class="vfallback" href="/#catalog">All</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">All sections</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Close">×</button></div><div class="vmenu"><a href="/"><span>Home</span></a><a href="/#catalog"><span>Find a topic</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Learn</p><div class="vmenu"><a href="/academy/"><span>All courses</span></a><a href="/academy/path/"><span>The path: lessons and game</span></a><a href="/academy/computer-zero/lamp-and-bit/"><span>First lesson</span></a><a href="/academy/qc-lab/lab3d/"><span>3D lab</span></a><a href="/academy/qc-lab/q100/"><span>Q100 simulator</span></a><a href="/academy/code/"><span>Code: Python and JavaScript</span></a><a href="/academy/practice/"><span>Daily tasks and practice</span></a><a href="/academy/profile/"><span>My progress</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Practise and play</p><div class="vmenu"><a href="/play/neon-rift/"><span>Neon Rift</span></a><a href="/play/#arcade"><span>Mini-games</span></a><a href="/chain/"><span>Test blockchain</span></a><a href="/chain/requests/"><span>Ask a blockchain</span></a><a href="/chain/quantum/"><span>Quantum attacks on blockchains</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Tools</p><div class="vmenu"><a href="/studio/engine/"><span>Recover files</span></a><a href="/contracts/" hreflang="ru"><span>Contracts</span> <small class="ven">RU / DE</small></a><a href="/contracts/builder/"><span>Free smart contracts</span></a><a href="/contracts/check/"><span>Check a smart contract</span></a><a href="/mobile.html"><span>Android app</span></a><a href="/download.html"><span>Downloads</span></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Knowledge and help</p><div class="vmenu"><a href="/news/"><span>News</span></a><a href="/articles/"><span>Articles, one a day</span></a><a href="/guides/"><span>Guides</span></a><a href="/research/"><span>Research</span></a><a href="/docs.html"><span>Documentation</span></a><a href="/sqlite/"><span>SQLite</span></a><a href="/archives/"><span>Archives</span></a><a href="/contact.html"><span>Contact</span></a><a href="/privacy.html"><span>Privacy</span></a></div></div>
+</div></div><script type="module" src="/assets/account.js"></script></header>
+<main id="content" data-day="2026-12-29">
+<div class="page-head ar-head"><div class="wrap"><p class="kicker"><a href="/articles/">Articles</a></p><h1>The letter that was never itself: the flaw of Enigma</h1><p class="lead">The machine could turn an A into any letter you like. Except an A. That was enough.</p><p class="ar-meta">Ciphers · <time datetime="2026-12-29">29 December 2026</time> · 3 min read</p></div></div>
+<section data-then hidden><div class="wrap ar"><div data-steps>
+<div data-step="story" data-title="A machine that seemed unbeatable"><img class="ar-cover" src="/assets/articles/pics/enigma-flaw.webp" alt="A brass cipher wheel with letters round the edge on a dark table." width="1200" height="675" fetchpriority="high" decoding="async"><h2>A machine that seemed unbeatable</h2><p>In the Second World War the German army hid its radio messages with Enigma. You press a key, current runs through three turning wheels, and a lamp shows another letter. After every key a wheel moves on, so the same letter comes out differently each time.</p><p>For convenience there was a mirror at the end: a part that sent the current back through the wheels by another path. Thanks to it, the same setting could lock a message and open it again.</p><p>But the mirror had a price. The current could never return by the path it had come on. So <strong>no letter could ever become itself</strong>.</p></div>
+<div data-step="why" data-title="How a flaw becomes a tool"><h2>How a flaw becomes a tool</h2><p>The people who broke the messages often guessed a word in advance. A weather report surely contains the German for “weather report”: WETTERBERICHT. But where does it stand?</p><p>They wrote the guessed word below the message and pushed it along. If the same letter stood above and below in any place, this position was impossible, because no letter becomes itself. For a word of 13 letters about 40 of 100 wrong positions fall away like this, without any machine.</p><p>The positions that were left went to the bombe, the machine that Alan Turing developed. It built on the work of Polish mathematicians, who had read Enigma before the war.</p></div>
+<div data-step="try" data-title="Try it"><h2>Try it</h2><p>This is a made-up message for practice. Push the guessed word along. Red means: the same letter above and below, so this place is impossible. Find the only place where nothing is red.</p><div id="ar-tool" data-tool="crib"></div></div>
+<div data-step="remember" data-title="What to remember"><h2>What to remember</h2><div class="ar-keep"><ul><li>A cipher is not only as strong as its number of settings. One regularity can be enough to break it.</li><li>What is predictable helps the other side: the same greeting, the same report at the same hour.</li><li>Good modern ciphers are published and tested by thousands of people. A flaw like this would be found before they are used.</li></ul></div><div class="ar-do"><a class="btn primary" href="/academy/crypto-zero/secret-note/">The lesson on this topic</a><a class="btn ghost" href="/academy/practice/">Tasks of the day</a></div><div class="ar-src"><p><b>Sources</b></p><ul><li><a href="https://codesandciphers.org.uk/anoraks/vulns.htm" rel="noopener" target="_blank">Tony Sale, Codes and Ciphers: the weak points of Enigma</a></li><li><a href="https://alan-turing-institute.github.io/summer-experience-challenges/cryptography/enigma.html" rel="noopener" target="_blank">The Alan Turing Institute, Enigma</a></li></ul><p>The picture is our own 3D image.</p></div></div>
+</div></div></section>
+<section data-wait><div class="wrap ar"><div class="ar-wait"><img src="/assets/articles/pics/enigma-flaw-s.webp" alt="" width="640" height="360"><h2>This article comes out on 29 December 2026</h2><p>Come back then, or read one that is already here.</p><p><a class="btn primary" href="/articles/">All articles</a></p></div></div></section>
+<section data-list><div class="wrap ar"><h2>Read next</h2><div class="ar-do"><a class="btn ghost" href="/articles/book-you-cannot-rewrite/" data-day="2027-01-04" hidden>A book that nobody can rewrite in secret. And when you do not need it</a><a class="btn ghost" href="/articles/two-addresses/" data-day="2027-01-03" hidden>A name tag and a postal address: why your phone has two numbers</a><a class="btn ghost" href="/articles/deleted-is-not-gone/" data-day="2027-01-02" hidden>Deleted does not mean gone. Except when it does</a><a class="btn ghost" href="/articles/how-many-qubits/" data-day="2027-01-01" hidden>How many qubits open somebody else’s lock?</a><a class="btn ghost" href="/articles/missing-gigabytes/" data-day="2026-12-31" hidden>You bought a terabyte. Where are 69 gigabytes?</a><a class="btn ghost" href="/articles/wifi-in-a-cafe/" data-day="2026-12-30" hidden>What the next table sees when you open a website in a café</a><a class="btn ghost" href="/articles/long-password/" data-day="2026-12-28" hidden>Qwerty123! has everything a password needs. It is still bad</a><a class="btn ghost" href="/articles/voyager-memory/" data-day="2026-12-27" hidden>A computer repaired from 24 billion kilometres away</a><a class="btn ghost" href="/articles/one-flipped-bit/" data-day="2026-12-26">4,096 votes too many: the story of one bit</a></div></div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Proof-first safety tools.</p>
+      </div>
+      <div>
+        <div class="colhead">Fix an error</div>
+        <a href="/guides/repair-corrupted-zip/">Corrupted ZIP file</a>
+        <a href="/guides/zip-file-wont-open/">A ZIP that will not open</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/guides/compressed-zipped-folder-is-invalid/">“Compressed (zipped) Folder is invalid”</a>
+        <a href="/guides/7-zip-errors/">7-Zip error messages</a>
+        <a href="/guides/tar-gz-errors/">tar / gzip: unexpected end of file</a>
+        <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
+        <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Repair a file</div>
+        <a href="/engine/structural-repair/">ZIP, TAR, GZIP, ISO repair</a>
+        <a href="/engine/repair-pdf/">Repair a PDF</a>
+        <a href="/engine/recover-office-documents/">Recover DOCX, XLSX, PPTX</a>
+        <a href="/engine/recover-sqlite-database/">Recover a SQLite database</a>
+        <a href="/engine/7z-recovery/">Recover a 7z archive</a>
+        <a href="/engine/open-rar-online/">Open a RAR file online</a>
+        <a href="/engine/check-file-integrity/">Check if a file is corrupted</a>
+        <a href="/tools/">All browser tools</a>
+      </div>
+      <div>
+        <div class="colhead">Products</div>
+        <a href="/studio/engine/">Full engine — free in your browser</a>
+        <a href="/engine/">How the engine works</a>
+        <a href="/recovery.html">Verified ZIP recovery</a>
+        <a href="/mobile.html">VERAQIS Archiver for Android</a>
+        <a href="/studio/">VERAQIS Studio (in-browser)</a>
+        <a href="/download.html">Downloads &amp; release status</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <div class="colhead">Evidence</div>
+        <a href="/reference/evidence-model/">Evidence model</a>
+        <a href="/testing.html">Test record</a>
+        <a href="/research/">Research</a>
+        <a href="/formats/zip/">ZIP format reference</a>
+        <a href="/formats/">All format references</a>
+        <a href="/play/">Archive safety games</a>
+        <a href="/reference/">Reference &amp; glossary</a>
+        <a href="/reports.html">Reports &amp; verification</a>
+      </div>
+      <div>
+        <div class="colhead">Company</div>
+        <a href="/about.html">About VERAQIS</a>
+        <a href="/contact.html">Contact / Support</a>
+        <a href="/security.html">Security</a>
+        <a href="/changelog.html">Changelog</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · offline-first, no telemetry · <span class="mono">v0.2.1 beta</span> ·
+      this site is statically hosted and does not upload files or send telemetry.
+      <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>
