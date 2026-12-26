@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Телефонная книга: имена людям, числа машинам | VERAQIS Academy</title>
+<meta name="description" content="Ты помнишь имя, а сети нужно число. Между вами стоит самая большая адресная книга на свете. Её зовут DNS." />
+<link rel="canonical" href="https://veraqis.tech/academy/ru/net-zero/phone-book/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/net-zero/phone-book/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/net-zero/phone-book/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/net-zero/phone-book/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Телефонная книга: имена людям, числа машинам" />
+<meta property="og:description" content="Ты помнишь имя, а сети нужно число. Между вами стоит самая большая адресная книга на свете. Её зовут DNS." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/ru/net-zero/phone-book/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Академия", "item": "https://veraqis.tech/academy/ru/"}, {"@type": "ListItem", "position": 3, "name": "Сети и безопасность с нуля", "item": "https://veraqis.tech/academy/ru/net-zero/"}, {"@type": "ListItem", "position": 4, "name": "Телефонная книга: имена людям, числа машинам", "item": "https://veraqis.tech/academy/ru/net-zero/phone-book/"}]}, {"@type": "LearningResource", "name": "Телефонная книга: имена людям, числа машинам", "description": "Ты помнишь имя, а сети нужно число. Между вами стоит самая большая адресная книга на свете. Её зовут DNS.", "inLanguage": "ru", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Сети и безопасность с нуля", "url": "https://veraqis.tech/academy/ru/net-zero/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Перейти к содержимому</a>
+<header class="vh"><nav aria-label="Главное меню">
+<a class="vlogo" href="/ru/" aria-label="VERAQIS, главная"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/ru/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Курсы</span></a><a href="/academy/ru/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D-лаб</span></a><a href="/play/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Игры</span></a><a href="/news/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>Новости</span></a><a href="/tools/" hreflang="en"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Сервисы <small class="ven">EN</small></span></a></div>
+<div class="vactions"><a href="/academy/net-zero/phone-book/" hreflang="en" lang="en" aria-label="EN: English version" title="English version">EN</a>
+<a class="vlogin" href="/academy/ru/profile/#login" data-in="Профиль"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9z M3.5 21q0-6 8.5-6t8.5 6"/></svg><span>Войти</span></a>
+<a href="/ru/#catalog" aria-label="Поиск в каталоге"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Меню" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Меню</span></button><a class="vfallback" href="/ru/#catalog">Все</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">Все разделы</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Закрыть">×</button></div><div class="vmenu"><a href="/ru/"><span>Главная</span></a><a href="/ru/#catalog"><span>Найти тему</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Учиться</p><div class="vmenu"><a href="/academy/ru/"><span>Все курсы</span></a><a href="/academy/ru/path/"><span>Путь: уроки и игра</span></a><a href="/academy/ru/computer-zero/lamp-and-bit/"><span>Первый урок</span></a><a href="/academy/ru/qc-lab/lab3d/"><span>3D-лаборатория</span></a><a href="/academy/ru/qc-lab/q100/"><span>Симулятор Q100</span></a><a href="/academy/ru/code/"><span>Код: Python и JavaScript</span></a><a href="/academy/ru/practice/"><span>Задание дня и тренировка</span></a><a href="/academy/ru/profile/"><span>Мой прогресс</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Практика и игры</p><div class="vmenu"><a href="/play/neon-rift/ru/"><span>Neon Rift</span></a><a href="/play/ru/#arcade"><span>Мини-игры</span></a><a href="/chain/ru/"><span>Тестовый блокчейн</span></a><a href="/chain/ru/requests/"><span>Запросы к блокчейну</span></a><a href="/chain/ru/quantum/"><span>Квантовые атаки на блокчейн</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Сервисы</p><div class="vmenu"><a href="/studio/engine/" hreflang="en"><span>Восстановить файлы</span> <small class="ven">EN</small></a><a href="/contracts/"><span>Условия приёмки</span></a><a href="/contracts/builder/ru/"><span>Бесплатные смарт-контракты</span></a><a href="/contracts/check/ru/"><span>Проверка смарт-контракта</span></a><a href="/mobile.html" hreflang="en"><span>Приложение для Android</span> <small class="ven">EN</small></a><a href="/download.html" hreflang="en"><span>Скачать</span> <small class="ven">EN</small></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Знания и помощь</p><div class="vmenu"><a href="/news/ru/"><span>Новости</span></a><a href="/articles/ru/"><span>Статьи, одна в день</span></a><a href="/guides/" hreflang="en"><span>Инструкции</span> <small class="ven">EN</small></a><a href="/research/" hreflang="en"><span>Исследования</span> <small class="ven">EN</small></a><a href="/docs.html" hreflang="en"><span>Документация</span> <small class="ven">EN</small></a><a href="/sqlite/" hreflang="en"><span>SQLite</span> <small class="ven">EN</small></a><a href="/archives/" hreflang="en"><span>Архивы</span> <small class="ven">EN</small></a><a href="/contact.html" hreflang="en"><span>Контакты</span> <small class="ven">EN</small></a><a href="/privacy.html" hreflang="en"><span>Конфиден­циальность</span> <small class="ven">EN</small></a></div></div>
+</div></div><script type="module" src="/assets/account.js"></script></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/ru/net-zero/">Сети и безопасность с нуля</a> · урок 3 / 16</p>
+<h1>Телефонная книга: имена людям, числа машинам</h1>
+<p class="lead">Ты помнишь имя, а сети нужно число. Между вами стоит самая большая адресная книга на свете. Её зовут DNS.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/net/phone-book.jpg" alt="Раскрытая адресная книга. Слева в столбцах имена, например shop.example, справа числа, например 192.0.2.44." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">Имя — для тебя, число — для машины.</figcaption></figure>
+<div class="ac-story"><p class="who">Зачем это нужно</p><p>Ты набираешь имя сайта, а не его число. Значит, кто-то ищет это число за тебя, и так сто раз в день. Кто это?</p><p><a href="#ac-widget">Хочешь сначала руками? Открой книгу ↓</a></p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>Контакты в телефоне. Ты нажимаешь «Бабушка» и не вспоминаешь её номер. Телефон сам смотрит в книгу и набирает.</p></div>
+<div class="ac-tiny"><p>Ты набираешь имя. Компьютер спрашивает книгу и получает число.</p><p class="ac-formula">shop.example → 192.0.2.44</p><p>Это число он пишет на открытке и отправляет её.</p></div>
+<h2>Книга на многих полках</h2><p>Адресная книга интернета называется <strong>DNS</strong>. Она не лежит в одном месте: её вместе хранят тысячи компьютеров, у каждого свои страницы. Такой компьютер называется <strong>сервер имён</strong>.</p><h2>Листок на холодильнике</h2><p>Спрашивать каждый раз было бы долго. Поэтому компьютер записывает ответ на листок и держит его какое-то время, скажем, пять минут. Потом листок выбрасывает и спрашивает снова: вдруг дом переехал.</p><h2>Имя читают справа</h2><p>На международном конверте самая важная строчка — страна, и стоит она в конце. С именами так же. В имени <code>mail.library.example</code> хозяин — <code>library.example</code>, а <code>mail</code> — просто одна из его комнат.</p><p>Поэтому <code>bank.safe-login.example</code> банку не принадлежит. Хозяин здесь тот, кому принадлежит <code>safe-login.example</code>, а комнату он назвал «банк».</p><h2>Где это было на самом деле</h2><p>4 октября 2021 года из-за одной неудачной команды Facebook оказался отрезан от мира. Его серверы имён работали, но дорог к ним больше не было. Компьютеры всей планеты спрашивали: «Где facebook.com?» — и не получали ответа. Так продолжалось примерно с 15:50 до 21:20 по Гринвичу. Вопросов стало раз в тридцать больше обычного: телефоны спрашивали снова и снова.</p><p class="note">Источники: <a href="https://blog.cloudflare.com/october-2021-facebook-outage" rel="noopener">Cloudflare, 2021</a>; <a href="https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/" rel="noopener">Meta, 2021</a>.</p>
+<div class="ac-remember"><p>Имя — людям, число — машинам. Одно в другое превращает DNS.</p></div>
+<p class="ac-can">По одному имени сказать, чья это страница. Дальше: дом найден, но в какую дверь стучать?</p></div>
+<h2>Попробуй сам</h2>
+<div id="ac-widget"><noscript>Для этой части нужен JavaScript.</noscript></div>
+<h2>Задания</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Урок пройден: <strong>номер найден ✓</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/ru/net-zero/house-numbers/">← Номера домов: адреса и роутер</a><a class="btn primary" href="/academy/ru/net-zero/doors/">Двери: дом один, портов много →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "net-zero", "slug": "phone-book", "badge": "Хранитель книги", "bonus": 50, "widget": {"name": "n0-book", "opts": {}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "Ты называешь DNS имя. Что получаешь в ответ?", "level": 1, "options": ["Фотографию дома", "Номер дома", "Телефон хозяина"], "digest": "4db5deff3c7938d500eb131ea4e3e8ee09e5a6b60881d343c94faa5e1ae967c7"}, {"id": "t2", "type": "input", "points": 10, "q": "Страница книги: <code>zoo.example → 203.0.113.5</code>, <code>books.example → 198.51.100.4</code>, <code>news.example → 203.0.113.18</code>. Какое число компьютер напишет на открытке для books.example?", "hint": "Найди имя и прочитай, что стоит справа.", "example": "<p>Какое число у zoo.example?</p><ol><li>Находим строчку zoo.example.</li><li>Справа от стрелки: <b>203.0.113.5</b>.</li></ol>", "level": 2, "kind": "text", "digest": "b310fb6d140afa3361a36735249359d84632642e215881c4c2033dd2d0757410"}, {"id": "t3", "type": "choice", "points": 10, "q": "Компьютер магазина работает, но сервер имён, где записан его адрес, не отвечает. Что увидит новый посетитель?", "hint": "У него есть только имя. Чего ему не хватает?", "level": 2, "options": ["Магазин, как обычно", "«Сайт не найден», будто магазин исчез", "Чужой магазин"], "digest": "bcc70488ce7758e23d4e32d47efbea2d20ca98a210cb93e8f4f58ae5c1201d91"}, {"id": "t4", "type": "choice", "points": 10, "q": "В письме тебя зовут на <code>library.free-books.example</code>. Чья это страница?", "hint": "Возьми две последние части.", "explain": "«library» здесь — просто название комнаты.", "level": 2, "options": ["library.example", "free-books.example", "library.free-books"], "digest": "69d2df74faf7be1af2f27c46f8728fc8ed8b35460d48c727f3d43ca54eeab094"}, {"id": "t5", "type": "input", "points": 10, "q": "Листок с ответом годен 5 минут. Ты заходишь в магазин в 12:00, 12:01, 12:03 и 12:07. Сколько раз компьютер спросит книгу?", "hint": "Первый листок годен до 12:05.", "example": "<p>Листок годен 10 минут. Заходим в 9:00, 9:08 и 9:15.</p><ol><li>9:00: листка ещё нет, спрашиваем. Он годен до 9:10.</li><li>9:08: листок ещё хороший.</li><li>9:15: устарел, спрашиваем снова. Всего <b>2</b> раза.</li></ol>", "level": 2, "kind": "num", "digest": "f69b1b03a6ad346d2158def026da7d195dabae6c074773882838d5f15e02bb48"}, {"id": "t6", "type": "code", "points": 20, "q": "Найди имя в книге. <span class=\"c0-more\">Книга здесь — это <strong>словарь</strong>: каждому имени соответствует число. Машинка должна отдать это число. Нет имени в книге — ответом будет знак вопроса.</span>", "hint": "Python: <code>book.get(name, \"?\")</code> — «возьми число, а если его нет, то знак вопроса». JavaScript: <code>book[name] ?? \"?\"</code>.", "example": "<p>Словарь цветов: яблоко зелёное, слива синяя.</p><ol><li>Python: <code>colours.get(\"слива\", \"?\")</code>.</li><li>JavaScript: <code>colours[\"слива\"] ?? \"?\"</code>.</li><li>Получится <b>синяя</b>. А для груши — <b>?</b>.</li></ol>", "level": 3, "starter": {"py": "def find(book, name):\n    address = \"?\"             # исправь строку: загляни в книгу\n    return address\n", "js": "function find(book, name) {\n  const address = \"?\";        // исправь строку: загляни в книгу\n  return address;\n}\n"}, "check": {"fn": "find", "cases": [[[{"shop.example": "192.0.2.44", "zoo.example": "203.0.113.5"}, "shop.example"], "192.0.2.44"], [[{"shop.example": "192.0.2.44", "zoo.example": "203.0.113.5"}, "zoo.example"], "203.0.113.5"], [[{"shop.example": "192.0.2.44", "zoo.example": "203.0.113.5"}, "moon.example"], "?"]]}}, {"id": "t7", "type": "code", "points": 20, "q": "Чья это страница? <span class=\"c0-more\">Машинка разрезает имя по точкам и должна оставить только две последние части. А сейчас она оставляет все.</span>", "hint": "Счёт с конца идёт с минусом: <code>parts[-2:]</code> в Python, <code>parts.slice(-2)</code> в JavaScript.", "explain": "Полезный инструмент для любого письма со ссылкой. Бывают окончания из двух частей, например co.uk: там берут три.", "example": "<p>Последние три дня недели.</p><ol><li>Python: <code>days[-3:]</code>.</li><li>JavaScript: <code>days.slice(-3)</code>.</li><li>Получаем <b>пятницу, субботу, воскресенье</b>.</li></ol>", "level": 3, "starter": {"py": "def owner(name):\n    parts = name.split(\".\")   # \"a.b.c\" превращается в \"a\", \"b\", \"c\"\n    last_two = parts          # исправь строку: только две последние\n    return \".\".join(last_two)\n", "js": "function owner(name) {\n  const parts = name.split(\".\");   // \"a.b.c\" превращается в \"a\", \"b\", \"c\"\n  const lastTwo = parts;           // исправь строку: только две последние\n  return lastTwo.join(\".\");\n}\n"}, "check": {"fn": "owner", "cases": [[["mail.library.example"], "library.example"], [["bank.safe-login.example"], "safe-login.example"], [["shop.example"], "shop.example"]]}}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/ru/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Инструменты безопасности, где всё доказуемо.</p>
+      </div>
+            <div>
+        <div class="colhead">Исправить ошибку</div>
+        <a href="/guides/repair-corrupted-zip/" hreflang="en">Повреждённый ZIP-файл</a>
+        <a href="/guides/zip-file-wont-open/" hreflang="en">ZIP не открывается</a>
+        <a href="/guides/central-directory-not-found/" hreflang="en">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/" hreflang="en">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/" hreflang="en">Unexpected end of archive</a>
+        <a href="/tools/zip-checker/" hreflang="en">Проверить ZIP в браузере</a>
+        <a href="/guides/" hreflang="en">Все руководства</a>
+      </div>
+      <div>
+        <div class="colhead">Продукты</div>
+        <a href="/studio/engine/" hreflang="en">Полный движок — бесплатно в браузере</a>
+        <a href="/engine/" hreflang="en">Как работает движок</a>
+        <a href="/recovery.html" hreflang="en">Проверяемое восстановление ZIP</a>
+        <a href="/mobile.html" hreflang="en">VERAQIS Archiver для Android</a>
+        <a href="/studio/" hreflang="en">VERAQIS Studio (в браузере)</a>
+        <a href="/download.html" hreflang="en">Загрузки и статус релизов</a>
+        <a href="/pricing.html" hreflang="en">Цены</a>
+      </div>
+      <div>
+        <div class="colhead">Доказательства</div>
+        <a href="/reference/evidence-model/" hreflang="en">Модель доказательств</a>
+        <a href="/testing.html" hreflang="en">Журнал тестов</a>
+        <a href="/research/" hreflang="en">Исследования</a>
+        <a href="/formats/zip/" hreflang="en">Справочник по формату ZIP</a>
+        <a href="/formats/" hreflang="en">Все справочники форматов</a>
+        <a href="/play/ru/">Игры о безопасности архивов</a>
+        <a href="/reference/" hreflang="en">Справочник и глоссарий</a>
+        <a href="/reports.html" hreflang="en">Отчёты и проверка</a>
+      </div>
+      <div>
+        <div class="colhead">Компания</div>
+        <a href="/about.html" hreflang="en">О VERAQIS</a>
+        <a href="/contact.html" hreflang="en">Контакты и поддержка</a>
+        <a href="/security.html" hreflang="en">Безопасность</a>
+        <a href="/changelog.html" hreflang="en">Журнал изменений</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · <span class="mono">v0.2.1 beta</span></p>
+  </div>
+</footer>
+</body>
+</html>

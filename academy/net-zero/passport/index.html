@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>The passport of a page: certificate and seal | VERAQIS Academy</title>
+<meta name="description" content="Before a page gets your password, it shows its passport. Your browser checks the name, the date and the seal in a fraction of a second." />
+<link rel="canonical" href="https://veraqis.tech/academy/net-zero/passport/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/net-zero/passport/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/net-zero/passport/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/net-zero/passport/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="The passport of a page: certificate and seal" />
+<meta property="og:description" content="Before a page gets your password, it shows its passport. Your browser checks the name, the date and the seal in a fraction of a second." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/net-zero/passport/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Academy", "item": "https://veraqis.tech/academy/"}, {"@type": "ListItem", "position": 3, "name": "Networks and security from zero", "item": "https://veraqis.tech/academy/net-zero/"}, {"@type": "ListItem", "position": 4, "name": "The passport of a page: certificate and seal", "item": "https://veraqis.tech/academy/net-zero/passport/"}]}, {"@type": "LearningResource", "name": "The passport of a page: certificate and seal", "description": "Before a page gets your password, it shows its passport. Your browser checks the name, the date and the seal in a fraction of a second.", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Networks and security from zero", "url": "https://veraqis.tech/academy/net-zero/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header class="vh"><nav aria-label="Main">
+<a class="vlogo" href="/" aria-label="VERAQIS home"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Courses</span></a><a href="/academy/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D Lab</span></a><a href="/play/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Games</span></a><a href="/news/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>News</span></a><a href="/tools/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Tools</span></a></div>
+<div class="vactions"><a href="/academy/ru/net-zero/passport/" hreflang="ru" lang="ru" aria-label="RU: Русская версия" title="Русская версия">RU</a>
+<a class="vlogin" href="/academy/profile/#login" data-in="Profile"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9z M3.5 21q0-6 8.5-6t8.5 6"/></svg><span>Sign in</span></a>
+<a href="/#catalog" aria-label="Search catalog"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Menu" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button><a class="vfallback" href="/#catalog">All</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">All sections</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Close">×</button></div><div class="vmenu"><a href="/"><span>Home</span></a><a href="/#catalog"><span>Find a topic</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Learn</p><div class="vmenu"><a href="/academy/"><span>All courses</span></a><a href="/academy/path/"><span>The path: lessons and game</span></a><a href="/academy/computer-zero/lamp-and-bit/"><span>First lesson</span></a><a href="/academy/qc-lab/lab3d/"><span>3D lab</span></a><a href="/academy/qc-lab/q100/"><span>Q100 simulator</span></a><a href="/academy/code/"><span>Code: Python and JavaScript</span></a><a href="/academy/practice/"><span>Daily tasks and practice</span></a><a href="/academy/profile/"><span>My progress</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Practise and play</p><div class="vmenu"><a href="/play/neon-rift/"><span>Neon Rift</span></a><a href="/play/#arcade"><span>Mini-games</span></a><a href="/chain/"><span>Test blockchain</span></a><a href="/chain/requests/"><span>Ask a blockchain</span></a><a href="/chain/quantum/"><span>Quantum attacks on blockchains</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Tools</p><div class="vmenu"><a href="/studio/engine/"><span>Recover files</span></a><a href="/contracts/" hreflang="ru"><span>Contracts</span> <small class="ven">RU / DE</small></a><a href="/contracts/builder/"><span>Free smart contracts</span></a><a href="/contracts/check/"><span>Check a smart contract</span></a><a href="/mobile.html"><span>Android app</span></a><a href="/download.html"><span>Downloads</span></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Knowledge and help</p><div class="vmenu"><a href="/news/"><span>News</span></a><a href="/articles/"><span>Articles, one a day</span></a><a href="/guides/"><span>Guides</span></a><a href="/research/"><span>Research</span></a><a href="/docs.html"><span>Documentation</span></a><a href="/sqlite/"><span>SQLite</span></a><a href="/archives/"><span>Archives</span></a><a href="/contact.html"><span>Contact</span></a><a href="/privacy.html"><span>Privacy</span></a></div></div>
+</div></div><script type="module" src="/assets/account.js"></script></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/net-zero/">Networks and security from zero</a> · lesson 9 / 16</p>
+<h1>The passport of a page: certificate and seal</h1>
+<p class="lead">Before a page gets your password, it shows its passport. Your browser checks the name, the date and the seal in a fraction of a second.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/net/passport.jpg" alt="An open passport with the name shop.example and a red wax seal, next to it a gold signet ring, a sealed envelope and a laptop." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">A name, a date, a seal. Your browser checks all three.</figcaption></figure>
+<div class="ac-story"><p class="who">Why you need this</p><p>A stranger says: “I am from the bank.” You do not know him. What would make you believe him?</p><p><a href="#ac-widget">Hands first? Check passports ↓</a></p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>A passport at the border. The guard has never seen this person before. But he looks at three things: is it the <strong>right name</strong>, is it still <strong>valid</strong>, and is the <strong>seal</strong> of a state he trusts on it?</p></div>
+<div class="ac-tiny"><p>The passport of a page:</p><p class="ac-formula">name: shop.example<br>valid until: 1 March 2027<br>seal: City Office</p><p>Name right, date right, seal known: the browser opens the page.</p></div>
+<h2>It is called a certificate</h2><p>The passport of a page is called a <strong>certificate</strong>. It also contains an open padlock of the page, its public key. You know that one from the course “Cryptography from zero”: anybody can snap it shut, only the owner can open it. And the seal is a <strong>digital signature</strong>.</p><h2>A chain of seals</h2><p>Who is City Office? Its own passport is sealed by Main Office. And Main Office stands on a list that came with your computer or browser. So the browser climbs from seal to seal until it reaches a name on the list. This is called a <strong>chain of trust</strong>.</p><h2>How the envelope is closed</h2><p>Now everything comes together. The browser says hello. The page shows its passport. Then the two mix paint and get a common secret key. From now on every card travels in a closed envelope. All this is called <strong>TLS</strong>, and it is the “s” in https.</p><h2>What a passport does not tell</h2><p>It proves the name, not a good character. A swindler can get a genuine passport for his own house, too. So the closed envelope means: nobody listens on the way, and you are talking to exactly the name in the address line. Whether this name is the right one, you check yourself.</p><h2>Where it really happened</h2><p>In the summer of 2011 a stranger got into DigiNotar, a Dutch company that sealed passports. He made at least 531 false ones, among them one for google.com. About 300,000 addresses met it, more than 99 of every 100 from Iran. It came to light because the Chrome browser warned a user. The report names simple causes: a weak password, programs that had not been updated, no reliable log.</p><p class="note">Sources: <a href="https://www.sec.gov/Archives/edgar/data/1044777/000119312511241796/dex992.htm" rel="noopener">Fox-IT, interim report, 2011</a>; <a href="https://datatracker.ietf.org/doc/html/rfc8446" rel="noopener">RFC 8446 (TLS 1.3)</a>.</p>
+<div class="ac-remember"><p>Name, date, seal. If one of them is wrong, do not go in.</p></div>
+<p class="ac-can">Check a passport and climb a chain of seals. The road is safe now. Next: how to guard the house itself.</p></div>
+<h2>Try it</h2>
+<div id="ac-widget"><noscript>This part needs JavaScript.</noscript></div>
+<h2>Tasks</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Lesson complete: <strong>passport checked ✓</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/net-zero/false-directory/">← The false address book</a><a class="btn primary" href="/academy/net-zero/gatekeeper/">The gatekeeper: a list read from top to bottom →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "net-zero", "slug": "passport", "badge": "Border guard", "bonus": 50, "widget": {"name": "n0-pass", "opts": {}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "What does the browser check in the passport of a page?", "level": 1, "options": ["The colour of the page", "Name, date and seal", "How many visitors the page has"], "digest": "4db5deff3c7938d500eb131ea4e3e8ee09e5a6b60881d343c94faa5e1ae967c7"}, {"id": "t2", "type": "choice", "points": 10, "q": "You typed bank.example. The page shows a genuine, valid passport for <code>bank-login.example</code>. What does the browser do?", "hint": "Whose passport is it?", "level": 2, "options": ["Opens the page, the passport is genuine after all", "Warns you: the name does not match", "Corrects the name itself"], "digest": "db173f70f00030155c9a3fecdb7e6fb188fef6bd5e1643227de8398c5617e771"}, {"id": "t3", "type": "input", "points": 10, "q": "The shop’s passport was sealed by the office “Lighthouse”, Lighthouse by “Harbour”, Harbour by “Main”. Only Main is on your list. How many seals does the browser check on the way from the shop to the list?", "hint": "Climb with the button and count the steps.", "example": "<p>Museum ← “North” ← “Main” (on the list).</p><ol><li>The museum’s seal: North.</li><li>North’s seal: Main, and Main is on the list.</li><li>Together: <b>2</b> seals.</li></ol>", "level": 2, "kind": "num", "digest": "6dbbd86606fa06ea00a69741259fac97caba0ed97d2ac1fda256e9fe19f70574"}, {"id": "t4", "type": "choice", "points": 10, "q": "A passport carries a beautiful seal of an office that is not on your list, and nobody on the list vouches for it. What does that mean?", "hint": "Could you draw such a seal yourself?", "level": 2, "options": ["Anybody could have made such a seal", "The page is especially secret", "The list is out of date, never mind"], "digest": "95d0207580180c60ed9700ef8798773b5b65f7790d0ab3bdc7d7b02e6618af29"}, {"id": "t5", "type": "choice", "points": 10, "q": "The page <code>sh0p.example</code> (with a zero) has a valid passport for sh0p.example, and the envelope is closed. What follows from this?", "hint": "Compare the name letter by letter.", "level": 2, "options": ["It is the shop you know", "Nobody listens on the way, but the house is a different one", "The page is honest"], "digest": "3d125ddf0548ee1b874d69e5fc7ae88a23615740c712e3e955029ae8a4b9bb2f"}, {"id": "t6", "type": "code", "points": 20, "q": "Check a passport. <span class=\"c0-more\">The machine gets the passport, the name you typed, today’s date and the list of trusted offices. It has already looked at everything. Now only the name counts. All three have to be right. (Dates written as year-month-day can be compared like words.)</span>", "hint": "“And” is <code>and</code> in Python and <code>&amp;&amp;</code> in JavaScript.", "example": "<p>You may go swimming if the sun shines and the homework is done.</p><ol><li>Python: <code>sun and homework</code>.</li><li>JavaScript: <code>sun &amp;&amp; homework</code>.</li><li>Sun yes, homework no: the answer is <b>no</b>.</li></ol>", "level": 3, "starter": {"py": "def valid(passport, name, today, trusted):\n    name_ok = passport[\"name\"] == name\n    date_ok = today <= passport[\"until\"]\n    seal_ok = passport[\"seal\"] in trusted\n    return name_ok            # fix this line: all three together\n", "js": "function valid(passport, name, today, trusted) {\n  const nameOk = passport.name === name;\n  const dateOk = today <= passport.until;\n  const sealOk = trusted.includes(passport.seal);\n  return nameOk;              // fix this line: all three together\n}\n"}, "check": {"fn": "valid", "cases": [[[{"name": "shop.example", "until": "2027-03-01", "seal": "Main"}, "shop.example", "2026-12-26", ["Main"]], true], [[{"name": "shop.example", "until": "2026-11-30", "seal": "Main"}, "shop.example", "2026-12-26", ["Main"]], false], [[{"name": "shop.example", "until": "2027-03-01", "seal": "Nobody"}, "shop.example", "2026-12-26", ["Main"]], false], [[{"name": "sh0p.example", "until": "2027-03-01", "seal": "Main"}, "shop.example", "2026-12-26", ["Main"]], false]]}}, {"id": "t7", "type": "code", "points": 20, "q": "Climb the chain of seals. <span class=\"c0-more\">The dictionary tells who sealed whose passport. The machine climbs from one to the next, at most ten steps. If it reaches an office from the list, the chain is good. Now it does not move.</span>", "hint": "In lesson 6 you walked from arrow to arrow in the same way: <code>here = arrows[here]</code>.", "explain": "Your browser has just climbed such a chain to show you this page.", "example": "<p>Who is the boss of the boss?</p><ol><li>Ann’s boss is Bob: <code>boss[\"Ann\"]</code>.</li><li>Bob’s boss is Carla: <code>boss[\"Bob\"]</code>.</li><li>From Ann we climb to <b>Carla</b>.</li></ol>", "level": 3, "starter": {"py": "def chain_ok(sealed_by, page, trusted):\n    who = page\n    for step in range(10):\n        if who in trusted:\n            return True\n        if who not in sealed_by:\n            return False\n        who = who             # fix this line: climb to the one who sealed it\n    return False\n", "js": "function chain_ok(sealed_by, page, trusted) {\n  let who = page;\n  for (let step = 0; step < 10; step++) {\n    if (trusted.includes(who)) {\n      return true;\n    }\n    if (!(who in sealed_by)) {\n      return false;\n    }\n    who = who;                // fix this line: climb to the one who sealed it\n  }\n  return false;\n}\n"}, "check": {"fn": "chain_ok", "cases": [[[{"shop": "Lighthouse", "Lighthouse": "Harbour", "Harbour": "Main"}, "shop", ["Main"]], true], [[{"shop": "Stranger"}, "shop", ["Main"]], false], [[{"zoo": "Main"}, "zoo", ["Main"]], true]]}}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Proof-first safety tools.</p>
+      </div>
+      <div>
+        <div class="colhead">Fix an error</div>
+        <a href="/guides/repair-corrupted-zip/">Corrupted ZIP file</a>
+        <a href="/guides/zip-file-wont-open/">A ZIP that will not open</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/guides/compressed-zipped-folder-is-invalid/">“Compressed (zipped) Folder is invalid”</a>
+        <a href="/guides/7-zip-errors/">7-Zip error messages</a>
+        <a href="/guides/tar-gz-errors/">tar / gzip: unexpected end of file</a>
+        <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
+        <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Repair a file</div>
+        <a href="/engine/structural-repair/">ZIP, TAR, GZIP, ISO repair</a>
+        <a href="/engine/repair-pdf/">Repair a PDF</a>
+        <a href="/engine/recover-office-documents/">Recover DOCX, XLSX, PPTX</a>
+        <a href="/engine/recover-sqlite-database/">Recover a SQLite database</a>
+        <a href="/engine/7z-recovery/">Recover a 7z archive</a>
+        <a href="/engine/open-rar-online/">Open a RAR file online</a>
+        <a href="/engine/check-file-integrity/">Check if a file is corrupted</a>
+        <a href="/tools/">All browser tools</a>
+      </div>
+      <div>
+        <div class="colhead">Products</div>
+        <a href="/studio/engine/">Full engine — free in your browser</a>
+        <a href="/engine/">How the engine works</a>
+        <a href="/recovery.html">Verified ZIP recovery</a>
+        <a href="/mobile.html">VERAQIS Archiver for Android</a>
+        <a href="/studio/">VERAQIS Studio (in-browser)</a>
+        <a href="/download.html">Downloads &amp; release status</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <div class="colhead">Evidence</div>
+        <a href="/reference/evidence-model/">Evidence model</a>
+        <a href="/testing.html">Test record</a>
+        <a href="/research/">Research</a>
+        <a href="/formats/zip/">ZIP format reference</a>
+        <a href="/formats/">All format references</a>
+        <a href="/play/">Archive safety games</a>
+        <a href="/reference/">Reference &amp; glossary</a>
+        <a href="/reports.html">Reports &amp; verification</a>
+      </div>
+      <div>
+        <div class="colhead">Company</div>
+        <a href="/about.html">About VERAQIS</a>
+        <a href="/contact.html">Contact / Support</a>
+        <a href="/security.html">Security</a>
+        <a href="/changelog.html">Changelog</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · offline-first, no telemetry · <span class="mono">v0.2.1 beta</span> ·
+      this site is statically hosted and does not upload files or send telemetry.
+      <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>

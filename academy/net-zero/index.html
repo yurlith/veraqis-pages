@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Networks and security from zero | VERAQIS Academy</title>
+<meta name="description" content="Sixteen calm lessons and one long evening. It begins with two computers and one wire and goes as far as the whole internet: postcards, house numbers, doors, crossroads. Then you see who stands along the way, and at the end you defend a small network yourself. Everything happens in a toy town inside the page." />
+<link rel="canonical" href="https://veraqis.tech/academy/net-zero/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/net-zero/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/net-zero/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/net-zero/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Networks and security from zero" />
+<meta property="og:description" content="Sixteen calm lessons and one long evening. It begins with two computers and one wire and goes as far as the whole internet: postcards, house numbers, doors, crossroads. Then you see who stands along the way, and at the end you defend a small network yourself. Everything happens in a toy town inside the page." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/net-zero/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Academy", "item": "https://veraqis.tech/academy/"}, {"@type": "ListItem", "position": 3, "name": "Networks and security from zero", "item": "https://veraqis.tech/academy/net-zero/"}]}, {"@type": "Course", "name": "Networks and security from zero", "description": "Sixteen calm lessons and one long evening. It begins with two computers and one wire and goes as far as the whole internet: postcards, house numbers, doors, crossroads. Then you see who stands along the way, and at the end you defend a small network yourself. Everything happens in a toy town inside the page.", "inLanguage": "en", "isAccessibleForFree": true, "provider": {"@type": "Organization", "name": "VERAQIS", "sameAs": "https://veraqis.tech/"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT9H"}, "offers": {"@type": "Offer", "price": 0, "priceCurrency": "EUR", "category": "Free"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header class="vh"><nav aria-label="Main">
+<a class="vlogo" href="/" aria-label="VERAQIS home"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Courses</span></a><a href="/academy/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D Lab</span></a><a href="/play/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Games</span></a><a href="/news/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>News</span></a><a href="/tools/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Tools</span></a></div>
+<div class="vactions"><a href="/academy/ru/net-zero/" hreflang="ru" lang="ru" aria-label="RU: Русская версия" title="Русская версия">RU</a>
+<a class="vlogin" href="/academy/profile/#login" data-in="Profile"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9z M3.5 21q0-6 8.5-6t8.5 6"/></svg><span>Sign in</span></a>
+<a href="/#catalog" aria-label="Search catalog"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Menu" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button><a class="vfallback" href="/#catalog">All</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">All sections</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Close">×</button></div><div class="vmenu"><a href="/"><span>Home</span></a><a href="/#catalog"><span>Find a topic</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Learn</p><div class="vmenu"><a href="/academy/"><span>All courses</span></a><a href="/academy/path/"><span>The path: lessons and game</span></a><a href="/academy/computer-zero/lamp-and-bit/"><span>First lesson</span></a><a href="/academy/qc-lab/lab3d/"><span>3D lab</span></a><a href="/academy/qc-lab/q100/"><span>Q100 simulator</span></a><a href="/academy/code/"><span>Code: Python and JavaScript</span></a><a href="/academy/practice/"><span>Daily tasks and practice</span></a><a href="/academy/profile/"><span>My progress</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Practise and play</p><div class="vmenu"><a href="/play/neon-rift/"><span>Neon Rift</span></a><a href="/play/#arcade"><span>Mini-games</span></a><a href="/chain/"><span>Test blockchain</span></a><a href="/chain/requests/"><span>Ask a blockchain</span></a><a href="/chain/quantum/"><span>Quantum attacks on blockchains</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Tools</p><div class="vmenu"><a href="/studio/engine/"><span>Recover files</span></a><a href="/contracts/" hreflang="ru"><span>Contracts</span> <small class="ven">RU / DE</small></a><a href="/contracts/builder/"><span>Free smart contracts</span></a><a href="/contracts/check/"><span>Check a smart contract</span></a><a href="/mobile.html"><span>Android app</span></a><a href="/download.html"><span>Downloads</span></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Knowledge and help</p><div class="vmenu"><a href="/news/"><span>News</span></a><a href="/articles/"><span>Articles, one a day</span></a><a href="/guides/"><span>Guides</span></a><a href="/research/"><span>Research</span></a><a href="/docs.html"><span>Documentation</span></a><a href="/sqlite/"><span>SQLite</span></a><a href="/archives/"><span>Archives</span></a><a href="/contact.html"><span>Contact</span></a><a href="/privacy.html"><span>Privacy</span></a></div></div>
+</div></div><script type="module" src="/assets/account.js"></script></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/">Academy</a></p>
+<h1>Networks and security from zero</h1>
+<p class="lead">Sixteen calm lessons and one long evening. It begins with two computers and one wire and goes as far as the whole internet: postcards, house numbers, doors, crossroads. Then you see who stands along the way, and at the end you defend a small network yourself. Everything happens in a toy town inside the page.</p><div class="ac-me"></div>
+</div></div>
+<section><div class="wrap" data-course="net-zero" data-lessons="17">
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/net/course.jpg" alt="A model house with lit windows, a home router with three antennas, a brass padlock, a postcard, a sealed envelope and a key on a dark wooden table." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">A house, a doorkeeper, the post and a lock. That is a whole network.</figcaption></figure>
+<details class="fold ac-before"><summary><h2>Before you start</h2></summary>
+<p>The internet looks like magic until you see that it is <strong>post</strong>. Cards travel, houses have numbers, somebody carries, somebody peeks. Whoever understands the post also understands how to protect it.</p><p>We go slowly: one new idea per lesson. First a thing you know from home, then the smallest example, then you try it with your own hands. Words come last.</p><p>This course teaches <strong>defence</strong>. You will see how attacks work, because nobody closes a hole he does not know about. But you will be the one who closes it. All houses, names and addresses here are invented; the stories in “Where it really happened” are true, and each has its source.</p>
+</details>
+<div class="ac-course-progress" role="progressbar"><span></span></div>
+<ol class="ac-lessons"><li data-lesson="net-zero/postcards" data-tasks="8"><a href="/academy/net-zero/postcards/"><span class="ac-num">1</span><span><strong>Postcards: how computers write to each other</strong><br><span class="note">To whom, from whom, and a few words. Computers send each other postcards, and a long message is a pile of them with numbers.</span></span><span class="ac-done"></span></a></li><li data-lesson="net-zero/house-numbers" data-tasks="8"><a href="/academy/net-zero/house-numbers/"><span class="ac-num">2</span><span><strong>House numbers: addresses and the router</strong><br><span class="note">Every device has a number, just as every flat has one. Between your home and the street sits a doorkeeper who knows them all: the router.</span></span><span class="ac-done"></span></a></li><li data-lesson="net-zero/phone-book" data-tasks="8"><a href="/academy/net-zero/phone-book/"><span class="ac-num">3</span><span><strong>The phone book: names for people, numbers for machines</strong><br><span class="note">You remember a name, the network needs a number. In between stands the biggest address book in the world. It is called DNS.</span></span><span class="ac-done"></span></a></li><li data-lesson="net-zero/doors" data-tasks="8"><a href="/academy/net-zero/doors/"><span class="ac-num">4</span><span><strong>Doors: one house, many ports</strong><br><span class="note">Behind every number there is not one door but many. Each open one needs a reason, and a shut one costs nothing.</span></span><span class="ac-done"></span></a></li><li data-lesson="net-zero/lost-postcards" data-tasks="8"><a href="/academy/net-zero/lost-postcards/"><span class="ac-num">5</span><span><strong>Lost postcards: “received” and once again</strong><br><span class="note">Postcards get lost and overtake each other. Two simple habits make whole messages out of a bad road: answer “received”, and send again what got no answer.</span></span><span class="ac-done"></span></a></li><li data-lesson="net-zero/crossroads" data-tasks="8"><a href="/academy/net-zero/crossroads/"><span class="ac-num">6</span><span><strong>Crossroads: how a postcard finds its way</strong><br><span class="note">Nobody on the internet knows the whole way. Every crossroads knows only where to turn next, and that is enough to reach the other end of the world.</span></span><span class="ac-done"></span></a></li><li data-lesson="net-zero/everyone-reads" data-tasks="8"><a href="/academy/net-zero/everyone-reads/"><span class="ac-num">7</span><span><strong>Everyone along the way can read a postcard</strong><br><span class="note">A postcard passes through many hands, and it is open. An envelope hides the text, but not everything: what is written outside stays visible.</span></span><span class="ac-done"></span></a></li><li data-lesson="net-zero/false-directory" data-tasks="8"><a href="/academy/net-zero/false-directory/"><span class="ac-num">8</span><span><strong>The false address book</strong><br><span class="note">The name is right, the number is not. Somebody slipped you a false page, and your letter goes to a stranger’s house. How it happens and how it comes to light.</span></span><span class="ac-done"></span></a></li><li data-lesson="net-zero/passport" data-tasks="8"><a href="/academy/net-zero/passport/"><span class="ac-num">9</span><span><strong>The passport of a page: certificate and seal</strong><br><span class="note">Before a page gets your password, it shows its passport. Your browser checks the name, the date and the seal in a fraction of a second.</span></span><span class="ac-done"></span></a></li><li data-lesson="net-zero/gatekeeper" data-tasks="8"><a href="/academy/net-zero/gatekeeper/"><span class="ac-num">10</span><span><strong>The gatekeeper: a list read from top to bottom</strong><br><span class="note">In front of the house stands a gate, and at the gate someone with a list. He reads it from the top, and the first line that fits decides. The last line says: nobody else.</span></span><span class="ac-done"></span></a></li><li data-lesson="net-zero/old-locks" data-tasks="8"><a href="/academy/net-zero/old-locks/"><span class="ac-num">11</span><span><strong>Factory keys and old holes</strong><br><span class="note">Most thieves do not pick locks. They try the key that came with the lock from the factory, or climb through a hole for which the board has long been lying in the cellar.</span></span><span class="ac-done"></span></a></li><li data-lesson="net-zero/crowd-at-the-door" data-tasks="8"><a href="/academy/net-zero/crowd-at-the-door/"><span class="ac-num">12</span><span><strong>A crowd at the door: when there are too many callers</strong><br><span class="note">Nobody has broken the lock, and still the shop is shut for everybody. Thousands stand at the door and want nothing. How the regular customers get in all the same.</span></span><span class="ac-done"></span></a></li><li data-lesson="net-zero/night-watch" data-tasks="8"><a href="/academy/net-zero/night-watch/"><span class="ac-num">13</span><span><strong>The night watch: finding the line that does not fit</strong><br><span class="note">Every computer keeps a diary of who came and when. Most lines are boring, and that is a good thing: one that is not boring stands out at once.</span></span><span class="ac-done"></span></a></li><li data-lesson="net-zero/many-copies" data-tasks="8"><a href="/academy/net-zero/many-copies/"><span class="ac-num">14</span><span><strong>Many copies: one list, several machines</strong><br><span class="note">One notebook can burn. Five notebooks cannot burn all at once, but they may disagree. Who is right then?</span></span><span class="ac-done"></span></a></li><li data-lesson="net-zero/no-boss" data-tasks="8"><a href="/academy/net-zero/no-boss/"><span class="ac-num">15</span><span><strong>A network without a boss</strong><br><span class="note">No main computer, no reception desk, no list of everybody. And still you find what you are looking for: you ask a neighbour who knows somebody closer.</span></span><span class="ac-done"></span></a></li><li data-lesson="net-zero/recorded-post" data-tasks="8"><a href="/academy/net-zero/recorded-post/"><span class="ac-num">16</span><span><strong>Recorded post: envelopes kept for later</strong><br><span class="note">Somebody copies closed envelopes and puts them on a shelf. He cannot open them today. He is waiting for a machine that can.</span></span><span class="ac-done"></span></a></li><li data-lesson="net-zero/final-mission" data-tasks="8"><a href="/academy/net-zero/final-mission/"><span class="ac-num">★</span><span><strong>Final mission: one evening, eight weak points</strong><br><span class="note">A small shop, eight holes and sixty minutes. You decide what to close first. In the night somebody comes and tries exactly what you left open.</span></span><span class="ac-done"></span></a></li></ol>
+<div data-ending="net-zero" data-lessons="17" hidden><figure class="ac-scene ac-pic"><img src="/assets/academy/zero/net/ending.jpg" alt="A house with lit windows behind a lowered barrier, a closed brass padlock and a sealed envelope next to it." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">Everything is shut that has to be shut. The light is on.</figcaption></figure><div class="ac-story"><p class="who">Morning in the toy town</p><p><strong>THE LIGHT IS ON, THE SHOP IS OPEN, AND NOBODY NOTICED THE NIGHT.</strong></p><p>That is what good defence looks like: nothing happens. You know the postcards and the doors, the false book and the real passport, the crossroads and the list at the gate, the notebook of the night watch and the town that manages without a boss.</p><p>One envelope is still lying on the table: the one somebody has copied and put aside for later. To understand which machine could open it, go on: <a href="/academy/&#113;uantum/">the quantum course</a> starts exactly here. Or look at the machine first: <a href="/academy/qc-lab/lab3d/">a quantum computer in 3D</a>.</p></div></div>
+</div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Proof-first safety tools.</p>
+      </div>
+      <div>
+        <div class="colhead">Fix an error</div>
+        <a href="/guides/repair-corrupted-zip/">Corrupted ZIP file</a>
+        <a href="/guides/zip-file-wont-open/">A ZIP that will not open</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/guides/compressed-zipped-folder-is-invalid/">“Compressed (zipped) Folder is invalid”</a>
+        <a href="/guides/7-zip-errors/">7-Zip error messages</a>
+        <a href="/guides/tar-gz-errors/">tar / gzip: unexpected end of file</a>
+        <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
+        <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Repair a file</div>
+        <a href="/engine/structural-repair/">ZIP, TAR, GZIP, ISO repair</a>
+        <a href="/engine/repair-pdf/">Repair a PDF</a>
+        <a href="/engine/recover-office-documents/">Recover DOCX, XLSX, PPTX</a>
+        <a href="/engine/recover-sqlite-database/">Recover a SQLite database</a>
+        <a href="/engine/7z-recovery/">Recover a 7z archive</a>
+        <a href="/engine/open-rar-online/">Open a RAR file online</a>
+        <a href="/engine/check-file-integrity/">Check if a file is corrupted</a>
+        <a href="/tools/">All browser tools</a>
+      </div>
+      <div>
+        <div class="colhead">Products</div>
+        <a href="/studio/engine/">Full engine — free in your browser</a>
+        <a href="/engine/">How the engine works</a>
+        <a href="/recovery.html">Verified ZIP recovery</a>
+        <a href="/mobile.html">VERAQIS Archiver for Android</a>
+        <a href="/studio/">VERAQIS Studio (in-browser)</a>
+        <a href="/download.html">Downloads &amp; release status</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <div class="colhead">Evidence</div>
+        <a href="/reference/evidence-model/">Evidence model</a>
+        <a href="/testing.html">Test record</a>
+        <a href="/research/">Research</a>
+        <a href="/formats/zip/">ZIP format reference</a>
+        <a href="/formats/">All format references</a>
+        <a href="/play/">Archive safety games</a>
+        <a href="/reference/">Reference &amp; glossary</a>
+        <a href="/reports.html">Reports &amp; verification</a>
+      </div>
+      <div>
+        <div class="colhead">Company</div>
+        <a href="/about.html">About VERAQIS</a>
+        <a href="/contact.html">Contact / Support</a>
+        <a href="/security.html">Security</a>
+        <a href="/changelog.html">Changelog</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · offline-first, no telemetry · <span class="mono">v0.2.1 beta</span> ·
+      this site is statically hosted and does not upload files or send telemetry.
+      <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>

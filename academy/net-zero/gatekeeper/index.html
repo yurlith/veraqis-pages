@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>The gatekeeper: a list read from top to bottom | VERAQIS Academy</title>
+<meta name="description" content="In front of the house stands a gate, and at the gate someone with a list. He reads it from the top, and the first line that fits decides. The last line says: nobody else." />
+<link rel="canonical" href="https://veraqis.tech/academy/net-zero/gatekeeper/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/net-zero/gatekeeper/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/net-zero/gatekeeper/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/net-zero/gatekeeper/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="The gatekeeper: a list read from top to bottom" />
+<meta property="og:description" content="In front of the house stands a gate, and at the gate someone with a list. He reads it from the top, and the first line that fits decides. The last line says: nobody else." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/net-zero/gatekeeper/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Academy", "item": "https://veraqis.tech/academy/"}, {"@type": "ListItem", "position": 3, "name": "Networks and security from zero", "item": "https://veraqis.tech/academy/net-zero/"}, {"@type": "ListItem", "position": 4, "name": "The gatekeeper: a list read from top to bottom", "item": "https://veraqis.tech/academy/net-zero/gatekeeper/"}]}, {"@type": "LearningResource", "name": "The gatekeeper: a list read from top to bottom", "description": "In front of the house stands a gate, and at the gate someone with a list. He reads it from the top, and the first line that fits decides. The last line says: nobody else.", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Networks and security from zero", "url": "https://veraqis.tech/academy/net-zero/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header class="vh"><nav aria-label="Main">
+<a class="vlogo" href="/" aria-label="VERAQIS home"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Courses</span></a><a href="/academy/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D Lab</span></a><a href="/play/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Games</span></a><a href="/news/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>News</span></a><a href="/tools/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Tools</span></a></div>
+<div class="vactions"><a href="/academy/ru/net-zero/gatekeeper/" hreflang="ru" lang="ru" aria-label="RU: Русская версия" title="Русская версия">RU</a>
+<a class="vlogin" href="/academy/profile/#login" data-in="Profile"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9z M3.5 21q0-6 8.5-6t8.5 6"/></svg><span>Sign in</span></a>
+<a href="/#catalog" aria-label="Search catalog"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Menu" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button><a class="vfallback" href="/#catalog">All</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">All sections</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Close">×</button></div><div class="vmenu"><a href="/"><span>Home</span></a><a href="/#catalog"><span>Find a topic</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Learn</p><div class="vmenu"><a href="/academy/"><span>All courses</span></a><a href="/academy/path/"><span>The path: lessons and game</span></a><a href="/academy/computer-zero/lamp-and-bit/"><span>First lesson</span></a><a href="/academy/qc-lab/lab3d/"><span>3D lab</span></a><a href="/academy/qc-lab/q100/"><span>Q100 simulator</span></a><a href="/academy/code/"><span>Code: Python and JavaScript</span></a><a href="/academy/practice/"><span>Daily tasks and practice</span></a><a href="/academy/profile/"><span>My progress</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Practise and play</p><div class="vmenu"><a href="/play/neon-rift/"><span>Neon Rift</span></a><a href="/play/#arcade"><span>Mini-games</span></a><a href="/chain/"><span>Test blockchain</span></a><a href="/chain/requests/"><span>Ask a blockchain</span></a><a href="/chain/quantum/"><span>Quantum attacks on blockchains</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Tools</p><div class="vmenu"><a href="/studio/engine/"><span>Recover files</span></a><a href="/contracts/" hreflang="ru"><span>Contracts</span> <small class="ven">RU / DE</small></a><a href="/contracts/builder/"><span>Free smart contracts</span></a><a href="/contracts/check/"><span>Check a smart contract</span></a><a href="/mobile.html"><span>Android app</span></a><a href="/download.html"><span>Downloads</span></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Knowledge and help</p><div class="vmenu"><a href="/news/"><span>News</span></a><a href="/articles/"><span>Articles, one a day</span></a><a href="/guides/"><span>Guides</span></a><a href="/research/"><span>Research</span></a><a href="/docs.html"><span>Documentation</span></a><a href="/sqlite/"><span>SQLite</span></a><a href="/archives/"><span>Archives</span></a><a href="/contact.html"><span>Contact</span></a><a href="/privacy.html"><span>Privacy</span></a></div></div>
+</div></div><script type="module" src="/assets/account.js"></script></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/net-zero/">Networks and security from zero</a> · lesson 10 / 16</p>
+<h1>The gatekeeper: a list read from top to bottom</h1>
+<p class="lead">In front of the house stands a gate, and at the gate someone with a list. He reads it from the top, and the first line that fits decides. The last line says: nobody else.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/net/gatekeeper.jpg" alt="A red and white barrier in front of a house. A board next to it shows five lines: four with a green tick, the last with a red stop sign." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">The last line is the most important one.</figcaption></figure>
+<div class="ac-story"><p class="who">Why you need this</p><p>You are having a party and have asked a friend to stand at the door. What do you write on his note, so that he does not have to think about every guest?</p><p><a href="#ac-widget">Hands first? Stand at the gate ↓</a></p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>A friend with a guest list at the door. “Relatives: let in. Pizza: let in at the side door. <strong>Everybody else: sorry, no.</strong>” He does not know the guests and does not need to. He reads the list from the top and stops at the first line that fits.</p></div>
+<div class="ac-tiny"><p>The list for a shop:</p><p class="ac-formula">1. door 443, anybody → let in<br>2. door 22, from 192.0.2.10 → let in<br>3. everybody else → no</p><p>Somebody from 198.51.100.9 knocks at door 22. Line 1 does not fit, line 2 does not fit, line 3 fits. No.</p></div>
+<h2>It is called a firewall</h2><p>The gatekeeper of a network is called a <strong>firewall</strong>. It is a program or a separate box. It does not read the letters; it looks at the outside: from whom, to which door. For each card it goes through the list once more.</p><h2>Order decides</h2><p>The first line that fits wins, and the rest is not read any more. So what matters is what stands higher. If the first line says “let everybody in”, the ban below it is never reached. Exact lines go to the top, general ones to the bottom.</p><h2>The last line</h2><p>There are two ways to write a list. “Forbid the bad ones, let in the rest”: then you would have to know all the bad ones in the world. Or “let in those I need, and nobody else”: then you only have to know your own. Defenders choose the second. It is called <strong>deny by default</strong>. The American standards office NIST recommends it as well.</p><h2>Where it really happened</h2><p>On 25 January 2003 a little program called Slammer knocked at door 1434 all over the world. That door belongs to a database, and strangers have no business there. Where it stood open to the street and the program behind it was not repaired, Slammer got in and went on knocking from there. In the beginning the number of infected machines doubled every eight and a half seconds. After ten minutes more than 90 of every 100 vulnerable machines had been found, at least 75,000 in all. Cash machines stood still, flights were cancelled. A repair had been available for half a year. And one line on the list, “nobody else”, would have kept that door shut.</p><p class="note">Sources: <a href="https://www.caida.org/catalog/papers/2003_sapphire/" rel="noopener">CAIDA and others, 2003</a>; <a href="https://csrc.nist.gov/files/pubs/shared/itlb/itlbul2009-10.pdf" rel="noopener">NIST on firewalls</a>.</p>
+<div class="ac-remember"><p>First line that fits decides. Last line: nobody else.</p></div>
+<p class="ac-can">Read a list like a firewall and put its lines in the right order. Next: what if the thief has the right key?</p></div>
+<h2>Try it</h2>
+<div id="ac-widget"><noscript>This part needs JavaScript.</noscript></div>
+<h2>Tasks</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Lesson complete: <strong>nobody else ✓</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/net-zero/passport/">← The passport of a page: certificate and seal</a><a class="btn primary" href="/academy/net-zero/old-locks/">Factory keys and old holes →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "net-zero", "slug": "gatekeeper", "badge": "Gatekeeper", "bonus": 50, "widget": {"name": "n0-gate", "opts": {}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "How does the gatekeeper read his list?", "level": 1, "options": ["From the bottom up", "From the top, up to the first line that fits", "He picks the line he likes best"], "digest": "4db5deff3c7938d500eb131ea4e3e8ee09e5a6b60881d343c94faa5e1ae967c7"}, {"id": "t2", "type": "input", "points": 10, "q": "The list: <code>1. door 443, anybody → let in</code>, <code>2. door 22, from 192.0.2.10 → let in</code>, <code>3. everybody else → no</code>. Somebody from 203.0.113.8 knocks at door 443. Which line decides?", "hint": "Start at the top and stop at once.", "example": "<p>The same list. Somebody from 192.0.2.10 knocks at door 22.</p><ol><li>Line 1: door 443. Does not fit.</li><li>Line 2: door 22, from 192.0.2.10. Fits. Stop.</li><li>Line <b>2</b> decides.</li></ol>", "level": 2, "kind": "num", "digest": "db173f70f00030155c9a3fecdb7e6fb188fef6bd5e1643227de8398c5617e771"}, {"id": "t3", "type": "choice", "points": 10, "q": "The list: <code>1. everybody, everywhere → let in</code>, <code>2. from 203.0.113.66 → no</code>. The one from 203.0.113.66 comes. What happens?", "hint": "Does the gatekeeper ever get to line 2?", "explain": "The two lines have to change places.", "level": 2, "options": ["He is not let in: there is a line about him", "He is let in", "He has to wait"], "digest": "bcc70488ce7758e23d4e32d47efbea2d20ca98a210cb93e8f4f58ae5c1201d91"}, {"id": "t4", "type": "choice", "points": 10, "q": "Which last line would you write for a shop?", "hint": "Do you know all the bad ones in the world?", "level": 2, "options": ["everybody else → let in", "everybody else → no", "ask me by telephone"], "digest": "69d2df74faf7be1af2f27c46f8728fc8ed8b35460d48c727f3d43ca54eeab094"}, {"id": "t5", "type": "input", "points": 10, "q": "The list of question 2. Five knock: door 443 from 198.51.100.4, door 23 from 203.0.113.9, door 22 from 192.0.2.10, door 443 from 203.0.113.5, door 3306 from 198.51.100.4. How many are let in?", "hint": "Lead each one through the list separately.", "example": "<p>The same list. Two knock: door 443 from 192.0.2.7 and door 25 from 192.0.2.10.</p><ol><li>Door 443: line 1, let in.</li><li>Door 25: lines 1 and 2 do not fit, line 3 says no.</li><li>Let in: <b>1</b>.</li></ol>", "level": 2, "kind": "num", "digest": "319e93fb094856406c7bc8f3d265a2aafa7cf6467f80ca1fcf510e993ba5f50d"}, {"id": "t6", "type": "code", "points": 20, "q": "The first line that fits. <span class=\"c0-more\">A rule is a pair: number of the door and answer. Door 0 stands for “any door”. The machine should give back the answer of the first rule that fits. Now it takes the very first line, whatever it says.</span>", "hint": "“Or” is <code>or</code> in Python and <code>||</code> in JavaScript.", "explain": "Look at the last case: “any door → let in” stands on top, and the ban below it is never read.", "example": "<p>We go out if it is Saturday or Sunday.</p><ol><li>Python: <code>day == \"Sat\" or day == \"Sun\"</code>.</li><li>JavaScript: <code>day === \"Sat\" || day === \"Sun\"</code>.</li><li>On Sunday the answer is <b>yes</b>.</li></ol>", "level": 3, "starter": {"py": "def decide(rules, door):\n    for rule_door, answer in rules:\n        if True:                      # fix this line: this door or any door (0)\n            return answer\n    return \"no\"\n", "js": "function decide(rules, door) {\n  for (const [ruleDoor, answer] of rules) {\n    if (true) {                       // fix this line: this door or any door (0)\n      return answer;\n    }\n  }\n  return \"no\";\n}\n"}, "check": {"fn": "decide", "cases": [[[[[443, "let in"], [23, "no"], [0, "no"]], 443], "let in"], [[[[23, "no"], [443, "let in"], [0, "no"]], 443], "let in"], [[[[443, "let in"], [0, "no"]], 23], "no"], [[[[0, "let in"], [23, "no"]], 23], "let in"]]}}, {"id": "t7", "type": "code", "points": 20, "q": "Now also: from whom? <span class=\"c0-more\">A rule now has three parts: sender, door, answer. A star \"*\" stands for “anybody”. The door is already checked; the sender is not looked at yet.</span>", "hint": "Exactly like the door, only with <code>who</code>, <code>sender</code> and <code>\"*\"</code>.", "explain": "That is a whole small firewall. Real ones have more columns, but they read in just the same way.", "example": "<p>A ticket is valid for “Ann” or for \"*\", that is, for everybody.</p><ol><li>Bob comes with the ticket \"*\".</li><li><code>\"*\" == \"Bob\"</code>? No. <code>\"*\" == \"*\"</code>? Yes.</li><li>Bob may go in: <b>yes</b>.</li></ol>", "level": 3, "starter": {"py": "def decide(rules, sender, door):\n    for who, rule_door, answer in rules:\n        door_ok = rule_door == door or rule_door == 0\n        sender_ok = True              # fix this line: this sender or anybody (\"*\")\n        if door_ok and sender_ok:\n            return answer\n    return \"no\"\n", "js": "function decide(rules, sender, door) {\n  for (const [who, ruleDoor, answer] of rules) {\n    const doorOk = ruleDoor === door || ruleDoor === 0;\n    const senderOk = true;            // fix this line: this sender or anybody (\"*\")\n    if (doorOk && senderOk) {\n      return answer;\n    }\n  }\n  return \"no\";\n}\n"}, "check": {"fn": "decide", "cases": [[[[["*", 443, "let in"], ["192.0.2.10", 22, "let in"], ["*", 0, "no"]], "192.0.2.10", 22], "let in"], [[[["*", 443, "let in"], ["192.0.2.10", 22, "let in"], ["*", 0, "no"]], "198.51.100.9", 22], "no"], [[[["203.0.113.66", 0, "no"], ["*", 443, "let in"]], "203.0.113.66", 443], "no"], [[[["203.0.113.66", 0, "no"], ["*", 443, "let in"]], "192.0.2.7", 443], "let in"]]}}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Proof-first safety tools.</p>
+      </div>
+      <div>
+        <div class="colhead">Fix an error</div>
+        <a href="/guides/repair-corrupted-zip/">Corrupted ZIP file</a>
+        <a href="/guides/zip-file-wont-open/">A ZIP that will not open</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/guides/compressed-zipped-folder-is-invalid/">“Compressed (zipped) Folder is invalid”</a>
+        <a href="/guides/7-zip-errors/">7-Zip error messages</a>
+        <a href="/guides/tar-gz-errors/">tar / gzip: unexpected end of file</a>
+        <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
+        <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Repair a file</div>
+        <a href="/engine/structural-repair/">ZIP, TAR, GZIP, ISO repair</a>
+        <a href="/engine/repair-pdf/">Repair a PDF</a>
+        <a href="/engine/recover-office-documents/">Recover DOCX, XLSX, PPTX</a>
+        <a href="/engine/recover-sqlite-database/">Recover a SQLite database</a>
+        <a href="/engine/7z-recovery/">Recover a 7z archive</a>
+        <a href="/engine/open-rar-online/">Open a RAR file online</a>
+        <a href="/engine/check-file-integrity/">Check if a file is corrupted</a>
+        <a href="/tools/">All browser tools</a>
+      </div>
+      <div>
+        <div class="colhead">Products</div>
+        <a href="/studio/engine/">Full engine — free in your browser</a>
+        <a href="/engine/">How the engine works</a>
+        <a href="/recovery.html">Verified ZIP recovery</a>
+        <a href="/mobile.html">VERAQIS Archiver for Android</a>
+        <a href="/studio/">VERAQIS Studio (in-browser)</a>
+        <a href="/download.html">Downloads &amp; release status</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <div class="colhead">Evidence</div>
+        <a href="/reference/evidence-model/">Evidence model</a>
+        <a href="/testing.html">Test record</a>
+        <a href="/research/">Research</a>
+        <a href="/formats/zip/">ZIP format reference</a>
+        <a href="/formats/">All format references</a>
+        <a href="/play/">Archive safety games</a>
+        <a href="/reference/">Reference &amp; glossary</a>
+        <a href="/reports.html">Reports &amp; verification</a>
+      </div>
+      <div>
+        <div class="colhead">Company</div>
+        <a href="/about.html">About VERAQIS</a>
+        <a href="/contact.html">Contact / Support</a>
+        <a href="/security.html">Security</a>
+        <a href="/changelog.html">Changelog</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · offline-first, no telemetry · <span class="mono">v0.2.1 beta</span> ·
+      this site is statically hosted and does not upload files or send telemetry.
+      <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>

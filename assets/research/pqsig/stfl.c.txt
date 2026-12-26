@@ -1,0 +1,23 @@
+// Stateful hash-based signatures (LMS, XMSS) from liboqs: sizes, times, and what the counter does.
+#include <oqs/oqs.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <time.h>
+static OQS_STATUS store(uint8_t *b, size_t n, void *c) { (void)b; (void)n; (void)c; return OQS_SUCCESS; }
+static double now(void) { struct timespec t; clock_gettime(CLOCK_MONOTONIC, &t); return t.tv_sec * 1e6 + t.tv_nsec / 1e3; }
+static int cmp(const void *a, const void *b) { double x = *(double *)a, y = *(double *)b; return (x > y) - (x < y); }
+static double med(double *a, int n) { qsort(a, n, sizeof *a, cmp); return a[n / 2]; }
+int main(int c, char **v) {
+  printf("[");
+  for (int k = 1; k < c; k++) {
+    OQS_SIG_STFL *s = OQS_SIG_STFL_new(v[k]); if (!s) { fprintf(stderr, "no %s\n", v[k]); continue; }
+    OQS_SIG_STFL_SECRET_KEY *sk = OQS_SIG_STFL_SECRET_KEY_new(v[k]); OQS_SIG_STFL_SECRET_KEY_SET_store_cb(sk, store, NULL);
+    uint8_t *pk = malloc(s->length_public_key), *sg = malloc(s->length_signature), m[1024]; size_t n = 0; memset(m, 7, sizeof m);
+    double t = now(); OQS_STATUS r = OQS_SIG_STFL_keypair(s, pk, sk); double kg = now() - t; unsigned long long total = 0, left = 0; OQS_SIG_STFL_sigs_total(s, &total, sk);
+    int N = 60; double a[60], b[60]; for (int i = 0; i < N; i++) { t = now(); r |= OQS_SIG_STFL_sign(s, sg, &n, m, sizeof m, sk); a[i] = now() - t; t = now(); r |= OQS_SIG_STFL_verify(s, m, sizeof m, sg, n, pk); b[i] = now() - t; }
+    OQS_SIG_STFL_sigs_remaining(s, &left, sk); int bad = 0; for (int i = 0; i < 200; i++) { size_t p = rand() % n; sg[p] ^= 1 << (i % 8); bad += OQS_SIG_STFL_verify(s, m, sizeof m, sg, n, pk) == OQS_SUCCESS; sg[p] ^= 1 << (i % 8); } int badm = 0; for (int i = 0; i < 200; i++) { size_t p = rand() % 1024; m[p] ^= 1 << (i % 8); badm += OQS_SIG_STFL_verify(s, m, sizeof m, sg, n, pk) == OQS_SUCCESS; m[p] ^= 1 << (i % 8); }
+    printf("%s{\"scheme\":\"%s\",\"status\":%d,\"public_key\":%zu,\"signature\":%zu,\"signatures_in_one_key\":%llu,\"left_after_60\":%llu,\"keygen_us\":%.0f,\"sign_median_us\":%.1f,\"verify_median_us\":%.1f,\"changed_signature_accepted_of_200\":%d,\"changed_message_accepted_of_200\":%d}", k > 1 ? "," : "", v[k], (int)r, s->length_public_key, n, total, left, kg, med(a, N), med(b, N), bad, badm); fflush(stdout);
+  }
+  printf("]\n");
+}

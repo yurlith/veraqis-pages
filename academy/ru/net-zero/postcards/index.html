@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Открытки: как компьютеры пишут друг другу | VERAQIS Academy</title>
+<meta name="description" content="Кому, от кого и несколько слов. Компьютеры шлют друг другу открытки, а длинное сообщение — это стопка открыток с номерами." />
+<link rel="canonical" href="https://veraqis.tech/academy/ru/net-zero/postcards/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/net-zero/postcards/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/net-zero/postcards/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/net-zero/postcards/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Открытки: как компьютеры пишут друг другу" />
+<meta property="og:description" content="Кому, от кого и несколько слов. Компьютеры шлют друг другу открытки, а длинное сообщение — это стопка открыток с номерами." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/ru/net-zero/postcards/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Академия", "item": "https://veraqis.tech/academy/ru/"}, {"@type": "ListItem", "position": 3, "name": "Сети и безопасность с нуля", "item": "https://veraqis.tech/academy/ru/net-zero/"}, {"@type": "ListItem", "position": 4, "name": "Открытки: как компьютеры пишут друг другу", "item": "https://veraqis.tech/academy/ru/net-zero/postcards/"}]}, {"@type": "LearningResource", "name": "Открытки: как компьютеры пишут друг другу", "description": "Кому, от кого и несколько слов. Компьютеры шлют друг другу открытки, а длинное сообщение — это стопка открыток с номерами.", "inLanguage": "ru", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Сети и безопасность с нуля", "url": "https://veraqis.tech/academy/ru/net-zero/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Перейти к содержимому</a>
+<header class="vh"><nav aria-label="Главное меню">
+<a class="vlogo" href="/ru/" aria-label="VERAQIS, главная"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/ru/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Курсы</span></a><a href="/academy/ru/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D-лаб</span></a><a href="/play/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Игры</span></a><a href="/news/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>Новости</span></a><a href="/tools/" hreflang="en"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Сервисы <small class="ven">EN</small></span></a></div>
+<div class="vactions"><a href="/academy/net-zero/postcards/" hreflang="en" lang="en" aria-label="EN: English version" title="English version">EN</a>
+<a class="vlogin" href="/academy/ru/profile/#login" data-in="Профиль"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9z M3.5 21q0-6 8.5-6t8.5 6"/></svg><span>Войти</span></a>
+<a href="/ru/#catalog" aria-label="Поиск в каталоге"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Меню" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Меню</span></button><a class="vfallback" href="/ru/#catalog">Все</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">Все разделы</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Закрыть">×</button></div><div class="vmenu"><a href="/ru/"><span>Главная</span></a><a href="/ru/#catalog"><span>Найти тему</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Учиться</p><div class="vmenu"><a href="/academy/ru/"><span>Все курсы</span></a><a href="/academy/ru/path/"><span>Путь: уроки и игра</span></a><a href="/academy/ru/computer-zero/lamp-and-bit/"><span>Первый урок</span></a><a href="/academy/ru/qc-lab/lab3d/"><span>3D-лаборатория</span></a><a href="/academy/ru/qc-lab/q100/"><span>Симулятор Q100</span></a><a href="/academy/ru/code/"><span>Код: Python и JavaScript</span></a><a href="/academy/ru/practice/"><span>Задание дня и тренировка</span></a><a href="/academy/ru/profile/"><span>Мой прогресс</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Практика и игры</p><div class="vmenu"><a href="/play/neon-rift/ru/"><span>Neon Rift</span></a><a href="/play/ru/#arcade"><span>Мини-игры</span></a><a href="/chain/ru/"><span>Тестовый блокчейн</span></a><a href="/chain/ru/requests/"><span>Запросы к блокчейну</span></a><a href="/chain/ru/quantum/"><span>Квантовые атаки на блокчейн</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Сервисы</p><div class="vmenu"><a href="/studio/engine/" hreflang="en"><span>Восстановить файлы</span> <small class="ven">EN</small></a><a href="/contracts/"><span>Условия приёмки</span></a><a href="/contracts/builder/ru/"><span>Бесплатные смарт-контракты</span></a><a href="/contracts/check/ru/"><span>Проверка смарт-контракта</span></a><a href="/mobile.html" hreflang="en"><span>Приложение для Android</span> <small class="ven">EN</small></a><a href="/download.html" hreflang="en"><span>Скачать</span> <small class="ven">EN</small></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Знания и помощь</p><div class="vmenu"><a href="/news/ru/"><span>Новости</span></a><a href="/articles/ru/"><span>Статьи, одна в день</span></a><a href="/guides/" hreflang="en"><span>Инструкции</span> <small class="ven">EN</small></a><a href="/research/" hreflang="en"><span>Исследования</span> <small class="ven">EN</small></a><a href="/docs.html" hreflang="en"><span>Документация</span> <small class="ven">EN</small></a><a href="/sqlite/" hreflang="en"><span>SQLite</span> <small class="ven">EN</small></a><a href="/archives/" hreflang="en"><span>Архивы</span> <small class="ven">EN</small></a><a href="/contact.html" hreflang="en"><span>Контакты</span> <small class="ven">EN</small></a><a href="/privacy.html" hreflang="en"><span>Конфиден­циальность</span> <small class="ven">EN</small></a></div></div>
+</div></div><script type="module" src="/assets/account.js"></script></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/ru/net-zero/">Сети и безопасность с нуля</a> · урок 1 / 16</p>
+<h1>Открытки: как компьютеры пишут друг другу</h1>
+<p class="lead">Кому, от кого и несколько слов. Компьютеры шлют друг другу открытки, а длинное сообщение — это стопка открыток с номерами.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/net/postcards.jpg" alt="Пять открыток с красными номерами от 1 до 5 лежат в ряд на деревянном столе, перед ними ручка." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">Одно длинное сообщение — пять коротких открыток.</figcaption></figure>
+<div class="ac-story"><p class="who">Зачем это нужно</p><p>Ты отправляешь другу фотографию кота. Секунда — и она у него. Что проехало по проводам: одна большая посылка или что-то другое?</p><p><a href="#ac-widget">Хочешь сначала руками? Отправь открытку ↓</a></p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>Почтовая открытка. На ней три вещи: <strong>кому</strong>, <strong>от кого</strong> и <strong>текст</strong>. Конверта нет. Почтальон смотрит на адрес и несёт её дальше.</p></div>
+<div class="ac-tiny"><p>Телефон хочет передать слово ПРИВЕТ. На открытку влезают две буквы.</p><p class="ac-formula">1: ПР &nbsp; 2: ИВ &nbsp; 3: ЕТ</p><p>Друг складывает открытки по номерам и читает: ПРИВЕТ.</p></div>
+<h2>Два компьютера и один провод</h2><p>Соедини два компьютера проводом, и это уже <strong>сеть</strong>. По проводу один посылает другому открытку, тот отвечает. Весь интернет вырос из этой переписки: просто компьютеров стало много.</p><h2>Открытка вместо посылки</h2><p>В сети такая открытка называется <strong>пакет</strong>. На ней адрес получателя, адрес отправителя, номер и маленький кусочек сообщения.</p><h2>Зачем резать?</h2><p>Представь, что вся фотография едет на одном бесконечном грузовике. Дорога занята, остальные ждут. А сломается грузовик — вези всё заново.</p><p>Маленькие открытки едут вперемешку с чужими, и никто никому не мешает. Потерялась одна — ещё раз пошлют только её.</p><h2>Сколько влезает на открытку?</h2><p>Самая маленькая порция данных называется <strong>байт</strong>. Одна латинская буква занимает один байт. В обычной проводной сети на открытку помещается до 1500 байт. Фотография в три миллиона байт — это примерно две тысячи открыток.</p><h2>Где это было на самом деле</h2><p>29 октября 1969 года, половина одиннадцатого вечера. В Лос-Анджелесе набирают слово login, чтобы войти в компьютер в другом городе. Доходят две буквы, <strong>l</strong> и <strong>o</strong>, и система падает. Через час всё получилось. Так что первое сообщение будущего интернета — «lo».</p><p>А имя у маленьких пакетов появилось чуть раньше, в 1965 году. Его придумал британский учёный Дональд Дэвис.</p><p class="note">Источники: <a href="https://www.lk.cs.ucla.edu/internet_first_words.html" rel="noopener">Л. Клейнрок, UCLA</a>; <a href="https://history.computer.org/pioneers/davies.html" rel="noopener">Computer Pioneers, IEEE</a>; <a href="https://datatracker.ietf.org/doc/rfc894/" rel="noopener">RFC 894, 1984</a>.</p>
+<div class="ac-remember"><p>Большое сообщение — это стопка маленьких открыток с номерами.</p></div>
+<p class="ac-can">Разрезать сообщение на пакеты и собрать обратно. Дальше — как открытка находит нужный дом.</p></div>
+<h2>Попробуй сам</h2>
+<div id="ac-widget"><noscript>Для этой части нужен JavaScript.</noscript></div>
+<h2>Задания</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Урок пройден: <strong>открытка доставлена ✓</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/ru/net-zero/">← Сети и безопасность с нуля</a><a class="btn primary" href="/academy/ru/net-zero/house-numbers/">Номера домов: адреса и роутер →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "net-zero", "slug": "postcards", "badge": "Почтальон", "bonus": 50, "widget": {"name": "n0-cards", "opts": {}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "Без чего открытка вообще не дойдёт?", "level": 1, "options": ["Без красивой марки", "Без адреса получателя", "Без длинного текста"], "digest": "4db5deff3c7938d500eb131ea4e3e8ee09e5a6b60881d343c94faa5e1ae967c7"}, {"id": "t2", "type": "choice", "points": 10, "q": "Зачем компьютер ставит на открытках номера?", "hint": "Открытки едут разными дорогами. В каком порядке они придут?", "level": 2, "options": ["Чтобы они ехали быстрее", "Чтобы их никто не прочитал", "Чтобы получатель сложил их по порядку"], "digest": "1e8fd1abbc443588139e2c9f3b9e7fad78ae55be34a87d322264c11e41da3534"}, {"id": "t3", "type": "input", "points": 10, "q": "В сообщении 14 букв. На открытку влезают четыре. Сколько нужно открыток?", "hint": "Три открытки заполнены целиком. Что-нибудь осталось?", "example": "<p>В сообщении 11 букв, по пять на открытку.</p><ol><li>Две полные открытки — это 10 букв.</li><li>Осталась одна буква, ей тоже нужна открытка.</li><li>Всего <b>3</b> открытки.</li></ol>", "level": 2, "kind": "num", "digest": "7c7b19e1df69439a9c4392a54ed1607f64a0958f6bbef90e29fa1dc2280c3d27"}, {"id": "t4", "type": "input", "points": 10, "q": "Открытки пришли так: <code>2:СН</code> <code>3:А</code> <code>1:ВЕ</code>. Какое слово отправили?", "hint": "Начни с открытки номер 1.", "example": "<p>Открытки <code>2:ЧТА</code> <code>1:ПО</code>.</p><ol><li>Сначала номер 1: ПО.</li><li>Потом номер 2: ЧТА.</li><li>Вместе: <b>ПОЧТА</b>.</li></ol>", "level": 2, "kind": "text", "digest": "da6ce832ea846f584374dab76ff9acdbf81d115913982d6d0b079ebd804c189c"}, {"id": "t5", "type": "input", "points": 10, "q": "Картинка в 6000 байт едет на четырёх открытках по 1500 байт. Одна потерялась. Сколько байт поедет ещё раз?", "hint": "Какие открытки уже дошли?", "explain": "Четверть вместо целого. Ради этого и режут.", "example": "<p>Текст в 40 букв едет на четырёх открытках, две потерялись.</p><ol><li>На одной открытке 40 : 4 = 10 букв.</li><li>Потерялись две: 2 × 10 = <b>20</b> букв поедут снова.</li></ol>", "level": 2, "kind": "num", "digest": "62e3ce0df2380a547489f1be04e4adccd650e68aa01927408757c3a2c08e1d4f"}, {"id": "t6", "type": "code", "points": 20, "q": "Разложи открытки по порядку. <span class=\"c0-more\"><strong>Функция</strong> — маленькая машинка: что-то кладёшь внутрь, а <code>return</code> отдаёт результат. Эта получает открытки, и каждая открытка — это пара: номер и текст. Машинка склеивает тексты один за другим, но по порядку открытки никто не разложил. Исправь отмеченную строку.</span>", "hint": "В Python есть готовая машинка, которая раскладывает по порядку: <code>sorted(cards)</code>. В JavaScript: <code>[...cards].sort((a, b) =&gt; a[0] - b[0])</code>, то есть сравни номера.", "explain": "Ровно это твой компьютер прямо сейчас проделал с этой страницей.", "example": "<p>Разложим обычные числа: 5, 2, 9.</p><ol><li>Python: <code>sorted([5, 2, 9])</code>.</li><li>JavaScript: <code>[5, 2, 9].sort((a, b) =&gt; a - b)</code>.</li><li>Получается <b>2, 5, 9</b>.</li></ol>", "level": 3, "starter": {"py": "def read(cards):\n    in_order = cards              # исправь строку: разложи открытки по порядку\n    message = \"\"\n    for number, text in in_order:\n        message = message + text  # приклеиваем следующий кусочек\n    return message\n", "js": "function read(cards) {\n  const inOrder = cards;          // исправь строку: разложи открытки по порядку\n  let message = \"\";\n  for (const [number, text] of inOrder) {\n    message = message + text;     // приклеиваем следующий кусочек\n  }\n  return message;\n}\n"}, "check": {"fn": "read", "cases": [[[[[2, "ИВ"], [3, "ЕТ"], [1, "ПР"]]], "ПРИВЕТ"], [[[[1, "ПО"], [2, "ЧТА"]]], "ПОЧТА"], [[[[2, "СН"], [3, "А"], [1, "ВЕ"]]], "ВЕСНА"]]}}, {"id": "t7", "type": "code", "points": 20, "q": "А теперь разрежь сообщение на открытки. <span class=\"c0-more\">Машинка идёт по тексту шагами: 0, потом на одну открытку дальше, потом ещё. На каждой остановке надо отрезать один кусочек. А сейчас она каждый раз берёт весь текст.</span>", "hint": "От <code>place</code> до <code>place + size</code>: в Python это <code>text[a:b]</code>, в JavaScript — <code>text.slice(a, b)</code>.", "example": "<p>Первые три буквы слова.</p><ol><li>Python: <code>word[0:3]</code>.</li><li>JavaScript: <code>word.slice(0, 3)</code>.</li><li>Для слова МАЯК получится <b>МАЯ</b>.</li></ol>", "level": 3, "starter": {"py": "def cut(text, size):\n    cards = []\n    for place in range(0, len(text), size):   # 0, size, 2 · size, …\n        piece = text                          # исправь строку: только один кусочек\n        cards.append(piece)\n    return cards\n", "js": "function cut(text, size) {\n  const cards = [];\n  for (let place = 0; place < text.length; place += size) {   // 0, size, 2 · size, …\n    const piece = text;                                       // исправь строку: только один кусочек\n    cards.push(piece);\n  }\n  return cards;\n}\n"}, "check": {"fn": "cut", "cases": [[["ПРИВЕТ", 2], ["ПР", "ИВ", "ЕТ"]], [["ВЕСНА", 3], ["ВЕС", "НА"]], [["КОТ", 5], ["КОТ"]]]}}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/ru/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Инструменты безопасности, где всё доказуемо.</p>
+      </div>
+            <div>
+        <div class="colhead">Исправить ошибку</div>
+        <a href="/guides/repair-corrupted-zip/" hreflang="en">Повреждённый ZIP-файл</a>
+        <a href="/guides/zip-file-wont-open/" hreflang="en">ZIP не открывается</a>
+        <a href="/guides/central-directory-not-found/" hreflang="en">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/" hreflang="en">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/" hreflang="en">Unexpected end of archive</a>
+        <a href="/tools/zip-checker/" hreflang="en">Проверить ZIP в браузере</a>
+        <a href="/guides/" hreflang="en">Все руководства</a>
+      </div>
+      <div>
+        <div class="colhead">Продукты</div>
+        <a href="/studio/engine/" hreflang="en">Полный движок — бесплатно в браузере</a>
+        <a href="/engine/" hreflang="en">Как работает движок</a>
+        <a href="/recovery.html" hreflang="en">Проверяемое восстановление ZIP</a>
+        <a href="/mobile.html" hreflang="en">VERAQIS Archiver для Android</a>
+        <a href="/studio/" hreflang="en">VERAQIS Studio (в браузере)</a>
+        <a href="/download.html" hreflang="en">Загрузки и статус релизов</a>
+        <a href="/pricing.html" hreflang="en">Цены</a>
+      </div>
+      <div>
+        <div class="colhead">Доказательства</div>
+        <a href="/reference/evidence-model/" hreflang="en">Модель доказательств</a>
+        <a href="/testing.html" hreflang="en">Журнал тестов</a>
+        <a href="/research/" hreflang="en">Исследования</a>
+        <a href="/formats/zip/" hreflang="en">Справочник по формату ZIP</a>
+        <a href="/formats/" hreflang="en">Все справочники форматов</a>
+        <a href="/play/ru/">Игры о безопасности архивов</a>
+        <a href="/reference/" hreflang="en">Справочник и глоссарий</a>
+        <a href="/reports.html" hreflang="en">Отчёты и проверка</a>
+      </div>
+      <div>
+        <div class="colhead">Компания</div>
+        <a href="/about.html" hreflang="en">О VERAQIS</a>
+        <a href="/contact.html" hreflang="en">Контакты и поддержка</a>
+        <a href="/security.html" hreflang="en">Безопасность</a>
+        <a href="/changelog.html" hreflang="en">Журнал изменений</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · <span class="mono">v0.2.1 beta</span></p>
+  </div>
+</footer>
+</body>
+</html>

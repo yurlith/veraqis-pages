@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Сети и безопасность с нуля | VERAQIS Academy</title>
+<meta name="description" content="Шестнадцать спокойных уроков и один длинный вечер. Начинается всё с двух компьютеров и одного провода, а заканчивается целым интернетом: открытки, номера домов, двери, перекрёстки. Потом ты увидишь, кто стоит вдоль дороги, а в конце сам защитишь маленькую сеть. Всё происходит в игрушечном городке прямо на странице." />
+<link rel="canonical" href="https://veraqis.tech/academy/ru/net-zero/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/net-zero/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/net-zero/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/net-zero/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Сети и безопасность с нуля" />
+<meta property="og:description" content="Шестнадцать спокойных уроков и один длинный вечер. Начинается всё с двух компьютеров и одного провода, а заканчивается целым интернетом: открытки, номера домов, двери, перекрёстки. Потом ты увидишь, кто стоит вдоль дороги, а в конце сам защитишь маленькую сеть. Всё происходит в игрушечном городке прямо на странице." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/ru/net-zero/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Академия", "item": "https://veraqis.tech/academy/ru/"}, {"@type": "ListItem", "position": 3, "name": "Сети и безопасность с нуля", "item": "https://veraqis.tech/academy/ru/net-zero/"}]}, {"@type": "Course", "name": "Сети и безопасность с нуля", "description": "Шестнадцать спокойных уроков и один длинный вечер. Начинается всё с двух компьютеров и одного провода, а заканчивается целым интернетом: открытки, номера домов, двери, перекрёстки. Потом ты увидишь, кто стоит вдоль дороги, а в конце сам защитишь маленькую сеть. Всё происходит в игрушечном городке прямо на странице.", "inLanguage": "ru", "isAccessibleForFree": true, "provider": {"@type": "Organization", "name": "VERAQIS", "sameAs": "https://veraqis.tech/"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT9H"}, "offers": {"@type": "Offer", "price": 0, "priceCurrency": "EUR", "category": "Free"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Перейти к содержимому</a>
+<header class="vh"><nav aria-label="Главное меню">
+<a class="vlogo" href="/ru/" aria-label="VERAQIS, главная"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/ru/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Курсы</span></a><a href="/academy/ru/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D-лаб</span></a><a href="/play/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Игры</span></a><a href="/news/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>Новости</span></a><a href="/tools/" hreflang="en"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Сервисы <small class="ven">EN</small></span></a></div>
+<div class="vactions"><a href="/academy/net-zero/" hreflang="en" lang="en" aria-label="EN: English version" title="English version">EN</a>
+<a class="vlogin" href="/academy/ru/profile/#login" data-in="Профиль"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9z M3.5 21q0-6 8.5-6t8.5 6"/></svg><span>Войти</span></a>
+<a href="/ru/#catalog" aria-label="Поиск в каталоге"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Меню" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Меню</span></button><a class="vfallback" href="/ru/#catalog">Все</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">Все разделы</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Закрыть">×</button></div><div class="vmenu"><a href="/ru/"><span>Главная</span></a><a href="/ru/#catalog"><span>Найти тему</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Учиться</p><div class="vmenu"><a href="/academy/ru/"><span>Все курсы</span></a><a href="/academy/ru/path/"><span>Путь: уроки и игра</span></a><a href="/academy/ru/computer-zero/lamp-and-bit/"><span>Первый урок</span></a><a href="/academy/ru/qc-lab/lab3d/"><span>3D-лаборатория</span></a><a href="/academy/ru/qc-lab/q100/"><span>Симулятор Q100</span></a><a href="/academy/ru/code/"><span>Код: Python и JavaScript</span></a><a href="/academy/ru/practice/"><span>Задание дня и тренировка</span></a><a href="/academy/ru/profile/"><span>Мой прогресс</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Практика и игры</p><div class="vmenu"><a href="/play/neon-rift/ru/"><span>Neon Rift</span></a><a href="/play/ru/#arcade"><span>Мини-игры</span></a><a href="/chain/ru/"><span>Тестовый блокчейн</span></a><a href="/chain/ru/requests/"><span>Запросы к блокчейну</span></a><a href="/chain/ru/quantum/"><span>Квантовые атаки на блокчейн</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Сервисы</p><div class="vmenu"><a href="/studio/engine/" hreflang="en"><span>Восстановить файлы</span> <small class="ven">EN</small></a><a href="/contracts/"><span>Условия приёмки</span></a><a href="/contracts/builder/ru/"><span>Бесплатные смарт-контракты</span></a><a href="/contracts/check/ru/"><span>Проверка смарт-контракта</span></a><a href="/mobile.html" hreflang="en"><span>Приложение для Android</span> <small class="ven">EN</small></a><a href="/download.html" hreflang="en"><span>Скачать</span> <small class="ven">EN</small></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Знания и помощь</p><div class="vmenu"><a href="/news/ru/"><span>Новости</span></a><a href="/articles/ru/"><span>Статьи, одна в день</span></a><a href="/guides/" hreflang="en"><span>Инструкции</span> <small class="ven">EN</small></a><a href="/research/" hreflang="en"><span>Исследования</span> <small class="ven">EN</small></a><a href="/docs.html" hreflang="en"><span>Документация</span> <small class="ven">EN</small></a><a href="/sqlite/" hreflang="en"><span>SQLite</span> <small class="ven">EN</small></a><a href="/archives/" hreflang="en"><span>Архивы</span> <small class="ven">EN</small></a><a href="/contact.html" hreflang="en"><span>Контакты</span> <small class="ven">EN</small></a><a href="/privacy.html" hreflang="en"><span>Конфиден­циальность</span> <small class="ven">EN</small></a></div></div>
+</div></div><script type="module" src="/assets/account.js"></script></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/ru/">Академия</a></p>
+<h1>Сети и безопасность с нуля</h1>
+<p class="lead">Шестнадцать спокойных уроков и один длинный вечер. Начинается всё с двух компьютеров и одного провода, а заканчивается целым интернетом: открытки, номера домов, двери, перекрёстки. Потом ты увидишь, кто стоит вдоль дороги, а в конце сам защитишь маленькую сеть. Всё происходит в игрушечном городке прямо на странице.</p><div class="ac-me"></div>
+</div></div>
+<section><div class="wrap" data-course="net-zero" data-lessons="17">
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/net/course.jpg" alt="Макет дома со светящимися окнами, домашний роутер с тремя антеннами, латунный замок, открытка, конверт с печатью и ключ на тёмном деревянном столе." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">Дом, консьерж, почта и замок. Вот и вся сеть.</figcaption></figure>
+<details class="fold ac-before"><summary><h2>Перед началом</h2></summary>
+<p>Интернет кажется волшебством, пока не заметишь, что это <strong>почта</strong>. Открытки едут, у домов есть номера, кто-то носит письма, кто-то в них подглядывает. Кто понял почту, тот поймёт и то, как её защитить.</p><p>Идём не спеша: один урок — одна новая мысль. Сначала знакомая вещь из дома, потом самый маленький пример, потом пробуешь руками. А слова — в конце.</p><p>Этот курс учит <strong>защищать</strong>. Ты увидишь, как устроены нападения: нельзя закрыть дыру, о которой не знаешь. Но закрывать её будешь ты. Все дома, имена и адреса здесь выдуманы, а истории из раздела «Где это было на самом деле» настоящие, и у каждой указан источник.</p>
+</details>
+<div class="ac-course-progress" role="progressbar"><span></span></div>
+<ol class="ac-lessons"><li data-lesson="net-zero/postcards" data-tasks="8"><a href="/academy/ru/net-zero/postcards/"><span class="ac-num">1</span><span><strong>Открытки: как компьютеры пишут друг другу</strong><br><span class="note">Кому, от кого и несколько слов. Компьютеры шлют друг другу открытки, а длинное сообщение — это стопка открыток с номерами.</span></span><span class="ac-done"></span></a></li><li data-lesson="net-zero/house-numbers" data-tasks="8"><a href="/academy/ru/net-zero/house-numbers/"><span class="ac-num">2</span><span><strong>Номера домов: адреса и роутер</strong><br><span class="note">У каждого устройства есть номер, как у каждой квартиры. А между домом и улицей сидит консьерж, который всех знает, — роутер.</span></span><span class="ac-done"></span></a></li><li data-lesson="net-zero/phone-book" data-tasks="8"><a href="/academy/ru/net-zero/phone-book/"><span class="ac-num">3</span><span><strong>Телефонная книга: имена людям, числа машинам</strong><br><span class="note">Ты помнишь имя, а сети нужно число. Между вами стоит самая большая адресная книга на свете. Её зовут DNS.</span></span><span class="ac-done"></span></a></li><li data-lesson="net-zero/doors" data-tasks="8"><a href="/academy/ru/net-zero/doors/"><span class="ac-num">4</span><span><strong>Двери: дом один, портов много</strong><br><span class="note">За каждым номером дома не одна дверь, а много. Каждой открытой нужна причина, а закрытая ничего не стоит.</span></span><span class="ac-done"></span></a></li><li data-lesson="net-zero/lost-postcards" data-tasks="8"><a href="/academy/ru/net-zero/lost-postcards/"><span class="ac-num">5</span><span><strong>Потерянные открытки: «получил» и ещё раз</strong><br><span class="note">Открытки теряются и обгоняют друг друга. Но хватает двух простых привычек, чтобы и по плохой дороге письмо дошло целиком: отвечать «получил» и повторять то, на что не ответили.</span></span><span class="ac-done"></span></a></li><li data-lesson="net-zero/crossroads" data-tasks="8"><a href="/academy/ru/net-zero/crossroads/"><span class="ac-num">6</span><span><strong>Перекрёстки: как открытка находит дорогу</strong><br><span class="note">Всей дороги в интернете не знает никто. Каждый перекрёсток знает только, куда повернуть дальше, и этого хватает, чтобы добраться на другой конец света.</span></span><span class="ac-done"></span></a></li><li data-lesson="net-zero/everyone-reads" data-tasks="8"><a href="/academy/ru/net-zero/everyone-reads/"><span class="ac-num">7</span><span><strong>Открытку читает каждый, кто стоит на пути</strong><br><span class="note">Открытка проходит через много рук, и она открыта. Конверт прячет текст, но не всё: то, что снаружи, видно по-прежнему.</span></span><span class="ac-done"></span></a></li><li data-lesson="net-zero/false-directory" data-tasks="8"><a href="/academy/ru/net-zero/false-directory/"><span class="ac-num">8</span><span><strong>Фальшивая адресная книга</strong><br><span class="note">Имя верное, а число чужое. Кто-то подсунул тебе фальшивую страницу, и письмо едет не в тот дом. Как это бывает и что выдаёт обман.</span></span><span class="ac-done"></span></a></li><li data-lesson="net-zero/passport" data-tasks="8"><a href="/academy/ru/net-zero/passport/"><span class="ac-num">9</span><span><strong>Паспорт сайта: сертификат и печать</strong><br><span class="note">Прежде чем получить твой пароль, сайт показывает паспорт. Имя, срок и печать браузер проверяет за долю секунды.</span></span><span class="ac-done"></span></a></li><li data-lesson="net-zero/gatekeeper" data-tasks="8"><a href="/academy/ru/net-zero/gatekeeper/"><span class="ac-num">10</span><span><strong>Привратник: список, который читают сверху вниз</strong><br><span class="note">Перед домом стоят ворота, а у ворот — человек со списком. Он читает его сверху, и решает первая подходящая строчка. А последняя говорит: больше никого.</span></span><span class="ac-done"></span></a></li><li data-lesson="net-zero/old-locks" data-tasks="8"><a href="/academy/ru/net-zero/old-locks/"><span class="ac-num">11</span><span><strong>Заводские ключи и старые дыры</strong><br><span class="note">Большинство воров замки не вскрывают. Они пробуют ключ, с которым замок вышел с завода, или лезут в дыру, доска для которой давно лежит в подвале.</span></span><span class="ac-done"></span></a></li><li data-lesson="net-zero/crowd-at-the-door" data-tasks="8"><a href="/academy/ru/net-zero/crowd-at-the-door/"><span class="ac-num">12</span><span><strong>Толпа у двери: когда звонят слишком многие</strong><br><span class="note">Замок никто не ломал, а магазин всё равно закрыт для всех. У двери стоят тысячи, которым ничего не нужно. Как же пройти своим?</span></span><span class="ac-done"></span></a></li><li data-lesson="net-zero/night-watch" data-tasks="8"><a href="/academy/ru/net-zero/night-watch/"><span class="ac-num">13</span><span><strong>Ночной дозор: найти строчку, которая не вяжется</strong><br><span class="note">Каждый компьютер ведёт дневник: кто приходил и когда. Почти все строчки скучные, и это хорошо: нескучная сразу бросается в глаза.</span></span><span class="ac-done"></span></a></li><li data-lesson="net-zero/many-copies" data-tasks="8"><a href="/academy/ru/net-zero/many-copies/"><span class="ac-num">14</span><span><strong>Много копий: один список на несколько машин</strong><br><span class="note">Одна тетрадь может сгореть. Пять сразу не сгорят, зато могут разойтись во мнениях. И кто тогда прав?</span></span><span class="ac-done"></span></a></li><li data-lesson="net-zero/no-boss" data-tasks="8"><a href="/academy/ru/net-zero/no-boss/"><span class="ac-num">15</span><span><strong>Сеть без начальника</strong><br><span class="note">Ни главного компьютера, ни справочной, ни общего списка. И всё-таки ты находишь, что искал: спрашиваешь соседа, который знает кого-то поближе.</span></span><span class="ac-done"></span></a></li><li data-lesson="net-zero/recorded-post" data-tasks="8"><a href="/academy/ru/net-zero/recorded-post/"><span class="ac-num">16</span><span><strong>Записанная почта: конверты про запас</strong><br><span class="note">Кто-то копирует закрытые конверты и складывает на полку. Сегодня открыть их он не может. Он ждёт машину, которая сможет.</span></span><span class="ac-done"></span></a></li><li data-lesson="net-zero/final-mission" data-tasks="8"><a href="/academy/ru/net-zero/final-mission/"><span class="ac-num">★</span><span><strong>Финальная миссия: один вечер, восемь слабых мест</strong><br><span class="note">Маленький магазин, восемь дыр и шестьдесят минут. Что закрыть первым, решаешь ты. А ночью придут и попробуют именно то, что осталось открытым.</span></span><span class="ac-done"></span></a></li></ol>
+<div data-ending="net-zero" data-lessons="17" hidden><figure class="ac-scene ac-pic"><img src="/assets/academy/zero/net/ending.jpg" alt="Дом со светящимися окнами за опущенным шлагбаумом, рядом закрытый латунный замок и запечатанный конверт." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">Закрыто всё, что должно быть закрыто. Свет горит.</figcaption></figure><div class="ac-story"><p class="who">Утро в игрушечном городке</p><p><strong>СВЕТ ГОРИТ, МАГАЗИН ОТКРЫТ, И НИКТО НЕ ЗАМЕТИЛ, ЧТО БЫЛА ТАКАЯ НОЧЬ.</strong></p><p>Так и выглядит хорошая защита: ничего не случилось. Теперь тебе знакомы открытки и двери, фальшивая книга и настоящий паспорт, перекрёстки и список у ворот, тетрадь ночного сторожа и город, который обходится без начальника.</p><p>На столе остался один конверт. Его кто-то скопировал и отложил на потом. Какая машина сможет его открыть? С этого места начинается <a href="/academy/ru/&#113;uantum/">квантовый курс</a>. А можно сначала посмотреть на саму машину: <a href="/academy/ru/qc-lab/lab3d/">квантовый компьютер в 3D</a>.</p></div></div>
+</div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/ru/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Инструменты безопасности, где всё доказуемо.</p>
+      </div>
+            <div>
+        <div class="colhead">Исправить ошибку</div>
+        <a href="/guides/repair-corrupted-zip/" hreflang="en">Повреждённый ZIP-файл</a>
+        <a href="/guides/zip-file-wont-open/" hreflang="en">ZIP не открывается</a>
+        <a href="/guides/central-directory-not-found/" hreflang="en">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/" hreflang="en">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/" hreflang="en">Unexpected end of archive</a>
+        <a href="/tools/zip-checker/" hreflang="en">Проверить ZIP в браузере</a>
+        <a href="/guides/" hreflang="en">Все руководства</a>
+      </div>
+      <div>
+        <div class="colhead">Продукты</div>
+        <a href="/studio/engine/" hreflang="en">Полный движок — бесплатно в браузере</a>
+        <a href="/engine/" hreflang="en">Как работает движок</a>
+        <a href="/recovery.html" hreflang="en">Проверяемое восстановление ZIP</a>
+        <a href="/mobile.html" hreflang="en">VERAQIS Archiver для Android</a>
+        <a href="/studio/" hreflang="en">VERAQIS Studio (в браузере)</a>
+        <a href="/download.html" hreflang="en">Загрузки и статус релизов</a>
+        <a href="/pricing.html" hreflang="en">Цены</a>
+      </div>
+      <div>
+        <div class="colhead">Доказательства</div>
+        <a href="/reference/evidence-model/" hreflang="en">Модель доказательств</a>
+        <a href="/testing.html" hreflang="en">Журнал тестов</a>
+        <a href="/research/" hreflang="en">Исследования</a>
+        <a href="/formats/zip/" hreflang="en">Справочник по формату ZIP</a>
+        <a href="/formats/" hreflang="en">Все справочники форматов</a>
+        <a href="/play/ru/">Игры о безопасности архивов</a>
+        <a href="/reference/" hreflang="en">Справочник и глоссарий</a>
+        <a href="/reports.html" hreflang="en">Отчёты и проверка</a>
+      </div>
+      <div>
+        <div class="colhead">Компания</div>
+        <a href="/about.html" hreflang="en">О VERAQIS</a>
+        <a href="/contact.html" hreflang="en">Контакты и поддержка</a>
+        <a href="/security.html" hreflang="en">Безопасность</a>
+        <a href="/changelog.html" hreflang="en">Журнал изменений</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · <span class="mono">v0.2.1 beta</span></p>
+  </div>
+</footer>
+</body>
+</html>
