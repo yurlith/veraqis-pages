@@ -81,5 +81,7 @@ for(const story of document.querySelectorAll('.story')){
  });
  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
  window.addEventListener('pagehide',pause);
+ story.addEventListener('pause-story',pause);
+ import('./lab.js').then(m=>m.mount(story)).catch(()=>{story.hidden=false;story.previousElementSibling?.classList.contains('hands')&&story.previousElementSibling.remove()});
  story.classList.add('ready');controls.hidden=false;show();
 }
