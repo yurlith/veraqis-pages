@@ -1,5 +1,6 @@
 // Under the Run button of every programming task: a scene that is driven by the learner's own program. What goes in stands on the
 // left, what the program gave back switches the thing on the right. A wrong program does wrong things, visibly.
+import * as KIT from './kit.js';
 import { css, h, wait, calm, isOn, lamp, bulb, toggle, row, digits, tags, thing, swap, pictures, weights, dial, field, tape, boxes } from './kit.js';
 
 /** The value behind the text the runner reports: Python's or JavaScript's way of writing it. */
@@ -84,9 +85,9 @@ export const known = (uid) => uid in SCENES;
 
 /** The stage under the Run button. show(result) takes what the runner reported. */
 export async function mountLive({ uid, check, L }) {
-  if (!SCENES[uid]) return null; await css();
-  const sc = SCENES[uid](L), args = check.cases.map((c) => c[0]), fn = check.fn;
-  const wire = h('span', { class: 'lv-machine', 'aria-hidden': 'true' }, h('i'), h('code', { translate: 'no' }, fn.split('_').flatMap((x, i, a) => (i < a.length - 1 ? [x + '_', document.createElement('wbr')] : [x]))), h('i')), body = h('div', { class: `lv-body${sc.wide ? ' wide' : TALL.has(uid) ? ' tall' : ''}` }, sc.wide ? sc.in : [side(sc.in), wire, side(sc.out)]);
+  const make = SCENES[uid] || await import('./task.js').then((m) => m.sceneOf(uid, 'code')); if (!make) return null; await css();
+  const sc = make(L, KIT), args = check.cases.map((c) => c[0]), fn = check.fn;
+  const wire = h('span', { class: 'lv-machine', 'aria-hidden': 'true' }, h('i'), h('code', { translate: 'no' }, fn.split('_').flatMap((x, i, a) => (i < a.length - 1 ? [x + '_', document.createElement('wbr')] : [x]))), h('i')), body = h('div', { class: `lv-body${sc.wide ? ' wide' : TALL.has(uid) || sc.tall ? ' tall' : ''}` }, sc.wide ? sc.in : [side(sc.in), wire, side(sc.out)]);
   const say = h('p', { class: 'lv-caption', role: 'status' }), chips = h('div', { class: 'lv-chips', role: 'group', 'aria-label': L('Checks', 'Проверки') });
   const el = h('div', { class: 'lv', 'data-uid': uid }, body, say, chips); let rows = null, at = 0, turn = 0, seen = false, hold = false;
   const tidy = (s) => s.replace(/([[(]) (?=\S)/g, '$1').replace(/(\S) (?=[\])])/g, '$1'), short = (s, i) => { const t = tidy(s.slice(s.indexOf('(') + 1, -1)); return t.length > 15 ? `№ ${i + 1}` : t; }, clip = (s) => { const t = tidy(s); return t.length > 40 ? t.slice(0, 38) + '…' : t; }, called = (s) => (tidy(s).length > 46 ? `${fn}(…)` : tidy(s));
