@@ -15,3 +15,28 @@
 .bc .story li::marker{color:#92ffe0;font-weight:bold}
 .bc .story.ready ol{min-height:4.6em}
 @media(max-width:480px){.bc .story.ready ol{min-height:7.6em}.bc .story ol{font-size:16px}.story-art{width:calc(100% + 16px);margin:10px -8px}.bc .story-actions button{min-width:40px}.bc .story-actions .story-play{min-width:88px}}
+.bc .hands{background:linear-gradient(145deg,#292358,#161636);color:white;border-radius:20px;margin:18px 0;padding:clamp(12px,3vw,24px)}
+.hands-head,.pieces,.hands .tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hands-head{justify-content:space-between;font-size:21px}
+.hands small{color:#a9eee2}
+.hands .hands-goal{font-weight:650;font-size:18px;line-height:1.4}
+.hands .pieces{align-items:stretch;gap:6px;margin:16px 0}
+.bc .hands button{margin:0;cursor:pointer;border:1px solid #ac9aff;padding:10px;color:#18163a;background:#ded6ff}
+.bc .hands button:focus-visible,.hands input:focus-visible{outline:3px solid #ffd78d;outline-offset:2px}
+.bc .hands button:active{transform:scale(.97)}
+.bc .hands .restart,.bc .hands .walk{background:transparent;color:#def7ff;font-size:14px;padding:8px}
+.bc .hands .piece{display:flex;align-items:center;flex-direction:column;flex:1;justify-content:flex-start;gap:6px;background:#343060;color:#f1efff;border:1px solid #625995;border-radius:14px;padding:10px 2px;font:600 clamp(13px,2.5vw,16px)/1.3 system-ui;text-align:center}
+.bc .hands button.piece{background:#184a51;border:2px solid #80f3d8;color:#cbfff3}
+.hands .piece b{font-size:clamp(16px,3vw,21px);color:#ffe194}
+.hands .art{width:min(100%,88px);aspect-ratio:1;position:relative;pointer-events:none}
+.hands .art svg{display:block;width:100%;height:100%}
+.hands .moving{position:absolute;top:0;left:0;z-index:5;pointer-events:none}
+.hands .art:has(.moving),.hands .draggable{z-index:3}
+.hands .draggable{touch-action:none;user-select:none}
+.hands .tools label,.hands .tools input,.hands .tools progress,.hands .tools small{width:100%;box-sizing:border-box}
+.hands input[type=range]{display:block;height:40px;cursor:pointer;accent-color:#91f8dd}
+.hands input[type=text]{font:16px system-ui;padding:12px;border-radius:10px;border:none;background:white;color:#201849}
+.hands .tools label b{color:#92ffe5}
+.hands .effect{margin:12px 0;padding:14px;line-height:1.5;background:#ece8ff;color:#211b46;border-radius:12px}
+.hands .hands-done{color:#9bffde;font-weight:650}
+.hands .tools progress{height:22px;accent-color:#80f3d8}
