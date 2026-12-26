@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Smart contract check: find weak places, then attack it | VERAQIS</title>
+<meta name="description" content="Paste your Solidity contract. The page compiles it on your device, shows weak places with line numbers and attacks it on a local chain. Free, no wallet, no upload." />
+<link rel="canonical" href="https://veraqis.tech/contracts/check/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/contracts/check/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/contracts/check/ru/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/contracts/check/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content="Smart contract check: find weak places, then attack it" />
+<meta property="og:description" content="Paste your Solidity contract. The page compiles it on your device, shows weak places with line numbers and attacks it on a local chain. Free, no wallet, no upload." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/contracts/check/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/explore.css" />
+<link rel="stylesheet" href="/assets/chain/quantum.css" />
+<link rel="stylesheet" href="/assets/steps.css" />
+<link rel="stylesheet" href="/assets/contracts/check/check.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Contract builder", "item": "https://veraqis.tech/contracts/builder/"}, {"@type": "ListItem", "position": 3, "name": "Smart contract check: find weak places, then attack it", "item": "https://veraqis.tech/contracts/check/"}]}, {"@type": "SoftwareApplication", "name": "Smart contract check: find weak places, then attack it", "description": "Paste your Solidity contract. The page compiles it on your device, shows weak places with line numbers and attacks it on a local chain. Free, no wallet, no upload.", "url": "https://veraqis.tech/contracts/check/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any current web browser", "isAccessibleForFree": true, "inLanguage": "en", "dateModified": "2026-12-25", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "VERAQIS", "url": "https://veraqis.tech/"}}]}</script>
+<script type="module" src="/assets/contracts/check/app.js"></script>
+<script type="module" src="/assets/steps.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="vh"><nav aria-label="Main">
+<a class="vlogo" href="/" aria-label="VERAQIS home"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Courses</span></a><a href="/academy/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D Lab</span></a><a href="/play/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Games</span></a><a href="/news/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>News</span></a><a href="/tools/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Tools</span></a></div>
+<div class="vactions"><a href="/contracts/check/ru/" hreflang="ru" lang="ru" aria-label="RU: Русская версия" title="Русская версия">RU</a>
+<a href="/#catalog" aria-label="Search catalog"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Menu" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button><a class="vfallback" href="/#catalog">All</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">All sections</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Close">×</button></div><div class="vmenu"><a href="/"><span>Home</span></a><a href="/#catalog"><span>Find a topic</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Learn</p><div class="vmenu"><a href="/academy/"><span>All courses</span></a><a href="/academy/path/"><span>The path: lessons and game</span></a><a href="/academy/computer-zero/lamp-and-bit/"><span>First lesson</span></a><a href="/academy/qc-lab/lab3d/"><span>3D lab</span></a><a href="/academy/qc-lab/q100/"><span>Q100 simulator</span></a><a href="/academy/code/"><span>Code: Python and JavaScript</span></a><a href="/academy/profile/"><span>My progress</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Practise and play</p><div class="vmenu"><a href="/play/neon-rift/"><span>Neon Rift</span></a><a href="/play/#arcade"><span>Mini-games</span></a><a href="/chain/"><span>Test blockchain</span></a><a href="/chain/requests/"><span>Ask a blockchain</span></a><a href="/chain/quantum/"><span>Quantum attacks on blockchains</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Tools</p><div class="vmenu"><a href="/studio/engine/"><span>Recover files</span></a><a href="/contracts/" hreflang="ru"><span>Contracts</span> <small class="ven">RU / DE</small></a><a href="/contracts/builder/"><span>Free smart contracts</span></a><a href="/contracts/check/" aria-current="page"><span>Check a smart contract</span></a><a href="/mobile.html"><span>Android app</span></a><a href="/download.html"><span>Downloads</span></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Knowledge and help</p><div class="vmenu"><a href="/news/"><span>News</span></a><a href="/guides/"><span>Guides</span></a><a href="/research/"><span>Research</span></a><a href="/docs.html"><span>Documentation</span></a><a href="/sqlite/"><span>SQLite</span></a><a href="/archives/"><span>Archives</span></a><a href="/contact.html"><span>Contact</span></a><a href="/privacy.html"><span>Privacy</span></a></div></div>
+</div></div></header>
+<main id="content" class="qk ck">
+<div data-steps>
+<div class="qk-top" data-step="start" data-title="Start"><div class="in">
+<div>
+<a class="back" href="/contracts/builder/">← Contract builder</a>
+<h1>Attack your contract before others do</h1>
+<p>Paste your Solidity program. The page reads it, points at weak places, and then thousands of random calls try to rob it on a small chain in your browser. Nothing leaves your device.</p>
+<a class="qk-btn go" href="#code">Choose a program</a>
+</div>
+<ol><li><strong>Compile</strong><span>The official Solidity compiler works in your browser.</span></li><li><strong>Read</strong><span>36 rules look for known weak places and say how to repair them.</span></li><li><strong>Attack</strong><span>Mallory the attacker calls everything in every order, also while she is being paid.</span></li></ol>
+</div></div>
+<nav class="qk-way" aria-label="Parts of the check"><ol class="in"><li><a href="#code"><b>1</b> Program</a></li><li><a href="#weak"><b>2</b> Weak places</a></li><li><a href="#attack"><b>3</b> Attack</a></li><li><a href="#report"><b>4</b> Report</a></li><li><a href="#quality"><b>5</b> How good?</a></li></ol></nav>
+<section id="code"><div class="in">
+<div data-step="code" data-title="The program">
+<h2>Your program</h2>
+<p class="intro">Take an example with a hidden fault, or paste your own contract over it.</p>
+<div class="qk-box">
+<div class="ck-head"><label>Example<select id="ck-sample"></select></label><div class="ck-files" id="ck-files" role="group" aria-label="Files"></div></div>
+<div class="ck-row"><button type="button" class="qk-btn go" id="ck-go" disabled>Check the program</button><p class="ck-status" id="ck-status" role="status"></p></div>
+<progress class="ck-bar" id="ck-bar" max="1" hidden aria-label="Progress of the download"></progress>
+<div id="ck-errors" role="alert"></div>
+<div id="ck-editor"><noscript><p>This part needs JavaScript: your browser does all the work itself.</p></noscript></div>
+<p class="qk-note">The compiler is loaded once, when you press the button: 10.9 MB, packed about 8 MB. After that the page also works without a connection. Your program stays in this browser.</p>
+<details class="ck-more"><summary>Add a rule of your own</summary><div><p>Write a function whose name starts with <code>check_</code> into your contract. It must say yes after every call. The attack asks it again and again and shows you the shortest way to a “no”.</p><pre class="ck-piece" tabindex="0">function check_all_paid() external view returns (bool) {
+    return address(this).balance &gt;= total;
+}</pre></div></details>
+</div>
+</div>
+</div></section>
+<section id="weak"><div class="in">
+<div data-step="weak" data-title="Weak places">
+<h2>What stands in the program</h2>
+<p class="intro">36 rules follow every function through its modifiers and helpers and look for known faults.</p>
+<div id="ck-weak"><noscript><p>This part needs JavaScript: your browser does all the work itself.</p></noscript></div>
+</div>
+</div></section>
+<section id="attack"><div class="in">
+<div data-step="attack" data-title="The attack">
+<h2>Can somebody rob it?</h2>
+<p class="intro">The contract starts on a fresh local chain with play money. Then the owner, visitors and an attacker call its functions in random order.</p>
+<div id="ck-attack"><noscript><p>This part needs JavaScript: your browser does all the work itself.</p></noscript></div>
+</div>
+</div></section>
+<section id="report"><div class="in">
+<div data-step="report" data-title="The report">
+<h2>What we know now, and what not</h2>
+<p class="intro">Take it with you as a file. It says what was found, what was not found and what nobody looked at.</p>
+<div id="ck-report"><noscript><p>This part needs JavaScript: your browser does all the work itself.</p></noscript></div>
+</div>
+</div></section>
+<section id="quality"><div class="in">
+<div data-step="quality" data-title="How good is this check?">
+<h2>How good is this check?</h2>
+<p class="intro">We hid faults in contracts and counted. The numbers are from the first run on contracts that the rules had never seen.</p>
+<div class="qk-box">
+<div class="ck-nums"><div><b>27 of 31</b><span>hidden faults found by the rules</span></div><div><b>13 of 20</b><span>faults found in teaching contracts by others</span></div><div><b>0.3</b><span>false warnings per clean contract, 6 in 19</span></div><div><b>14 of 17</b><span>breakable contracts broken by the attack</span></div></div>
+<details class="ck-more" open><summary>All measurements</summary><div><div class="table-x"><table><thead><tr><th scope="col">Contracts</th><th scope="col">Found</th><th scope="col">Warnings in clean ones</th></tr></thead><tbody><tr><th scope="row">Our own, the untouched half<small>31 with a hidden fault, 19 clean</small></th><td>27 of 31</td><td>6 in 19</td></tr><tr><th scope="row">DeFiVulnLabs and the Solidity handbook<small>20 with a fault our rules should know, 20 repaired or correct</small></th><td>13 of 20</td><td>12 in 20</td></tr><tr><th scope="row">SmartBugs, moved to today’s language by a script<small>30 old contracts with a documented fault</small></th><td>22 of 30</td><td>not measured</td></tr><tr><th scope="row">The attack: our own, the untouched half<small>17 that a sequence of calls can break, 19 clean</small></th><td>14 of 17</td><td>0 in 19</td></tr></tbody></table></div><p>Each group was measured once, before we changed anything because of it. Of the 12 warnings in the 20 outside contracts we count 9 as other weak places that are really there, 3 as false or debatable. The attack gave no false alarm in these 20; it broke 10 of 30 outside contracts, most others have faults it does not look for.</p><p>Afterwards we repaired the rules. In the same contracts they now find 61 of 61 and 18 of 20, with 0 warnings in 38 clean ones of our own and 11 in the 20 outside ones. That looks better than it is, because the rules have seen these contracts by now.</p><p>Our 108 test contracts and the script are public: <a href="/assets/contracts/check/tests/corpus.json">contracts</a>, <a href="/assets/contracts/check/tests/measure.mjs">script</a>.</p></div></details>
+<details class="ck-more"><summary>What it misses</summary><div><ul class="ck-facts"><li>Faults of the idea: wrong prices, unfair rewards, rules that contradict each other.</li><li>Amounts that get lost by rounding when nothing is multiplied afterwards.</li><li>Signatures that are checked only in a reading function.</li><li>Dependence on the clock, except when it decides about chance.</li><li>Attacks with a loan, a shifted market price or a special order of payments in a block.</li><li>Theft in tiny steps: rounding by one unit was missed in our test.</li><li>Long chains of calls that random tries do not hit. More calls help, but do not prove anything.</li><li>Assembly is understood only in part, and other people’s contracts are replaced by stand-ins.</li></ul></div></details>
+<details class="ck-more"><summary>Compared with Slither</summary><div><p><a href="https://github.com/crytic/slither" target="_blank" rel="noopener noreferrer">Slither</a> is a well-known free checker. We gave version 0.11.6 the same contracts and counted the same way: it found 14 of 31 and 8 of 20, with 10 warnings of high or medium weight in our 19 clean contracts and 11 in the 20 outside ones.</p><p>This comparison favours us. We chose the kinds of faults from our own list, and for 12 of the 31 Slither has no rule. It knows many things that we do not, and it reads whole projects. Use both.</p></div></details>
+<details class="ck-more"><summary>How the attack works</summary><div><p>Everybody has 1000 play coins. The owner starts the contract. Alice and Bob are ordinary visitors, Nina, Oscar and Paul are named at the start, Norman refuses to accept money, and Mallory wants to rob the others. She can call back while she is being paid, and lure the owner into a contract of her own.</p><p>After every call the page asks: did a stranger take out more than he put in? Did he change the owner? Can everybody still get what is written down for him? Did coins come from nothing? If an answer is bad, steps are removed one by one until only the necessary ones are left.</p><p>The same seed gives the same attack. The attackers are fixed test helpers and work only on this local chain. There is no way to load a contract from a real network here.</p></div></details>
+<details class="ck-more"><summary>Parts and licences</summary><div><ul class="ck-facts"><li><a href="https://github.com/argotorg/solidity/tree/v0.8.39" target="_blank" rel="noopener noreferrer">Solidity compiler 0.8.39</a>, unchanged, <a href="/assets/contracts/check/solc/LICENSE.txt">GPL-3.0</a></li><li><a href="https://github.com/OpenZeppelin/openzeppelin-contracts/tree/v5.6.1" target="_blank" rel="noopener noreferrer">OpenZeppelin Contracts 5.6.1</a>, <a href="/assets/contracts/check/openzeppelin-LICENSE.txt">MIT</a></li><li>EthereumJS runs the contracts, <a href="/assets/chain/vendor/LICENSES.txt">MPL-2.0 and others</a></li><li>The categories come from the <a href="https://github.com/OWASP/www-project-smart-contract-top-10" target="_blank" rel="noopener noreferrer">OWASP Smart Contract Top 10, 2026</a>; which rule belongs where is our choice.</li></ul></div></details>
+</div>
+</div>
+</div></section>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Proof-first safety tools.</p>
+      </div>
+      <div>
+        <div class="colhead">Fix an error</div>
+        <a href="/guides/repair-corrupted-zip/">Corrupted ZIP file</a>
+        <a href="/guides/zip-file-wont-open/">A ZIP that will not open</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/guides/compressed-zipped-folder-is-invalid/">“Compressed (zipped) Folder is invalid”</a>
+        <a href="/guides/7-zip-errors/">7-Zip error messages</a>
+        <a href="/guides/tar-gz-errors/">tar / gzip: unexpected end of file</a>
+        <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
+        <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Repair a file</div>
+        <a href="/engine/structural-repair/">ZIP, TAR, GZIP, ISO repair</a>
+        <a href="/engine/repair-pdf/">Repair a PDF</a>
+        <a href="/engine/recover-office-documents/">Recover DOCX, XLSX, PPTX</a>
+        <a href="/engine/recover-sqlite-database/">Recover a SQLite database</a>
+        <a href="/engine/7z-recovery/">Recover a 7z archive</a>
+        <a href="/engine/open-rar-online/">Open a RAR file online</a>
+        <a href="/engine/check-file-integrity/">Check if a file is corrupted</a>
+        <a href="/tools/">All browser tools</a>
+      </div>
+      <div>
+        <div class="colhead">Products</div>
+        <a href="/studio/engine/">Full engine — free in your browser</a>
+        <a href="/engine/">How the engine works</a>
+        <a href="/recovery.html">Verified ZIP recovery</a>
+        <a href="/mobile.html">VERAQIS Archiver for Android</a>
+        <a href="/studio/">VERAQIS Studio (in-browser)</a>
+        <a href="/download.html">Downloads &amp; release status</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <div class="colhead">Evidence</div>
+        <a href="/reference/evidence-model/">Evidence model</a>
+        <a href="/testing.html">Test record</a>
+        <a href="/research/">Research</a>
+        <a href="/formats/zip/">ZIP format reference</a>
+        <a href="/formats/">All format references</a>
+        <a href="/play/">Archive safety games</a>
+        <a href="/reference/">Reference &amp; glossary</a>
+        <a href="/reports.html">Reports &amp; verification</a>
+      </div>
+      <div>
+        <div class="colhead">Company</div>
+        <a href="/about.html">About VERAQIS</a>
+        <a href="/contact.html">Contact / Support</a>
+        <a href="/security.html">Security</a>
+        <a href="/changelog.html">Changelog</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · offline-first, no telemetry · <span class="mono">v0.2.1 beta</span> ·
+      this site is statically hosted and does not upload files or send telemetry.
+      <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>

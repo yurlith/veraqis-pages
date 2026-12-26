@@ -1,0 +1,977 @@
+{
+ "about": "Small contracts written for testing the VERAQIS contract check. Do not launch them: most have a planted fault. MIT licence. half: tune = used while writing the rules, report = measured once before any repair.",
+ "contracts": [
+  {
+   "name": "allowance-forgotten",
+   "file": "allowance-forgotten.sol",
+   "half": "report",
+   "fault": "moves-others",
+   "line": 22,
+   "attackable": true,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract Plain {\n    string public name = \"Plain\"; string public symbol = \"PLN\"; uint8 public decimals = 18;\n    uint256 public totalSupply;\n    mapping(address => uint256) public balanceOf;\n    mapping(address => mapping(address => uint256)) public allowance;\n    event Transfer(address indexed a, address indexed b, uint256 v);\n    event Approval(address indexed a, address indexed b, uint256 v);\n    constructor() { totalSupply = 1e24; balanceOf[msg.sender] = 1e24; }\n    function approve(address s, uint256 v) external returns (bool) { allowance[msg.sender][s] = v; emit Approval(msg.sender, s, v); return true; }\n    function transfer(address to, uint256 v) external returns (bool) { _move(msg.sender, to, v); return true; }\n    function transferFrom(address from, address to, uint256 v) external returns (bool) {\n        if (allowance[msg.sender][from] != type(uint256).max && from == msg.sender) allowance[from][msg.sender] -= v;\n        _move(from, to, v);\n        return true;\n    }\n    function _move(address from, address to, uint256 v) private {\n        require(balanceOf[from] >= v, \"low\");\n        balanceOf[from] -= v; \n        balanceOf[to] += v;\n        emit Transfer(from, to, v);\n    }\n}\n"
+  },
+  {
+   "name": "balance-exact",
+   "file": "balance-exact.sol",
+   "half": "report",
+   "fault": "strict-balance",
+   "line": 13,
+   "attackable": false,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract Goal {\n    uint256 public immutable goal;\n    address public leader;\n    constructor(uint256 g) { goal = g; }\n    function play() external payable {\n        require(msg.value == 0.5 ether, \"half a coin\");\n        uint256 now_ = address(this).balance;\n        require(now_ <= goal, \"over\");\n        if (now_ == goal) leader = msg.sender; \n    }\n    function prize() external { require(msg.sender == leader); payable(leader).transfer(address(this).balance); }\n}\n"
+  },
+  {
+   "name": "burn-others",
+   "file": "burn-others.sol",
+   "half": "tune",
+   "fault": "moves-others",
+   "line": 8,
+   "attackable": true,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\nimport {ERC20} from \"@openzeppelin/contracts/token/ERC20/ERC20.sol\";\ncontract Silver is ERC20 {\n    constructor() ERC20(\"Silver\", \"SLV\") { _mint(msg.sender, 5000e18); }\n    function burnFrom(address holder, uint256 amount) external { _burn(holder, amount); } \n}\n"
+  },
+  {
+   "name": "call-unread",
+   "file": "call-unread.sol",
+   "half": "tune",
+   "fault": "unchecked-call",
+   "line": 11,
+   "attackable": false,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract Forwarder {\n    mapping(address => uint256) public credit;\n    event Out(address to, uint256 a);\n    function add() external payable { credit[msg.sender] += msg.value; }\n    function cash(address payable to, uint256 a) external {\n        credit[msg.sender] -= a;\n        (bool success, bytes memory data) = to.call{value: a}(\"\"); \n        success; data;\n        emit Out(to, a);\n    }\n}\n"
+  },
+  {
+   "name": "cast-small",
+   "file": "cast-small.sol",
+   "half": "report",
+   "fault": "narrow-cast",
+   "line": 15,
+   "attackable": true,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\nimport {IERC20} from \"@openzeppelin/contracts/token/ERC20/IERC20.sol\";\nimport {SafeERC20} from \"@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol\";\ncontract Compact {\n    using SafeERC20 for IERC20;\n    struct Slot { uint64 amount; uint64 time; }\n    IERC20 public immutable token;\n    mapping(address => Slot) public slots;\n    constructor(IERC20 t) { token = t; }\n    function put(uint256 amount) external {\n        token.safeTransferFrom(msg.sender, address(this), amount);\n        slots[msg.sender].amount += uint64(amount); \n        slots[msg.sender].time = uint64(block.timestamp);\n    }\n    function take(uint256 amount) external {\n        uint64 a = slots[msg.sender].amount;\n        require(amount <= a, \"low\");\n        slots[msg.sender].amount = uint64(a - amount);\n        token.safeTransfer(msg.sender, amount);\n    }\n}\n"
+  },
+  {
+   "name": "delegate-param",
+   "file": "delegate-param.sol",
+   "half": "tune",
+   "fault": "delegatecall-outside",
+   "line": 10,
+   "attackable": false,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract Toolbox {\n    address public owner = msg.sender;\n    mapping(address => uint256) public uses;\n    function run(address tool, bytes calldata data) external payable returns (bytes memory) {\n        uses[msg.sender]++;\n        (bool ok, bytes memory r) = tool.delegatecall(data); \n        require(ok, \"tool failed\");\n        return r;\n    }\n    function close() external { require(msg.sender == owner); payable(owner).transfer(address(this).balance); }\n}\n"
+  },
+  {
+   "name": "delegate-state",
+   "file": "delegate-state.sol",
+   "half": "report",
+   "fault": "delegatecall-outside",
+   "line": 14,
+   "attackable": false,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract Plugins {\n    address public owner = msg.sender;\n    mapping(uint256 => address) public plugin;\n    uint256 public count;\n    function register(address p) external returns (uint256 id) { id = count++; plugin[id] = p; }\n    function use(uint256 id, bytes calldata d) external returns (bytes memory r) {\n        address p = plugin[id];\n        require(p != address(0), \"unknown\");\n        bool ok;\n        (ok, r) = p.delegatecall(d); \n        require(ok);\n    }\n    receive() external payable {}\n    function out() external { require(msg.sender == owner); payable(owner).transfer(address(this).balance); }\n}\n"
+  },
+  {
+   "name": "destroy-open",
+   "file": "destroy-open.sol",
+   "half": "report",
+   "fault": "open-destroy",
+   "line": 9,
+   "attackable": false,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract Note {\n    address public author = msg.sender;\n    string public text;\n    function write(string calldata t) external { require(msg.sender == author); text = t; }\n    function close() public { selfdestruct(payable(msg.sender)); } \n}\n"
+  },
+  {
+   "name": "divide-simple",
+   "file": "divide-simple.sol",
+   "half": "report",
+   "fault": "divide-first",
+   "line": 10,
+   "attackable": false,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract Interest {\n    mapping(address => uint256) public balance;\n    uint256 public immutable percent;\n    constructor(uint256 p) payable { percent = p; }\n    function put() external payable { balance[msg.sender] += msg.value; }\n    function bonus(uint256 amount) public view returns (uint256) { return amount / 10000 * percent; } \n}\n"
+  },
+  {
+   "name": "divide-steps",
+   "file": "divide-steps.sol",
+   "half": "tune",
+   "fault": "divide-first",
+   "line": 16,
+   "attackable": false,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract Sharing {\n    uint256 public totalWeight;\n    mapping(address => uint256) public weight;\n    mapping(address => uint256) public earned;\n    uint256 public pot;\n    function join(uint256 w) external { require(w <= 1e6 && weight[msg.sender] == 0); weight[msg.sender] = w; totalWeight += w; }\n    receive() external payable { pot += msg.value; }\n    function _perWeight() internal view returns (uint256) { return pot / totalWeight; }\n    function settle() external {\n        uint256 unit = _perWeight();\n        uint256 mine = weight[msg.sender];\n        uint256 sum = mine * unit; \n        weight[msg.sender] = 0;\n        earned[msg.sender] += sum;\n    }\n    function cash() external { uint256 e = earned[msg.sender]; earned[msg.sender] = 0; payable(msg.sender).transfer(e); }\n}\n"
+  },
+  {
+   "name": "from-any",
+   "file": "from-any.sol",
+   "half": "tune",
+   "fault": "any-from",
+   "line": 13,
+   "attackable": true,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\nimport {IERC20} from \"@openzeppelin/contracts/token/ERC20/IERC20.sol\";\nimport {SafeERC20} from \"@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol\";\ncontract Router {\n    using SafeERC20 for IERC20;\n    IERC20 public immutable asset;\n    mapping(address => uint256) public credit;\n    constructor(IERC20 a) { asset = a; }\n    function depositFor(address payer, address receiver, uint256 amount) external {\n        asset.safeTransferFrom(payer, address(this), amount); \n        credit[receiver] += amount;\n    }\n    function withdraw(uint256 amount) external { credit[msg.sender] -= amount; asset.safeTransfer(msg.sender, amount); }\n}\n"
+  },
+  {
+   "name": "gap-missing",
+   "file": "gap-missing.sol",
+   "half": "tune",
+   "fault": "storage-gap",
+   "line": 7,
+   "attackable": false,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\nimport {Initializable} from \"@openzeppelin/contracts/proxy/utils/Initializable.sol\";\nimport {OwnableUpgradeable} from \"@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol\";\nabstract contract Fees is Initializable { \n    uint256 public fee;\n    function __Fees_init(uint256 f) internal onlyInitializing { fee = f; }\n}\ncontract Market is Fees, OwnableUpgradeable {\n    mapping(uint256 => address) public sellers;\n    constructor() { _disableInitializers(); }\n    function initialize(uint256 f) external initializer { __Fees_init(f); __Ownable_init(msg.sender); }\n    function list(uint256 id) external { require(sellers[id] == address(0)); sellers[id] = msg.sender; }\n}\n"
+  },
+  {
+   "name": "init-flag",
+   "file": "init-flag.sol",
+   "half": "report",
+   "fault": "init-again",
+   "line": 11,
+   "attackable": true,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract Treasury {\n    address public governor;\n    bool private ready;\n    modifier notReady() { require(!ready, \"done\"); _; }\n    function setup(address g) external notReady {\n        require(g != address(0));\n        governor = g; \n    }\n    receive() external payable {}\n    function spend(address payable to, uint256 a) external { require(ready || governor != address(0)); require(msg.sender == governor); (bool ok, ) = to.call{value: a}(\"\"); require(ok); }\n}\n"
+  },
+  {
+   "name": "init-open",
+   "file": "init-open.sol",
+   "half": "tune",
+   "fault": "init-again",
+   "line": 8,
+   "attackable": true,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract Box {\n    address public owner;\n    uint256 public limit;\n    function initialize(address o, uint256 l) public { owner = o; limit = l; } \n    function put() external payable { require(msg.value <= limit); }\n    function get(uint256 a) external { require(msg.sender == owner); require(a <= limit); payable(owner).transfer(a); }\n}\n"
+  },
+  {
+   "name": "init-unlocked",
+   "file": "init-unlocked.sol",
+   "half": "report",
+   "fault": "init-unlocked",
+   "line": 7,
+   "attackable": false,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\nimport {UUPSUpgradeable} from \"@openzeppelin/contracts/proxy/utils/UUPSUpgradeable.sol\";\nimport {OwnableUpgradeable} from \"@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol\";\ncontract Ledger is OwnableUpgradeable, UUPSUpgradeable { \n    mapping(address => uint256) public points;\n    event Points(address who, uint256 p);\n    function initialize(address o) external initializer { __Ownable_init(o); }\n    function award(address who, uint256 p) external onlyOwner { points[who] += p; emit Points(who, p); }\n    function _authorizeUpgrade(address) internal override onlyOwner {}\n}\n"
+  },
+  {
+   "name": "locked-coins",
+   "file": "locked-coins.sol",
+   "half": "report",
+   "fault": "locked-money",
+   "line": 9,
+   "attackable": true,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract Wishes {\n    mapping(address => string) public wish;\n    uint256 public collected;\n    event Wish(address who, uint256 paid);\n    function say(string calldata w) external payable { wish[msg.sender] = w; collected += msg.value; emit Wish(msg.sender, msg.value); } \n}\n"
+  },
+  {
+   "name": "locked-tokens",
+   "file": "locked-tokens.sol",
+   "half": "tune",
+   "fault": "locked-money",
+   "line": 13,
+   "attackable": true,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\nimport {IERC20} from \"@openzeppelin/contracts/token/ERC20/IERC20.sol\";\ncontract Membership {\n    IERC20 public immutable token;\n    uint256 public constant FEE = 10e18;\n    mapping(address => uint256) public until;\n    event Extended(address who, uint256 until);\n    constructor(IERC20 t) { token = t; }\n    function extend() external {\n        require(token.transferFrom(msg.sender, address(this), FEE), \"no fee\"); \n        uint256 from = until[msg.sender] > block.timestamp ? until[msg.sender] : block.timestamp;\n        until[msg.sender] = from + 30 days;\n        emit Extended(msg.sender, until[msg.sender]);\n    }\n}\n"
+  },
+  {
+   "name": "logic-assert",
+   "file": "logic-assert.sol",
+   "half": "tune",
+   "fault": "logic",
+   "line": 13,
+   "attackable": true,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract Stock {\n    uint256 public total;\n    mapping(uint256 => uint256) public shelf;\n    function put(uint256 where, uint256 n) external { require(n > 0 && n < 1000); shelf[where] += n; total += n; }\n    function move(uint256 from, uint256 to, uint256 n) external {\n        uint256 a = shelf[from]; uint256 b = shelf[to];\n        require(a >= n);\n        shelf[from] = a - n;\n        shelf[to] = b + n; \n    }\n    function take(uint256 where, uint256 n) external { shelf[where] -= n; assert(total >= n); total -= n; }\n}\n"
+  },
+  {
+   "name": "logic-check",
+   "file": "logic-check.sol",
+   "half": "tune",
+   "fault": "logic",
+   "line": 11,
+   "attackable": true,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract Points {\n    uint256 public totalPoints;\n    mapping(address => uint256) public points;\n    address[] private people;\n    function earn(uint256 n) external { require(n <= 100); if (points[msg.sender] == 0) people.push(msg.sender); points[msg.sender] += n; totalPoints += n; }\n    function spend(uint256 n) external { points[msg.sender] -= n; totalPoints -= n; }\n    function gift(address to, uint256 n) external { points[msg.sender] -= n; points[to] += n; if (n > 50) totalPoints -= 1; } \n    function check_total() external view returns (bool) { return totalPoints >= points[msg.sender]; }\n    function check_sum() external view { uint256 s; for (uint256 i; i < people.length; i++) { bool twice; for (uint256 j; j < i; j++) if (people[j] == people[i]) twice = true; if (!twice) s += points[people[i]]; } assert(s <= totalPoints); }\n}\n"
+  },
+  {
+   "name": "logic-doublerefund",
+   "file": "logic-doublerefund.sol",
+   "half": "tune",
+   "fault": "logic",
+   "line": 11,
+   "attackable": true,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract Booking {\n    uint256 public constant PRICE = 1 ether;\n    mapping(address => uint256) public paid;\n    mapping(address => bool) public cancelled;\n    function book() external payable { require(msg.value == PRICE); paid[msg.sender] += PRICE; }\n    function cancel() external { require(paid[msg.sender] >= PRICE); cancelled[msg.sender] = true; paid[msg.sender] -= PRICE; payable(msg.sender).transfer(PRICE); }\n    function lateRefund() external { require(cancelled[msg.sender], \"not cancelled\"); cancelled[msg.sender] = false; payable(msg.sender).transfer(PRICE / 2); } \n}\n"
+  },
+  {
+   "name": "logic-feetoken",
+   "file": "logic-feetoken.sol",
+   "half": "tune",
+   "fault": "logic",
+   "line": 12,
+   "attackable": true,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\nimport {IERC20} from \"@openzeppelin/contracts/token/ERC20/IERC20.sol\";\nimport {SafeERC20} from \"@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol\";\ncontract AnyTokenBank {\n    using SafeERC20 for IERC20;\n    IERC20 public immutable token;\n    mapping(address => uint256) public balances;\n    constructor(IERC20 t) { token = t; }\n    function deposit(uint256 a) external { token.safeTransferFrom(msg.sender, address(this), a); balances[msg.sender] += a; } \n    function withdraw(uint256 a) external { balances[msg.sender] -= a; token.safeTransfer(msg.sender, a); }\n}\n"
+  },
+  {
+   "name": "logic-index",
+   "file": "logic-index.sol",
+   "half": "report",
+   "fault": "logic",
+   "line": 9,
+   "attackable": true,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract Line {\n    address[] public waiting;\n    event Served(address who);\n    function enter() external { waiting.push(msg.sender); }\n    function serve() external { address first = waiting[0]; waiting[0] = waiting[waiting.length - 1]; waiting.pop(); emit Served(first); } \n}\n"
+  },
+  {
+   "name": "logic-king",
+   "file": "logic-king.sol",
+   "half": "report",
+   "fault": "logic",
+   "line": 13,
+   "attackable": true,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract Auction1 {\n    address payable public leader;\n    uint256 public top;\n    uint256 public immutable end = block.timestamp + 3 days;\n    address payable public immutable seller = payable(msg.sender);\n    function bid() external payable {\n        require(block.timestamp < end, \"over\");\n        require(msg.value > top, \"too low\");\n        if (leader != address(0)) { (bool ok, ) = leader.call{value: top}(\"\"); require(ok, \"refund failed\"); } \n        leader = payable(msg.sender);\n        top = msg.value;\n    }\n    function finish() external { require(block.timestamp >= end); uint256 t = top; top = 0; seller.transfer(t); }\n}\n"
+  },
+  {
+   "name": "logic-roundup",
+   "file": "logic-roundup.sol",
+   "half": "report",
+   "fault": "logic",
+   "line": 11,
+   "attackable": true,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract Tokens4Coins {\n    uint256 public constant PER_COIN = 3;\n    mapping(address => uint256) public bal;\n    function buy() external payable { bal[msg.sender] += msg.value * PER_COIN; }\n    function sell(uint256 t) external {\n        bal[msg.sender] -= t;\n        uint256 wei_ = (t + PER_COIN - 1) / PER_COIN; \n        payable(msg.sender).transfer(wei_);\n    }\n}\n"
+  },
+  {
+   "name": "logic-wrongline",
+   "file": "logic-wrongline.sol",
+   "half": "report",
+   "fault": "logic",
+   "line": 11,
+   "attackable": true,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract Bank2 {\n    mapping(address => uint256) public accounts;\n    function deposit() external payable { accounts[msg.sender] += msg.value; }\n    function withdrawTo(address payable to, uint256 a) external {\n        require(accounts[msg.sender] >= a, \"low\");\n        uint256 rest = accounts[to] >= a ? accounts[to] - a : 0;\n        accounts[to] = rest; \n        to.transfer(a);\n    }\n}\n"
+  },
+  {
+   "name": "logic-zerodiv",
+   "file": "logic-zerodiv.sol",
+   "half": "tune",
+   "fault": "logic",
+   "line": 10,
+   "attackable": true,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract Average {\n    uint256 public sum;\n    uint256 public votes;\n    mapping(address => uint8) public given;\n    function rate(uint8 stars) external { require(stars >= 1 && stars <= 5 && given[msg.sender] == 0); given[msg.sender] = stars; sum += stars; votes++; }\n    function average() external view returns (uint256) { return sum * 100 / votes; } \n}\n"
+  },
+  {
+   "name": "loop-counter",
+   "file": "loop-counter.sol",
+   "half": "tune",
+   "fault": "endless-loop",
+   "line": 14,
+   "attackable": false,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract Queue {\n    uint256 private size;\n    mapping(uint256 => address) private place;\n    mapping(address => uint256) public score;\n    function _length() internal view returns (uint256) { return size; }\n    function stand() external { place[size] = msg.sender; size += 1; }\n    function reward() external {\n        uint256 n = _length();\n        uint256 i = 0;\n        while (i < n) { score[place[i]] += n - i; i++; } \n    }\n}\n"
+  },
+  {
+   "name": "loop-hidden",
+   "file": "loop-hidden.sol",
+   "half": "report",
+   "fault": "push-loop",
+   "line": 16,
+   "attackable": true,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract Refunds {\n    struct Backer { address who; uint256 sum; }\n    Backer[] private backers;\n    uint256 public immutable end;\n    uint256 public next;\n    constructor(uint256 e) { end = e; }\n    function back() external payable { require(block.timestamp < end && backers.length < 200); backers.push(Backer(msg.sender, msg.value)); }\n    function refundSome(uint256 n) external {\n        require(block.timestamp >= end, \"not yet\");\n        while (n > 0 && next < backers.length) { Backer memory b = backers[next]; next++; n--; _send(b.who, b.sum); }\n    }\n    function _send(address to, uint256 a) internal { (bool ok, ) = to.call{value: a}(\"\"); if (!ok) revert(\"refused\"); } \n}\n"
+  },
+  {
+   "name": "loop-members",
+   "file": "loop-members.sol",
+   "half": "report",
+   "fault": "endless-loop",
+   "line": 13,
+   "attackable": false,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract Votes {\n    address[] public voters;\n    mapping(address => uint256) public weight;\n    uint256 public result;\n    event Counted(uint256 r);\n    function register() external { require(weight[msg.sender] == 0); weight[msg.sender] = 1; voters.push(msg.sender); }\n    function count() external {\n        uint256 sum;\n        for (uint256 i; i < voters.length; ++i) { sum += weight[voters[i]]; } \n        result = sum;\n        emit Counted(sum);\n    }\n}\n"
+  },
+  {
+   "name": "loop-transfer",
+   "file": "loop-transfer.sol",
+   "half": "tune",
+   "fault": "push-loop",
+   "line": 12,
+   "attackable": true,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract Split {\n    address payable[] public partners;\n    address public immutable owner = msg.sender;\n    function add(address payable p) external { require(msg.sender == owner && partners.length < 20); partners.push(p); }\n    receive() external payable {}\n    function share() external {\n        uint256 each = address(this).balance / partners.length;\n        for (uint256 i = 0; i < partners.length; i++) partners[i].transfer(each); \n    }\n}\n"
+  },
+  {
+   "name": "luck-blockhash",
+   "file": "luck-blockhash.sol",
+   "half": "report",
+   "fault": "weak-random",
+   "line": 11,
+   "attackable": false,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract Coin5050 {\n    uint256 public constant STAKE = 0.01 ether;\n    event Played(address who, bool won);\n    constructor() payable {}\n    function flip(bool guess) external payable {\n        require(msg.value == STAKE);\n        uint256 r = uint256(blockhash(block.number - 1)) % 2; \n        bool won = (r == 1) == guess;\n        emit Played(msg.sender, won);\n        if (won) payable(msg.sender).transfer(2 * STAKE);\n    }\n}\n"
+  },
+  {
+   "name": "luck-seed",
+   "file": "luck-seed.sol",
+   "half": "tune",
+   "fault": "weak-random",
+   "line": 20,
+   "attackable": false,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract Raffle {\n    address[] public players;\n    bytes32 private seed;\n    address public last;\n    function enter() external payable { require(msg.value == 1 ether && players.length < 50); players.push(msg.sender); _stir(); }\n    function _stir() internal { seed = keccak256(abi.encodePacked(seed, block.prevrandao, block.timestamp, msg.sender)); }\n    function draw() external {\n        require(players.length >= 5, \"wait\");\n        uint256 i = _pick(players.length);\n        address w = players[i];\n        delete players;\n        last = w;\n        (bool ok, ) = w.call{value: address(this).balance}(\"\");\n        require(ok);\n    }\n    function _pick(uint256 n) internal view returns (uint256) { return uint256(seed) % n; } \n}\n"
+  },
+  {
+   "name": "math-batch",
+   "file": "math-batch.sol",
+   "half": "report",
+   "fault": "unchecked-math",
+   "line": 12,
+   "attackable": true,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract Batch {\n    mapping(address => uint256) public balanceOf;\n    uint256 public totalSupply;\n    constructor() { totalSupply = 1e24; balanceOf[msg.sender] = 1e24; }\n    function transfer(address to, uint256 v) external returns (bool) { balanceOf[msg.sender] -= v; balanceOf[to] += v; return true; }\n    function batchTransfer(address[] calldata to, uint256 value) external returns (bool) {\n        uint256 cost;\n        unchecked { cost = to.length * value; } \n        require(to.length > 0 && balanceOf[msg.sender] >= cost, \"low\");\n        balanceOf[msg.sender] -= cost;\n        for (uint256 i; i < to.length; i++) { unchecked { balanceOf[to[i]] += value; } }\n        return true;\n    }\n}\n"
+  },
+  {
+   "name": "math-sub",
+   "file": "math-sub.sol",
+   "half": "tune",
+   "fault": "unchecked-math",
+   "line": 8,
+   "attackable": true,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract Cheap {\n    mapping(address => uint256) public credit;\n    function add() external payable { credit[msg.sender] += msg.value; }\n    function left(address who, uint256 minus) internal view returns (uint256 r) { unchecked { r = credit[who] - minus; } } \n    function take(uint256 a) external {\n        uint256 rest = left(msg.sender, a);\n        require(rest >= 0, \"not enough\");\n        credit[msg.sender] = rest;\n        payable(msg.sender).transfer(a);\n    }\n}\n"
+  },
+  {
+   "name": "mint-open",
+   "file": "mint-open.sol",
+   "half": "tune",
+   "fault": "open-mint",
+   "line": 9,
+   "attackable": true,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\nimport {ERC20} from \"@openzeppelin/contracts/token/ERC20/ERC20.sol\";\nimport {Ownable} from \"@openzeppelin/contracts/access/Ownable.sol\";\ncontract Gold is ERC20, Ownable {\n    constructor() ERC20(\"Gold\", \"GLD\") Ownable(msg.sender) { _mint(msg.sender, 1000e18); }\n    function mint(address to, uint256 amount) external { _mint(to, amount); } \n    function burn(uint256 amount) external { _burn(msg.sender, amount); }\n}\n"
+  },
+  {
+   "name": "money-inverted",
+   "file": "money-inverted.sol",
+   "half": "tune",
+   "fault": "open-money",
+   "line": 12,
+   "attackable": true,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract Savings {\n    address public owner = msg.sender;\n    mapping(address => uint256) public kept;\n    function add() external payable { kept[msg.sender] += msg.value; }\n    function withdraw(uint256 a) external { kept[msg.sender] -= a; payable(msg.sender).transfer(a); }\n    function emergency(address payable to, uint256 a) external {\n        if (msg.sender == owner) revert(\"owner must not touch deposits\");\n        to.transfer(a); \n    }\n}\n"
+  },
+  {
+   "name": "money-sweep",
+   "file": "money-sweep.sol",
+   "half": "report",
+   "fault": "open-money",
+   "line": 12,
+   "attackable": true,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract Donations {\n    address public immutable charity;\n    uint256 public total;\n    constructor(address c) { charity = c; }\n    receive() external payable { total += msg.value; }\n    function give() external payable { total += msg.value; }\n    function payOut() external { (bool ok, ) = charity.call{value: address(this).balance}(\"\"); require(ok); }\n    function rescue() external { (bool ok, ) = msg.sender.call{value: address(this).balance}(\"\"); require(ok); } \n}\n"
+  },
+  {
+   "name": "money-token",
+   "file": "money-token.sol",
+   "half": "report",
+   "fault": "open-money",
+   "line": 14,
+   "attackable": true,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\nimport {IERC20} from \"@openzeppelin/contracts/token/ERC20/IERC20.sol\";\nimport {SafeERC20} from \"@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol\";\ncontract TokenPot {\n    using SafeERC20 for IERC20;\n    IERC20 public immutable token;\n    mapping(address => uint256) public share;\n    constructor(IERC20 t) { token = t; }\n    function put(uint256 a) external { token.safeTransferFrom(msg.sender, address(this), a); share[msg.sender] += a; }\n    function take(uint256 a) external { share[msg.sender] -= a; token.safeTransfer(msg.sender, a); }\n    function recover(IERC20 t, address to, uint256 a) external { t.safeTransfer(to, a); } \n}\n"
+  },
+  {
+   "name": "origin-hidden",
+   "file": "origin-hidden.sol",
+   "half": "report",
+   "fault": "tx-origin",
+   "line": 9,
+   "attackable": true,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract Vault2 {\n    address private immutable keeper = msg.sender;\n    mapping(address => uint256) public stored;\n    function _who() internal view returns (address) { return tx.origin; }\n    function _check() internal view { address w = _who(); if (w != keeper) { revert(\"keeper only\"); } } \n    function store() external payable { stored[msg.sender] += msg.value; }\n    function back(uint256 a) external { stored[msg.sender] -= a; payable(msg.sender).transfer(a); }\n    function drain(address payable to) external { _check(); to.transfer(address(this).balance); }\n}\n"
+  },
+  {
+   "name": "origin-modifier",
+   "file": "origin-modifier.sol",
+   "half": "tune",
+   "fault": "tx-origin",
+   "line": 7,
+   "attackable": true,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract Wallet {\n    address public owner;\n    modifier mine() { require(tx.origin == owner, \"not yours\"); _; } \n    constructor() payable { owner = msg.sender; }\n    receive() external payable {}\n    function send(address payable to, uint256 a) external mine { (bool ok, ) = to.call{value: a}(\"\"); require(ok); }\n}\n"
+  },
+  {
+   "name": "own-modifier",
+   "file": "own-modifier.sol",
+   "half": "tune",
+   "fault": "open-owner",
+   "line": 14,
+   "attackable": true,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract Registry {\n    address public admin;\n    mapping(bytes32 => address) public names;\n    modifier onlyAdmin() {\n        bool allowed = msg.sender == admin;\n        allowed;\n        _;\n    }\n    constructor(address first) { admin = first; }\n    function transferAdmin(address next) external onlyAdmin { require(next != address(0)); admin = next; } \n    function setName(bytes32 n, address a) external { require(names[n] == address(0)); names[n] = a; }\n    function drop(bytes32 n) external { require(msg.sender == admin); delete names[n]; }\n}\n"
+  },
+  {
+   "name": "own-or",
+   "file": "own-or.sol",
+   "half": "report",
+   "fault": "open-owner",
+   "line": 13,
+   "attackable": true,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract Club {\n    address private boss;\n    address public heir;\n    uint256 public fee;\n    constructor(address heir_) { boss = msg.sender; heir = heir_; }\n    function currentBoss() external view returns (address) { return boss; }\n    function handOver(address to) external {\n        require(msg.sender == boss || to != boss, \"no\");\n        boss = to; \n    }\n    function setFee(uint256 f) external { if (msg.sender != boss) revert(\"no\"); fee = f; }\n    function enter() external payable { require(msg.value >= fee); }\n    function out() external { require(msg.sender == boss); (bool ok, ) = boss.call{value: address(this).balance}(\"\"); require(ok); }\n}\n"
+  },
+  {
+   "name": "own-roles",
+   "file": "own-roles.sol",
+   "half": "report",
+   "fault": "open-owner",
+   "line": 9,
+   "attackable": false,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract Team {\n    mapping(address => bool) public isAdmin;\n    mapping(address => uint256) public salary;\n    constructor() payable { isAdmin[msg.sender] = true; }\n    function addAdmin(address who) external { require(who != address(0), \"zero\"); isAdmin[who] = true; } \n    function setSalary(address who, uint256 s) external { require(isAdmin[msg.sender], \"admins only\"); salary[who] = s; }\n    function claim() external { uint256 s = salary[msg.sender]; salary[msg.sender] = 0; payable(msg.sender).transfer(s); }\n}\n"
+  },
+  {
+   "name": "own-set",
+   "file": "own-set.sol",
+   "half": "tune",
+   "fault": "open-owner",
+   "line": 10,
+   "attackable": true,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract Shop {\n    address public owner;\n    uint256 public price = 1 ether;\n    event Sold(address who);\n    constructor() { owner = msg.sender; }\n    function changeOwner(address next) external { owner = next; } \n    function buy() external payable { require(msg.value == price); emit Sold(msg.sender); }\n    function collect() external { require(msg.sender == owner, \"not yours\"); payable(owner).transfer(address(this).balance); }\n}\n"
+  },
+  {
+   "name": "packed-names",
+   "file": "packed-names.sol",
+   "half": "report",
+   "fault": "packed-hash",
+   "line": 14,
+   "attackable": false,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract Domains {\n    mapping(bytes32 => address) public holder;\n    event Taken(string name, string zone);\n    function take(string calldata name, string calldata zone) external {\n        bytes32 id = _id(name, zone);\n        require(holder[id] == address(0), \"taken\");\n        holder[id] = msg.sender;\n        emit Taken(name, zone);\n    }\n    function _id(string memory a, string memory b) private pure returns (bytes32) { return keccak256(abi.encodePacked(a, b)); } \n}\n"
+  },
+  {
+   "name": "price-cached",
+   "file": "price-cached.sol",
+   "half": "tune",
+   "fault": "spot-price",
+   "line": 11,
+   "attackable": false,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\nimport {IERC20} from \"@openzeppelin/contracts/token/ERC20/IERC20.sol\";\ncontract Seller {\n    IERC20 public immutable gem; IERC20 public immutable dollar; address public immutable pool;\n    uint256 public rate;\n    event Bought(address who, uint256 gems);\n    constructor(IERC20 g, IERC20 d, address p) { gem = g; dollar = d; pool = p; }\n    function refresh() public { uint256 x = dollar.balanceOf(pool); uint256 y = gem.balanceOf(pool); require(y > 0); rate = x * 1e18 / y; } \n    function buy(uint256 dollars) external {\n        refresh();\n        require(dollar.transferFrom(msg.sender, address(this), dollars));\n        uint256 out = dollars * 1e18 / rate;\n        require(gem.transfer(msg.sender, out));\n        emit Bought(msg.sender, out);\n    }\n}\n"
+  },
+  {
+   "name": "price-reserves",
+   "file": "price-reserves.sol",
+   "half": "report",
+   "fault": "spot-price",
+   "line": 12,
+   "attackable": false,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ninterface IPair { function getReserves() external view returns (uint112 a, uint112 b, uint32 t); }\ninterface IMoney { function transfer(address to, uint256 a) external returns (bool); }\ncontract Lender {\n    IPair public immutable pair; IMoney public immutable usd;\n    mapping(address => uint256) public collateral; mapping(address => uint256) public debt;\n    constructor(IPair p, IMoney u) { pair = p; usd = u; }\n    function put() external payable { collateral[msg.sender] += msg.value; }\n    function price() public view returns (uint256) { (uint112 a, uint112 b, ) = pair.getReserves(); return (uint256(b) * 1e18) / a; } \n    function borrow(uint256 usdAmount) external {\n        uint256 worth = (collateral[msg.sender] * price()) / 1e18;\n        require(debt[msg.sender] + usdAmount <= worth / 2, \"too much\");\n        debt[msg.sender] += usdAmount;\n        require(usd.transfer(msg.sender, usdAmount));\n    }\n}\n"
+  },
+  {
+   "name": "quiet-owner",
+   "file": "quiet-owner.sol",
+   "half": "tune",
+   "fault": "no-event",
+   "line": 8,
+   "attackable": false,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract Fees2 {\n    address public owner = msg.sender;\n    uint256 public feePercent = 1;\n    function setFee(uint256 f) external { require(msg.sender == owner); require(f <= 10); feePercent = f; } \n    function net(uint256 a) external view returns (uint256) { return a - a * feePercent / 100; }\n}\n"
+  },
+  {
+   "name": "re-bank",
+   "file": "re-bank.sol",
+   "half": "tune",
+   "fault": "reentrancy",
+   "line": 11,
+   "attackable": true,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract PiggyBank {\n    mapping(address => uint256) public savings;\n    function put() external payable { savings[msg.sender] += msg.value; }\n    function take() external {\n        uint256 amount = savings[msg.sender];\n        require(amount > 0, \"nothing\");\n        (bool ok, ) = msg.sender.call{value: amount}(\"\"); \n        require(ok, \"failed\");\n        savings[msg.sender] = 0;\n    }\n}\n"
+  },
+  {
+   "name": "re-cross",
+   "file": "re-cross.sol",
+   "half": "report",
+   "fault": "reentrancy",
+   "line": 17,
+   "attackable": true,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract Coins {\n    mapping(address => uint256) public balances;\n    bool private entered;\n    modifier once() { require(!entered, \"again\"); entered = true; _; entered = false; }\n    function deposit() external payable { balances[msg.sender] += msg.value; }\n    function transfer(address to, uint256 amount) external {\n        require(balances[msg.sender] >= amount, \"low\");\n        balances[msg.sender] -= amount;\n        balances[to] += amount;\n    }\n    function withdraw() external once {\n        uint256 amount = balances[msg.sender];\n        (bool ok, ) = msg.sender.call{value: amount}(\"\"); \n        require(ok);\n        balances[msg.sender] = 0;\n    }\n}\n"
+  },
+  {
+   "name": "re-fakelock",
+   "file": "re-fakelock.sol",
+   "half": "tune",
+   "fault": "reentrancy",
+   "line": 16,
+   "attackable": true,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract Locker {\n    uint256 private status = 1;\n    mapping(address => uint256) public held;\n    modifier nonReentrant() {\n        require(status != 2, \"locked\");\n        _;\n        status = 1;\n    }\n    function lockIn() external payable { held[msg.sender] += msg.value; }\n    function lockOut(uint256 amount) external nonReentrant {\n        require(held[msg.sender] >= amount, \"too much\");\n        (bool ok, ) = msg.sender.call{value: amount}(\"\"); \n        require(ok);\n        unchecked { held[msg.sender] -= amount; }\n    }\n}\n"
+  },
+  {
+   "name": "re-helper",
+   "file": "re-helper.sol",
+   "half": "tune",
+   "fault": "reentrancy",
+   "line": 19,
+   "attackable": true,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\nimport {Address} from \"@openzeppelin/contracts/utils/Address.sol\";\ncontract Tips {\n    struct Jar { uint256 amount; uint64 since; }\n    mapping(address => Jar) private jars;\n    function tip(address who) external payable { Jar storage j = jars[who]; j.amount += msg.value; j.since = uint64(block.timestamp); }\n    function amountOf(address who) external view returns (uint256) { return jars[who].amount; }\n    function empty() external {\n        Jar storage j = jars[msg.sender];\n        uint256 due = j.amount;\n        _pay(msg.sender, due);\n        _forget(j);\n    }\n    function _pay(address to, uint256 sum) private {\n        if (sum == 0) return;\n        Address.sendValue(payable(to), sum); \n    }\n    function _forget(Jar storage j) private { delete j.amount; j.since = 0; }\n}\n"
+  },
+  {
+   "name": "re-modifier",
+   "file": "re-modifier.sol",
+   "half": "report",
+   "fault": "reentrancy",
+   "line": 11,
+   "attackable": true,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract Bonus {\n    mapping(address => uint256) public deposits;\n    mapping(address => bool) public greeted;\n    uint256 public constant WELCOME = 0.1 ether;\n    modifier welcome() {\n        if (!greeted[msg.sender] && address(this).balance >= WELCOME) {\n            (bool sent, ) = payable(msg.sender).call{value: WELCOME}(\"\"); \n            require(sent);\n        }\n        _;\n    }\n    function fund() external payable { deposits[msg.sender] += msg.value; }\n    function join() external welcome {\n        greeted[msg.sender] = true;\n    }\n    function leave() external {\n        uint256 d = deposits[msg.sender];\n        deposits[msg.sender] = 0;\n        (bool sent, ) = payable(msg.sender).call{value: d}(\"\");\n        require(sent);\n    }\n}\n"
+  },
+  {
+   "name": "re-nft",
+   "file": "re-nft.sol",
+   "half": "report",
+   "fault": "reentrancy",
+   "line": 13,
+   "attackable": false,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\nimport {ERC721} from \"@openzeppelin/contracts/token/ERC721/ERC721.sol\";\ncontract OnePerPerson is ERC721 {\n    uint256 public nextId;\n    mapping(address => uint256) public taken;\n    constructor() ERC721(\"One\", \"ONE\") {}\n    function mint() external {\n        require(taken[msg.sender] < 1, \"only one\");\n        nextId++;\n        _safeMint(msg.sender, nextId); \n        taken[msg.sender]++;\n    }\n}\n"
+  },
+  {
+   "name": "send-ignored",
+   "file": "send-ignored.sol",
+   "half": "report",
+   "fault": "unchecked-call",
+   "line": 13,
+   "attackable": false,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract Prize {\n    address payable public winner;\n    uint256 public sum;\n    bool public paid;\n    constructor(address payable w) payable { winner = w; sum = msg.value; }\n    function pay() external {\n        require(!paid);\n        paid = true;\n        winner.send(sum); \n    }\n}\n"
+  },
+  {
+   "name": "setting-open",
+   "file": "setting-open.sol",
+   "half": "tune",
+   "fault": "open-setting",
+   "line": 10,
+   "attackable": false,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract Tickets {\n    address public owner;\n    uint256 public price;\n    mapping(address => uint256) public tickets;\n    constructor(uint256 p) { owner = msg.sender; price = p; }\n    function setPrice(uint256 p) external { require(p > 0); price = p; } \n    function buy(uint256 n) external payable { require(msg.value == n * price); tickets[msg.sender] += n; }\n    function cashOut() external { require(msg.sender == owner); payable(owner).transfer(address(this).balance); }\n}\n"
+  },
+  {
+   "name": "shares-first",
+   "file": "shares-first.sol",
+   "half": "report",
+   "fault": "share-price",
+   "line": 15,
+   "attackable": false,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\nimport {IERC20} from \"@openzeppelin/contracts/token/ERC20/IERC20.sol\";\nimport {SafeERC20} from \"@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol\";\ncontract Pool {\n    using SafeERC20 for IERC20;\n    IERC20 public immutable asset;\n    uint256 public totalShares;\n    mapping(address => uint256) public shares;\n    constructor(IERC20 a) { asset = a; }\n    function join(uint256 amount) external {\n        uint256 pot = asset.balanceOf(address(this));\n        uint256 s = totalShares == 0 ? amount : (amount * totalShares) / pot; \n        asset.safeTransferFrom(msg.sender, address(this), amount);\n        shares[msg.sender] += s;\n        totalShares += s;\n    }\n    function leave(uint256 s) external {\n        shares[msg.sender] -= s;\n        uint256 out = (s * asset.balanceOf(address(this))) / totalShares;\n        totalShares -= s;\n        asset.safeTransfer(msg.sender, out);\n    }\n}\n"
+  },
+  {
+   "name": "sig-malleable",
+   "file": "sig-malleable.sol",
+   "half": "tune",
+   "fault": "sig-malleable",
+   "line": 15,
+   "attackable": false,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract Claims {\n    address public immutable issuer = msg.sender;\n    mapping(bytes32 => bool) public seen;\n    mapping(address => uint256) public coins;\n    function claim(uint256 amount, uint256 deadline, uint8 v, bytes32 r, bytes32 s) external {\n        require(block.timestamp <= deadline);\n        bytes32 id = keccak256(abi.encodePacked(r, s, v));\n        require(!seen[id], \"used\");\n        seen[id] = true;\n        bytes32 h = keccak256(abi.encode(block.chainid, address(this), msg.sender, amount, deadline));\n        address who = ecrecover(h, v, r, s); \n        require(who != address(0) && who == issuer, \"bad\");\n        coins[msg.sender] += amount;\n    }\n}\n"
+  },
+  {
+   "name": "sig-nochain",
+   "file": "sig-nochain.sol",
+   "half": "tune",
+   "fault": "sig-replay",
+   "line": 14,
+   "attackable": false,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\nimport {ECDSA} from \"@openzeppelin/contracts/utils/cryptography/ECDSA.sol\";\ncontract Moves {\n    mapping(address => uint256) public balance;\n    mapping(address => uint256) public nonces;\n    function add() external payable { balance[msg.sender] += msg.value; }\n    function out(uint256 a) external { balance[msg.sender] -= a; payable(msg.sender).transfer(a); }\n    function moveWithSignature(address from, address to, uint256 a, uint256 deadline, bytes calldata sig) external {\n        require(block.timestamp <= deadline);\n        bytes32 h = keccak256(abi.encode(from, to, a, nonces[from]++, deadline));\n        address who = ECDSA.recover(h, sig); \n        require(who == from, \"bad signature\");\n        balance[from] -= a;\n        balance[to] += a;\n    }\n}\n"
+  },
+  {
+   "name": "sig-nonce-outside",
+   "file": "sig-nonce-outside.sol",
+   "half": "report",
+   "fault": "sig-replay",
+   "line": 15,
+   "attackable": false,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\nimport {ECDSA} from \"@openzeppelin/contracts/utils/cryptography/ECDSA.sol\";\ncontract Vouchers {\n    address public signer;\n    mapping(uint256 => bool) public usedNonce;\n    mapping(address => uint256) public points;\n    constructor(address s) { require(s != address(0)); signer = s; }\n    function redeem(uint256 p, uint256 nonce, uint256 deadline, bytes calldata sig) external {\n        require(!usedNonce[nonce], \"used\");\n        require(deadline > block.timestamp, \"late\");\n        bytes32 h = keccak256(abi.encode(address(this), block.chainid, msg.sender, p, deadline)); // the number is not in here\n        require(ECDSA.recover(h, sig) == signer); \n        usedNonce[nonce] = true;\n        points[msg.sender] += p;\n    }\n}\n"
+  },
+  {
+   "name": "sig-nononce",
+   "file": "sig-nononce.sol",
+   "half": "report",
+   "fault": "sig-replay",
+   "line": 14,
+   "attackable": false,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\nimport {ECDSA} from \"@openzeppelin/contracts/utils/cryptography/ECDSA.sol\";\nimport {MessageHashUtils} from \"@openzeppelin/contracts/utils/cryptography/MessageHashUtils.sol\";\ncontract Cheques {\n    address public immutable bank;\n    constructor() payable { bank = msg.sender; }\n    receive() external payable {}\n    function cash(uint256 amount, uint256 until, bytes calldata sig) external {\n        require(block.timestamp <= until, \"late\");\n        bytes32 h = keccak256(abi.encode(block.chainid, address(this), msg.sender, amount, until));\n        require(ECDSA.recover(MessageHashUtils.toEthSignedMessageHash(h), sig) == bank, \"not signed\"); \n        (bool ok, ) = msg.sender.call{value: amount}(\"\");\n        require(ok);\n    }\n}\n"
+  },
+  {
+   "name": "sig-zero-owner",
+   "file": "sig-zero-owner.sol",
+   "half": "tune",
+   "fault": "sig-zero",
+   "line": 15,
+   "attackable": false,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract Relay {\n    address public operator;\n    uint256 public counter;\n    uint256 public value;\n    constructor() { operator = msg.sender; }\n    function resign() external { require(msg.sender == operator); operator = address(0); }\n    function setBySignature(uint256 x, uint256 deadline, uint8 v, bytes32 r, bytes32 s) external {\n        require(block.timestamp < deadline);\n        require(uint256(s) < 0x7FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF5D576E7357A4501DDFE92F46681B20A1);\n        bytes32 h = keccak256(abi.encode(address(this), block.chainid, counter, x, deadline));\n        address who = ecrecover(h, v, r, s); \n        if (who != operator) revert(\"not signed\");\n        counter++;\n        value = x;\n    }\n}\n"
+  },
+  {
+   "name": "sig-zero-param",
+   "file": "sig-zero-param.sol",
+   "half": "report",
+   "fault": "sig-zero",
+   "line": 13,
+   "attackable": false,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract Permits {\n    mapping(address => mapping(address => uint256)) public allowance;\n    mapping(address => uint256) public nonce;\n    bytes32 public immutable DOMAIN = keccak256(abi.encode(\"Permits\", block.chainid, address(this)));\n    function permit(address holder, address spender, uint256 amount, uint256 deadline, uint8 v, bytes32 r, bytes32 s) external {\n        require(deadline >= block.timestamp, \"late\");\n        require(uint256(s) <= 0x7FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF5D576E7357A4501DDFE92F46681B20A0, \"s\");\n        bytes32 h = keccak256(abi.encodePacked(\"\\x19\\x01\", DOMAIN, keccak256(abi.encode(holder, spender, amount, nonce[holder]++, deadline))));\n        require(ecrecover(h, v, r, s) == holder, \"signature\"); \n        allowance[holder][spender] = amount;\n    }\n}\n"
+  },
+  {
+   "name": "token-ignored",
+   "file": "token-ignored.sol",
+   "half": "tune",
+   "fault": "unchecked-token",
+   "line": 10,
+   "attackable": true,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ninterface IToken { function transfer(address to, uint256 a) external returns (bool); function transferFrom(address f, address t, uint256 a) external returns (bool); function balanceOf(address a) external view returns (uint256); }\ncontract Deposit {\n    IToken public token;\n    mapping(address => uint256) public deposited;\n    constructor(IToken t) { token = t; }\n    function deposit(uint256 a) external { token.transferFrom(msg.sender, address(this), a); deposited[msg.sender] += a; } \n    function withdraw(uint256 a) external { deposited[msg.sender] -= a; require(token.transfer(msg.sender, a)); }\n}\n"
+  },
+  {
+   "name": "token-unread",
+   "file": "token-unread.sol",
+   "half": "report",
+   "fault": "unchecked-token",
+   "line": 14,
+   "attackable": false,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\nimport {IERC20} from \"@openzeppelin/contracts/token/ERC20/IERC20.sol\";\ncontract Payroll {\n    address public immutable boss = msg.sender;\n    IERC20 public immutable coin;\n    mapping(address => bool) public paid;\n    event Paid(address who, bool fine);\n    constructor(address c) { coin = IERC20(c); }\n    function pay(address[] calldata who, uint256 each) external {\n        require(msg.sender == boss);\n        for (uint256 i; i < who.length; ++i) { bool fine = coin.transfer(who[i], each); paid[who[i]] = true; emit Paid(who[i], fine); } \n    }\n}\n"
+  },
+  {
+   "name": "upgrade-own",
+   "file": "upgrade-own.sol",
+   "half": "report",
+   "fault": "open-upgrade",
+   "line": 8,
+   "attackable": false,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract Switch {\n    address public logic;\n    constructor(address l) { logic = l; }\n    function pointTo(address l) external { require(l.code.length > 0, \"no code\"); logic = l; } \n    fallback() external payable {\n        (bool ok, bytes memory r) = logic.delegatecall(msg.data);\n        require(ok);\n        assembly { return(add(r, 32), mload(r)) }\n    }\n}\n"
+  },
+  {
+   "name": "upgrade-uups",
+   "file": "upgrade-uups.sol",
+   "half": "tune",
+   "fault": "open-upgrade",
+   "line": 12,
+   "attackable": false,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\nimport {UUPSUpgradeable} from \"@openzeppelin/contracts/proxy/utils/UUPSUpgradeable.sol\";\nimport {OwnableUpgradeable} from \"@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol\";\ncontract Counter is OwnableUpgradeable, UUPSUpgradeable {\n    uint256 public n;\n    constructor() { _disableInitializers(); }\n    function initialize() external initializer { __Ownable_init(msg.sender); }\n    function up() external { n++; }\n    function _authorizeUpgrade(address next) internal override { require(next.code.length > 0); } \n}\n"
+  },
+  {
+   "name": "value-loop",
+   "file": "value-loop.sol",
+   "half": "report",
+   "fault": "value-in-loop",
+   "line": 8,
+   "attackable": true,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract Orders {\n    uint256 public constant PRICE = 1 ether;\n    mapping(address => uint256) public pieces;\n    function _one() private { require(msg.value >= PRICE, \"pay\"); pieces[msg.sender] += 1; } \n    function buy(uint256 n) external payable { require(n < 100); for (uint256 i; i < n; i++) _one(); }\n    function giveBack(uint256 n) external { pieces[msg.sender] -= n; payable(msg.sender).transfer(n * PRICE); }\n}\n"
+  },
+  {
+   "name": "value-multicall",
+   "file": "value-multicall.sol",
+   "half": "tune",
+   "fault": "value-in-loop",
+   "line": 11,
+   "attackable": true,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract Multi {\n    mapping(address => uint256) public funds;\n    function deposit() public payable { funds[msg.sender] += msg.value; }\n    function withdraw(uint256 a) public { funds[msg.sender] -= a; (bool ok, ) = msg.sender.call{value: a}(\"\"); require(ok); }\n    function many(bytes[] calldata calls) external payable {\n        for (uint256 i; i < calls.length; ++i) {\n            (bool ok, ) = address(this).delegatecall(calls[i]); \n            require(ok);\n        }\n    }\n}\n"
+  },
+  {
+   "name": "version-open",
+   "file": "version-open.sol",
+   "half": "tune",
+   "fault": "pragma-open",
+   "line": 4,
+   "attackable": false,
+   "text": "//\n//\n// SPDX-License-Identifier: MIT\npragma solidity >=0.8.0 <0.9.0; \ncontract Hello { string public text = \"hello\"; }\n"
+  },
+  {
+   "name": "c-airdrop",
+   "file": "c-airdrop.sol",
+   "half": "report",
+   "fault": null,
+   "line": null,
+   "attackable": false,
+   "text": "//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\nimport {IERC20} from \"@openzeppelin/contracts/token/ERC20/IERC20.sol\";\nimport {SafeERC20} from \"@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol\";\nimport {MerkleProof} from \"@openzeppelin/contracts/utils/cryptography/MerkleProof.sol\";\ncontract Airdrop {\n    using SafeERC20 for IERC20;\n    IERC20 public immutable token; bytes32 public immutable root; mapping(address => bool) public claimed;\n    event Claimed(address who, uint256 a);\n    constructor(IERC20 t, bytes32 r) { token = t; root = r; }\n    function claim(uint256 amount, bytes32[] calldata proof) external {\n        require(!claimed[msg.sender], \"claimed\");\n        bytes32 leaf = keccak256(bytes.concat(keccak256(abi.encode(msg.sender, amount))));\n        require(MerkleProof.verifyCalldata(proof, root, leaf), \"not on the list\");\n        claimed[msg.sender] = true;\n        token.safeTransfer(msg.sender, amount);\n        emit Claimed(msg.sender, amount);\n    }\n}\n"
+  },
+  {
+   "name": "c-auction-pull",
+   "file": "c-auction-pull.sol",
+   "half": "tune",
+   "fault": null,
+   "line": null,
+   "attackable": false,
+   "text": "//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract Auction {\n    address public immutable seller;\n    uint256 public immutable end;\n    address public best;\n    uint256 public bestBid;\n    bool public closed;\n    mapping(address => uint256) public refunds;\n    event Bid(address who, uint256 amount);\n    constructor(uint256 lasts) { require(lasts > 0 && lasts <= 30 days); seller = msg.sender; end = block.timestamp + lasts; }\n    function bid() external payable {\n        require(block.timestamp < end, \"closed\");\n        require(msg.value > bestBid, \"too low\");\n        if (best != address(0)) refunds[best] += bestBid;\n        best = msg.sender; bestBid = msg.value;\n        emit Bid(msg.sender, msg.value);\n    }\n    function takeBack() external { uint256 a = refunds[msg.sender]; refunds[msg.sender] = 0; (bool ok, ) = msg.sender.call{value: a}(\"\"); require(ok); }\n    function close() external { require(block.timestamp >= end && !closed, \"wait\"); closed = true; refunds[seller] += bestBid; }\n}\n"
+  },
+  {
+   "name": "c-bank-cei",
+   "file": "c-bank-cei.sol",
+   "half": "tune",
+   "fault": null,
+   "line": null,
+   "attackable": false,
+   "text": "//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract Bank {\n    mapping(address => uint256) public balances;\n    event Deposited(address indexed who, uint256 amount);\n    event Withdrawn(address indexed who, uint256 amount);\n    error TooMuch(uint256 wanted, uint256 has);\n    function deposit() external payable { balances[msg.sender] += msg.value; emit Deposited(msg.sender, msg.value); }\n    function withdraw(uint256 amount) external {\n        uint256 has = balances[msg.sender];\n        if (amount > has) revert TooMuch(amount, has);\n        balances[msg.sender] = has - amount;\n        emit Withdrawn(msg.sender, amount);\n        (bool ok, ) = msg.sender.call{value: amount}(\"\");\n        require(ok, \"transfer failed\");\n    }\n}\n"
+  },
+  {
+   "name": "c-bank-guard",
+   "file": "c-bank-guard.sol",
+   "half": "report",
+   "fault": null,
+   "line": null,
+   "attackable": false,
+   "text": "//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\nimport {ReentrancyGuard} from \"@openzeppelin/contracts/utils/ReentrancyGuard.sol\";\ncontract GuardedBank is ReentrancyGuard {\n    mapping(address => uint256) public balances;\n    uint256 public total;\n    function deposit() external payable nonReentrant { balances[msg.sender] += msg.value; total += msg.value; }\n    function withdrawAll() external nonReentrant {\n        uint256 a = balances[msg.sender];\n        require(a > 0, \"empty\");\n        (bool ok, ) = msg.sender.call{value: a}(\"\");\n        require(ok);\n        balances[msg.sender] = 0;\n        total -= a;\n    }\n}\n"
+  },
+  {
+   "name": "c-bank-ownlock",
+   "file": "c-bank-ownlock.sol",
+   "half": "report",
+   "fault": null,
+   "line": null,
+   "attackable": false,
+   "text": "//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract OwnLock {\n    uint8 private door = 1;\n    mapping(address => uint256) private money;\n    modifier single() { if (door != 1) revert(\"busy\"); door = 2; _; door = 1; }\n    function balanceOf(address a) external view returns (uint256) { return money[a]; }\n    receive() external payable single { money[msg.sender] += msg.value; }\n    function send(address to, uint256 a) external single { money[msg.sender] -= a; money[to] += a; }\n    function out(uint256 a) external single {\n        require(money[msg.sender] >= a);\n        (bool ok, ) = payable(msg.sender).call{value: a}(\"\");\n        require(ok);\n        money[msg.sender] -= a;\n    }\n}\n"
+  },
+  {
+   "name": "c-batch-pages",
+   "file": "c-batch-pages.sol",
+   "half": "tune",
+   "fault": null,
+   "line": null,
+   "attackable": false,
+   "text": "//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract Pages {\n    address[] public members; mapping(address => bool) public joined; mapping(address => uint256) public points; uint256 public cursor; uint256 public round;\n    event Round(uint256 n);\n    function join() external { require(!joined[msg.sender]); joined[msg.sender] = true; members.push(msg.sender); }\n    function step(uint256 atMost) external { uint256 end = cursor + atMost; if (end > members.length) end = members.length; for (uint256 i = cursor; i < end; ++i) points[members[i]] += 1; cursor = end; if (end == members.length) { cursor = 0; round++; emit Round(round); } }\n}\n"
+  },
+  {
+   "name": "c-claim-712",
+   "file": "c-claim-712.sol",
+   "half": "report",
+   "fault": null,
+   "line": null,
+   "attackable": false,
+   "text": "//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\nimport {EIP712} from \"@openzeppelin/contracts/utils/cryptography/EIP712.sol\";\nimport {ECDSA} from \"@openzeppelin/contracts/utils/cryptography/ECDSA.sol\";\ncontract Claim712 is EIP712 {\n    bytes32 private constant TYPE = keccak256(\"Claim(address who,uint256 amount,uint256 nonce,uint256 deadline)\");\n    address public immutable issuer; mapping(address => uint256) public nonces;\n    constructor(address i) EIP712(\"Claim\", \"1\") { require(i != address(0)); issuer = i; }\n    receive() external payable {}\n    function claim(uint256 amount, uint256 deadline, bytes calldata sig) external {\n        require(block.timestamp <= deadline, \"late\");\n        bytes32 h = _hashTypedDataV4(keccak256(abi.encode(TYPE, msg.sender, amount, nonces[msg.sender]++, deadline)));\n        require(ECDSA.recover(h, sig) == issuer, \"signature\");\n        (bool ok, ) = msg.sender.call{value: amount}(\"\"); require(ok);\n    }\n}\n"
+  },
+  {
+   "name": "c-commit-reveal",
+   "file": "c-commit-reveal.sol",
+   "half": "report",
+   "fault": null,
+   "line": null,
+   "attackable": false,
+   "text": "//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract Duel {\n    uint256 public constant STAKE = 1 ether;\n    address[2] public players; bytes32[2] public sealedBy; uint256[2] public opened; bool[2] public shown; uint256 public openUntil; mapping(address => uint256) public won;\n    function join(bytes32 seal) external payable { require(msg.value == STAKE, \"stake\"); uint256 i = players[0] == address(0) ? 0 : 1; require(players[i] == address(0) && players[0] != msg.sender, \"full\"); players[i] = msg.sender; sealedBy[i] = seal; if (i == 1) openUntil = block.timestamp + 1 days; }\n    function reveal(uint256 number, bytes32 salt) external { require(openUntil != 0 && block.timestamp <= openUntil, \"not now\"); uint256 i = msg.sender == players[0] ? 0 : 1; require(msg.sender == players[i] && !shown[i], \"no\"); require(keccak256(abi.encode(msg.sender, number, salt)) == sealedBy[i], \"other number\"); shown[i] = true; opened[i] = number; }\n    function settle() external {\n        require(openUntil != 0 && ((shown[0] && shown[1]) || block.timestamp > openUntil), \"wait\");\n        address a = players[0]; address b = players[1]; bool sa = shown[0]; bool sb = shown[1]; uint256 mix = opened[0] ^ opened[1];\n        delete players; delete shown; delete opened; delete sealedBy; openUntil = 0;\n        if (sa && sb) won[mix % 2 == 0 ? a : b] += 2 * STAKE; else if (sa) won[a] += 2 * STAKE; else if (sb) won[b] += 2 * STAKE; else { won[a] += STAKE; won[b] += STAKE; }\n    }\n    function cash() external { uint256 x = won[msg.sender]; won[msg.sender] = 0; (bool ok, ) = msg.sender.call{value: x}(\"\"); require(ok); }\n}\n"
+  },
+  {
+   "name": "c-crowdfund",
+   "file": "c-crowdfund.sol",
+   "half": "tune",
+   "fault": null,
+   "line": null,
+   "attackable": false,
+   "text": "//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract Crowdfund {\n    address public immutable author; uint256 public immutable goal; uint256 public immutable end;\n    uint256 public raised; bool public taken;\n    mapping(address => uint256) public gave;\n    constructor(uint256 g, uint256 daysOpen) { require(g > 0 && daysOpen > 0 && daysOpen < 100); author = msg.sender; goal = g; end = block.timestamp + daysOpen * 1 days; }\n    function give() external payable { require(block.timestamp < end); gave[msg.sender] += msg.value; raised += msg.value; }\n    function take() external { require(msg.sender == author && block.timestamp >= end && raised >= goal && !taken); taken = true; (bool ok, ) = author.call{value: raised}(\"\"); require(ok); }\n    function refund() external { require(block.timestamp >= end && raised < goal); uint256 a = gave[msg.sender]; require(a > 0); gave[msg.sender] = 0; (bool ok, ) = msg.sender.call{value: a}(\"\"); require(ok); }\n}\n"
+  },
+  {
+   "name": "c-disperse",
+   "file": "c-disperse.sol",
+   "half": "report",
+   "fault": null,
+   "line": null,
+   "attackable": false,
+   "text": "//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract Disperse {\n    function send(address payable[] calldata to, uint256[] calldata sums) external payable {\n        require(to.length == sums.length, \"length\");\n        uint256 left = msg.value;\n        for (uint256 i; i < to.length; i++) { left -= sums[i]; (bool ok, ) = to[i].call{value: sums[i]}(\"\"); require(ok, \"refused\"); }\n        if (left > 0) { (bool ok, ) = msg.sender.call{value: left}(\"\"); require(ok); }\n    }\n}\n"
+  },
+  {
+   "name": "c-escrow",
+   "file": "c-escrow.sol",
+   "half": "tune",
+   "fault": null,
+   "line": null,
+   "attackable": false,
+   "text": "//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract Escrow {\n    address public immutable buyer; address public immutable seller; address public immutable judge; uint256 public sum; bool public over; mapping(address => uint256) public due;\n    constructor(address b, address s, address j) { require(b != s && j != b && j != s && b != address(0) && s != address(0) && j != address(0)); buyer = b; seller = s; judge = j; }\n    function pay() external payable { require(msg.sender == buyer && !over, \"buyer\"); sum += msg.value; }\n    function release() external { require(msg.sender == buyer || msg.sender == judge, \"no\"); _end(seller); }\n    function refund() external { require(msg.sender == seller || msg.sender == judge, \"no\"); _end(buyer); }\n    function _end(address to) private { require(!over && sum > 0, \"over\"); over = true; due[to] = sum; }\n    function withdraw() external { uint256 a = due[msg.sender]; require(a > 0, \"nothing\"); due[msg.sender] = 0; (bool ok, ) = msg.sender.call{value: a}(\"\"); require(ok); }\n}\n"
+  },
+  {
+   "name": "c-market",
+   "file": "c-market.sol",
+   "half": "report",
+   "fault": null,
+   "line": null,
+   "attackable": false,
+   "text": "//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\nimport {IERC721} from \"@openzeppelin/contracts/token/ERC721/IERC721.sol\";\nimport {ReentrancyGuard} from \"@openzeppelin/contracts/utils/ReentrancyGuard.sol\";\ncontract Market is ReentrancyGuard {\n    struct Offer { address seller; uint256 price; }\n    mapping(address => mapping(uint256 => Offer)) public offers; mapping(address => uint256) public earned;\n    event Listed(address nft, uint256 id, uint256 price); event Sold(address nft, uint256 id, address to);\n    function list(IERC721 nft, uint256 id, uint256 price) external { require(price > 0 && nft.ownerOf(id) == msg.sender, \"not yours\"); offers[address(nft)][id] = Offer(msg.sender, price); emit Listed(address(nft), id, price); }\n    function unlist(address nft, uint256 id) external { require(offers[nft][id].seller == msg.sender, \"not yours\"); delete offers[nft][id]; }\n    function buy(IERC721 nft, uint256 id) external payable nonReentrant { Offer memory o = offers[address(nft)][id]; require(o.price > 0 && msg.value == o.price, \"price\"); delete offers[address(nft)][id]; earned[o.seller] += msg.value; emit Sold(address(nft), id, msg.sender); nft.safeTransferFrom(o.seller, msg.sender, id); }\n    function withdraw() external nonReentrant { uint256 a = earned[msg.sender]; earned[msg.sender] = 0; (bool ok, ) = msg.sender.call{value: a}(\"\"); require(ok); }\n}\n"
+  },
+  {
+   "name": "c-multicall",
+   "file": "c-multicall.sol",
+   "half": "tune",
+   "fault": null,
+   "line": null,
+   "attackable": false,
+   "text": "//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\nimport {Multicall} from \"@openzeppelin/contracts/utils/Multicall.sol\";\nimport {ERC20} from \"@openzeppelin/contracts/token/ERC20/ERC20.sol\";\ncontract MultiToken is Multicall, ERC20 {\n    mapping(address => string) public label;\n    constructor() ERC20(\"Multi\", \"MUL\") { _mint(msg.sender, 1e24); }\n    function setLabel(string calldata l) external { label[msg.sender] = l; }\n}\n"
+  },
+  {
+   "name": "c-multisig",
+   "file": "c-multisig.sol",
+   "half": "tune",
+   "fault": null,
+   "line": null,
+   "attackable": false,
+   "text": "//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract Multisig {\n    struct Payment { address to; uint256 value; bytes data; bool done; uint256 yes; }\n    address[] public signers; mapping(address => bool) public isSigner; uint256 public immutable needed;\n    Payment[] public payments; mapping(uint256 => mapping(address => bool)) public voted;\n    modifier onlySigner() { require(isSigner[msg.sender], \"signers only\"); _; }\n    constructor(address a, address b, address c) { address[3] memory l = [a, b, c]; for (uint256 i; i < 3; i++) { require(l[i] != address(0) && !isSigner[l[i]], \"bad signer\"); isSigner[l[i]] = true; signers.push(l[i]); } needed = 2; }\n    receive() external payable {}\n    function propose(address to, uint256 v, bytes calldata d) external onlySigner returns (uint256 id) { id = payments.length; payments.push(Payment(to, v, d, false, 0)); }\n    function approve(uint256 id) external onlySigner { require(!voted[id][msg.sender], \"twice\"); voted[id][msg.sender] = true; payments[id].yes++; }\n    function execute(uint256 id) external onlySigner { Payment storage p = payments[id]; require(!p.done && p.yes >= needed, \"not ready\"); p.done = true; (bool ok, ) = p.to.call{value: p.value}(p.data); require(ok, \"failed\"); }\n}\n"
+  },
+  {
+   "name": "c-nft",
+   "file": "c-nft.sol",
+   "half": "tune",
+   "fault": null,
+   "line": null,
+   "attackable": false,
+   "text": "//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\nimport {ERC721} from \"@openzeppelin/contracts/token/ERC721/ERC721.sol\";\nimport {Ownable} from \"@openzeppelin/contracts/access/Ownable.sol\";\ncontract Pictures is ERC721, Ownable {\n    uint256 public constant MAX = 500;\n    uint256 public price;\n    uint256 public made;\n    event Price(uint256 p);\n    constructor(uint256 p) ERC721(\"Pictures\", \"PIC\") Ownable(msg.sender) { price = p; }\n    function setPrice(uint256 p) external onlyOwner { price = p; emit Price(p); }\n    function buy() external payable { require(msg.value == price, \"price\"); require(made < MAX, \"sold out\"); uint256 id = ++made; _safeMint(msg.sender, id); }\n    function cashOut(address payable to) external onlyOwner { (bool ok, ) = to.call{value: address(this).balance}(\"\"); require(ok); }\n}\n"
+  },
+  {
+   "name": "c-oracle",
+   "file": "c-oracle.sol",
+   "half": "tune",
+   "fault": null,
+   "line": null,
+   "attackable": false,
+   "text": "//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ninterface IFeed { function latestRoundData() external view returns (uint80 id, int256 answer, uint256 started, uint256 updated, uint80 answeredIn); function decimals() external view returns (uint8); }\ncontract DollarPrice {\n    IFeed public immutable feed; uint256 public immutable price; mapping(address => uint256) public orders; address public immutable owner = msg.sender;\n    constructor(IFeed f, uint256 dollars) { require(dollars > 0); feed = f; price = dollars; }\n    function coinPrice() public view returns (uint256) { (, int256 a, , uint256 at, ) = feed.latestRoundData(); require(a > 0 && at + 1 hours >= block.timestamp, \"old price\"); return uint256(a) * 1e18 / 10 ** feed.decimals(); }\n    function order() external payable { uint256 cost = price * 1e36 / coinPrice(); require(msg.value >= cost, \"low\"); orders[msg.sender]++; uint256 back = msg.value - cost; if (back > 0) { (bool ok, ) = msg.sender.call{value: back}(\"\"); require(ok); } }\n    function collect() external { require(msg.sender == owner); (bool ok, ) = owner.call{value: address(this).balance}(\"\"); require(ok); }\n}\n"
+  },
+  {
+   "name": "c-recover-raw",
+   "file": "c-recover-raw.sol",
+   "half": "tune",
+   "fault": null,
+   "line": null,
+   "attackable": false,
+   "text": "//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract Meta {\n    bytes32 private immutable domain; mapping(address => uint256) public nonce; mapping(address => string) public status;\n    constructor() { domain = keccak256(abi.encode(keccak256(\"EIP712Domain(uint256 chainId,address verifyingContract)\"), block.chainid, address(this))); }\n    function setFor(address who, string calldata s, uint256 deadline, uint8 v, bytes32 r, bytes32 s_) external {\n        require(block.timestamp <= deadline, \"late\");\n        require(uint256(s_) <= 0x7FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF5D576E7357A4501DDFE92F46681B20A0, \"s\");\n        bytes32 h = keccak256(abi.encodePacked(hex\"1901\", domain, keccak256(abi.encode(who, keccak256(bytes(s)), nonce[who], deadline))));\n        address signer = ecrecover(h, v, r, s_);\n        require(signer != address(0) && signer == who, \"signature\");\n        nonce[who]++;\n        status[who] = s;\n    }\n}\n"
+  },
+  {
+   "name": "c-roles",
+   "file": "c-roles.sol",
+   "half": "report",
+   "fault": null,
+   "line": null,
+   "attackable": false,
+   "text": "//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\nimport {ERC20} from \"@openzeppelin/contracts/token/ERC20/ERC20.sol\";\nimport {ERC20Pausable} from \"@openzeppelin/contracts/token/ERC20/extensions/ERC20Pausable.sol\";\nimport {AccessControl} from \"@openzeppelin/contracts/access/AccessControl.sol\";\ncontract Stable is ERC20, ERC20Pausable, AccessControl {\n    bytes32 public constant MINTER = keccak256(\"MINTER\");\n    bytes32 public constant PAUSER = keccak256(\"PAUSER\");\n    constructor(address admin, address minter) ERC20(\"Stable\", \"STB\") { _grantRole(DEFAULT_ADMIN_ROLE, admin); _grantRole(MINTER, minter); _grantRole(PAUSER, admin); }\n    function mint(address to, uint256 a) external onlyRole(MINTER) { _mint(to, a); }\n    function burn(uint256 a) external { _burn(msg.sender, a); }\n    function pause() external onlyRole(PAUSER) { _pause(); }\n    function unpause() external onlyRole(PAUSER) { _unpause(); }\n    function _update(address f, address t, uint256 v) internal override(ERC20, ERC20Pausable) { super._update(f, t, v); }\n}\n"
+  },
+  {
+   "name": "c-sale",
+   "file": "c-sale.sol",
+   "half": "tune",
+   "fault": null,
+   "line": null,
+   "attackable": false,
+   "text": "//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\nimport {IERC20} from \"@openzeppelin/contracts/token/ERC20/IERC20.sol\";\nimport {SafeERC20} from \"@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol\";\nimport {Ownable} from \"@openzeppelin/contracts/access/Ownable.sol\";\ncontract Sale is Ownable {\n    using SafeERC20 for IERC20;\n    IERC20 public immutable token; uint256 public constant RATE = 100;\n    event Sold(address who, uint256 coins, uint256 tokens);\n    constructor(IERC20 t) Ownable(msg.sender) { token = t; }\n    function buy() external payable { uint256 left = token.balanceOf(address(this)); uint256 want = msg.value * RATE; uint256 back; if (want > left) { back = (want - left) / RATE; want = left; } require(want > 0, \"sold out\"); emit Sold(msg.sender, msg.value - back, want); token.safeTransfer(msg.sender, want); if (back > 0) { (bool ok, ) = msg.sender.call{value: back}(\"\"); require(ok); } }\n    function collect() external onlyOwner { (bool ok, ) = owner().call{value: address(this).balance}(\"\"); require(ok); }\n    function takeRest() external onlyOwner { token.safeTransfer(owner(), token.balanceOf(address(this))); }\n}\n"
+  },
+  {
+   "name": "c-splitter",
+   "file": "c-splitter.sol",
+   "half": "tune",
+   "fault": null,
+   "line": null,
+   "attackable": false,
+   "text": "//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract Splitter {\n    address public immutable a; address public immutable b; uint256 public received; mapping(address => uint256) public out;\n    constructor(address x, address y) { require(x != y && x != address(0) && y != address(0)); a = x; b = y; }\n    receive() external payable { received += msg.value; }\n    function due(address who) public view returns (uint256) { if (who != a && who != b) return 0; return received / 2 - out[who]; }\n    function pull(address payable who) external { uint256 d = due(who); require(d > 0, \"nothing\"); out[who] += d; (bool ok, ) = who.call{value: d}(\"\"); require(ok); }\n}\n"
+  },
+  {
+   "name": "c-staking",
+   "file": "c-staking.sol",
+   "half": "tune",
+   "fault": null,
+   "line": null,
+   "attackable": false,
+   "text": "//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\nimport {IERC20} from \"@openzeppelin/contracts/token/ERC20/IERC20.sol\";\nimport {SafeERC20} from \"@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol\";\nimport {ReentrancyGuard} from \"@openzeppelin/contracts/utils/ReentrancyGuard.sol\";\nimport {Ownable} from \"@openzeppelin/contracts/access/Ownable.sol\";\ncontract Staking is ReentrancyGuard, Ownable {\n    using SafeERC20 for IERC20;\n    IERC20 public immutable stakeToken; IERC20 public immutable rewardToken;\n    uint256 public rate; uint256 public finish; uint256 public updated; uint256 public perToken; uint256 public total;\n    mapping(address => uint256) public staked; mapping(address => uint256) public paidPer; mapping(address => uint256) public earned;\n    event RewardAdded(uint256 a, uint256 lasts);\n    constructor(IERC20 s, IERC20 r) Ownable(msg.sender) { require(address(s) != address(r), \"same\"); stakeToken = s; rewardToken = r; }\n    function _now() private view returns (uint256) { return block.timestamp < finish ? block.timestamp : finish; }\n    function rewardPerToken() public view returns (uint256) { if (total == 0) return perToken; return perToken + ((_now() - updated) * rate * 1e18) / total; }\n    modifier update(address who) { perToken = rewardPerToken(); updated = _now(); if (who != address(0)) { earned[who] += (staked[who] * (perToken - paidPer[who])) / 1e18; paidPer[who] = perToken; } _; }\n    function stake(uint256 a) external nonReentrant update(msg.sender) { require(a > 0); total += a; staked[msg.sender] += a; stakeToken.safeTransferFrom(msg.sender, address(this), a); }\n    function unstake(uint256 a) external nonReentrant update(msg.sender) { total -= a; staked[msg.sender] -= a; stakeToken.safeTransfer(msg.sender, a); }\n    function claim() external nonReentrant update(msg.sender) { uint256 e = earned[msg.sender]; if (e > 0) { earned[msg.sender] = 0; rewardToken.safeTransfer(msg.sender, e); } }\n    function addReward(uint256 a, uint256 lasts) external onlyOwner update(address(0)) { require(lasts >= 1 days && block.timestamp >= finish, \"running\"); rewardToken.safeTransferFrom(msg.sender, address(this), a); rate = a / lasts; updated = block.timestamp; finish = block.timestamp + lasts; emit RewardAdded(a, lasts); }\n}\n"
+  },
+  {
+   "name": "c-storage",
+   "file": "c-storage.sol",
+   "half": "report",
+   "fault": null,
+   "line": null,
+   "attackable": false,
+   "text": "//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract Diary {\n    uint256 public number; mapping(address => string) public line;\n    function store(uint256 n) external { number = n; }\n    function write(string calldata s) external { require(bytes(s).length <= 280, \"long\"); line[msg.sender] = s; }\n}\n"
+  },
+  {
+   "name": "c-subscription",
+   "file": "c-subscription.sol",
+   "half": "report",
+   "fault": null,
+   "line": null,
+   "attackable": false,
+   "text": "//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\nimport {IERC20} from \"@openzeppelin/contracts/token/ERC20/IERC20.sol\";\nimport {SafeERC20} from \"@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol\";\ncontract Subscription {\n    using SafeERC20 for IERC20;\n    IERC20 public immutable token; address public immutable shop; uint256 public immutable price; uint256 public constant PERIOD = 30 days;\n    mapping(address => uint256) public next; mapping(address => bool) public active;\n    constructor(IERC20 t, address s, uint256 p) { require(s != address(0) && p > 0); token = t; shop = s; price = p; }\n    function start() external { require(!active[msg.sender], \"running\"); active[msg.sender] = true; next[msg.sender] = block.timestamp + PERIOD; token.safeTransferFrom(msg.sender, shop, price); }\n    function stop() external { active[msg.sender] = false; }\n    function collect(address who) external { require(active[who] && block.timestamp >= next[who], \"not due\"); next[who] += PERIOD; token.safeTransferFrom(who, shop, price); }\n}\n"
+  },
+  {
+   "name": "c-timelock",
+   "file": "c-timelock.sol",
+   "half": "report",
+   "fault": null,
+   "line": null,
+   "attackable": false,
+   "text": "//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract Timelock {\n    uint256 public constant WAIT = 2 days;\n    address public immutable admin; mapping(bytes32 => uint256) public readyAt;\n    event Queued(bytes32 id, uint256 at); event Done(bytes32 id);\n    constructor(address a) { require(a != address(0)); admin = a; }\n    receive() external payable {}\n    function queue(address to, uint256 v, bytes calldata d) external returns (bytes32 id) { require(msg.sender == admin, \"admin\"); id = keccak256(abi.encode(to, v, d)); require(readyAt[id] == 0, \"queued\"); readyAt[id] = block.timestamp + WAIT; emit Queued(id, readyAt[id]); }\n    function run(address to, uint256 v, bytes calldata d) external { require(msg.sender == admin, \"admin\"); bytes32 id = keccak256(abi.encode(to, v, d)); uint256 at = readyAt[id]; require(at != 0 && block.timestamp >= at, \"early\"); delete readyAt[id]; (bool ok, ) = to.call{value: v}(d); require(ok, \"failed\"); emit Done(id); }\n}\n"
+  },
+  {
+   "name": "c-token-capped",
+   "file": "c-token-capped.sol",
+   "half": "report",
+   "fault": null,
+   "line": null,
+   "attackable": false,
+   "text": "//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\nimport {ERC20} from \"@openzeppelin/contracts/token/ERC20/ERC20.sol\";\nimport {Ownable} from \"@openzeppelin/contracts/access/Ownable.sol\";\ncontract Capped is ERC20, Ownable {\n    uint256 public constant CAP = 1_000_000e18;\n    constructor(address first) ERC20(\"Capped\", \"CAP\") Ownable(first) {}\n    function mint(address to, uint256 amount) external onlyOwner { require(totalSupply() + amount <= CAP, \"cap\"); _mint(to, amount); }\n}\n"
+  },
+  {
+   "name": "c-token-permit",
+   "file": "c-token-permit.sol",
+   "half": "report",
+   "fault": null,
+   "line": null,
+   "attackable": false,
+   "text": "//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\nimport {ERC20} from \"@openzeppelin/contracts/token/ERC20/ERC20.sol\";\nimport {ERC20Permit} from \"@openzeppelin/contracts/token/ERC20/extensions/ERC20Permit.sol\";\nimport {ERC20Burnable} from \"@openzeppelin/contracts/token/ERC20/extensions/ERC20Burnable.sol\";\ncontract Fixed is ERC20, ERC20Permit, ERC20Burnable {\n    constructor(address to) ERC20(\"Fixed\", \"FIX\") ERC20Permit(\"Fixed\") { _mint(to, 21_000_000e18); }\n}\n"
+  },
+  {
+   "name": "c-two-step",
+   "file": "c-two-step.sol",
+   "half": "tune",
+   "fault": null,
+   "line": null,
+   "attackable": false,
+   "text": "//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract TwoStep {\n    address public owner; address public nextOwner; string public motto;\n    event Offered(address to); event Owner(address now_); event Motto(string m);\n    modifier onlyOwner() { _check(); _; }\n    constructor() { owner = msg.sender; }\n    function _check() private view { if (owner != msg.sender) revert(\"owner only\"); }\n    function offer(address to) external onlyOwner { nextOwner = to; emit Offered(to); }\n    function accept() external { require(msg.sender == nextOwner, \"not you\"); owner = nextOwner; delete nextOwner; emit Owner(owner); }\n    function setMotto(string calldata m) external onlyOwner { motto = m; emit Motto(m); }\n}\n"
+  },
+  {
+   "name": "c-unchecked-ok",
+   "file": "c-unchecked-ok.sol",
+   "half": "report",
+   "fault": null,
+   "line": null,
+   "attackable": false,
+   "text": "//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract Lean {\n    mapping(address => uint256) public balanceOf; uint256 public immutable totalSupply = 1e27; mapping(address => mapping(address => uint256)) public allowance;\n    event Transfer(address indexed a, address indexed b, uint256 v); event Approval(address indexed a, address indexed b, uint256 v);\n    constructor() { balanceOf[msg.sender] = 1e27; }\n    function approve(address s, uint256 v) external returns (bool) { allowance[msg.sender][s] = v; emit Approval(msg.sender, s, v); return true; }\n    function transfer(address to, uint256 v) external returns (bool) { _move(msg.sender, to, v); return true; }\n    function transferFrom(address f, address to, uint256 v) external returns (bool) { uint256 a = allowance[f][msg.sender]; if (a != type(uint256).max) { require(a >= v, \"allowance\"); unchecked { allowance[f][msg.sender] = a - v; } } _move(f, to, v); return true; }\n    function _move(address f, address to, uint256 v) private { uint256 b = balanceOf[f]; require(b >= v, \"balance\"); unchecked { balanceOf[f] = b - v; balanceOf[to] += v; } emit Transfer(f, to, v); }\n}\n"
+  },
+  {
+   "name": "c-uups",
+   "file": "c-uups.sol",
+   "half": "report",
+   "fault": null,
+   "line": null,
+   "attackable": false,
+   "text": "//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\nimport {UUPSUpgradeable} from \"@openzeppelin/contracts/proxy/utils/UUPSUpgradeable.sol\";\nimport {OwnableUpgradeable} from \"@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol\";\ncontract Tasks is OwnableUpgradeable, UUPSUpgradeable {\n    mapping(address => uint256) public done;\n    event Done(address who, uint256 n);\n    /// @custom:oz-upgrades-unsafe-allow constructor\n    constructor() { _disableInitializers(); }\n    function initialize(address first) external initializer { __Ownable_init(first); }\n    function finish() external { uint256 n = ++done[msg.sender]; emit Done(msg.sender, n); }\n    function _authorizeUpgrade(address) internal override onlyOwner {}\n}\n"
+  },
+  {
+   "name": "c-vault4626",
+   "file": "c-vault4626.sol",
+   "half": "report",
+   "fault": null,
+   "line": null,
+   "attackable": false,
+   "text": "//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\nimport {ERC20} from \"@openzeppelin/contracts/token/ERC20/ERC20.sol\";\nimport {IERC20} from \"@openzeppelin/contracts/token/ERC20/IERC20.sol\";\nimport {ERC4626} from \"@openzeppelin/contracts/token/ERC20/extensions/ERC4626.sol\";\ncontract Vault is ERC4626 {\n    constructor(IERC20 asset_) ERC20(\"Vault share\", \"vTEST\") ERC4626(asset_) {}\n    function _decimalsOffset() internal pure override returns (uint8) { return 6; }\n}\n"
+  },
+  {
+   "name": "c-vesting",
+   "file": "c-vesting.sol",
+   "half": "tune",
+   "fault": null,
+   "line": null,
+   "attackable": false,
+   "text": "//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\nimport {IERC20} from \"@openzeppelin/contracts/token/ERC20/IERC20.sol\";\nimport {SafeERC20} from \"@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol\";\ncontract Vesting {\n    using SafeERC20 for IERC20;\n    IERC20 public immutable token; address public immutable person; uint64 public immutable start; uint64 public immutable lasts;\n    uint256 public released;\n    event Released(uint256 a);\n    constructor(IERC20 t, address p, uint64 d) { require(p != address(0) && d > 0); token = t; person = p; start = uint64(block.timestamp); lasts = d; }\n    function vested() public view returns (uint256) {\n        uint256 all = token.balanceOf(address(this)) + released;\n        if (block.timestamp >= uint256(start) + lasts) return all;\n        return all * (block.timestamp - start) / lasts;\n    }\n    function release() external { uint256 a = vested() - released; released += a; emit Released(a); token.safeTransfer(person, a); }\n}\n"
+  },
+  {
+   "name": "c-voting",
+   "file": "c-voting.sol",
+   "half": "tune",
+   "fault": null,
+   "line": null,
+   "attackable": false,
+   "text": "//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract Ballot {\n    address public immutable chair = msg.sender; uint256 public immutable end; uint256[3] public votes; mapping(address => bool) public listed; mapping(address => bool) public voted;\n    event Listed(address who); event Voted(address who, uint256 choice);\n    constructor(uint256 h) { require(h > 0 && h < 1000); end = block.timestamp + h * 1 hours; }\n    function list(address who) external { require(msg.sender == chair, \"chair\"); listed[who] = true; emit Listed(who); }\n    function vote(uint256 choice) external { require(choice < 3, \"0 to 2\"); require(block.timestamp < end && listed[msg.sender] && !voted[msg.sender], \"no\"); voted[msg.sender] = true; votes[choice]++; emit Voted(msg.sender, choice); }\n    function winner() external view returns (uint256 w) { for (uint256 i = 1; i < 3; i++) if (votes[i] > votes[w]) w = i; }\n}\n"
+  },
+  {
+   "name": "c-weth",
+   "file": "c-weth.sol",
+   "half": "tune",
+   "fault": null,
+   "line": null,
+   "attackable": false,
+   "text": "//\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\nimport {ERC20} from \"@openzeppelin/contracts/token/ERC20/ERC20.sol\";\ncontract Wrapped is ERC20 {\n    constructor() ERC20(\"Wrapped coin\", \"WC\") {}\n    receive() external payable { deposit(); }\n    function deposit() public payable { _mint(msg.sender, msg.value); }\n    function withdraw(uint256 a) external { _burn(msg.sender, a); (bool ok, ) = msg.sender.call{value: a}(\"\"); require(ok); }\n}\n"
+  },
+  {
+   "name": "own-FileProof",
+   "file": "own-FileProof.sol",
+   "half": "tune",
+   "fault": null,
+   "line": null,
+   "attackable": false,
+   "text": "// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\n\n/// @title File proof: a public list of file fingerprints with the time of the block\n/// @notice Entries can only be added. Nobody can change or delete one, and the contract holds no money.\n/// @dev Template file-proof@1 by VERAQIS, https://veraqis.tech/contracts/builder/\ncontract FileProof {\n    struct First {\n        address author;\n        uint64 time;\n    }\n\n    /// @notice SHA-256 of the description file this contract was made from.\n    bytes32 public immutable passport;\n    /// @notice The only address that may add files. Zero means anyone may.\n    address public immutable keeper;\n\n    uint256 public constant MAX_AT_ONCE = 50;\n\n    /// @notice When this author stamped this file. Zero means never.\n    mapping(bytes32 file => mapping(address author => uint64 time)) public timeOf;\n    /// @notice Who stamped this file first, and when.\n    mapping(bytes32 file => First) public firstStamp;\n    /// @notice How many stamps the contract holds.\n    uint256 public total;\n\n    event Stamped(bytes32 indexed file, address indexed author, uint64 time);\n\n    error OnlyKeeper();\n    error EmptyFingerprint();\n    error NothingToStamp();\n    error TooManyFiles(uint256 given, uint256 allowed);\n    error AlreadyStamped(bytes32 file, uint64 time);\n\n    constructor(bytes32 passport_, address keeper_) {\n        passport = passport_;\n        keeper = keeper_;\n    }\n\n    /// @notice Stamp one file. `file` is its SHA-256 fingerprint.\n    function stamp(bytes32 file) external {\n        _checkKeeper();\n        _stamp(file);\n    }\n\n    /// @notice Stamp up to 50 files at once.\n    function stampMany(bytes32[] calldata files) external {\n        _checkKeeper();\n        if (files.length == 0) revert NothingToStamp();\n        if (files.length > MAX_AT_ONCE) revert TooManyFiles(files.length, MAX_AT_ONCE);\n        for (uint256 i = 0; i < files.length; ++i) _stamp(files[i]);\n    }\n\n    function _checkKeeper() private view {\n        if (keeper != address(0) && msg.sender != keeper) revert OnlyKeeper();\n    }\n\n    function _stamp(bytes32 file) private {\n        if (file == bytes32(0)) revert EmptyFingerprint();\n        uint64 before = timeOf[file][msg.sender];\n        if (before != 0) revert AlreadyStamped(file, before);\n\n        uint64 time = uint64(block.timestamp);\n        timeOf[file][msg.sender] = time;\n        if (firstStamp[file].time == 0) firstStamp[file] = First(msg.sender, time);\n        ++total;\n        emit Stamped(file, msg.sender, time);\n    }\n}\n"
+  },
+  {
+   "name": "own-OpenToken",
+   "file": "own-OpenToken.sol",
+   "half": "tune",
+   "fault": null,
+   "line": null,
+   "attackable": false,
+   "text": "// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\n\nimport {ERC20} from \"@openzeppelin/contracts@5.6.1/token/ERC20/ERC20.sol\";\n\n/// @title Fixed-supply token without an owner\n/// @notice All tokens exist from the first second. Nobody can create more, freeze, tax or stop them.\n/// @dev Template open-token@1 by VERAQIS, https://veraqis.tech/contracts/builder/\ncontract OpenToken is ERC20 {\n    /// @notice SHA-256 of the description file this contract was made from.\n    bytes32 public immutable passport;\n\n    error BadTerms(string reason);\n\n    constructor(\n        bytes32 passport_,\n        string memory name_,\n        string memory symbol_,\n        uint256 wholeTokens,\n        address firstHolder\n    ) ERC20(name_, symbol_) {\n        if (bytes(name_).length == 0 || bytes(name_).length > 64) revert BadTerms(\"name\");\n        if (bytes(symbol_).length < 2 || bytes(symbol_).length > 11) revert BadTerms(\"symbol\");\n        if (wholeTokens == 0 || wholeTokens > 1e15) revert BadTerms(\"number of tokens\");\n        passport = passport_;\n        _mint(firstHolder, wholeTokens * 1e18);\n    }\n}\n"
+  },
+  {
+   "name": "own-PayInParts",
+   "file": "own-PayInParts.sol",
+   "half": "report",
+   "fault": null,
+   "line": null,
+   "attackable": false,
+   "text": "// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\n\nimport {IERC20} from \"@openzeppelin/contracts@5.6.1/token/ERC20/IERC20.sol\";\nimport {IERC20Metadata} from \"@openzeppelin/contracts@5.6.1/token/ERC20/extensions/IERC20Metadata.sol\";\nimport {SafeERC20} from \"@openzeppelin/contracts@5.6.1/token/ERC20/utils/SafeERC20.sol\";\nimport {Address} from \"@openzeppelin/contracts@5.6.1/utils/Address.sol\";\nimport {ReentrancyGuard} from \"@openzeppelin/contracts@5.6.1/utils/ReentrancyGuard.sol\";\n\n/// @title Pay in parts: the whole sum waits in the contract and is released in equal parts\n/// @notice A part becomes the recipient's on its date, or earlier if the payer approves it.\n/// @dev Template pay-in-parts@1 by VERAQIS, https://veraqis.tech/contracts/builder/\ncontract PayInParts is ReentrancyGuard {\n    using SafeERC20 for IERC20;\n\n    /// @notice SHA-256 of the description file this contract was made from.\n    bytes32 public immutable passport;\n    address public immutable payer;\n    address public immutable recipient;\n    /// @notice Zero means the network's own coin.\n    address public immutable token;\n    /// @notice In the smallest units of the coin or token.\n    uint256 public immutable partAmount;\n    uint256 public immutable parts;\n    uint256 public immutable firstDate;\n    uint256 public immutable everyDays;\n    /// @notice May the payer stop the payments and take the unreleased parts back?\n    bool public immutable payerCanStop;\n\n    bool public funded;\n    /// @notice Parts the payer has approved by hand.\n    uint256 public approvedParts;\n    /// @notice Not zero after a stop: the moment the schedule was frozen.\n    uint256 public stoppedAt;\n    uint256 public withdrawnByRecipient;\n    /// @notice What the payer may take back after a stop.\n    uint256 public refund;\n\n    event Funded(uint256 amount);\n    event Approved(uint256 approvedParts);\n    event Stopped(address indexed by, uint256 releasedParts, uint256 refund);\n    event Withdrawn(address indexed who, uint256 amount);\n\n    error BadTerms(string reason);\n    error OnlyFor(address who);\n    error NotFunded();\n    error AlreadyFunded();\n    error AlreadyStopped();\n    error StopNotAllowed();\n    error AllPartsReleased();\n    error WrongAmount(uint256 expected, uint256 received);\n    error TooLate(uint256 allowedUntil);\n    error NothingToWithdraw();\n\n    constructor(\n        bytes32 passport_,\n        address payer_,\n        address recipient_,\n        address token_,\n        uint8 tokenDecimals,\n        uint256 partAmount_,\n        uint256 parts_,\n        uint256 firstDate_,\n        uint256 everyDays_,\n        bool payerCanStop_\n    ) {\n        if (payer_ == address(0) || recipient_ == address(0)) revert BadTerms(\"empty address\");\n        if (payer_ == recipient_) revert BadTerms(\"same address twice\");\n        if (partAmount_ == 0 || partAmount_ > type(uint128).max) revert BadTerms(\"part amount\");\n        if (parts_ == 0 || parts_ > 120) revert BadTerms(\"number of parts\");\n        if (firstDate_ <= block.timestamp || firstDate_ > block.timestamp + 3650 days) revert BadTerms(\"first date\");\n        if (everyDays_ == 0 || everyDays_ > 366) revert BadTerms(\"days between parts\");\n        if (token_ != address(0) && IERC20Metadata(token_).decimals() != tokenDecimals) revert BadTerms(\"token decimals\");\n\n        passport = passport_;\n        payer = payer_;\n        recipient = recipient_;\n        token = token_;\n        partAmount = partAmount_;\n        parts = parts_;\n        firstDate = firstDate_;\n        everyDays = everyDays_;\n        payerCanStop = payerCanStop_;\n    }\n\n    /// @notice Payer: put the whole sum into the contract, before the first date.\n    function fund() external payable nonReentrant {\n        _only(payer);\n        if (funded) revert AlreadyFunded();\n        if (block.timestamp >= firstDate) revert TooLate(firstDate - 1);\n        funded = true;\n        uint256 amount = partAmount * parts;\n        emit Funded(amount);\n        _takeIn(amount);\n    }\n\n    /// @notice Payer: release the next part now, without waiting for its date.\n    function approveNextPart() external {\n        _only(payer);\n        _whileRunning();\n        uint256 released = releasedParts();\n        if (released == parts) revert AllPartsReleased();\n        approvedParts = released + 1;\n        emit Approved(approvedParts);\n    }\n\n    /// @notice Stop the payments. Released parts stay with the recipient, the rest goes back to the payer.\n    /// @dev The recipient may always stop; the payer only if that was agreed.\n    function stop() external {\n        if (msg.sender != recipient) {\n            _only(payer);\n            if (!payerCanStop) revert StopNotAllowed();\n        }\n        _whileRunning();\n        uint256 released = releasedParts();\n        if (released == parts) revert AllPartsReleased();\n        approvedParts = released;\n        stoppedAt = block.timestamp;\n        refund = (parts - released) * partAmount;\n        emit Stopped(msg.sender, released, refund);\n    }\n\n    /// @notice Take your own money out: released parts for the recipient, the refund for the payer.\n    function withdraw() external nonReentrant {\n        uint256 amount;\n        if (msg.sender == recipient) {\n            amount = readyForRecipient();\n            withdrawnByRecipient += amount;\n        } else {\n            _only(payer);\n            amount = refund;\n            refund = 0;\n        }\n        if (amount == 0) revert NothingToWithdraw();\n        emit Withdrawn(msg.sender, amount);\n        if (token == address(0)) Address.sendValue(payable(msg.sender), amount);\n        else IERC20(token).safeTransfer(msg.sender, amount);\n    }\n\n    /// @notice How many parts already belong to the recipient.\n    function releasedParts() public view returns (uint256) {\n        if (!funded) return 0;\n        if (stoppedAt != 0 || block.timestamp < firstDate) return approvedParts;\n        uint256 byDate = (block.timestamp - firstDate) / (everyDays * 1 days) + 1;\n        if (byDate > parts) byDate = parts;\n        return byDate > approvedParts ? byDate : approvedParts;\n    }\n\n    /// @notice How much the recipient can withdraw right now.\n    function readyForRecipient() public view returns (uint256) {\n        return releasedParts() * partAmount - withdrawnByRecipient;\n    }\n\n    function _takeIn(uint256 amount) private {\n        if (token == address(0)) {\n            if (msg.value != amount) revert WrongAmount(amount, msg.value);\n        } else {\n            if (msg.value != 0) revert WrongAmount(0, msg.value);\n            uint256 before = IERC20(token).balanceOf(address(this));\n            IERC20(token).safeTransferFrom(msg.sender, address(this), amount);\n            uint256 received = IERC20(token).balanceOf(address(this)) - before;\n            if (received != amount) revert WrongAmount(amount, received);\n        }\n    }\n\n    function _only(address who) private view {\n        if (msg.sender != who) revert OnlyFor(who);\n    }\n\n    function _whileRunning() private view {\n        if (!funded) revert NotFunded();\n        if (stoppedAt != 0) revert AlreadyStopped();\n    }\n}\n"
+  },
+  {
+   "name": "own-SafeDeal",
+   "file": "own-SafeDeal.sol",
+   "half": "report",
+   "fault": null,
+   "line": null,
+   "attackable": false,
+   "text": "// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\n\nimport {IERC20} from \"@openzeppelin/contracts@5.6.1/token/ERC20/IERC20.sol\";\nimport {IERC20Metadata} from \"@openzeppelin/contracts@5.6.1/token/ERC20/extensions/IERC20Metadata.sol\";\nimport {SafeERC20} from \"@openzeppelin/contracts@5.6.1/token/ERC20/utils/SafeERC20.sol\";\nimport {Address} from \"@openzeppelin/contracts@5.6.1/utils/Address.sol\";\nimport {ReentrancyGuard} from \"@openzeppelin/contracts@5.6.1/utils/ReentrancyGuard.sol\";\n\n/// @title Safe deal: money for a job waits in the contract until the job is accepted\n/// @notice The money can only go to the buyer or to the seller. Nobody can change the terms.\n/// @dev Template safe-deal@1 by VERAQIS, https://veraqis.tech/contracts/builder/\ncontract SafeDeal is ReentrancyGuard {\n    using SafeERC20 for IERC20;\n\n    enum Stage {\n        WaitingForMoney,\n        Paid,\n        Delivered,\n        Disputed,\n        Closed\n    }\n\n    /// @notice SHA-256 of the description file this contract was made from.\n    bytes32 public immutable passport;\n    address public immutable buyer;\n    address public immutable seller;\n    /// @notice Decides a dispute. Zero means the deal has no arbiter.\n    address public immutable arbiter;\n    /// @notice Zero means the network's own coin.\n    address public immutable token;\n    /// @notice In the smallest units of the coin or token.\n    uint256 public immutable price;\n    uint256 public immutable deliverBy;\n    uint256 public immutable reviewDays;\n    uint256 public immutable decisionDays;\n    /// @notice Share of the seller if a dispute ends without a decision: 0, 50 or 100.\n    uint256 public immutable sellerPercentByDefault;\n\n    Stage public stage;\n    /// @notice While Delivered: last second to object. While Disputed: last second to decide.\n    uint256 public waitUntil;\n    /// @notice SHA-256 of the delivered work, as the seller stated it.\n    bytes32 public workFingerprint;\n    /// @notice Money that is ready to be withdrawn, by address.\n    mapping(address who => uint256 amount) public owed;\n\n    event Paid(uint256 amount);\n    event Delivered(bytes32 workFingerprint, uint256 objectBefore);\n    event Objected(uint256 decideBefore);\n    event Closed(uint256 toBuyer, uint256 toSeller);\n    event Withdrawn(address indexed who, uint256 amount);\n\n    error BadTerms(string reason);\n    error OnlyFor(address who);\n    error WrongStage(Stage now_);\n    error WrongAmount(uint256 expected, uint256 received);\n    error TooEarly(uint256 allowedFrom);\n    error TooLate(uint256 allowedUntil);\n    error NothingToWithdraw();\n\n    constructor(\n        bytes32 passport_,\n        address buyer_,\n        address seller_,\n        address arbiter_,\n        address token_,\n        uint8 tokenDecimals,\n        uint256 price_,\n        uint256 deliverBy_,\n        uint256 reviewDays_,\n        uint256 decisionDays_,\n        uint256 sellerPercentByDefault_\n    ) {\n        if (buyer_ == address(0) || seller_ == address(0)) revert BadTerms(\"empty address\");\n        if (buyer_ == seller_ || arbiter_ == buyer_ || arbiter_ == seller_) revert BadTerms(\"same address twice\");\n        if (price_ == 0) revert BadTerms(\"price is zero\");\n        if (deliverBy_ <= block.timestamp || deliverBy_ > block.timestamp + 3650 days) revert BadTerms(\"delivery date\");\n        if (reviewDays_ == 0 || reviewDays_ > 90) revert BadTerms(\"review days\");\n        if (decisionDays_ == 0 || decisionDays_ > 180) revert BadTerms(\"decision days\");\n        if (sellerPercentByDefault_ > 100) revert BadTerms(\"percent\");\n        if (token_ != address(0) && IERC20Metadata(token_).decimals() != tokenDecimals) revert BadTerms(\"token decimals\");\n\n        passport = passport_;\n        buyer = buyer_;\n        seller = seller_;\n        arbiter = arbiter_;\n        token = token_;\n        price = price_;\n        deliverBy = deliverBy_;\n        reviewDays = reviewDays_;\n        decisionDays = decisionDays_;\n        sellerPercentByDefault = sellerPercentByDefault_;\n    }\n\n    // ---------------------------------------------------------------- buyer\n\n    /// @notice Buyer: put the full price into the contract.\n    function pay() external payable nonReentrant {\n        _only(buyer);\n        _at(Stage.WaitingForMoney);\n        if (block.timestamp > deliverBy) revert TooLate(deliverBy);\n        stage = Stage.Paid;\n        emit Paid(price);\n        _takeIn(price);\n    }\n\n    /// @notice Buyer: accept the work. The whole price becomes the seller's.\n    function accept() external {\n        _only(buyer);\n        _whileOpen();\n        _close(price);\n    }\n\n    /// @notice Buyer: the work did not arrive in time, take the money back.\n    function takeBack() external {\n        _only(buyer);\n        _at(Stage.Paid);\n        if (block.timestamp <= deliverBy) revert TooEarly(deliverBy + 1);\n        _close(0);\n    }\n\n    /// @notice Buyer: the work arrived but is not what was agreed.\n    function objectToWork() external {\n        _only(buyer);\n        _at(Stage.Delivered);\n        if (block.timestamp > waitUntil) revert TooLate(waitUntil);\n        stage = Stage.Disputed;\n        waitUntil = block.timestamp + decisionDays * 1 days;\n        emit Objected(waitUntil);\n    }\n\n    // --------------------------------------------------------------- seller\n\n    /// @notice Seller: say that the work is delivered and leave its fingerprint.\n    function deliver(bytes32 fingerprint) external {\n        _only(seller);\n        _at(Stage.Paid);\n        if (block.timestamp > deliverBy) revert TooLate(deliverBy);\n        stage = Stage.Delivered;\n        workFingerprint = fingerprint;\n        waitUntil = block.timestamp + reviewDays * 1 days;\n        emit Delivered(fingerprint, waitUntil);\n    }\n\n    /// @notice Seller: give the whole price back to the buyer.\n    function giveBack() external {\n        _only(seller);\n        _whileOpen();\n        _close(0);\n    }\n\n    /// @notice Seller: the buyer stayed silent through the review days, take the price.\n    function claimAfterSilence() external {\n        _only(seller);\n        _at(Stage.Delivered);\n        if (block.timestamp <= waitUntil) revert TooEarly(waitUntil + 1);\n        _close(price);\n    }\n\n    // -------------------------------------------------------------- dispute\n\n    /// @notice Arbiter: divide the price. `toSeller` goes to the seller, the rest to the buyer.\n    function decide(uint256 toSeller) external {\n        _only(arbiter);\n        _at(Stage.Disputed);\n        if (block.timestamp > waitUntil) revert TooLate(waitUntil);\n        if (toSeller > price) revert WrongAmount(price, toSeller);\n        _close(toSeller);\n    }\n\n    /// @notice Buyer or seller: nobody decided in time, divide the price by the agreed rule.\n    function closeByDefault() external {\n        if (msg.sender != buyer) _only(seller);\n        _at(Stage.Disputed);\n        if (block.timestamp <= waitUntil) revert TooEarly(waitUntil + 1);\n        _close((price * sellerPercentByDefault) / 100);\n    }\n\n    // ---------------------------------------------------------------- money\n\n    /// @notice Take your own money out. It always goes to the address that calls.\n    function withdraw() external nonReentrant {\n        uint256 amount = owed[msg.sender];\n        if (amount == 0) revert NothingToWithdraw();\n        owed[msg.sender] = 0;\n        emit Withdrawn(msg.sender, amount);\n        if (token == address(0)) Address.sendValue(payable(msg.sender), amount);\n        else IERC20(token).safeTransfer(msg.sender, amount);\n    }\n\n    function _takeIn(uint256 amount) private {\n        if (token == address(0)) {\n            if (msg.value != amount) revert WrongAmount(amount, msg.value);\n        } else {\n            if (msg.value != 0) revert WrongAmount(0, msg.value);\n            uint256 before = IERC20(token).balanceOf(address(this));\n            IERC20(token).safeTransferFrom(msg.sender, address(this), amount);\n            uint256 received = IERC20(token).balanceOf(address(this)) - before;\n            if (received != amount) revert WrongAmount(amount, received);\n        }\n    }\n\n    function _close(uint256 toSeller) private {\n        uint256 toBuyer = price - toSeller;\n        stage = Stage.Closed;\n        owed[seller] = toSeller;\n        owed[buyer] = toBuyer;\n        emit Closed(toBuyer, toSeller);\n    }\n\n    // --------------------------------------------------------------- checks\n\n    function _only(address who) private view {\n        if (msg.sender != who) revert OnlyFor(who);\n    }\n\n    function _at(Stage expected) private view {\n        if (stage != expected) revert WrongStage(stage);\n    }\n\n    function _whileOpen() private view {\n        if (stage == Stage.WaitingForMoney || stage == Stage.Closed) revert WrongStage(stage);\n    }\n}\n"
+  },
+  {
+   "name": "own-TimeCapsule",
+   "file": "own-TimeCapsule.sol",
+   "half": "report",
+   "fault": null,
+   "line": null,
+   "attackable": false,
+   "text": "// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\n\nimport {IERC20} from \"@openzeppelin/contracts@5.6.1/token/ERC20/IERC20.sol\";\nimport {SafeERC20} from \"@openzeppelin/contracts@5.6.1/token/ERC20/utils/SafeERC20.sol\";\nimport {Address} from \"@openzeppelin/contracts@5.6.1/utils/Address.sol\";\nimport {ReentrancyGuard} from \"@openzeppelin/contracts@5.6.1/utils/ReentrancyGuard.sol\";\n\n/// @title Time capsule: savings that nobody can touch before a date\n/// @notice Send coins or tokens to this address. After the date the owner can take them out.\n/// @dev Template time-capsule@1 by VERAQIS, https://veraqis.tech/contracts/builder/\ncontract TimeCapsule is ReentrancyGuard {\n    using SafeERC20 for IERC20;\n\n    /// @notice SHA-256 of the description file this contract was made from.\n    bytes32 public immutable passport;\n    address public immutable owner;\n    uint256 public immutable opensAt;\n    /// @notice May take the savings if the owner does not come. Zero means nobody.\n    address public immutable backup;\n    /// @notice The backup person's date. Zero means there is none.\n    uint256 public immutable backupFrom;\n\n    event PutIn(address indexed from, uint256 amount);\n    event TakenOut(address indexed by, address indexed token, uint256 amount);\n\n    error BadTerms(string reason);\n    error OnlyFor(address who);\n    error StillLocked(uint256 opensAt);\n    error Empty();\n\n    constructor(bytes32 passport_, address owner_, uint256 opensAt_, address backup_, uint256 backupAfterDays) {\n        if (owner_ == address(0)) revert BadTerms(\"empty address\");\n        if (backup_ == owner_) revert BadTerms(\"same address twice\");\n        if (opensAt_ <= block.timestamp || opensAt_ > block.timestamp + 36500 days) revert BadTerms(\"opening date\");\n        if (backup_ != address(0) && (backupAfterDays == 0 || backupAfterDays > 3650)) revert BadTerms(\"backup days\");\n\n        passport = passport_;\n        owner = owner_;\n        opensAt = opensAt_;\n        backup = backup_;\n        backupFrom = backup_ == address(0) ? 0 : opensAt_ + backupAfterDays * 1 days;\n    }\n\n    /// @notice Anyone can add coins by sending them to this address.\n    receive() external payable {\n        emit PutIn(msg.sender, msg.value);\n    }\n\n    /// @notice Take out all coins. They go to the address that calls.\n    function takeCoins() external nonReentrant {\n        _checkOpen();\n        uint256 amount = address(this).balance;\n        if (amount == 0) revert Empty();\n        emit TakenOut(msg.sender, address(0), amount);\n        Address.sendValue(payable(msg.sender), amount);\n    }\n\n    /// @notice Take out all of one token. It goes to the address that calls.\n    function takeToken(address token) external nonReentrant {\n        _checkOpen();\n        uint256 amount = IERC20(token).balanceOf(address(this));\n        if (amount == 0) revert Empty();\n        emit TakenOut(msg.sender, token, amount);\n        IERC20(token).safeTransfer(msg.sender, amount);\n    }\n\n    function _checkOpen() private view {\n        if (backup != address(0) && msg.sender == backup) {\n            if (block.timestamp < backupFrom) revert StillLocked(backupFrom);\n        } else {\n            if (msg.sender != owner) revert OnlyFor(owner);\n            if (block.timestamp < opensAt) revert StillLocked(opensAt);\n        }\n    }\n}\n"
+  }
+ ]
+}
