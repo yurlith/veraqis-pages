@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Подбрось монету: что такое шанс | VERAQIS Academy</title>
+<meta name="description" content="Как упадёт монета в следующий раз, не скажет никто. А вот тысячу бросков предсказать легко." />
+<link rel="canonical" href="https://veraqis.tech/academy/ru/quantum-zero/coin-flips/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/quantum-zero/coin-flips/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/quantum-zero/coin-flips/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/quantum-zero/coin-flips/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Подбрось монету: что такое шанс" />
+<meta property="og:description" content="Как упадёт монета в следующий раз, не скажет никто. А вот тысячу бросков предсказать легко." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/ru/quantum-zero/coin-flips/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Академия", "item": "https://veraqis.tech/academy/ru/"}, {"@type": "ListItem", "position": 3, "name": "Кванты с нуля", "item": "https://veraqis.tech/academy/ru/quantum-zero/"}, {"@type": "ListItem", "position": 4, "name": "Подбрось монету: что такое шанс", "item": "https://veraqis.tech/academy/ru/quantum-zero/coin-flips/"}]}, {"@type": "LearningResource", "name": "Подбрось монету: что такое шанс", "description": "Как упадёт монета в следующий раз, не скажет никто. А вот тысячу бросков предсказать легко.", "inLanguage": "ru", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Кванты с нуля", "url": "https://veraqis.tech/academy/ru/quantum-zero/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Перейти к содержимому</a>
+<header class="vh"><nav aria-label="Главное меню">
+<a class="vlogo" href="/ru/" aria-label="VERAQIS, главная"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/ru/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Курсы</span></a><a href="/academy/ru/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D-лаб</span></a><a href="/play/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Игры</span></a><a href="/news/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>Новости</span></a><a href="/tools/" hreflang="en"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Сервисы <small class="ven">EN</small></span></a></div>
+<div class="vactions"><a href="/academy/quantum-zero/coin-flips/" hreflang="en" lang="en" aria-label="EN: English version" title="English version">EN</a>
+<a class="vlogin" href="/academy/ru/profile/#login" data-in="Профиль"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9z M3.5 21q0-6 8.5-6t8.5 6"/></svg><span>Войти</span></a>
+<a href="/ru/#catalog" aria-label="Поиск в каталоге"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Меню" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Меню</span></button><a class="vfallback" href="/ru/#catalog">Все</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">Все разделы</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Закрыть">×</button></div><div class="vmenu"><a href="/ru/"><span>Главная</span></a><a href="/ru/#catalog"><span>Найти тему</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Учиться</p><div class="vmenu"><a href="/academy/ru/"><span>Все курсы</span></a><a href="/academy/ru/path/"><span>Путь: уроки и игра</span></a><a href="/academy/ru/computer-zero/lamp-and-bit/"><span>Первый урок</span></a><a href="/academy/ru/qc-lab/lab3d/"><span>3D-лаборатория</span></a><a href="/academy/ru/qc-lab/q100/"><span>Симулятор Q100</span></a><a href="/academy/ru/code/"><span>Код: Python и JavaScript</span></a><a href="/academy/ru/practice/"><span>Задание дня и тренировка</span></a><a href="/academy/ru/profile/"><span>Мой прогресс</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Практика и игры</p><div class="vmenu"><a href="/play/neon-rift/ru/"><span>Neon Rift</span></a><a href="/play/ru/#arcade"><span>Мини-игры</span></a><a href="/chain/ru/"><span>Тестовый блокчейн</span></a><a href="/chain/ru/requests/"><span>Запросы к блокчейну</span></a><a href="/chain/ru/quantum/"><span>Квантовые атаки на блокчейн</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Сервисы</p><div class="vmenu"><a href="/studio/engine/" hreflang="en"><span>Восстановить файлы</span> <small class="ven">EN</small></a><a href="/contracts/"><span>Условия приёмки</span></a><a href="/contracts/builder/ru/"><span>Бесплатные смарт-контракты</span></a><a href="/contracts/check/ru/"><span>Проверка смарт-контракта</span></a><a href="/mobile.html" hreflang="en"><span>Приложение для Android</span> <small class="ven">EN</small></a><a href="/download.html" hreflang="en"><span>Скачать</span> <small class="ven">EN</small></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Знания и помощь</p><div class="vmenu"><a href="/news/ru/"><span>Новости</span></a><a href="/articles/ru/"><span>Статьи, одна в день</span></a><a href="/guides/" hreflang="en"><span>Инструкции</span> <small class="ven">EN</small></a><a href="/research/" hreflang="en"><span>Исследования</span> <small class="ven">EN</small></a><a href="/docs.html" hreflang="en"><span>Документация</span> <small class="ven">EN</small></a><a href="/sqlite/" hreflang="en"><span>SQLite</span> <small class="ven">EN</small></a><a href="/archives/" hreflang="en"><span>Архивы</span> <small class="ven">EN</small></a><a href="/contact.html" hreflang="en"><span>Контакты</span> <small class="ven">EN</small></a><a href="/privacy.html" hreflang="en"><span>Конфиден­циальность</span> <small class="ven">EN</small></a></div></div>
+</div></div><script type="module" src="/assets/account.js"></script></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/ru/quantum-zero/">Кванты с нуля</a> · урок 1 / 10</p>
+<h1>Подбрось монету: что такое шанс</h1>
+<p class="lead">Как упадёт монета в следующий раз, не скажет никто. А вот тысячу бросков предсказать легко.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/quantum/coin-flips.jpg" alt="Золотые монеты с цифрами 0 и 1 лежат в два ряда на тёмном столе, ещё одна в воздухе." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">Каждая монета — сюрприз. Все вместе — уже нет.</figcaption></figure>
+<div class="ac-story"><p class="who">Зачем это нужно</p><p>«Завтра дождь, вероятность 30 процентов». Так промокнешь ты или нет? Число этого не говорит. Оно говорит другое: из десяти таких дней дождь шёл примерно в три.</p><p><a href="#ac-widget">Хочешь сначала руками? Подбрось монету ↓</a></p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>Монета: на одной стороне 0, на другой 1. Подбросил, она упала, прочитал цифру.</p></div>
+<div class="ac-tiny"><p>В мешке десять шаров, три из них красные. Тянешь не глядя. Красный попадётся 3 раза из 10.</p><p class="ac-formula">3 из 10 = 30 из 100 = 30 %</p></div>
+<h2>Один бросок — сюрприз</h2><p>До броска можно сказать только одно: выпадет 0 или 1. Никакая хитрость не поможет.</p>
+<h2>Много бросков — уже не сюрприз</h2><p>Подбрось 1000 раз, и единица выпадет около 500 раз. Иногда 487, иногда 511, но никогда не 100. Чем больше бросков, тем спокойнее результат.</p>
+<h2>Шанс — это доля</h2><p>Сколько раз из ста? Это и есть <strong>шанс</strong>, больше ничего. 50 процентов — это 50 из 100. То же самое можно записать как часть единицы: 50 из 100 — это половина, 0,5.</p>
+<h2>Где ты это уже встречал</h2><p>Погода, страховка, лекарство, которое помогает 9 людям из 10. А теперь ещё и квантовый компьютер: его ответы — это тоже шансы, поэтому программу запускают много раз.</p>
+<div class="ac-remember"><p>Шанс говорит, сколько раз из ста. Что будет в следующий раз, он не говорит никогда.</p></div>
+<p class="ac-can">Читать проценты как «столько-то раз из ста». Дальше посмотрим на монету, пока она ещё не упала.</p></div>
+<h2>Попробуй сам</h2>
+<div id="ac-widget"><noscript>Для этой части нужен JavaScript.</noscript></div>
+<h2>Задания</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Урок пройден: <strong>шанс — это доля</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/ru/quantum-zero/">← Кванты с нуля</a><a class="btn primary" href="/academy/ru/quantum-zero/spinning-coin/">Монета крутится: ответа ещё нет →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "quantum-zero", "slug": "coin-flips", "badge": "Друг случая", "bonus": 50, "widget": {"name": "q0-flips", "opts": {}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "Монета пять раз подряд показала 1. Что выпадет в шестой раз?", "explain": "У монеты нет памяти. Каждый бросок начинается заново.", "level": 1, "options": ["Точно 0, теперь его очередь", "Точно 1, монета её любит", "Никто не знает: пополам, как всегда", "Она встанет на ребро"], "digest": "19bbd5473f964a7db0835efdc30cb64bbb4de5698d4eeb95b05c6bc321b0ae98"}, {"id": "t2", "type": "input", "points": 5, "q": "Десять шаров, семь из них красные. Сколько процентов — шанс вытянуть красный?", "hint": "7 из 10. А сколько это из 100?", "level": 1, "kind": "num", "digest": "b1fa615f76485652c7ca24d824c6d9d3933979da65ec9d2c5faa6f119baff9d3"}, {"id": "t3", "type": "input", "points": 10, "q": "Шанс единицы — 25 процентов. Сколько примерно единиц будет за 1000 бросков?", "hint": "25 из каждой сотни. В тысяче десять сотен.", "example": "<p>Шанс 30 процентов, 1000 бросков.</p><ol><li>30 из каждой сотни.</li><li>Тысяча — это десять сотен.</li><li>30 × 10 = <b>300</b>.</li></ol>", "level": 2, "kind": "num", "digest": "99e01ed78dbfc27d9b35ad357e4cdca083476d0678aa246ed22e54713919b067"}, {"id": "t4", "type": "choice", "points": 10, "q": "Двое бросают монеты. У Ани 6 единиц из 10. У Бори 600 единиц из 1000. Чья монета похожа на кривую?", "explain": "6 из 10 случается постоянно. А 600 из 1000 у честной монеты практически не бывает: когда бросков много, выходит почти ровно половина.", "level": 2, "options": ["Анина", "Борина", "Обе одинаково"], "digest": "69d2df74faf7be1af2f27c46f8728fc8ed8b35460d48c727f3d43ca54eeab094"}, {"id": "t5", "type": "code", "points": 15, "q": "Маленькая программа-счётчик. Она получает список бросков и должна вернуть, сколько в нём единиц. Сейчас она всегда отвечает 0. Допиши отмеченную строку.", "hint": "Каждый бросок — это 0 или 1. Сложи их все — получишь число единиц.", "example": "<p>Складываем цены 5, 2 и 4.</p><ol><li>Начало: <code>sum = 0</code>.</li><li>Для каждой цены: <code>sum = sum + price</code>.</li><li>После 5 получится 5, после 2 — 7, после 4 — <b>11</b>.</li></ol>", "level": 3, "starter": {"py": "def ones(tosses):\n    count = 0\n    for toss in tosses:          # один бросок за другим\n        count = count + 0        # исправь эту строку: прибавляй сам бросок, он равен 0 или 1\n    return count\n", "js": "function ones(tosses) {\n  let count = 0;\n  for (const toss of tosses) {   // один бросок за другим\n    count = count + 0;           // исправь эту строку: прибавляй сам бросок, он равен 0 или 1\n  }\n  return count;\n}\n"}, "check": {"fn": "ones", "cases": [[[[1, 0, 1]], 2], [[[0, 0, 0, 0]], 0], [[[1, 1, 1, 1, 1]], 5], [[[0, 1, 0, 0, 1, 1, 0]], 3]]}}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/ru/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Инструменты безопасности, где всё доказуемо.</p>
+      </div>
+            <div>
+        <div class="colhead">Исправить ошибку</div>
+        <a href="/guides/repair-corrupted-zip/" hreflang="en">Повреждённый ZIP-файл</a>
+        <a href="/guides/zip-file-wont-open/" hreflang="en">ZIP не открывается</a>
+        <a href="/guides/central-directory-not-found/" hreflang="en">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/" hreflang="en">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/" hreflang="en">Unexpected end of archive</a>
+        <a href="/tools/zip-checker/" hreflang="en">Проверить ZIP в браузере</a>
+        <a href="/guides/" hreflang="en">Все руководства</a>
+      </div>
+      <div>
+        <div class="colhead">Продукты</div>
+        <a href="/studio/engine/" hreflang="en">Полный движок — бесплатно в браузере</a>
+        <a href="/engine/" hreflang="en">Как работает движок</a>
+        <a href="/recovery.html" hreflang="en">Проверяемое восстановление ZIP</a>
+        <a href="/mobile.html" hreflang="en">VERAQIS Archiver для Android</a>
+        <a href="/studio/" hreflang="en">VERAQIS Studio (в браузере)</a>
+        <a href="/download.html" hreflang="en">Загрузки и статус релизов</a>
+        <a href="/pricing.html" hreflang="en">Цены</a>
+      </div>
+      <div>
+        <div class="colhead">Доказательства</div>
+        <a href="/reference/evidence-model/" hreflang="en">Модель доказательств</a>
+        <a href="/testing.html" hreflang="en">Журнал тестов</a>
+        <a href="/research/" hreflang="en">Исследования</a>
+        <a href="/formats/zip/" hreflang="en">Справочник по формату ZIP</a>
+        <a href="/formats/" hreflang="en">Все справочники форматов</a>
+        <a href="/play/ru/">Игры о безопасности архивов</a>
+        <a href="/reference/" hreflang="en">Справочник и глоссарий</a>
+        <a href="/reports.html" hreflang="en">Отчёты и проверка</a>
+      </div>
+      <div>
+        <div class="colhead">Компания</div>
+        <a href="/about.html" hreflang="en">О VERAQIS</a>
+        <a href="/contact.html" hreflang="en">Контакты и поддержка</a>
+        <a href="/security.html" hreflang="en">Безопасность</a>
+        <a href="/changelog.html" hreflang="en">Журнал изменений</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · <span class="mono">v0.2.1 beta</span></p>
+  </div>
+</footer>
+</body>
+</html>

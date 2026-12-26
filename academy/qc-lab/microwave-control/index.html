@@ -57,11 +57,16 @@
 <div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
 <figure class="q3d-mount" data-q3d data-focus="microwave-control" data-lang="en"><img class="q3d-poster" src="/assets/academy/3d/poster-chip.jpg?v=20261224d" alt="A four-qubit superconducting chip in its box with resonators, control lines and wire bonds" width="1198" height="749" loading="lazy" decoding="async" /><button class="btn primary q3d-go" type="button">Start the 3D model</button><figcaption class="q3d-cap">3D model: a chip with four flux-tunable Xmon qubits, drawn down to the two junctions of the SQUID, with readout resonators, XY and Z lines and wire bonds. Pulses turn the Bloch vectors with the T1, T2 and gate errors of published processors (Google Willow, IBM Heron r2).</figcaption></figure>
 <div class="ac-story"><p class="who">Control rack, day 3 at base temperature</p><p>The fridge is cold. Somewhere between 4.8 and 5.2 GHz there is a qubit, and nobody knows exactly where: the junction never comes out quite as designed.</p></div>
-<div class="ac-learn"><h2>Spectroscopy</h2><p>Send a weak microwave tone and measure how often the qubit ends up in |1⟩. Far from its frequency nothing happens; on resonance it responds. Sweeping the frequency gives a peak, and the top of the peak is the qubit frequency f₀₁ — which can sit tens of megahertz away from the design.</p>
+<div class="ac-learn"><!--plain--><h2>First in plain words</h2>
+<div class="ac-assoc"><p>Pushing a swing. Push in its rhythm, and it goes higher. Push at the wrong time, and nothing happens.</p></div>
+<div class="ac-tiny"><p>First you look for the rhythm, as you look for a station on a radio. Then you choose how long to push.</p><p class="ac-formula">a full push: 0 → 1 · half as long: half and half</p></div>
+<p>The half push is the mirror H from the beginner course, now made of microwaves.</p><p class="note">Not clear yet? It takes ten minutes: <a href="/academy/quantum-zero/arrow/">the arrow</a> · <a href="/academy/quantum-zero/mirrors/">the mirrors</a>.</p>
+<details class="fold ac-exact"><summary><h2>The exact version, with formulas</h2></summary>
+<!--/plain--><h2>Spectroscopy</h2><p>Send a weak microwave tone and measure how often the qubit ends up in |1⟩. Far from its frequency nothing happens; on resonance it responds. Sweeping the frequency gives a peak, and the top of the peak is the qubit frequency f₀₁ — which can sit tens of megahertz away from the design.</p>
 <h2>Rabi oscillations</h2><p>Now drive exactly at f₀₁ and vary the pulse length t. The qubit rotates steadily from |0⟩ towards |1⟩ and back:</p>
 <p class="ac-formula">P₁(t) = sin²(Ωt/2) &nbsp;·&nbsp; Rabi period T = 2π/Ω</p>
 <p>Half a period is a <strong>π pulse</strong>: |0⟩ → |1⟩, the X gate. A quarter period is a <strong>π/2 pulse</strong>: the halfway state, one of the building blocks of H. Real π pulses on transmons last some tens of nanoseconds.</p>
-<h2>Off resonance</h2><p>If the drive is detuned by Δ, the qubit rotates faster but around a tilted axis, and it never fully reaches |1⟩: the maximum is Ω²/(Ω² + Δ²). That is why spectroscopy comes first.</p></div>
+<h2>Off resonance</h2><p>If the drive is detuned by Δ, the qubit rotates faster but around a tilted axis, and it never fully reaches |1⟩: the maximum is Ω²/(Ω² + Δ²). That is why spectroscopy comes first.</p><!--plain--></details><!--/plain--></div>
 <h2>Try it</h2>
 <div id="ac-widget"><noscript>This part needs JavaScript.</noscript></div>
 <h2>Tasks</h2>

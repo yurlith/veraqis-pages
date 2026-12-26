@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <title>Два выключателя, одна лампа: шифр, которым можно щёлкать | VERAQIS Academy</title>
 <meta name="description" content="Один выключатель — это один бит, самый маленький кусочек информации. А два выключателя на одной лампе — машинка, из которой собраны современные шифры." />
@@ -25,6 +25,7 @@
 <!--story--><link rel="stylesheet" href="/assets/academy/story/scene.css"><script type="module" src="/assets/academy/story/scene.js"></script><!--/story-->
 <script type="module" src="/assets/academy/academy.js"></script>
 <link rel="stylesheet" href="/assets/explore.css">
+<!--short--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "The smallest cipher in the world", "description": "Two switches, one lamp, like on your stairs at home. Flip either one, and the lamp changes. This is called exclusive or. Now a trick. One switch is your message, the other one is a secret key. A stranger sees only the lamp. Was the message on or off? He cannot know. Flip with the same key once more, and the message is back.", "thumbnailUrl": "https://veraqis.tech/assets/academy/shorts/crypto-zero--two-switches.jpg", "uploadDate": "2026-12-26T08:00:00Z", "duration": "PT24S", "contentUrl": "https://veraqis.tech/assets/academy/shorts/crypto-zero--two-switches.mp4", "inLanguage": "en", "transcript": "Two switches, one lamp, like on your stairs at home. Flip either one, and the lamp changes. This is called exclusive or. Now a trick. One switch is your message, the other one is a secret key. A stranger sees only the lamp. Was the message on or off? He cannot know. Flip with the same key once more, and the message is back."}</script><!--/short-->
 </head>
 <body>
 <a class="skip-link" href="#content">Перейти к содержимому</a>
@@ -57,6 +58,7 @@
 <div class="wrap">
 <div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
 <figure class="ac-scene ac-pic"><img src="/assets/academy/zero/crypto/two-switches.jpg" alt="Два старых фарфоровых выключателя на стене: левый рычажок поднят, правый опущен. Лампа между ними горит." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">Рычажки смотрят в разные стороны — лампа горит. Поверни их одинаково — погаснет.</figcaption></figure>
+<!--short--><details class="fold ac-short"><summary><h2>Видео на 24 секунд, на английском</h2></summary><video controls playsinline preload="none" width="720" height="1280" poster="/assets/academy/shorts/crypto-zero--two-switches.jpg" src="/assets/academy/shorts/crypto-zero--two-switches.mp4" aria-label="The smallest cipher in the world"></video></details><!--/short-->
 <div class="ac-story"><p class="who">Зачем это нужно</p><p>В длинном коридоре по выключателю на каждом конце. Включаешь свет с одной стороны, проходишь и выключаешь с другой. Откуда лампа знает, что ей делать?</p><p><a href="#ac-widget">Хочешь сначала руками? Щёлкни выключателем ↓</a></p></div>
 <div class="ac-learn"><div class="ac-assoc"><p>Лампа в коридоре с двумя выключателями. Оба в одинаковом положении — темно. В разных — лампа горит. Один выключатель — это сообщение, другой — ключ, а лампа — всё, что видит посторонний.</p></div>
 <div class="ac-tiny"><p>Запишем 1, если «вверх» или «горит», и 0, если «вниз» или «темно». Знак ⊕ значит «два выключателя на одной лампе». Сообщение — 1, ключ — 1. Выключатели стоят одинаково, поэтому лампа не горит:</p><p class="ac-formula">1 ⊕ 1 = 0</p><p>Друг получает 0 и щёлкает тем же ключом: 0 ⊕ 1 = 1. Сообщение вернулось.</p></div>

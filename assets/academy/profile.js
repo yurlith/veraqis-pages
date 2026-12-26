@@ -1,7 +1,7 @@
 // The profile page: photo, rank, awards, the weeks, the learner's data. Four short parts instead of one long page.
 import { LADDER, AWARDS, placeOf, weeks } from './ranks.js';
 import { draw as drawPhoto, isPhoto, open, cut, store as pack } from './photo.js';
-const COURSES = [['computer-zero', 9, 'Computers from zero', 'Компьютер с нуля'], ['crypto-zero', 11, 'Cryptography from zero', 'Криптография с нуля'], ['net-zero', 14, 'Networks and security', 'Сети и безопасность'], ['quantum', 8, 'Quantum computing', 'Квантовые вычисления'], ['qc-lab', 12, 'Quantum lab', 'Квантовая лаборатория'], ['rescue-math', 8, 'Rescue maths', 'Математика спасения'], ['file-recovery', 5, 'File recovery', 'Восстановление файлов']];
+const COURSES = [['computer-zero', 9, 'Computers from zero', 'Компьютер с нуля'], ['crypto-zero', 11, 'Cryptography from zero', 'Криптография с нуля'], ['net-zero', 14, 'Networks and security', 'Сети и безопасность'], ['quantum-zero', 11, 'Quantum from zero', 'Кванты с нуля'], ['quantum', 8, 'Quantum computing', 'Квантовые вычисления'], ['qc-lab', 12, 'Quantum lab', 'Квантовая лаборатория'], ['rescue-math', 8, 'Rescue maths', 'Математика спасения'], ['file-recovery', 5, 'File recovery', 'Восстановление файлов']];
 export async function mountProfile(root, { store, L, T, h, toast, AVATARS, KEY }) {
   await new Promise((ok) => { const l = h('link', { rel: 'stylesheet', href: '/assets/academy/profile.css' }); l.onload = l.onerror = ok; document.head.append(l); setTimeout(ok, 1500); });
   const pre = document.documentElement.lang === 'ru' ? '/academy/ru/' : '/academy/', img = (src, cls = '', now = false) => h('img', { src: `${src}.webp`, alt: '', class: cls, loading: now ? 'eager' : 'lazy', decoding: 'async' }); let tab = 'me', cutting = null;

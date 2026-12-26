@@ -1,0 +1,15 @@
+// Lesson 4: from the arrow to the chance, with floor tiles. Height and width of the arrow are the sides of two squares; the tiles are counted out of 100.
+import { bench } from './c0-kit.js';
+import { dial, floor, bars, h, wait, draw, chance, num, css } from './q0-kit.js';
+const A = [0, 16.2602, 36.8699, 45, 53.1301, 73.7398, 90], R = Math.PI / 180;
+export function mount(el, o, api) {
+  css(); const { L } = o, ui = bench(el, o, api, 4); ui.redo = () => mount(el, o, api); let step = 1; const f = floor('s'), s = h('p', { class: 'q0-sum', 'aria-live': 'polite' }), b = bars(['0', '1'], { max: 100 }), d = dial(L, { deg: 0, drag: true, steps: A, shadow: true, cls: 'm', change: put });
+  const n = (v) => num(L, v, Math.abs(v - Math.round(v)) < 0.02 ? 0 : 1);
+  function put(x) { const w = Math.sin(x * R) * 10, t = Math.cos(x * R) * 10; f.set(w); s.replaceChildren(h('span', { class: 'up' }, `0: ${n(t)} × ${n(t)} = ${Math.round(t * t)}`), h('span', { class: 'side' }, `1: ${n(w)} × ${n(w)} = ${Math.round(w * w)}`)); check(x); }
+  ui.stage.append(d.el, h('div', { class: 'q0-col' }, f.el, s), h('div', { class: 'q0-col' }, b.el)); b.el.hidden = true;
+  ui.step(1, L('The arrow is 10 steps long. Turn it until it reaches 8 up and 6 to the right.', 'Длина стрелки — 10 шагов. Поверни её так, чтобы она дошла до 8 вверх и до 6 вправо.')); put(0);
+  function check(x) { if (step === 1 && x === A[2]) { step = 2; ui.ok(L('8 up and 6 to the right. Now make squares of them: 8 × 8 = 64 light tiles, 6 × 6 = 36 blue ones. Together 100.', '8 вверх и 6 вправо. Сделай из них квадраты: 8 × 8 = 64 светлые плитки, 6 × 6 = 36 синих. Вместе 100.')); ui.step(2, L('A look is a dart thrown at this floor. Throw 100 darts.', 'Взгляд — это дротик, брошенный в этот пол. Брось 100 дротиков.')); d.el.style.pointerEvents = 'none'; ui.use(ui.btn(L('Throw 100', 'Бросить 100'), throw1, 'c0-go')); }
+    else if (step === 3 && x === A[4]) { step = 4; ui.ok(L('The other way round: 36 for 0 and 64 for 1.', 'Наоборот: 36 для нуля и 64 для единицы.')); ui.step(4, L('Last one: find the place where both floors have the same size.', 'Последнее: найди место, где плиток поровну.')); }
+    else if (step === 4 && x === 45) { step = 5; ui.finish(L('Halfway: 50 and 50. The height is about 7.1, because 7.1 × 7.1 is about 50.', 'Посередине: 50 и 50. Высота — примерно 7,1, потому что 7,1 × 7,1 — это примерно 50.'), L('Length times itself: that is how an arrow turns into a chance.', 'Длина, умноженная сама на себя, — вот как стрелка превращается в шанс.')); } }
+  async function throw1() { ui.use(); b.el.hidden = false; let one = 0; for (let k = 1; k <= 100; k++) { one += draw(chance(d.deg)); if (k % 4 === 0) { b.set([k - one, one]); await wait(40); } } step = 3; d.el.style.pointerEvents = ''; ui.ok(L(`${one} of 100 hit blue. The tiles said 36.`, `${one} из 100 попали в синее. Плитки обещали 36.`)); ui.step(3, L('Now turn the arrow so that 1 comes 64 times out of 100.', 'А теперь поверни стрелку так, чтобы единица выпадала 64 раза из 100.')); }
+}
