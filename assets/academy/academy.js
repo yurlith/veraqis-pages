@@ -100,9 +100,12 @@ function taskCard(task, lesson) {
   box.append(h('div', { class: 'ac-task-head' }, h('span', { class: 'ac-pts' }, `${task.points}`), qh));
   if (task.level) box.append(h('span', { class: `ac-lvl l${task.level}` }, [L('Warm-up', 'Разминка'), L('Problem', 'Задача'), L('Code', 'Код')][task.level - 1] || ''));
   if (task.body) { const d = h('div', { class: 'ac-task-body' }); d.innerHTML = T(task.body); box.append(d); }
+  let scene = null;                // the living picture under the question (live/task.js)
+  if (task.type !== 'code') { const slot = h('div', { class: 'ac-live' }); box.append(slot); import('./live/task.js').then((m) => m.mountTask(slot, id, L, solved())).then((x) => { scene = x; }).catch((e) => console.warn('academy scene', e)); }
   let example = null;
   const finish = (good, value) => {
     if (good) {
+      scene?.solved();
       if (lesson.sequential) store.set((s) => { s.ans[id] = String(value); });   // a mission step: its answer is part of the key
       award(id, task.points);
       box.classList.add('ok');
