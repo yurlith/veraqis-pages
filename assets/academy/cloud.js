@@ -61,6 +61,7 @@ export function clean(s) {
     avatar: AVATARS.includes(s.avatar) ? s.avatar : AVATARS[0],
     photo: isPhoto(s.photo) ? s.photo : '',
     prac: isObj(s.prac) ? { n: whole(s.prac.n), best: whole(s.prac.best), lvl: cleanMap(s.prac.lvl, (v) => Number.isInteger(v) && v >= 1 && v <= 3) } : { n: 0, best: 0, lvl: {} },
+    miss: cleanMap(s.miss, (v) => Number.isInteger(v) && v >= 1 && v <= 99),
     metaAt: isTime(s.metaAt) ? s.metaAt : 0,
     points: Number.isFinite(s.points) ? Math.max(0, Math.min(1e7, Math.floor(s.points))) : 0,
     done: cleanMap(s.done, isTime),
@@ -82,7 +83,7 @@ export function merge(localState, remoteState) {
   const meta = a.metaAt > b.metaAt || (a.metaAt === b.metaAt && (a.name || !b.name)) ? a : b;
   const streak = a.streak.day > b.streak.day || (a.streak.day === b.streak.day && a.streak.n >= b.streak.n) ? a.streak : b.streak;
   return {
-    v: 1, name: meta.name, avatar: meta.avatar, photo: meta.photo, metaAt: meta.metaAt, prac: { n: Math.max(a.prac.n, b.prac.n), best: Math.max(a.prac.best, b.prac.best), lvl: { ...b.prac.lvl, ...a.prac.lvl } },
+    v: 1, miss: { ...b.miss, ...a.miss }, name: meta.name, avatar: meta.avatar, photo: meta.photo, metaAt: meta.metaAt, prac: { n: Math.max(a.prac.n, b.prac.n), best: Math.max(a.prac.best, b.prac.best), lvl: { ...b.prac.lvl, ...a.prac.lvl } },
     points: known ? sum : Math.max(a.points, b.points, sum),     // progress saved before per-task points were recorded
     done, pts, ans: { ...b.ans, ...a.ans }, lessons: earliest(a.lessons, b.lessons), badges: { ...b.badges, ...a.badges },
     since: Math.min(a.since, b.since), streak,

@@ -1,21 +1,16 @@
 // /academy/practice/: the five tasks of the day, endless practice by topic, and the learner's own records. One task is on the page at a time.
 import { store, award, h, toast } from './academy.js';
-import { KINDS, DAY, ofDay, make, right } from './practice-tasks.js';
+import { KINDS, DAY, ofDay, make } from './practice-tasks.js';
 import { LADDER, placeOf, weeks, AWARDS } from './ranks.js';
-import { css, bulb, wait } from './live/kit.js';
+import { css, bulb } from './live/kit.js';
+import { card as plain } from './practice-card.js';
+import { kindsOf } from './weak.js';
 const ru = document.documentElement.lang === 'ru', L = (e, r) => (ru ? r : e), T = (o) => o[ru ? 'ru' : 'en'], pre = ru ? '/academy/ru/' : '/academy/', root = document.getElementById('ac-practice'), today = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
 const tabs = { day: L('Task of the day', 'Задание дня'), train: L('Practice', 'Тренировка'), best: L('Records', 'Рекорды') }; let tab = 'day', topic = '', run = 0, round = [];
 const bar = h('div', { class: 'pf-tabs', role: 'tablist' }, Object.entries(tabs).map(([k, t]) => h('button', { type: 'button', role: 'tab', 'data-tab': k, onclick: () => go(k) }, t))), box = h('div', { class: 'pf-box' });
 const lamps = (list, now) => h('div', { class: 'pr-lamps', 'aria-hidden': 'true' }, list.map((on, i) => { const b = bulb(); b.set(on === true); return h('span', { class: `${i === now ? 'now' : ''}${on === false ? ' miss' : ''}` }, b.el); }));
 
-/** One task: question, tool, answer line, and what comes next. */
-function card(t, { head, won, next, nextText, onwrong }) {
-  const said = h('p', { class: 'ac-status', role: 'status' }), inp = h('input', { class: 'ac-input', type: 'text', inputmode: t.kind === 'num' || t.kind === 'bin' || t.kind === 'bits' ? 'numeric' : 'text', autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', 'aria-label': L('Your answer', 'Твой ответ'), placeholder: L('answer', 'ответ') }), act = h('div', { class: 'ac-row' }), el = h('div', { class: 'ac-task pr-task' }), more = h('button', { type: 'button', class: 'btn primary', onclick: () => next() }, nextText || L('Next task →', 'Дальше →')); let done = false, wrong = 0;
-  const show = h('button', { type: 'button', class: 'btn ghost', onclick: () => { if (done) return; done = true; onwrong?.(true); said.textContent = L(`The answer: ${t.answer.toUpperCase()}. `, `Ответ: ${t.answer.toUpperCase()}. `) + t.why; act.replaceChildren(more); } }, L('Show the solution', 'Показать решение'));
-  function check() { if (done || !inp.value.trim()) { inp.focus(); return; } if (right(t, inp.value)) { done = true; el.classList.add('ok'); inp.readOnly = true; said.textContent = `${L('Correct.', 'Верно.')} ${t.why}`; won(wrong === 0); act.replaceChildren(more); more.focus({ preventScroll: true }); } else { wrong++; el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); if (wrong === 1) onwrong?.(false); said.textContent = L('Not yet. Try it with the tool above.', 'Пока нет. Попробуй с инструментом над ответом.'); if (wrong >= 2 && onwrong) act.append(show); } }
-  inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); check(); } }); act.append(inp, h('button', { type: 'button', class: 'btn', onclick: check }, L('Check', 'Проверить')));
-  el.append(h('div', { class: 'ac-task-head' }, head, h('h3', {}, t.q)), h('div', { class: 'ac-live' }, h('div', { class: 'lv lv-task' }, h('div', { class: 'lv-body wide' }, t.el))), act, said); return el;
-}
+const card = (t, o) => plain(t, { L, h, ...o });
 const top = () => { const y = root.getBoundingClientRect().top; if (y < 0) scrollTo({ top: scrollY + y - 90, behavior: 'instant' }); };
 
 function day() {
@@ -27,7 +22,7 @@ function day() {
 
 const level = (k) => store.get().prac?.lvl?.[k] || 1, keep = (f) => store.set((s) => { s.prac = { n: 0, best: 0, lvl: {}, ...(s.prac || {}) }; f(s.prac); });
 function train() {
-  if (!topic) { box.replaceChildren(h('p', { class: 'pf-sum' }, L('What shall we practise?', 'Что будем тренировать?')), h('div', { class: 'pr-topics' }, Object.entries(KINDS).map(([k, x]) => h('button', { type: 'button', onclick: () => { topic = k; round = []; run = 0; train(); top(); } }, h('span', { class: 'pic' }, h('img', { src: `${x.pic}.webp`, alt: '', loading: 'lazy' })), h('b', {}, T(x.name)), h('small', { 'aria-label': L(`level ${level(k)} of 3`, `уровень ${level(k)} из 3`) }, '●'.repeat(level(k)), h('i', {}, '●'.repeat(3 - level(k)))))))); return; }
+  if (!topic) { const weak = kindsOf(store.get()).slice(0, 3); box.replaceChildren(h('p', { class: 'pf-sum' }, weak.length ? L('Marked: what did not work out at once in the lessons', 'Отмечено то, что в уроках получилось не сразу') : L('What shall we practise?', 'Что будем тренировать?')), h('div', { class: 'pr-topics' }, [...weak, ...Object.keys(KINDS).filter((k) => !weak.includes(k))].map((k) => [k, KINDS[k]]).map(([k, x]) => h('button', { type: 'button', class: weak.includes(k) ? 'weak' : '', onclick: () => { topic = k; round = []; run = 0; train(); top(); } }, h('span', { class: 'pic' }, h('img', { src: `${x.pic}.webp`, alt: '', loading: 'lazy' })), h('b', {}, T(x.name)), h('small', { 'aria-label': L(`level ${level(k)} of 3`, `уровень ${level(k)} из 3`) }, '●'.repeat(level(k)), h('i', {}, '●'.repeat(3 - level(k)))))))); return; }
   const lvl = level(topic), t = make(L, topic, lvl, `${Date.now()}${Math.random()}`), d = today(), shown = () => [...round, ...Array(10 - round.length).fill(null)];
   const head = h('div', { class: 'pr-head' }, h('div', { class: 'pr-line' }, h('button', { type: 'button', class: 'btn ghost', onclick: () => { topic = ''; train(); top(); } }, L('← All topics', '← Все темы')), h('b', {}, T(KINDS[topic].name)), h('span', {}, L('level ', 'уровень '), [1, 2, 3].map((n) => h('button', { type: 'button', class: n === lvl ? 'on' : '', 'aria-pressed': String(n === lvl), onclick: () => { keep((p) => { p.lvl = { ...p.lvl, [topic]: n }; }); run = 0; train(); } }, n)))), lamps(shown(), round.length));
   const redraw = () => head.lastChild.replaceWith(lamps(shown(), round.length));

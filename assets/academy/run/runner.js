@@ -36,7 +36,7 @@ export function createRunner({ lang, timeoutMs = 10_000, onStatus = () => {}, on
   }
   function close() { if (live) { live.port.onmessage = null; live.port.close(); live.worker.terminate(); live = null; } }
 
-  async function start(code, { stdin = [], check = null, timeoutMs: limit = timeoutMs, helpers = false, onStatus: say = onStatus, onOutput: print = onOutput } = {}) {
+  async function start(code, { stdin = [], check = null, timeoutMs: limit = timeoutMs, helpers = false, steps = null, onStatus: say = onStatus, onOutput: print = onOutput } = {}) {
     if (gone) return { status: 'stopped' };
     let timer = 0, chars = 0;
     const result = new Promise((resolve) => {
@@ -60,7 +60,8 @@ export function createRunner({ lang, timeoutMs = 10_000, onStatus = () => {}, on
           else if (m.t === 'done') {
             const cases = Array.isArray(m.cases) ? m.cases.slice(0, 200).map((c) => ({ call: text(c?.call), want: text(c?.want), got: typeof c?.got === 'string' ? text(c.got) : null, ok: c?.ok === true, error: error(c?.error) })) : [];
             const e = error(m.error), exit = typeof m.exit === 'string' ? text(m.exit) : null;
-            this.end({ status: e || exit !== null ? 'error' : 'ok', ms: Number(m.ms) || 0, error: e, exit, missing: m.missing === true, cases, stdout: text(m.stdout, LIMIT), heavy: m.heavy === true });
+            const seen = steps && Array.isArray(m.steps) ? { steps: JSON.parse(JSON.stringify(m.steps)).slice(0, 400), more: m.more === true, call: text(m.call, 300) } : {};
+            this.end({ ...seen, status: e || exit !== null ? 'error' : 'ok', ms: Number(m.ms) || 0, error: e, exit, missing: m.missing === true, cases, stdout: text(m.stdout, LIMIT), heavy: m.heavy === true });
           }
         },
       };
@@ -68,7 +69,7 @@ export function createRunner({ lang, timeoutMs = 10_000, onStatus = () => {}, on
     const me = job; say('starting');
     try { live ??= open(); } catch (e) { me.end({ status: 'failed', why: 'script', detail: e.message }); return result; }
     me.w = live;      // not awaited: a worker that is stopped while it starts never answers
-    live.ready.then((w) => { if (job === me) w.port.postMessage({ code: String(code), check, stdin: stdin.map(String), helpers }); }, () => { /* reported through job.end */ });
+    live.ready.then((w) => { if (job === me) w.port.postMessage({ code: String(code), check, stdin: stdin.map(String), helpers, steps }); }, () => { /* reported through job.end */ });
     return result;
   }
 

@@ -7,7 +7,7 @@ import { createSink } from './sink.js';
 import { PYTHON } from './python.js';
 
 const BASE = new URL(PYTHON.base, import.meta.url).href;
-let port = null, send = () => {}, sink = null, py = null, program = null;
+let port = null, send = () => {}, sink = null, py = null, program = null, watch = null;
 let lines = [], rest = null;      // what input() reads
 const fail = (why, detail) => { send({ t: 'fail', why, detail: String(detail?.message ?? detail ?? '') }); };
 
@@ -60,7 +60,7 @@ async function load() {
   const ns = py.toPy({ __name__: 'runner' });
   py.runPython(await harness, { globals: ns, filename: 'runner.py' });
   py.unregisterJsModule('js'); py.unregisterJsModule('pyodide_js');
-  ns.get('prepare')(); program = ns.get('run');
+  ns.get('prepare')(); program = ns.get('run'); watch = ns.get('watch');
 }
 
 addEventListener('message', async function first(ev) {
@@ -70,10 +70,10 @@ addEventListener('message', async function first(ev) {
   const native = console, quiet = (k) => (...a) => native[k]('%s', a.map(String).join(' '));      // Pyodide's own diagnostics, as plain text
   const heap = () => py._module.HEAPU8.length;
   try { lock({ console: { log: quiet('log'), info: quiet('info'), debug: quiet('debug'), warn: quiet('warn'), error: quiet('error') } }); } catch (e) { fail('sandbox', e); return; }
-  port.onmessage = ({ data: { code, check, stdin } }) => {
+  port.onmessage = ({ data: { code, check, stdin, steps } }) => {
     sink.reset(); lines = [...stdin]; rest = null;
     send({ t: 'started' }); const t0 = performance.now();
-    let result; try { result = JSON.parse(program(code, check)); } catch (e) { sink.flush(); fail('crash', e); return; }
+    let result; try { result = JSON.parse(steps ? watch(code, check, steps.at) : program(code, check)); } catch (e) { sink.flush(); fail('crash', e); return; }
     sink.flush();
     send({ t: 'done', ms: performance.now() - t0, ...result, stdout: sink.text, heavy: heap() > 400e6 });      // memory never shrinks: the page replaces a heavy worker
   };

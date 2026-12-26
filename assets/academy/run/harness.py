@@ -129,6 +129,84 @@ def describe(e):
             'subject': extra if isinstance(extra, str) else '', 'trace': ''.join(te.format()).rstrip('\n')[-8000:], 'line': line, 'col': col}
 
 
+class _Enough(BaseException): pass      # ends a program that is only watched, once enough steps are written down
+
+
+def _show(x, deep=0):
+    """A value for the picture: [kind, text] or [kind, text, items]. Only plain, short things are taken apart."""
+    if x is None: return ['none', 'None']
+    if isinstance(x, bool): return ['bool', repr(x)]
+    if type(x) in (int, float): return ['num', _text(x, 40)]
+    if type(x) is str: return ['str', _text(x, 80)]
+    if type(x) in (bytes, bytearray): return ['row', _text(x, 80), [['num', str(v)] for v in x[:16]], len(x)]
+    if type(x) in (list, tuple, set, frozenset) and not deep: return ['row', type(x).__name__, [_show(v, 1) for v in list(x)[:16]], len(x)]
+    if type(x) is dict and not deep: return ['map', 'dict', [[_text(k, 24), _show(v, 1)] for k, v in list(x.items())[:12]], len(x)]
+    return ['other', _text(x, 60)]
+
+
+class _Watch:
+    """Writes down every line of the learner's program before it runs: line, function, depth, variables, and how much was printed."""
+    LIMIT = 400
+
+    def __init__(self, out): self.steps, self.more, self.out = [], False, out
+
+    def names(self, f):
+        out = []
+        for k, v in list(f.f_locals.items()):
+            if k.startswith('__') or isinstance(v, (types.ModuleType, types.FunctionType, type, types.BuiltinFunctionType)): continue
+            out.append([k[:30], _show(v)])
+            if len(out) >= 14: break
+        return out
+
+    def note(self, f, kind, extra=None):
+        if len(self.steps) >= self.LIMIT: self.more = True; raise _Enough
+        d, g = 0, f.f_back
+        while g and g.f_code.co_filename == FILE: d, g = d + 1, g.f_back
+        name = f.f_code.co_name; self.steps.append([kind, f.f_lineno, '' if name == '<module>' else name[:40], d, self.names(f), self.out.n, extra])
+
+    def __call__(self, f, event, arg):
+        if f.f_code.co_filename != FILE or f.f_code.co_name.startswith('<') and f.f_code.co_name != '<module>': return None
+        if event == 'line': self.note(f, 'line')
+        elif event == 'return' and f.f_code.co_name != '<module>': self.note(f, 'return', _show(arg))
+        elif event == 'exception': self.note(f, 'error', ['other', _text(arg[1], 120)])
+        return self
+
+
+class _Count:      # stands in for sys.stdout and counts the characters, so that every step knows how much had been printed
+    def __init__(self, f): self._f, self.n = f, 0
+    def write(self, s): self.n += len(s); return self._f.write(s)
+    def __getattr__(self, k): return getattr(self._f, k)
+
+
+def watch(src, check=None, case=0):
+    """Runs the program under observation. A task is watched in one of its checks, a free program from its first line."""
+    src = src.replace('\r\n', '\n').replace('\r', '\n'); ns = _fresh(src); chk = _loads(check) if check else None; sys.stdout = _Count(sys.stdout); w = _Watch(sys.stdout)
+    out = {'error': None, 'exit': None, 'missing': False, 'cases': [], 'call': ''}
+    try:
+        code = compile(src, FILE, 'exec', dont_inherit=True)
+        if chk is not None: ns['json'], ns['sys'] = json, sys
+        if chk and 'fn' in chk:
+            exec(code, ns); sys.stdout.n = 0; out['skip'] = True
+            if chk['fn'] not in ns: out['missing'] = True
+            else:
+                args = _loads(_dumps(chk['cases'][max(0, min(int(case), len(chk['cases']) - 1))][0])); out['call'] = f"{chk['fn']}({', '.join(_text(a, 80) for a in args)})"
+                sys.settrace(w)
+                try: ns[chk['fn']](*args)
+                finally: sys.settrace(None)
+        else:
+            sys.settrace(w)
+            try: exec(code, ns)
+            finally: sys.settrace(None)
+    except _Enough: pass
+    except SystemExit: pass
+    except BaseException as e: out['error'] = describe(e)
+    for f in (sys.stdout, sys.stderr):
+        try: f.flush()
+        except Exception: pass
+    out['steps'], out['more'] = w.steps, w.more
+    return _dumps(out)
+
+
 def run(src, check=None):
     """Runs the program and, for a task, its checks. Returns JSON: error, exit (text or code), missing, cases."""
     src = src.replace('\r\n', '\n').replace('\r', '\n')

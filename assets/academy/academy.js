@@ -5,6 +5,8 @@
 // (cloud.js) contacts the account service only after the learner signs in.
 
 import { LADDER } from './ranks.js';
+import { waiting } from './wait.js';
+import { helper } from './help.js';
 import { draw as drawPhoto, isPhoto } from './photo.js';
 import { levelOf, levelHref, pathHref, progress as pathProgress } from './path.js';
 
@@ -98,20 +100,19 @@ function taskCard(task, lesson) {
   if (task.body) { const d = h('div', { class: 'ac-task-body' }); d.innerHTML = T(task.body); box.append(d); }
   let scene = null;                // the living picture under the question (live/task.js)
   if (task.type !== 'code') { const slot = h('div', { class: 'ac-live' }); box.append(slot); import('./live/task.js').then((m) => m.mountTask(slot, id, L, solved())).then((x) => { scene = x; }).catch((e) => console.warn('academy scene', e)); }
-  let example = null;
+  const help = helper({ task, id, L, T, h, digest: (v) => sha(`${task.id}:${v}`), store });
   const finish = (good, value) => {
     if (good) {
-      scene?.solved();
+      scene?.solved(); help.solved();
       if (lesson.sequential) store.set((s) => { s.ans[id] = String(value); });   // a mission step: its answer is part of the key
-      award(id, task.points);
+      award(id, help.seen() ? Math.ceil(task.points / 3) : task.points);
       box.classList.add('ok');
       status.textContent = L('Correct.', 'Верно.') + (task.explain ? ' ' : '');
       if (task.explain) { const ex = h('span'); ex.innerHTML = T(task.explain); status.append(ex); }
       checkLesson(lesson);
     } else {
       box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake');
-      if (example && !example.open) { example.open = true; status.textContent = L('Not yet. Look at the solved example below, then try again.', 'Пока нет. Посмотри решённый пример ниже и попробуй ещё раз.'); }
-      else status.textContent = L('Not yet — try again.', 'Пока нет — попробуй ещё.');
+      status.textContent = L('Not yet.', 'Пока нет.'); help.wrong(value);
     }
   };
   if (task.type === 'code') {      // written and run in the page: Python or JavaScript, in a sandboxed worker (run/task.js)
@@ -129,16 +130,7 @@ function taskCard(task, lesson) {
     inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); });
     box.append(h('div', { class: 'ac-row' }, inp, h('button', { type: 'button', class: 'btn', onclick: go }, L('Check', 'Проверить'))));
   }
-  if (task.example) {              // a similar task solved step by step; opens by itself after a wrong answer
-    example = h('details', { class: 'ac-hint ac-example' }, h('summary', {}, L('A similar one, solved step by step', 'Похожий пример с решением')));
-    const d = h('div'); d.innerHTML = T(task.example); example.append(d); box.append(example);
-  }
-  if (task.hint) {
-    const hint = h('details', { class: 'ac-hint' }, h('summary', {}, L('Hint', 'Подсказка')));
-    const p = h('p'); p.innerHTML = T(task.hint); hint.append(p);
-    box.append(hint);
-  }
-  box.append(status);
+  box.append(status, help.el);
   if (solved()) status.textContent = L('Solved.', 'Решено.');
   return box;
 }
@@ -177,14 +169,16 @@ function checkLesson(lesson) {
 async function mountWidget(lesson) {
   const slot = document.getElementById('ac-widget');
   if (!slot || !lesson.widget) return;
+  const w = waiting(slot, { what: L('Preparing the experiment', 'Готовлю опыт') });
   try {
     const mod = await import(`./w/${lesson.widget.name}.js`);
     mod.mount(slot, { ...lesson.widget.opts, ids: lesson.tasks.map((t) => `${lesson.course}/${lesson.slug}/${t.id}`), lang: LANG, T, L, h }, {
       solved: () => { award(`${lesson.course}/${lesson.slug}/widget`, lesson.widget.points || 20); slot.classList.add('ok'); checkLesson(lesson); },
       isSolved: () => !!store.get().done[`${lesson.course}/${lesson.slug}/widget`],
     });
+    w.done();
   } catch (err) {
-    slot.textContent = L('This interactive part could not load in your browser.', 'Интерактивная часть не загрузилась в этом браузере.');
+    slot.replaceChildren(); waiting(slot).fail(() => { slot.replaceChildren(); mountWidget(lesson); });
     console.warn('academy widget', err);
   }
 }
@@ -232,6 +226,7 @@ function lessonSteps(lesson) {
 function result(lesson) {
   const box = document.getElementById('ac-result'); if (!box) return; const lv = levelOf(lesson.course, lesson.slug), was = lv && pathProgress()[lv - 1]; const s = store.get().done, open = lesson.tasks.map((t, i) => [t, i]).filter(([t]) => !s[`${lesson.course}/${lesson.slug}/${t.id}`]), n = lesson.tasks.length, tryIt = lesson.widget?.goal && !s[`${lesson.course}/${lesson.slug}/widget`];
   box.replaceChildren(h('h2', {}, open.length ? L(`Solved: ${n - open.length} of ${n}`, `Решено: ${n - open.length} из ${n}`) : tryIt ? L('All tasks are solved', 'Все задания решены') : L('Everything is solved', 'Всё решено')), tryIt ? h('p', {}, L('One thing is left: ', 'Осталось одно: '), h('a', { class: 'btn ghost', href: '#try' }, L('Try it yourself', 'Попробуй сам')), L(' Then the lesson counts as complete.', ' Тогда урок засчитается целиком.')) : '', open.length ? h('p', {}, L('You can go on, or come back to these:', 'Можно идти дальше или вернуться к этим:')) : h('p', {}, L('Well done. The next lesson is waiting.', 'Отлично. Следующий урок ждёт.')), open.length ? h('div', { class: 'ac-row' }, open.map(([t, i]) => h('a', { class: 'btn ghost', href: `#task-${t.id}` }, L(`Task ${i + 1}`, `Задание ${i + 1}`)))) : '', lv ? h('p', { class: 'ac-level' }, h('a', { class: 'btn', href: was.open || was.stars ? levelHref(lv, LANG) : pathHref(LANG) }, L(`Level ${lv} of Neon Rift`, `Уровень ${lv} в игре Neon Rift`)), ' ', was.open || was.stars ? L('The lock on the portal asks about this lesson.', 'Замок на портале спросит об этом уроке.') : L(`It opens after level ${lv - 1}. Here is the whole path.`, `Он откроется после уровня ${lv - 1}. Здесь весь путь.`)) : '', h('p', { class: 'note' }, h('a', { href: `${location.pathname}?all` }, L('Show the whole lesson on one page', 'Показать весь урок одной страницей'))));
+  const extra = h('div', { id: 'ac-more' }); box.append(extra); import('./weak.js').then((m) => m.more(extra, lesson, { L, T, h, store })).catch((e) => console.warn('academy extra', e));
 }
 
 // ------------------------------------------------------------------ the course page and catalogue
