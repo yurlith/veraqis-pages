@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Много копий: один список на несколько машин | VERAQIS Academy</title>
+<meta name="description" content="Одна тетрадь может сгореть. Пять сразу не сгорят, зато могут разойтись во мнениях. И кто тогда прав?" />
+<link rel="canonical" href="https://veraqis.tech/academy/ru/net-zero/many-copies/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/net-zero/many-copies/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/net-zero/many-copies/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/net-zero/many-copies/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Много копий: один список на несколько машин" />
+<meta property="og:description" content="Одна тетрадь может сгореть. Пять сразу не сгорят, зато могут разойтись во мнениях. И кто тогда прав?" />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/ru/net-zero/many-copies/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Академия", "item": "https://veraqis.tech/academy/ru/"}, {"@type": "ListItem", "position": 3, "name": "Сети и безопасность с нуля", "item": "https://veraqis.tech/academy/ru/net-zero/"}, {"@type": "ListItem", "position": 4, "name": "Много копий: один список на несколько машин", "item": "https://veraqis.tech/academy/ru/net-zero/many-copies/"}]}, {"@type": "LearningResource", "name": "Много копий: один список на несколько машин", "description": "Одна тетрадь может сгореть. Пять сразу не сгорят, зато могут разойтись во мнениях. И кто тогда прав?", "inLanguage": "ru", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Сети и безопасность с нуля", "url": "https://veraqis.tech/academy/ru/net-zero/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Перейти к содержимому</a>
+<header class="vh"><nav aria-label="Главное меню">
+<a class="vlogo" href="/ru/" aria-label="VERAQIS, главная"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/ru/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Курсы</span></a><a href="/academy/ru/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D-лаб</span></a><a href="/play/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Игры</span></a><a href="/news/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>Новости</span></a><a href="/tools/" hreflang="en"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Сервисы <small class="ven">EN</small></span></a></div>
+<div class="vactions"><a href="/academy/net-zero/many-copies/" hreflang="en" lang="en" aria-label="EN: English version" title="English version">EN</a>
+<a class="vlogin" href="/academy/ru/profile/#login" data-in="Профиль"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9z M3.5 21q0-6 8.5-6t8.5 6"/></svg><span>Войти</span></a>
+<a href="/ru/#catalog" aria-label="Поиск в каталоге"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Меню" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Меню</span></button><a class="vfallback" href="/ru/#catalog">Все</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">Все разделы</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Закрыть">×</button></div><div class="vmenu"><a href="/ru/"><span>Главная</span></a><a href="/ru/#catalog"><span>Найти тему</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Учиться</p><div class="vmenu"><a href="/academy/ru/"><span>Все курсы</span></a><a href="/academy/ru/path/"><span>Путь: уроки и игра</span></a><a href="/academy/ru/computer-zero/lamp-and-bit/"><span>Первый урок</span></a><a href="/academy/ru/qc-lab/lab3d/"><span>3D-лаборатория</span></a><a href="/academy/ru/qc-lab/q100/"><span>Симулятор Q100</span></a><a href="/academy/ru/code/"><span>Код: Python и JavaScript</span></a><a href="/academy/ru/practice/"><span>Задание дня и тренировка</span></a><a href="/academy/ru/profile/"><span>Мой прогресс</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Практика и игры</p><div class="vmenu"><a href="/play/neon-rift/ru/"><span>Neon Rift</span></a><a href="/play/ru/#arcade"><span>Мини-игры</span></a><a href="/chain/ru/"><span>Тестовый блокчейн</span></a><a href="/chain/ru/requests/"><span>Запросы к блокчейну</span></a><a href="/chain/ru/quantum/"><span>Квантовые атаки на блокчейн</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Сервисы</p><div class="vmenu"><a href="/studio/engine/" hreflang="en"><span>Восстановить файлы</span> <small class="ven">EN</small></a><a href="/contracts/"><span>Условия приёмки</span></a><a href="/contracts/builder/ru/"><span>Бесплатные смарт-контракты</span></a><a href="/contracts/check/ru/"><span>Проверка смарт-контракта</span></a><a href="/mobile.html" hreflang="en"><span>Приложение для Android</span> <small class="ven">EN</small></a><a href="/download.html" hreflang="en"><span>Скачать</span> <small class="ven">EN</small></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Знания и помощь</p><div class="vmenu"><a href="/news/ru/"><span>Новости</span></a><a href="/articles/ru/"><span>Статьи, одна в день</span></a><a href="/guides/" hreflang="en"><span>Инструкции</span> <small class="ven">EN</small></a><a href="/research/" hreflang="en"><span>Исследования</span> <small class="ven">EN</small></a><a href="/docs.html" hreflang="en"><span>Документация</span> <small class="ven">EN</small></a><a href="/sqlite/" hreflang="en"><span>SQLite</span> <small class="ven">EN</small></a><a href="/archives/" hreflang="en"><span>Архивы</span> <small class="ven">EN</small></a><a href="/contact.html" hreflang="en"><span>Контакты</span> <small class="ven">EN</small></a><a href="/privacy.html" hreflang="en"><span>Конфиден­циальность</span> <small class="ven">EN</small></a></div></div>
+</div></div><script type="module" src="/assets/account.js"></script></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/ru/net-zero/">Сети и безопасность с нуля</a> · урок 14 / 16</p>
+<h1>Много копий: один список на несколько машин</h1>
+<p class="lead">Одна тетрадь может сгореть. Пять сразу не сгорят, зато могут разойтись во мнениях. И кто тогда прав?</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/net/many-copies.jpg" alt="Пять раскрытых тетрадей с одинаковыми строчками на деревянном столе. В одной из них строчки не хватает." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">Пять копий одного списка. Одна немного опаздывает.</figcaption></figure>
+<div class="ac-story"><p class="who">Зачем это нужно</p><p>Твои деньги в банке — это строчка в списке. Компьютер, где лежит список, сломался. Денег больше нет?</p><p><a href="#ac-widget">Хочешь сначала руками? Повыключай машины ↓</a></p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>Пятеро друзей ведут один список гостей на праздник, каждый в своей тетради. Что-то поменялось — обзванивают друг друга. Одна тетрадь упала в ванну, и ничего страшного. Но у кого-то телефон был выключен, и в его тетради до сих пор старое имя.</p></div>
+<div class="ac-tiny"><p>Три тетради, один вопрос: придёт ли Ева?</p><p class="ac-formula">да &nbsp;·&nbsp; да &nbsp;·&nbsp; (про Еву ни слова)</p><p>Двое из трёх говорят «да». Это <strong>больше половины</strong>, значит, Ева придёт. А третий перепишет строчку себе.</p></div>
+<h2>Распределённая система</h2><p>Банки, магазины и мессенджеры держат каждый важный список сразу на нескольких машинах. Такая команда называется <strong>распределённая система</strong>. Снаружи она выглядит как один компьютер. Умрёт одна машина — ты и не заметишь.</p><h2>Сломалась или просто медлит?</h2><p>Машина не отвечает. Она умерла? Или задумалась? Или порвался кабель, и она сама ждёт тебя? Снаружи всё это выглядит одинаково: тишина. В этом и есть главная трудность всего ремесла.</p><h2>Почему именно больше половины</h2><p>Правило такое: новая строчка считается принятой, когда её записали <strong>больше половины</strong> машин. Хитрость в том, что у двух таких групп всегда есть хотя бы один общий участник. Когда машин пять, в группе трое. Три и три — это шесть, значит, кто-то сидит в обеих и знает о прежнем решении. Двух разных решений сразу не получится.</p><h2>Чем приходится жертвовать</h2><p>Кабель порвался: три машины по одну сторону, две по другую. Трём можно работать дальше. А двум приходится говорить: «Сейчас ответить не могу». Обидно, зато честно. Можно разрешить работать обеим сторонам. Тогда ответ будет всегда, но потом окажется, что списков два и они разные. Когда связь рвётся, надо выбрать: <strong>всегда отвечать</strong> или <strong>никогда себе не противоречить</strong>. Для счётчика лайков хватит первого. Для денег — нет.</p><h2>Где это было на самом деле</h2><p>21 октября 2018 года, GitHub, огромный склад программ. Во время ремонта связь между двумя площадками пропала на 43 секунды. Оставшиеся машины проголосовали и выбрали новую главную копию на другом побережье. А когда связь вернулась, у каждой стороны нашлись записи, которых не было у другой. В GitHub решили, что верные данные важнее скорости, и всё разобрали. На это ушло 24 часа 11 минут.</p><p>Правило «больше половины» очень понятно описано в методе Raft, который в 2014 году придумали Диего Онгаро и Джон Оустерхаут. С пятью машинами он выдерживает потерю любых двух.</p><p class="note">Источники: <a href="https://github.blog/2018/10/30/oct21-post-incident-analysis/" rel="noopener">GitHub, 2018</a>; <a href="https://www.cs.princeton.edu/courses/archive/spring22/cos418/papers/raft.pdf" rel="noopener">Raft, 2014</a>.</p>
+<div class="ac-remember"><p>Записали больше половины — значит, решено.</p></div>
+<p class="ac-can">Сказать, сколько машин может отказать, прежде чем список замолчит. Все они здесь честные, только иногда опаздывают. А если одна врёт нарочно, начинается блокчейн, это уже отдельный курс. Дальше — сеть, где главной машины нет вообще.</p></div>
+<h2>Попробуй сам</h2>
+<div id="ac-widget"><noscript>Для этой части нужен JavaScript.</noscript></div>
+<h2>Задания</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Урок пройден: <strong>больше половины согласны ✓</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/ru/net-zero/night-watch/">← Ночной дозор: найти строчку, которая не вяжется</a><a class="btn primary" href="/academy/ru/net-zero/no-boss/">Сеть без начальника →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "net-zero", "slug": "many-copies", "badge": "Хранитель копий", "bonus": 50, "widget": {"name": "n0-copies", "opts": {}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "Зачем банк держит свой список на нескольких машинах?", "level": 1, "options": ["Чтобы солиднее выглядело", "Чтобы он уцелел, если одна сломается", "Чтобы его никто не прочитал"], "digest": "4db5deff3c7938d500eb131ea4e3e8ee09e5a6b60881d343c94faa5e1ae967c7"}, {"id": "t2", "type": "choice", "points": 10, "q": "Три копии. В двух записано «на счету 50», в третьей «на счету 80»: вчера она была выключена. Что верно?", "hint": "Считай голоса, а не деньги.", "level": 2, "options": ["80, это же больше", "65, посередине", "50, так говорят больше половины"], "digest": "1e8fd1abbc443588139e2c9f3b9e7fad78ae55be34a87d322264c11e41da3534"}, {"id": "t3", "type": "input", "points": 10, "q": "Список хранят семь машин. Сколько из них должны записать строчку, чтобы она считалась принятой?", "hint": "Больше половины от 7.", "example": "<p>Три машины.</p><ol><li>Половина от 3 — полтора.</li><li>Больше этого: <b>2</b>.</li></ol>", "level": 2, "kind": "num", "digest": "7c7b19e1df69439a9c4392a54ed1607f64a0958f6bbef90e29fa1dc2280c3d27"}, {"id": "t4", "type": "input", "points": 10, "q": "Машин пять. Сколько из них самое большее может отказать, чтобы оставшихся всё ещё было больше половины от пяти?", "hint": "Выключай их под вопросом по одной.", "example": "<p>Семь машин.</p><ol><li>Больше половины от 7 — это 4.</li><li>7 − 4 = <b>3</b> могут отказать.</li></ol>", "level": 2, "kind": "num", "digest": "08737c9663b612c54f3a20ce92a1b67c2a38f156dd6dcaef645cd326e4df83ed"}, {"id": "t5", "type": "choice", "points": 10, "q": "Кабель порвался: здесь 3 машины, там 2. На стороне, где две, кто-то хочет заплатить. Что сделают эти две?", "hint": "Две — это больше половины от пяти?", "explain": "Наверняка ты видел надпись «Сервис временно недоступен». Иногда это самый честный ответ.", "level": 2, "options": ["Запишут, как-нибудь потом разберёмся", "Скажут «пока нельзя», пока связь не вернётся", "Бросят монетку"], "digest": "3d125ddf0548ee1b874d69e5fc7ae88a23615740c712e3e955029ae8a4b9bb2f"}, {"id": "t6", "type": "code", "points": 20, "q": "Сколько — это больше половины? <span class=\"c0-more\">Машинка получает число копий. Знак <code>//</code> делит и выбрасывает остаток: 7 // 2 — это 3. (В JavaScript: <code>Math.floor(7 / 2)</code>.) Сейчас она отдаёт просто половину. Одного не хватает.</span>", "hint": "Половина и ещё один.", "explain": "Посмотри на 4: нужны 3, значит, отказать может только одна, как и при трёх машинах. Поэтому берут нечётное число.", "example": "<p>Класс из 9 человек голосует за экскурсию.</p><ol><li>9 // 2 — это 4.</li><li>Больше половины: 4 + 1 = <b>5</b>.</li></ol>", "level": 3, "starter": {"py": "def majority(copies):\n    return copies // 2        # исправь строку: больше половины\n", "js": "function majority(copies) {\n  return Math.floor(copies / 2);   // исправь строку: больше половины\n}\n"}, "check": {"fn": "majority", "cases": [[[3], 2], [[5], 3], [[7], 4], [[4], 3], [[1], 1]]}}, {"id": "t7", "type": "code", "points": 20, "q": "Посчитай голоса. <span class=\"c0-more\">Каждая машина называет значение из своей копии. Отдавать его можно, только если так говорят больше половины, иначе ответ — \"wait\", «подожди». А сейчас машинка верит самому первому.</span>", "hint": "Половина всех — это <code>len(votes) / 2</code>, в JavaScript <code>votes.length / 2</code>.", "explain": "В последнем случае ничья. «Подожди» — вполне достойный ответ.", "example": "<p>Голоса за фильм: море, море, луна, море, луна.</p><ol><li>«Море» назвали 3 раза.</li><li>Половина от 5 — это 2,5, а 3 больше.</li><li>Смотрим <b>море</b>.</li></ol>", "level": 3, "starter": {"py": "def decide(votes):\n    for value in votes:\n        count = votes.count(value)    # сколько машин говорят то же самое?\n        if True:                      # исправь строку: это больше половины всех?\n            return value\n    return \"wait\"\n", "js": "function decide(votes) {\n  for (const value of votes) {\n    const count = votes.filter((v) => v === value).length;   // сколько машин говорят то же самое?\n    if (true) {                                              // исправь строку: это больше половины всех?\n      return value;\n    }\n  }\n  return \"wait\";\n}\n"}, "check": {"fn": "decide", "cases": [[[[80, 50, 50]], 50], [[[50, 50, 50, 80, 80]], 50], [[[1, 2, 3]], "wait"], [[[7, 7, 8, 8]], "wait"]]}}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/ru/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Инструменты безопасности, где всё доказуемо.</p>
+      </div>
+            <div>
+        <div class="colhead">Исправить ошибку</div>
+        <a href="/guides/repair-corrupted-zip/" hreflang="en">Повреждённый ZIP-файл</a>
+        <a href="/guides/zip-file-wont-open/" hreflang="en">ZIP не открывается</a>
+        <a href="/guides/central-directory-not-found/" hreflang="en">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/" hreflang="en">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/" hreflang="en">Unexpected end of archive</a>
+        <a href="/tools/zip-checker/" hreflang="en">Проверить ZIP в браузере</a>
+        <a href="/guides/" hreflang="en">Все руководства</a>
+      </div>
+      <div>
+        <div class="colhead">Продукты</div>
+        <a href="/studio/engine/" hreflang="en">Полный движок — бесплатно в браузере</a>
+        <a href="/engine/" hreflang="en">Как работает движок</a>
+        <a href="/recovery.html" hreflang="en">Проверяемое восстановление ZIP</a>
+        <a href="/mobile.html" hreflang="en">VERAQIS Archiver для Android</a>
+        <a href="/studio/" hreflang="en">VERAQIS Studio (в браузере)</a>
+        <a href="/download.html" hreflang="en">Загрузки и статус релизов</a>
+        <a href="/pricing.html" hreflang="en">Цены</a>
+      </div>
+      <div>
+        <div class="colhead">Доказательства</div>
+        <a href="/reference/evidence-model/" hreflang="en">Модель доказательств</a>
+        <a href="/testing.html" hreflang="en">Журнал тестов</a>
+        <a href="/research/" hreflang="en">Исследования</a>
+        <a href="/formats/zip/" hreflang="en">Справочник по формату ZIP</a>
+        <a href="/formats/" hreflang="en">Все справочники форматов</a>
+        <a href="/play/ru/">Игры о безопасности архивов</a>
+        <a href="/reference/" hreflang="en">Справочник и глоссарий</a>
+        <a href="/reports.html" hreflang="en">Отчёты и проверка</a>
+      </div>
+      <div>
+        <div class="colhead">Компания</div>
+        <a href="/about.html" hreflang="en">О VERAQIS</a>
+        <a href="/contact.html" hreflang="en">Контакты и поддержка</a>
+        <a href="/security.html" hreflang="en">Безопасность</a>
+        <a href="/changelog.html" hreflang="en">Журнал изменений</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · <span class="mono">v0.2.1 beta</span></p>
+  </div>
+</footer>
+</body>
+</html>

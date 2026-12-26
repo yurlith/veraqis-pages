@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>The phone book: names for people, numbers for machines | VERAQIS Academy</title>
+<meta name="description" content="You remember a name, the network needs a number. In between stands the biggest address book in the world. It is called DNS." />
+<link rel="canonical" href="https://veraqis.tech/academy/net-zero/phone-book/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/net-zero/phone-book/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/net-zero/phone-book/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/net-zero/phone-book/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="The phone book: names for people, numbers for machines" />
+<meta property="og:description" content="You remember a name, the network needs a number. In between stands the biggest address book in the world. It is called DNS." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/net-zero/phone-book/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Academy", "item": "https://veraqis.tech/academy/"}, {"@type": "ListItem", "position": 3, "name": "Networks and security from zero", "item": "https://veraqis.tech/academy/net-zero/"}, {"@type": "ListItem", "position": 4, "name": "The phone book: names for people, numbers for machines", "item": "https://veraqis.tech/academy/net-zero/phone-book/"}]}, {"@type": "LearningResource", "name": "The phone book: names for people, numbers for machines", "description": "You remember a name, the network needs a number. In between stands the biggest address book in the world. It is called DNS.", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Networks and security from zero", "url": "https://veraqis.tech/academy/net-zero/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header class="vh"><nav aria-label="Main">
+<a class="vlogo" href="/" aria-label="VERAQIS home"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Courses</span></a><a href="/academy/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D Lab</span></a><a href="/play/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Games</span></a><a href="/news/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>News</span></a><a href="/tools/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Tools</span></a></div>
+<div class="vactions"><a href="/academy/ru/net-zero/phone-book/" hreflang="ru" lang="ru" aria-label="RU: Русская версия" title="Русская версия">RU</a>
+<a class="vlogin" href="/academy/profile/#login" data-in="Profile"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9z M3.5 21q0-6 8.5-6t8.5 6"/></svg><span>Sign in</span></a>
+<a href="/#catalog" aria-label="Search catalog"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Menu" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button><a class="vfallback" href="/#catalog">All</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">All sections</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Close">×</button></div><div class="vmenu"><a href="/"><span>Home</span></a><a href="/#catalog"><span>Find a topic</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Learn</p><div class="vmenu"><a href="/academy/"><span>All courses</span></a><a href="/academy/path/"><span>The path: lessons and game</span></a><a href="/academy/computer-zero/lamp-and-bit/"><span>First lesson</span></a><a href="/academy/qc-lab/lab3d/"><span>3D lab</span></a><a href="/academy/qc-lab/q100/"><span>Q100 simulator</span></a><a href="/academy/code/"><span>Code: Python and JavaScript</span></a><a href="/academy/practice/"><span>Daily tasks and practice</span></a><a href="/academy/profile/"><span>My progress</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Practise and play</p><div class="vmenu"><a href="/play/neon-rift/"><span>Neon Rift</span></a><a href="/play/#arcade"><span>Mini-games</span></a><a href="/chain/"><span>Test blockchain</span></a><a href="/chain/requests/"><span>Ask a blockchain</span></a><a href="/chain/quantum/"><span>Quantum attacks on blockchains</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Tools</p><div class="vmenu"><a href="/studio/engine/"><span>Recover files</span></a><a href="/contracts/" hreflang="ru"><span>Contracts</span> <small class="ven">RU / DE</small></a><a href="/contracts/builder/"><span>Free smart contracts</span></a><a href="/contracts/check/"><span>Check a smart contract</span></a><a href="/mobile.html"><span>Android app</span></a><a href="/download.html"><span>Downloads</span></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Knowledge and help</p><div class="vmenu"><a href="/news/"><span>News</span></a><a href="/articles/"><span>Articles, one a day</span></a><a href="/guides/"><span>Guides</span></a><a href="/research/"><span>Research</span></a><a href="/docs.html"><span>Documentation</span></a><a href="/sqlite/"><span>SQLite</span></a><a href="/archives/"><span>Archives</span></a><a href="/contact.html"><span>Contact</span></a><a href="/privacy.html"><span>Privacy</span></a></div></div>
+</div></div><script type="module" src="/assets/account.js"></script></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/net-zero/">Networks and security from zero</a> · lesson 3 / 16</p>
+<h1>The phone book: names for people, numbers for machines</h1>
+<p class="lead">You remember a name, the network needs a number. In between stands the biggest address book in the world. It is called DNS.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/net/phone-book.jpg" alt="An open address book. On the left of each column are names such as shop.example, on the right are numbers such as 192.0.2.44." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">A name for you, a number for the machine.</figcaption></figure>
+<div class="ac-story"><p class="who">Why you need this</p><p>You type the name of a page, not its number. So somebody looks the number up for you, a hundred times a day. Who is it?</p><p><a href="#ac-widget">Hands first? Open the book ↓</a></p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>The contacts in your phone. You tap “Grandma” and do not think about her number. The phone looks into its book and dials for you.</p></div>
+<div class="ac-tiny"><p>You type a name. The computer asks the book and gets a number.</p><p class="ac-formula">shop.example → 192.0.2.44</p><p>Then it writes the number on the postcard and sends it.</p></div>
+<h2>A book on many shelves</h2><p>The address book of the internet is called <strong>DNS</strong>. It does not lie in one place: thousands of computers keep it together, each one its own pages. Such a computer is called a <strong>name server</strong>.</p><h2>A slip on the fridge</h2><p>Asking every time would be slow. So your computer writes the answer on a slip and keeps it for a while, say for five minutes. Then it throws the slip away and asks again: the house might have moved.</p><h2>Read the name from the right</h2><p>On an envelope the country is the most important line, and it stands at the end. Names work the same way. In <code>mail.library.example</code> the owner is <code>library.example</code>, and <code>mail</code> is just one of his rooms.</p><p>That is why <code>bank.safe-login.example</code> does not belong to the bank. It belongs to somebody who owns <code>safe-login.example</code> and called a room “bank”.</p><h2>Where it really happened</h2><p>On 4 October 2021 a faulty command cut Facebook off from the world. Its name servers were running, but no road led to them any more. The computers of the whole world asked: “Where is facebook.com?” and got no answer. It lasted from about 15:50 to 21:20, London winter time (UTC). The questions rose to about thirty times the usual number, because phones kept asking again.</p><p class="note">Sources: <a href="https://blog.cloudflare.com/october-2021-facebook-outage" rel="noopener">Cloudflare, 2021</a>; <a href="https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/" rel="noopener">Meta, 2021</a>.</p>
+<div class="ac-remember"><p>A name for people, a number for machines. DNS turns one into the other.</p></div>
+<p class="ac-can">Say who a page belongs to just by looking at its name. Next: the house is found, but which door is the right one?</p></div>
+<h2>Try it</h2>
+<div id="ac-widget"><noscript>This part needs JavaScript.</noscript></div>
+<h2>Tasks</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Lesson complete: <strong>number found ✓</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/net-zero/house-numbers/">← House numbers: addresses and the router</a><a class="btn primary" href="/academy/net-zero/doors/">Doors: one house, many ports →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "net-zero", "slug": "phone-book", "badge": "Keeper of the book", "bonus": 50, "widget": {"name": "n0-book", "opts": {}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "You give DNS a name. What do you get back?", "level": 1, "options": ["A photo of the house", "The number of the house", "The owner’s phone"], "digest": "4db5deff3c7938d500eb131ea4e3e8ee09e5a6b60881d343c94faa5e1ae967c7"}, {"id": "t2", "type": "input", "points": 10, "q": "A page of the book: <code>zoo.example → 203.0.113.5</code>, <code>books.example → 198.51.100.4</code>, <code>news.example → 203.0.113.18</code>. Which number does the computer write on a card to books.example?", "hint": "Find the name, then read what stands to the right of it.", "example": "<p>Which number belongs to zoo.example?</p><ol><li>Find the line zoo.example.</li><li>To the right of the arrow: <b>203.0.113.5</b>.</li></ol>", "level": 2, "kind": "text", "digest": "b310fb6d140afa3361a36735249359d84632642e215881c4c2033dd2d0757410"}, {"id": "t3", "type": "choice", "points": 10, "q": "The shop’s computer is running, but the name server that keeps its page does not answer. What does a new visitor see?", "hint": "He has only the name. What is he missing?", "level": 2, "options": ["The shop as usual", "“Page not found”, as if the shop had vanished", "Somebody else’s shop"], "digest": "bcc70488ce7758e23d4e32d47efbea2d20ca98a210cb93e8f4f58ae5c1201d91"}, {"id": "t4", "type": "choice", "points": 10, "q": "A letter invites you to <code>library.free-books.example</code>. Who owns this page?", "hint": "Take the last two parts.", "explain": "“library” is only the name of a room here.", "level": 2, "options": ["library.example", "free-books.example", "library.free-books"], "digest": "69d2df74faf7be1af2f27c46f8728fc8ed8b35460d48c727f3d43ca54eeab094"}, {"id": "t5", "type": "input", "points": 10, "q": "The slip with the answer is valid for 5 minutes. You visit the shop at 12:00, 12:01, 12:03 and 12:07. How many times does the computer ask the book?", "hint": "The first slip is good until 12:05.", "example": "<p>A slip is valid for 10 minutes. Visits at 9:00, 9:08 and 9:15.</p><ol><li>9:00: no slip yet, ask. It is good until 9:10.</li><li>9:08: the slip is still good.</li><li>9:15: too old, ask again. Together: <b>2</b> times.</li></ol>", "level": 2, "kind": "num", "digest": "f69b1b03a6ad346d2158def026da7d195dabae6c074773882838d5f15e02bb48"}, {"id": "t6", "type": "code", "points": 20, "q": "Look a name up. <span class=\"c0-more\">The book is a <strong>dictionary</strong>: to every name belongs a number. The machine should hand out the number. If the name is not in the book, the answer is a question mark.</span>", "hint": "Python: <code>book.get(name, \"?\")</code>, “take the number, and if there is none, a question mark”. JavaScript: <code>book[name] ?? \"?\"</code>.", "example": "<p>A dictionary of colours: apple is green, plum is blue.</p><ol><li>Python: <code>colours.get(\"plum\", \"?\")</code>.</li><li>JavaScript: <code>colours[\"plum\"] ?? \"?\"</code>.</li><li>Both give <b>blue</b>. For a pear you get <b>?</b>.</li></ol>", "level": 3, "starter": {"py": "def find(book, name):\n    address = \"?\"             # fix this line: look into the book\n    return address\n", "js": "function find(book, name) {\n  const address = \"?\";        // fix this line: look into the book\n  return address;\n}\n"}, "check": {"fn": "find", "cases": [[[{"shop.example": "192.0.2.44", "zoo.example": "203.0.113.5"}, "shop.example"], "192.0.2.44"], [[{"shop.example": "192.0.2.44", "zoo.example": "203.0.113.5"}, "zoo.example"], "203.0.113.5"], [[{"shop.example": "192.0.2.44", "zoo.example": "203.0.113.5"}, "moon.example"], "?"]]}}, {"id": "t7", "type": "code", "points": 20, "q": "Who owns this page? <span class=\"c0-more\">The machine cuts the name at the dots and should keep only the last two parts. Now it keeps them all.</span>", "hint": "Counting from the end uses a minus: <code>parts[-2:]</code> in Python, <code>parts.slice(-2)</code> in JavaScript.", "explain": "A useful tool for every letter with a link. Some endings have two parts, such as co.uk; there you take three.", "example": "<p>The last three days of a week.</p><ol><li>Python: <code>days[-3:]</code>.</li><li>JavaScript: <code>days.slice(-3)</code>.</li><li>You get <b>Friday, Saturday, Sunday</b>.</li></ol>", "level": 3, "starter": {"py": "def owner(name):\n    parts = name.split(\".\")   # \"a.b.c\" becomes \"a\", \"b\", \"c\"\n    last_two = parts          # fix this line: only the last two\n    return \".\".join(last_two)\n", "js": "function owner(name) {\n  const parts = name.split(\".\");   // \"a.b.c\" becomes \"a\", \"b\", \"c\"\n  const lastTwo = parts;           // fix this line: only the last two\n  return lastTwo.join(\".\");\n}\n"}, "check": {"fn": "owner", "cases": [[["mail.library.example"], "library.example"], [["bank.safe-login.example"], "safe-login.example"], [["shop.example"], "shop.example"]]}}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Proof-first safety tools.</p>
+      </div>
+      <div>
+        <div class="colhead">Fix an error</div>
+        <a href="/guides/repair-corrupted-zip/">Corrupted ZIP file</a>
+        <a href="/guides/zip-file-wont-open/">A ZIP that will not open</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/guides/compressed-zipped-folder-is-invalid/">“Compressed (zipped) Folder is invalid”</a>
+        <a href="/guides/7-zip-errors/">7-Zip error messages</a>
+        <a href="/guides/tar-gz-errors/">tar / gzip: unexpected end of file</a>
+        <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
+        <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Repair a file</div>
+        <a href="/engine/structural-repair/">ZIP, TAR, GZIP, ISO repair</a>
+        <a href="/engine/repair-pdf/">Repair a PDF</a>
+        <a href="/engine/recover-office-documents/">Recover DOCX, XLSX, PPTX</a>
+        <a href="/engine/recover-sqlite-database/">Recover a SQLite database</a>
+        <a href="/engine/7z-recovery/">Recover a 7z archive</a>
+        <a href="/engine/open-rar-online/">Open a RAR file online</a>
+        <a href="/engine/check-file-integrity/">Check if a file is corrupted</a>
+        <a href="/tools/">All browser tools</a>
+      </div>
+      <div>
+        <div class="colhead">Products</div>
+        <a href="/studio/engine/">Full engine — free in your browser</a>
+        <a href="/engine/">How the engine works</a>
+        <a href="/recovery.html">Verified ZIP recovery</a>
+        <a href="/mobile.html">VERAQIS Archiver for Android</a>
+        <a href="/studio/">VERAQIS Studio (in-browser)</a>
+        <a href="/download.html">Downloads &amp; release status</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <div class="colhead">Evidence</div>
+        <a href="/reference/evidence-model/">Evidence model</a>
+        <a href="/testing.html">Test record</a>
+        <a href="/research/">Research</a>
+        <a href="/formats/zip/">ZIP format reference</a>
+        <a href="/formats/">All format references</a>
+        <a href="/play/">Archive safety games</a>
+        <a href="/reference/">Reference &amp; glossary</a>
+        <a href="/reports.html">Reports &amp; verification</a>
+      </div>
+      <div>
+        <div class="colhead">Company</div>
+        <a href="/about.html">About VERAQIS</a>
+        <a href="/contact.html">Contact / Support</a>
+        <a href="/security.html">Security</a>
+        <a href="/changelog.html">Changelog</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · offline-first, no telemetry · <span class="mono">v0.2.1 beta</span> ·
+      this site is statically hosted and does not upload files or send telemetry.
+      <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>

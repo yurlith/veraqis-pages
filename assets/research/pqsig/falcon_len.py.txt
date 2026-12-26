@@ -1,0 +1,6 @@
+"""The length of a Falcon-512 seal changes from letter to letter.  ./v/bin/python falcon_len.py > raw_falcon.json"""
+import ctypes as C, json, statistics as S
+L = C.CDLL('/home/claude/out/pqc/bench/liboqs/build/lib/liboqs.so'); L.OQS_init(); L.OQS_SIG_new.restype = C.c_void_p
+p = C.c_void_p(L.OQS_SIG_new(b'Falcon-512')); pk, sk, sg, n = C.create_string_buffer(897), C.create_string_buffer(1281), C.create_string_buffer(752), C.c_size_t(); assert L.OQS_SIG_keypair(p, pk, sk) == 0; t = []
+for i in range(3000): m = b'letter %d' % i; assert L.OQS_SIG_sign(p, sg, C.byref(n), m, C.c_size_t(len(m)), sk) == 0; t.append(n.value)
+print(json.dumps({'scheme': 'Falcon-512', 'seals': 3000, 'shortest': min(t), 'median': S.median(t), 'longest': max(t)}))

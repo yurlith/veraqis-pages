@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>The night watch: finding the line that does not fit | VERAQIS Academy</title>
+<meta name="description" content="Every computer keeps a diary of who came and when. Most lines are boring, and that is a good thing: one that is not boring stands out at once." />
+<link rel="canonical" href="https://veraqis.tech/academy/net-zero/night-watch/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/net-zero/night-watch/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/net-zero/night-watch/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/net-zero/night-watch/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="The night watch: finding the line that does not fit" />
+<meta property="og:description" content="Every computer keeps a diary of who came and when. Most lines are boring, and that is a good thing: one that is not boring stands out at once." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/net-zero/night-watch/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Academy", "item": "https://veraqis.tech/academy/"}, {"@type": "ListItem", "position": 3, "name": "Networks and security from zero", "item": "https://veraqis.tech/academy/net-zero/"}, {"@type": "ListItem", "position": 4, "name": "The night watch: finding the line that does not fit", "item": "https://veraqis.tech/academy/net-zero/night-watch/"}]}, {"@type": "LearningResource", "name": "The night watch: finding the line that does not fit", "description": "Every computer keeps a diary of who came and when. Most lines are boring, and that is a good thing: one that is not boring stands out at once.", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Networks and security from zero", "url": "https://veraqis.tech/academy/net-zero/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header class="vh"><nav aria-label="Main">
+<a class="vlogo" href="/" aria-label="VERAQIS home"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Courses</span></a><a href="/academy/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D Lab</span></a><a href="/play/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Games</span></a><a href="/news/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>News</span></a><a href="/tools/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Tools</span></a></div>
+<div class="vactions"><a href="/academy/ru/net-zero/night-watch/" hreflang="ru" lang="ru" aria-label="RU: Русская версия" title="Русская версия">RU</a>
+<a class="vlogin" href="/academy/profile/#login" data-in="Profile"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9z M3.5 21q0-6 8.5-6t8.5 6"/></svg><span>Sign in</span></a>
+<a href="/#catalog" aria-label="Search catalog"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Menu" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button><a class="vfallback" href="/#catalog">All</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">All sections</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Close">×</button></div><div class="vmenu"><a href="/"><span>Home</span></a><a href="/#catalog"><span>Find a topic</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Learn</p><div class="vmenu"><a href="/academy/"><span>All courses</span></a><a href="/academy/path/"><span>The path: lessons and game</span></a><a href="/academy/computer-zero/lamp-and-bit/"><span>First lesson</span></a><a href="/academy/qc-lab/lab3d/"><span>3D lab</span></a><a href="/academy/qc-lab/q100/"><span>Q100 simulator</span></a><a href="/academy/code/"><span>Code: Python and JavaScript</span></a><a href="/academy/practice/"><span>Daily tasks and practice</span></a><a href="/academy/profile/"><span>My progress</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Practise and play</p><div class="vmenu"><a href="/play/neon-rift/"><span>Neon Rift</span></a><a href="/play/#arcade"><span>Mini-games</span></a><a href="/chain/"><span>Test blockchain</span></a><a href="/chain/requests/"><span>Ask a blockchain</span></a><a href="/chain/quantum/"><span>Quantum attacks on blockchains</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Tools</p><div class="vmenu"><a href="/studio/engine/"><span>Recover files</span></a><a href="/contracts/" hreflang="ru"><span>Contracts</span> <small class="ven">RU / DE</small></a><a href="/contracts/builder/"><span>Free smart contracts</span></a><a href="/contracts/check/"><span>Check a smart contract</span></a><a href="/mobile.html"><span>Android app</span></a><a href="/download.html"><span>Downloads</span></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Knowledge and help</p><div class="vmenu"><a href="/news/"><span>News</span></a><a href="/articles/"><span>Articles, one a day</span></a><a href="/guides/"><span>Guides</span></a><a href="/research/"><span>Research</span></a><a href="/docs.html"><span>Documentation</span></a><a href="/sqlite/"><span>SQLite</span></a><a href="/archives/"><span>Archives</span></a><a href="/contact.html"><span>Contact</span></a><a href="/privacy.html"><span>Privacy</span></a></div></div>
+</div></div><script type="module" src="/assets/account.js"></script></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/net-zero/">Networks and security from zero</a> · lesson 13 / 16</p>
+<h1>The night watch: finding the line that does not fit</h1>
+<p class="lead">Every computer keeps a diary of who came and when. Most lines are boring, and that is a good thing: one that is not boring stands out at once.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/net/night-watch.jpg" alt="A printed list with times and addresses, a magnifying glass on it and a white mug next to it." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">Twelve calm lines. Or eleven?</figcaption></figure>
+<div class="ac-story"><p class="who">Why you need this</p><p>The thief did not break anything. He had a key, came at night and closed the door behind him. How will you ever find out that he was there?</p><p><a href="#ac-widget">Hands first? Read the diary ↓</a></p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>A night watchman walks his round and writes down everything: 21:00 quiet, 22:00 the baker brought flour, 23:00 quiet. After a month he knows his street by heart. When a van stands at the back entrance at 3:12, he does not need to think for long.</p></div>
+<div class="ac-tiny"><p>Three lines from the diary of a shop:</p><p class="ac-formula">21:04 &nbsp; 192.0.2.21 &nbsp;&nbsp;&nbsp;&nbsp; login ok<br>03:12 &nbsp; 203.0.113.66 &nbsp; login ok<br>08:02 &nbsp; 192.0.2.21 &nbsp;&nbsp;&nbsp;&nbsp; login ok</p><p>All three say “ok”. But who works at the shop at three in the morning, and from another town?</p></div>
+<h2>The diary is called a log</h2><p>The list of events that a computer writes is called a <strong>log</strong>. In it stand the time, the address and what happened. Nobody reads a million lines with his eyes; programs search them. But what to search for, a person has to tell them.</p><h2>First learn what is normal</h2><p>“Strange” means “different from usual”. So first look at an ordinary week: when do your people come, and from where? Then three questions are enough. An unusual <strong>time</strong>? An unusual <strong>place</strong>? An unusual <strong>number</strong>?</p><h2>The most alarming pattern</h2><p>Two failures and then a success: somebody mistyped his password. Forty failures in a row and then a success: somebody has <strong>guessed</strong> it. This one line in green is more important than the forty red ones before it.</p><h2>What to do when you have found it</h2><p>First shut the door: throw the guest out and lock the account. Then change the password. Then read on in the log: what did he touch? And do not wipe anything, you will still need the traces.</p><h2>Where it really happened</h2><p>Mandiant is called when something has happened. In the cases of 2025 half of the intruders had been inside unnoticed for 14 days or more. The year before it was 11. And only in 52 of every 100 cases did the owners notice it first themselves; the others heard it from somebody else.</p><p>And how many knock? The British consumer organisation Which? set up a home with smart devices as a test. In a single week strangers tried 2,684 times to guess the factory passwords of five devices.</p><p class="note">Sources: <a href="https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026" rel="noopener">Mandiant M-Trends 2026</a>; <a href="https://www.gov.uk/government/news/new-laws-to-protect-consumers-from-cyber-criminals-come-into-force-in-the-uk" rel="noopener">Which?, quoted by the British government</a>.</p>
+<div class="ac-remember"><p>Know what is normal, and the odd line finds you.</p></div>
+<p class="ac-can">Find a guest in the log by time, place and number. Next: what if the notebook itself is lost?</p></div>
+<h2>Try it</h2>
+<div id="ac-widget"><noscript>This part needs JavaScript.</noscript></div>
+<h2>Tasks</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Lesson complete: <strong>the odd line is found ✓</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/net-zero/crowd-at-the-door/">← A crowd at the door: when there are too many callers</a><a class="btn primary" href="/academy/net-zero/many-copies/">Many copies: one list, several machines →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "net-zero", "slug": "night-watch", "badge": "Night watchman", "bonus": 50, "widget": {"name": "n0-log", "opts": {}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "The office works from 8 to 18. Which line do you look at more closely?", "level": 1, "options": ["09:15 log-in from the office", "03:40 log-in from the office", "17:20 log-in from the office"], "digest": "4db5deff3c7938d500eb131ea4e3e8ee09e5a6b60881d343c94faa5e1ae967c7"}, {"id": "t2", "type": "input", "points": 10, "q": "The log under the question: how many failures came from the address 203.0.113.66?", "hint": "Press the buttons to leave only the lines you need.", "example": "<p>Lines: A failed, B ok, A failed, A ok.</p><ol><li>Leave only A: failed, failed, ok.</li><li>Failures among them: <b>2</b>.</li></ol>", "level": 2, "kind": "num", "digest": "27295d160dee45baee2fdaa86241bf9752ae1ac3ccd1c85c4f52b400ce6ce748"}, {"id": "t3", "type": "choice", "points": 10, "q": "From one address: 40 failures within two minutes, then a success. What does it look like?", "hint": "How fast can a person type?", "level": 2, "options": ["Somebody has forgotten his glasses", "Somebody has guessed the password", "An ordinary morning"], "digest": "bcc70488ce7758e23d4e32d47efbea2d20ca98a210cb93e8f4f58ae5c1201d91"}, {"id": "t4", "type": "input", "points": 10, "q": "From one address there were 50 attempts, 45 of them failed. What share is that, in percent?", "hint": "How many would it be out of 100?", "example": "<p>Of 20 attempts 5 failed.</p><ol><li>20 fits into 100 five times.</li><li>5 × 5 = 25.</li><li>So <b>25</b> percent.</li></ol>", "level": 2, "kind": "num", "digest": "3445240a30b15249178694f9bc8ee8da48dc9819f0c9d2fd08079f379d8faae9"}, {"id": "t5", "type": "choice", "points": 10, "q": "At 03:12 a stranger logged in, and he is still inside. What do you do first?", "hint": "Is the door still open?", "level": 2, "options": ["Delete the log, it is frightening", "Lock the account and throw him out", "Go to bed, tomorrow is another day"], "digest": "3d125ddf0548ee1b874d69e5fc7ae88a23615740c712e3e955029ae8a4b9bb2f"}, {"id": "t6", "type": "code", "points": 20, "q": "What share of failures? <span class=\"c0-more\">The log is a list of pairs: address and \"ok\" or \"failed\". The machine counts all lines of one address and the failures among them. In the end it should give back the percentage. Now it gives back only the number of failures. (Whole numbers are enough: <code>//</code> in Python, <code>Math.floor(…)</code> in JavaScript.)</span>", "hint": "Percent: <code>failed * 100</code>, divided by <code>total</code>.", "example": "<p>3 of 4 windows are open. How many percent?</p><ol><li>3 × 100 = 300.</li><li>300 : 4 = <b>75</b> percent.</li></ol>", "level": 3, "starter": {"py": "def share(log, address):\n    total = 0\n    failed = 0\n    for who, result in log:\n        if who == address:\n            total = total + 1\n            if result == \"failed\":\n                failed = failed + 1\n    if total == 0:\n        return 0\n    return failed             # fix this line: failures of all, times 100\n", "js": "function share(log, address) {\n  let total = 0;\n  let failed = 0;\n  for (const [who, result] of log) {\n    if (who === address) {\n      total = total + 1;\n      if (result === \"failed\") {\n        failed = failed + 1;\n      }\n    }\n  }\n  if (total === 0) {\n    return 0;\n  }\n  return failed;              // fix this line: failures of all, times 100\n}\n"}, "check": {"fn": "share", "cases": [[[[["A", "failed"], ["B", "ok"], ["A", "failed"], ["A", "ok"], ["A", "failed"]], "A"], 75], [[[["A", "failed"], ["B", "ok"]], "B"], 0], [[[["C", "failed"], ["C", "failed"]], "C"], 100], [[[["A", "ok"]], "Z"], 0]]}}, {"id": "t7", "type": "code", "points": 20, "q": "Find the odd line. <span class=\"c0-more\">Each line has an hour and an address. A line is odd if it was night (before 6 o’clock) <strong>and</strong> the address is not one of yours. The machine gives back the number of the first such line, counted from 0, or -1. Now it stumbles over every night line, even your own.</span>", "hint": "You know both parts: <code>and</code> / <code>&amp;&amp;</code> from lesson 9 and “not in the list” from lesson 4.", "explain": "That is an alarm bell in seven lines.", "example": "<p>Whose umbrella is it? It is black and has no name on it.</p><ol><li>Umbrella 0: black, with a name. No.</li><li>Umbrella 1: red, without a name. No.</li><li>Umbrella 2: black, without a name. Yes: <b>2</b>.</li></ol>", "level": 3, "starter": {"py": "def odd_line(log, ours):\n    for number, line in enumerate(log):\n        hour, address = line\n        if hour < 6:                      # add: and the address is not one of ours\n            return number\n    return -1\n", "js": "function odd_line(log, ours) {\n  for (let number = 0; number < log.length; number++) {\n    const [hour, address] = log[number];\n    if (hour < 6) {                       // add: and the address is not one of ours\n      return number;\n    }\n  }\n  return -1;\n}\n"}, "check": {"fn": "odd_line", "cases": [[[[[21, "192.0.2.21"], [2, "192.0.2.35"], [3, "203.0.113.66"], [8, "192.0.2.21"]], ["192.0.2.21", "192.0.2.35"]], 2], [[[[9, "203.0.113.66"], [10, "192.0.2.21"]], ["192.0.2.21"]], -1], [[[[4, "198.51.100.9"]], []], 0]]}}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Proof-first safety tools.</p>
+      </div>
+      <div>
+        <div class="colhead">Fix an error</div>
+        <a href="/guides/repair-corrupted-zip/">Corrupted ZIP file</a>
+        <a href="/guides/zip-file-wont-open/">A ZIP that will not open</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/guides/compressed-zipped-folder-is-invalid/">“Compressed (zipped) Folder is invalid”</a>
+        <a href="/guides/7-zip-errors/">7-Zip error messages</a>
+        <a href="/guides/tar-gz-errors/">tar / gzip: unexpected end of file</a>
+        <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
+        <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Repair a file</div>
+        <a href="/engine/structural-repair/">ZIP, TAR, GZIP, ISO repair</a>
+        <a href="/engine/repair-pdf/">Repair a PDF</a>
+        <a href="/engine/recover-office-documents/">Recover DOCX, XLSX, PPTX</a>
+        <a href="/engine/recover-sqlite-database/">Recover a SQLite database</a>
+        <a href="/engine/7z-recovery/">Recover a 7z archive</a>
+        <a href="/engine/open-rar-online/">Open a RAR file online</a>
+        <a href="/engine/check-file-integrity/">Check if a file is corrupted</a>
+        <a href="/tools/">All browser tools</a>
+      </div>
+      <div>
+        <div class="colhead">Products</div>
+        <a href="/studio/engine/">Full engine — free in your browser</a>
+        <a href="/engine/">How the engine works</a>
+        <a href="/recovery.html">Verified ZIP recovery</a>
+        <a href="/mobile.html">VERAQIS Archiver for Android</a>
+        <a href="/studio/">VERAQIS Studio (in-browser)</a>
+        <a href="/download.html">Downloads &amp; release status</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <div class="colhead">Evidence</div>
+        <a href="/reference/evidence-model/">Evidence model</a>
+        <a href="/testing.html">Test record</a>
+        <a href="/research/">Research</a>
+        <a href="/formats/zip/">ZIP format reference</a>
+        <a href="/formats/">All format references</a>
+        <a href="/play/">Archive safety games</a>
+        <a href="/reference/">Reference &amp; glossary</a>
+        <a href="/reports.html">Reports &amp; verification</a>
+      </div>
+      <div>
+        <div class="colhead">Company</div>
+        <a href="/about.html">About VERAQIS</a>
+        <a href="/contact.html">Contact / Support</a>
+        <a href="/security.html">Security</a>
+        <a href="/changelog.html">Changelog</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · offline-first, no telemetry · <span class="mono">v0.2.1 beta</span> ·
+      this site is statically hosted and does not upload files or send telemetry.
+      <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>

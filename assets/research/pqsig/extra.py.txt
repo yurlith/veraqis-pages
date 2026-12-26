@@ -1,0 +1,33 @@
+"""How often ML-DSA throws an answer away, and what the oldest seal (Lamport) and the ladder (Winternitz) really weigh.  ./v/bin/python extra.py > raw_extra.json"""
+import collections, hashlib, json, os, random, statistics as S, sys, time
+from dilithium_py.ml_dsa import ML_DSA_44, ML_DSA_65, ML_DSA_87
+from dilithium_py.ml_dsa.ml_dsa import ML_DSA
+n = [0]; old = ML_DSA._expand_mask_vector
+def count(self, *a): n[0] += 1; return old(self, *a)
+ML_DSA._expand_mask_vector = count; out = {'ml_dsa_attempts': []}
+for name, A, runs in (('ML-DSA-44', ML_DSA_44, 1000), ('ML-DSA-65', ML_DSA_65, 600), ('ML-DSA-87', ML_DSA_87, 600)):
+    pk, sk = A.keygen(); t = []
+    for i in range(runs): n[0] = 0; A.sign(sk, i.to_bytes(4, 'big')); t.append(n[0])
+    out['ml_dsa_attempts'].append({'scheme': name, 'seals': runs, 'mean': round(S.mean(t), 2), 'at_first_try_percent': round(100 * t.count(1) / runs, 1), 'median': S.median(t), 'most': max(t), 'histogram': dict(sorted(collections.Counter(t).items()))}); print(out['ml_dsa_attempts'][-1], file=sys.stderr)
+H = lambda b: hashlib.sha256(b).digest()
+def lamport():
+    sk = [[os.urandom(32), os.urandom(32)] for _ in range(256)]; pk = [[H(a), H(b)] for a, b in sk]; bits = lambda m: [(H(m)[i // 8] >> (7 - i % 8)) & 1 for i in range(256)]
+    sign = lambda m: [sk[i][b] for i, b in enumerate(bits(m))]; ver = lambda m, s: all(H(s[i]) == pk[i][b] for i, b in enumerate(bits(m))); return sk, pk, sign, ver
+sk, pk, sign, ver = lamport(); g = sign(b'letter'); assert ver(b'letter', g) and not ver(b'lettes', g)
+two = []      # how many boxes stand open after k different letters
+for k in (1, 2, 3, 5, 10):
+    r = []
+    for _ in range(200):
+        seen = [set() for _ in range(256)]
+        for _ in range(k):
+            d = H(os.urandom(16))
+            for i in range(256): seen[i].add((d[i // 8] >> (7 - i % 8)) & 1)
+        r.append(sum(len(x) == 2 for x in seen))
+    two.append({'letters': k, 'pairs_fully_open_of_256': round(S.mean(r), 1)})
+out['lamport'] = {'public_key': sum(len(x) for p in pk for x in p), 'secret_key': sum(len(x) for p in sk for x in p), 'signature': sum(map(len, g)), 'reuse': two}
+def wots(w):
+    lg = {4: 2, 16: 4, 256: 8}[w]; l1 = 256 // lg; m = l1 * (w - 1); l2 = 1
+    while w ** l2 <= m: l2 += 1
+    return {'steps_in_a_ladder': w, 'ladders_for_the_message': l1, 'ladders_for_the_checksum': l2, 'signature': (l1 + l2) * 32, 'hashes_for_all_ladders': (l1 + l2) * (w - 1)}
+out['winternitz'] = [wots(w) for w in (4, 16, 256)]; out['merkle_path_bytes'] = {str(2 ** h): h * 32 for h in (3, 10, 20)}
+print(json.dumps(out, indent=1))

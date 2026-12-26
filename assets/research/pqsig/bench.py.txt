@@ -1,0 +1,70 @@
+"""Real measurements of signature schemes on one machine.  ./v/bin/python bench.py > raw_c.json
+Libraries: liboqs (built from source), pyca/cryptography (bundled OpenSSL), dilithium-py and slh-dsa (pure Python, only for cross-checks).
+Every time is the median of N runs in one thread; the fastest run is kept as well, because other programs use the same two cores."""
+import ctypes as C, json, os, platform, random, statistics as S, sys, time
+from cryptography.hazmat.primitives.asymmetric import ed25519, ec, rsa, padding, mldsa
+from cryptography.hazmat.primitives import hashes, serialization as ser
+from cryptography.hazmat.backends.openssl import backend
+import cryptography
+L = C.CDLL('/home/claude/out/pqc/bench/liboqs/build/lib/liboqs.so'); L.OQS_init(); L.OQS_version.restype = C.c_char_p
+class SIG(C.Structure): _fields_ = [('name', C.c_char_p), ('ver', C.c_char_p), ('lvl', C.c_uint8), ('euf', C.c_bool), ('suf', C.c_bool), ('ctx', C.c_bool), ('pk', C.c_size_t), ('sk', C.c_size_t), ('sig', C.c_size_t)]
+L.OQS_SIG_new.restype = C.POINTER(SIG); L.OQS_SIG_new.argtypes = [C.c_char_p]; L.OQS_SIG_alg_identifier.restype = C.c_char_p; L.OQS_SIG_alg_identifier.argtypes = [C.c_size_t]
+MSG = random.Random(1).randbytes(1024); rnd = random.Random(2)
+def clock(f, budget=1.2, lo=9, hi=600):
+    f(); t = []; end = time.perf_counter() + budget
+    while len(t) < lo or (time.perf_counter() < end and len(t) < hi): a = time.perf_counter_ns(); f(); t.append(time.perf_counter_ns() - a)
+    return {'median_us': round(S.median(t) / 1e3, 2), 'best_us': round(min(t) / 1e3, 2), 'p90_us': round(sorted(t)[int(.9 * (len(t) - 1))] / 1e3, 2), 'runs': len(t)}
+def flip(b, i): b = bytearray(b); b[i // 8] ^= 1 << (i % 8); return bytes(b)
+def tamper(verify, pk, sig, n):      # one changed bit in the message, in the seal or in the public key: how many are still accepted?
+    assert verify(MSG, sig, pk); out = {}
+    for what, blob in (('message', MSG), ('signature', sig), ('public_key', pk)):
+        bits = rnd.sample(range(len(blob) * 8), min(n, len(blob) * 8)); ok = 0
+        for i in bits:
+            x = flip(blob, i)
+            try: ok += bool(verify(*((x, sig, pk) if what == 'message' else (MSG, x, pk) if what == 'signature' else (MSG, sig, x))))
+            except Exception: pass
+        out[what] = {'tried': len(bits), 'accepted': ok}
+    return out
+class Oqs:
+    def __init__(s, name):
+        s.name = name; s.p = L.OQS_SIG_new(name.encode()); assert s.p, name; s.o = s.p.contents; s.pk, s.sk, s.sg = (C.create_string_buffer(n) for n in (s.o.pk, s.o.sk, s.o.sig)); s.n = C.c_size_t()
+    def keys(s): assert L.OQS_SIG_keypair(s.p, s.pk, s.sk) == 0
+    def sign(s, m=MSG): assert L.OQS_SIG_sign(s.p, s.sg, C.byref(s.n), m, C.c_size_t(len(m)), s.sk) == 0; return s.sg.raw[:s.n.value]
+    def verify(s, m, g, pk): return L.OQS_SIG_verify(s.p, m, C.c_size_t(len(m)), g, C.c_size_t(len(g)), pk) == 0
+names = [L.OQS_SIG_alg_identifier(i).decode() for i in range(L.OQS_SIG_alg_count())]
+want = ['ML-DSA-44', 'ML-DSA-65', 'ML-DSA-87', 'Falcon-512', 'Falcon-1024'] + [n for n in names if n.startswith('SLH_DSA_PURE_SHA2_')] + [n for n in names if n.startswith('SLH_DSA_PURE_SHAKE_') and '128' in n] + [n for n in ('MAYO-1', 'MAYO-2', 'OV-Is', 'OV-Ip') if n in names]
+if '--list' in sys.argv: print(names); sys.exit()
+res = []
+def add(lib, name, sizes, k, s, v, t, note=''): res.append({'library': lib, 'scheme': name, **sizes, 'keygen': k, 'sign': s, 'verify': v, 'tamper': t, 'note': note}); print(name, lib, sizes, k['median_us'], s['median_us'], v['median_us'], t, file=sys.stderr, flush=True)
+for n in want:
+    a = Oqs(n); a.keys(); g = a.sign(); pk = a.pk.raw; slow = 'SLH' in n; add('liboqs', n, {'public_key': a.o.pk, 'secret_key': a.o.sk, 'signature': len(g), 'signature_max': a.o.sig}, clock(a.keys), clock(a.sign), clock(lambda: a.verify(MSG, g, pk)), tamper(a.verify, pk, g, 100 if slow else 400))
+def pyca(name, make, sign, verify, pub, priv):
+    key = make(); g = sign(key); p = pub(key); V = lambda m, s, pk: (verify(pk, s, m), True)[1]
+    add('cryptography', name, {'public_key': len(p), 'secret_key': len(priv(key)), 'signature': len(g)}, clock(make, 2.5), clock(lambda: sign(key)), clock(lambda: V(MSG, g, p)), tamper(V, p, g, 400)); return key
+RAW = (ser.Encoding.Raw, ser.PublicFormat.Raw); rawpriv = lambda k: k.private_bytes_raw()
+pyca('Ed25519', ed25519.Ed25519PrivateKey.generate, lambda k: k.sign(MSG), lambda p, s, m: ed25519.Ed25519PublicKey.from_public_bytes(p).verify(s, m), lambda k: k.public_key().public_bytes(*RAW), rawpriv)
+from cryptography.hazmat.primitives.asymmetric.utils import decode_dss_signature as dec, encode_dss_signature as enc
+E = ec.ECDSA(hashes.SHA256()); P = ec.SECP256R1()
+def es(k): r, s = dec(k.sign(MSG, E)); return r.to_bytes(32, 'big') + s.to_bytes(32, 'big')
+pyca('ECDSA P-256', lambda: ec.generate_private_key(P), es, lambda p, s, m: ec.EllipticCurvePublicKey.from_encoded_point(P, p).verify(enc(int.from_bytes(s[:32], 'big'), int.from_bytes(s[32:], 'big')), m, E), lambda k: k.public_key().public_bytes(ser.Encoding.X962, ser.PublicFormat.CompressedPoint), lambda k: k.private_numbers().private_value.to_bytes(32, 'big'))
+PSS = padding.PSS(padding.MGF1(hashes.SHA256()), 32); H = hashes.SHA256()
+pyca('RSA-2048', lambda: rsa.generate_private_key(65537, 2048), lambda k: k.sign(MSG, PSS, H), lambda p, s, m: rsa.RSAPublicNumbers(65537, int.from_bytes(p, 'big')).public_key().verify(s, m, PSS, H), lambda k: k.public_key().public_numbers().n.to_bytes(256, 'big'), lambda k: k.private_bytes(ser.Encoding.DER, ser.PrivateFormat.TraditionalOpenSSL, ser.NoEncryption()))
+for lv in (44, 65, 87):
+    Pr, Pu = getattr(mldsa, f'MLDSA{lv}PrivateKey'), getattr(mldsa, f'MLDSA{lv}PublicKey')
+    pyca(f'ML-DSA-{lv}', Pr.generate, lambda k: k.sign(MSG), lambda p, s, m, Pu=Pu: Pu.from_public_bytes(p).verify(s, m), lambda k: k.public_key().public_bytes_raw(), rawpriv)
+# cross-checks: a seal made by one library must be accepted by another one
+cross = []
+def ok(a, b, f):
+    try: r = bool(f())
+    except Exception as e: r = repr(e)
+    cross.append({'made_by': a, 'checked_by': b, 'accepted': r}); print(a, '->', b, r, file=sys.stderr)
+from dilithium_py.ml_dsa import ML_DSA_44, ML_DSA_65, ML_DSA_87
+for lv, py in ((44, ML_DSA_44), (65, ML_DSA_65), (87, ML_DSA_87)):
+    Pr, Pu = getattr(mldsa, f'MLDSA{lv}PrivateKey'), getattr(mldsa, f'MLDSA{lv}PublicKey'); k = Pr.generate(); pk = k.public_key().public_bytes_raw(); g = k.sign(MSG); o = Oqs(f'ML-DSA-{lv}')
+    ok(f'OpenSSL ML-DSA-{lv}', 'liboqs', lambda: o.verify(MSG, g, pk)); ok(f'OpenSSL ML-DSA-{lv}', 'dilithium-py', lambda: py.verify(pk, MSG, g)); o.keys(); g2 = o.sign(); ok(f'liboqs ML-DSA-{lv}', 'OpenSSL', lambda: (Pu.from_public_bytes(o.pk.raw).verify(g2, MSG), True)[1])
+import slhdsa
+for n, par in (('128S', slhdsa.sha2_128s), ('128F', slhdsa.sha2_128f), ('256F', slhdsa.sha2_256f)):
+    o = Oqs(f'SLH_DSA_PURE_SHA2_{n}'); o.keys(); g = o.sign(); ok(f'liboqs SLH-DSA-SHA2-{n.lower()}', 'slh-dsa (Python)', lambda: slhdsa.PublicKey.from_digest(o.pk.raw, par).verify_pure(MSG, g) if hasattr(slhdsa.PublicKey, 'verify_pure') else slhdsa.PublicKey.from_digest(o.pk.raw, par).verify(MSG, g))
+v = {'oqs': os.path.exists('liboqs/.git') and os.popen('git -C liboqs log -1 --format=%h').read().strip()}
+cpu = [l.split(':')[1].strip() for l in open('/proc/cpuinfo') if l.startswith('model name')][0]
+json.dump({'date': time.strftime('%Y-%m-%d'), 'cpu': cpu, 'cores': os.cpu_count(), 'load_at_end': os.getloadavg(), 'os': platform.platform(), 'python': platform.python_version(), 'liboqs': L.OQS_version().decode() + ' ' + str(v['oqs']), 'cryptography': cryptography.__version__, 'openssl': backend.openssl_version_text(), 'message_bytes': len(MSG), 'results': res, 'cross_checks': cross}, sys.stdout, indent=1)
