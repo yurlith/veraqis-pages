@@ -166,7 +166,7 @@ function onReset() {
 const ruPage = () => location.pathname.startsWith('/academy/ru/');
 const profile = () => (ruPage() ? '/academy/ru/profile/' : '/academy/profile/');
 const here = () => location.origin + profile();      // the address the account service knows; from there we go on to the page the person left
-const inside = (v) => { try { const u = new URL(v, location.origin); return u.origin === location.origin && /^\/(academy|play)\//.test(u.pathname) && !/\/profile\/$/.test(u.pathname) ? u.pathname + u.search + u.hash : ''; } catch { return ''; } };
+const inside = (v) => { try { const u = new URL(v, location.origin); return u.origin === location.origin && !/^\/auth\//.test(u.pathname) && !/\/profile\/$/.test(u.pathname) ? u.pathname + u.search + u.hash : ''; } catch { return ''; } };
 // the lesson to return to: this page, or — on the profile page — the one the person came from
 export function backTo() {
   if (!/\/profile\/$/.test(location.pathname)) return inside(location.href);
@@ -231,13 +231,14 @@ function card(root) {
     root.hidden = false;
     const u = user();
     const busy = status === 'busy';
-    const kids = [h('h2', {}, L('Cloud save', 'Сохранение в облаке'))];
+    if (!u) root.parentElement?.prepend(root);            // signing in comes first on the page, for as long as nobody is signed in
+    const kids = [h('h2', { id: 'login' }, u ? L('Your account', 'Твой аккаунт') : L('Sign in', 'Вход'))];
     if (!u) {
       kids.push(
-        h('p', {}, L('Sign in to keep your points and badges when you change device or browser. It is the same account as in Neon Rift.', 'Войди, чтобы баллы и значки не терялись при смене устройства или браузера. Это тот же аккаунт, что и в Neon Rift.')),
+        h('p', {}, L('Your points and badges then stay with you on any device. The courses and the game Neon Rift share one account.', 'Баллы и значки останутся с тобой на любом устройстве. Аккаунт один и для курсов, и для игры Neon Rift.')),
         h('div', { class: 'ac-row' },
-          h('button', { type: 'button', class: 'btn', disabled: busy, onclick: actions.google }, L('Continue with Google', 'Войти через Google')),
-          h('button', { type: 'button', class: 'btn ghost', disabled: busy, onclick: actions.quick }, L('Quick account (no email)', 'Быстрый аккаунт (без почты)'))),
+          h('button', { type: 'button', class: 'btn primary', disabled: busy, onclick: actions.google }, L('Continue with Google', 'Войти через Google')),
+          h('button', { type: 'button', class: 'btn ghost', disabled: busy, onclick: actions.quick }, L('Without email', 'Войти без почты'))),
         h('p', { class: 'note' }, L('Signing in contacts our account service (Supabase) and stores your progress there. Without it nothing leaves this browser. ', 'При входе сайт обращается к сервису аккаунтов (Supabase) и хранит там твой прогресс. Без входа ничего не покидает этот браузер. '), privacy));
     } else {
       kids.push(h('p', {}, h('strong', {}, u.anon ? L('Quick account', 'Быстрый аккаунт') : (u.email || L('Signed in', 'Вход выполнен'))), ' · ',
@@ -256,7 +257,7 @@ function card(root) {
         } }, L('Delete account', 'Удалить аккаунт'))),
       h('p', { class: 'note' }, privacy));
     }
-    const back = backTo(); if (back) kids.splice(1, 0, h('p', {}, h('a', { class: 'btn ghost', href: back }, L('← Back to the lesson', '← Вернуться к уроку'))));
+    const back = backTo(); if (back) kids.splice(u ? 1 : 3, 0, h('p', {}, h('a', { class: 'btn ghost', href: back }, L('← Back to where you were', '← Вернуться туда, где ты был'))));
     if (note) kids.push(h('p', { class: 'note', role: 'status' }, note));
     root.replaceChildren(...kids.filter(Boolean));
   };
@@ -272,7 +273,7 @@ export async function openLogin() {
   if (!dlg) {
     const msg = h('p', { class: 'note', role: 'status' }), close = () => dlg.close();
     const g = h('button', { type: 'button', class: 'btn primary', onclick: actions.google }, L('Continue with Google', 'Войти через Google'));
-    const q = h('button', { type: 'button', class: 'btn ghost', onclick: async () => { await actions.quick(); if (user()) close(); } }, L('Quick account (no email)', 'Быстрый аккаунт (без почты)'));
+    const q = h('button', { type: 'button', class: 'btn ghost', onclick: async () => { await actions.quick(); if (user()) close(); } }, L('Without email', 'Войти без почты'));
     dlg = h('dialog', { class: 'ac-login', 'aria-label': L('Sign in', 'Вход') }, h('h2', {}, L('Save your progress', 'Сохранить прогресс')),
       h('p', {}, L('Sign in and your points and badges stay with you on any device. You will come back to this very page.', 'Войди — баллы и значки останутся с тобой на любом устройстве. После входа ты вернёшься на эту же страницу.')),
       h('div', { class: 'ac-row' }, g, q), msg,

@@ -269,11 +269,12 @@ function chip() {
     const s = store.get(); const r = rankOf(s.points), here = location.pathname, u = cloud && cloud.user();
     slot.replaceChildren(h('a', { href: (LANG === 'ru' ? '/academy/ru/profile/' : '/academy/profile/') + '?back=' + encodeURIComponent(here), class: 'ac-chip' },
       h('span', { class: 'ac-ava', 'aria-hidden': 'true' }, s.avatar), h('span', {}, s.name || L('Your profile', 'Твой профиль')),
-      h('span', { class: 'ac-chip-pts' }, `${s.points} · ${r.name}`)),
-      cloud && !u ? h('button', { type: 'button', class: 'btn ghost ac-signin', onclick: () => cloud.openLogin() }, L('Sign in to save', 'Войти и сохранить')) : '');
+      h('span', { class: 'ac-chip-pts' }, `${s.points} · ${r.name}`)));
   };
   draw(); addEventListener('academy:change', draw);
   addEventListener('academy:cloud', (e) => { cloud = e.detail; cloud.onStatus(draw); });
+  // “Sign in” in the header opens the small window right here, so that nobody leaves the lesson
+  document.querySelector('.vh .vlogin')?.addEventListener('click', (e) => { if (cloud && !cloud.user() && !/\/profile\/$/.test(location.pathname)) { e.preventDefault(); e.stopImmediatePropagation(); cloud.openLogin(); } }, true);
 }
 
 const AVATARS = ['🛰️', '🦊', '🪨', '🔮', '🧭', '🧪', '🛡️', '🗝️', '🐙', '🦉', '⚡', '❄️'];

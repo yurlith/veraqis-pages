@@ -6,7 +6,7 @@ const hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, 
 const rnd = (n = 32) => hex(crypto.getRandomValues(new Uint8Array(n)));
 // only a page of this site can be a return address
 export function safeBack(v) {
-  try { const u = new URL(String(v || ''), location.origin); return u.origin === location.origin && /^\/(academy|play)\//.test(u.pathname) && !u.pathname.startsWith('/auth/') ? u.pathname + u.search + u.hash : ''; } catch { return ''; }
+  try { const u = new URL(String(v || ''), location.origin); return u.origin === location.origin && !u.pathname.startsWith('/auth/') ? u.pathname + u.search + u.hash : ''; } catch { return ''; }
 }
 export async function goGoogle(clientId, { back = '', link = false } = {}) {
   const nonce = rnd(), state = rnd(16), hashed = hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(nonce)));

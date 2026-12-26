@@ -189,3 +189,9 @@ footer .cols a:not(.brand){display:block;align-content:center;min-height:44px;li
 main section:has(.vlong){padding-top:0;padding-bottom:0;border:0;background:none}
 main .page-head+section:has(.vlong){padding-top:22px}
 .vopen{display:block;margin:0 0 10px auto;background:none;border:0;color:#5127bc;font:650 15px/1.3 system-ui;padding:10px 4px;min-height:44px;cursor:pointer}
+/* signing in: always in sight */
+.vactions a.vlogin{background:#5b34d6;color:#fff;padding:9px 15px;margin:0 4px;gap:7px;min-height:44px;box-sizing:border-box;white-space:nowrap}.vactions a.vlogin:hover{background:#4a26bd;color:#fff}
+.vactions a.vlogin svg{width:18px;height:18px}.vactions a.vlogin i{font-style:normal;font-size:19px;line-height:1}
+.vactions a.vlogin.in{background:#efeaff;color:#43209f}
+@media(max-width:480px){.vactions a.vlogin{padding:8px 11px;font-size:14.5px;gap:5px;margin:0 2px}.vactions a{padding:6px;min-width:38px}.vlogo{letter-spacing:.02em}}
+@media(max-width:374px){.vactions a.vlogin svg{display:none}.vactions a[href$="#catalog"]{display:none}}
