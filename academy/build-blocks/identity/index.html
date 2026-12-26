@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; connect-src 'self' https://ethereum-rpc.publicnode.com https://base-rpc.publicnode.com https://ethereum-sepolia-rpc.publicnode.com https://base-sepolia-rpc.publicnode.com https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
-<title>Choose your network | VERAQIS Academy</title><meta name="description" content="Name your app. Start on Sepolia, read the chain ID, then switch to Base and run again. The endpoint must return the expected ID before your app can trust t"><link rel="canonical" href="https://veraqis.tech/academy/build-blocks/identity/">
+<title>Choose your network | VERAQIS Academy</title><meta name="description" content="A blockchain is a shared record book kept on several computers. Separate networks keep separate books. Each network has an identifying number. Sepolia is a"><link rel="canonical" href="https://veraqis.tech/academy/build-blocks/identity/">
 <link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/build-blocks/identity/">
 <link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/build-blocks/identity/">
 <link rel="icon" href="/assets/favicon.svg">
@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="/assets/academy/academy.css" />
 <script type="module" src="/assets/academy/academy.js"></script>
 <link rel="stylesheet" href="/assets/explore.css">
-<link rel="stylesheet" href="/assets/academy/blockchain/course.css"><link rel="stylesheet" href="/assets/academy/build/workbench.css"></head>
+<link rel="stylesheet" href="/assets/academy/blockchain/course.css"><link rel="stylesheet" href="/assets/academy/build/workbench.css"><script src="/assets/academy/blockchain/start.js" defer></script></head>
 <body>
 <a class="skip-link" href="#content">Skip to main content</a>
 <header class="vh"><nav aria-label="Main">
@@ -30,10 +30,10 @@
 <div role="group" aria-labelledby="vg3"><p id="vg3">Tools</p><div class="vmenu"><a href="/studio/engine/"><span>Recover files</span></a><a href="/contracts/" hreflang="ru"><span>Contracts</span> <small class="ven">RU / DE</small></a><a href="/contracts/builder/"><span>Free smart contracts</span></a><a href="/contracts/check/"><span>Check a smart contract</span></a><a href="/mobile.html"><span>Android app</span></a><a href="/download.html"><span>Downloads</span></a></div></div>
 <div role="group" aria-labelledby="vg4"><p id="vg4">Knowledge and help</p><div class="vmenu"><a href="/news/"><span>News</span></a><a href="/articles/"><span>Articles, one a day</span></a><a href="/guides/"><span>Guides</span></a><a href="/research/"><span>Research</span></a><a href="/docs.html"><span>Documentation</span></a><a href="/sqlite/"><span>SQLite</span></a><a href="/archives/"><span>Archives</span></a><a href="/contact.html"><span>Contact</span></a><a href="/privacy.html"><span>Privacy</span></a></div></div>
 </div></div><script type="module" src="/assets/account.js"></script></header>
-<main class="bc" id="content"><div class="bc-top"><a href="/academy/build-blocks/">← Block monitor</a>　<small>01 / 04</small><h1>Choose your network</h1><p>Name your app. Start on Sepolia, read the chain ID, then switch to Base and run again. The endpoint must return the expected ID before your app can trust the network selection.</p></div>
-<section><h2>Build and test</h2><p>Convert chainId to hexadecimal, then back to decimal for your answer.</p>
+<main class="bc" id="content"><div class="bc-top"><a href="/academy/build-blocks/">← Block monitor</a>　<small>01 / 04</small><h1>Choose your network</h1><p>A blockchain is a shared record book kept on several computers. Separate networks keep separate books. Each network has an identifying number. Sepolia is a test network. Read its number without money or an account.</p><a class="learn-lang" hreflang="ru" href="/academy/ru/build-blocks/identity/">Читать на русском</a></div><section class="first-step"><h2>Try it without a network</h2><p>Book 7 is open on page 20. Which book is it?</p><div><button data-right="1">7</button><button data-right="0">20</button></div><p role="status" data-why="The chain ID identifies the book. The block number identifies the page."></p></section>
+<details><summary>For developers</summary><section><h2>Build and test</h2><p>Convert chainId to hexadecimal, then back to decimal for your answer.</p>
 <pre>&#x27;0x&#x27; + BigInt(out.chainId).toString(16)</pre><p class="lab-label">JavaScript · Find the matching fields in the source after a successful read.</p>
-<p><b>Your task</b>　What decimal chain ID did your last request return?</p></section>
+<p><b>Your task</b>　What decimal chain ID did your last request return?</p></section></details><p>The example is ready. Select “Read network”. Find the highlighted number and enter it in the answer box.</p>
 <section><div id="ac-widget"></div><noscript>Enable JavaScript for the live project.</noscript></section>
 <div class="bc-bottom"><a class="bc-next" id="dev-next" hidden href="/academy/build-blocks/parent/">Next task →</a><a href="/academy/build-blocks/">All tasks</a></div>
 <script type="application/json" id="lesson-data">{"course": "build-blocks", "slug": "identity", "badge": "Choose your network", "bonus": 20, "tasks": [], "widget": {"name": "build", "goal": true, "points": 30, "opts": {"n": 1, "kind": "blocks", "name": "Block monitor", "question": "What decimal chain ID did your last request return?", "tip": "Use chainId, not the block height."}}}</script></main>

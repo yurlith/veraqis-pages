@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; connect-src 'self' https://ethereum-sepolia-rpc.publicnode.com https://base-sepolia-rpc.publicnode.com https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <title>Где платёж? | VERAQIS Academy</title>
-<meta name="description" content="A client sends you a transaction ID. Is the job paid? Follow a transfer from submission to execution. The experiment matches its ID against the block.">
+<meta name="description" content="Перевод — это команда сети. Такую команду называют транзакцией. У неё есть номер для поиска, как у посылки. Сам номер ещё не говорит, что посылка доставлен">
 <link rel="canonical" href="https://veraqis.tech/academy/ru/blockchain-zero/payment/">
 <link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/blockchain-zero/payment/">
 <link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/blockchain-zero/payment/">
@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="/assets/academy/academy.css" />
 <script type="module" src="/assets/academy/academy.js"></script>
 <link rel="stylesheet" href="/assets/explore.css">
-<link rel="stylesheet" href="/assets/academy/blockchain/course.css"></head>
+<link rel="stylesheet" href="/assets/academy/blockchain/course.css"><script src="/assets/academy/blockchain/start.js" defer></script></head>
 <body>
 <a class="skip-link" href="#content">Перейти к содержимому</a>
 <header class="vh"><nav aria-label="Главное меню">
@@ -32,14 +32,14 @@
 <div role="group" aria-labelledby="vg3"><p id="vg3">Сервисы</p><div class="vmenu"><a href="/studio/engine/" hreflang="en"><span>Восстановить файлы</span> <small class="ven">EN</small></a><a href="/contracts/"><span>Условия приёмки</span></a><a href="/contracts/builder/ru/"><span>Бесплатные смарт-контракты</span></a><a href="/contracts/check/ru/"><span>Проверка смарт-контракта</span></a><a href="/mobile.html" hreflang="en"><span>Приложение для Android</span> <small class="ven">EN</small></a><a href="/download.html" hreflang="en"><span>Скачать</span> <small class="ven">EN</small></a></div></div>
 <div role="group" aria-labelledby="vg4"><p id="vg4">Знания и помощь</p><div class="vmenu"><a href="/news/ru/"><span>Новости</span></a><a href="/articles/ru/"><span>Статьи, одна в день</span></a><a href="/guides/" hreflang="en"><span>Инструкции</span> <small class="ven">EN</small></a><a href="/research/" hreflang="en"><span>Исследования</span> <small class="ven">EN</small></a><a href="/docs.html" hreflang="en"><span>Документация</span> <small class="ven">EN</small></a><a href="/sqlite/" hreflang="en"><span>SQLite</span> <small class="ven">EN</small></a><a href="/archives/" hreflang="en"><span>Архивы</span> <small class="ven">EN</small></a><a href="/contact.html" hreflang="en"><span>Контакты</span> <small class="ven">EN</small></a><a href="/privacy.html" hreflang="en"><span>Конфиден­циальность</span> <small class="ven">EN</small></a></div></div>
 </div></div><script type="module" src="/assets/account.js"></script></header>
-<main class="bc" id="content"><div class="bc-top"><a href="/academy/ru/blockchain-zero/">← Блокчейн с нуля</a>　<small>03 / 12</small><h1>Где платёж?</h1><p>A client sends you a transaction ID. Is the job paid? Follow a transfer from submission to execution. The experiment matches its ID against the block.</p></div>
-<section><h2>1 · Выполни на устройстве</h2><p>Каждый запуск создаёт новую сеть VERAQIS. VQT — учебные монеты. Кошелёк не нужен.</p>
+<main class="bc" id="content"><div class="bc-top"><a href="/academy/ru/blockchain-zero/">← Блокчейн с нуля</a>　<small>03 / 12</small><h1>Где платёж?</h1><p>Перевод — это команда сети. Такую команду называют транзакцией. У неё есть номер для поиска, как у посылки. Сам номер ещё не говорит, что посылка доставлена.</p><a class="learn-lang" hreflang="en" href="/academy/blockchain-zero/payment/">Read in English</a></div><section class="first-step"><h2>Попробуй без сети</h2><p>Команда в очереди. Платёж уже подтверждён?</p><div><button data-right="1">Пока нет</button><button data-right="0">Да</button></div><p role="status" data-why="Дождись исполнения и сверь сумму и получателя."></p></section>
+<section><h2>1 · Выполни на устройстве</h2><p>Заказчик прислал номер перевода. Можно сдавать работу? Запусти платёж и проследи путь от очереди до результата. Опыт сверяет ID отправленной операции с записью в блоке.</p><p>Каждый запуск создаёт новую сеть VERAQIS. VQT — учебные монеты. Кошелёк не нужен.</p>
 <div id="ac-widget"></div><noscript>Включи JavaScript для опытов.</noscript></section>
-<section><h2>2 · Прочитай публичную сеть</h2><p>Read status. 0x1 means execution succeeded and 0x0 means it failed. A successful call alone does not prove an invoice was paid.</p>
+<section><h2>2 · Прочитай публичную сеть</h2><p>Найди status. 0x1 означает успешное исполнение, 0x0 — отказ. Успех вызова сам по себе не доказывает оплату заказа.</p>
 <p><small>По желанию. PublicNode увидит IP и запросы чтения. Местные транзакции, ключи и документы не передаются. Ответ показывает данные одного провайдера.</small></p>
 <button id="bc-read">Запросить Sepolia</button><div id="bc-public" role="status"></div></section>
 <div class="bc-bottom"><a class="bc-next" id="bc-next" hidden href="/academy/ru/blockchain-zero/blocks/">Следующий урок →</a><a href="/chain/ru/requests/">Открыть полный инструмент</a><a href="/academy/ru/blockchain-zero/">Все уроки</a></div>
-<script type="application/json" id="lesson-data">{"course": "blockchain-zero", "slug": "payment", "badge": "Где платёж?", "bonus": 10, "tasks": [], "widget": {"name": "blockchain", "goal": true, "points": 20, "opts": {"n": 3, "question": "What confirms this particular transfer?", "correct": "Match ID, successful execution, recipient and amount", "wrong": "A submission ID alone is enough", "explain": "An ID locates a record. Recipient and amount must match the order. Check required finality too."}}}</script></main>
+<script type="application/json" id="lesson-data">{"course": "blockchain-zero", "slug": "payment", "badge": "Где платёж?", "bonus": 10, "tasks": [], "widget": {"name": "blockchain", "goal": true, "points": 20, "opts": {"n": 3, "question": "Чем подтвердить именно этот перевод?", "correct": "Сверить ID, успешный результат, получателя и сумму", "wrong": "Достаточно номера заявки", "explain": "ID позволяет найти запись. Получатель и сумма должны совпасть с заказом. Проверь также требуемую финальность."}}}</script></main>
 <footer>
   <div class="wrap">
     <div class="cols">

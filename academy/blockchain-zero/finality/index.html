@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; connect-src 'self' https://ethereum-sepolia-rpc.publicnode.com https://base-sepolia-rpc.publicnode.com https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <title>When is a record final? | VERAQIS Academy</title>
-<meta name="description" content="В локальной модели блок фиксируется сразу после согласования. Проведи перевод. Опыт сверит доказательство баланса с корнем состояния блока. Это отдельная п">
+<meta name="description" content="A draft can change. A record is final when the network rules treat it as settled. In this model that happens when a block is committed. The state root is a">
 <link rel="canonical" href="https://veraqis.tech/academy/blockchain-zero/finality/">
 <link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/blockchain-zero/finality/">
 <link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/blockchain-zero/finality/">
@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="/assets/academy/academy.css" />
 <script type="module" src="/assets/academy/academy.js"></script>
 <link rel="stylesheet" href="/assets/explore.css">
-<link rel="stylesheet" href="/assets/academy/blockchain/course.css"></head>
+<link rel="stylesheet" href="/assets/academy/blockchain/course.css"><script src="/assets/academy/blockchain/start.js" defer></script></head>
 <body>
 <a class="skip-link" href="#content">Skip to main content</a>
 <header class="vh"><nav aria-label="Main">
@@ -32,14 +32,14 @@
 <div role="group" aria-labelledby="vg3"><p id="vg3">Tools</p><div class="vmenu"><a href="/studio/engine/"><span>Recover files</span></a><a href="/contracts/" hreflang="ru"><span>Contracts</span> <small class="ven">RU / DE</small></a><a href="/contracts/builder/"><span>Free smart contracts</span></a><a href="/contracts/check/"><span>Check a smart contract</span></a><a href="/mobile.html"><span>Android app</span></a><a href="/download.html"><span>Downloads</span></a></div></div>
 <div role="group" aria-labelledby="vg4"><p id="vg4">Knowledge and help</p><div class="vmenu"><a href="/news/"><span>News</span></a><a href="/articles/"><span>Articles, one a day</span></a><a href="/guides/"><span>Guides</span></a><a href="/research/"><span>Research</span></a><a href="/docs.html"><span>Documentation</span></a><a href="/sqlite/"><span>SQLite</span></a><a href="/archives/"><span>Archives</span></a><a href="/contact.html"><span>Contact</span></a><a href="/privacy.html"><span>Privacy</span></a></div></div>
 </div></div><script type="module" src="/assets/account.js"></script></header>
-<main class="bc" id="content"><div class="bc-top"><a href="/academy/blockchain-zero/">← Blockchain from zero</a>　<small>06 / 12</small><h1>When is a record final?</h1><p>В локальной модели блок фиксируется сразу после согласования. Проведи перевод. Опыт сверит доказательство баланса с корнем состояния блока. Это отдельная проверка от самой финальности.</p></div>
-<section><h2>1 · Run it locally</h2><p>A fresh VERAQIS network starts on every run. VQT are practice coins. No wallet is needed.</p>
+<main class="bc" id="content"><div class="bc-top"><a href="/academy/blockchain-zero/">← Blockchain from zero</a>　<small>06 / 12</small><h1>When is a record final?</h1><p>A draft can change. A record is final when the network rules treat it as settled. In this model that happens when a block is committed. The state root is a fingerprint of account data at that point.</p><a class="learn-lang" hreflang="ru" href="/academy/ru/blockchain-zero/finality/">Читать на русском</a></div><section class="first-step"><h2>Try it without a network</h2><p>What should you check a balance proof against?</p><div><button data-right="1">The committed fingerprint</button><button data-right="0">A draft</button></div><p role="status" data-why="A check needs a reference you trust."></p></section>
+<section><h2>1 · Run it locally</h2><p>In the local model a committed block is final immediately. Send a payment. The experiment verifies a balance proof against the block state root. That check is separate from finality.</p><p>A fresh VERAQIS network starts on every run. VQT are practice coins. No wallet is needed.</p>
 <div id="ac-widget"></div><noscript>Enable JavaScript for live experiments.</noscript></section>
-<section><h2>2 · Read the public network</h2><p>Сравни block и finalized. Это два отдельных запроса к узлу. Последний известный блок может ещё ждать финальности.</p>
+<section><h2>2 · Read the public network</h2><p>Compare block and finalized. These are separate node queries. The latest block may still await finality.</p>
 <p><small>Optional. PublicNode sees your IP and read requests. No local transactions, keys or documents are sent. This is one provider’s view.</small></p>
 <button id="bc-read">Read Sepolia</button><div id="bc-public" role="status"></div></section>
 <div class="bc-bottom"><a class="bc-next" id="bc-next" hidden href="/academy/blockchain-zero/fees/">Next lesson →</a><a href="/chain/">Explore the full tool</a><a href="/academy/blockchain-zero/">All lessons</a></div>
-<script type="application/json" id="lesson-data">{"course": "blockchain-zero", "slug": "finality", "badge": "When is a record final?", "bonus": 10, "tasks": [], "widget": {"name": "blockchain", "goal": true, "points": 20, "opts": {"n": 6, "question": "Что требуется для доверия доказательству баланса?", "correct": "Корень состояния нужного подтверждённого блока", "wrong": "Любой корень, присланный вместе с ответом", "explain": "Доказательство связывает баланс с конкретным корнем. Сам корень нужно получить из проверенного источника."}}}</script></main>
+<script type="application/json" id="lesson-data">{"course": "blockchain-zero", "slug": "finality", "badge": "When is a record final?", "bonus": 10, "tasks": [], "widget": {"name": "blockchain", "goal": true, "points": 20, "opts": {"n": 6, "question": "What must you trust for a balance proof?", "correct": "The state root of the intended confirmed block", "wrong": "Any root sent with the answer", "explain": "The proof binds a balance to one root. You still need a trusted source for that root."}}}</script></main>
 <footer>
   <div class="wrap">
     <div class="cols">

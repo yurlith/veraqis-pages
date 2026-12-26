@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; connect-src 'self' https://ethereum-rpc.publicnode.com https://base-rpc.publicnode.com https://ethereum-sepolia-rpc.publicnode.com https://base-sepolia-rpc.publicnode.com https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
-<title>Detect a traffic change | VERAQIS Academy</title><meta name="description" content="Set the watched field to transactions. Use 100 as the threshold and compare blocks at offsets 2 and 12. The flag uses the current count. The change uses tw"><link rel="canonical" href="https://veraqis.tech/academy/build-blocks/traffic/">
+<title>Detect a traffic change | VERAQIS Academy</title><meta name="description" content="An instruction sent to the network is a transaction. Compare counts on two consecutive pages to see how activity changed."><link rel="canonical" href="https://veraqis.tech/academy/build-blocks/traffic/">
 <link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/build-blocks/traffic/">
 <link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/build-blocks/traffic/">
 <link rel="icon" href="/assets/favicon.svg">
@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="/assets/academy/academy.css" />
 <script type="module" src="/assets/academy/academy.js"></script>
 <link rel="stylesheet" href="/assets/explore.css">
-<link rel="stylesheet" href="/assets/academy/blockchain/course.css"><link rel="stylesheet" href="/assets/academy/build/workbench.css"></head>
+<link rel="stylesheet" href="/assets/academy/blockchain/course.css"><link rel="stylesheet" href="/assets/academy/build/workbench.css"><script src="/assets/academy/blockchain/start.js" defer></script></head>
 <body>
 <a class="skip-link" href="#content">Skip to main content</a>
 <header class="vh"><nav aria-label="Main">
@@ -30,10 +30,10 @@
 <div role="group" aria-labelledby="vg3"><p id="vg3">Tools</p><div class="vmenu"><a href="/studio/engine/"><span>Recover files</span></a><a href="/contracts/" hreflang="ru"><span>Contracts</span> <small class="ven">RU / DE</small></a><a href="/contracts/builder/"><span>Free smart contracts</span></a><a href="/contracts/check/"><span>Check a smart contract</span></a><a href="/mobile.html"><span>Android app</span></a><a href="/download.html"><span>Downloads</span></a></div></div>
 <div role="group" aria-labelledby="vg4"><p id="vg4">Knowledge and help</p><div class="vmenu"><a href="/news/"><span>News</span></a><a href="/articles/"><span>Articles, one a day</span></a><a href="/guides/"><span>Guides</span></a><a href="/research/"><span>Research</span></a><a href="/docs.html"><span>Documentation</span></a><a href="/sqlite/"><span>SQLite</span></a><a href="/archives/"><span>Archives</span></a><a href="/contact.html"><span>Contact</span></a><a href="/privacy.html"><span>Privacy</span></a></div></div>
 </div></div><script type="module" src="/assets/account.js"></script></header>
-<main class="bc" id="content"><div class="bc-top"><a href="/academy/build-blocks/">← Block monitor</a>　<small>03 / 04</small><h1>Detect a traffic change</h1><p>Set the watched field to transactions. Use 100 as the threshold and compare blocks at offsets 2 and 12. The flag uses the current count. The change uses two counts.</p></div>
-<section><h2>Build and test</h2><p>Label positive differences with a plus sign. Check a block with fewer transactions than its predecessor.</p>
+<main class="bc" id="content"><div class="bc-top"><a href="/academy/build-blocks/">← Block monitor</a>　<small>03 / 04</small><h1>Detect a traffic change</h1><p>An instruction sent to the network is a transaction. Compare counts on two consecutive pages to see how activity changed.</p><a class="learn-lang" hreflang="ru" href="/academy/ru/build-blocks/traffic/">Читать на русском</a></div><section class="first-step"><h2>Try it without a network</h2><p>The count went from 8 to 5. What was the change?</p><div><button data-right="1">-3</button><button data-right="0">3</button></div><p role="status" data-why="Subtract the earlier value from the new one. A minus means a decline."></p></section>
+<details><summary>For developers</summary><section><h2>Build and test</h2><p>Label positive differences with a plus sign. Check a block with fewer transactions than its predecessor.</p>
 <pre>out.transactions - out.previousTx</pre><p class="lab-label">JavaScript · Find the matching fields in the source after a successful read.</p>
-<p><b>Your task</b>　Current transactions minus previousTx, including a minus sign if needed?</p></section>
+<p><b>Your task</b>　Current transactions minus previousTx, including a minus sign if needed?</p></section></details><p>The example is ready. Select “Read network”. Find the highlighted number and enter it in the answer box.</p>
 <section><div id="ac-widget"></div><noscript>Enable JavaScript for the live project.</noscript></section>
 <div class="bc-bottom"><a class="bc-next" id="dev-next" hidden href="/academy/build-blocks/dashboard/">Next task →</a><a href="/academy/build-blocks/">All tasks</a></div>
 <script type="application/json" id="lesson-data">{"course": "build-blocks", "slug": "traffic", "badge": "Detect a traffic change", "bonus": 20, "tasks": [], "widget": {"name": "build", "goal": true, "points": 30, "opts": {"n": 3, "kind": "blocks", "name": "Block monitor", "question": "Current transactions minus previousTx, including a minus sign if needed?", "tip": "A decrease gives a negative change."}}}</script></main>

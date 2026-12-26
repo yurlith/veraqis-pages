@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; connect-src 'self' https://ethereum-sepolia-rpc.publicnode.com https://base-sepolia-rpc.publicnode.com https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <title>Ask a node | VERAQIS Academy</title>
-<meta name="description" content="RPC — способ задать программе вопрос. После платежа запроси баланс Ани. Программа переведёт шестнадцатеричный ответ в целые минимальные единицы и сравнит е">
+<meta name="description" content="An app can ask a network computer for a balance. This is an RPC request. The answer may use a different number system. For example, 0xA means ten. A stands">
 <link rel="canonical" href="https://veraqis.tech/academy/blockchain-zero/rpc/">
 <link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/blockchain-zero/rpc/">
 <link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/blockchain-zero/rpc/">
@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="/assets/academy/academy.css" />
 <script type="module" src="/assets/academy/academy.js"></script>
 <link rel="stylesheet" href="/assets/explore.css">
-<link rel="stylesheet" href="/assets/academy/blockchain/course.css"></head>
+<link rel="stylesheet" href="/assets/academy/blockchain/course.css"><script src="/assets/academy/blockchain/start.js" defer></script></head>
 <body>
 <a class="skip-link" href="#content">Skip to main content</a>
 <header class="vh"><nav aria-label="Main">
@@ -32,14 +32,14 @@
 <div role="group" aria-labelledby="vg3"><p id="vg3">Tools</p><div class="vmenu"><a href="/studio/engine/"><span>Recover files</span></a><a href="/contracts/" hreflang="ru"><span>Contracts</span> <small class="ven">RU / DE</small></a><a href="/contracts/builder/"><span>Free smart contracts</span></a><a href="/contracts/check/"><span>Check a smart contract</span></a><a href="/mobile.html"><span>Android app</span></a><a href="/download.html"><span>Downloads</span></a></div></div>
 <div role="group" aria-labelledby="vg4"><p id="vg4">Knowledge and help</p><div class="vmenu"><a href="/news/"><span>News</span></a><a href="/articles/"><span>Articles, one a day</span></a><a href="/guides/"><span>Guides</span></a><a href="/research/"><span>Research</span></a><a href="/docs.html"><span>Documentation</span></a><a href="/sqlite/"><span>SQLite</span></a><a href="/archives/"><span>Archives</span></a><a href="/contact.html"><span>Contact</span></a><a href="/privacy.html"><span>Privacy</span></a></div></div>
 </div></div><script type="module" src="/assets/account.js"></script></header>
-<main class="bc" id="content"><div class="bc-top"><a href="/academy/blockchain-zero/">← Blockchain from zero</a>　<small>08 / 12</small><h1>Ask a node</h1><p>RPC — способ задать программе вопрос. После платежа запроси баланс Ани. Программа переведёт шестнадцатеричный ответ в целые минимальные единицы и сравнит его с состоянием сети.</p></div>
-<section><h2>1 · Run it locally</h2><p>A fresh VERAQIS network starts on every run. VQT are practice coins. No wallet is needed.</p>
+<main class="bc" id="content"><div class="bc-top"><a href="/academy/blockchain-zero/">← Blockchain from zero</a>　<small>08 / 12</small><h1>Ask a node</h1><p>An app can ask a network computer for a balance. This is an RPC request. The answer may use a different number system. For example, 0xA means ten. A stands for 10 and 0x marks hexadecimal notation.</p><a class="learn-lang" hreflang="ru" href="/academy/ru/blockchain-zero/rpc/">Читать на русском</a></div><section class="first-step"><h2>Try it without a network</h2><p>Do 0xA and 10 in the same units match?</p><div><button data-right="1">Yes</button><button data-right="0">No</button></div><p role="status" data-why="The notation changes. The quantity stays the same."></p></section>
+<section><h2>1 · Run it locally</h2><p>RPC lets programs ask questions. After a payment the app reads Anya’s balance, converts the hexadecimal reply into base units and compares it with the local state.</p><p>A fresh VERAQIS network starts on every run. VQT are practice coins. No wallet is needed.</p>
 <div id="ac-widget"></div><noscript>Enable JavaScript for live experiments.</noscript></section>
-<section><h2>2 · Read the public network</h2><p>Найди senderBalanceWei. Запрос использует высоту выбранного блока. Это баланс отправителя в состоянии на конец блока.</p>
+<section><h2>2 · Read the public network</h2><p>Find senderBalanceWei. The query pins the selected block height and returns the sender balance at the end of that block.</p>
 <p><small>Optional. PublicNode sees your IP and read requests. No local transactions, keys or documents are sent. This is one provider’s view.</small></p>
 <button id="bc-read">Read Sepolia</button><div id="bc-public" role="status"></div></section>
 <div class="bc-bottom"><a class="bc-next" id="bc-next" hidden href="/academy/blockchain-zero/escrow/">Next lesson →</a><a href="/chain/requests/">Explore the full tool</a><a href="/academy/blockchain-zero/">All lessons</a></div>
-<script type="application/json" id="lesson-data">{"course": "blockchain-zero", "slug": "rpc", "badge": "Ask a node", "bonus": 10, "tasks": [], "widget": {"name": "blockchain", "goal": true, "points": 20, "opts": {"n": 8, "question": "Могут ли HEX и привычное число показывать один баланс?", "correct": "Да, если учесть систему счисления и единицы", "wrong": "Нет, разные строки всегда означают разные суммы", "explain": "Сначала преобразуй число, затем учти масштаб единицы. Здесь 1 VQT содержит 10¹⁸ минимальных единиц."}}}</script></main>
+<script type="application/json" id="lesson-data">{"course": "blockchain-zero", "slug": "rpc", "badge": "Ask a node", "bonus": 10, "tasks": [], "widget": {"name": "blockchain", "goal": true, "points": 20, "opts": {"n": 8, "question": "Can hexadecimal and decimal represent one balance?", "correct": "Yes, after converting the number base and units", "wrong": "No, different strings always mean different amounts", "explain": "Convert the number first, then its unit. One VQT contains 10¹⁸ base units."}}}</script></main>
 <footer>
   <div class="wrap">
     <div class="cols">

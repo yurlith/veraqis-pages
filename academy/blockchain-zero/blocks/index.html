@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; connect-src 'self' https://ethereum-sepolia-rpc.publicnode.com https://base-sepolia-rpc.publicnode.com https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <title>How blocks connect | VERAQIS Academy</title>
-<meta name="description" content="Представь страницы с номером и отпечатком предыдущей страницы. Создай блок, затем проведи перевод в следующем. Сверь поле parent и ID предыдущего блока.">
+<meta name="description" content="Every page has a number and a fingerprint of its contents called a hash. The next page stores the previous fingerprint in its parent field. This links the ">
 <link rel="canonical" href="https://veraqis.tech/academy/blockchain-zero/blocks/">
 <link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/blockchain-zero/blocks/">
 <link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/blockchain-zero/blocks/">
@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="/assets/academy/academy.css" />
 <script type="module" src="/assets/academy/academy.js"></script>
 <link rel="stylesheet" href="/assets/explore.css">
-<link rel="stylesheet" href="/assets/academy/blockchain/course.css"></head>
+<link rel="stylesheet" href="/assets/academy/blockchain/course.css"><script src="/assets/academy/blockchain/start.js" defer></script></head>
 <body>
 <a class="skip-link" href="#content">Skip to main content</a>
 <header class="vh"><nav aria-label="Main">
@@ -32,14 +32,14 @@
 <div role="group" aria-labelledby="vg3"><p id="vg3">Tools</p><div class="vmenu"><a href="/studio/engine/"><span>Recover files</span></a><a href="/contracts/" hreflang="ru"><span>Contracts</span> <small class="ven">RU / DE</small></a><a href="/contracts/builder/"><span>Free smart contracts</span></a><a href="/contracts/check/"><span>Check a smart contract</span></a><a href="/mobile.html"><span>Android app</span></a><a href="/download.html"><span>Downloads</span></a></div></div>
 <div role="group" aria-labelledby="vg4"><p id="vg4">Knowledge and help</p><div class="vmenu"><a href="/news/"><span>News</span></a><a href="/articles/"><span>Articles, one a day</span></a><a href="/guides/"><span>Guides</span></a><a href="/research/"><span>Research</span></a><a href="/docs.html"><span>Documentation</span></a><a href="/sqlite/"><span>SQLite</span></a><a href="/archives/"><span>Archives</span></a><a href="/contact.html"><span>Contact</span></a><a href="/privacy.html"><span>Privacy</span></a></div></div>
 </div></div><script type="module" src="/assets/account.js"></script></header>
-<main class="bc" id="content"><div class="bc-top"><a href="/academy/blockchain-zero/">← Blockchain from zero</a>　<small>04 / 12</small><h1>How blocks connect</h1><p>Представь страницы с номером и отпечатком предыдущей страницы. Создай блок, затем проведи перевод в следующем. Сверь поле parent и ID предыдущего блока.</p></div>
-<section><h2>1 · Run it locally</h2><p>A fresh VERAQIS network starts on every run. VQT are practice coins. No wallet is needed.</p>
+<main class="bc" id="content"><div class="bc-top"><a href="/academy/blockchain-zero/">← Blockchain from zero</a>　<small>04 / 12</small><h1>How blocks connect</h1><p>Every page has a number and a fingerprint of its contents called a hash. The next page stores the previous fingerprint in its parent field. This links the pages.</p><a class="learn-lang" hreflang="ru" href="/academy/ru/blockchain-zero/blocks/">Читать на русском</a></div><section class="first-step"><h2>Try it without a network</h2><p>Page 7 has fingerprint ABC. What goes in the parent field on page 8?</p><div><button data-right="1">ABC</button><button data-right="0">8</button></div><p role="status" data-why="A number gives the position. The fingerprint identifies the particular page."></p></section>
+<section><h2>1 · Run it locally</h2><p>Imagine pages carrying both a number and a fingerprint of the preceding page. Create a block and send a payment in the next one. Compare parent with the earlier ID.</p><p>A fresh VERAQIS network starts on every run. VQT are practice coins. No wallet is needed.</p>
 <div id="ac-widget"></div><noscript>Enable JavaScript for live experiments.</noscript></section>
-<section><h2>2 · Read the public network</h2><p>Сервис запрашивает родителя по parentHash и сверяет соседние высоты. Найди parentHeight.</p>
+<section><h2>2 · Read the public network</h2><p>The app fetches the parent by parentHash and checks the two heights. Find parentHeight.</p>
 <p><small>Optional. PublicNode sees your IP and read requests. No local transactions, keys or documents are sent. This is one provider’s view.</small></p>
 <button id="bc-read">Read Sepolia</button><div id="bc-public" role="status"></div></section>
 <div class="bc-bottom"><a class="bc-next" id="bc-next" hidden href="/academy/blockchain-zero/validators/">Next lesson →</a><a href="/chain/">Explore the full tool</a><a href="/academy/blockchain-zero/">All lessons</a></div>
-<script type="application/json" id="lesson-data">{"course": "blockchain-zero", "slug": "blocks", "badge": "How blocks connect", "bonus": 10, "tasks": [], "widget": {"name": "blockchain", "goal": true, "points": 20, "opts": {"n": 4, "question": "Как проверить связь соседних блоков?", "correct": "Сравнить parent с ID предшественника", "wrong": "Сравнить количество монет", "explain": "Совпадение показывает ссылку на конкретный блок. Для проверки всей истории нужны и другие проверки."}}}</script></main>
+<script type="application/json" id="lesson-data">{"course": "blockchain-zero", "slug": "blocks", "badge": "How blocks connect", "bonus": 10, "tasks": [], "widget": {"name": "blockchain", "goal": true, "points": 20, "opts": {"n": 4, "question": "How do you check the link between adjacent blocks?", "correct": "Match parent with the previous block ID", "wrong": "Compare the number of coins", "explain": "A match links to a particular block. Validating the full history requires additional checks."}}}</script></main>
 <footer>
   <div class="wrap">
     <div class="cols">
