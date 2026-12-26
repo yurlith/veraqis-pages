@@ -5,6 +5,7 @@
 // Progress is merged, never replaced: tasks solved on either device stay solved. The server keeps one row per
 // account (public.ac_states), readable and writable only by its owner through ac_state_get / ac_state_put.
 
+import { isPhoto } from './photo.js';
 const AUTH_KEY = 'nr-online-auth';                              // shared with assets/play/neonrift/net.js
 const CONFIG = '/assets/play/neonrift/online.json';             // { supabaseUrl, anonKey (publishable), providers }
 const VENDOR = '/assets/play/vendor/supabase.min.js';
@@ -48,6 +49,7 @@ export const user = () => (session && session.user ? { id: session.user.id, emai
 // ------------------------------------------------------------------ merge (pure; also used by the tests)
 const isObj = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
 const cleanMap = (m, ok) => { const o = {}; if (isObj(m)) for (const [k, v] of Object.entries(m)) if (typeof k === 'string' && k.length <= 120 && ok(v)) o[k] = v; return o; };
+const whole = (v) => (Number.isFinite(v) ? Math.max(0, Math.min(1e6, Math.floor(v))) : 0);
 const isTime = (v) => Number.isFinite(v) && v > 0;
 export function clean(s) {
   s = isObj(s) ? s : {};
@@ -57,6 +59,8 @@ export function clean(s) {
     v: 1,
     name: typeof s.name === 'string' ? s.name.replace(/[<>]/g, '').slice(0, 24).trim() : '',
     avatar: AVATARS.includes(s.avatar) ? s.avatar : AVATARS[0],
+    photo: isPhoto(s.photo) ? s.photo : '',
+    prac: isObj(s.prac) ? { n: whole(s.prac.n), best: whole(s.prac.best), lvl: cleanMap(s.prac.lvl, (v) => Number.isInteger(v) && v >= 1 && v <= 3) } : { n: 0, best: 0, lvl: {} },
     metaAt: isTime(s.metaAt) ? s.metaAt : 0,
     points: Number.isFinite(s.points) ? Math.max(0, Math.min(1e7, Math.floor(s.points))) : 0,
     done: cleanMap(s.done, isTime),
@@ -78,7 +82,7 @@ export function merge(localState, remoteState) {
   const meta = a.metaAt > b.metaAt || (a.metaAt === b.metaAt && (a.name || !b.name)) ? a : b;
   const streak = a.streak.day > b.streak.day || (a.streak.day === b.streak.day && a.streak.n >= b.streak.n) ? a.streak : b.streak;
   return {
-    v: 1, name: meta.name, avatar: meta.avatar, metaAt: meta.metaAt,
+    v: 1, name: meta.name, avatar: meta.avatar, photo: meta.photo, metaAt: meta.metaAt, prac: { n: Math.max(a.prac.n, b.prac.n), best: Math.max(a.prac.best, b.prac.best), lvl: { ...b.prac.lvl, ...a.prac.lvl } },
     points: known ? sum : Math.max(a.points, b.points, sum),     // progress saved before per-task points were recorded
     done, pts, ans: { ...b.ans, ...a.ans }, lessons: earliest(a.lessons, b.lessons), badges: { ...b.badges, ...a.badges },
     since: Math.min(a.since, b.since), streak,
@@ -139,6 +143,7 @@ export function sync() {
         if (!same(merged, local)) { applying = true; try { api.store.replace(merged); } finally { applying = false; } }
         if (remote && same(merged, remote.data)) break;
         try { const r = await rpc('ac_state_put', { p_data: merged, p_rev: rev }); rev = r.rev; break; } catch (e) {
+          if (errCode(e) !== 'conflict' && merged.photo) { const r = await rpc('ac_state_put', { p_data: { ...merged, photo: '' }, p_rev: rev }); rev = r.rev; break; }       // too much for the cloud: the photo then stays in this browser
           if (errCode(e) !== 'conflict' || tries === 2) throw e;       // another device wrote in between: merge again
         }
       }
@@ -209,6 +214,7 @@ export const actions = {
   async remove() {
     try {
       const c = await need(); setStatus('busy');
+      if (conf && conf.rating) { try { await rpc('ac_rating_leave'); } catch { /* was not in the table */ } }
       await rpc('nr_account_delete');
       try { await c.functions.invoke('delete-account', { method: 'POST' }); } catch { /* the request row stays for the owner */ }
       await c.auth.signOut();
@@ -284,6 +290,8 @@ export async function openLogin() {
   }
   dlg.showModal();
 }
+/** A server function, for a page that has asked the learner first (rating.js). */
+export async function call(name, args) { if (!sb || !user()) throw new Error('out'); return rpc(name, args); }
 export const onStatus = (f) => { watchers.add(f); f(); };
 
 // ------------------------------------------------------------------ start (called by academy.js on every Academy page)
