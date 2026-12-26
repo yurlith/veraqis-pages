@@ -22,3 +22,21 @@
 .incident-log{padding-left:22px;color:#efeefe;font-size:15px}
 .incident-log:empty{display:none}
 .bc .response-panel button:focus-visible{outline:3px solid #84fae2;outline-offset:2px}
+#incident .problem-box{background:#fff;border:1px solid #cec7ee;border-radius:18px;padding:clamp(10px,2vw,20px);margin:18px 0;scroll-margin-top:85px}
+.problem-bar,.problem-levels,.problem-actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.problem-bar h3,.problem-pane h4{margin:8px 0;font-size:18px;line-height:1.4}
+.problem-box progress{width:100%;height:12px;accent-color:#27685c;margin:6px 0 14px}
+.problem-nav{display:grid;grid-template-columns:repeat(12,1fr);gap:4px}
+.bc .problem-box button{margin:0;padding:8px 4px;font-size:15px;min-height:44px}
+.bc .problem-levels button,.bc .problem-actions button{flex:1 1 142px}
+.bc .problem-box button[aria-pressed=true],.bc .problem-box .verify-task{background:#38226f;color:white}
+.problem-pane{margin-top:16px;border-radius:12px;background:#f2f1fa;padding:14px}
+.problem-pane label{display:flex;align-items:center;gap:10px;min-height:46px;cursor:pointer;border-radius:10px;padding:6px 10px;background:white;margin:8px 0;border:1px solid #ccc6e3}
+.problem-pane label:has(:checked){border-color:#5432ac;background:#e4dcff}
+.problem-pane input{accent-color:#472e89;flex:none;width:20px;height:20px}
+.problem-pane input[type=text]{display:block;width:100%;box-sizing:border-box;font:18px system-ui;padding:10px;height:48px;border-radius:10px;border:1px solid #8478a6;margin:12px 0;background:white;color:#15182b}
+.task-feedback:not(:empty){margin:12px 0;font-weight:600}
+.bc .problem-pane .next-problem{width:100%;color:#10352b;background:#99ffdd}
+.problem-box :focus-visible{outline:3px solid #1c7260;outline-offset:2px}
+@media(max-width:850px){.problem-nav{grid-template-columns:repeat(6,1fr)}}
+@media(max-width:480px){.problem-nav{grid-template-columns:repeat(4,1fr)}.bc .problem-levels button{flex-basis:100%}}
