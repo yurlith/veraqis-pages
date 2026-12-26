@@ -1,0 +1,20 @@
+.bc .lab-grid{display:grid;gap:16px;grid-template-columns:1fr 1fr;margin:16px 0}
+.bc .lab-grid label{font-weight:650;line-height:1.5;font-size:15px}
+.lab-grid input,.lab-grid select,.bc input.answer{box-sizing:border-box;display:block;font:16px/1.4 system-ui;min-height:46px;padding:10px 12px;width:100%;margin:6px 0;border:1px solid #9398b0;border-radius:10px;color:#1d173a;background:#fafaff}
+.bc .wide{grid-column:1/-1}
+.bc button.run{color:white;background:#32256b}
+.bc button.export{background:#b0f3dd;color:#113b33}
+.bc .lab-out{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.lab-out div{padding:14px;background:#f3f2fb;border-radius:12px}
+.lab-out div:first-child{background:#17333d;color:#9bf9d9}
+.lab-out small,.lab-out b{display:block}
+.lab-out b{font:600 17px/1.5 ui-monospace,monospace}
+.lab-out div.long{grid-column:1/-1}
+.lab-out div.long b{font-size:14px}
+.bc .challenge{padding:16px;background:#eff8f7;border-radius:14px;margin-top:18px}
+.challenge input{max-width:440px}
+.bc .steps a{padding:10px 0;display:inline-block}
+.bc .lab-label{color:#545476;font-size:14px}
+.bc .lab-title{font:700 24px system-ui;margin:0 0 12px}
+.bc .bc-top .micro{letter-spacing:1.5px;color:#aef8e3;font-size:13px}
+@media(max-width:660px){.bc .lab-grid{grid-template-columns:1fr;gap:6px}.bc .lab-out{grid-template-columns:repeat(2,1fr)}.lab-out b{font-size:15px}.lab-out div{padding:10px}}
