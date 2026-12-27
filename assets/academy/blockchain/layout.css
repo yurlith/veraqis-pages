@@ -1,0 +1,124 @@
+/* Course pages use the site header, wrap, button and Academy progress components.
+   Keep the teaching diagrams independent of the theme of the surrounding page. */
+.bc.academy-page{
+ --a:var(--recovery-accent);--tint:#f3efff;--wash:#f8f7fd;
+ --soft-line:#dcd4f4;--positive:#115b48;--positive-bg:#e6f7f1;
+ --pad:clamp(16px,2.4vw,26px);
+ max-width:none;padding:0;color:var(--ink)
+}
+.academy-page .bc-content{padding-block:22px 52px}
+.academy-page .page-head{padding-block:32px 24px}
+.bc-intro{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);align-items:center;gap:clamp(16px,4vw,54px)}
+.bc-intro .kicker{margin:0;font-weight:600}
+.bc-intro .lead{margin:0;line-height:1.55}
+.bc-intro .bc-poster{display:block;width:100%;height:auto;border-radius:var(--radius)}
+.bc-links,.bc-user{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bc-links{margin-top:22px}
+.bc-user{margin-top:14px;justify-content:space-between}
+.bc-user .ac-me{margin:0}
+.bc-user .learn-lang{margin:0;font-size:14px;font-weight:600}
+.academy-page :is(#experiment,#lessons,#warmup,#incident,#practice,#ac-widget){scroll-margin-top:92px}
+.academy-page .bc-content>:first-child{margin-top:0}
+.academy-page .bc-content>section,.academy-page .hands,.academy-page #incident,.academy-page .bc-content>details{
+ background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:var(--radius);
+ margin-block:18px;box-shadow:var(--shadow-1);padding:var(--pad)
+}
+.academy-page .bc-content>details{padding-block:10px}
+.academy-page .bc-content>details section{border:none;margin:0;padding:12px 0}
+.academy-page :is(section,.hands,.problem-box,.response-panel)>:last-child{margin-bottom:0}
+.academy-page h2,.academy-page .hands-head strong,.academy-page .lab-title{font:700 clamp(20px,2.2vw,24px)/1.3 var(--sans);letter-spacing:-.35px}
+.academy-page .bc-content p{line-height:1.6}
+.academy-page .bc-content section>p,.academy-page .bc-content>p{color:var(--mut);max-width:80ch}
+.academy-page .bc-content .ac-lesson-progress,.academy-page .bc-content .ac-course-progress{background:#ede9fb}
+.academy-page :is(.ac-lesson-progress,.ac-course-progress)::before{background:#c7b8fb}
+.academy-page .bc-list{grid-template-columns:1fr}
+.academy-page .bc-item{
+ display:flex;align-items:center;gap:14px;padding:15px 18px;background:var(--panel);
+ color:var(--ink);border-color:var(--line);border-radius:10px
+}
+.academy-page .bc-item:hover{box-shadow:none;border-color:var(--brand-primary)}
+.bc-description{flex:1;color:var(--mut);font-size:15px}
+.bc-description b{margin:0 0 4px;font-size:17px;color:var(--ink)}
+.bc-item:hover .bc-description b{text-decoration:underline}
+.academy-page .bc-item.ok{background:#f4fbf7;border-color:var(--good)}
+.academy-page .bc-item.ok .ac-num{background:var(--good);color:white}
+.academy-page .ac-done:empty{display:none}
+.academy-page .bc-item :is(.practice-score,.ac-done){font:600 13px/1.5 var(--mono);color:var(--positive)}
+.academy-page .bc-bottom{border-top:1px solid var(--line);padding-top:20px;margin-top:22px}
+.academy-page .bc-content :is(button,select,.bc-next){border-radius:10px;font:600 15px/1.35 var(--sans);min-height:44px}
+.academy-page .bc-content button:focus-visible,.academy-page .bc-content input:focus-visible{outline:3px solid var(--brand-primary);outline-offset:3px}
+.academy-page .bc-content :is(button:hover:not(:disabled),.btn:hover){box-shadow:none;border-color:var(--brand-primary)}
+.academy-page .bc-content :is(.first-step button,.bc-quiz button,.hands button,.response-panel button,.problem-box button,.practice .choices button,.practice .again){
+ background:white;color:var(--a);border:1px solid var(--soft-line)
+}
+.academy-page .bc-content :is(.bc-next,.run,#bc-read,.bc-board>button,.verify-task,.model-check,.challenge button,.response-actions .primary,.response-actions .verify,.hands .tools button,.problem-box button[aria-pressed=true]){
+ background:var(--brand-primary);border:1px solid var(--brand-primary);color:white
+}
+.academy-page .bc-content :is(.bc-next,.run,#bc-read,.bc-board>button,.verify-task,.challenge button,.hands .tools button):hover{background:var(--a);text-decoration:none}
+.academy-page .bc-content :is(.hands small,.lab-label,.response-panel>small,.incident-log){color:var(--mut)}
+.academy-page .bc-content .hands .piece{color:var(--ink);background:var(--wash);border:1px solid var(--line);border-radius:10px}
+.academy-page .bc-content .hands button.piece{background:var(--tint);color:var(--a);border:2px solid #ab90e6}
+.academy-page .bc-content .hands button.piece:hover{border-color:var(--a)}
+.academy-page .hands :is(.piece b,.tools label b){color:var(--ink)}
+.academy-page .hands .tools input[type=text]{border:1px solid var(--soft-line)}
+.academy-page .hands input[type=range],.academy-page .hands progress,.academy-page .problem-box progress{accent-color:var(--brand-primary)}
+.academy-page .hands .hands-done{color:var(--positive)}
+.academy-page .bc-content :is(.effect,.incident-note,.first-step [role=status]:not(:empty),.task-feedback:not(:empty)){
+ background:var(--wash);color:var(--ink);border-left:3px solid var(--ember);border-radius:0 8px 8px 0;padding:13px 16px;font-weight:500
+}
+.academy-page .bc-content .incident-note.mistake{background:#fff1e8;color:#762e12;border-color:#e17735}
+.academy-page .bc-content :is(.challenge,.practice,.lab-out div,.practice-strip span,.problem-pane,.response-panel){background:var(--wash);border-radius:10px;color:var(--ink)}
+.academy-page .bc-content :is(.focus-value,.lab-out div:first-child,.hands-done,.practice output,.next-problem,button.export){background:var(--positive-bg);color:var(--positive)}
+.academy-page .bc-content .response-panel{border:1px solid var(--soft-line);padding:clamp(10px,2vw,20px)}
+.academy-page .response-panel .incident-note{background:white}
+.academy-page .bc-content .monitors button[aria-pressed=true]{background:var(--tint);border:2px solid var(--brand-primary);color:var(--a)}
+.academy-page .incident-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+.academy-page .incident-list a{border-color:var(--line);border-radius:10px}
+.academy-page .incident-list a:hover{border-color:var(--brand-primary)}
+.academy-page .incident-list b{color:var(--ink);font-size:17px}
+.academy-page .incident-list small,.academy-page .incident-score{color:var(--a);font:600 13px/1.55 var(--mono)}
+.academy-page #incident .problem-box{border:0;border-radius:0;border-top:1px solid var(--line);padding:16px 0 0;margin-top:24px}
+.academy-page .problem-pane label:has(:checked){background:var(--tint);border-color:var(--brand-primary)}
+.academy-page .bc-content .problem-levels button,.academy-page .bc-content .response-actions button{padding-inline:12px}
+.academy-page .bc-content .story{border-radius:var(--radius);background:var(--deep)}
+.academy-page .story button:focus-visible{outline-color:#ffdb78}
+@media(max-width:720px){
+ .academy-page .page-head{padding-block:22px 16px}
+ .bc-intro{grid-template-columns:1fr;gap:14px}
+ .bc-intro .bc-poster{max-width:340px;margin:auto}
+ .bc-intro svg.bc-poster{max-width:230px}
+ .bc-intro .lead{font-size:16px}
+ .bc-links{gap:7px;margin-top:14px}
+ .bc-links .btn{padding:10px 12px;font-size:14px}
+ .bc-user{gap:6px;margin-top:10px}
+ .academy-page .bc-content{padding-block:12px 36px}
+ .academy-page .bc-item{display:grid;grid-template-columns:34px 1fr;gap:6px 12px;padding:14px}
+ .bc-item .ac-num{align-self:start}
+ .bc-item :is(.practice-score,.ac-done){grid-column:2;justify-self:start}
+ .academy-page .incident-list{grid-template-columns:1fr}
+ .academy-page .bc-content .hands,.academy-page .bc-content #incident{padding:12px}
+ .academy-page .bc-content .hands-head strong{font-size:18px}
+ .academy-page .bc-content .monitors button{font-size:13px}
+ .academy-page .bc-content .hands .piece{font-size:13px}
+ .academy-page .hands .piece b{font-size:16px}
+ .academy-page .bc-content .problem-nav button{font-size:14px}
+}
+.academy-page #simulator{scroll-margin-top:92px}
+.academy-page .bc-content .first-step [role=status]:empty{margin:0}
+.academy-page .bc-content .first-step button:disabled{opacity:1;color:var(--positive);background:var(--positive-bg)}
+.academy-page .bc-content .first-step button:disabled:not([data-right="1"]){color:var(--mut);background:var(--wash)}
+.academy-page .bc-content .ac-lesson-progress span::before{content:"Lesson credit · "}
+:lang(ru).academy-page .bc-content .ac-lesson-progress span::before{content:"Зачёт урока · "}
+@media(max-width:720px){
+ .academy-page :is(#experiment,#lessons,#warmup,#incident,#practice,#ac-widget,#simulator){scroll-margin-top:130px}
+ .bc-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .bc-links:has(>:nth-child(4)),.bc-links:has(>:last-child:nth-child(2)){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .bc-links .btn{padding-inline:4px;justify-content:center;text-align:center}
+ .bc-user .ac-chip{flex-wrap:wrap}
+}
+@media(max-width:360px){
+ .bc-links .btn{font-size:13px}
+ .bc-user .ac-chip{font-size:13px}
+ .academy-page .hands-head{gap:4px}
+ .academy-page .bc-content .hands button.piece{font-size:12px}
+}
