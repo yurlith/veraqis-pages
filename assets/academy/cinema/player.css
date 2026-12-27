@@ -1,0 +1,54 @@
+.bc #film{display:grid;grid-template-columns:1.9fr 1fr;align-items:center;margin:18px 0;overflow:hidden;border-radius:16px;background:#191637;color:white;scroll-margin-top:128px;box-shadow:var(--shadow-2)}
+#film .film-screen{position:relative;align-self:stretch;display:flex;flex-direction:column;justify-content:center;background:#0e102a}
+#film :is(canvas,video){display:block;width:100%;aspect-ratio:16/9;object-fit:contain;cursor:pointer}
+.bc #film button{color:#f4f6ff;border:1px solid #625e86;background:#302d59;margin:0;min-height:44px;padding:8px 12px}
+.bc #film button:hover{border-color:#91ffe4}
+.bc #film :focus-visible{outline-color:#ffe793;outline-offset:1px}
+.bc #film .film-start{position:absolute;top:42%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;color:#17213a;background:#97ffe4;border:2px solid white;border-radius:40px;padding:13px 23px;box-shadow:0 6px 30px #07051fa8}
+.film-controls{display:flex;align-items:center;gap:9px;padding:4px 10px}
+.bc #film .film-controls button{min-width:42px;padding:3px;background:transparent;border-color:transparent;white-space:nowrap}
+.bc #film .film-controls .film-expand{font-size:23px}
+.film-time{font:14px var(--mono)}
+.film-seek{flex:1;width:100%;min-height:44px;accent-color:#96f6db;cursor:pointer}
+.film-info{padding:clamp(14px,2vw,26px)}
+.bc #film .film-info h2{color:white;margin:0 0 14px}
+.film-steps{display:grid;gap:6px}
+.bc #film .film-chapter{display:flex;align-items:center;gap:10px;text-align:left}
+.film-chapter span{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:#ffffff20;font:13px var(--mono)}
+.bc #film .film-chapter[aria-pressed=true]{background:#cebeff;color:#191637;border-color:#e3dcff}
+.film-chapter[aria-pressed=true] span{background:white}
+.bc #film .film-caption{font:500 16px/1.5 var(--sans);min-height:6em;margin:14px 0;color:#fbfaff}
+.film-opt{display:flex;gap:8px;align-items:center;color:#affce6;font-size:15px;cursor:pointer;min-height:40px}
+.film-opt input{width:18px;height:18px;accent-color:#97ffdc}
+.film-prompt{grid-column:1/-1;background:#272149;padding:16px 22px}
+.film-prompt>div{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.bc #film .film-result{background:#99ffdf;color:#15153b}
+#film:fullscreen{overflow:auto;height:100%;margin:0;align-content:center;border-radius:0}
+#film:fullscreen :is(canvas,video){max-height:calc(100dvh - 60px)}
+#film:fullscreen:has(.film-prompt:not([hidden])){align-content:start}
+.coin-trace{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin:10px 0}
+.coin-trace i{display:grid;place-items:center;border-radius:50%;background:linear-gradient(150deg,#f8f1ff,#cdb8ff);box-shadow:inset 0 -3px #9772e5;aspect-ratio:1;max-width:40px;font:700 13px var(--mono);color:#342464;width:100%;justify-self:center}
+.coin-trace i[data-owner="1"]{background:#95f4d6;box-shadow:inset 0 -3px #29bc91;color:#124238}
+.coin-trace i[data-owner="2"]{background:#ffdb98;box-shadow:inset 0 -3px #de9746;color:#60340e}
+.bc .coin-key{display:block;text-align:center;font-weight:500}
+@media(max-width:780px){
+ .bc #film{grid-template-columns:1fr}
+ .film-info{padding:14px}
+ #film .film-info h2{font-size:18px}
+ .film-steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .bc #film .film-chapter{padding:6px 2px;flex-direction:column;text-align:center;font-size:13px;line-height:1.25;gap:5px}
+ .bc #film .film-caption{min-height:4.5em;margin:10px 0 0}
+ .film-controls{gap:3px;padding:1px 5px}
+ .bc #film .film-start{padding:8px 14px;font-size:14px}
+ .film-prompt{padding:14px}
+ .coin-trace{gap:2px}
+ .coin-trace i{font-size:11px}
+}
+@media(max-height:560px) and (orientation:landscape){
+ .bc #film:fullscreen{grid-template-columns:1.8fr 1fr;align-content:start}
+ #film:fullscreen .film-info{padding:10px}
+ #film:fullscreen .film-chapter span,#film:fullscreen h2{display:none}
+}
+.hands .tools .coin-trace{width:100%}
+.film-play:empty::before,.film-start::before{content:"";display:inline-block;border-left:12px solid currentColor;border-top:8px solid transparent;border-bottom:8px solid transparent;vertical-align:middle}
+.film-start::before{margin-right:9px}
