@@ -35,7 +35,7 @@ function mount(){
  const button=(p,title,cls,action)=>{const b=add(p,'button',cls,title);b.type='button';b.onclick=action;return b};
  const notes=[...story.querySelectorAll('li')].map(e=>e.textContent);
  const screen=add(root,'div','film-screen');
- const canvas=add(screen,'canvas','');canvas.width=1280;canvas.height=720;canvas.setAttribute('aria-hidden','true');
+ const canvas=add(screen,'canvas','');canvas.width=matchMedia('(max-width: 600px)').matches?800:1280;canvas.height=canvas.width*9/16;canvas.setAttribute('aria-hidden','true');
  const draw=studio(canvas,id);draw(3.25);
  const video=add(screen,'video','');video.hidden=true;video.preload='none';video.playsInline=true;video.muted=true;
  video.setAttribute('aria-label',document.querySelector('h1').textContent);
@@ -76,13 +76,16 @@ function mount(){
  button(prompt,L('Показать результат →','Show result →'),'film-result',toggle);
  let native=!!video.canPlayType('video/mp4; codecs="avc1.64001F"'),pos=0,running=false,raf=0,speed=1,last=0,prev=-1,asked=false;
  function update(){
-  seek.value=pos;time.textContent='0:'+String(Math.floor(pos)).padStart(2,'0');
+  seek.value=pos;
+  const clock='0:'+String(Math.floor(pos)).padStart(2,'0');
+  if(time.textContent!==clock)time.textContent=clock;
   const n=Math.min(2,Math.floor(pos/6));
   if(prev!==n){
    prev=n;caption.textContent=notes[n];
    chapters.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));
   }
-  play.textContent=running?'Ⅱ':pos>=17.99?'↻':'';
+  const icon=running?'Ⅱ':pos>=17.99?'↻':'';
+  if(play.textContent!==icon)play.textContent=icon;
   play.setAttribute('aria-label',running?L('Пауза','Pause'):L('Воспроизвести','Play'));
  }
  function pause(){running=false;cancelAnimationFrame(raf);video.pause();update()}
@@ -94,6 +97,7 @@ function mount(){
  }
  function tick(now){
   if(!running)return;
+  if(now-last<1000/25){raf=requestAnimationFrame(tick);return}
   if(native){if(video.readyState>0&&!video.seeking)pos=Math.min(18,video.currentTime)}
   else{pos=Math.min(18,pos+Math.max(0,now-last)*speed/1000);draw(pos)}
   last=now;

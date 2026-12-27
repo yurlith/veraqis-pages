@@ -1,6 +1,7 @@
 // The same scene geometry drives the offline MP4 render and the browser player.
 export function studio(canvas,id){
-const W=1280,H=720,ctx=canvas.getContext('2d'),pi=Math.PI;
+const W=1280,H=720,ctx=canvas.getContext('2d',{willReadFrequently:true}),pi=Math.PI;
+ctx.scale(canvas.width/W,canvas.height/H);
 let c=ctx;
 const palettes=[['#a991ff','#6044c8','#30216f'],['#85ffe4','#16bdb9','#095877'],['#ffe7a1','#ffa33a','#b64a25']];
 const ink='#111634',ice='#f1f5ff',sea='#73f8dd',sun='#ffca60';
