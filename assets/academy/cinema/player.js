@@ -127,7 +127,7 @@ function mount(){
  video.addEventListener('error',fallback);
  video.addEventListener('ended',()=>{if(native){pos=18;pause()}});
  canvas.onclick=video.onclick=toggle;
- seek.oninput=()=>{pause();jump(Number(seek.value))};
+ seek.oninput=()=>{const target=Number(seek.value);pause();jump(target)};
  story.querySelector('.story-play').addEventListener('click',pause);
  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
  window.addEventListener('pagehide',pause);
