@@ -92,7 +92,7 @@ function mount(){
  function jump(v){
   pos=v;asked=v>=11.8;overlay.hidden=true;prompt.hidden=true;
   video.hidden=true;canvas.hidden=false;draw(v);
-  if(native&&video.src)video.currentTime=v;
+  if(native&&video.readyState>0)video.currentTime=v;
   update();
  }
  function tick(now){
@@ -118,7 +118,10 @@ function mount(){
   running=true;overlay.hidden=true;prompt.hidden=true;last=performance.now();
   story.dispatchEvent(new Event('pause-story'));
   if(native){
-   if(!video.src){video.src='/assets/academy/films/'+id+'.mp4';video.currentTime=pos}
+   if(!video.src){
+    video.addEventListener('loadedmetadata',()=>{if(native&&pos>0)video.currentTime=pos},{once:true});
+    video.src='/assets/academy/films/'+id+'.mp4';
+   }
    video.playbackRate=speed;video.play().catch(e=>{if(e.name!=='AbortError')fallback()});
   }
   update();raf=requestAnimationFrame(tick);
