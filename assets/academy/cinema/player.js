@@ -1,0 +1,132 @@
+import {studio} from './studio.js';
+const labels={
+ ledger:['Баланс','Перевод','Новый остаток','Balance','Transfer','New balance'],
+ address:['Получатель','Подпись','Проверка','Recipient','Signature','Verification'],
+ payment:['Отправка','Очередь','Квитанция','Submission','Queue','Receipt'],
+ blocks:['Блок 7','Отпечаток','Блок 8','Block 7','Fingerprint','Block 8'],
+ validators:['Участники','Отключение','Голосование','Participants','Offline','Vote'],
+ finality:['Изменения','Подтверждение','Сверка','Changes','Commit','Compare'],
+ fees:['Списано','Получено','Комиссия','Debit','Credit','Fee'],
+ rpc:['Запрос','Ответ узла','Перевод числа','Request','Node reply','Conversion'],
+ escrow:['Взнос','Условие','Ранний вывод','Deposit','Condition','Early withdrawal'],
+ document:['Текст','Отпечаток','Новый знак','Text','Fingerprint','New character'],
+ networks:['Два журнала','Перевод в A','Проверка B','Two ledgers','Transfer on A','Check B'],
+ mission:['Оплата','Приёмка','Выплата','Deposit','Approval','Release'],
+ identity:['Номер сети','Страница','Выбор сети','Chain ID','Page','Network selection'],
+ parent:['Текущий блок','Шаг назад','Предыдущий','Current block','Step back','Previous block'],
+ traffic:['Было','Стало','Разница','Before','After','Difference'],
+ dashboard:['Лимит','Расход','Загрузка','Limit','Usage','Utilisation'],
+ contract:['Адрес','Код','Размер','Address','Code','Size'],
+ scale:['Единица','Деление','Точность','Unit','Division','Precision'],
+ holder:['Сумма','Масштаб','Мелкие доли','Amount','Scale','Base units'],
+ viewer:['Хранение','Деление','Отображение','Storage','Division','Display'],
+ lookup:['Номер','Поиск','Результат','ID','Lookup','Result'],
+ logs:['Команда','События','Записи','Instruction','Events','Logs'],
+ cost:['Работа','Цена','Расход','Work','Price','Cost'],
+ support:['Включение','Новый блок','Глубина','Inclusion','Next block','Depth']
+};
+const story=document.querySelector('.story');
+const root=document.getElementById('film');
+if(story&&root)mount();
+function mount(){
+ const id=story.dataset.topic,ru=document.documentElement.lang.startsWith('ru');
+ const L=(r,e)=>ru?r:e;
+ const add=(parent,tag,cls,text='')=>{const e=document.createElement(tag);e.className=cls;e.textContent=text;parent.append(e);return e};
+ const button=(p,title,cls,action)=>{const b=add(p,'button',cls,title);b.type='button';b.onclick=action;return b};
+ const notes=[...story.querySelectorAll('li')].map(e=>e.textContent);
+ const screen=add(root,'div','film-screen');
+ const canvas=add(screen,'canvas','');canvas.width=1280;canvas.height=720;canvas.setAttribute('aria-hidden','true');
+ const draw=studio(canvas,id);draw(3.25);
+ const video=add(screen,'video','');video.hidden=true;video.preload='none';video.playsInline=true;video.muted=true;
+ video.setAttribute('aria-label',document.querySelector('h1').textContent);
+ const overlay=button(screen,L('Смотреть · 18 с','Watch · 18s'),'film-start',toggle);
+ const controls=add(screen,'div','film-controls');
+ const play=button(controls,'','film-play',toggle);
+ const time=add(controls,'span','film-time','0:00');
+ const seek=add(controls,'input','film-seek');seek.type='range';seek.min=0;seek.max=18;seek.step=.05;seek.value=0;
+ seek.setAttribute('aria-label',L('Позиция в секундах','Time in seconds'));
+ const rate=button(controls,'1×','film-speed',()=>{
+  speed=speed===1?.5:speed===.5?1.5:1;rate.textContent=speed+'×';video.playbackRate=speed;
+ });
+ rate.setAttribute('title',L('Скорость просмотра','Playback speed'));
+ if(root.requestFullscreen&&document.fullscreenEnabled)button(controls,'⛶','film-expand',()=>{(document.fullscreenElement?document.exitFullscreen():root.requestFullscreen()).catch(()=>{})}).setAttribute('aria-label',L('Во весь экран','Full screen'));
+ const aside=add(root,'div','film-info');
+ add(aside,'h2','',L('Видео по шагам','Video walkthrough'));
+ const steps=add(aside,'div','film-steps');
+ const chapters=notes.map((note,i)=>{
+  const b=button(steps,'','film-chapter',()=>{pause();jump(i*6+2.6)});
+  add(b,'span','',String(i+1));add(b,'b','',labels[id][i+(ru?0:3)]);return b;
+ });
+ const caption=add(aside,'p','film-caption',notes[0]);caption.setAttribute('aria-live','polite');
+ const opt=add(aside,'label','film-opt');
+ const predict=add(opt,'input','');predict.type='checkbox';predict.checked=true;
+ add(opt,'span','',L('Пауза для ответа','Pause for a prediction'));
+ const prompt=add(root,'div','film-prompt');prompt.hidden=true;
+ const source=document.querySelector('#warmup');
+ add(prompt,'strong','',source.querySelector('p').textContent);
+ const choices=add(prompt,'div','');
+ const why=add(prompt,'p','');why.setAttribute('role','status');
+ for(const orig of source.querySelectorAll('[data-right]')){
+  button(choices,orig.textContent.replace(/^✓ /,''),'film-choice',()=>{
+   const good=orig.dataset.right==='1';
+   why.textContent=(good?L('Верно. ','Correct. '):L('Попробуй ещё раз. ','Try again. '))+source.querySelector('[data-why]').dataset.why;
+   if(good){orig.click();for(const b of choices.children)b.disabled=true}
+  });
+ }
+ button(prompt,L('Показать результат →','Show result →'),'film-result',toggle);
+ let native=!!video.canPlayType('video/mp4; codecs="avc1.64001F"'),pos=0,running=false,raf=0,speed=1,last=0,prev=-1,asked=false;
+ function update(){
+  seek.value=pos;time.textContent='0:'+String(Math.floor(pos)).padStart(2,'0');
+  const n=Math.min(2,Math.floor(pos/6));
+  if(prev!==n){
+   prev=n;caption.textContent=notes[n];
+   chapters.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));
+  }
+  play.textContent=running?'Ⅱ':pos>=17.99?'↻':'';
+  play.setAttribute('aria-label',running?L('Пауза','Pause'):L('Воспроизвести','Play'));
+ }
+ function pause(){running=false;cancelAnimationFrame(raf);video.pause();update()}
+ function jump(v){
+  pos=v;asked=v>=11.8;overlay.hidden=true;prompt.hidden=true;
+  video.hidden=true;canvas.hidden=false;draw(v);
+  if(native&&video.src)video.currentTime=v;
+  update();
+ }
+ function tick(now){
+  if(!running)return;
+  if(native){if(video.readyState>0&&!video.seeking)pos=Math.min(18,video.currentTime)}
+  else{pos=Math.min(18,pos+Math.max(0,now-last)*speed/1000);draw(pos)}
+  last=now;
+  if(!asked&&predict.checked&&pos>=11.8){
+   pause();jump(11.8);asked=true;prompt.hidden=false;why.textContent='';
+   for(const b of choices.children)b.disabled=false;
+   root.scrollIntoView({block:'nearest'});return;
+  }
+  if(pos>=18||video.ended&&native){pos=18;pause();return}
+  update();raf=requestAnimationFrame(tick);
+ }
+ function fallback(){
+  if(!native)return;native=false;video.hidden=true;canvas.hidden=false;draw(pos);last=performance.now();
+ }
+ function toggle(){
+  if(running){pause();return}
+  if(pos>=17.99)jump(0);
+  running=true;overlay.hidden=true;prompt.hidden=true;last=performance.now();
+  story.dispatchEvent(new Event('pause-story'));
+  if(native){
+   if(!video.src){video.src='/assets/academy/films/'+id+'.mp4';video.currentTime=pos}
+   video.playbackRate=speed;video.play().catch(e=>{if(e.name!=='AbortError')fallback()});
+  }
+  update();raf=requestAnimationFrame(tick);
+ }
+ video.addEventListener('playing',()=>{if(native){canvas.hidden=true;video.hidden=false}});
+ video.addEventListener('error',fallback);
+ video.addEventListener('ended',()=>{if(native){pos=18;pause()}});
+ canvas.onclick=video.onclick=toggle;
+ seek.oninput=()=>{pause();jump(Number(seek.value))};
+ story.querySelector('.story-play').addEventListener('click',pause);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+ window.addEventListener('pagehide',pause);
+ update();root.hidden=false;
+ if(location.hash==='#film')root.scrollIntoView({block:'start'});
+}

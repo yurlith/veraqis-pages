@@ -39,6 +39,12 @@ export function mount(story){
    const use=holder.querySelector('use');
    const title=add(card,'span',name),value=add(card,'b');
    function set(v,img=icon,label=name){
+    const changed=value.textContent!==String(v)||!use.getAttribute('href')?.endsWith('#'+img);
+    if(changed&&value.textContent&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+     value.getAnimations().forEach(a=>a.cancel());
+     value.animate([{transform:'scale(.8)',opacity:.5},{transform:'scale(1.15)'},{transform:'scale(1)',opacity:1}],{duration:340});
+     holder.querySelector('svg').animate([{transform:'translateY(0)'},{transform:'translateY(-7px)'},{transform:'translateY(0)'}],{duration:320});
+    }
     value.textContent=String(v);title.textContent=label;
     use.setAttribute('href','/assets/academy/visual/figures.svg#'+img);
    }
@@ -66,7 +72,25 @@ export function mount(story){
    const fee=topic==='fees';
    let left=10,right=0,amount=1,cost=fee?1:0,spent=0;
    const sender=piece('funds',L('Ты','You')),move=piece('coin',sendName,transfer),receiver=piece('funds',L('Аня','Anya'),transfer);
-   function draw(){sender(left);move(amount);receiver(right)}
+   const trace=add(tools,'div','','coin-trace');
+
+   const coins=Array.from({length:10},()=>add(trace,'i'));
+   trace.setAttribute('aria-hidden','true');
+   const key=add(tools,'small','','coin-key');
+   function draw(){
+    sender(left);move(amount);receiver(right);
+    // Assign each coin once so previous fees stay in their own tray.
+    const owned=coins.filter(x=>!x.dataset.owner||x.dataset.owner==='0');
+    const added=right-coins.filter(x=>x.dataset.owner==='1').length;
+    owned.forEach((coin,i)=>{
+     const owner=i<left?0:i<left+added?1:2;
+     if(coin.dataset.owner!==undefined&&+coin.dataset.owner!==owner&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
+      coin.animate([{transform:'translateY(0)'},{transform:'translateY(-10px) rotateY(90deg)'},{transform:'translateY(0)'}],{duration:450,delay:45*i});
+     coin.dataset.owner=owner;
+     coin.textContent=owner===0?L('Я','Y'):owner===1?L('А','A'):L('К','F');
+    });
+    key.textContent=L('Я — у меня','Y — yours')+' · '+left+'　'+L('А — у Ани','A — Anya')+' · '+right+(fee?'　'+L('К — комиссия','F — fees')+' · '+spent:'');
+   }
    function preview(){
     draw();say(L('При переводе спишется ','The debit would be ')+amount+' + '+cost+' = '+(amount+cost)+L('. У Ани прибавится ','. Anya would receive ')+amount+'.');
    }
@@ -78,7 +102,7 @@ export function mount(story){
    }
    slide(L('Сумма','Amount'),1,10,amount,v=>{amount=v;preview()});
    if(fee)slide(L('Комиссия','Fee'),0,4,cost,v=>{cost=v;preview()});
-   draw();task(fee?L('Передай Ане 5 монет и потрать ровно 2 на комиссию.','Give Anya 5 coins and spend exactly 2 in fees.'):L('Переведи Ане ровно 5 из своих 10 монет.','Send Anya exactly 5 of your 10 coins.'),L('Выбери сумму. Перетащи монету к Ане или нажми на неё.','Choose an amount. Drag the coin to Anya or tap it.'));
+   draw();task(fee?L('Передай Ане 5 монет и потрать ровно 2 на комиссию.','Give Anya 5 coins and spend exactly 2 in fees.'):L('Новая задача. У тебя 10 монет, у Ани 0. Переведи ей ровно 5.','New challenge. You have 10 coins and Anya has 0. Send her exactly 5.'),L('Выбери сумму. Перетащи монету к Ане или нажми на неё.','Choose an amount. Drag the coin to Anya or tap it.'));
    const source=pieces[1],target=pieces[2];
    let origin=null,drag=false;
    // Handle each pointer once on release. Native keyboard activation has detail 0.
