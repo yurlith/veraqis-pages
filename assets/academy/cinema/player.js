@@ -89,6 +89,7 @@ function mount(){
   play.setAttribute('aria-label',running?L('Пауза','Pause'):L('Воспроизвести','Play'));
  }
  function pause(){running=false;cancelAnimationFrame(raf);video.pause();update()}
+ root.addEventListener('pause-film',pause);
  function jump(v){
   pos=v;asked=v>=11.8;overlay.hidden=true;prompt.hidden=true;
   video.hidden=true;canvas.hidden=false;draw(v);
