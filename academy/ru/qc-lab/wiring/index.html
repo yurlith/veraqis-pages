@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <title>Провода в холод: аттенюаторы и тепловые фотоны | VERAQIS Academy</title>
 <meta name="description" content="Каждая линия управления — это труба для тепла и шума из комнаты при 300 K. Расставь аттенюаторы по плитам холодильника так, чтобы до кубита почти не доходили тепловые фотоны, — и не перегрей самую холодную плиту." />
@@ -29,6 +29,8 @@
 <link rel="stylesheet" href="/assets/academy/3d/lab3d.css?v=20261224d" />
 <script src="/assets/academy/3d/ac3d.js?v=20261224d" defer></script>
 <link rel="stylesheet" href="/assets/explore.css">
+<link rel="stylesheet" href="/assets/academy/cryo/lesson.css">
+<script type="module" src="/assets/academy/cryo/lesson.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#content">Перейти к содержимому</a>
@@ -51,7 +53,7 @@
 <p class="kicker"><a href="/academy/ru/qc-lab/">Собери квантовый компьютер: симуляция лаборатории</a> · этап 3 / 11</p>
 <h1>Провода в холод: аттенюаторы и тепловые фотоны</h1>
 <p class="lead">Каждая линия управления — это труба для тепла и шума из комнаты при 300 K. Расставь аттенюаторы по плитам холодильника так, чтобы до кубита почти не доходили тепловые фотоны, — и не перегрей самую холодную плиту.</p>
-<div class="ac-me"></div>
+<a class="btn ghost" href="#cryo-lab">Видео и 4 опыта ↓</a><div class="ac-me"></div>
 </div></div>
 <section><div class="wrap">
 <div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
@@ -69,6 +71,67 @@
 <p>Группа ETH Zurich, построившая установку на 100 кубитов, измерила именно это и выбрала 20 дБ на 4 K, 20 дБ на холодной плите и 20 дБ в камере смешения — около 10⁻³ теплового фотона и меньше 1% холодопроизводительности камеры.</p><p class="ac-bench-note">На <a href="/academy/ru/qc-lab/q100/#bathlab">стенде Q100</a> криостат на пять ступеней использует те же 0 / 20 / 0 / 20 / 20 дБ. Нажми «Тепловая перегрузка» и посмотри, как греется чип; блок СВЧ-линий показывает, куда уходит мощность импульса.</p><!--plain--></details><!--/plain--></div>
 <h2>Попробуй сам</h2>
 <div id="ac-widget"><noscript>Для этой части нужен JavaScript.</noscript></div>
+<section id="cryo-lab" data-lesson="wiring" aria-labelledby="cl-title">
+<p class="kicker">VERAQIS · Криолаборатория 02 / 02</p>
+<h2 id="cl-title">Куда уходит ток?</h2>
+<p>Отдельно от СВЧ-линии кубита исследуй цепь постоянного тока. Измени сопротивление, найди утечку и измерь время зарядки конденсатора.</p>
+<div class="cl-film">
+<div><video controls playsinline preload="metadata" aria-label="Куда уходит ток?" src="/assets/academy/cryo/wiring.mp4#t=0.01"></video><div class="cl-chapters cl-row"></div></div>
+<div class="cl-caption"></div>
+</div>
+<p class="note">Видео без звука. Выбери главу, чтобы повторить опыт. Пояснения и вопросы меняются вместе с видео.</p>
+<h3>Электрическая схема</h3>
+<p>Источник создаёт напряжение. Ток идёт через тёплый резистор S к точке B, затем через нагреватель H обратно к источнику. X имитирует утечку. Конденсатор C накапливает заряд. Меняй настройки и наблюдай за показаниями.</p>
+<div class="cl-bench">
+<div class="cl-count"></div><div class="cl-tabs cl-row"></div><p class="cl-prompt"></p>
+<div class="cl-grid"><div class="cl-screen">
+<svg class="cl-schematic" viewBox="0 0 490 258" role="img" aria-label="S последовательно с параллельными ветвями H, X и C. Напряжение B измеряется относительно общего провода.">
+<g stroke="#7f82ae" stroke-width="3" fill="none">
+<path d="M47 116V55H122M187 55H438V135M438 151V222H47V168M239 55V90M239 119V132M239 186V222M349 55V90M349 119V132M349 186V222"/>
+<path d="M414 135h48M414 151h48M239 222v12m-15 0h30m-24 7h18m-12 7h6"/>
+<circle cx="47" cy="142" r="26"/><path d="M40 132h14m-7 -7v14m-7 14h14"/>
+<path class="cl-switch-h" d="M239 90V119"/><path class="cl-switch-x" d="M349 90V119"/>
+<rect x="122" y="41" width="65" height="28" rx="4" stroke="#bcb1ff"/>
+<rect x="225" y="132" width="28" height="54" rx="4" stroke="#6ff2dc"/>
+<rect x="335" y="132" width="28" height="54" rx="4" stroke="#ffbb77"/>
+<path class="cl-total" d="M47 116V55H122M187 55H239M239 222H47V168"/>
+<path class="cl-heater" d="M239 55V132M239 186V222"/>
+<path class="cl-leak" d="M239 55H349V132M349 186V222H239"/>
+</g>
+<g fill="#fff" text-anchor="middle">
+<text x="154" y="61">S</text><text x="154" y="29" data-cl="s"></text><text x="110" y="95" data-cl="is"></text>
+<text x="47" y="194">DC</text><text x="239" y="165">H</text><text x="349" y="165">X</text>
+<text x="170" y="165" data-cl="h"></text><text x="438" y="119">C</text><text x="438" y="178" data-cl="cap"></text>
+<text x="233" y="211" data-cl="ih"></text><text x="349" y="211" data-cl="ix"></text>
+<circle cx="239" cy="55" r="6" fill="#75f2db"/><circle cx="349" cy="55" r="5"/>
+<text x="275" y="32" fill="#75f2db">B</text><text x="365" y="32" data-cl="b"></text>
+</g></svg>
+<div class="cl-result"></div>
+</div><div class="cl-controls"></div></div>
+<div class="cl-budget"><span class="cl-power"></span><strong class="cl-limit"></strong></div>
+<progress class="cl-bar" value="0" max="10" aria-label="Тепловая нагрузка из 10 мкВт"></progress>
+<div class="cl-checks note"></div>
+<details class="cl-scope" open><summary>Осциллограф · напряжение B после включения</summary>
+<p>На схеме выше показан установившийся ток. Ниже источник мгновенно включается в момент 0, а C начинает с нулевого заряда. Передвинь курсор.</p>
+<svg viewBox="0 0 490 172" role="img" aria-label="Заряд конденсатора от нуля до пяти постоянных времени">
+<path stroke="#d9d2eb" fill="none" d="M46 25H466M46 84H466M46 25V144H466M130 25V144M214 25V144M298 25V144M382 25V144M466 25V144"/>
+<g fill="#483670"><text x="46" y="17" class="cl-max"></text><text x="25" y="148">0</text><text x="121" y="164">1τ</text><text x="466" y="164" text-anchor="end" class="cl-span"></text></g>
+<polyline class="cl-curve" fill="none" stroke="#7040da" stroke-width="3"/><path class="cl-cross" stroke="#087c76" stroke-width="2"/><circle class="cl-dot" r="5" fill="#087c76"/></svg>
+<label><span class="cl-cursor"></span><input id="cl-time" type="range" min="0" max="250" step="1" aria-label="Курсор времени"></label>
+</details>
+<form class="cl-submit"><label class="cl-entry">Показание <input id="cl-answer" inputmode="decimal" autocomplete="off" size="6"> <span class="cl-unit"></span></label>
+<button type="submit">Проверить</button><button type="button" class="cl-hint">Подсказка</button><button type="button" class="cl-reset">Сбросить опыт</button></form>
+<div class="cl-feedback" role="status"></div>
+<small>Отметки опытов сохраняются в этом браузере отдельно от баллов курса.</small>
+</div>
+<details class="cl-theory"><summary>Как проверить расчёт вручную</summary>
+<p>При 100 мВ и двух резисторах по 1 кОм без утечки ток равен 0,1 В / 2000 Ом = 50 мкА. На H падает 50 мВ. Мощность H равна 0,05 В × 50 мкА = 2,5 мкВт. Резистор S остаётся снаружи.</p>
+<p>В установившемся режиме I = Iʜ + Iₓ. Мощность источника равна сумме мощностей S, H и X. Для зарядки C используй τ = Rэкв C, где Rэкв — параллельное соединение S и подключённых H, X при обнулённом источнике. U(t) = U∞(1 − exp(−t/τ)).</p>
+<p>Учебная модель камеры смешения. Фон 2 мкВт, нагрузка P = 2 + Pʜ + Pₓ в мкВт. Температура в мК равна √(10² + 30P). При нулевой полной нагрузке она равна 10 мК, при 10 мкВт — 20 мК. Это условная кривая для теплового равновесия. Она не описывает время охлаждения, теплопроводность проводов или СВЧ-сигнал кубита.</p>
+<p>Spice-TS 0.5.0 · <a href="/assets/academy/cryo/LICENSE.txt">MIT</a> · <a href="https://bluefors.com/stories/how-does-a-dilution-refrigerator-work/">Физика охлаждения ↗</a></p>
+</details>
+<a class="btn ghost" href="/academy/ru/qc-lab/cooldown/#cryo-lab">Назад · тепловая нагрузка</a>
+</section>
 <h2>Задания</h2>
 <div id="ac-tasks"></div>
 <div class="ac-fragment" hidden><p>Этап пройден: <strong>холодные тихие линии ✓</strong></p></div>
