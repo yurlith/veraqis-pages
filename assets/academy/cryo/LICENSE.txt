@@ -1,0 +1,37 @@
+MIT License
+
+Copyright (c) 2025-present Mattia Fiumara
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+VERAQIS browser distribution
+@spice-ts/core 0.5.0 • https://github.com/spicets/spice-ts
+Source: https://registry.npmjs.org/@spice-ts/core/-/core-0.5.0.tgz
+SHA-512 c1b4ecf4586b882d98ab3a82a8389b765e0136d6e70229369eebea68982b9f99c13caf7381238ba6ce93504e482cee648815be216785805fba4488febce08b5b
+To reproduce spice.js, extract the ../src/ entries from dist/index.cjs.map
+using sourcesContent, keeping their relative layout under src/. Create entry.js:
+export {MNAAssembler} from './src/mna/assembler.ts'
+export {VoltageSource} from './src/devices/voltage-source.ts'
+export {Resistor} from './src/devices/resistor.ts'
+export {Capacitor} from './src/devices/capacitor.ts'
+export {solveLU} from './src/solver/lu-solver.ts'
+Bundle with esbuild 0.25.12:
+esbuild entry.js --bundle --format=esm --platform=browser --minify --outfile=spice.js --banner:js="/*! Spice-TS core 0.5.0 • Mattia Fiumara • MIT • see LICENSE.txt */"
+Only this linear circuit subset is distributed. The lab supplies its own time
+integration, heat model and exercises. Run node check.mjs for numerical tests.

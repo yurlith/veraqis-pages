@@ -215,6 +215,7 @@ function lessonSteps(lesson) {
       } continue;
     }
     if (e.tagName === 'H2' && e.nextElementSibling === slot) now = open('try', title(e));
+    if (e.id === 'cryo-lab') now = open('cryo-lab', L('Circuit lab', 'Электролаборатория'));
     if (e === tasks) { [...tasks.children].forEach((card, i, all) => { const st = open(card.id, L(`task ${i + 1}`, `задание ${i + 1}`)); st.append(h('p', { class: 'ac-where' }, L(`Task ${i + 1} of ${all.length}`, `Задание ${i + 1} из ${all.length}`)), card); }); tasks.remove(); now = open('end', L('your result', 'итог')); now.append(h('div', { id: 'ac-result' })); continue; }
     now.append(e);
   }

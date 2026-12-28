@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <title>Холоднее космоса: рефрижератор растворения | VERAQIS Academy</title>
 <meta name="description" content="При комнатной температуре кубит на 5 ГГц тонет в тепловом шуме. Ему нужна примерно сотая доля градуса выше абсолютного нуля — её достигают поэтапно, пластина за пластиной и в правильном порядке." />
@@ -30,6 +30,8 @@
 <link rel="stylesheet" href="/assets/academy/3d/lab3d.css?v=20261224d" />
 <script src="/assets/academy/3d/ac3d.js?v=20261224d" defer></script>
 <link rel="stylesheet" href="/assets/explore.css">
+<link rel="stylesheet" href="/assets/academy/cryo/lesson.css">
+<script type="module" src="/assets/academy/cryo/lesson.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#content">Перейти к содержимому</a>
@@ -52,7 +54,7 @@
 <p class="kicker"><a href="/academy/ru/qc-lab/">Собери квантовый компьютер: симуляция лаборатории</a> · этап 2 / 11</p>
 <h1>Холоднее космоса: рефрижератор растворения</h1>
 <p class="lead">При комнатной температуре кубит на 5 ГГц тонет в тепловом шуме. Ему нужна примерно сотая доля градуса выше абсолютного нуля — её достигают поэтапно, пластина за пластиной и в правильном порядке.</p>
-<div class="ac-me"></div>
+<a class="btn ghost" href="#cryo-lab">Видео и 4 опыта ↓</a><div class="ac-me"></div>
 </div></div>
 <section><!--story--><div class="sc" id="scene" data-step="scene" data-title="история"><img class="sc-still" src="/assets/academy/story/pics/still-lab.webp" alt="Машина Марты под сводами, её золотые диски в темноте." width="960" height="540" decoding="async" fetchpriority="high">
 <div class="sc-box"><h2 class="sc-h">Лампа в подвале</h2><p class="sc-time"><b>06:02</b> · лаборатория</p><div class="sc-lines"><p>Один час. И одно дело, которое Марта не закончила.</p><p>Пол гудел всю ночь. Другой берег запустил насосы ещё вчера, когда узнал о сносе.</p><p>Наверху 50 кельвинов. Внизу должно быть холоднее, чем между звёздами.</p><p class="hook">Последние шаги за тобой. Перепутаешь порядок — и всё начнётся сначала. Что за чем?</p></div><div class="sc-dots" aria-hidden="true"></div><div class="sc-keys"><button type="button" class="sc-next" hidden>Дальше</button><a class="sc-go sc-on" href="#start">Охладить машину</a><a class="sc-skip" href="#start">Сразу к уроку</a><button type="button" class="sc-snd" aria-pressed="false" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></svg><span>Звук: нет</span></button></div></div>
@@ -69,12 +71,73 @@
 <p>Охлаждать надо сверху вниз: пропустишь этаж — тепло сверху стечёт в самый холодный.</p>
 <details class="fold ac-exact"><summary><h2>Точнее и с формулами</h2></summary>
 <!--/plain--><h2>Зачем так холодно</h2><p>Тепло — это случайная энергия. Кубит с частотой f защищён от неё, только когда энергия одного кванта hf намного больше тепловой энергии kT. Для 5 ГГц величина hf/k составляет около 0,24 кельвина. Вероятность застать кубит возбуждённым просто из-за тепла примерно равна</p>
-<p class="ac-formula">p₁ ≈ e<sup>−hf/kT</sup> &nbsp;·&nbsp; 4 K: почти 50 на 50 &nbsp;·&nbsp; 20 мК: около 6 на миллион</p>
-<p>Холод ещё и сохраняет алюминий сверхпроводящим и заглушает все остальные источники шума.</p>
+<p class="ac-formula">p₁ = 1 / (1 + e<sup>hf/(kT)</sup>) &nbsp;·&nbsp; 4 K: почти 50 на 50 &nbsp;·&nbsp; 20 мК: около 6 на миллион</p>
+<p>Холод ещё и сохраняет алюминий сверхпроводящим и снижает тепловой шум. Другие источники шума могут сохраняться.</p>
 <h2>Холодильник, ступень за ступенью</h2><ul><li><strong>Сначала вакуум.</strong> Из кожухов откачивают воздух, чтобы газ не переносил тепло внутрь — и чтобы воздух не намёрз на холодные пластины.</li><li><strong>Пульсационная трубка.</strong> Криокулер охлаждает верхние пластины примерно до 50 K и 4 K.</li><li><strong>Сконденсировать смесь.</strong> Внутрь впускают смесь гелия-3 и гелия-4 и конденсируют её на холодных ступенях.</li><li><strong>Растворение.</strong> Ниже примерно 0,8 K смесь расслаивается на две фазы. Гелий-3 откачивают из испарителя, и ему приходится переходить из концентрированной фазы в разбавленную в камере смешения — а этот переход поглощает тепло и охлаждает нижнюю пластину примерно до 10 мК.</li></ul>
 <h2>Холоднее космоса</h2><p>Реликтовое излучение — температура глубокого космоса — около 2,7 K. Дно рефрижератора растворения в несколько сотен раз холоднее.</p><p class="ac-bench-note">Хочешь весь холодильник? <a href="/academy/ru/qc-lab/q100/#bathlab">Стенд Q100</a> моделирует пять ступеней с теплоёмкостями и нагрузкой кабелей, а также тепловую карту чипа 10 × 10.</p><!--plain--></details><!--/plain--></div>
 <h2>Попробуй сам</h2>
 <div id="ac-widget"><noscript>Для этой части нужен JavaScript.</noscript></div>
+<section id="cryo-lab" data-lesson="cooldown" aria-labelledby="cl-title">
+<p class="kicker">VERAQIS · Криолаборатория 01 / 02</p>
+<h2 id="cl-title">Сколько тепла выдержит холодильник?</h2>
+<p>Ты уже знаешь, как охладить камеру. Теперь подключи к ней калибровочный нагреватель H. Даже слабый ток нагревает резистор. Удастся ли удержать температуру в пределах 20 мК?</p>
+<div class="cl-film">
+<div><video controls playsinline preload="metadata" aria-label="Сколько тепла выдержит холодильник?" src="/assets/academy/cryo/cooldown.mp4#t=0.01"></video><div class="cl-chapters cl-row"></div></div>
+<div class="cl-caption"></div>
+</div>
+<p class="note">Видео без звука. Выбери главу, чтобы повторить опыт. Пояснения и вопросы меняются вместе с видео.</p>
+<h3>Электрическая схема</h3>
+<p>Источник создаёт напряжение. Ток идёт через тёплый резистор S к точке B, затем через нагреватель H обратно к источнику. X имитирует утечку. Конденсатор C накапливает заряд. Меняй настройки и наблюдай за показаниями.</p>
+<div class="cl-bench">
+<div class="cl-count"></div><div class="cl-tabs cl-row"></div><p class="cl-prompt"></p>
+<div class="cl-grid"><div class="cl-screen">
+<svg class="cl-schematic" viewBox="0 0 490 258" role="img" aria-label="S последовательно с параллельными ветвями H, X и C. Напряжение B измеряется относительно общего провода.">
+<g stroke="#7f82ae" stroke-width="3" fill="none">
+<path d="M47 116V55H122M187 55H438V135M438 151V222H47V168M239 55V90M239 119V132M239 186V222M349 55V90M349 119V132M349 186V222"/>
+<path d="M414 135h48M414 151h48M239 222v12m-15 0h30m-24 7h18m-12 7h6"/>
+<circle cx="47" cy="142" r="26"/><path d="M40 132h14m-7 -7v14m-7 14h14"/>
+<path class="cl-switch-h" d="M239 90V119"/><path class="cl-switch-x" d="M349 90V119"/>
+<rect x="122" y="41" width="65" height="28" rx="4" stroke="#bcb1ff"/>
+<rect x="225" y="132" width="28" height="54" rx="4" stroke="#6ff2dc"/>
+<rect x="335" y="132" width="28" height="54" rx="4" stroke="#ffbb77"/>
+<path class="cl-total" d="M47 116V55H122M187 55H239M239 222H47V168"/>
+<path class="cl-heater" d="M239 55V132M239 186V222"/>
+<path class="cl-leak" d="M239 55H349V132M349 186V222H239"/>
+</g>
+<g fill="#fff" text-anchor="middle">
+<text x="154" y="61">S</text><text x="154" y="29" data-cl="s"></text><text x="110" y="95" data-cl="is"></text>
+<text x="47" y="194">DC</text><text x="239" y="165">H</text><text x="349" y="165">X</text>
+<text x="170" y="165" data-cl="h"></text><text x="438" y="119">C</text><text x="438" y="178" data-cl="cap"></text>
+<text x="233" y="211" data-cl="ih"></text><text x="349" y="211" data-cl="ix"></text>
+<circle cx="239" cy="55" r="6" fill="#75f2db"/><circle cx="349" cy="55" r="5"/>
+<text x="275" y="32" fill="#75f2db">B</text><text x="365" y="32" data-cl="b"></text>
+</g></svg>
+<div class="cl-result"></div>
+</div><div class="cl-controls"></div></div>
+<div class="cl-budget"><span class="cl-power"></span><strong class="cl-limit"></strong></div>
+<progress class="cl-bar" value="0" max="10" aria-label="Тепловая нагрузка из 10 мкВт"></progress>
+<div class="cl-checks note"></div>
+<details class="cl-scope" ><summary>Осциллограф · напряжение B после включения</summary>
+<p>На схеме выше показан установившийся ток. Ниже источник мгновенно включается в момент 0, а C начинает с нулевого заряда. Передвинь курсор.</p>
+<svg viewBox="0 0 490 172" role="img" aria-label="Заряд конденсатора от нуля до пяти постоянных времени">
+<path stroke="#d9d2eb" fill="none" d="M46 25H466M46 84H466M46 25V144H466M130 25V144M214 25V144M298 25V144M382 25V144M466 25V144"/>
+<g fill="#483670"><text x="46" y="17" class="cl-max"></text><text x="25" y="148">0</text><text x="121" y="164">1τ</text><text x="466" y="164" text-anchor="end" class="cl-span"></text></g>
+<polyline class="cl-curve" fill="none" stroke="#7040da" stroke-width="3"/><path class="cl-cross" stroke="#087c76" stroke-width="2"/><circle class="cl-dot" r="5" fill="#087c76"/></svg>
+<label><span class="cl-cursor"></span><input id="cl-time" type="range" min="0" max="250" step="1" aria-label="Курсор времени"></label>
+</details>
+<form class="cl-submit"><label class="cl-entry">Показание <input id="cl-answer" inputmode="decimal" autocomplete="off" size="6"> <span class="cl-unit"></span></label>
+<button type="submit">Проверить</button><button type="button" class="cl-hint">Подсказка</button><button type="button" class="cl-reset">Сбросить опыт</button></form>
+<div class="cl-feedback" role="status"></div>
+<small>Отметки опытов сохраняются в этом браузере отдельно от баллов курса.</small>
+</div>
+<details class="cl-theory"><summary>Как проверить расчёт вручную</summary>
+<p>При 100 мВ и двух резисторах по 1 кОм без утечки ток равен 0,1 В / 2000 Ом = 50 мкА. На H падает 50 мВ. Мощность H равна 0,05 В × 50 мкА = 2,5 мкВт. Резистор S остаётся снаружи.</p>
+<p>В установившемся режиме I = Iʜ + Iₓ. Мощность источника равна сумме мощностей S, H и X. Для зарядки C используй τ = Rэкв C, где Rэкв — параллельное соединение S и подключённых H, X при обнулённом источнике. U(t) = U∞(1 − exp(−t/τ)).</p>
+<p>Учебная модель камеры смешения. Фон 2 мкВт, нагрузка P = 2 + Pʜ + Pₓ в мкВт. Температура в мК равна √(10² + 30P). При нулевой полной нагрузке она равна 10 мК, при 10 мкВт — 20 мК. Это условная кривая для теплового равновесия. Она не описывает время охлаждения, теплопроводность проводов или СВЧ-сигнал кубита.</p>
+<p>Spice-TS 0.5.0 · <a href="/assets/academy/cryo/LICENSE.txt">MIT</a> · <a href="https://bluefors.com/stories/how-does-a-dilution-refrigerator-work/">Физика охлаждения ↗</a></p>
+</details>
+<a class="btn ghost" href="/academy/ru/qc-lab/wiring/#cryo-lab">Дальше · ток и осциллограф</a>
+</section>
 <h2>Задания</h2>
 <div id="ac-tasks"></div>
 <div class="ac-fragment" hidden><p>Этап пройден: <strong>холод 10 мК ✓</strong></p></div>
