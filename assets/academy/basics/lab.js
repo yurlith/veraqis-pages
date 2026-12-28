@@ -93,6 +93,7 @@ function start(){
  const link=$('more');
  link.href=home+['computer-zero/','computer-zero/','computer-zero/','qc-lab/wiring/#cryo-lab','computer-zero/railway-switch/','computer-zero/carry-the-one/','computer-zero/the-latch/','computer-zero/cook-and-recipe/','quantum-zero/arrow/','quantum-zero/two-roads/'][i];
  link.hidden=i<3;
+ const predict=$('predict-link'); if(predict)predict.href=home+'predict/#'+['rc','diode','rl','rc','mos','cpu','ram','program','pulse','phase'][i];
  $('steps').parentElement.open=false;
  document.querySelector('.vactions a[hreflang]').hash=names[i];
  nav();draw();
