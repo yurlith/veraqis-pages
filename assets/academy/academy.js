@@ -190,13 +190,19 @@ function lessonPage() {
   const list = document.getElementById('ac-tasks');
   if (list) for (const t of lesson.tasks) list.append(taskCard(t, lesson));
   checkLesson(lesson);
-  const root = lessonSteps(lesson); lockSteps(lesson); let ready = false;
+  const root = lessonSteps(lesson) || chainSteps(); lockSteps(lesson); let ready = false;
   const widget = () => { if (!ready) { ready = true; mountWidget(lesson); } };       // built when its step opens, so that it can measure its place
   if (!root) { widget(); return true; }
   document.head.append(h('link', { rel: 'stylesheet', href: '/assets/steps.css' }));
-  root.addEventListener('step', (e) => { if (e.detail === 'try' || e.detail === '*') widget(); if (e.detail === 'end') result(lesson); });
+  root.addEventListener('step', (e) => { if (e.detail === 'try' || e.detail === 'read' || e.detail === '*') widget(); if (e.detail === 'end' || e.detail === '*') result(lesson); });
   const on = document.querySelector('.ac-nav .btn.primary');
-  import('../steps.js').then((m) => m.steps(root, { after: on && { href: on.getAttribute('href'), title: on.textContent.replace(/\s*→\s*$/, '') } })).catch(widget);
+  import('../steps.js').then(async (m) => {
+    try {
+      const { guide } = await import('./guide.js');
+      guide(root, lesson, { L, T, h, sha, norm });
+    } catch (err) { console.warn('Lesson guide', err); }
+    m.steps(root, { initial: 'start', after: on && { href: on.getAttribute('href'), title: on.textContent.replace(/\s*→\s*$/, '') } });
+  }).catch(widget);
   return true;
 }
 
@@ -205,6 +211,9 @@ function lessonSteps(lesson) {
   const bar = document.querySelector('.ac-lesson-progress'), wrap = bar?.parentElement, tasks = document.getElementById('ac-tasks'), slot = document.getElementById('ac-widget'); if (!wrap || !tasks || !slot) return null;
   const parts = [], open = (id, title) => { const e = h('div', { 'data-step': id, 'data-title': title }); parts.push(e); return e; }, title = (e) => e.textContent.replace(/\s+/g, ' ').trim();
   let now = open('start', L('Start', 'Начало')), n = 0;
+  const learn = wrap.querySelector('.ac-learn');
+  if (learn && slot.nextElementSibling === learn) slot.previousElementSibling.before(learn);
+  if (learn && !learn.querySelector('h2')) learn.prepend(h('h2', {}, L('How to read the panel', 'Как читать панель')));
   for (const e of [...wrap.children]) {
     if (e === bar || (e.tagName === 'H2' && e.nextElementSibling === tasks)) { if (e !== bar) e.remove(); continue; }
     if (e.matches('.ac-learn')) {      // short neighbouring ideas share a step
@@ -283,10 +292,46 @@ function profilePage() {
 
 function boot() {
   chip();
-  lessonPage();
+  if (!lessonPage() && document.querySelector('#basics .work')) {
+    import('./guide.js').then(m => m.labGuide({ L, h })).catch(console.warn);
+  }
   coursePages();
   profilePage();
   addEventListener('academy:change', coursePages);
   import('./cloud.js').then((m) => { const p = m.start({ store, L, h, toast }); dispatchEvent(new CustomEvent('academy:cloud', { detail: m })); return p; }).catch(() => { /* the cloud is optional */ });
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+
+// Keep the original media, exercises and public read controls alive between steps.
+function chainSteps() {
+  const wrap = document.querySelector('.bc-content'), warm = wrap?.querySelector('#warmup');
+  if (!warm) return null;
+  const root = h('div', { class: 'ac-steps' });
+  wrap.before(root); root.append(wrap);
+  const head = document.querySelector('.page-head');
+  head.dataset.only = 'start';
+  const course = head.querySelector('.kicker a');
+  wrap.prepend(h('p', { class: 'ac-where', 'data-not': 'start' },
+    course.cloneNode(true), ' · ', head.querySelector('h1').textContent));
+  const step = (id, title, ...nodes) => {
+    const box = h('div', { 'data-step': id, 'data-title': title });
+    wrap.append(box); box.append(...nodes.filter(Boolean)); return box;
+  };
+  const film = wrap.querySelector('#film'), experiment = wrap.querySelector('#experiment');
+  const code = wrap.querySelector(':scope > details');
+  const read = wrap.querySelector('#bc-read')?.closest('section');
+  const drill = wrap.querySelector('#incident');
+  step('start', L('Start', 'Начало'), warm, head.querySelector('.bc-links'), head.querySelector('.bc-poster'));
+  step('film', L('Video', 'Видео'), film, h('p', {class: 'ac-film-fallback'}, L('Video unavailable. Continue to the simulation.', 'Видео недоступно. Перейди к тренажёру.')));
+  step('simulator', L('Simulation', 'Тренажёр'), wrap.querySelector('#simulator'));
+  step('try', L('Experiment', 'Опыт'), code, code?.nextElementSibling, experiment);
+  if (read) step('read', L('Public network · optional', 'Публичная сеть · по желанию'), read);
+  if (drill) step('incident', L('Defence · optional', 'Защита · по желанию'), drill).dataset.stepAlias = 'practice';
+  step('end', L('Your result', 'Итог'), h('div', { id: 'ac-result' }), wrap.querySelector('.bc-bottom'));
+  root.addEventListener('step', ({detail}) => {
+    if (detail === '*') return;
+    if (detail !== 'film') film.dispatchEvent(new Event('pause-film'));
+    if (detail !== 'simulator') wrap.querySelector('.story')?.dispatchEvent(new Event('pause-story'));
+  });
+  return root;
+}

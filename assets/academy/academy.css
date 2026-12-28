@@ -511,3 +511,40 @@ html[lang=en] .ac-can::before{content:"Now you can"}html[lang=ru] .ac-can::befor
 .ac-short>summary h2::before{content:"▶";margin-right:12px;color:#5731c3;font-size:.8em}
 .ac-first{margin:14px 0 0;font-size:17px;line-height:1.55}
 .ac-exact{margin-top:20px}
+
+/* Shared lesson stages and reflection, including the two continuous labs. */
+.ac-route{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:#eeedf8;border-radius:16px;padding:5px;margin:0 0 16px}
+.ac-route>a,#basics .ac-route>button{display:flex;gap:8px;justify-content:center;align-items:center;text-decoration:none;min-height:46px;border:0;border-radius:12px;color:#403868;background:transparent;font:650 15px/1.25 system-ui;cursor:pointer;margin:0;padding:4px}
+.ac-route span{font-size:12px;display:grid;place-items:center;min-width:22px;height:22px;border:1px solid #9790bf;border-radius:50%}
+.ac-route>a:hover,#basics .ac-route>button:hover{background:#fff}
+.ac-route>a[aria-current],#basics .ac-route>button[aria-current]{background:#5731c3;color:white}
+.ac-route [aria-current] span{background:#ffffff24;border-color:#ffffff69}
+.ac-reflect,.bc #warmup.ac-reflect{background:linear-gradient(110deg,#f3efff,#f8fafc);border:1px solid #dad3f5;border-radius:18px;padding:clamp(15px,3vw,25px);margin:12px 0 22px;color:#211c41;overflow-wrap:anywhere}
+.ac-reflect>strong,.bc #warmup.ac-reflect h2{font:700 14px/1.45 system-ui;color:#5731c3;margin:0}
+.ac-reflect h3,.bc #warmup.ac-reflect>p:first-of-type{font:650 clamp(17px,2vw,21px)/1.4 system-ui;margin:10px 0 15px}
+.ac-reflect .ac-choice,.ac-reflect .ac-input,.bc .ac-reflect button{margin:0;min-height:46px;white-space:normal;max-width:100%;background:white;border:1px solid #cbc5e0;border-radius:12px;color:#211c41}
+.ac-reflect .ac-choice:hover,.bc .ac-reflect button:hover{background:#eae5fe}
+.ac-reflect [role=status]:empty,.ac-first:empty{display:none}
+.ac-reflect .ac-choices{grid-template-columns:minmax(0,1fr)}
+.ac-steps [data-step][hidden]{display:none!important}
+.ac-steps .st-bar .st-next{margin:0}
+.ac-steps .st-bar .st-back{margin:0}
+.ac-steps .st-bar>button.st-next{background:#5731c3;color:white}
+.ac-steps .st-bar>[hidden]{display:none}
+@media(max-width:560px){
+ .ac-route>a,#basics .ac-route>button{flex-direction:column;font-size:13px;gap:3px;min-height:55px}
+ .ac-route span{font-size:11px;min-width:19px;height:19px}
+}
+@media print{.ac-route,.ac-reflect:not(#warmup){display:none}}
+.bc:has(.ac-route) .bc-intro{grid-template-columns:1fr}
+.bc:has(.ac-route) .bc-user .learn-lang{display:none}
+.bc .ac-steps .bc-poster{display:block;margin:20px auto;width:min(100%,360px)}
+.bc .ac-steps .bc-links{justify-content:center}
+.ac-steps #film:not([hidden])+.ac-film-fallback{display:none}
+.ac-steps [data-step],.ac-steps #practice{scroll-margin-top:82px}
+.ac-steps:not(.st-on) [data-step]{min-height:0}
+.ac-steps .ac-lesson-progress span::before{content:"Lesson credit · "}
+:lang(ru) .ac-steps .ac-lesson-progress span::before{content:"Зачёт урока · "}
+.bc #warmup.ac-reflect>div{display:flex;flex-wrap:wrap;gap:8px}
+.bc #warmup.ac-reflect button{flex:1 1 110px}
+#basics .scope{scroll-margin-top:90px}
