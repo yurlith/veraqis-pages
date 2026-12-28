@@ -1,0 +1,24 @@
+.bc #film.ticket-film{display:grid;grid-template-columns:minmax(0,1.36fr) minmax(290px,1fr);align-items:center;background:#191637;color:white;border-radius:18px;overflow:hidden;scroll-margin-top:82px}
+.ticket-frame{position:relative;background:#0e102a}
+#film.ticket-film video{display:block;width:100%;aspect-ratio:1;max-height:76svh;background:#101127}
+.ticket-side{padding:clamp(14px,2vw,26px)}
+.bc .ticket-side small,.bc .ticket-film summary,.ticket-film details b{color:#91ffe3}
+.bc .ticket-side h2{color:white;margin:7px 0 16px}
+.ticket-list{display:grid;gap:5px}
+.bc #film.ticket-film button{background:#302d59;color:#fff;border:1px solid #655e91;border-radius:10px;margin:0;padding:8px 12px;font-size:15px;min-height:44px;text-align:left;white-space:pre-wrap}
+.bc #film.ticket-film button[aria-pressed=true],.bc #film.ticket-film button:hover{background:#91ffe3;color:#131733}
+.ticket-quiz{position:absolute;inset:auto 0 0;background:#191637f7;padding:16px;border-top:2px solid #91ffe3;max-height:100%;overflow:auto}
+.ticket-quiz>div{display:flex;gap:8px;margin-top:12px}
+.ticket-quiz>div button{flex:1}
+.bc #film.ticket-film p{color:#f2efff;margin:10px 0;line-height:1.5}
+.ticket-side label{margin:12px 0 0;display:flex;gap:8px;align-items:center;cursor:pointer}
+.ticket-side input{width:20px;height:20px;accent-color:#91ffe3}
+.ticket-film details{grid-column:1/-1;padding:14px 20px;border-top:1px solid #625e86}
+.ticket-film summary{cursor:pointer}
+@media(max-width:800px){
+ .bc #film.ticket-film{grid-template-columns:minmax(0,1fr)}
+ .ticket-list{display:flex;overflow-x:auto;scrollbar-width:thin}
+ .bc #film.ticket-film .ticket-list button{flex:none;white-space:pre}
+}
+#film.ticket-film video{aspect-ratio:1/1.15;object-position:center top;object-fit:contain;max-height:90svh}
+@media(max-width:800px){#film.ticket-film video{aspect-ratio:1/1.19;max-height:none}}
