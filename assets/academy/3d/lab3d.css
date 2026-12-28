@@ -106,3 +106,16 @@
 .q3d.q3d-nogl .q3d-poster{display:block}
 .q3d-loading .q3d-go{opacity:.6;pointer-events:none}
 .q3d-nogl .q3d-bar,.q3d-nogl .q3d-stage{display:none}
+
+/* Shared Academy media palette. Keep scene colours and numerical scales intact. */
+.q3d,.q3d-mount:not(.q3d){--q3d-bg:#10122a;--q3d-ink:#f4f3ff;--q3d-mut:#c3c1e2;--q3d-acc:#91ffe3;--q3d-line:#403a64;border:1px solid #403a64;border-radius:18px}
+.q3d .q3d-bar,.q3d-mount:not(.q3d) .q3d-cap{background:#191637;color:#e3defc}
+.q3d .q3d-bar{scrollbar-width:thin;scrollbar-color:#8175b7 #191637;scroll-padding-inline:12px}
+.q3d .q3d-tab{min-height:44px;border-radius:12px}
+.q3d .q3d-tab:not(.on):hover{background:#302d59}
+.q3d button:focus-visible,.q3d-mount .q3d-go:focus-visible{outline:3px solid #ffce72;outline-offset:1px}
+.q3d-mount:not(.q3d) .q3d-go{background:#91ffe3;color:#111634;border:2px solid white;border-radius:32px;min-height:48px}
+@container q3d (max-width:840px){
+ .q3d .q3d-bar{flex-wrap:wrap;gap:4px;padding:8px}
+ .q3d .q3d-tab{flex:1 0 auto;padding:8px;font-size:13px}
+}

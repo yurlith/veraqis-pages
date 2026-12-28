@@ -37,6 +37,7 @@ parts.forEach(([title],i)=>{
 });
 clip.ontimeupdate=()=>show(Math.min(2,Math.floor(clip.currentTime/8)));show(0);
 const base={mv:100,rs:1000,rh:1000,uf:2,shunt:false,open:false};
+let refreshStack;
 let data,config,trial=0;
 const key='veraqis.cryo.1.'+root.dataset.lesson;
 const done=new Set();
@@ -78,6 +79,7 @@ function chart(){
 function update(){
  const p=config=Object.fromEntries(fields.map(e=>[e.name,e.type==='checkbox'?e.checked:+e.value]));
  const d=data=measure(p);
+ refreshStack?.(d);
  $('.cl-volts output').textContent=p.mv+' '+V;
  const svg=$('.cl-schematic');
  svg.classList.toggle('cl-open',p.open);svg.classList.toggle('cl-has-leak',p.shunt);
@@ -131,3 +133,9 @@ choose([0,1,2,3].find(i=>!done.has(i))??0);
 root.closest('.ac-steps')?.addEventListener('step',e=>{
   if(e.detail!=='cryo-lab' && e.detail!=='*') clip.pause();
 });
+
+// Keep the circuit fully functional even on a device without the optional renderer.
+import('./stack.js').then(({stack})=>{
+ refreshStack=stack(root,L,controls.querySelector('[name=mv]'),fmt);
+ refreshStack(data);
+}).catch(e=>console.warn('Cryostat view',e));

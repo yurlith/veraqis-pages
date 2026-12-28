@@ -61,6 +61,41 @@ function mount(){
  const opt=add(aside,'label','film-opt');
  const predict=add(opt,'input','');predict.type='checkbox';predict.checked=true;
  add(opt,'span','',L('Пауза для ответа','Pause for a prediction'));
+ // Freeze a reference from the same scene renderer, even if native playback is unavailable.
+ const tools=add(aside,'div','film-tools');
+ const compare=button(tools,L('Сравнить кадры','Compare frames'),'film-compare',()=>{
+  pause();
+  if(!reference.hidden){closeReference();return}
+  const at=pos<.05?3.25:pos;
+  const n=Math.min(2,Math.floor(at/6));
+  if(!paint)paint=studio(still,id);
+  paint(at);
+  still.setAttribute('aria-label',notes[n]);
+  fixed.textContent=L('Кадр A','Frame A')+' · '+at.toFixed(1)+L(' с · ',' s · ')+labels[id][n+(ru?0:3)];
+  previous.textContent=notes[n];
+  reference.hidden=false;
+  compare.setAttribute('aria-pressed','true');
+  compare.textContent=L('Один кадр','Single frame');
+  root.classList.add('comparing');
+  jump(n===2?3.25:15.25);
+  root.scrollIntoView({block:'start'});
+ });
+ compare.setAttribute('aria-pressed','false');
+ const link=add(tools,'a','film-open',L('К тренажёру →','Try the model →'));
+ link.href='#simulator';
+ const reference=add(root,'div','film-reference');reference.hidden=true;
+ screen.before(reference);
+ const fixed=add(reference,'b','film-tag');
+ const still=add(reference,'canvas','');still.width=960;still.height=540;
+ still.setAttribute('role','img');
+ const previous=add(reference,'p','film-previous');
+ const live=add(screen,'b','film-tag');screen.prepend(live);
+ let paint;
+ function closeReference(){
+  root.classList.remove('comparing');reference.hidden=true;
+  compare.textContent=L('Сравнить кадры','Compare frames');
+  compare.setAttribute('aria-pressed','false');
+ }
  const prompt=add(root,'div','film-prompt');prompt.hidden=true;
  const source=document.querySelector('#warmup');
  add(prompt,'strong','',source.querySelector('p').textContent);
@@ -80,6 +115,7 @@ function mount(){
   const clock='0:'+String(Math.floor(pos)).padStart(2,'0');
   if(time.textContent!==clock)time.textContent=clock;
   const n=Math.min(2,Math.floor(pos/6));
+  if(!reference.hidden)live.textContent=L('Кадр B','Frame B')+' · '+pos.toFixed(1)+L(' с · ',' s · ')+labels[id][n+(ru?0:3)];
   if(prev!==n){
    prev=n;caption.textContent=notes[n];
    chapters.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));
@@ -131,6 +167,15 @@ function mount(){
  video.addEventListener('error',fallback);
  video.addEventListener('ended',()=>{if(native){pos=18;pause()}});
  canvas.onclick=video.onclick=toggle;
+ root.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!reference.hidden){closeReference();compare.focus()}
+ });
+ link.addEventListener('click',e=>{
+  if(e.ctrlKey||e.metaKey)return;
+  pause();
+  if(document.fullscreenElement===root)document.exitFullscreen().catch(()=>{});
+  story.dispatchEvent(new CustomEvent('study-phase',{detail:Math.min(2,Math.floor(pos/6))}));
+ });
  seek.oninput=()=>{const target=Number(seek.value);pause();jump(target)};
  story.querySelector('.story-play').addEventListener('click',pause);
  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
