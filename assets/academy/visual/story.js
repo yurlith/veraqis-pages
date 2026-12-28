@@ -29,8 +29,14 @@ for(const story of document.querySelectorAll('.story')){
   marks.push(row);
  });
  let index=0,playing=false,ended=false,elapsed=0,last=0,frame;
+ const timeline=document.createElement('input');
+ timeline.className='story-timeline';timeline.type='range';timeline.min=0;timeline.max=300;timeline.value=0;
+ timeline.setAttribute('aria-label',ru?'Ход примера':'Walkthrough progress');
+ controls.before(timeline);
  const length=()=>Math.max(3100,notes[index].textContent.length*52);
  function show(){
+  timeline.value=index*100;
+  timeline.setAttribute('aria-valuetext',notes[index].textContent);
   for(let i=0;i<steps.length;i++){
    steps[i].setAttribute('aria-current',i===index?'step':'false');
    scenes[i].classList.toggle('active',i===index);
@@ -43,6 +49,7 @@ for(const story of document.querySelectorAll('.story')){
   packet.setAttribute('opacity','0');
  }
  function draw(){
+  timeline.value=Math.round(index*100+100*elapsed/length());
   if(reduce.matches){packet.setAttribute('opacity','0');return}
   const pulse=Math.min(1,elapsed/520);
   scenes[index].querySelector('.subject').setAttribute('transform','translate(0 '+(-8*Math.sin(Math.PI*pulse))+')');
@@ -66,7 +73,7 @@ for(const story of document.querySelectorAll('.story')){
   if(!playing)return;
   elapsed+=Math.max(0,Math.min(now-last,120));last=now;
   if(elapsed>=length()){
-   if(index===2){ended=true;pause();return}
+   if(index===2){ended=true;elapsed=length();draw();pause();return}
    index++;elapsed=0;show();
   }
   draw();frame=requestAnimationFrame(tick);
@@ -78,6 +85,17 @@ for(const story of document.querySelectorAll('.story')){
  };
  steps.forEach((step,i)=>step.onclick=()=>{
   ended=false;index=i;elapsed=0;pause();show();
+ });
+ function scrub(v){
+  index=Math.min(2,Math.floor(v/100));elapsed=(v-index*100)*length()/100;
+  ended=v===300;pause();show();draw();
+ }
+ timeline.oninput=()=>scrub(+timeline.value);
+ story.addEventListener('study-phase',e=>{
+  const walk=story.previousElementSibling?.querySelector('.walk');
+  if(story.hidden)walk?.click();
+  scrub(e.detail*100+55);
+  requestAnimationFrame(()=>story.scrollIntoView({block:'center'}));
  });
  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
  window.addEventListener('pagehide',pause);

@@ -70,3 +70,18 @@
 }
 .cl-schematic text{paint-order:stroke;stroke:#191635;stroke-width:5px;stroke-linejoin:round}
 #cryo-lab :is(button,input,select,summary){scroll-margin-block:105px}
+.cl-stack{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);background:#191637;color:#fff;align-items:center;border-radius:20px;overflow:hidden;margin:18px 0}
+.cl-stack canvas{display:block;width:100%;touch-action:pan-y;cursor:grab}
+.cl-stack canvas:active{cursor:grabbing}
+.cl-stack>div{padding:clamp(14px,2vw,24px);min-width:0}
+.cl-stack strong{font-size:21px}
+#cryo-lab .cl-stack p{font-size:15px;line-height:1.5;color:#ebe9ff}
+.cl-stack .cl-row{gap:6px;margin:10px 0}
+#cryo-lab .cl-stack button{color:white;background:#302d59;border-color:#6b6490;min-width:44px;padding:7px 11px}
+#cryo-lab .cl-stack button[aria-pressed=true]{color:#111632;background:#91ffe3}
+.cl-stack input{display:block;width:100%;min-height:40px;accent-color:#91ffe3}
+.cl-reading{display:block;color:#91ffe3;font-size:17px;margin-bottom:8px}
+.cl-reading.hot{color:#ffb590}
+#cryo-lab .cl-stack small{color:#c4c1e4;display:block;line-height:1.5}
+@media(max-width:780px){.cl-stack{grid-template-columns:minmax(0,1fr)}.cl-stack canvas{max-width:440px;margin:auto}}
+.cl-stack{scroll-margin-top:90px}
