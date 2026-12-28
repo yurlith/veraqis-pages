@@ -3,7 +3,7 @@ import {hex} from '../../chain/core/bytes.js';
 import {fingerprint} from '../../chain/app/scenes.js';
 const unit=10n**18n;
 const requireFact=x=>{if(!x)throw Error('Inconsistent experiment')};
-export async function experiment(n,amount,templates,notify=()=>{}){
+export async function experiment(n,amount,templates,notify=()=>{},documentText){
  const l=new Live({templates});
  const info=await l.open({wallets:1});
  const result={network:info.chain,validators:l.state().nodes.map(x=>x.name)};
@@ -18,7 +18,7 @@ export async function experiment(n,amount,templates,notify=()=>{}){
   return {transaction:tx.id,height:b.height,block:b.id,signers:b.signers,ok:receipt.ok,fee:receipt.fee.toString(),scheme:tx.scheme,nonce:tx.nonce,address:receipt.address,held:receipt.held};
  }
  if([9,10,12].includes(n)){
-  const scene=n===10?'proof':'deal',text='Veraqis / delivery '+amount;
+  const scene=n===10?'proof':'deal',text=documentText??('Veraqis / delivery '+amount);
   const contract=await settle(await l.play({scene,text}));
   const trace=[];
   const actions=scene==='proof'?['stamp','stamp by Anya','repeat stamp']:['deposit','early withdrawal','delivery','accept','withdraw'];

@@ -18,8 +18,7 @@ function display(p,n,r,L){
   show('Before','До перевода',coins(r.recipientBefore));
   show('Added','Прибавили',coins(BigInt(r.recipientAfter)-BigInt(r.recipientBefore)));
   show('After','После перевода',coins(r.recipientAfter));
-  add(p,'p',L('Each computer has a page number. A number alone cannot tell you what is written there.','У каждого компьютера есть номер страницы. По одному номеру нельзя узнать, что написано на странице.'));
-  for(const node of r.nodes)row(p,node.name,'#'+node.height);
+  add(p,'p',L('Compare the amount added with the change in balance. VQT is a practice unit.', 'Сравни сумму перевода с изменением остатка. VQT — учебная единица.'));
   return;
  }
  if(r.nodes)for(const node of r.nodes)row(p,node.name,node.off?L('Offline','Отключён'):'#'+node.height);
@@ -37,6 +36,7 @@ function display(p,n,r,L){
  show('Block signers','Подписали блок',r.signers.map(i=>r.validators[i]).join(', '));
 }
 export function mount(slot,{n,L,question,correct,wrong,explain},api){
+ import('../blockchain/workshop.js').then(m=>m.practice(slot,n)).catch(e=>console.warn('Practice',e));
  const el=add(slot,'div');el.className='bc-board';
  const amount=add(el,'select');amount.setAttribute('aria-label',L('Experiment parameter','Параметр опыта'));
  if(n===9||n===12)amount.remove();
@@ -44,7 +44,11 @@ export function mount(slot,{n,L,question,correct,wrong,explain},api){
  const go=add(el,'button',L('Run experiment','Запустить опыт'));
  const status=add(el,'p',api.isSolved()?L('Already completed','Урок уже пройден'):'');status.setAttribute('role','status');
  const facts=add(el,'div'),quiz=add(el,'div');facts.className='bc-facts';quiz.className='bc-quiz';
- function ask(){
+ function ask(result){
+  if(n===1){
+   correct=coins(BigInt(result.recipientAfter)-BigInt(result.recipientBefore));
+   wrong=coins(result.recipientAfter);
+  }
   add(quiz,'h3',question);
   const note=add(quiz,'p');note.setAttribute('role','status');
   const list=[correct,wrong];if(Math.random()<.5)list.reverse();
@@ -53,7 +57,9 @@ export function mount(slot,{n,L,question,correct,wrong,explain},api){
    button.onclick=()=>{
     if(answer!==correct){note.textContent=L('Try again. ','Попробуй ещё раз. ')+explain;return}
     api.solved();note.textContent=L('Correct. ','Верно. ')+explain;quiz.querySelectorAll('button').forEach(x=>x.disabled=true);
-    document.getElementById('bc-next').hidden=false;
+    const next=document.getElementById('bc-next');next.hidden=false;
+    const onward=add(quiz,'a',n===12?L('Build your app →','Собрать приложение →'):next.textContent);
+    onward.href=n===12?(L('/academy/blockchain-zero/','/academy/ru/blockchain-zero/')+'#studio'):next.href;onward.className='btn primary';
    };
   }
  }
@@ -73,7 +79,7 @@ export function mount(slot,{n,L,question,correct,wrong,explain},api){
     if(data.pending){status.textContent=L('Queued · ','В очереди · ')+data.pending.slice(0,16)+'…';return}
     if(!data.result)return fail();
     stop();status.textContent=L('Local run complete','Опыт завершён на устройстве');
-    display(facts,n,data.result,L);raw(facts,L('Run log','Журнал опыта'),data.result);ask();
+    display(facts,n,data.result,L);raw(facts,L('Run log','Журнал опыта'),data.result);ask(data.result);
    };
    w.postMessage({n,amount:Number(amount.value)});
   }catch{fail()}
