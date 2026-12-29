@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <title>From electric current to a qubit | VERAQIS Academy</title>
 <meta name="description" content="Ten experiments from scratch. Close a circuit, measure current, add bits and run a program. Then explore how measuring a qubit works." />
@@ -26,6 +26,8 @@
 <link rel="stylesheet" href="/assets/explore.css">
 <link rel="stylesheet" href="/assets/academy/basics/lab.css">
 <script type="module" src="/assets/academy/basics/lab.js"></script>
+<link rel="stylesheet" href="/assets/academy/first/course.css">
+<script type="module" src="/assets/academy/first/stage.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to main content</a>
@@ -45,7 +47,9 @@
 </div></div><script type="module" src="/assets/account.js"></script></header>
 <main id="content"><div class="wrap" id="basics">
 <a href="/academy/">← All courses</a>
-<h1>From electric current to a qubit</h1><p>Ten experiments from scratch. Close a circuit, measure current, add bits and run a program. Then explore how measuring a qubit works.</p>
+<h1>From electric current to a qubit</h1>
+<section id="first" hidden></section>
+<div id="regular"><a href="#first">← Build your first circuit from zero</a><p>Ten experiments from scratch. Close a circuit, measure current, add bits and run a program. Then explore how measuring a qubit works.</p>
 <a class="btn primary" href="/academy/current-to-qubit/electricity/">Electricity lab →</a>
 <details><summary>All experiments · <span id="count"></span></summary><nav id="steps"></nav></details>
 <noscript>Enable JavaScript to run the experiments.</noscript>
@@ -60,7 +64,7 @@
 <p><a id="more">Explore this topic ↗</a></p>
 <p class="note">Experiments 1–5 use Spice-TS. Dots indicate conventional current direction at an illustrative speed. The closed switch in experiment 5 has 1 Ω resistance. Later steps model digital logic and a single ideal, noiseless qubit. Progress is stored in this browser.</p>
 <a href="/academy/computer-zero/">Computers from zero</a> · <a href="/academy/quantum-zero/">Quantum basics</a> · <a href="/academy/qc-lab/">Quantum lab</a>
-</div></main>
+</div></div></main>
 <footer>
   <div class="wrap">
     <div class="cols">

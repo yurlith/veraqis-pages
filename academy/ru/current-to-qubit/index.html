@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <title>От электрического тока до кубита | VERAQIS Academy</title>
 <meta name="description" content="Десять опытов с нуля. Замкни цепь, измерь ток, собери двоичную сумму и запусти программу. Затем проверь, что меняется при измерении кубита." />
@@ -26,6 +26,8 @@
 <link rel="stylesheet" href="/assets/explore.css">
 <link rel="stylesheet" href="/assets/academy/basics/lab.css">
 <script type="module" src="/assets/academy/basics/lab.js"></script>
+<link rel="stylesheet" href="/assets/academy/first/course.css">
+<script type="module" src="/assets/academy/first/stage.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#content">Перейти к содержимому</a>
@@ -45,7 +47,9 @@
 </div></div><script type="module" src="/assets/account.js"></script></header>
 <main id="content"><div class="wrap" id="basics">
 <a href="/academy/ru/">← Все курсы</a>
-<h1>От электрического тока до кубита</h1><p>Десять опытов с нуля. Замкни цепь, измерь ток, собери двоичную сумму и запусти программу. Затем проверь, что меняется при измерении кубита.</p>
+<h1>От электрического тока до кубита</h1>
+<section id="first" hidden></section>
+<div id="regular"><a href="#first">← Собрать первую цепь с нуля</a><p>Десять опытов с нуля. Замкни цепь, измерь ток, собери двоичную сумму и запусти программу. Затем проверь, что меняется при измерении кубита.</p>
 <a class="btn primary" href="/academy/ru/current-to-qubit/electricity/">Лаборатория электричества →</a>
 <details><summary>Все опыты · <span id="count"></span></summary><nav id="steps"></nav></details>
 <noscript>Включи JavaScript для запуска опытов.</noscript>
@@ -60,7 +64,7 @@
 <p><a id="more">Подробнее по теме ↗</a></p>
 <p class="note">Опыты 1–5 рассчитаны в Spice-TS. Точки показывают направление условного тока, их скорость произвольна. В опыте 5 ключ имеет сопротивление 1 Ом в замкнутом состоянии. Далее используются логические модели и один идеальный кубит без шума. Прогресс сохраняется в этом браузере.</p>
 <a href="/academy/ru/computer-zero/">Компьютер с нуля</a> · <a href="/academy/ru/quantum-zero/">Кванты с нуля</a> · <a href="/academy/ru/qc-lab/">Квантовая лаборатория</a>
-</div></main>
+</div></div></main>
 <footer>
   <div class="wrap">
     <div class="cols">
