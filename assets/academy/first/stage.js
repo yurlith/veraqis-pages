@@ -1,3 +1,4 @@
+import {mountFilm,stopFilm} from '../electric-films/film.js?v=1';
 import {course} from './course.js?v=parts2';
 import {pairs,join,measure} from './loop.js?v=engine1';
 const ru=document.documentElement.lang==='ru',T=(a,b)=>ru?a:b,data=course(T);
@@ -21,8 +22,7 @@ go(top,T('Все опыты →','All labs →'),'#current');
 const nav=make(root,'nav');nav.setAttribute('aria-label',T('Шаги урока','Lesson steps'));
 const tabs=short.map((v,i)=>btn(nav,v,()=>open(i)));
 const title=make(root,'h2'),layout=make(root,'div','','f-layout'),media=make(layout,'div','','f-media');
-const movie=make(media,'video');movie.controls=true;movie.playsInline=true;movie.preload='metadata';
-const sub=make(media,'small',T('18 секунд · можно смотреть без звука','18 seconds · on-screen explanations'));
+const film=make(media,'div');
 const lead=make(media,'p'),lab=make(layout,'div','','f-lab'),task=make(lab,'p','','f-task');
 const work=make(lab,'div'),feedback=make(lab,'p','','f-msg');feedback.setAttribute('role','status');
 const actions=make(lab,'div','','f-actions');
@@ -41,13 +41,12 @@ function success(){
  passed.add(step);save();paint();message('✓ '+data[step][3]);next.disabled=false
 }
 function stop(){
- cancelAnimationFrame(frame);clearInterval(timer);movie.pause();
+ cancelAnimationFrame(frame);clearInterval(timer);stopFilm(film);
 }
 function open(i,scroll=true){
  stop();step=i;save();paint();work.replaceChildren();message('');next.disabled=true;
  title.textContent=data[i][0];lead.textContent=data[i][1];task.textContent=data[i][2];
- movie.src='/assets/academy/films/current-'+(i+1)+'-'+(ru?'ru':'en')+'.mp4'+(ru?'?voice=ru2':'')+'#t=0.01';
- movie.setAttribute('aria-label',title.textContent);
+ mountFilm(film,['charge','battery','wiring','current'][i]);
  next.textContent=i<3?T('Дальше →','Next →'):T('Научиться читать схемы →','Read circuit diagrams →');
  if(i===0)micro();else circuit(i);
  if(scroll)root.scrollIntoView({block:'start'})
@@ -267,3 +266,4 @@ function route(){
  else {stop();if(location.hash==='#current')get('section').scrollIntoView()}
 }
 window.addEventListener('hashchange',route);route();
+

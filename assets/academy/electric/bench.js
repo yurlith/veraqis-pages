@@ -173,9 +173,10 @@ function move(t){
 }
 stateMotion();
 el(board,'small',T('Маркеры показывают условный ток. При переменном токе они колеблются. Темп условный, метка графика независима.','Markers show conventional current. They oscillate for AC. Speed is illustrative and independent of the scope cursor.'));
-import {copper} from './copper.js?v=engine1';
+import {copper} from './copper.js?v=films2';
 copper({root,T,F,el,row,button,picker});
-import {coil} from './coil-lab.js?v=engine1';
+import {coil} from './coil-lab.js?v=films2';
 coil({root,T,F,el,row,button,picker});
 import {magnets} from './magnet-lab.js?v=engine1';
 magnets({root,T,F,el,row,button,picker});
+

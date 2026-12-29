@@ -1,3 +1,4 @@
+import {mountFilm} from '../electric-films/film.js?v=1';
 import {coil as coilModel} from '../electronics/engine.js';
 const {zero,read,advance}=coilModel;
 
@@ -9,6 +10,7 @@ export function coil({root,T,F,el,row,button,picker}){
  el(box,'h2',T('Батарею отключили. Почему ток ещё течёт?','Battery disconnected. Why is current still flowing?'));
  el(box,'p',T('Провод, свёрнутый в витки, образует катушку. Когда по нему течёт ток, вокруг витков возникает магнитное поле. Чтобы увеличить ток, источник должен передать полю энергию. Чем больше индуктивность L, тем медленнее растёт ток при том же напряжении на катушке.','A coil is a wire wound into turns. Current creates a magnetic field around them. Increasing the current requires energy from the source to build the field. Higher inductance L means slower current change for the same coil voltage.'));
  el(box,'p',T('Выбери «Батарея» и нажми «+ τ». Затем переведи ключ на «Контур». Сравни ток и напряжение до и после переключения. Нажми «+ τ» ещё раз.','Select Battery and press + τ. Then switch to Loop. Compare current and voltage on both sides of the changeover. Press + τ once more.'),'note');
+ mountFilm(row(box,'film'),'coil');
  const layout=row(box,'coil-grid'),left=row(layout,'coil-left'),right=row(layout,'coil-right');
  const board=row(left,'board'),tiles=row(board,'readings'),schematic=row(board,'coil-switch'),chart=row(board,'trace');
  el(board,'small',T('Нажми на схему, чтобы перевести ключ. Золотая линия — ток во времени. Бирюзовое свечение показывает относительную силу поля при неизменной катушке.','Tap the circuit to switch. Gold shows current over time. The turquoise glow shows relative field strength for the same coil.'));
@@ -88,3 +90,4 @@ export function coil({root,T,F,el,row,button,picker}){
  }
  render();if(location.hash==='#coil')requestAnimationFrame(()=>box.scrollIntoView())
 }
+

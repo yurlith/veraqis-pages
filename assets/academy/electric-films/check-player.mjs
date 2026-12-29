@@ -1,0 +1,34 @@
+// Isolated DOM contract test; not a substitute for a real browser viewport check.
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+class E {
+  constructor(tag){this.tagName=tag;this.children=[];this.attrs={};this.handlers={};this.readyState=1;this.currentTime=0}
+  append(e){this.children.push(e)}
+  replaceChildren(){this.children=[]}
+  setAttribute(k,v){this.attrs[k]=v}
+  addEventListener(k,fn){this.handlers[k]=fn}
+  querySelectorAll(selector){return this.children.flatMap(x=>[...(x.tagName===selector?[x]:[]),...x.querySelectorAll(selector)])}
+  pause(){this.paused=true}
+  load(){this.handlers.loadedmetadata?.()}
+  scrollIntoView(){}
+  classList={add(){}};
+}
+const root=new E('div');
+globalThis.document={documentElement:{lang:'ru'},createElement:t=>new E(t),querySelectorAll:()=>[]};
+globalThis.fetch=async url=>({ok:true,json:()=>fs.readFile(new URL(url.split('/').at(-1),import.meta.url),'utf8').then(JSON.parse)});
+const {mountFilm,stopFilm}=await import('./film.js');
+const data=JSON.parse(await fs.readFile(new URL('./decks.json',import.meta.url),'utf8'));
+for(const [key,deck] of Object.entries(data)){
+ await mountFilm(root,key);
+ const movie=root.querySelectorAll('video')[0];
+ assert.ok(movie.src.endsWith(key+'-ru.mp4'));
+ assert.equal(movie.querySelectorAll('track')[0].srclang,'ru');
+ assert.ok(movie.poster.endsWith(key+'-ru.jpg'));
+ let buttons=root.querySelectorAll('button');assert.equal(buttons.length,deck.slides.length);
+ buttons[1].handlers.click();assert.equal(movie.currentTime,deck.durations[0]);
+ stopFilm(root);assert.ok(movie.paused);
+ assert.equal(root.querySelectorAll('li').length,deck.slides.length);
+}
+await Promise.all([mountFilm(root,'charge'),mountFilm(root,'coil')]);
+assert.ok(root.querySelectorAll('video')[0].src.endsWith('coil-ru.mp4'));
+console.log('14 film player contracts and rapid lesson switching passed')
