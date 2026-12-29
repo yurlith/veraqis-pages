@@ -1,3 +1,4 @@
+import {mountFilm} from '../electric-films/film.js?v=1';
 import {plan} from './physics-plan.js';
 import {thermal} from '../electronics/engine.js';
 const {advance,defaults,fresh,sample}=thermal;
@@ -17,6 +18,7 @@ export function copper({root,T,F,el,row,button,picker}){
  el(box,'h2',T('Почему нагревается провод?','Why does a wire get hot?'));
  el(box,'p',T('Источник передаёт энергию нагрузке по двум одинаковым медным проводам. В металле движущиеся электроны передают часть энергии решётке. Провода нагреваются, их сопротивление растёт, а ток при том же напряжении падает.','A source powers a load through two identical copper leads. Moving electrons transfer energy to the metal lattice. The leads heat up, resistance rises and current drops at fixed voltage.'));
  el(box,'p',T('Замкни ключ и добавь 60 секунд. Затем разомкни ключ. Что исчезнет сразу — ток или тепло? Продвинь время ещё на минуту.','Close the switch and add 60 seconds. Then open it. What disappears immediately, current or heat? Advance another minute.'),'note');
+ mountFilm(row(box,'film'),'heat');
  const layout=row(box,'heat-layout'),left=row(layout),right=row(layout);
  let p=defaults(),z=fresh(p),history=[z],previous=null;
  const board=row(left,'board'),tiles=row(board,'readings'),graphic=row(board),caption=el(board,'small');
@@ -92,3 +94,4 @@ export function copper({root,T,F,el,row,button,picker}){
  render();
  if(location.hash==='#heat')requestAnimationFrame(()=>box.scrollIntoView())
 }
+
