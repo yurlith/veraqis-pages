@@ -66,3 +66,12 @@
 @media(max-width:780px){#electric .coil-grid{grid-template-columns:1fr}#electric #coil{padding:12px}}
 #coil .coil-switch{cursor:pointer;border-radius:10px}
 #coil .coil-switch:focus-visible{outline:3px solid #ffcb6b}
+#electric #magnets{margin:22px 0;scroll-margin-top:128px}
+#electric .mag-nav,#electric .mag-layout{display:grid;gap:8px;grid-template-columns:repeat(3,1fr)}
+#electric .mag-layout{grid-template-columns:1.3fr 1fr;gap:16px;align-items:start}
+#electric .mag-controls button{margin:6px 5px 0 0}
+#electric .mag-controls label:first-child{margin-top:0}
+#electric #magnets .board>small{color:#dcd6ff;min-height:0}
+#electric #magnets .tile b{font-size:clamp(14px,1.5vw,19px)}
+#electric .mag-values{font-weight:650;color:#4b3595;overflow-wrap:anywhere}
+@media(max-width:780px){#electric .mag-layout{grid-template-columns:1fr}#electric .mag-nav{grid-template-columns:1fr 1fr}#electric .mag-nav button{padding:6px 2px;font-size:13px;overflow-wrap:anywhere}#electric #magnets,#electric #magnets .board{padding:12px}}

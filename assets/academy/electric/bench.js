@@ -176,3 +176,5 @@ import {copper} from './copper.js';
 copper({root,T,F,el,row,button,picker});
 import {coil} from './coil-lab.js';
 coil({root,T,F,el,row,button,picker});
+import {magnets} from './magnet-lab.js';
+magnets({root,T,F,el,row,button,picker});
