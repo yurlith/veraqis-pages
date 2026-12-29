@@ -57,3 +57,12 @@
 #electric #heat .board b{font-size:clamp(14px,1.65vw,20px)}
 #electric .physics-links{margin:15px 0}
 @media(max-width:780px){#electric .heat-layout{grid-template-columns:1fr}#electric #heat{padding:12px}#electric #heat .tile{padding:6px}}
+#electric #coil{margin:22px 0;scroll-margin-top:132px}
+#electric .coil-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:20px}
+#electric #coil .board>small{color:#dcd6ff;min-height:0}
+#electric #coil .board{padding:12px}
+#electric #coil .row{margin-top:12px}
+#electric #coil .tile b{font-size:clamp(14px,1.55vw,20px)}
+@media(max-width:780px){#electric .coil-grid{grid-template-columns:1fr}#electric #coil{padding:12px}}
+#coil .coil-switch{cursor:pointer;border-radius:10px}
+#coil .coil-switch:focus-visible{outline:3px solid #ffcb6b}

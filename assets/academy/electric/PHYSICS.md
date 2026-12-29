@@ -21,3 +21,15 @@ Acceptance tests cover the existing nodal solver at multiple temperatures, analy
 
 - OpenStax University Physics II, chapter 9, https://openstax.org/books/university-physics-volume-2/pages/9-key-equations
 - BYU, Lumped Capacitance Method, https://www.et.byu.edu/~vps/ME340/TABLES/5.1.pdf
+
+## Module 3 · magnetic energy and RL switching
+
+Learning question: what changes immediately when the supply is removed from an energized coil? Predict, step through a changeover, then compare current, inductor voltage and energy on both sides of that instant.
+
+The switch selects either the positive terminal of a DC source or its return node. The series resistor and ideal inductor always have a defined path. The second position removes the source while retaining a closed RL loop. It never opens the coil. No claim is made about the voltage of an interrupted circuit, insulation, parasitic capacitance, arcs, saturation or mechanical switch timing.
+
+With positive current from switch to resistor to inductor, use passive voltage signs. For fixed R and L, τ = L/R. During each interval I(t) = U/R + (I₀ − U/R) exp(−t/τ), with U equal to the source voltage or zero. The voltage across L is U − IR. Energy stored is LI²/2. Integrate UI and RI² separately. Source work must equal accumulated heat plus the change of magnetic energy. Switching at fixed time preserves current and energy. Replacing hardware resets the experiment.
+
+Show relative field strength for a fixed linear coil, not a spatial field solution or tesla measurement. Show the current history as time advances. Provide a numerical before/after comparison and a prediction check. Compare the analytic solution to ngspice transient runs with explicit initial current for both topologies. Test repeated changeovers, energy conservation, and 1τ and 5τ values. Compare with the RC experiment above.
+
+Reference: OpenStax University Physics II, chapter 14, https://openstax.org/books/university-physics-volume-2/pages/14-summary
