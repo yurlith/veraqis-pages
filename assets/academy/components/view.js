@@ -1,5 +1,5 @@
 import {mountFilm,stopFilm} from '../electric-films/film.js?v=2';
-import {lessons,labels,chapters} from './lessons.js';
+import {lessons,labels,chapters} from './lessons.js?v=3';
 const $=id=>document.getElementById(id),ru=document.documentElement.lang==='ru';
 const t=s=>s.split('|')[ru?0:1]??s,f=n=>n.toLocaleString(ru?'ru':'en',{maximumFractionDigits:3});
 const text=(x,y,v,c='')=>'<text x="'+x+'" y="'+y+'" class="'+c+'">'+v+'</text>';
@@ -16,8 +16,12 @@ function picture(kind,m){
   else a+=text(174,175,t('Источник отключён|Supply isolated'));
   if(m.across)a+=path('M110 89V31H240V89','probe')+symbol(175,31);
   else a+=symbol(87,89);
+  if(m.mode==='V'&&m.across){
+   const dot=(x,c)=>'<circle cx="'+x+'" cy="89" r="6" fill="'+c+'" stroke="#fff" stroke-width="1.5"/>';
+   a+=dot(110,m.reversed?ink:'#ed4035')+dot(240,m.reversed?'#ed4035':ink)
+  }
   if(m.blocked)a+=text(174,130,t('Блокировка|Blocked'),'warn');
-  out=m.blocked?t('Нет измерения|No reading'):f(m.value)+' '+m.unit;
+  out=m.blocked?t('Нет измерения|No reading'):(m.mode==='V'&&m.value>0?'+':'')+f(m.value)+' '+m.unit;
  }else if(kind==='pot'){
   const x=65+2.2*m.percent;
   a=path('M26 103H325')+rect(65,88,220,30,'#555680')+rect(65,88,x-65,30,aqua)+path('M'+x+' 47V83l-8 -13m8 13l8 -13','probe')+text(x,33,'U')+text(33,80,'−')+text(316,80,'+')+text(175,158,f(m.bottom)+' Ω + '+f(m.top)+' Ω')+text(175,198,'1 kΩ · 6 V');
@@ -82,11 +86,12 @@ function draw(){
  model=calculate(values);picture(slug,model);
  $('feedback').textContent='';checked=false;$('forward').hidden=true;
  for(const [i,el] of [...$('settings').children].entries()){
+  if(slug==='meter0'&&i===3)el.hidden=model.mode!=='V'||!model.across;
   const [label,opts,unit,range]=controls[i];
   if(range)el.querySelector('b').textContent=f(values[i])+' '+unit;
   else [...el.querySelectorAll('button')].forEach((b,j)=>b.setAttribute('aria-pressed',String(opts[j]===values[i])))
  }
- if(model.mode==='V'&&!model.across)$('feedback').textContent=t('В разрыве вольтметр показывает напряжение источника. Ток нагрузки равен нулю. Измерь напряжение на самой детали.|In series the voltmeter reads the supply voltage. Load current is zero. Measure across the component instead.');
+ if(model.mode==='V'&&!model.across)$('feedback').textContent=t('В разрыве вольтметр показывает напряжение источника с учётом полярности. Ток нагрузки равен нулю. Измерь напряжение на самой детали.|In series the voltmeter reads the supply voltage. Load current is zero. Measure across the component instead.');
  if(model.blocked)$('feedback').textContent=t(model.mode==='A'?'Амперметр создал бы путь почти без сопротивления. Поставь его в разрыв цепи.|An ammeter would create a near-zero resistance bypass. Insert it in series.':'Для измерения Ω отсоедини источник и выбери оба вывода резистора.|To measure Ω isolate the source and select both resistor terminals.')
 }
 function show(j){
