@@ -37,7 +37,7 @@ button(bottom,T('Проверить опыт','Check experiment'),()=>{
  feedback.textContent=ok?'✓ '+tasks[idx][4]:T('Пока не получилось. Сверь положения ключей и параметры с заданием.','Not yet. Compare the switches and settings with the task.')
 }).className='accent';
 button(bottom,T('Сначала','Reset'),()=>start(idx));
-button(bottom,T('Дальше →','Next →'),()=>idx===tasks.length-1?document.getElementById('rc-bench').scrollIntoView():start(idx+1));
+button(bottom,T('Следующий опыт →','Next experiment →'),()=>idx===tasks.length-1?document.getElementById('rc-bench').scrollIntoView():start(idx+1));
 function controls(){
  right.replaceChildren();switches.replaceChildren();instruments.replaceChildren();mark();
  const three=s.kind==='three',ac=s.kind!=='dc';
@@ -147,7 +147,6 @@ for(const t of [
  T('Нет модели тела человека, дуги, пробоя изоляции, насыщения, изменения сопротивления от нагрева или реальной времятоковой характеристики защиты. Не используй симулятор для выбора проводки, расчёта защиты или решения о безопасности.','No body, arcing, insulation breakdown, saturation, thermal resistance drift or real breaker trip curve is modelled. Do not use this lab to size wiring or protection or to decide whether an installation is safe.')
 ])el(more,'p',t);
 el(more,'a','Spice-TS · MIT').href='/assets/academy/cryo/LICENSE.txt';
-el(root,'a',T('Дальше · как напряжение превращается в бит →','Next · how voltage becomes a bit →')).href='../#switch';
 // Show conventional current direction. AC motion uses the same phase as the scope.
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let animate=!reduced.matches,frame=0,last=0;
@@ -179,4 +178,18 @@ import {coil} from './coil-lab.js?v=films2';
 coil({root,T,F,el,row,button,picker});
 import {magnets} from './magnet-lab.js?v=engine1';
 magnets({root,T,F,el,row,button,picker});
-
+// One experiment at a time. The page used to be one strip of almost eleven thousand pixels.
+{
+ const box=document.createElement('div');root.before(box);
+ const step=(id,title,...nodes)=>{const d=row(root,'');d.dataset.step=id;d.dataset.title=title;d.append(...nodes.filter(Boolean))};
+ const get=q=>root.querySelector(q),plan=[...root.children].filter(e=>e.matches('details'));
+ get('.physics-links')?.remove();
+ step('circuit',T('Цепи и три фазы','Circuits and three phases'),get('.intro'),task,stage);
+ step('copper',T('Нагрев провода','Heat in a wire'),get('#heat'));
+ step('capacitor',T('Конденсатор','Capacitor'),get('#rc-bench'));
+ step('winding',T('Катушка','Coil'),get('#coil'));
+ step('motors',T('Поле и мотор','Field and motor'),get('#magnets'));
+ step('formulas',T('Формулы','Formulas'),...plan);
+ const l=document.createElement('link');l.rel='stylesheet';l.href='/assets/steps.css';document.head.append(l);
+ import('../../steps.js').then(m=>m.steps(root,{after:{href:ru?'/academy/ru/electricity-zero/':'/academy/electricity-zero/',title:T('к курсу','to the course')}}));
+}
