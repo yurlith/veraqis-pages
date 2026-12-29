@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Two locks on one door | VERAQIS Academy</title>
+<meta name="description" content="The old lock may fall one day. The new one is young. So people hang up both: whoever wants to come in has to open both." />
+<link rel="canonical" href="https://veraqis.tech/academy/pqc-zero/two-locks-one-door/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/pqc-zero/two-locks-one-door/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/pqc-zero/two-locks-one-door/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/pqc-zero/two-locks-one-door/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Two locks on one door" />
+<meta property="og:description" content="The old lock may fall one day. The new one is young. So people hang up both: whoever wants to come in has to open both." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/pqc-zero/two-locks-one-door/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Academy", "item": "https://veraqis.tech/academy/"}, {"@type": "ListItem", "position": 3, "name": "Post-quantum cryptography from zero", "item": "https://veraqis.tech/academy/pqc-zero/"}, {"@type": "ListItem", "position": 4, "name": "Two locks on one door", "item": "https://veraqis.tech/academy/pqc-zero/two-locks-one-door/"}]}, {"@type": "LearningResource", "name": "Two locks on one door", "description": "The old lock may fall one day. The new one is young. So people hang up both: whoever wants to come in has to open both.", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Post-quantum cryptography from zero", "url": "https://veraqis.tech/academy/pqc-zero/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header class="vh"><nav aria-label="Main">
+<a class="vlogo" href="/" aria-label="VERAQIS home"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Courses</span></a><a href="/academy/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D Lab</span></a><a href="/play/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Games</span></a><a href="/news/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>News</span></a><a href="/tools/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Tools</span></a></div>
+<div class="vactions"><a href="/academy/ru/pqc-zero/two-locks-one-door/" hreflang="ru" lang="ru" aria-label="RU: Русская версия" title="Русская версия">RU</a>
+<a class="vlogin" href="/academy/profile/#login" data-in="Profile"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9z M3.5 21q0-6 8.5-6t8.5 6"/></svg><span>Sign in</span></a>
+<a href="/#catalog" aria-label="Search catalog"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Menu" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button><a class="vfallback" href="/#catalog">All</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">All sections</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Close">×</button></div><div class="vmenu"><a href="/"><span>Home</span></a><a href="/#catalog"><span>Find a topic</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Learn</p><div class="vmenu"><a href="/academy/"><span>All courses</span></a><a href="/academy/path/"><span>The path: lessons and game</span></a><a href="/academy/computer-zero/lamp-and-bit/"><span>First lesson</span></a><a href="/academy/qc-lab/lab3d/"><span>3D lab</span></a><a href="/academy/qc-lab/q100/"><span>Q100 simulator</span></a><a href="/academy/code/"><span>Code: Python and JavaScript</span></a><a href="/academy/practice/"><span>Daily tasks and practice</span></a><a href="/academy/profile/"><span>My progress</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Practise and play</p><div class="vmenu"><a href="/play/neon-rift/"><span>Neon Rift</span></a><a href="/play/#arcade"><span>Mini-games</span></a><a href="/chain/"><span>Test blockchain</span></a><a href="/chain/requests/"><span>Ask a blockchain</span></a><a href="/chain/quantum/"><span>Quantum attacks on blockchains</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Tools</p><div class="vmenu"><a href="/studio/engine/"><span>Recover files</span></a><a href="/contracts/" hreflang="ru"><span>Contracts</span> <small class="ven">RU / DE</small></a><a href="/contracts/builder/"><span>Free smart contracts</span></a><a href="/contracts/check/"><span>Check a smart contract</span></a><a href="/mobile.html"><span>Android app</span></a><a href="/download.html"><span>Downloads</span></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Knowledge and help</p><div class="vmenu"><a href="/news/"><span>News</span></a><a href="/articles/"><span>Articles, one a day</span></a><a href="/guides/"><span>Guides</span></a><a href="/research/"><span>Research</span></a><a href="/docs.html"><span>Documentation</span></a><a href="/sqlite/"><span>SQLite</span></a><a href="/archives/"><span>Archives</span></a><a href="/contact.html"><span>Contact</span></a><a href="/privacy.html"><span>Privacy</span></a></div></div>
+</div></div><script type="module" src="/assets/account.js"></script></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/pqc-zero/">Post-quantum cryptography from zero</a> · lesson 6 / 9</p>
+<h1>Two locks on one door</h1>
+<p class="lead">The old lock may fall one day. The new one is young. So people hang up both: whoever wants to come in has to open both.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/pqc/two-locks-one-door.jpg" alt="A wooden door with an iron bolt. An old brass padlock and a new dark blue one hang side by side." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">Whoever wants to come in has to open both.</figcaption></figure>
+<div class="ac-story"><p class="who">Why you need this</p><p>A locksmith brings you a new lock: “Nobody has opened it so far.” For how long? “Two years.” Your old one has held for decades, but you know who is going to open it. Which one do you hang on the door?</p><p><a href="#ac-widget">Hands first? Test the door ↓</a></p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>One door, <strong>two padlocks</strong> side by side. If the thief has a key for the old one, the new one still holds. If somebody finds a mistake in the new one, the old one still holds. The door opens only when <strong>both</strong> have fallen.</p></div>
+<div class="ac-tiny"><p>The old lock gives the key 37, the new one the key 52. The door key is both of them, one after the other.</p><p class="ac-formula">37 and 52 → 3752</p><p>A stranger has found out the 37. Does the door open for him? No: he still has to try all numbers from 3700 to 3799.</p></div>
+<h2>Why not simply the new one?</h2><p>Because it is young. The old locks have been examined for decades. The new ones have been studied hard, but not for that long. Twice in 2022 a new idea that looked good turned out to be broken. That story comes in <a href="/academy/pqc-zero/locks-that-broke/">lesson 8</a>.</p><p>Together they are never weaker than the better of the two. That is why nobody has to decide today who is right.</p>
+<h2>What it costs</h2><p>Almost nothing. The old way takes 32 bytes, the new one more than a thousand. Whoever carries the big suitcase does not notice the small bag.</p><p class="ac-formula">1,184 + 32 = 1,216 bytes</p>
+<h2>Where it really happened</h2><p>This door has a clumsy name: <strong>X25519MLKEM768</strong>. X25519 is the old way of mixing paint, ML-KEM-768 the new capsule. Since <a href="https://www.rfc-editor.org/rfc/rfc10024.html" rel="noopener">August 2026</a> there has been an official rule for it.</p>
+<p>And it is no longer rare. In December 2026 Cloudflare, through whose machines a large part of the web passes, counted it with <a href="https://blog.cloudflare.com/project-quantum-leap/" rel="noopener">73 of 100 connections</a> made by people. Mozilla counts differently, all sites that Firefox visits, and arrives at <a href="https://blog.mozilla.org/en/mozilla/post-quantum-transition/" rel="noopener">52 of 100</a>. <a href="https://signal.org/blog/spqr/" rel="noopener">Signal</a> and <a href="https://security.apple.com/blog/imessage-pq3/" rel="noopener">Apple’s messages</a> also carry two locks.</p>
+<h2>What is still missing</h2><p>The door is closed twice. But how do you know that the right person lives behind it? A website shows a <a href="/academy/net-zero/passport/">passport</a>, and the seal in this passport is still an old one. So far nobody issues new ones for ordinary websites. The next lesson is about seals.</p>
+<h2>Look for yourself</h2><p>Cloudflare has a small <a href="https://pq.cloudflareresearch.com/" rel="noopener">test page</a>. Open it, and it tells you which locks your browser has just hung up. If you read X25519MLKEM768 there, there are two.</p>
+<div class="ac-remember"><p>Two locks: the door is as strong as the better one.</p></div>
+<p class="ac-can">Explain why the old lock and the new one are used together, and what is still old on the web. Next: three new seals.</p></div>
+<h2>Try it</h2>
+<div id="ac-widget"><noscript>This part needs JavaScript.</noscript></div>
+<h2>Tasks</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Lesson complete: <strong>door shut twice ✓</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/pqc-zero/the-capsule/">← The capsule: how a key travels</a><a class="btn primary" href="/academy/pqc-zero/new-seals/">Three new seals →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "pqc-zero", "slug": "two-locks-one-door", "badge": "Doorkeeper", "bonus": 50, "widget": {"name": "p0-twolocks", "opts": {}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "The new machine has opened the old lock. The new lock is shut. What about the door?", "level": 1, "options": ["It is open", "It stays shut", "It is half open"], "digest": "4db5deff3c7938d500eb131ea4e3e8ee09e5a6b60881d343c94faa5e1ae967c7"}, {"id": "t2", "type": "input", "points": 10, "q": "The door key is made of two parts with two digits each. A stranger knows the first part. How many possibilities does he have to try for the second, from 00 to 99?", "hint": "00 counts as well.", "example": "<p>The second part has only one digit, from 0 to 9.</p><ol><li>0, 1, 2 … 9.</li><li>These are <b>10</b> possibilities.</li></ol>", "level": 2, "kind": "num", "digest": "596228ae7fcbfc43432e6ca2972c510aa22f32aec1267fc58c8f351bad970f39"}, {"id": "t3", "type": "input", "points": 10, "q": "73 of 100 connections have two locks. How many are that out of 200?", "hint": "200 is twice 100.", "example": "<p>52 of 100. How many of 300?</p><ol><li>300 is three times 100.</li><li>52 × 3 = <b>156</b>.</li></ol>", "level": 2, "kind": "num", "digest": "e67af4ecf15b47f0d92defaf708aa91de7ba6c09fcfa6f93f2b4b15aee986a40"}, {"id": "t4", "type": "input", "points": 15, "q": "On the way back the capsule (1,088 bytes) and the old paint (32 bytes) travel together. How many bytes?", "hint": "1,088 + 32.", "example": "<p>On the way there: the lock with 1,184 and the paint with 32.</p><ol><li>1,184 + 32.</li><li>1,184 + 30 = 1,214, and 2 more.</li><li>Together <b>1216</b>.</li></ol>", "level": 2, "kind": "num", "digest": "6a37fbfe42f1462fcf4f373b679f861e894eedb48623ac335d4a85a85c2757c2"}, {"id": "t5", "type": "code", "points": 20, "q": "When does the door open? <span class=\"c0-more\">The function gets two answers, <code>True</code> or <code>False</code>: is the old lock open, is the new one open? One little word is wrong: it lets a thief in who has opened only one. Which word must stand between them?</span>", "hint": "Python: <code>and</code> instead of <code>or</code>. JavaScript: <code>&&</code> instead of <code>||</code>.", "example": "<p>You may ride the roller coaster if you are tall enough and have a ticket.</p><ol><li>Both must be true: <code>tall and ticket</code>.</li><li>Tall, but no ticket: <b>no</b>.</li><li>Tall and with a ticket: <b>yes</b>.</li></ol>", "level": 3, "starter": {"py": "def door_opens(old_open, new_open):\n    return old_open or new_open      # fix this line\n", "js": "function door_opens(old_open, new_open) {\n  return old_open || new_open;       // fix this line\n}\n"}, "check": {"fn": "door_opens", "cases": [[[true, false], false], [[false, true], false], [[true, true], true], [[false, false], false]]}}, {"id": "t6", "type": "code", "points": 20, "q": "Forge the door key. <span class=\"c0-more\">It should be both keys one after the other: 37 and 52 make 3752. For that the old key has to move two places to the left. For now the program only adds: 89. Multiply the old one by 100 first.</span>", "hint": "<code>old_key * 100 + new_key</code>", "example": "<p>Hours and minutes in one number: 14 and 5 should become 1405.</p><ol><li>14 × 100 = 1,400.</li><li>1,400 + 5 = <b>1405</b>.</li></ol>", "level": 3, "starter": {"py": "def door_key(old_key, new_key):\n    both = old_key + new_key         # fix this line\n    return both\n", "js": "function door_key(old_key, new_key) {\n  const both = old_key + new_key;    // fix this line\n  return both;\n}\n"}, "check": {"fn": "door_key", "cases": [[[37, 52], 3752], [[10, 7], 1007], [[99, 99], 9999]]}}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Proof-first safety tools.</p>
+      </div>
+      <div>
+        <div class="colhead">Fix an error</div>
+        <a href="/guides/repair-corrupted-zip/">Corrupted ZIP file</a>
+        <a href="/guides/zip-file-wont-open/">A ZIP that will not open</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/guides/compressed-zipped-folder-is-invalid/">“Compressed (zipped) Folder is invalid”</a>
+        <a href="/guides/7-zip-errors/">7-Zip error messages</a>
+        <a href="/guides/tar-gz-errors/">tar / gzip: unexpected end of file</a>
+        <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
+        <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Repair a file</div>
+        <a href="/engine/structural-repair/">ZIP, TAR, GZIP, ISO repair</a>
+        <a href="/engine/repair-pdf/">Repair a PDF</a>
+        <a href="/engine/recover-office-documents/">Recover DOCX, XLSX, PPTX</a>
+        <a href="/engine/recover-sqlite-database/">Recover a SQLite database</a>
+        <a href="/engine/7z-recovery/">Recover a 7z archive</a>
+        <a href="/engine/open-rar-online/">Open a RAR file online</a>
+        <a href="/engine/check-file-integrity/">Check if a file is corrupted</a>
+        <a href="/tools/">All browser tools</a>
+      </div>
+      <div>
+        <div class="colhead">Products</div>
+        <a href="/studio/engine/">Full engine — free in your browser</a>
+        <a href="/engine/">How the engine works</a>
+        <a href="/recovery.html">Verified ZIP recovery</a>
+        <a href="/mobile.html">VERAQIS Archiver for Android</a>
+        <a href="/studio/">VERAQIS Studio (in-browser)</a>
+        <a href="/download.html">Downloads &amp; release status</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <div class="colhead">Evidence</div>
+        <a href="/reference/evidence-model/">Evidence model</a>
+        <a href="/testing.html">Test record</a>
+        <a href="/research/">Research</a>
+        <a href="/formats/zip/">ZIP format reference</a>
+        <a href="/formats/">All format references</a>
+        <a href="/play/">Archive safety games</a>
+        <a href="/reference/">Reference &amp; glossary</a>
+        <a href="/reports.html">Reports &amp; verification</a>
+      </div>
+      <div>
+        <div class="colhead">Company</div>
+        <a href="/about.html">About VERAQIS</a>
+        <a href="/contact.html">Contact / Support</a>
+        <a href="/security.html">Security</a>
+        <a href="/changelog.html">Changelog</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · offline-first, no telemetry · <span class="mono">v0.2.1 beta</span> ·
+      this site is statically hosted and does not upload files or send telemetry.
+      <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>

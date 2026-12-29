@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Замки, которые сломались: честная история | VERAQIS Academy</title>
+<meta name="description" content="В 2022 году два новых замка сломали, причём на обычных компьютерах. И в 2026-м снова были новости. Что делать, если никто не может обещать, что замок выдержит?" />
+<link rel="canonical" href="https://veraqis.tech/academy/ru/pqc-zero/locks-that-broke/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/pqc-zero/locks-that-broke/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/pqc-zero/locks-that-broke/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/pqc-zero/locks-that-broke/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Замки, которые сломались: честная история" />
+<meta property="og:description" content="В 2022 году два новых замка сломали, причём на обычных компьютерах. И в 2026-м снова были новости. Что делать, если никто не может обещать, что замок выдержит?" />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/ru/pqc-zero/locks-that-broke/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Академия", "item": "https://veraqis.tech/academy/ru/"}, {"@type": "ListItem", "position": 3, "name": "Постквантовая криптография с нуля", "item": "https://veraqis.tech/academy/ru/pqc-zero/"}, {"@type": "ListItem", "position": 4, "name": "Замки, которые сломались: честная история", "item": "https://veraqis.tech/academy/ru/pqc-zero/locks-that-broke/"}]}, {"@type": "LearningResource", "name": "Замки, которые сломались: честная история", "description": "В 2022 году два новых замка сломали, причём на обычных компьютерах. И в 2026-м снова были новости. Что делать, если никто не может обещать, что замок выдержит?", "inLanguage": "ru", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Постквантовая криптография с нуля", "url": "https://veraqis.tech/academy/ru/pqc-zero/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Перейти к содержимому</a>
+<header class="vh"><nav aria-label="Главное меню">
+<a class="vlogo" href="/ru/" aria-label="VERAQIS, главная"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/ru/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Курсы</span></a><a href="/academy/ru/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D-лаб</span></a><a href="/play/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Игры</span></a><a href="/news/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>Новости</span></a><a href="/tools/" hreflang="en"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Сервисы <small class="ven">EN</small></span></a></div>
+<div class="vactions"><a href="/academy/pqc-zero/locks-that-broke/" hreflang="en" lang="en" aria-label="EN: English version" title="English version">EN</a>
+<a class="vlogin" href="/academy/ru/profile/#login" data-in="Профиль"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9z M3.5 21q0-6 8.5-6t8.5 6"/></svg><span>Войти</span></a>
+<a href="/ru/#catalog" aria-label="Поиск в каталоге"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Меню" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Меню</span></button><a class="vfallback" href="/ru/#catalog">Все</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">Все разделы</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Закрыть">×</button></div><div class="vmenu"><a href="/ru/"><span>Главная</span></a><a href="/ru/#catalog"><span>Найти тему</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Учиться</p><div class="vmenu"><a href="/academy/ru/"><span>Все курсы</span></a><a href="/academy/ru/path/"><span>Путь: уроки и игра</span></a><a href="/academy/ru/computer-zero/lamp-and-bit/"><span>Первый урок</span></a><a href="/academy/ru/qc-lab/lab3d/"><span>3D-лаборатория</span></a><a href="/academy/ru/qc-lab/q100/"><span>Симулятор Q100</span></a><a href="/academy/ru/code/"><span>Код: Python и JavaScript</span></a><a href="/academy/ru/practice/"><span>Задание дня и тренировка</span></a><a href="/academy/ru/profile/"><span>Мой прогресс</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Практика и игры</p><div class="vmenu"><a href="/play/neon-rift/ru/"><span>Neon Rift</span></a><a href="/play/ru/#arcade"><span>Мини-игры</span></a><a href="/chain/ru/"><span>Тестовый блокчейн</span></a><a href="/chain/ru/requests/"><span>Запросы к блокчейну</span></a><a href="/chain/ru/quantum/"><span>Квантовые атаки на блокчейн</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Сервисы</p><div class="vmenu"><a href="/studio/engine/" hreflang="en"><span>Восстановить файлы</span> <small class="ven">EN</small></a><a href="/contracts/"><span>Условия приёмки</span></a><a href="/contracts/builder/ru/"><span>Бесплатные смарт-контракты</span></a><a href="/contracts/check/ru/"><span>Проверка смарт-контракта</span></a><a href="/mobile.html" hreflang="en"><span>Приложение для Android</span> <small class="ven">EN</small></a><a href="/download.html" hreflang="en"><span>Скачать</span> <small class="ven">EN</small></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Знания и помощь</p><div class="vmenu"><a href="/news/ru/"><span>Новости</span></a><a href="/articles/ru/"><span>Статьи, одна в день</span></a><a href="/guides/" hreflang="en"><span>Инструкции</span> <small class="ven">EN</small></a><a href="/research/" hreflang="en"><span>Исследования</span> <small class="ven">EN</small></a><a href="/docs.html" hreflang="en"><span>Документация</span> <small class="ven">EN</small></a><a href="/sqlite/" hreflang="en"><span>SQLite</span> <small class="ven">EN</small></a><a href="/archives/" hreflang="en"><span>Архивы</span> <small class="ven">EN</small></a><a href="/contact.html" hreflang="en"><span>Контакты</span> <small class="ven">EN</small></a><a href="/privacy.html" hreflang="en"><span>Конфиден­циальность</span> <small class="ven">EN</small></a></div></div>
+</div></div><script type="module" src="/assets/account.js"></script></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/ru/pqc-zero/">Постквантовая криптография с нуля</a> · урок 8 / 9</p>
+<h1>Замки, которые сломались: честная история</h1>
+<p class="lead">В 2022 году два новых замка сломали, причём на обычных компьютерах. И в 2026-м снова были новости. Что делать, если никто не может обещать, что замок выдержит?</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/pqc/locks-that-broke.jpg" alt="На верстаке лежит сломанный замок с перекушенной дужкой, рядом лупа и надфили." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">Он был новым, хитрым, и ему доверяли. Продержался, пока кто-то не присмотрелся.</figcaption></figure>
+<div class="ac-story"><p class="who">Зачем это нужно</p><p>Пять лет конкурса, десятки специалистов, до конца дошли единицы. И тут двое публикуют статью, и один из тех, кто ещё в игре, открыт примерно за час. Новая машина не понадобилась — хватило хорошей мысли.</p><p><a href="#ac-widget">Хочешь сначала руками? Послушай болтливый замок ↓</a></p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>Музей замков. Каждый замок на стене когда-то был <strong>новым, хитрым, и ему доверяли</strong>. Одни держатся сто лет. Другие пали, потому что кто-то присмотрелся. А некоторые были хороши, но мастер поставил их <strong>небрежно</strong>, и они гремели.</p></div>
+<div class="ac-tiny"><p>Замок на три цифры. Он проверяет их слева направо и на каждой, которую посмотрел, тикает. На первой неверной останавливается.</p><p class="ac-formula">первая неверна → 1 тик &nbsp;&nbsp; первая верна → 2 тика</p><p>Так вор находит цифры по одной: не больше 10 + 10 + 10 = 30 попыток вместо 1000. Сам замок был хорош. Он просто слишком много болтал.</p></div>
+<h2>Два, которые пали</h2><p>В феврале 2022 года Вард Бёлленс показал, как сломать печать <strong>Rainbow</strong>: <a href="https://eprint.iacr.org/2022/214" rel="noopener">одни выходные на ноутбуке</a>. А летом Ваутер Кастрик и Томас Декрю открыли капсулу <strong>SIKE</strong>, <a href="https://www.sophos.com/en-us/blog/post-quantum-cryptography-new-algorithm-gone-in-60-minutes" rel="noopener">примерно за час на одном ядре процессора</a>. Обе годами участвовали в большом конкурсе.</p><p>Обе были ещё кандидатами, а не правилом для всех. Для того такие конкурсы и нужны: пусть лучше сломается там, чем в твоём телефоне.</p>
+<h2>Новости 2026 года</h2><p>30 ноября компания Anthropic опубликовала метод, найденный с помощью ИИ, против той самой кривой карты, на которой стоят ML-KEM и ML-DSA. Для него нужен квантовый компьютер, и <a href="https://blog.trailofbits.com/2026/12/01/answering-your-questions-about-anthropics-lattice-cryptography-results/" rel="noopener">независимые эксперты</a> посчитали, что на настоящих размерах он безнадёжно медленный. NIST и британское агентство NCSC <a href="https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security" rel="noopener">от новых замков не отказываются</a>.</p>
+<p>Через несколько дней пришла вторая новость, на этот раз о <strong>старых</strong> замках: нашли слабое место, для которого квантовый компьютер вообще не нужен. О каком замке речь, <a href="https://www.bleepingcomputer.com/news/security/anthropic-openai-confirm-flaws-in-cryptography-securing-the-internet/" rel="noopener">официально не сказано</a>; многие специалисты думают на кривые обычного размера. Совет у всех ведомств один: переходи на новые замки, и лучше раньше, чем позже.</p>
+<h2>Чего никто не доказал</h2><p>Ни для одного из этих замков нет доказательства, что его не откроют никогда, — ни для старых, ни для новых. Мы знаем только, что много сильных людей пробовали и пока не смогли. Приятного мало, зато честно. И к этому можно подготовиться.</p>
+<h2>Три способа спать спокойно</h2><ul><li><strong>Два замка на одной двери</strong>, старый и новый. Это ты знаешь из <a href="/academy/ru/pqc-zero/two-locks-one-door/">урока 6</a>.</li><li><strong>Второе семейство.</strong> ML-KEM стоит на кривой карте. Про запас в NIST выбрали <strong>HQC</strong>, она держится на <a href="https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption" rel="noopener">совсем другом</a>: на починке повреждённых сообщений. Упадёт одна — другую это не заденет. Правило для неё обещают в 2027 году.</li><li><strong>Тихий мастер.</strong> Программы для ML-KEM тоже гремели: одно деление занимало <a href="https://eprint.iacr.org/2024/1049" rel="noopener">чуть больше или чуть меньше времени</a> в зависимости от секрета. Это починили. Лекарство всегда одно: делай одну и ту же работу каждый раз, верно там или неверно.</li></ul>
+<div class="ac-remember"><p>Доказательства нет ни у одного замка. Поэтому: два замка, два семейства и мастер, у которого не гремит.</p></div>
+<p class="ac-can">Объяснить, почему замки ломаются и как с этим жить. Дальше — переезд и список всех ключей в доме.</p></div>
+<h2>Попробуй сам</h2>
+<div id="ac-widget"><noscript>Для этой части нужен JavaScript.</noscript></div>
+<h2>Задания</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Урок пройден: <strong>музей пройден ✓</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/ru/pqc-zero/new-seals/">← Три новые печати</a><a class="btn primary" href="/academy/ru/pqc-zero/moving-day/">Переезд: сначала список, потом замки →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "pqc-zero", "slug": "locks-that-broke", "badge": "Честный историк", "bonus": 50, "widget": {"name": "p0-tick", "opts": {}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "На какой машине в 2022 году открыли SIKE?", "explain": "Хватило новой мысли. От неё не спасёт никакая машина.", "level": 1, "options": ["На большом квантовом компьютере", "На одном ядре обычного процессора", "На тысяче серверов"], "digest": "4db5deff3c7938d500eb131ea4e3e8ee09e5a6b60881d343c94faa5e1ae967c7"}, {"id": "t2", "type": "input", "points": 10, "q": "У болтливого замка 4 цифры, и на каждой он выдаёт, верная ли она. Сколько попыток самое большее нужно вору?", "hint": "10 на первую, 10 на вторую …", "example": "<p>Болтливый замок с 2 цифрами.</p><ol><li>Не больше 10 попыток на первую.</li><li>Не больше 10 на вторую.</li><li>10 + 10 = <b>20</b>.</li></ol>", "level": 2, "kind": "num", "digest": "cf326d257d808ca503c0603f4886ad914824f6fb6dff37687af1ed03fad2f252"}, {"id": "t3", "type": "input", "points": 10, "q": "Тот же замок с 4 цифрами, но тихий: говорит только «открыто» или «закрыто». Сколько всего комбинаций?", "hint": "10 × 10 × 10 × 10.", "explain": "40 против 10 000. Вот сколько зависит от мастера.", "example": "<p>Тихий замок с 2 цифрами.</p><ol><li>На каждую из 10 первых цифр есть 10 вторых.</li><li>10 × 10 = <b>100</b>.</li></ol>", "level": 2, "kind": "num", "digest": "f65730b8aeb3f651b62e1dbb9c5d916e3ec67b228c626e36d09743d19f5f762e"}, {"id": "t4", "type": "choice", "points": 15, "q": "Зачем в NIST выбрали HQC про запас, если ML-KEM работает хорошо?", "hint": "Что было бы, если бы обе стояли на одной загадке?", "explain": "HQC даже требует больше вычислений, чем ML-KEM. Это запасное колесо.", "example": "<p>У тебя два запасных ключа: оба под коврик или один под коврик, другой соседу?</p><ol><li>Поднимут коврик — пропадут оба.</li><li>Разные места одновременно не подведут.</li><li>Значит, <b>один соседу</b>.</li></ol>", "level": 2, "options": ["HQC меньше и быстрее", "ML-KEM уже сломали", "HQC стоит на другой загадке: одна удачная мысль не откроет обе"], "digest": "08737c9663b612c54f3a20ce92a1b67c2a38f156dd6dcaef645cd326e4df83ed"}, {"id": "t5", "type": "code", "points": 20, "q": "Утихомирь замок. <span class=\"c0-more\">Функция считает, сколько цифр посмотрел замок. Слово <code>break</code> значит «немедленно остановись», оно-то замок и выдаёт. Замени его на <code>continue</code> — «продолжай». Тогда он всегда будет смотреть все.</span>", "hint": "Одно слово: <code>continue</code>.", "example": "<p>Человек читает вслух список и не хочет показать, на каком имени испугался.</p><ol><li>С <code>break</code> он замолкает на этом имени, и это заметят все.</li><li>С <code>continue</code> дочитывает до конца.</li><li>Длина всегда одна и та же: <b>ничего не выдаёт</b>.</li></ol>", "level": 3, "starter": {"py": "def ticks(code, guess):\n    count = 0\n    for i in range(len(code)):\n        count = count + 1\n        if code[i] != guess[i]:\n            break            # допиши эту строку\n    return count\n", "js": "function ticks(code, guess) {\n  let count = 0;\n  for (let i = 0; i < code.length; i++) {\n    count = count + 1;\n    if (code[i] !== guess[i]) {\n      break;                 // допиши эту строку\n    }\n  }\n  return count;\n}\n"}, "check": {"fn": "ticks", "cases": [[[[4, 7, 1], [5, 0, 0]], 3], [[[4, 7, 1], [4, 0, 0]], 3], [[[4, 7, 1], [4, 7, 1]], 3], [[[1, 2], [9, 9]], 2]]}}, {"id": "t6", "type": "code", "points": 20, "q": "Какие двери ещё закрыты? <span class=\"c0-more\">На каждой двери два замка, и для каждого в списке записано его семейство, например <code>\"map\"</code> («карта») или <code>\"paint\"</code> («краска»). Одно семейство пало. Дверь остаётся закрытой, пока хотя бы один её замок из другого семейства. Программа смотрит только на первый замок. Пусть смотрит и на второй, <code>b</code>.</span>", "hint": "Python: <code>a != fallen or b != fallen</code>. JavaScript: <code>a !== fallen || b !== fallen</code>.", "example": "<p>Пало семейство «карта».</p><ol><li>Дверь 1: карта и краска. Краска держит, закрыта.</li><li>Дверь 2: карта и карта. Открыты оба.</li><li>Ещё закрыта <b>1</b>.</li></ol>", "level": 3, "starter": {"py": "def still_shut(doors, fallen):\n    count = 0\n    for a, b in doors:\n        if a != fallen:              # допиши эту строку\n            count = count + 1\n    return count\n", "js": "function still_shut(doors, fallen) {\n  let count = 0;\n  for (const [a, b] of doors) {\n    if (a !== fallen) {              // допиши эту строку\n      count = count + 1;\n    }\n  }\n  return count;\n}\n"}, "check": {"fn": "still_shut", "cases": [[[[["map", "paint"], ["map", "map"]], "map"], 1], [[[["map", "paint"], ["paint", "map"]], "map"], 2], [[[["map", "map"]], "map"], 0]]}}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/ru/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Инструменты безопасности, где всё доказуемо.</p>
+      </div>
+            <div>
+        <div class="colhead">Исправить ошибку</div>
+        <a href="/guides/repair-corrupted-zip/" hreflang="en">Повреждённый ZIP-файл</a>
+        <a href="/guides/zip-file-wont-open/" hreflang="en">ZIP не открывается</a>
+        <a href="/guides/central-directory-not-found/" hreflang="en">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/" hreflang="en">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/" hreflang="en">Unexpected end of archive</a>
+        <a href="/tools/zip-checker/" hreflang="en">Проверить ZIP в браузере</a>
+        <a href="/guides/" hreflang="en">Все руководства</a>
+      </div>
+      <div>
+        <div class="colhead">Продукты</div>
+        <a href="/studio/engine/" hreflang="en">Полный движок — бесплатно в браузере</a>
+        <a href="/engine/" hreflang="en">Как работает движок</a>
+        <a href="/recovery.html" hreflang="en">Проверяемое восстановление ZIP</a>
+        <a href="/mobile.html" hreflang="en">VERAQIS Archiver для Android</a>
+        <a href="/studio/" hreflang="en">VERAQIS Studio (в браузере)</a>
+        <a href="/download.html" hreflang="en">Загрузки и статус релизов</a>
+        <a href="/pricing.html" hreflang="en">Цены</a>
+      </div>
+      <div>
+        <div class="colhead">Доказательства</div>
+        <a href="/reference/evidence-model/" hreflang="en">Модель доказательств</a>
+        <a href="/testing.html" hreflang="en">Журнал тестов</a>
+        <a href="/research/" hreflang="en">Исследования</a>
+        <a href="/formats/zip/" hreflang="en">Справочник по формату ZIP</a>
+        <a href="/formats/" hreflang="en">Все справочники форматов</a>
+        <a href="/play/ru/">Игры о безопасности архивов</a>
+        <a href="/reference/" hreflang="en">Справочник и глоссарий</a>
+        <a href="/reports.html" hreflang="en">Отчёты и проверка</a>
+      </div>
+      <div>
+        <div class="colhead">Компания</div>
+        <a href="/about.html" hreflang="en">О VERAQIS</a>
+        <a href="/contact.html" hreflang="en">Контакты и поддержка</a>
+        <a href="/security.html" hreflang="en">Безопасность</a>
+        <a href="/changelog.html" hreflang="en">Журнал изменений</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · <span class="mono">v0.2.1 beta</span></p>
+  </div>
+</footer>
+</body>
+</html>

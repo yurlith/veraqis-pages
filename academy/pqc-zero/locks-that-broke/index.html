@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Locks that broke: an honest story | VERAQIS Academy</title>
+<meta name="description" content="Two new locks were broken in 2022, on ordinary computers. And in 2026 there was news again. What do you do when nobody can promise that a lock will hold?" />
+<link rel="canonical" href="https://veraqis.tech/academy/pqc-zero/locks-that-broke/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/pqc-zero/locks-that-broke/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/pqc-zero/locks-that-broke/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/pqc-zero/locks-that-broke/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Locks that broke: an honest story" />
+<meta property="og:description" content="Two new locks were broken in 2022, on ordinary computers. And in 2026 there was news again. What do you do when nobody can promise that a lock will hold?" />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/pqc-zero/locks-that-broke/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Academy", "item": "https://veraqis.tech/academy/"}, {"@type": "ListItem", "position": 3, "name": "Post-quantum cryptography from zero", "item": "https://veraqis.tech/academy/pqc-zero/"}, {"@type": "ListItem", "position": 4, "name": "Locks that broke: an honest story", "item": "https://veraqis.tech/academy/pqc-zero/locks-that-broke/"}]}, {"@type": "LearningResource", "name": "Locks that broke: an honest story", "description": "Two new locks were broken in 2022, on ordinary computers. And in 2026 there was news again. What do you do when nobody can promise that a lock will hold?", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Post-quantum cryptography from zero", "url": "https://veraqis.tech/academy/pqc-zero/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header class="vh"><nav aria-label="Main">
+<a class="vlogo" href="/" aria-label="VERAQIS home"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Courses</span></a><a href="/academy/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D Lab</span></a><a href="/play/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Games</span></a><a href="/news/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>News</span></a><a href="/tools/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Tools</span></a></div>
+<div class="vactions"><a href="/academy/ru/pqc-zero/locks-that-broke/" hreflang="ru" lang="ru" aria-label="RU: Русская версия" title="Русская версия">RU</a>
+<a class="vlogin" href="/academy/profile/#login" data-in="Profile"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9z M3.5 21q0-6 8.5-6t8.5 6"/></svg><span>Sign in</span></a>
+<a href="/#catalog" aria-label="Search catalog"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Menu" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button><a class="vfallback" href="/#catalog">All</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">All sections</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Close">×</button></div><div class="vmenu"><a href="/"><span>Home</span></a><a href="/#catalog"><span>Find a topic</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Learn</p><div class="vmenu"><a href="/academy/"><span>All courses</span></a><a href="/academy/path/"><span>The path: lessons and game</span></a><a href="/academy/computer-zero/lamp-and-bit/"><span>First lesson</span></a><a href="/academy/qc-lab/lab3d/"><span>3D lab</span></a><a href="/academy/qc-lab/q100/"><span>Q100 simulator</span></a><a href="/academy/code/"><span>Code: Python and JavaScript</span></a><a href="/academy/practice/"><span>Daily tasks and practice</span></a><a href="/academy/profile/"><span>My progress</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Practise and play</p><div class="vmenu"><a href="/play/neon-rift/"><span>Neon Rift</span></a><a href="/play/#arcade"><span>Mini-games</span></a><a href="/chain/"><span>Test blockchain</span></a><a href="/chain/requests/"><span>Ask a blockchain</span></a><a href="/chain/quantum/"><span>Quantum attacks on blockchains</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Tools</p><div class="vmenu"><a href="/studio/engine/"><span>Recover files</span></a><a href="/contracts/" hreflang="ru"><span>Contracts</span> <small class="ven">RU / DE</small></a><a href="/contracts/builder/"><span>Free smart contracts</span></a><a href="/contracts/check/"><span>Check a smart contract</span></a><a href="/mobile.html"><span>Android app</span></a><a href="/download.html"><span>Downloads</span></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Knowledge and help</p><div class="vmenu"><a href="/news/"><span>News</span></a><a href="/articles/"><span>Articles, one a day</span></a><a href="/guides/"><span>Guides</span></a><a href="/research/"><span>Research</span></a><a href="/docs.html"><span>Documentation</span></a><a href="/sqlite/"><span>SQLite</span></a><a href="/archives/"><span>Archives</span></a><a href="/contact.html"><span>Contact</span></a><a href="/privacy.html"><span>Privacy</span></a></div></div>
+</div></div><script type="module" src="/assets/account.js"></script></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/pqc-zero/">Post-quantum cryptography from zero</a> · lesson 8 / 9</p>
+<h1>Locks that broke: an honest story</h1>
+<p class="lead">Two new locks were broken in 2022, on ordinary computers. And in 2026 there was news again. What do you do when nobody can promise that a lock will hold?</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/pqc/locks-that-broke.jpg" alt="On a workbench lies a broken padlock with its shackle cut, next to it a magnifying glass and small files." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">It was new, clever and trusted. It held out until somebody looked at it closely.</figcaption></figure>
+<div class="ac-story"><p class="who">Why you need this</p><p>Five years of competition, dozens of experts, and only a few locks were left. Then two people publish a paper, and one of those still in the race is open after about an hour. No new machine was needed, only a good idea.</p><p><a href="#ac-widget">Hands first? Listen to a talkative lock ↓</a></p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>A locksmith’s museum. Every lock on the wall was <strong>new, clever and trusted</strong> once. Some have held for a hundred years. Others fell because somebody looked closely. And a few were sound, but the carpenter had fitted them <strong>badly</strong>, and they rattled.</p></div>
+<div class="ac-tiny"><p>A lock with three digits. It checks them from left to right and ticks for each digit it looks at. At the first wrong one it stops.</p><p class="ac-formula">first digit wrong → 1 tick &nbsp;&nbsp; first digit right → 2 ticks</p><p>So a thief finds the digits one by one: at most 10 + 10 + 10 = 30 tries instead of 1,000. The lock was good. It only talked too much.</p></div>
+<h2>Two that fell</h2><p>In February 2022 Ward Beullens showed how to break the seal <strong>Rainbow</strong>: <a href="https://eprint.iacr.org/2022/214" rel="noopener">one weekend on a laptop</a>. In the summer Wouter Castryck and Thomas Decru opened the capsule <strong>SIKE</strong>, <a href="https://www.sophos.com/en-us/blog/post-quantum-cryptography-new-algorithm-gone-in-60-minutes" rel="noopener">about an hour on one processor core</a>. Both had been in the big competition for years.</p><p>Both were still candidates, not yet a rule that everybody follows. That is what such competitions are for: better there than in your phone.</p>
+<h2>The news of 2026</h2><p>On 30 November the company Anthropic published a method, found with the help of AI, against the kind of crooked map on which ML-KEM and ML-DSA stand. It needs a quantum computer, and <a href="https://blog.trailofbits.com/2026/12/01/answering-your-questions-about-anthropics-lattice-cryptography-results/" rel="noopener">independent experts</a> calculated that at the real sizes it is hopelessly slow. NIST and the British agency NCSC <a href="https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security" rel="noopener">stay with the new locks</a>.</p>
+<p>A few days later came a second piece of news, this time about the <strong>old</strong> locks: a weakness that needs no quantum computer at all. Which lock it concerns <a href="https://www.bleepingcomputer.com/news/security/anthropic-openai-confirm-flaws-in-cryptography-securing-the-internet/" rel="noopener">has not been said officially</a>; many experts suspect curves of the usual size. The advice of all the agencies is the same: change to the new locks, and sooner rather than later.</p>
+<h2>What nobody has proved</h2><p>For none of these locks is there a proof that it can never be opened, neither for the old nor for the new ones. We only know that many good people have tried and failed so far. This is not nice, but it is honest. And one can prepare for it.</p>
+<h2>Three ways to sleep well</h2><ul><li><strong>Two locks on one door</strong>, the old and the new. You know this from <a href="/academy/pqc-zero/two-locks-one-door/">lesson 6</a>.</li><li><strong>A second family.</strong> ML-KEM stands on the crooked map. As a reserve NIST has chosen <strong>HQC</strong>, which stands on <a href="https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption" rel="noopener">something quite different</a>: the repair of damaged messages. If one falls, the other is not touched. Its rule is planned for 2027.</li><li><strong>A quiet carpenter.</strong> Programs for ML-KEM rattled as well: a division took <a href="https://eprint.iacr.org/2024/1049" rel="noopener">a little longer or shorter</a>, depending on the secret. It was repaired. The cure is always the same: do the same work every time, whether right or wrong.</li></ul>
+<div class="ac-remember"><p>No lock has a proof. So: two locks, two families, and a carpenter who does not rattle.</p></div>
+<p class="ac-can">Tell why locks break and how to live with it. Next: moving day, and a list of all the keys in the house.</p></div>
+<h2>Try it</h2>
+<div id="ac-widget"><noscript>This part needs JavaScript.</noscript></div>
+<h2>Tasks</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Lesson complete: <strong>museum visited ✓</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/pqc-zero/new-seals/">← Three new seals</a><a class="btn primary" href="/academy/pqc-zero/moving-day/">Moving day: first the list, then the locks →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "pqc-zero", "slug": "locks-that-broke", "badge": "Honest historian", "bonus": 50, "widget": {"name": "p0-tick", "opts": {}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "On which machine was SIKE opened in 2022?", "explain": "A new idea was enough. No machine protects you from that.", "level": 1, "options": ["On a large quantum computer", "On one core of an ordinary processor", "On a thousand servers"], "digest": "4db5deff3c7938d500eb131ea4e3e8ee09e5a6b60881d343c94faa5e1ae967c7"}, {"id": "t2", "type": "input", "points": 10, "q": "A talkative lock has 4 digits and gives away for each digit whether it is right. How many tries does a thief need at most?", "hint": "10 for the first, 10 for the second …", "example": "<p>A talkative lock with 2 digits.</p><ol><li>At most 10 tries for the first.</li><li>At most 10 for the second.</li><li>10 + 10 = <b>20</b>.</li></ol>", "level": 2, "kind": "num", "digest": "cf326d257d808ca503c0603f4886ad914824f6fb6dff37687af1ed03fad2f252"}, {"id": "t3", "type": "input", "points": 10, "q": "The same lock with 4 digits, but quiet: it says only “open” or “shut”. How many combinations are there?", "hint": "10 × 10 × 10 × 10.", "explain": "40 against 10,000. So much depends on the carpenter.", "example": "<p>A quiet lock with 2 digits.</p><ol><li>For each of the 10 first digits there are 10 second ones.</li><li>10 × 10 = <b>100</b>.</li></ol>", "level": 2, "kind": "num", "digest": "f65730b8aeb3f651b62e1dbb9c5d916e3ec67b228c626e36d09743d19f5f762e"}, {"id": "t4", "type": "choice", "points": 15, "q": "Why did NIST choose HQC as a reserve although ML-KEM works well?", "hint": "What would happen if both stood on the same puzzle?", "explain": "HQC even needs more computing than ML-KEM. It is a spare wheel.", "example": "<p>You keep two spare keys: both under the doormat, or one there and one with the neighbour?</p><ol><li>If somebody lifts the doormat, both are gone.</li><li>Different places do not fall at the same time.</li><li>So: <b>one with the neighbour</b>.</li></ol>", "level": 2, "options": ["HQC is smaller and faster", "ML-KEM has already been broken", "HQC stands on another puzzle: one good idea does not open both"], "digest": "08737c9663b612c54f3a20ce92a1b67c2a38f156dd6dcaef645cd326e4df83ed"}, {"id": "t5", "type": "code", "points": 20, "q": "Quieten the lock. <span class=\"c0-more\">The function counts how many digits the lock looks at. The word <code>break</code> means “stop at once”, and that is what gives the lock away. Replace it with <code>continue</code>, “go on”. Then it always looks at all of them.</span>", "hint": "One word: <code>continue</code>.", "example": "<p>Somebody reads a list aloud and should not show at which name he got a fright.</p><ol><li>With <code>break</code> he falls silent at that name: everybody notices.</li><li>With <code>continue</code> he reads on to the end.</li><li>Always the same length: <b>nothing gives him away</b>.</li></ol>", "level": 3, "starter": {"py": "def ticks(code, guess):\n    count = 0\n    for i in range(len(code)):\n        count = count + 1\n        if code[i] != guess[i]:\n            break            # fix this line\n    return count\n", "js": "function ticks(code, guess) {\n  let count = 0;\n  for (let i = 0; i < code.length; i++) {\n    count = count + 1;\n    if (code[i] !== guess[i]) {\n      break;                 // fix this line\n    }\n  }\n  return count;\n}\n"}, "check": {"fn": "ticks", "cases": [[[[4, 7, 1], [5, 0, 0]], 3], [[[4, 7, 1], [4, 0, 0]], 3], [[[4, 7, 1], [4, 7, 1]], 3], [[[1, 2], [9, 9]], 2]]}}, {"id": "t6", "type": "code", "points": 20, "q": "Which doors are still shut? <span class=\"c0-more\">Each door has two locks, and for each lock the list names its family, for example <code>\"map\"</code> or <code>\"paint\"</code>. One family falls. A door stays shut as long as at least one of its locks belongs to another family. The program looks only at the first lock. Let it look at the second, <code>b</code>, as well.</span>", "hint": "Python: <code>a != fallen or b != fallen</code>. JavaScript: <code>a !== fallen || b !== fallen</code>.", "example": "<p>The family “map” has fallen.</p><ol><li>Door 1: map and paint. Paint holds, it is shut.</li><li>Door 2: map and map. Both are open.</li><li>Still shut: <b>1</b>.</li></ol>", "level": 3, "starter": {"py": "def still_shut(doors, fallen):\n    count = 0\n    for a, b in doors:\n        if a != fallen:              # fix this line\n            count = count + 1\n    return count\n", "js": "function still_shut(doors, fallen) {\n  let count = 0;\n  for (const [a, b] of doors) {\n    if (a !== fallen) {              // fix this line\n      count = count + 1;\n    }\n  }\n  return count;\n}\n"}, "check": {"fn": "still_shut", "cases": [[[[["map", "paint"], ["map", "map"]], "map"], 1], [[[["map", "paint"], ["paint", "map"]], "map"], 2], [[[["map", "map"]], "map"], 0]]}}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Proof-first safety tools.</p>
+      </div>
+      <div>
+        <div class="colhead">Fix an error</div>
+        <a href="/guides/repair-corrupted-zip/">Corrupted ZIP file</a>
+        <a href="/guides/zip-file-wont-open/">A ZIP that will not open</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/guides/compressed-zipped-folder-is-invalid/">“Compressed (zipped) Folder is invalid”</a>
+        <a href="/guides/7-zip-errors/">7-Zip error messages</a>
+        <a href="/guides/tar-gz-errors/">tar / gzip: unexpected end of file</a>
+        <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
+        <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Repair a file</div>
+        <a href="/engine/structural-repair/">ZIP, TAR, GZIP, ISO repair</a>
+        <a href="/engine/repair-pdf/">Repair a PDF</a>
+        <a href="/engine/recover-office-documents/">Recover DOCX, XLSX, PPTX</a>
+        <a href="/engine/recover-sqlite-database/">Recover a SQLite database</a>
+        <a href="/engine/7z-recovery/">Recover a 7z archive</a>
+        <a href="/engine/open-rar-online/">Open a RAR file online</a>
+        <a href="/engine/check-file-integrity/">Check if a file is corrupted</a>
+        <a href="/tools/">All browser tools</a>
+      </div>
+      <div>
+        <div class="colhead">Products</div>
+        <a href="/studio/engine/">Full engine — free in your browser</a>
+        <a href="/engine/">How the engine works</a>
+        <a href="/recovery.html">Verified ZIP recovery</a>
+        <a href="/mobile.html">VERAQIS Archiver for Android</a>
+        <a href="/studio/">VERAQIS Studio (in-browser)</a>
+        <a href="/download.html">Downloads &amp; release status</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <div class="colhead">Evidence</div>
+        <a href="/reference/evidence-model/">Evidence model</a>
+        <a href="/testing.html">Test record</a>
+        <a href="/research/">Research</a>
+        <a href="/formats/zip/">ZIP format reference</a>
+        <a href="/formats/">All format references</a>
+        <a href="/play/">Archive safety games</a>
+        <a href="/reference/">Reference &amp; glossary</a>
+        <a href="/reports.html">Reports &amp; verification</a>
+      </div>
+      <div>
+        <div class="colhead">Company</div>
+        <a href="/about.html">About VERAQIS</a>
+        <a href="/contact.html">Contact / Support</a>
+        <a href="/security.html">Security</a>
+        <a href="/changelog.html">Changelog</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · offline-first, no telemetry · <span class="mono">v0.2.1 beta</span> ·
+      this site is statically hosted and does not upload files or send telemetry.
+      <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>
