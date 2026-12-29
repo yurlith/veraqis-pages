@@ -1,4 +1,5 @@
-import {zero,read,advance} from './coil.js';
+import {coil as coilModel} from '../electronics/engine.js';
+const {zero,read,advance}=coilModel;
 
 export function coil({root,T,F,el,row,button,picker}){
  const link=el(root.querySelector('.physics-links'),'a',T('Катушка и магнитное поле ↓','Coil and magnetic field ↓'),'btn ghost');

@@ -1,0 +1,38 @@
+#ohm .lesson-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+#ohm .choices,#ohm .steps{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;align-items:center}
+#ohm .steps{justify-content:space-between}
+#ohm select{padding:12px;border-radius:10px;border:1px solid #b7aed6;max-width:100%;font:inherit;background:white;color:#342967}
+#ohm #counter{scroll-margin-top:85px}
+#ohm #run,#ohm #forward{background:#5731bd;color:white}
+#ohm #run{width:100%}
+#ohm button:disabled{opacity:.65;cursor:default}
+#ohm [hidden]{display:none}
+#ohm #diagram{width:100%;display:block;stroke:#e1ddff;stroke-width:3;fill:none}
+#diagram text{text-anchor:middle;font:bold 15px system-ui;stroke:#171837;paint-order:stroke;stroke-width:4px;fill:white}
+#diagram rect,#diagram .copper{fill:#9b431c;stroke:#ffab72}
+#diagram .sensor{stroke:#ffda71;fill:#171837}
+#diagram .field{stroke:#52eedb;stroke-width:2}
+#diagram .turn{stroke:#cb7450;stroke-width:7}
+#diagram .flow{stroke:#76ffdf;stroke-width:5;stroke-dasharray:5 18}
+#ohm #reading{font:bold 19px system-ui;color:#77f6df;text-align:center;display:block}
+#ohm #feedback:not(:empty){padding:12px;background:#efebff;border-radius:12px}
+@media(prefers-reduced-motion:no-preference){
+#diagram .flow{animation:drift 1.5s linear infinite}
+#diagram .quick{animation-duration:.75s}
+#diagram .back{animation-direction:reverse}
+#diagram circle.flow{animation-direction:reverse}
+#diagram circle.back{animation-direction:normal}
+}
+@keyframes drift{to{stroke-dashoffset:-46}}
+@media(max-width:740px){#ohm .lesson-grid{display:block}#ohm .meter{margin:10px 0}#ohm #diagram{height:185px}#ohm .choices button{flex:auto}}
+#ohm #sandbox{margin:20px 0}
+#sandbox label{display:grid;gap:5px;flex:1 1 115px;font-weight:700}
+#ohm #freeDiagram{width:100%;height:200px;stroke:#dbd7ff;stroke-width:3;fill:none}
+#freeDiagram text{text-anchor:middle;stroke:none;fill:white;font:bold 16px system-ui}
+#freeDiagram rect{stroke:#ffb780;fill:#934216}
+#freeDiagram .flow{stroke:#7bead8;stroke-width:5;stroke-dasharray:5 18}
+#ohm #data{white-space:pre-line;font:600 17px/1.7 system-ui}
+#ohm #diagram text{stroke-width:2px;font-size:17px}
+@media(prefers-reduced-motion:no-preference){#freeDiagram .flow{animation:drift 1.5s linear infinite}#freeDiagram .back{animation-direction:reverse}}
+
+#ohm #diagram .arrow{fill:#ffea82;stroke:#171837;stroke-width:2}

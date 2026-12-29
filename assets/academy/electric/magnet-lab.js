@@ -1,4 +1,5 @@
-import {wire,solenoid,core,relay,transformer,motor,rest,move} from './magnet.js';
+import {magnetic} from '../electronics/engine.js';
+const {wire,solenoid,core,relay,transformer,motor,rest,move}=magnetic;
 import {draw} from './magnet-draw.js';
 export function magnets({root,T,F,el,row,button,picker}){
  const link=el(root.querySelector('.physics-links'),'a',T('От поля до двигателя · 6 опытов ↓','Fields to motors · 6 labs ↓'),'btn ghost');

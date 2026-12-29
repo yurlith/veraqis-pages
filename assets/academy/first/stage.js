@@ -1,5 +1,5 @@
 import {course} from './course.js?v=parts2';
-import {pairs,join,measure} from './loop.js';
+import {pairs,join,measure} from './loop.js?v=engine1';
 const ru=document.documentElement.lang==='ru',T=(a,b)=>ru?a:b,data=course(T);
 const get=id=>document.getElementById(id),root=get('first'),old=get('regular');
 const make=(p,t,label='',cls='')=>{const e=document.createElement(t);e.className=cls;e.textContent=label;p.append(e);return e};

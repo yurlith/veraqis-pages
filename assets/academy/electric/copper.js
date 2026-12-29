@@ -1,5 +1,6 @@
 import {plan} from './physics-plan.js';
-import {advance,defaults,fresh,sample} from './thermal.js';
+import {thermal} from '../electronics/engine.js';
+const {advance,defaults,fresh,sample}=thermal;
 
 export function copper({root,T,F,el,row,button,picker}){
  const menu=row(root,'row physics-links');

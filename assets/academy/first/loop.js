@@ -1,3 +1,4 @@
+import {load} from '../electronics/engine.js';
 // Fixed educational series circuit. Terminals are paired along the three wire runs.
 export const pairs=[[0,1],[2,3],[4,5]];
 export function join(wires,a,b){
@@ -7,6 +8,6 @@ export function join(wires,a,b){
 }
 export function measure(wires,closed,reverse,seconds){
  const complete=wires.length===3&&wires.every(Boolean),u=reverse?-3:3,r=3;
- const i=complete&&closed?u/r:0;
- return {complete,i,charge:Math.abs(i)*seconds,watts:i*i*r,gap:complete&&!closed?Math.abs(u):0}
+ const {i,p,gap}=load(u,r,complete&&closed);
+ return {complete,i,charge:Math.abs(i)*seconds,watts:p,gap:complete?Math.abs(gap):0}
 }
