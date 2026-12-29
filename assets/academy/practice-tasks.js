@@ -4,6 +4,8 @@ import * as T from './live/tools.js';
 import * as C from './live/tools-crypto.js';
 import { kit as Q } from './live/tasks/quantum-zero.js';
 import { MIRROR, bounce } from './w/q0-kit.js';
+import { roll, unitName } from './bench/drills.js';
+import { stage } from './bench/task.js';
 const { h, say, stack, btn, btns } = T, K = '/assets/academy/zero/computer/s/', Z = '/assets/academy/zero/quantum/s/', S = '/assets/academy/zero/crypto/s-';
 export function source(text) { let a = 2166136261; for (const c of text) a = Math.imul(a ^ c.charCodeAt(0), 16777619); return () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 const int = (r, a, b) => a + Math.floor(r() * (b - a + 1)), one = (r, l) => l[Math.floor(r() * l.length)], mix = (r, l) => { const a = [...l]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -85,9 +87,16 @@ export const KINDS = {
     return { kind: 'num', answer: String(a), q: L(`The arrow stands at ${from}. Then come the mirrors ${seq.join(', ')}. Which digit comes surely?`, `Стрелка стоит на ${from}. Потом зеркала ${seq.join(', ')}. Какая цифра выпадет точно?`), el: Q.mirrors(L, from * 90, [...new Set(seq)].sort(), L('Press the mirrors in the right order.', 'Нажимай зеркала по порядку.')), why: `${seq.join(' → ')}: ${a}` };
   } },
 };
+/** An exercise of the electricity bench; the answer is what the engine measures on this very circuit. */
+const wired = (L, r, kinds) => { const lang = L('en', 'ru'), x = roll(one(r, kinds), L, lang, r), u = unitName(x.unit, lang), v = stage(x, { h, L, lang }); return { kind: 'real', answer: String(Number(x.a.toPrecision(4))), q: `${x.q} (${u})`, el: v.root || say(L('Watts times hours, divided by a thousand.', 'Ватты умножь на часы и раздели на тысячу.')), why: `${x.how} ${u}` }; }, E = '/assets/academy/bench/s/';
+Object.assign(KINDS, {
+  ohm: { name: { en: 'Ohm’s law', ru: 'Закон Ома' }, pic: `${E}res-h`, make: (L, r, lvl) => wired(L, r, [['ohmI'], ['ohmU', 'ohmR'], ['milli', 'ohmR']][lvl - 1]) },
+  roads: { name: { en: 'One road or two', ru: 'Одна дорога или две' }, pic: `${E}node`, make: (L, r, lvl) => wired(L, r, [['ser', 'knot'], ['parI', 'serU'], ['par', 'serU']][lvl - 1]) },
+  watt: { name: { en: 'Power and energy', ru: 'Мощность и энергия' }, pic: `${E}lamp1-h`, make: (L, r, lvl) => wired(L, r, [['pow'], ['kwh', 'pow'], ['powR', 'kwh']][lvl - 1]) },
+});
 /** Five tasks of a day: five different kinds, from easy to hard. */
 export const DAY = [[1, 10], [1, 10], [2, 15], [2, 15], [3, 30]];
-export function ofDay(day) { const r = source(`vq-day-${day}`), k = mix(r, Object.keys(KINDS).slice(0, day < '2026-12-27' ? 12 : undefined)); return DAY.map(([lvl, points], i) => ({ topic: k[i], lvl, points, seed: `vq-day-${day}-${i}` })); }
+export function ofDay(day) { const r = source(`vq-day-${day}`), k = mix(r, Object.keys(KINDS).slice(0, day < '2026-12-27' ? 12 : day < '2026-12-31' ? 16 : undefined)); return DAY.map(([lvl, points], i) => ({ topic: k[i], lvl, points, seed: `vq-day-${day}-${i}` })); }
 export const make = (L, topic, lvl, seed) => ({ topic, lvl, ...KINDS[topic].make(L, source(seed), lvl) });
 /** Right or not. A row of lamps keeps its zeros; a number may be written with or without them. */
-export function right(t, text) { let s = String(text || '').normalize('NFC').toUpperCase().replace(/[\s_.]+/g, '').replace('−', '-'); const a = t.answer.toUpperCase(), cut = (x) => x.replace(/^0+(?=.)/, ''); if (t.kind === 'text') return s.replace(/Ё/g, 'Е') === a.replace(/Ё/g, 'Е'); if (t.kind === 'bits') return s !== '' && s.length <= t.width && s.padStart(t.width, '0') === a; if (t.kind === 'hex') s = s.replace(/^0X/, ''); if (t.kind === 'bin') s = s.replace(/^0B/, ''); return s !== '' && cut(s) === cut(a); }
+export function right(t, text) { if (t.kind === 'real') { const v = Number(String(text || '').trim().replace(/\s/g, '').replace(',', '.')), a = Number(t.answer); return String(text || '').trim() !== '' && Number.isFinite(v) && Math.abs(v - a) <= Math.abs(a) * 0.017; } let s = String(text || '').normalize('NFC').toUpperCase().replace(/[\s_.]+/g, '').replace('−', '-'); const a = t.answer.toUpperCase(), cut = (x) => x.replace(/^0+(?=.)/, ''); if (t.kind === 'text') return s.replace(/Ё/g, 'Е') === a.replace(/Ё/g, 'Е'); if (t.kind === 'bits') return s !== '' && s.length <= t.width && s.padStart(t.width, '0') === a; if (t.kind === 'hex') s = s.replace(/^0X/, ''); if (t.kind === 'bin') s = s.replace(/^0B/, ''); return s !== '' && cut(s) === cut(a); }

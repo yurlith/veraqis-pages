@@ -38,7 +38,7 @@ export const PATH = [
 ];
 /** The parts of the path, one for every chapter of the game: first level, last level, what is learnt. */
 export const PARTS = [
-  { from: 1, to: 8, name: T('How a computer thinks', 'Как думает компьютер') },
+  { from: 1, to: 8, name: T('How a computer thinks', 'Как думает компьютер'), before: [['electricity-zero', T('Electricity from zero: what flows in the wires', 'Электричество с нуля: что бежит по проводам')]] },
   { from: 9, to: 12, name: T('First secrets', 'Первые секреты') },
   { from: 13, to: 16, name: T('A secret agreed in the open', 'Секрет, о котором договорились при всех') },
   { from: 17, to: 20, name: T('Fingerprints, seals, a safe channel', 'Отпечатки, печати, защищённый канал') },

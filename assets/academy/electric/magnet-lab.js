@@ -5,7 +5,7 @@ export function magnets({root,T,F,el,row,button,picker}){
  const link=el(root.querySelector('.physics-links'),'a',T('От поля до двигателя · 6 опытов ↓','Fields to motors · 6 labs ↓'),'btn ghost');
  link.href='#magnets';
  const box=row(root,'panel');box.id='magnets';root.querySelector('#coil').after(box);
- el(box,'small',T('ЧАСТЬ 6  /  ЭЛЕКТРОМАГНЕТИЗМ','PART 6  /  ELECTROMAGNETISM'));
+ el(box,'small',T('ЭЛЕКТРОМАГНЕТИЗМ','ELECTROMAGNETISM'));
  el(box,'h2',T('От поля до двигателя','From fields to motors'));
  const names=T(['Провод','Витки','Сердечник','Реле','Трансформатор','Двигатель'],['Wire','Turns','Core','Relay','Transformer','Motor']);
  const nav=row(box,'mag-nav'),title=el(box,'h3'),intro=el(box,'p'),task=el(box,'p','','note');
