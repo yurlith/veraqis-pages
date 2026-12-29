@@ -1,4 +1,4 @@
-import {circuit,divider,leads,pack,fuse,meter} from '../electronics/components.js';
+import {circuit,divider,leads,pack,fuse,meter} from '../electronics/components.js?v=3';
 export const chapters=['resistors','wires','cells','fuses','meters'];
 export const labels=['Резисторы|Resistors','Проводники|Conductors','Батареи|Batteries','Предохранители|Fuses','Мультиметр|Multimeter'];
 export const lessons=[
@@ -85,11 +85,12 @@ export const lessons=[
  ['Измерь напряжение на резисторе при включённом источнике.|Measure voltage across the powered resistor.',
  'Измерь ток нагрузки при включённом источнике.|Measure load current with the source on.',
  'Полностью отсоедини источник и измерь сопротивление детали.|Isolate the supply and measure the component resistance.'][k],
- ['На резисторе все 6 В. Прибор подключён параллельно.|All 6 V appear across the resistor. The meter is in parallel.',
+ ['Модуль напряжения равен 6 В. Если поменять щупы местами, изменится только знак.|The voltage magnitude is 6 V. Swapping the probes changes only the sign.',
  'Через прибор и резистор течёт один и тот же ток. 6 В / 6 Ом = 1 А.|The meter and resistor carry the same current. 6 V / 6 Ω = 1 A.',
  'При 1 мА на резисторе получилось 6 мВ. Делим 0,006 В на 0,001 А и получаем 6 Ом.|At 1 mA the resistor drops 6 mV. Dividing 0.006 V by 0.001 A gives 6 Ω.'][k],
- [['Режим|Mode',k===0?['A','V','Ω']:['V','A','Ω'],''],['Место|Position',['В разрыв|In series','На выводы|Across'],''],['Источник|Supply',['Подключён|Connected','Отсоединён|Isolated'],'']],
- ([mode,pos,s])=>{const powered=s==='Подключён|Connected',across=pos==='На выводы|Across';return {...meter(mode,across?'across':'series',powered),mode,powered,across}},
- m=>!m.blocked&&m.across===(unit!=='A')&&m.unit===unit&&near(m.value,[6,1,6][k])])
+ [['Режим|Mode',k===0?['A','V','Ω']:['V','A','Ω'],''],['Место|Position',['В разрыв|In series','На выводы|Across'],''],['Источник|Supply',['Подключён|Connected','Отсоединён|Isolated'],''],...(k===0?[['Щупы вольтметра|Voltmeter probes',['Красный слева|Red on left','Красный справа|Red on right'],'']]:[])],
+ ([mode,pos,s,probes])=>{const reversed=mode==='V'&&pos==='На выводы|Across'&&probes==='Красный справа|Red on right',powered=s==='Подключён|Connected',across=pos==='На выводы|Across';return {...meter(mode,across?'across':'series',powered,reversed),mode,powered,across,reversed}},
+ m=>!m.blocked&&m.across===(unit!=='A')&&m.unit===unit&&near(k===0?Math.abs(m.value):m.value,[6,1,6][k])])
 ];
 function near(a,b){return Math.abs(a-b)<1e-8}
+

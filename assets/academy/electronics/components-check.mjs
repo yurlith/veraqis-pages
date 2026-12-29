@@ -25,3 +25,11 @@ for(const [g,id,,,task,,settings,solve,ok] of lessons){
  total+=cases.length;
 }
 console.log(total+' settings tested');
+
+near(meter('V','across',true,true).value,-6);
+assert.equal(meter('V','across',false,true).value,0);
+const volt=lessons.find(l=>l[1]==='meter0');
+const settings=volt[6];
+const reading=side=>volt[7](['V',settings[1][1][1],settings[2][1][0],settings[3][1][side]]);
+near(reading(0).value,6);near(reading(1).value,-6);
+assert(volt[8](reading(0))&&volt[8](reading(1)));

@@ -43,8 +43,8 @@ export function fuse(ohms,tau,seconds){
  const h=closed?limit*(-Math.expm1(-seconds/tau)):1;
  return {...circuit(6,ohms,0,closed),h,trip,seconds,initial:m.i,tau}
 }
-export function meter(mode,position,powered){
- if(!['Ω','V','A'].includes(mode)||!['across','series'].includes(position)||typeof powered!=='boolean')throw RangeError('METER');
+export function meter(mode,position,powered,reversed=false){
+ if(!['Ω','V','A'].includes(mode)||!['across','series'].includes(position)||typeof powered!=='boolean'||typeof reversed!=='boolean')throw RangeError('METER');
  // Ideal instruments. Isolated resistor when testing resistance.
  if(mode==='Ω'){
   if(powered||position!=='across')return {blocked:true};
@@ -53,5 +53,7 @@ export function meter(mode,position,powered){
  }
  if(mode==='A'&&position==='across')return {blocked:true};
  const m=circuit(powered?6:0,6,0,mode==='A'||position==='across');
- return {value:mode==='A'?m.i:position==='across'?m.u:m.volts-m.u,unit:mode,i:m.i}
+ const value=mode==='A'?m.i:position==='across'?m.u:m.volts-m.u;
+ return {value:value===0?0:mode==='V'&&reversed?-value:value,unit:mode,i:m.i}
 }
+
