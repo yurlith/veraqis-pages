@@ -34,3 +34,12 @@
 #first .f-panel svg text{user-select:none}
 #first .f-media video:focus-visible,#first button:focus-visible{outline:3px solid #dd8c14;outline-offset:2px}
 #first .f-top a{padding:9px 0}
+#first .f-panel.f-target{outline:4px solid #28b99e;outline-offset:2px}
+#first .f-bar .f-run{width:100%;font-size:18px;min-height:52px;margin:0}
+#first .f-bar .f-run[aria-pressed=true]{background:#14574e}
+#first .f-tray button:disabled{opacity:.65;background:#32554c;color:white}
+#first .f-tray button:disabled::after{content:' ✓';color:#8bf7d9}
+#first [data-slot],#first [data-toggle]{cursor:pointer}
+#first .f-tray{grid-template-columns:1fr 1.32fr 1fr}
+#first .f-tray button{position:relative;margin-right:0}
+#first .f-tray button:disabled::after{position:absolute;right:3px;top:3px;font-weight:800}
