@@ -26,10 +26,10 @@ const sub=make(media,'small',T('18 секунд · можно смотреть �
 const lead=make(media,'p'),lab=make(layout,'div','','f-lab'),task=make(lab,'p','','f-task');
 const work=make(lab,'div'),feedback=make(lab,'p','','f-msg');feedback.setAttribute('role','status');
 const actions=make(lab,'div','','f-actions');
-const next=btn(actions,'',()=>{if(step<3)open(step+1);else location.href='voltage/'},'f-primary');
+const next=btn(actions,'',()=>{if(step<3)open(step+1);else location.href='schematics/'},'f-primary');
 btn(actions,T('Повторить','Retry'),()=>open(step,false));
 const foot=make(root,'div','','f-top');
-go(foot,T('Урок 5 · Напряжение →','Lesson 5 · Voltage →'),'voltage/');
+go(foot,T('Чтение схем →','Read circuits →'),'schematics/');
 go(foot,T('Лаборатория электричества','Electricity workbench'),'electricity/');
 const reset=btn(foot,T('С начала урока','From the start'),()=>open(0));
 function paint(){
@@ -48,7 +48,7 @@ function open(i,scroll=true){
  title.textContent=data[i][0];lead.textContent=data[i][1];task.textContent=data[i][2];
  movie.src='/assets/academy/films/current-'+(i+1)+'-'+(ru?'ru':'en')+'.mp4'+(ru?'?voice=ru2':'')+'#t=0.01';
  movie.setAttribute('aria-label',title.textContent);
- next.textContent=i<3?T('Дальше →','Next →'):T('Измерить напряжение →','Measure voltage →');
+ next.textContent=i<3?T('Дальше →','Next →'):T('Научиться читать схемы →','Read circuit diagrams →');
  if(i===0)micro();else circuit(i);
  if(scroll)root.scrollIntoView({block:'start'})
 }
