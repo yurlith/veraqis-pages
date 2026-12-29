@@ -7,7 +7,7 @@ const pending=new WeakMap();
 let data;
 function load(){
   return data??=(Promise.all(['decks.json','media.json'].map(async name=>{
-    const res=await fetch(BASE+name+'?v=2');if(!res.ok)throw Error(name);return res.json()
+    const res=await fetch(BASE+name+'?v=4');if(!res.ok)throw Error(name);return res.json()
   })));
 }
 function node(parent,tag,text='',cls=''){
@@ -100,7 +100,7 @@ export async function mountFilm(root,key){
     }
     const chapters=node(root,'div','','film-chapters');
     chapters.setAttribute('aria-label',T('Главы видео','Video chapters'));
-    let time=0;const starts=deck.durations.map(d=>{const t=time;time+=d;return t});
+    let time=0;const starts=(deck.timings?.[lang]??deck.durations).map(d=>{const t=time;time+=d;return t});
     const transcript=node(root,'details','','film-transcript');
     node(transcript,'summary',T('Сценарий, формулы и главы','Script, formulas and chapters'));
     const slides=node(transcript,'ol');

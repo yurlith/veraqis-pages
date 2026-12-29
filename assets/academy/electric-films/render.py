@@ -94,6 +94,11 @@ def diagram(d,slide,lang,i,key):
         line(d,[(170,390),(910,390)]);resistor(d,305,390,190,'250 Ω');resistor(d,710,390,310,'750 Ω')
         disc(d,450,390,12,MINT);line(d,[(450,390),(450,500),(575,500)],MINT)
         label(d,'1.5 V',650,500,35,MINT);label(d,'0 V',170,325,30,GOLD);label(d,'6 V',910,325,30,GOLD)
+    elif typ=='part-ntc' and i:
+        for x,t,v,h in [(320,'25 °C','0.6 mA',96),(760,'40 °C','1.132 mA',181)]:
+            box(d,x-85,506-h,170,h,MINT if x==320 else ORANGE)
+            label(d,v,x,506-h-34,31);label(d,t,x,542,31,GOLD)
+        labels=['6 V','6 V']
     elif typ=='part-ntc':
         for x,t,v,h in [(320,'25 °C','10 kΩ',180),(760,'40 °C','5.30 kΩ',95)]:
             box(d,x-85,506-h,170,h,MINT if x==320 else ORANGE)
@@ -193,18 +198,30 @@ def diagram(d,slide,lang,i,key):
         arrow(d,(300,510),(780,510),GOLD);label(d,'3 C',540,288,41,GOLD);label(d,'3 s',540,552,40,MINT)
     elif typ=='symbols':
         battery(d,240,420,False);resistor(d,540,420,145,'R');switch(d,820,420,False)
+        label(d,'Длинная' if lang=='ru' else 'Long',162,512,24,GOLD)
+        label(d,'Короткая' if lang=='ru' else 'Short',329,512,24,GOLD)
+        arrow(d,(162,486),(211,460),GOLD,4);arrow(d,(329,486),(263,444),GOLD,4)
     elif typ=='junction':
         for x in (320,760):line(d,[(x-115,420),(x+115,420)]);line(d,[(x,305),(x,535)])
         disc(d,320,420,13,MINT);disc(d,760,420,12,PANEL);line(d,[(645,420),(875,420)])
     elif typ in ('voltmeter','probe'):
-        box(d,370,280,340,118,PANEL,MINT,24);label(d,('−6 V' if i==1 else '0 V' if i==2 else '+6 V'),540,338,56,MINT)
-        battery(d,540,505,False)
-        if i==1:
-            line(d,[(430,398),(430,440),(780,455),(780,505),(605,505)],ORANGE,8);line(d,[(650,398),(650,430),(300,465),(300,505),(475,505)],DIM,8)
-        elif i==2:
-            line(d,[(430,398),(300,455),(300,505),(475,505)],ORANGE,8);line(d,[(650,398),(650,430),(350,470),(350,505),(475,505)],DIM,8);disc(d,475,505,10,MINT)
-        else:
-            line(d,[(430,398),(300,455),(300,505),(475,505)],ORANGE,8);line(d,[(650,398),(780,455),(780,505),(605,505)],DIM,8)
+        # Keep probes distinct, even when they touch the same terminal.
+        for x,reverse in ([(315,False),(765,True)] if i==1 else [(540,False)]):
+            box(d,x-135,281,270,101,NAVY,MINT,18)
+            label(d,('0 V' if i==2 else '−6 V' if reverse else '+6 V'),x,332,48,MINT)
+            battery(d,x,511,False)
+            for j,side in enumerate((-1,1)):
+                c=ORANGE if (j==0)!=reverse else "#0a0b15"
+                xx=x+side*152
+                if i==2 and j==1:
+                    line(d,[(x+80,381),(x+80,403),(x-95,403),(x-95,511)],PAPER,13)
+                    line(d,[(x+80,381),(x+80,403),(x-95,403),(x-95,511)],c,8)
+                    disc(d,x-95,511,9,c)
+                else:
+                    if c!=ORANGE:line(d,[(x+side*80,381),(xx,420),(xx,511),(x+side*65,511)],PAPER,13)
+                    line(d,[(x+side*80,381),(xx,420),(xx,511),(x+side*65,511)],c,8)
+                    disc(d,x+side*65,511,9,c)
+        if i==1:arrow(d,(494,330),(586,330),GOLD)
     elif typ=='compare':
         for j,x in enumerate((320,760)):
             box(d,x-180,290,360,240,PANEL,LILAC)
@@ -234,6 +251,8 @@ def diagram(d,slide,lang,i,key):
     elif typ=='pot':
         resistor(d,540,365,480,'1 kΩ');arrow(d,(420,490),(420,400),MINT);line(d,[(420,490),(420,535),(700,535)],MINT,6);label(d,'1.5 V',780,535,34,MINT);label(d,'0 V',245,365,30,GOLD);label(d,'6 V',835,365,30,GOLD)
     elif typ=='wire':
+        if key=='heat' and i==1:
+            label(d,'I₁ = I₂',540,284,33,GOLD)
         for y,h in ((345,58),(470,100)):
             box(d,245,y-h/2,590,h,'#a9573a',ORANGE,24);arrow(d,(280,y),(800,y),GOLD)
         label(d,'A₁',875,345,34,MINT);label(d,'A₂',875,470,34,MINT)
@@ -258,7 +277,7 @@ def diagram(d,slide,lang,i,key):
         arrow(d,(x,y),(x+w+22,y),DIM);arrow(d,(x,y),(x,y-h-20),DIM);label(d,'T',x-36,y-h,31,MINT);label(d,'t',x+w+35,y+20,30)
         mid=x+w/2;peak=h*(1-math.exp(-3));rise=[(x+w/2*k/100,y-h*(1-math.exp(-3*k/100))) for k in range(101)]
         cool=[(mid+w/2*k/100,y-peak*math.exp(-3*k/100)) for k in range(101)]
-        line(d,rise,ORANGE,9);line(d,cool,MINT,9);line(d,[(mid,y),(mid,y-peak)],GOLD,3);label(d,'OFF',mid,290,27,GOLD)
+        line(d,rise,ORANGE,9);line(d,cool,MINT,9);line(d,[(mid,y),(mid,y-peak)],GOLD,3);label(d,'ВЫКЛ' if lang=='ru' else 'OFF',mid,282,27,GOLD)
     elif typ=='field':
         for r in (65,110,158):
             d.ellipse((540-r,420-r,540+r,420+r),outline=MINT,width=5)
@@ -268,8 +287,17 @@ def diagram(d,slide,lang,i,key):
     elif typ in ('loop','loops','coil'):
         if typ=='loop':loop(d,540,420,120)
         elif typ=='loops':
-            loop(d,320,420,112);loop(d,760,420,112,False if i==3 else True)
-            label(d,'+' if i!=3 else '±',540,420,50,GOLD)
+            if i==3:
+                for x,same in [(310,True),(770,False)]:
+                    loop(d,x-91,392,69);loop(d,x+91,392,69,same)
+                    label(d,'+',x,392,32,GOLD)
+                    label(d,'≈ 62.8 µT' if same else '≈ 0 µT',x,526,36,MINT)
+            else:
+                loop(d,300,401,93);loop(d,700,401,93)
+                d.ellipse((595,296,805,506),outline=ORANGE,width=6)
+                label(d,'=',500,401,54,MINT)
+                label(d,'1 × 1 A',300,542,32,GOLD);label(d,'2 × 0.5 A',700,542,32,GOLD)
+                labels=[]
         else:
             for x in range(350,751,65):d.ellipse((x-45,325,x+45,515),outline=ORANGE,width=9)
             arrow(d,(200,420),(900,420),MINT,8)
@@ -300,8 +328,9 @@ def main():
     for key,deck in DATA.items():
         if args.only and key not in args.only:continue
         for lang in ('ru','en'):
+            durations=deck.get('timings',{}).get(lang,deck['durations'])
             files=[];vtt=['WEBVTT',''];t=0
-            for i,(s,dur) in enumerate(zip(deck['slides'],deck['durations'])):
+            for i,(s,dur) in enumerate(zip(deck['slides'],durations)):
                 path=args.slides/f'{key}-{lang}-{i+1}.png';frame(key,i,lang).save(path);files.append(path)
                 vtt.extend([f'{timecode(t)} --> {timecode(t+dur)}',s['narration'][lang],'']);t+=dur
             if not args.out:continue
@@ -309,7 +338,7 @@ def main():
             if not audio or not audio.exists():print(f'{key}-{lang}: no recorded audio, MP4 skipped');continue
             Image.open(files[0]).resize((720,720),Image.Resampling.LANCZOS).save(args.out/f'{key}-{lang}.jpg',quality=86)
             manifest=args.slides/f'{key}-{lang}.txt'
-            manifest.write_text(''.join(f"file '{f.resolve()}'\nduration {dur}\n" for f,dur in zip(files,deck['durations']))+f"file '{files[-1].resolve()}'\n")
+            manifest.write_text(''.join(f"file '{f.resolve()}'\nduration {dur}\n" for f,dur in zip(files,durations))+f"file '{files[-1].resolve()}'\n")
             video=args.out/f'{key}-{lang}.mp4'
             subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-y','-f','concat','-safe','0','-i',str(manifest),'-i',str(audio),'-t',str(t),'-map','0:v:0','-map','1:a:0','-vf','fps=12,format=yuv420p','-c:v','libx264','-preset','veryfast','-crf','24','-c:a','aac','-b:a','64k','-movflags','+faststart',str(video)],check=True)
             (args.out/f'{key}-{lang}.vtt').write_text('\n'.join(vtt),encoding='utf8')

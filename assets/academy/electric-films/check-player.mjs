@@ -25,10 +25,25 @@ for(const [key,deck] of Object.entries(data)){
  assert.equal(movie.querySelectorAll('track')[0].srclang,'ru');
  assert.ok(movie.poster.endsWith(key+'-ru.jpg'));
  let buttons=root.querySelectorAll('button');assert.equal(buttons.length,deck.slides.length);
- buttons[1].handlers.click();assert.equal(movie.currentTime,deck.durations[0]);
+ let time=0;
+ for(const [i,dt] of (deck.timings?.ru??deck.durations).entries()){
+  buttons[i].handlers.click();assert.equal(movie.currentTime,time);time+=dt;
+ }
  stopFilm(root);assert.ok(movie.paused);
  assert.equal(root.querySelectorAll('li').length,deck.slides.length);
 }
+document.documentElement.lang='en';
+const english=await import('./film.js?en');
+for(const [key,deck] of Object.entries(data)){
+ await english.mountFilm(root,key);
+ const movie=root.querySelectorAll('video')[0];
+ assert.ok(movie.src.endsWith(key+'-en.mp4'));
+ let time=0;
+ for(const [i,dt] of (deck.timings?.en??deck.durations).entries()){
+  root.querySelectorAll('button')[i].handlers.click();assert.equal(movie.currentTime,time);time+=dt;
+ }
+}
+document.documentElement.lang='ru';
 await Promise.all([mountFilm(root,'charge'),mountFilm(root,'coil')]);
 assert.ok(root.querySelectorAll('video')[0].src.endsWith('coil-ru.mp4'));
 const {lessons}=await import('../components/lessons.js');
