@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <title>Хеши: отпечаток для каждого файла | VERAQIS Academy</title>
 <meta name="description" content="CRC ловит случайности. Криптографический хеш ловит ещё и подмену — и меняется целиком, когда меняется один символ." />
@@ -25,6 +25,7 @@
 <!--story--><link rel="stylesheet" href="/assets/academy/story/scene.css"><script type="module" src="/assets/academy/story/scene.js"></script><!--/story-->
 <script type="module" src="/assets/academy/academy.js"></script>
 <link rel="stylesheet" href="/assets/explore.css">
+<!--short--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "The fingerprint of a file", "description": "Two letters look almost the same. Their fingerprints do not. A program reads the whole file, and out comes a short code. Always the same for the same file. Now one digit is changed. Look at the code. Nobody can calculate backwards from the fingerprint to the letter. And nobody has ever found two files with the same one. So two short codes are enough to compare two huge files.", "thumbnailUrl": "https://veraqis.tech/assets/academy/shorts/rescue-math--hashes.jpg", "uploadDate": "2026-12-29T08:00:00Z", "duration": "PT27S", "contentUrl": "https://veraqis.tech/assets/academy/shorts/rescue-math--hashes.mp4", "inLanguage": "en", "transcript": "Two letters look almost the same. Their fingerprints do not. A program reads the whole file, and out comes a short code. Always the same for the same file. Now one digit is changed. Look at the code. Nobody can calculate backwards from the fingerprint to the letter. And nobody has ever found two files with the same one. So two short codes are enough to compare two huge files."}</script><!--/short-->
 </head>
 <body>
 <a class="skip-link" href="#content">Перейти к содержимому</a>
@@ -57,6 +58,7 @@
 <div class="wrap">
 <div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
 <figure class="ac-scene ac-pic"><img src="/assets/academy/scenes/rescue-math/hashes.jpg" alt="Два рукописных письма отличаются одним красным словом, над ними штемпельная подушка. Отпечатки пальцев под письмами совсем разные." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">Письма отличаются одним словом, а их отпечатки ничем не похожи. Хеш делает то же самое с файлами.</figcaption></figure>
+<!--short--><details class="fold ac-short"><summary><h2>Видео на 27 секунд, с русскими субтитрами</h2></summary><video controls playsinline preload="none" width="720" height="1280" poster="/assets/academy/shorts/rescue-math--hashes.jpg" src="/assets/academy/shorts/rescue-math--hashes.mp4" aria-label="The fingerprint of a file"><track kind="subtitles" srclang="ru" label="Русский" src="/assets/academy/shorts/rescue-math--hashes.ru.vtt" default></video></details><!--/short-->
 <div class="ac-talk"><p class="ac-line"><img class="ac-who" src="/assets/academy/cast/tess.webp" alt="" width="40" height="40" /><span><b title="старший инженер лаборатории восстановления">Тесс</b> Три копии данных кернов пришли тремя путями. Настоящая только одна.</span></p><p class="ac-line"><img class="ac-who" src="/assets/academy/cast/bit.webp" alt="" width="40" height="40" /><span><b title="дрон-помощник лаборатории">Бит</b> Время отпечатков! Измени одну букву — и изменится весь отпечаток.</span></p></div>
 <div class="ac-story"><p class="who">Лаборатория восстановления, 03:45</p><p>Три копии индекса кернов пришли к нам через три разные ретрансляции. В манифесте станции есть только отпечаток SHA-256 настоящей. Какая из копий она?</p></div>
 <div class="ac-learn"><h2>Что такое хеш</h2><p>Хеш-функция превращает любые входные данные — слово, фильм, образ диска — в отпечаток фиксированного размера. SHA-256 всегда даёт 256 битов, то есть 64 hex-цифры. Одни и те же данные всегда дают один и тот же отпечаток.</p>
