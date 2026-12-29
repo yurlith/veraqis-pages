@@ -48,3 +48,12 @@
 #electric .board:after{content:"";display:block;clear:both}
 #electric .flow{pointer-events:none}
 #electric .grid input{scroll-margin-top:220px}
+#electric #heat{margin:22px 0;scroll-margin-top:132px}
+#electric .heat-layout{display:grid;grid-template-columns:1.4fr 1fr;gap:20px}
+#heat .board small{color:#dcd6ff}
+#electric #heat .board>small{min-height:0;margin:0}
+#heat .row{margin-top:10px}
+#electric #heat .board{padding:12px}
+#electric #heat .board b{font-size:clamp(14px,1.65vw,20px)}
+#electric .physics-links{margin:15px 0}
+@media(max-width:780px){#electric .heat-layout{grid-template-columns:1fr}#electric #heat{padding:12px}#electric #heat .tile{padding:6px}}

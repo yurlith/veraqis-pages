@@ -172,3 +172,5 @@ function move(t){
 }
 stateMotion();
 el(board,'small',T('Маркеры показывают условный ток. При переменном токе они колеблются. Темп условный, метка графика независима.','Markers show conventional current. They oscillate for AC. Speed is illustrative and independent of the scope cursor.'));
+import {copper} from './copper.js';
+copper({root,T,F,el,row,button,picker});
