@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <title>Hashes: a fingerprint for every file | VERAQIS Academy</title>
 <meta name="description" content="A CRC catches accidents. A cryptographic hash also catches tampering — and changes completely when one character does." />
@@ -25,6 +25,7 @@
 <!--story--><link rel="stylesheet" href="/assets/academy/story/scene.css"><script type="module" src="/assets/academy/story/scene.js"></script><!--/story-->
 <script type="module" src="/assets/academy/academy.js"></script>
 <link rel="stylesheet" href="/assets/explore.css">
+<!--short--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "The fingerprint of a file", "description": "Two letters look almost the same. Their fingerprints do not. A program reads the whole file, and out comes a short code. Always the same for the same file. Now one digit is changed. Look at the code. Nobody can calculate backwards from the fingerprint to the letter. And nobody has ever found two files with the same one. So two short codes are enough to compare two huge files.", "thumbnailUrl": "https://veraqis.tech/assets/academy/shorts/rescue-math--hashes.jpg", "uploadDate": "2026-12-29T08:00:00Z", "duration": "PT27S", "contentUrl": "https://veraqis.tech/assets/academy/shorts/rescue-math--hashes.mp4", "inLanguage": "en", "transcript": "Two letters look almost the same. Their fingerprints do not. A program reads the whole file, and out comes a short code. Always the same for the same file. Now one digit is changed. Look at the code. Nobody can calculate backwards from the fingerprint to the letter. And nobody has ever found two files with the same one. So two short codes are enough to compare two huge files."}</script><!--/short-->
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to main content</a>
@@ -57,6 +58,7 @@
 <div class="wrap">
 <div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
 <figure class="ac-scene ac-pic"><img src="/assets/academy/scenes/rescue-math/hashes.jpg" alt="Two handwritten letters that differ in one red word, with an ink pad above them. The fingerprint under each letter is completely different." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">The letters differ in one word, and their fingerprints have nothing in common. A hash does the same with files.</figcaption></figure>
+<!--short--><details class="fold ac-short"><summary><h2>Film: 27 seconds</h2></summary><video controls playsinline preload="none" width="720" height="1280" poster="/assets/academy/shorts/rescue-math--hashes.jpg" src="/assets/academy/shorts/rescue-math--hashes.mp4" aria-label="The fingerprint of a file"><track kind="subtitles" srclang="ru" label="Русский" src="/assets/academy/shorts/rescue-math--hashes.ru.vtt"></video></details><!--/short-->
 <div class="ac-talk"><p class="ac-line"><img class="ac-who" src="/assets/academy/cast/tess.webp" alt="" width="40" height="40" /><span><b title="senior engineer at the recovery lab">Tess</b> Three copies of the core data came in over three routes. Only one is the real thing.</span></p><p class="ac-line"><img class="ac-who" src="/assets/academy/cast/bit.webp" alt="" width="40" height="40" /><span><b title="the lab’s helper drone">Bit</b> Fingerprint time! Change one letter and the whole print changes.</span></p></div>
 <div class="ac-story"><p class="who">Recovery lab, 03:45</p><p>Three copies of the core-sample index reached us through three different relays. The station’s manifest lists only the SHA-256 fingerprint of the real one. Which copy is it?</p></div>
 <div class="ac-learn"><h2>What a hash is</h2><p>A hash function turns any input — a word, a film, a disk image — into a fixed-size fingerprint. SHA-256 always gives 256 bits, written as 64 hex digits. The same input always gives the same fingerprint.</p>
