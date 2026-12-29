@@ -1,0 +1,24 @@
+#ohm #groups{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+#groups button{flex:auto}
+#art{width:100%;max-height:290px}
+#art text{font:600 16px system-ui;text-anchor:middle;fill:#fff}
+#art text.dark{fill:#171837}
+#art text.warn{fill:#ffce77}
+#art path{fill:none;stroke:#cdc9ee;stroke-width:3;stroke-linecap:round}
+#art path.dash{stroke:#59f2d2;stroke-width:5;stroke-dasharray:2 21}
+#art path.probe,#art path.fuselink{stroke:#ffd077;stroke-width:5}
+#art path.broken{stroke:#ff8b7a;stroke-width:5}
+#ohm #value{font:650 19px/1.5 system-ui;white-space:pre-line}
+#ohm fieldset{display:flex;flex-wrap:wrap;padding:0;gap:6px;border:0;margin:12px 0}
+#ohm legend{font-weight:700;margin-bottom:6px}
+#ohm fieldset button{flex:auto}
+#ohm input[type=range]{width:100%;min-height:44px;accent-color:#5731bd}
+#ohm #checkPart{background:#5731bd;color:white;flex:auto}
+#ohm #counter{display:block;scroll-margin-top:80px}
+#ohm details{margin:14px 0}
+#ohm details li{margin-block:10px;line-height:1.55}
+@media(prefers-reduced-motion:no-preference){
+ #art .dash{animation:carry 1.45s linear infinite}
+ #art .dash.back{animation-direction:reverse}
+}
+@keyframes carry{to{stroke-dashoffset:-46}}
