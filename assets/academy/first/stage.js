@@ -46,7 +46,7 @@ function stop(){
 function open(i,scroll=true){
  stop();step=i;save();paint();work.replaceChildren();message('');next.disabled=true;
  title.textContent=data[i][0];lead.textContent=data[i][1];task.textContent=data[i][2];
- movie.src='/assets/academy/films/current-'+(i+1)+'-'+(ru?'ru':'en')+'.mp4#t=0.01';
+ movie.src='/assets/academy/films/current-'+(i+1)+'-'+(ru?'ru':'en')+'.mp4'+(ru?'?voice=ru2':'')+'#t=0.01';
  movie.setAttribute('aria-label',title.textContent);
  next.textContent=i<3?T('Дальше →','Next →'):T('Измерить напряжение →','Measure voltage →');
  if(i===0)micro();else circuit(i);
