@@ -1,4 +1,4 @@
-import {course} from './course.js';
+import {course} from './course.js?v=parts2';
 import {pairs,join,measure} from './loop.js';
 const ru=document.documentElement.lang==='ru',T=(a,b)=>ru?a:b,data=course(T);
 const get=id=>document.getElementById(id),root=get('first'),old=get('regular');
@@ -110,6 +110,11 @@ function circuit(stage){
   b.dataset.item=i;partBtns.push(b)
  });
  let power,change,clock,quiz;
+ if(stage===1){
+  power=btn(bar,T('Запустить','Start'),toggle,'f-primary f-run');
+  power.setAttribute('aria-pressed','false');
+  meters.setAttribute('role','status')
+ }
  if(stage===2){
   power=btn(bar,T('Замкнуть ключ','Close switch'),toggle,'f-primary');
   btn(bar,T('Убрать провода','Remove wires'),()=>{wires.fill(false);closed=false;selected=null;message('');draw()})
@@ -133,17 +138,23 @@ function circuit(stage){
   message(!seen?T('Сейчас показаны электроны. Включи вид «Ток».','You see electrons. Switch to current.'):!flipped?T('Теперь поменяй полюса батарейки.','Now reverse the battery terminals.'):T('Теперь измерь заряд за 3 секунды.','Now measure charge over 3 seconds.'))
  }
  function toggle(){
-  if(stage!==2)return;
+  if(stage===1&&!placed.every(Boolean)){
+   message(T('Добавь на схему ещё детали. ','Add the remaining parts. ')+names.filter((_,i)=>!placed[i]).join(', '));return
+  }
+  if(stage!==1&&stage!==2)return;
   if(!wires.every(Boolean))return message(T('Сначала соедини все три пары контактов.','Connect all three pairs first.'));
   closed=!closed;draw();
   if(closed)success();else message(T('Цепь прервана. Ток исчез, напряжение батарейки осталось.','The path is broken. Current stopped but battery voltage remains.'))
  }
  function select(type,i){
-  if(type==='item'){selected=i;message(brief[i]);draw();return}
-  if(type==='slot'){
-   if(selected===null)return message(T('Выбери деталь над схемой.','Select a part above the diagram.'));
-   if(i!==selected)return message(T('Здесь нужна другая деталь. ','This socket needs a different part. ')+brief[i]);
-   placed[i]=true;selected=null;draw();if(placed.every(Boolean))success();else message(names[i]+' · '+brief[i]);return
+  if(type==='item'||type==='slot'){
+   if(placed[i])return;
+   placed[i]=true;selected=null;
+   const ready=placed.every(Boolean);
+   if(ready)wires.fill(true);
+   draw();
+   message(ready?T('Все детали соединены. Нажми «Запустить» или на выключатель в схеме.','All parts connected. Press Start or tap the switch in the diagram.'):names[i]+' · '+brief[i]);
+   return
   }
   if(type==='terminal'){
    if(selected===null){
@@ -163,12 +174,12 @@ function circuit(stage){
   partBtns.forEach((b,i)=>{b.disabled=placed[i];b.setAttribute('aria-pressed',selected===i)});
   let html=routes.map((d,i)=>'<path d="'+d+'" stroke="'+(wires[i]?'#a3e9dd':'#9297bd')+'" stroke-width="'+(wires[i]?7:3)+'" fill="none" '+(wires[i]?'':'stroke-dasharray="7 8"')+'/>').join('');
   [[64,147],[220,49],[378,147]].forEach(([x,y],i)=>{
-   const label=names[i],clickable=stage===2&&i===1;
-   if(placed[i])html+='<g '+(clickable?'data-toggle="1" tabindex="0" role="button" aria-label="'+(closed?T('Разомкнуть','Open switch'):T('Замкнуть','Close switch'))+'"':'')+'>'+shape(x,y,i,m.i,closed,reverse)+(clickable?'<rect x="182" y="10" width="76" height="80" fill="transparent"/>':'')+'</g>';
-   else html+='<g data-slot="'+i+'" tabindex="0" role="button" aria-label="'+label+'"><rect x="'+(x-60)+'" y="'+(y-41)+'" width="120" height="82" rx="12" fill="#302c58" stroke="#bbaff3" stroke-width="2" stroke-dasharray="6 5"/><text text-anchor="middle" x="'+x+'" y="'+(y+6)+'" font-size="17" fill="#f3efff">'+label+'</text></g>'
+   const label=names[i],clickable=(stage===1||stage===2)&&i===1;
+   if(placed[i])html+='<g '+(clickable?'data-toggle="1" tabindex="0" role="button" aria-label="'+(closed?T('Разомкнуть','Open switch'):T('Замкнуть','Close switch'))+'"':'')+'>'+shape(x,y,i,m.i,closed,reverse)+(clickable?(stage===1?'<rect x="135" y="0" width="172" height="102" fill="transparent"/>':'<rect x="182" y="10" width="76" height="80" fill="transparent"/>'):'')+'</g>';
+   else html+='<g data-slot="'+i+'" tabindex="0" role="button" aria-label="'+label+'"><rect x="'+(x-(i===1?84:60))+'" y="'+(y-45)+'" width="'+(i===1?168:120)+'" height="90" rx="12" fill="#302c58" stroke="#bbaff3" stroke-width="2" stroke-dasharray="6 5"/><text text-anchor="middle" x="'+x+'" y="'+(y+6)+'" font-size="17" fill="#f3efff">'+label+'</text></g>'
   });
   const base=html;html='';
-  if(stage>=2){
+  if(stage>=2||placed.every(Boolean)){
    html+='<path d="M64 91v10M64 194v9M378 91v19M378 184v19" stroke="#b8d3e8" stroke-width="6"/>';
    if(stage===2)coords.forEach(([x,y],i)=>{
     html+='<g data-terminal="'+i+'" role="button" tabindex="0" aria-label="'+T('Контакт ','Terminal ')+(i+1)+'"><circle cx="'+x+'" cy="'+y+'" r="29" fill="transparent"/><circle cx="'+x+'" cy="'+y+'" r="14" fill="'+(selected===i?'#ffcc70':wires[Math.floor(i/2)]?'#7ef4d6':'#f3eeff')+'"/><text x="'+x+'" y="'+(y+6)+'" font-weight="bold" font-size="16" text-anchor="middle" fill="#191637">'+(i+1)+'</text></g>'
@@ -183,8 +194,17 @@ function circuit(stage){
   const focus=svg.contains(document.activeElement)?document.activeElement:null;
   svg.innerHTML=html+contacts;
   if(focus){for(const a of ['slot','terminal','toggle'])if(focus.dataset[a]!=null)svg.querySelector('[data-'+a+'="'+focus.dataset[a]+'"]')?.focus({preventScroll:true})}
-  meters.textContent=stage===1?T('Установлено ','Placed ')+placed.filter(Boolean).length+' / 3':stage===2?'3 V   ·   '+Math.abs(m.i)+' A   ·   '+m.watts+' W':seconds+' s   ·   '+m.charge+' '+T('Кл','C');
-  if(power)power.textContent=closed?T('Разомкнуть ключ','Open switch'):T('Замкнуть ключ','Close switch');
+  meters.textContent=stage===1&&!m.complete?T('Установлено ','Placed ')+placed.filter(Boolean).length+' / 3':stage<=2?'3 V   ·   '+Math.abs(m.i)+' A   ·   '+m.watts+' W':seconds+' s   ·   '+m.charge+' '+T('Кл','C');
+  if(stage===1){
+   power.disabled=!m.complete;power.setAttribute('aria-pressed',closed);
+   power.textContent=closed?T('Выключить','Switch off'):T('Запустить','Start')+(m.complete?'':' · '+placed.filter(Boolean).length+'/3');
+   if(m.complete){
+    const hint=document.createElementNS(svg.namespaceURI,'text');
+    hint.setAttribute('x','221');hint.setAttribute('y','84');hint.setAttribute('text-anchor','middle');
+    hint.setAttribute('fill','#ffce6e');hint.setAttribute('font-size','19');hint.setAttribute('pointer-events','none');
+    hint.textContent=closed?T('Включено','On'):T('Нажми на ключ','Tap switch');svg.append(hint)
+   }
+  }else if(power)power.textContent=closed?T('Разомкнуть ключ','Open switch'):T('Замкнуть ключ','Close switch');
   if(change)change.textContent=view?T('Показать электроны','Show electrons'):T('Показать ток','Show current')
  }
  const target=node=>node?.closest('[data-terminal],[data-item],[data-slot],[data-toggle]');
@@ -195,7 +215,7 @@ function circuit(stage){
  }
  svg.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();activate(target(e.target))}};
  svg.onclick=e=>activate(target(e.target));
- if(stage>=2)make(work,'small',T('Учебная модель. Лампа заменена сопротивлением 3 Ом, провода и ключ идеальные. Маркеры показывают направление, их скорость условная.','Teaching model. The lamp is a fixed 3 Ω load with ideal wires and switch. Markers show direction, not actual speed.'));
+ if(stage>=1)make(work,'small',T('Учебная модель. Лампа заменена сопротивлением 3 Ом, провода и ключ идеальные. Маркеры показывают направление, их скорость условная.','Teaching model. The lamp is a fixed 3 Ω load with ideal wires and switch. Markers show direction, not actual speed.'));
  const ghost=make(work,'div','','f-ghost');ghost.hidden=true;ghost.setAttribute('aria-hidden','true');
  function down(e){
   const a=target(e.target);
@@ -208,6 +228,7 @@ function circuit(stage){
   if(!moving.drag&&Math.hypot(e.clientX-moving.x,e.clientY-moving.y)<7)return;
   moving.drag=true;
   if(moving.a.dataset.item!=null){
+   panel.classList.add('f-target');
    ghost.hidden=false;ghost.textContent=names[+moving.a.dataset.item];ghost.style.left=e.clientX+'px';ghost.style.top=e.clientY+'px'
   }else{
    const line=svg.querySelector('.f-lead')||document.createElementNS(svg.namespaceURI,'line');
@@ -218,24 +239,31 @@ function circuit(stage){
  }
  function finish(e){
   if(!moving||moving.id!==e.pointerId)return;
-  const {a,drag}=moving;moving=null;ghost.hidden=true;svg.querySelector('.f-lead')?.remove();
+  const {a,drag}=moving;moving=null;ghost.hidden=true;panel.classList.remove('f-target');svg.querySelector('.f-lead')?.remove();
   if(!drag||e.type==='pointercancel')return;
   if(a.hasPointerCapture(e.pointerId))a.releasePointerCapture(e.pointerId);
   const b=target(document.elementFromPoint(e.clientX,e.clientY));
   const type=a.dataset.item!=null?'item':'terminal';
-  selected=+a.dataset[type];
-  if(b&&(type==='item'?b.dataset.slot!=null:b.dataset.terminal!=null))activate(b);
-  else{draw();message(T('Отпусти над нужным местом на схеме.','Release on the matching spot on the circuit.'))}
-  const block=ev=>{ev.preventDefault();ev.stopPropagation();work.removeEventListener('click',block,true)};
+  if(type==='item'){
+   const rect=panel.getBoundingClientRect(),pad=22;
+   if(e.clientX>=rect.left-pad&&e.clientX<=rect.right+pad&&e.clientY>=rect.top-pad&&e.clientY<=rect.bottom+pad)select('item',+a.dataset.item);
+   else message(T('Нажми один раз на деталь — она встанет на место.','Tap a part once to install it.'))
+  }else{
+   selected=+a.dataset.terminal;
+   if(b&&b.dataset.terminal!=null)activate(b);
+   else{draw();message(T('Отпусти над нужным контактом.','Release on a terminal.'))}
+  }
+  const block=ev=>{if(!tray.contains(ev.target)&&!svg.contains(ev.target))return;ev.preventDefault();ev.stopPropagation();work.removeEventListener('click',block,true)};
   work.addEventListener('click',block,true);setTimeout(()=>work.removeEventListener('click',block,true),100)
  }
  for(const area of [tray,svg]){area.onpointerdown=down;area.onpointermove=move;area.onpointerup=finish;area.onpointercancel=finish}
  draw()
 }
 function route(){
- const first=!location.hash||location.hash==='#first';
+ const first=!location.hash||location.hash==='#first'||location.hash==='#parts';
+ if(location.hash==='#parts')step=1;
  old.hidden=first;root.hidden=!first;
- if(first){open(step,false);document.querySelector('.vactions a[hreflang]').hash='first';if(location.hash)root.scrollIntoView()}
+ if(first){open(step,false);document.querySelector('.vactions a[hreflang]').hash=location.hash==='#parts'?'parts':'first';if(location.hash)root.scrollIntoView()}
  else {stop();if(location.hash==='#current')get('section').scrollIntoView()}
 }
 window.addEventListener('hashchange',route);route();
