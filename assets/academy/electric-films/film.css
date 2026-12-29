@@ -18,3 +18,6 @@
 .vq-film button:focus-visible,.vq-film summary:focus-visible,.vq-film video:focus-visible{outline:3px solid #dd8c14;outline-offset:2px}
 #first .vq-film{padding:8px;margin:0 0 8px}
 @media(max-width:520px){.vq-film{padding:9px;margin:12px 0}.vq-film .film-chapters button{min-width:40px;min-height:44px}}
+
+/* Keep chapter targets touch-friendly despite the existing lesson-level reset. */
+#ohm .vq-film .film-chapters button,#first .vq-film .film-chapters button,#electric .vq-film .film-chapters button{min-width:44px;min-height:44px;flex:0 0 44px}
