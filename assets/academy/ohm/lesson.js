@@ -1,3 +1,4 @@
+import {load,solve} from '../electronics/engine.js';
 const $=id=>document.getElementById(id),box=$('trial'),step=Number($('ohm').dataset.step);
 const T=(r,e)=>document.documentElement.lang==='ru'?r:e;
 const node=(p,t,txt='',cls='')=>{const n=document.createElement(t);n.className=cls;n.textContent=txt;p.append(n);return n};
@@ -56,7 +57,8 @@ if(step===0){
   else if(value===-6)result(T('Сейчас −6 В. Сначала получи +6 В, подключив красный к плюсу.','You have −6 V. Get +6 V first by placing red on positive.'));
   else result(T('Теперь подключи второй щуп.','Now connect the other probe.'))
  }
- function volts(){return probes.includes(null)?null:(probes[1]-probes[0])*6}
+ const battery=solve([['V','V','p','0',6]]);
+ function volts(){return probes.includes(null)?null:battery.drop(...probes.map(i=>i?'0':'p'))}
  function render(){
   const v=volts();read(v===null?'— V':(v>0?'+':v<0?'−':'')+Math.abs(v)+' V');
   svg(probes.map((j,i)=>{
@@ -76,7 +78,7 @@ if(step===0){
   result(v===6?T('Сопротивление удвоилось, ток уменьшился вдвое. 6 В / 6 Ом = 1 А.','Twice the resistance gives half the current. 6 V / 6 Ω = 1 A.'):v===12?T('Получилось 0,5 А. Сопротивление слишком велико для цели 1 А.','0.5 A is too low. Reduce resistance to reach 1 A.'):T('Ток всё ещё 2 А. Увеличь сопротивление.','Still 2 A. Increase resistance.'),v===6)
  }
  function render(){
-  const i=closed?6/r:0,p=6*i;
+  const {i,p}=load(6,r,closed);
   read(step===1?'6 V / '+r+' Ω = '+i+' A':p+' W   ·   '+energy+' J');
   slot.textContent=r+' Ω';
   components.forEach(([b,v])=>b.setAttribute('aria-pressed',selection===v));
@@ -98,7 +100,7 @@ if(step===0){
  }else{
   power=btn(bar,'',()=>{closed=!closed;render();result(closed?T('Теперь добавь секунду.','Now add one second.'):T('Ток исчез. Добавь секунду для проверки.','Current stopped. Advance one second to check.'))});
   btn(bar,'+ 1 s',()=>{
-   time++;if(closed)energy+=6;render();
+   time++;energy+=load(6,r,closed).p;render();
    if(!closed&&energy===18)result(T('За три секунды работы передано 18 Дж. После отключения мощность стала нулевой, а счётчик сохранил результат.','Three powered seconds delivered 18 J. Power fell to zero and the counter kept its reading.'),true);
    else result(energy>18?T('Энергии уже больше 18 Дж. Сбрось счётчик и остановись раньше.','Over 18 J. Reset and switch off earlier.'):energy===18?T('Цель достигнута. Разомкни ключ и добавь секунду.','Target reached. Open the switch and add a second.'):closed?T('За секунду добавилось 6 Дж.','6 J added this second.'):T('Без питания счётчик не растёт.','No source energy added.'))
   });
