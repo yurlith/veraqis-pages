@@ -11,5 +11,5 @@ export const plan=T=>[
  [T('Перегрузка и защита','Overload and protection'),
  T('Почему краткий импульс и длительная нагрузка дают разный нагрев? Для модели автомата нужны кривые конкретного изделия и проверка времени срабатывания в указанном изготовителем диапазоне.','Why does a pulse heat differently from a sustained load? A breaker model needs device-specific curves and trip times checked against the manufacturer’s range.'),T('Опыт 6 упрощён · кривые запланированы','Experiment 6 simplified · trip curves planned')],
  [T('От поля к машине','From fields to machines'),
- T('Как электрическая энергия становится движением? Сначала проверим отношение напряжений трансформатора, затем баланс электрической мощности, потерь и механической работы двигателя.','How does electricity produce motion? First verify the transformer voltage ratio, then reconcile electrical input, losses and mechanical output in a motor.'),T('Запланировано','Planned')]
+ T('Как электрическая энергия становится движением? Измени магнитное поле, переключи реле и проверь баланс мощности трансформатора и двигателя.','How does electricity produce motion? Change the field, switch a relay and check transformer and motor power balances.'),T('Шесть опытов','Six experiments')]
 ];

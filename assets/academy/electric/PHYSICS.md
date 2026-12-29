@@ -33,3 +33,22 @@ With positive current from switch to resistor to inductor, use passive voltage s
 Show relative field strength for a fixed linear coil, not a spatial field solution or tesla measurement. Show the current history as time advances. Provide a numerical before/after comparison and a prediction check. Compare the analytic solution to ngspice transient runs with explicit initial current for both topologies. Test repeated changeovers, energy conservation, and 1τ and 5τ values. Compare with the RC experiment above.
 
 Reference: OpenStax University Physics II, chapter 14, https://openstax.org/books/university-physics-volume-2/pages/14-summary
+
+## Module 6 · from a field to a rotating machine
+
+The six stations isolate effects. They do not represent a single connected device. Each has a prediction, a controllable state, a measured quantity and an acceptance criterion.
+
+1. A long straight wire. View a cross-section, reverse current and double radial distance. Verify the right-hand rule and inverse-distance scaling outside an ideal thin wire.
+2. A long air solenoid. Keep current and winding length fixed. Double turns and check twice the axial field in the central region. Drawings use representative turns.
+3. Saturation. Use H = NI/ℓ for a uniform closed path with no gap. Use a synthetic magnetization contribution 1.5 tanh(H/500) T added to μ₀H. Verify odd symmetry, positive slope and decreasing incremental magnetization. No named steel grade, hysteresis or remanence.
+4. Relay. Model a normally open contact with independent control and load supplies. Coil R = 120 Ω. Pull in at 75 mA and release at 25 mA, holding the previous state between them. Verify different outputs at the same input after different histories. No bounce or delays.
+5. Ideal AC transformer. Hold primary turns and secondary resistance fixed, change RMS voltage and turns. Verify the voltage ratio, inverse current ratio and power balance. Include open secondary. No magnetizing current, leakage or loss.
+6. DC motor. Neglect armature inductance. K = 0.1 in SI, R = 2 Ω, inertia J = 0.002 kg m², friction b = 0.001 N m s/rad, viscous load d. Current i = (U − Kω)/R while connected, zero while coasting with the armature open. Integrate Jω′ = Ki − (b+d)ω exactly between changes. Check startup, open-circuit coast, loaded equilibrium and instantaneous power including kinetic energy rate. Show actual angle at stepped times only.
+
+Teaching values are illustrative. No winding, equipment selection or installation recommendations.
+
+- OpenStax University Physics II, https://openstax.org/books/university-physics-volume-2/pages/12-key-equations
+- COMSOL B-H Curve Checker, https://www.comsol.com/model/download/1495671/applications.bh_curve_checker.pdf
+- Omron Technical Guide for General-purpose Relays, https://www.ia.omron.com/data_pdf/guide/36/generalrelay_tg_e_10_3.pdf
+- OpenStax College Physics, https://openstax.org/books/college-physics-2e/pages/23-7-transformers
+- University of Michigan CTMS, https://ctms.engin.umich.edu/CTMS/index.php?example=MotorSpeed&section=SystemModeling
