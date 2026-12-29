@@ -22,6 +22,10 @@ function picture(kind,m){
   }
   if(m.blocked)a+=text(174,130,t('Блокировка|Blocked'),'warn');
   out=m.blocked?t('Нет измерения|No reading'):(m.mode==='V'&&m.value>0?'+':'')+f(m.value)+' '+m.unit;
+  if(kind==='meter0'&&m.mode==='V'&&m.across){
+   const high=Math.abs(m.value),red=m.reversed?0:high,black=m.reversed?high:0;
+   out=t('Красный − чёрный|Red − black')+'\n'+f(red)+' V − '+f(black)+' V = '+out;
+  }
  }else if(kind==='pot'){
   const x=65+2.2*m.percent;
   a=path('M26 103H325')+rect(65,88,220,30,'#555680')+rect(65,88,x-65,30,aqua)+path('M'+x+' 47V83l-8 -13m8 13l8 -13','probe')+text(x,33,'U')+text(33,80,'−')+text(316,80,'+')+text(175,158,f(m.bottom)+' Ω + '+f(m.top)+' Ω')+text(175,198,'1 kΩ · 6 V');
