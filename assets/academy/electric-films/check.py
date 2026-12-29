@@ -13,6 +13,9 @@ for k,d in decks.items():
     check(set(media[k])=={'ru','en'},k)
     total=sum(d['durations']);check(len(d['durations'])==len(d['slides']),k)
     for lang in ('ru','en'):
+        durations=d.get('timings',{}).get(lang,d['durations'])
+        check(len(durations)==len(d['slides']) and all(isinstance(v,int) and v>0 for v in durations),(k,lang,'timings'))
+        total=sum(durations)
         f=P/'media'/f'{k}-{lang}.mp4'; p=probe(f)
         v=next((x for x in p['streams'] if x['codec_type']=='video'),None)
         a=next((x for x in p['streams'] if x['codec_type']=='audio'),None)
@@ -28,7 +31,9 @@ for k,d in decks.items():
         raw=subprocess.check_output(['ffmpeg','-v','error','-i',str(f),'-map','0:a:0','-ac','1','-ar','8000','-f','s16le','-'])
         vals=array.array('h');vals.frombytes(raw)
         t=0; ratios=[]
-        for dt in d['durations']:
+        for dt in durations:
+            stamp=lambda t:f'{t//3600:02}:{t//60%60:02}:{t%60:02}.000'
+            check(stamp(t)+' --> '+stamp(t+dt) in vtt,(k,lang,'caption time',t))
             seg=vals[t*8000:(t+dt)*8000];t+=dt
             # 0.5 second RMS windows. Validate presence of audible energy, not speech accuracy.
             active=0

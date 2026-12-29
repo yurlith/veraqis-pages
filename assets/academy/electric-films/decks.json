@@ -62,7 +62,14 @@
       15,
       15,
       15
-    ]
+    ],
+    "timings": {
+      "ru": [
+        15,
+        12,
+        11
+      ]
+    }
   },
   "battery": {
     "title": {
@@ -123,7 +130,19 @@
       15,
       15,
       18
-    ]
+    ],
+    "timings": {
+      "ru": [
+        15,
+        13,
+        17
+      ],
+      "en": [
+        15,
+        14,
+        18
+      ]
+    }
   },
   "wiring": {
     "title": {
@@ -191,7 +210,14 @@
       15,
       15,
       16
-    ]
+    ],
+    "timings": {
+      "ru": [
+        15,
+        10,
+        11
+      ]
+    }
   },
   "current": {
     "title": {
@@ -253,7 +279,19 @@
       15,
       15,
       15
-    ]
+    ],
+    "timings": {
+      "ru": [
+        11,
+        7,
+        7
+      ],
+      "en": [
+        15,
+        11,
+        15
+      ]
+    }
   },
   "schematics": {
     "title": {
@@ -267,7 +305,7 @@
           "en": "Component and schematic symbol"
         },
         "narration": {
-          "ru": "Справа на схеме виден ключ. Что будет, если открыть ключ?",
+          "ru": "Слева показан источник. В центре резистор. Справа ключ разомкнут.",
           "en": "The long battery line denotes the positive terminal; the short line is negative. A rectangle represents a resistor. A gap with a lever represents a switch."
         },
         "diagram": "symbols",
@@ -275,7 +313,7 @@
         "labels": [
           "Источник|Source",
           "Резистор|Resistor",
-          "Ключ|Switch"
+          "Ключ разомкнут|Open switch"
         ],
         "explanation": {
           "ru": "У элемента питания длинная черта обозначает плюс, короткая обозначает минус. Прямоугольник на схеме обозначает резистор.",
@@ -319,7 +357,19 @@
       15,
       16,
       15
-    ]
+    ],
+    "timings": {
+      "ru": [
+        7,
+        14,
+        12
+      ],
+      "en": [
+        15,
+        15,
+        15
+      ]
+    }
   },
   "voltage": {
     "title": {
@@ -357,10 +407,10 @@
           "en": "The red probe is on the positive terminal. The reading is six volts. Swap the probes. The meter now reads minus six volts."
         },
         "diagram": "voltmeter",
-        "formula": "U = V(red) − V(black)",
+        "formula": "U = 0 V − 6 V = −6 V",
         "labels": [
-          "+6 V",
-          "−6 V"
+          "Красный на плюсе|Red on positive",
+          "Красный на минусе|Red on negative"
         ]
       },
       {
@@ -384,7 +434,19 @@
       15,
       18,
       15
-    ]
+    ],
+    "timings": {
+      "ru": [
+        12,
+        12,
+        13
+      ],
+      "en": [
+        14,
+        17,
+        15
+      ]
+    }
   },
   "resistance": {
     "title": {
@@ -449,7 +511,14 @@
       15,
       15,
       15
-    ]
+    ],
+    "timings": {
+      "ru": [
+        10,
+        15,
+        13
+      ]
+    }
   },
   "ohms-law": {
     "title": {
@@ -463,7 +532,7 @@
           "en": "Three related quantities"
         },
         "narration": {
-          "ru": "Чтобы найти ток, делим напряжение на число ом. Если известен ток, умножь его на число ом. Получишь напряжение.",
+          "ru": "Сначала найдём силу тока. По закону Ома для этого делим напряжение на сопротивление. На экране показаны все три формулы.",
           "en": "For an ohmic resistor, current equals voltage divided by resistance. Voltage equals current times resistance. Resistance equals voltage divided by a nonzero current."
         },
         "diagram": "formula",
@@ -561,7 +630,16 @@
       15,
       15,
       20
-    ]
+    ],
+    "timings": {
+      "ru": [
+        12,
+        15,
+        13,
+        12,
+        20
+      ]
+    }
   },
   "ohm-practice": {
     "title": {
@@ -622,7 +700,14 @@
       16,
       16,
       17
-    ]
+    ],
+    "timings": {
+      "ru": [
+        9,
+        10,
+        12
+      ]
+    }
   },
   "power": {
     "title": {
@@ -688,7 +773,14 @@
       15,
       15,
       15
-    ]
+    ],
+    "timings": {
+      "ru": [
+        11,
+        12,
+        9
+      ]
+    }
   },
   "components": {
     "title": {
@@ -752,7 +844,7 @@
           "en": "Batteries and cell connections"
         },
         "narration": {
-          "ru": "В модели соедини их в ряд, плюс одного с минусом другого. Батарейка даёт три вольта.",
+          "ru": "Два элемента соединены в ряд. Складываем напряжения и получаем три вольта.",
           "en": "Identical ideal cells connected in series aiding each other add voltages. Two one-and-a-half volt cells give three volts. Real batteries have internal resistance. Do not connect different batteries together."
         },
         "diagram": "cells",
@@ -803,7 +895,17 @@
       16,
       17,
       15
-    ]
+    ],
+    "timings": {
+      "ru": [
+        14,
+        14,
+        15,
+        9,
+        17,
+        15
+      ]
+    }
   },
   "heat": {
     "title": {
@@ -833,14 +935,14 @@
           "en": "Why a thin wire heats"
         },
         "narration": {
-          "ru": "Сравни две жилы из меди. В тонкой жиле выделится больше тепла.",
+          "ru": "Сравним два медных провода одной длины. Ток везде один и тот же. В тонком проводе за секунду выделяется больше тепла.",
           "en": "At equal length, material and temperature, reducing cross-sectional area increases resistance. At fixed current this increases heating losses. Actual temperature also depends on cooling."
         },
         "diagram": "wire",
         "formula": "P = I²R",
         "labels": [
-          "Тонкая жила|Thinner wire",
-          "Тот же ток и длина|Same current and length"
+          "Одинаковая длина и ток|Same length and current",
+          "A₁ < A₂  →  P₁ > P₂"
         ],
         "explanation": {
           "ru": "Здесь одинаковы материал, длина, температура и ток. При меньшей площади сечения сопротивление выше. Поэтому при том же токе выделяется больше тепла за секунду.",
@@ -868,7 +970,19 @@
       19,
       15,
       16
-    ]
+    ],
+    "timings": {
+      "ru": [
+        9,
+        13,
+        15
+      ],
+      "en": [
+        18,
+        15,
+        16
+      ]
+    }
   },
   "magnetic-field": {
     "title": {
@@ -967,7 +1081,23 @@
       17,
       16,
       16
-    ]
+    ],
+    "timings": {
+      "ru": [
+        16,
+        13,
+        17,
+        13,
+        12
+      ],
+      "en": [
+        16,
+        16,
+        17,
+        16,
+        16
+      ]
+    }
   },
   "coil": {
     "title": {
@@ -1049,7 +1179,21 @@
       17,
       16,
       16
-    ]
+    ],
+    "timings": {
+      "ru": [
+        16,
+        14,
+        16,
+        16
+      ],
+      "en": [
+        16,
+        17,
+        16,
+        15
+      ]
+    }
   },
   "part-fixed": {
     "title": {
@@ -1145,7 +1289,13 @@
     "durations": [
       12,
       14
-    ]
+    ],
+    "timings": {
+      "ru": [
+        11,
+        14
+      ]
+    }
   },
   "part-pot": {
     "title": {
@@ -1203,7 +1353,7 @@
           "en": "NTC thermistor"
         },
         "narration": {
-          "ru": "Нагреем датчик. В модели при двадцати пяти градусах оно равно десяти килоомам.",
+          "ru": "При двадцати пяти градусах у датчика десять тысяч ом. Когда датчик нагревается, его сопротивление падает.",
           "en": "This type of thermistor is called an N T C thermistor. Its resistance falls as it gets warmer. At twenty five degrees Celsius it measures ten thousand ohms."
         },
         "diagram": "part-ntc",
@@ -1223,7 +1373,7 @@
           "en": "Temperature changes current"
         },
         "narration": {
-          "ru": "При шести вольтах ток уже больше одного миллиампера. Самонагрев не учитываем.",
+          "ru": "При сорока градусах остаётся примерно пять тысяч триста ом. При шести вольтах ток уже больше одного миллиампера. Самонагрев не учитываем.",
           "en": "At forty degrees Celsius resistance is about five point three kilo-ohms. With six volts, current exceeds one milliampere. The model ignores self-heating."
         },
         "diagram": "part-ntc",
@@ -1237,7 +1387,17 @@
     "durations": [
       12,
       12
-    ]
+    ],
+    "timings": {
+      "ru": [
+        10,
+        13
+      ],
+      "en": [
+        12,
+        12
+      ]
+    }
   },
   "part-rating": {
     "title": {
@@ -1331,7 +1491,13 @@
     "durations": [
       14,
       12
-    ]
+    ],
+    "timings": {
+      "ru": [
+        14,
+        9
+      ]
+    }
   },
   "part-length": {
     "title": {
@@ -1375,7 +1541,13 @@
     "durations": [
       12,
       13
-    ]
+    ],
+    "timings": {
+      "ru": [
+        10,
+        13
+      ]
+    }
   },
   "part-area": {
     "title": {
@@ -1389,7 +1561,7 @@
           "en": "Cross-section and material"
         },
         "narration": {
-          "ru": "Сравни медь и алюминий. Чем толще жила, тем меньше потери.",
+          "ru": "Сравним медь и алюминий. Медь лучше проводит ток.",
           "en": "Resistance rises with material resistivity and length, and falls when cross-section increases. Aluminium has higher resistance than copper for equal dimensions."
         },
         "diagram": "wire",
@@ -1397,7 +1569,11 @@
         "labels": [
           "Cu: 0.01724 Ω·mm²/m",
           "Al: 0.0282 Ω·mm²/m"
-        ]
+        ],
+        "explanation": {
+          "ru": "Сравниваем провода одной длины и одинакового сечения при одной температуре. Сопротивление медного провода меньше.",
+          "en": "Compare wires of equal length and cross-section at the same temperature. Copper has lower resistance."
+        }
       },
       {
         "title": {
@@ -1411,15 +1587,25 @@
         "diagram": "part-area",
         "formula": "Al, 2 × 10 m     ΔU: 0.668 V → 0.420 V",
         "labels": [
-          "1.5 mm²",
-          "2.5 mm²"
+          "Al · 1.5 mm²",
+          "Al · 2.5 mm²"
         ]
       }
     ],
     "durations": [
       12,
       14
-    ]
+    ],
+    "timings": {
+      "ru": [
+        7,
+        11
+      ],
+      "en": [
+        12,
+        14
+      ]
+    }
   },
   "part-cells": {
     "title": {
@@ -1463,7 +1649,13 @@
     "durations": [
       12,
       14
-    ]
+    ],
+    "timings": {
+      "ru": [
+        10,
+        14
+      ]
+    }
   },
   "part-sag": {
     "title": {
@@ -1552,7 +1744,13 @@
     "durations": [
       13,
       12
-    ]
+    ],
+    "timings": {
+      "ru": [
+        10,
+        9
+      ]
+    }
   },
   "part-capacity": {
     "title": {
@@ -1601,7 +1799,13 @@
     "durations": [
       12,
       12
-    ]
+    ],
+    "timings": {
+      "ru": [
+        9,
+        12
+      ]
+    }
   },
   "part-normal": {
     "title": {
@@ -1645,7 +1849,13 @@
     "durations": [
       13,
       13
-    ]
+    ],
+    "timings": {
+      "ru": [
+        10,
+        13
+      ]
+    }
   },
   "part-pulse": {
     "title": {
@@ -1780,7 +1990,13 @@
     "durations": [
       12,
       12
-    ]
+    ],
+    "timings": {
+      "ru": [
+        12,
+        10
+      ]
+    }
   },
   "part-meter1": {
     "title": {
@@ -1870,6 +2086,12 @@
     "durations": [
       12,
       13
-    ]
+    ],
+    "timings": {
+      "ru": [
+        8,
+        13
+      ]
+    }
   }
 }
