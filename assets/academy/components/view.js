@@ -1,3 +1,4 @@
+import {mountFilm,stopFilm} from '../electric-films/film.js?v=2';
 import {lessons,labels,chapters} from './lessons.js';
 const $=id=>document.getElementById(id),ru=document.documentElement.lang==='ru';
 const t=s=>s.split('|')[ru?0:1]??s,f=n=>n.toLocaleString(ru?'ru':'en',{maximumFractionDigits:3});
@@ -90,6 +91,9 @@ function draw(){
 }
 function show(j){
  index=j;const [group,slug,title,info,task,why,controls]=lessons[j];update();
+ const overview=$('parts-overview');
+ if(overview)stopFilm(overview);
+ mountFilm($('part-film'),'part-'+slug);
  $('topic').textContent=t(title);$('info').textContent=t(info);$('question').textContent=t(task);
  $('counter').textContent=t(labels[group])+' · '+(j+1)+' / '+lessons.length;
  $('settings').replaceChildren();values=[];
@@ -150,4 +154,6 @@ const hints=[
  'Выбери А, поставь прибор в разрыв и затем включи виртуальный источник.|Select A, insert in series, then enable the simulated source.',
  'Убери источник. Выбери Ω и оба вывода.|Isolate the source. Select Ω and both terminals.'
 ];
+$('parts-overview')?.addEventListener('toggle',e=>{if(!e.currentTarget.open)stopFilm(e.currentTarget)});
 window.addEventListener('hashchange',()=>{route();$('counter').scrollIntoView({block:'start'})});route();
+

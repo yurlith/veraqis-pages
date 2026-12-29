@@ -1,4 +1,4 @@
-# Bilingual electrical films — revision 1
+# Bilingual electrical films — revision 2
 
 ## Audit of existing material
 
@@ -6,7 +6,7 @@ The seven old pairs under `assets/academy/films/current-{1..4}-{en,ru}.mp4` and 
 
 ## Scope
 
-14 bilingual thematic films, 50 slide pairs, 28 MP4s, 1,578 seconds of combined viewing time:
+14 bilingual thematic films plus 18 standalone experiment films, 86 slide pairs, 64 MP4s, 2,492 seconds of combined viewing time:
 
 - First circuit lessons: charge, battery/load, wiring, conventional current.
 - Schematics, voltage, resistance, Ohm's law, independent practice, power and energy.
@@ -19,7 +19,9 @@ The electrical foundation is the scope. Existing advanced optional AC/three-phas
 
 `decks.json` is the single source for localized slide titles, scripts, formulas, diagram types, captions and chapter lengths. Both languages use the same visual concepts and numbers. Numerical examples are checked in `check-examples.mjs` through the Electronics Engine; the existing physics and component test suites remain unchanged. Slides use an original square layout aligned with the previous VERAQIS palette; formulas are displayed separately from spoken-out numbers and units. The MP4s use separate language-specific speech recordings with no background music. Caption timings follow the slide boundaries.
 
-`check.py` checks both language files, H.264/AAC tracks, exact slide durations, transcript/caption consistency, poster and audible-energy presence on each slide. All 28 passed. It does **not** demonstrate correct phonemes, word order, stress, or naturalness. Neither recorded-language version has been manually listened through in this environment, which cannot receive playable audio for inspection. Pronunciation review remains **pending** in the player and media manifest. Do not mark it complete until a fluent reviewer has listened to each entire clip against the script and corrected any differences.
+`check.py` checks both language files, H.264/AAC tracks, exact slide durations, transcript/caption consistency, poster and audible-energy presence on each slide. All 64 passed. It does **not** demonstrate correct phonemes, word order, stress, or naturalness. The recordings were listened to and edited, including replacement takes for wiring, heating, Ohm’s law and other lessons. Synthesized voices can vary across edits and may still mispronounce words. The pending flag denotes outstanding independent fluent-speaker signoff. The player also offers device speech for supported local voices in the page language. This option reads the script while showing each paused slide, and never automatically selects a different language.
+
+Each components route uses the corresponding part-<slug> MP4, two slide chapters and captions. The introductory overview is preserved in a disclosure. Starting another video, switching experiments, closing the overview or leaving the page stops the active reader. The lab remains usable without local speech.
 
 ## Reproduction and delivery
 

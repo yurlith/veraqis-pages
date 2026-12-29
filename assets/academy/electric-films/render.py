@@ -79,7 +79,100 @@ def loop(d,x,y,r,ccw=True):
 def diagram(d,slide,lang,i,key):
     typ=slide['diagram']; labels=[p.split('|')[lang=='en'] if '|' in p else p for p in slide['labels']]
     # Draw exact schematic primitives; text is rendered independently in the active language.
-    if typ=='metal':
+    if typ=='part-ntc' and not i:labels=[]
+    if typ=='part-fixed':
+        if i:circuit(d,v='6 V',r='300 Ω')
+        else:
+            for y,r,a,w in [(340,'100 Ω','60 mA',420),(485,'300 Ω','20 mA',140)]:
+                resistor(d,255,y,150,r);arrow(d,(400,y),(400+w,y));label(d,a,870,y-44,32,GOLD)
+    elif typ=='part-tolerance':
+        line(d,[(200,425),(880,425)],MINT,13)
+        for x,t in zip((200,540,880),labels):
+            line(d,[(x,395),(x,455)],GOLD);label(d,t,x,350,38)
+        for x,v in [(370,'−5 %'),(710,'+5 %')]:label(d,v,x,508,34,MINT)
+    elif typ=='part-pot':
+        line(d,[(170,390),(910,390)]);resistor(d,305,390,190,'250 Ω');resistor(d,710,390,310,'750 Ω')
+        disc(d,450,390,12,MINT);line(d,[(450,390),(450,500),(575,500)],MINT)
+        label(d,'1.5 V',650,500,35,MINT);label(d,'0 V',170,325,30,GOLD);label(d,'6 V',910,325,30,GOLD)
+    elif typ=='part-ntc':
+        for x,t,v,h in [(320,'25 °C','10 kΩ',180),(760,'40 °C','5.30 kΩ',95)]:
+            box(d,x-85,506-h,170,h,MINT if x==320 else ORANGE)
+            label(d,v,x,506-h-34,31);label(d,t,x,542,31,GOLD)
+    elif typ=='part-rated':
+        if not i:circuit(d,v='6 V',r='100 Ω')
+        else:
+            for j,t in enumerate(labels):
+                x=210+j*220;h=[30,60,120,240][j];box(d,x-65,535-h,130,h,ORANGE if j<2 else MINT)
+            line(d,[(115,449),(948,449)],GOLD,5);label(d,'0.72 W',275,405,32,GOLD)
+    elif typ in ('part-insulator','part-fuse'):
+        diagram(d,dict(slide,diagram='fuse',labels=[]),lang,i,key) if typ=='part-fuse' else None
+        for x,on in [(320,True),(760,False)]:
+            if typ=='part-insulator':
+                if i:switch(d,x,420,on)
+                else:box(d,x-150,375,300,85,ORANGE if on else DIM);label(d,'Cu' if on else 'PVC',x,418,40,NAVY)
+            if i:label(d,'2 A' if on else '0 A',x,312,39,MINT)
+    elif typ in ('part-length','part-area'):
+        for j,y in enumerate([340,490]):
+            length=570 if typ=='part-area' or j==0 or not i else 143
+            w=[35,58][j] if typ=='part-area' else 32
+            box(d,140,y-w/2,length,w,DIM if typ=='part-area' else ORANGE,None,7)
+            label(d,(['0.668 V','0.420 V'] if typ=='part-area' else ['4.879 V','5.674 V'] if i else ['20 m','20 m'])[j],855,y,33,GOLD)
+            if not i:arrow(d,(190 if j==0 else 645,y),(645 if j==0 else 190,y),NAVY,5)
+    elif typ=='part-cells':
+        for x in (300,540,780):
+            battery(d,x,420,False);label(d,'1.5 V',x,525,31,GOLD)
+            if x!=780:line(d,[(x+65,420),(x+175,420)])
+    elif typ=='part-cellload':
+        three=key=='part-cells'
+        battery(d,240,420,True,'4.5 V' if three else '6 V')
+        for y,b,t in [(310,355,'0.75 Ω' if three else '1 Ω'),(530,485,'6 Ω' if three else '5 Ω')]:
+            line(d,[(240,b),(240,y),(425,y)]);resistor(d,540,y,180,t);line(d,[(655,y),(835,y),(835,420)])
+        label(d,'r',540,365,28,GOLD);label(d,'R',540,476,28,ORANGE)
+    elif typ=='part-pack':
+        if not i:
+            battery(d,245,420,False);battery(d,415,420,False);line(d,[(310,420),(350,420)])
+        x=540 if i else 760
+        for y in (355,510):
+            battery(d,x,y,False);line(d,[(x-65,y),(x-150,y),(x-150,430)]);line(d,[(x+65,y),(x+150,y),(x+150,430)])
+            if i:label(d,'0.24 A',270,y,31,MINT)
+        if i:
+            resistor(d,540,430,135,'3 Ω');line(d,[(390,430),(448,430)]);line(d,[(632,430),(690,430)])
+            arrow(d,(718,430),(818,430));label(d,'0.48 A',830,386,30,GOLD)
+        else:label(d,'3 V',330,520,34,GOLD);label(d,'1.5 V',760,412,26,GOLD)
+    elif typ=='part-capacity':
+        for j in range(4):
+            x=225+210*j;box(d,x-93,330,186,150,MINT);label(d,'0.5 Ah',x,405,34,NAVY);label(d,str(j+1)+' h',x,525,30)
+        label(d,'I = 0.5 A',540,284,30,GOLD)
+    elif typ in ('part-fusecurve','part-delay'):
+        delay=typ=='part-delay'; xmax=1.6 if delay else .85
+        arrow(d,(190,540),(920,540),DIM);arrow(d,(190,540),(190,276),DIM)
+        label(d,'h',143,290,32);label(d,'t (s)',946,548,26);label(d,'1',150,325,29,GOLD)
+        line(d,[(190,325),(900,325)],GOLD,3)
+        for tau,c in ([(.3,ORANGE),(2,MINT)] if delay else [(1,MINT)]):
+            trip=tau*math.log(2);tx=190+690*trip/xmax
+            line(d,[(190+(tx-190)*j/100,540-430*(1-2**(-j/100))) for j in range(101)],c)
+            line(d,[(tx,325),(tx,540)],c,3);disc(d,tx,325,9,c);label(d,f'{trip:.3f}',tx,287,27,c)
+        if delay:line(d,[(406,350),(406,540)],PAPER,3);label(d,'0.5',406,562,24)
+    elif typ.startswith('part-meter'):
+        m=typ[-1];unit={'V':'V','A':'A','O':'Ω'}[m]
+        x=540;y=320
+        if m=='V':
+            battery(d,540,532,False)
+            line(d,[(475,532),(260,532),(260,415),(415,415)])
+            line(d,[(605,532),(820,532),(820,415),(665,415)])
+            resistor(d,540,415,200,'6 Ω')
+            for z,q,c in [(370,484,ORANGE),(710,596,DIM)]:
+                line(d,[(z,415),(z,310),(q,310)],c);disc(d,z,415,9,GOLD)
+            disc(d,540,310,49,NAVY,MINT,6);label(d,'V',540,310,40,MINT)
+            if i:label(d,'+6 V',805,310,34,GOLD)
+        if m=='A':
+            battery(d,210,420,True,'6 V');line(d,[(210,355),(210,y),(484,y)]);line(d,[(596,y),(865,y),(865,525),(665,525)]);line(d,[(210,485),(210,525),(415,525)])
+        if m=='O':
+            line(d,[(415,525),(370,525),(370,y),(484,y)],ORANGE);line(d,[(665,525),(710,525),(710,y),(596,y)],DIM)
+        if m!='V':
+            resistor(d,540,525,200,'6 Ω');disc(d,x,y,55,NAVY,MINT,6);label(d,unit,x,y,42,MINT)
+            if i:label(d,{'V':'+6 V','A':'1 A','O':'6 Ω'}[m],540,423,40,GOLD)
+    elif typ=='metal':
         box(d,130,315,820,210,'#6c3c39',ORANGE,24)
         for row in range(2):
             for col in range(8):
@@ -90,7 +183,7 @@ def diagram(d,slide,lang,i,key):
     elif typ=='battery':
         box(d,245,325,590,185,PAPER,None,30);box(d,245,325,272,185,GOLD,None,30);box(d,215,380,30,75,GOLD,None,5);label(d,'+',385,418,110,NAVY);label(d,'−',665,418,110,NAVY)
     elif typ in ('open','closed','direction','reverse','power'):
-        circuit(d,typ!='open','lamp' if key in ('battery','wiring','current') else 'R',v='6 V' if typ=='power' else '3 V',r='6 Ω' if typ=='power' else '3 Ω',reverse=typ=='reverse')
+        circuit(d,typ!='open','lamp' if key in ('battery','wiring','current','power') else 'R',v='6 V' if typ=='power' else '3 V',r='6 Ω' if typ=='power' else '3 Ω',reverse=typ=='reverse')
         if typ in ('direction','reverse'):
             arrow(d,(700,385),(380,385),MINT) if typ=='direction' else arrow(d,(380,385),(700,385),MINT)
             fitted(d,labels[0],(220,343,640,39),29,20,True,GOLD,'center');fitted(d,labels[1],(220,400,640,39),29,20,True,MINT,'center')
@@ -184,7 +277,7 @@ def diagram(d,slide,lang,i,key):
     else:
         for j,l in enumerate(labels):
             box(d,180,280+j*90,720,76,NAVY,LILAC,16);fitted(d,l,(198,298+j*90,684,54),42,28,True,GOLD,'center')
-    if typ not in ('direction','reverse','formula') and labels:
+    if typ not in ('direction','reverse','formula','part-tolerance') and labels:
         n=len(labels);tw=890/n
         for j,l in enumerate(labels):fitted(d,l,(95+j*tw,585,tw-12,60),29,19,True,DIM,'center')
 def frame(key,i,lang):
@@ -214,6 +307,7 @@ def main():
             if not args.out:continue
             audio=args.audio/f'{key}-{lang}.m4a' if args.audio else None
             if not audio or not audio.exists():print(f'{key}-{lang}: no recorded audio, MP4 skipped');continue
+            Image.open(files[0]).resize((720,720),Image.Resampling.LANCZOS).save(args.out/f'{key}-{lang}.jpg',quality=86)
             manifest=args.slides/f'{key}-{lang}.txt'
             manifest.write_text(''.join(f"file '{f.resolve()}'\nduration {dur}\n" for f,dur in zip(files,deck['durations']))+f"file '{files[-1].resolve()}'\n")
             video=args.out/f'{key}-{lang}.mp4'

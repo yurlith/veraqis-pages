@@ -11,7 +11,7 @@
           "en": "Electrons are already in the metal"
         },
         "narration": {
-          "ru": "В медном проводнике уже есть свободные электроны. Они движутся и без батарейки. На рисунке положительные ионы образуют решётку, а электроны перемещаются между ними.",
+          "ru": "Внутри меди уже есть электроны. Они движутся и без батарейки. На рисунке электроны отмечены знаком минус.",
           "en": "A copper wire already contains mobile electrons. They move even without a battery. The diagram shows positive ions in a lattice, and electrons moving between them."
         },
         "diagram": "metal",
@@ -27,7 +27,7 @@
           "en": "Motion alone is not current"
         },
         "narration": {
-          "ru": "Без электрического поля через поперечное сечение в среднем переносится одинаковый заряд в обе стороны. Суммарный ток равен нулю. Движение электронов при этом не прекращается.",
+          "ru": "Посмотри на линию в центре. Суммарный ток равен нулю. Движение электронов при этом не прекращается.",
           "en": "Without an electric field, the average charge transferred across a cross section balances in both directions. The net current is zero, but the electrons do not stop moving."
         },
         "diagram": "metal",
@@ -35,7 +35,11 @@
         "labels": [
           "Сечение|Cross section",
           "Равные потоки|Balanced flows"
-        ]
+        ],
+        "explanation": {
+          "ru": "Через сечение за одно и то же время в среднем проходит одинаковый заряд в обоих направлениях. Поэтому суммарный ток равен нулю.",
+          "en": "Equal amounts of charge cross the section in opposite directions on average, so the net current is zero."
+        }
       },
       {
         "title": {
@@ -43,7 +47,7 @@
           "en": "Check in the experiment"
         },
         "narration": {
-          "ru": "В опыте запусти движение частиц и проследи за сечением. В какую сторону переносится больше заряда? Если оба потока уравновешены, тока нет.",
+          "ru": "В опыте запусти движение частиц и проследи за сечением. Если оба потока уравновешены, тока нет.",
           "en": "In the experiment, start the motion and watch the cross section. Which direction carries more charge? If the two flows balance, there is no net current."
         },
         "diagram": "metal",
@@ -72,7 +76,7 @@
           "en": "The source transfers energy"
         },
         "narration": {
-          "ru": "Химические реакции в батарейке поддерживают напряжение между полюсами. При напряжении три вольта на один кулон заряда приходится три джоуля энергии.",
+          "ru": "Батарейка даёт три вольта. На каждый кулон заряда приходится три джоуля энергии.",
           "en": "Chemical reactions maintain a potential difference between the terminals. At three volts, three joules of energy are transferred per coulomb of charge."
         },
         "diagram": "battery",
@@ -88,7 +92,7 @@
           "en": "An open circuit"
         },
         "narration": {
-          "ru": "Если ключ открыт, путь через лампу прерван. Напряжение у источника есть, но установившегося тока через лампу нет.",
+          "ru": "В цепи есть разрыв. Ток через лампу не идёт. А вот напряжение на батарейке осталось.",
           "en": "With the switch open, the path through the lamp is broken. The source still has voltage but there is no steady current through the lamp."
         },
         "diagram": "open",
@@ -104,8 +108,8 @@
           "en": "A closed circuit"
         },
         "narration": {
-          "ru": "Замкни ключ в лаборатории. В модели сопротивление лампы три ома, напряжение три вольта. Сила тока один ампер. Лампа получает энергию и преобразует её в свет и тепло.",
-          "en": "Close the switch in the lab. The model lamp has a resistance of three ohms and the supply is three volts. One ampere flows. The lamp converts energy into light and heat."
+          "ru": "Замкни ключ. В нашей модели ток равен одному амперу. Лампа горит и выделяет тепло.",
+          "en": "The battery supplies three volts. Our lamp has a resistance of three ohms. Close the switch. One amp flows through the lamp, producing light and heat."
         },
         "diagram": "closed",
         "formula": "3 V / 3 Ω = 1 A",
@@ -133,8 +137,8 @@
           "en": "Build a continuous path"
         },
         "narration": {
-          "ru": "Провод соединяет два контакта. Чтобы ток шёл постоянно, нужен путь от одного полюса батарейки через ключ и нагрузку к другому полюсу.",
-          "en": "A wire connects two terminals. Steady current needs a path from one battery terminal, through the switch and load, back to the other terminal."
+          "ru": "Медный провод соединяет две точки. Ток идёт по замкнутому пути. В нашей схеме есть батарейка, ключ и лампа.",
+          "en": "A wire joins two points in the circuit. For a steady current we need a complete path from one battery terminal through the lamp and back to the other terminal."
         },
         "diagram": "open",
         "formula": "I = 0 A",
@@ -149,15 +153,19 @@
           "en": "The field causes drift"
         },
         "narration": {
-          "ru": "Когда цепь замыкается, электрическое поле устанавливается вдоль проводника и вызывает направленный дрейф электронов. Изменение поля распространяется намного быстрее дрейфа.",
+          "ru": "Замкни ключ. В цепи возникает электрическое поле. Оно заставляет электроны двигаться в одном направлении.",
           "en": "After the circuit closes, an electric field is established along the conductor and causes electron drift. The change in field propagates much faster than the electrons drift."
         },
         "diagram": "closed",
         "formula": "",
         "labels": [
-          "Поле|Electric field",
-          "Медленный дрейф|Slow drift"
-        ]
+          "Поле меняется быстро|Field changes quickly",
+          "Дрейф электронов медленный|Slow electron drift"
+        ],
+        "explanation": {
+          "ru": "Поле распространяется по цепи гораздо быстрее, чем отдельные электроны дрейфуют в металле.",
+          "en": "A change of electric field propagates through the circuit much faster than individual electrons drift through the metal."
+        }
       },
       {
         "title": {
@@ -165,15 +173,18 @@
           "en": "Predict, then wire the circuit"
         },
         "narration": {
-          "ru": "Соедини три пары контактов в лаборатории. Оставь ключ разомкнутым, затем замкни. Сравни показания. Не соединяй полюса источника напрямую: это короткое замыкание.",
+          "ru": "Сначала открой ключ. Соедини три пары контактов. Теперь замкни ключ. Сравни показания.",
           "en": "Connect the three pairs of terminals in the lab. Leave the switch open, then close it. Compare readings. Never connect the supply terminals directly: that is a short circuit."
         },
         "diagram": "closed",
         "formula": "I = 1 A",
         "labels": [
-          "Нагрузка ограничивает ток|Load limits current",
-          "Без короткого замыкания|No short circuit"
-        ]
+          "Не соединяй полюса напрямую|Never short the terminals"
+        ],
+        "explanation": {
+          "ru": "В модели лампа ограничивает ток. Нельзя соединять полюса батарейки напрямую.",
+          "en": "The lamp limits the current in this model. Never connect battery terminals directly together."
+        }
       }
     ],
     "durations": [
@@ -194,7 +205,7 @@
           "en": "Two different directions"
         },
         "narration": {
-          "ru": "Во внешней металлической цепи электроны дрейфуют от минуса к плюсу. Условное направление тока противоположно: от плюса к минусу. Две стрелки описывают один процесс.",
+          "ru": "Во внешней металлической цепи электроны дрейфуют от минуса к плюсу. Условное направление тока — от плюса к минусу.",
           "en": "In the external metal circuit electrons drift from negative to positive. Conventional current points the opposite way, from positive to negative. Both arrows describe the same process."
         },
         "diagram": "direction",
@@ -210,14 +221,15 @@
           "en": "An ampere is a coulomb per second"
         },
         "narration": {
-          "ru": "Сила постоянного тока равна заряду, прошедшему через сечение, делённому на время. Три кулона за три секунды означают ток один ампер.",
+          "ru": "Три кулона за три секунды означают ток один ампер.",
           "en": "Steady current is the charge passing through a section divided by time. Three coulombs in three seconds gives one ampere."
         },
         "diagram": "charge",
         "formula": "I = Q / t = 3 C / 3 s = 1 A",
         "labels": [
-          "Заряд|Charge",
-          "Время|Time"
+          "3 C",
+          "3 s",
+          "1 A"
         ]
       },
       {
@@ -226,7 +238,7 @@
           "en": "Reverse polarity"
         },
         "narration": {
-          "ru": "Переверни батарейку в модели. Направления обеих стрелок меняются. При том же напряжении по модулю и неизменном сопротивлении модуль тока остаётся прежним.",
+          "ru": "Переверни батарейку в модели. Направление обеих стрелок меняется.",
           "en": "Reverse the battery in the model. Both arrows reverse. With the same voltage magnitude and unchanged resistance, the current magnitude stays the same."
         },
         "diagram": "reverse",
@@ -255,7 +267,7 @@
           "en": "Component and schematic symbol"
         },
         "narration": {
-          "ru": "Длинная черта батареи обозначает положительный вывод, короткая — отрицательный. Прямоугольник обозначает резистор. Разрыв с рычагом обозначает выключатель.",
+          "ru": "Справа на схеме виден ключ. Что будет, если открыть ключ?",
           "en": "The long battery line denotes the positive terminal; the short line is negative. A rectangle represents a resistor. A gap with a lever represents a switch."
         },
         "diagram": "symbols",
@@ -264,7 +276,11 @@
           "Источник|Source",
           "Резистор|Resistor",
           "Ключ|Switch"
-        ]
+        ],
+        "explanation": {
+          "ru": "У элемента питания длинная черта обозначает плюс, короткая обозначает минус. Прямоугольник на схеме обозначает резистор.",
+          "en": "On the cell symbol the longer line is positive and the shorter line is negative. The rectangle represents a resistor."
+        }
       },
       {
         "title": {
@@ -272,7 +288,7 @@
           "en": "Junctions and crossings"
         },
         "narration": {
-          "ru": "Точка на пересечении проводов означает электрическое соединение. Пересечение без точки в этой схеме соединения не имеет. Проследи за линиями, а не за расположением деталей.",
+          "ru": "Точка на пересечении проводов означает электрическое соединение. Справа точки нет. Там у каждой линии свой путь.",
           "en": "A dot where wires meet indicates a connection. In this diagram a crossing without a dot is not connected. Follow the lines rather than the spatial layout of components."
         },
         "diagram": "junction",
@@ -288,7 +304,7 @@
           "en": "Read a complete circuit"
         },
         "narration": {
-          "ru": "Найди источник, выключатель и резистор. Проследи путь условного тока при замкнутом ключе. Теперь предскажи, что произойдёт при разрыве, и проверь в опыте.",
+          "ru": "Найди на схеме батарейку. Пройди пальцем по всей цепи. Что будет, если открыть ключ?",
           "en": "Find the source, switch and resistor. Trace conventional current when the switch is closed. Predict what happens if the path opens, then verify in the experiment."
         },
         "diagram": "closed",
@@ -317,7 +333,7 @@
           "en": "A difference between two points"
         },
         "narration": {
-          "ru": "Напряжение показывает разность электрических потенциалов. Один вольт соответствует одному джоулю на кулон. Вольтметр всегда сравнивает две точки.",
+          "ru": "Напряжение. Чтобы его найти, нужно сравнить две точки. Для этого есть вольтметр.",
           "en": "Voltage is a difference in electric potential. One volt corresponds to one joule per coulomb. A voltmeter always compares two points."
         },
         "diagram": "voltmeter",
@@ -325,7 +341,11 @@
         "labels": [
           "Красный щуп|Red probe",
           "Чёрный щуп|Black probe"
-        ]
+        ],
+        "explanation": {
+          "ru": "Один вольт соответствует одному джоулю энергии на кулон заряда.",
+          "en": "A volt corresponds to one joule of energy per coulomb of charge."
+        }
       },
       {
         "title": {
@@ -333,8 +353,8 @@
           "en": "The sign of the reading"
         },
         "narration": {
-          "ru": "Прибор вычитает потенциал чёрного щупа из потенциала красного. На батарее шесть вольт. При правильной полярности видим плюс шесть вольт; при перестановке щупов — минус шесть.",
-          "en": "The meter subtracts the black probe potential from the red probe potential. A six volt battery reads positive six volts in one orientation and negative six volts when the probes are swapped."
+          "ru": "На батарее шесть вольт. При правильной полярности видим плюс шесть вольт. При перестановке щупов минус шесть.",
+          "en": "The red probe is on the positive terminal. The reading is six volts. Swap the probes. The meter now reads minus six volts."
         },
         "diagram": "voltmeter",
         "formula": "U = V(red) − V(black)",
@@ -349,7 +369,7 @@
           "en": "Test three connections"
         },
         "narration": {
-          "ru": "В лаборатории получи плюс шесть, минус шесть и ноль вольт. Ноль получится, если оба щупа на одном полюсе. Сам источник от перестановки щупов не изменится.",
+          "ru": "Что будет, если оба щупа поставить в одну точку? Прибор покажет ноль. Попробуй это в модели.",
           "en": "In the lab obtain positive six, negative six and zero volts. Zero occurs if both probes touch the same terminal. Swapping probes does not change the source."
         },
         "diagram": "probe",
@@ -378,7 +398,7 @@
           "en": "What a resistor does"
         },
         "narration": {
-          "ru": "Сопротивление связывает напряжение на резисторе и силу тока через него. При одинаковом напряжении большее сопротивление ограничивает ток сильнее. Измеряем сопротивление в омах.",
+          "ru": "Омы показывают, как сильно резистор мешает току. Резистор ограничивает ток.",
           "en": "Resistance relates the voltage across a resistor to the current through it. At equal voltage, greater resistance limits current more strongly. Resistance is measured in ohms."
         },
         "diagram": "compare",
@@ -386,7 +406,11 @@
         "labels": [
           "3 Ω",
           "6 Ω"
-        ]
+        ],
+        "explanation": {
+          "ru": "Сравнивай резисторы при одинаковом напряжении. При 6 В переход от 3 Ом к 6 Ом уменьшает ток с 2 А до 1 А.",
+          "en": "Keep voltage fixed. At 6 V, increasing resistance from 3 Ω to 6 Ω reduces current from 2 A to 1 A."
+        }
       },
       {
         "title": {
@@ -394,7 +418,7 @@
           "en": "Compare at six volts"
         },
         "narration": {
-          "ru": "При шести вольтах три ома дают два ампера, а шесть ом дают один ампер. Напряжение неизменно, сопротивление удвоилось, ток уменьшился вдвое.",
+          "ru": "Сравни два случая. Три ома дают два ампера. Шесть ом дают один ампер. В обоих случаях у нас шесть вольт.",
           "en": "At six volts, three ohms gives two amperes and six ohms gives one ampere. Voltage is unchanged, resistance doubles and current halves."
         },
         "diagram": "compare",
@@ -410,7 +434,7 @@
           "en": "Make a prediction"
         },
         "narration": {
-          "ru": "Если вместо шести ом поставить двенадцать ом, ток станет половиной ампера. Проверь в лаборатории. Пропорция справедлива для линейных резисторов при неизменных условиях.",
+          "ru": "Теперь поставь двенадцать ом. Раздели шесть на двенадцать. Получится половина ампера.",
           "en": "Replacing six ohms with twelve ohms gives half an ampere. Check the lab. This proportionality applies to linear resistors under unchanged conditions."
         },
         "diagram": "compare",
@@ -439,7 +463,7 @@
           "en": "Three related quantities"
         },
         "narration": {
-          "ru": "Для омического резистора сила тока равна напряжению, делённому на сопротивление. Напряжение получают умножением тока на сопротивление. Сопротивление получают делением напряжения на ненулевой ток.",
+          "ru": "Чтобы найти ток, делим напряжение на число ом. Если известен ток, умножь его на число ом. Получишь напряжение.",
           "en": "For an ohmic resistor, current equals voltage divided by resistance. Voltage equals current times resistance. Resistance equals voltage divided by a nonzero current."
         },
         "diagram": "formula",
@@ -448,7 +472,11 @@
           "U: вольты|U: volts",
           "I: амперы|I: amperes",
           "R: омы|R: ohms"
-        ]
+        ],
+        "explanation": {
+          "ru": "Для омического участка при постоянной температуре ток пропорционален напряжению. При ненулевом токе сопротивление можно найти по формуле R = U / I.",
+          "en": "For an ohmic element at fixed temperature, current is proportional to voltage. For nonzero current use R = U / I."
+        }
       },
       {
         "title": {
@@ -456,7 +484,7 @@
           "en": "Change one variable"
         },
         "narration": {
-          "ru": "Три вольта на трёх омах дают один ампер. Удвоим напряжение при том же сопротивлении: получим два ампера. Вернёмся к шести вольтам и удвоим сопротивление: получим один ампер.",
+          "ru": "Было три вольта. Стало шесть. При тех же трёх омах ток вырос в два раза. Теперь у нас два ампера.",
           "en": "Three volts across three ohms gives one ampere. Doubling voltage at fixed resistance gives two amperes. At six volts, doubling resistance then gives one ampere."
         },
         "diagram": "compare",
@@ -472,7 +500,7 @@
           "en": "Series connection"
         },
         "narration": {
-          "ru": "Два резистора по три ома включены последовательно. Их сопротивления складываются. При шести вольтах ток один ампер в каждой детали, а напряжение на каждой равно трём вольтам.",
+          "ru": "Соединим два резистора в ряд. При шести вольтах ток один ампер в каждой детали, а напряжение на каждой равно трём вольтам.",
           "en": "Two three-ohm resistors are connected in series. Resistances add. At six volts, the same one ampere flows through both and each drops three volts."
         },
         "diagram": "series",
@@ -480,7 +508,11 @@
         "labels": [
           "3 Ω",
           "3 Ω"
-        ]
+        ],
+        "explanation": {
+          "ru": "В последовательной цепи один путь. Сопротивления складываются, а сумма падений напряжения равна напряжению источника.",
+          "en": "A series circuit has one path. Resistances add, and the voltage drops sum to the source voltage."
+        }
       },
       {
         "title": {
@@ -488,7 +520,7 @@
           "en": "Parallel connection"
         },
         "narration": {
-          "ru": "Два резистора по три ома соединены параллельно с источником шесть вольт. На каждой ветви шесть вольт, ток каждой ветви два ампера. Общий ток четыре ампера.",
+          "ru": "Теперь у нас две ветви. В каждой ветви по два ампера. Общий ток четыре ампера.",
           "en": "Two three-ohm resistors are in parallel across six volts. Each branch has six volts and carries two amperes. Total current is four amperes."
         },
         "diagram": "parallel",
@@ -496,7 +528,11 @@
         "labels": [
           "2 A",
           "2 A"
-        ]
+        ],
+        "explanation": {
+          "ru": "Ветви подключены к одной и той же паре узлов. На каждой ветви 6 В. При 3 Ом в каждой ветви течёт 2 А.",
+          "en": "Both branches share the same nodes. Each branch has 6 V across 3 Ω, so each carries 2 A."
+        }
       },
       {
         "title": {
@@ -504,7 +540,7 @@
           "en": "A real source has losses"
         },
         "narration": {
-          "ru": "В модели батареи электродвижущая сила шесть вольт, внутреннее сопротивление один ом, нагрузка два ома. Ток два ампера, на нагрузке четыре вольта. У лампы сопротивление также может меняться с температурой.",
+          "ru": "Внутри источника один ом. Снаружи два ома. Всего три ома. Делим шесть на три. Получаем два ампера. На внешней части цепи четыре вольта.",
           "en": "A battery model has an electromotive force of six volts, one ohm of internal resistance and a two-ohm load. Current is two amperes and load voltage is four volts. A lamp’s resistance can also change with temperature."
         },
         "diagram": "series",
@@ -512,7 +548,11 @@
         "labels": [
           "1 Ω",
           "2 Ω"
-        ]
+        ],
+        "explanation": {
+          "ru": "На внутреннем сопротивлении теряются 2 В. Напряжение на нагрузке равно 6 В − 2 В = 4 В.",
+          "en": "The internal resistance drops 2 V, leaving 6 V − 2 V = 4 V across the load."
+        }
       }
     ],
     "durations": [
@@ -535,7 +575,7 @@
           "en": "First identify the unknown"
         },
         "narration": {
-          "ru": "На резисторе шесть вольт и три ома. Нужно найти ток. Выпиши данные, убедись, что единицы согласованы, и выбери формулу. Не подставляй числа, пока не выбрал неизвестное.",
+          "ru": "На резисторе шесть вольт и три ома. Нужно найти ток. Выпиши данные.",
           "en": "A resistor has six volts across it and a resistance of three ohms. Find the current. Write down the data, check units and choose a formula before substituting."
         },
         "diagram": "formula",
@@ -551,7 +591,7 @@
           "en": "Check by reversing the calculation"
         },
         "narration": {
-          "ru": "Шесть делим на три, получаем два ампера. Умножение двух ампер на три ома должно вернуть шесть вольт. Вторая задача: какой резистор нужен для двадцати миллиампер при шести вольтах?",
+          "ru": "Шесть делим на три, получаем два ампера. Умножение двух ампер на три ома должно вернуть шесть вольт.",
           "en": "Six divided by three gives two amperes. Multiplying two amperes by three ohms must return six volts. Second problem: what resistor gives twenty milliamperes at six volts?"
         },
         "diagram": "formula",
@@ -567,7 +607,7 @@
           "en": "Compare calculation and measurement"
         },
         "narration": {
-          "ru": "Двадцать миллиампер — это две сотых ампера. Делим шесть вольт на две сотых ампера и получаем триста ом. Реши остальные задания без подсказки, а потом проверь их показаниями модели.",
+          "ru": "Как получить двадцать миллиампер? Это две сотых ампера. Делим шесть на две сотых. Ответ — триста ом.",
           "en": "Twenty milliamperes is two hundredths of an ampere. Dividing six volts by that current gives three hundred ohms. Solve the remaining tasks without hints, then compare with the model readings."
         },
         "diagram": "formula",
@@ -596,7 +636,7 @@
           "en": "Power is the rate of energy transfer"
         },
         "narration": {
-          "ru": "Мощность равна произведению напряжения и тока. На нагрузке шесть вольт, ток один ампер. Получаем шесть ватт, то есть шесть джоулей каждую секунду.",
+          "ru": "У нас шесть вольт и один ампер. Умножаем одно число на другое. Получаем шесть ватт.",
           "en": "Power equals voltage times current. Six volts across a load carrying one ampere gives six watts, or six joules every second."
         },
         "diagram": "power",
@@ -608,11 +648,11 @@
       },
       {
         "title": {
-          "ru": "Энергия накапливается со временем",
+          "ru": "За три секунды передано 18 джоулей",
           "en": "Energy accumulates over time"
         },
         "narration": {
-          "ru": "При постоянной мощности шесть ватт за три секунды передаётся восемнадцать джоулей. Ватт измеряет скорость передачи энергии, а джоуль — количество энергии.",
+          "ru": "За каждую секунду лампа получает шесть джоулей. За три секунды получится восемнадцать джоулей.",
           "en": "At constant power of six watts, eighteen joules are transferred in three seconds. Watts measure the rate of energy transfer; joules measure the amount."
         },
         "diagram": "energy",
@@ -629,7 +669,7 @@
           "en": "After switching off"
         },
         "narration": {
-          "ru": "В опыте замкни ключ на три секунды, затем разомкни. Мощность станет нулевой, но счётчик уже переданной энергии сохранит восемнадцать джоулей.",
+          "ru": "Замкни ключ на три секунды. Теперь открой его. Ток исчез.",
           "en": "In the experiment close the switch for three seconds, then open it. Power falls to zero, but the accumulated energy counter keeps eighteen joules."
         },
         "diagram": "energy",
@@ -637,7 +677,11 @@
         "labels": [
           "Питание выключено|Supply off",
           "Энергия не исчезает|Energy counter retained"
-        ]
+        ],
+        "explanation": {
+          "ru": "С отключением источника мощность падает до нуля. Уже переданная за три секунды энергия по-прежнему равна 18 Дж.",
+          "en": "When the source is disconnected the power drops to zero. The energy transferred over the previous three seconds is still 18 J."
+        }
       }
     ],
     "durations": [
@@ -658,7 +702,7 @@
           "en": "Resistors and tolerance"
         },
         "narration": {
-          "ru": "Постоянный резистор задаёт сопротивление. Цветные полосы кодируют номинал и допуск. Коричневый, чёрный, красный и золотой означают один килоом с допуском пять процентов.",
+          "ru": "По цветным полосам можно узнать номинал детали. Здесь у нас одна тысяча ом. Допуск пять процентов.",
           "en": "A fixed resistor sets resistance. Coloured bands encode value and tolerance. Brown, black, red and gold mean one kilo-ohm with five percent tolerance."
         },
         "diagram": "bands",
@@ -676,7 +720,7 @@
           "en": "Variable resistors"
         },
         "narration": {
-          "ru": "Потенциометр имеет два конца дорожки и подвижный контакт. Без нагрузки этот контакт делит напряжение. Четверть дорожки от минуса при шести вольтах даёт полтора вольта.",
+          "ru": "От минуса до контакта двести пятьдесят ом. До плюса семьсот пятьдесят. При шести вольтах на выходе полтора вольта.",
           "en": "A potentiometer has two track ends and a wiper. With no load, the wiper divides voltage. At one quarter of the track above negative, six volts gives one and a half volts."
         },
         "diagram": "pot",
@@ -692,7 +736,7 @@
           "en": "Conductors"
         },
         "narration": {
-          "ru": "Сопротивление проводника зависит от материала, длины и площади сечения. При той же температуре вдвое длиннее означает вдвое больше сопротивления. Вдвое больше площадь — вдвое меньше.",
+          "ru": "Чем длиннее путь, тем труднее току пройти. Если взять более толстую жилу из того же металла, потери при том же токе станут меньше.",
           "en": "Wire resistance depends on material, length and cross-sectional area. At the same temperature, double the length doubles resistance; double the area halves it."
         },
         "diagram": "wire",
@@ -708,7 +752,7 @@
           "en": "Batteries and cell connections"
         },
         "narration": {
-          "ru": "Идеальные одинаковые ячейки при последовательном согласованном соединении складывают напряжения. Две ячейки по полтора вольта дают три вольта. Реальные батареи имеют внутреннее сопротивление. Не соединяй разные батареи.",
+          "ru": "В модели соедини их в ряд, плюс одного с минусом другого. Батарейка даёт три вольта.",
           "en": "Identical ideal cells connected in series aiding each other add voltages. Two one-and-a-half volt cells give three volts. Real batteries have internal resistance. Do not connect different batteries together."
         },
         "diagram": "cells",
@@ -724,7 +768,7 @@
           "en": "Fuses"
         },
         "narration": {
-          "ru": "Плавкая вставка нагревается током и при перегрузке может разорвать цепь. Время срабатывания зависит от тока и характеристик изделия. Лаборатория использует учебную модель, а не таблицу выбора защиты.",
+          "ru": "Ток идёт через тонкую нить. Если ток слишком велик, нить может расплавиться. Время зависит от силы тока.",
           "en": "A fuse link heats under current and can break an overloaded circuit. Trip time depends on current and device characteristics. The lab uses an educational model, not a protection selection chart."
         },
         "diagram": "fuse",
@@ -740,7 +784,7 @@
           "en": "Voltmeter, ammeter, ohmmeter"
         },
         "narration": {
-          "ru": "Вольтметр подключается к двум выводам, амперметр — последовательно в разрыв. Омметр измеряет сопротивление обесточенной отсоединённой детали. Не подключай амперметр напрямую к батарее.",
+          "ru": "Вольты измеряем на двух концах детали. Для измерения тока прибор ставим в разрыв. Для измерения в омах отсоедини деталь от цепи.",
           "en": "Connect a voltmeter across two terminals and an ammeter in series. An ohmmeter measures a disconnected, unpowered component. Never place an ammeter directly across a battery."
         },
         "diagram": "meters",
@@ -773,8 +817,8 @@
           "en": "Losses in a wire"
         },
         "narration": {
-          "ru": "Настоящий провод обладает сопротивлением. При токе в один ампер и сопротивлении провода одна десятая ома падение напряжения равно одной десятой вольта, мощность нагрева — одной десятой ватта.",
-          "en": "A real wire has resistance. At one ampere through a wire of one tenth of an ohm, the voltage drop is one tenth of a volt and heating power is one tenth of a watt."
+          "ru": "Когда идёт ток, медь нагревается. В этом опыте часть энергии уходит на нагрев самой жилы.",
+          "en": "One amp flows through a wire with a resistance of one tenth of an ohm. The voltage drop is one tenth of a volt. The wire releases one tenth of a watt as heat."
         },
         "diagram": "wire",
         "formula": "U = I R = 0.1 V; P = I²R = 0.1 W",
@@ -789,15 +833,19 @@
           "en": "Why a thin wire heats"
         },
         "narration": {
-          "ru": "При одинаковой длине, материале и температуре уменьшение площади сечения увеличивает сопротивление. При одном и том же токе это увеличивает тепловые потери. Реальная температура зависит и от охлаждения.",
+          "ru": "Сравни две жилы из меди. В тонкой жиле выделится больше тепла.",
           "en": "At equal length, material and temperature, reducing cross-sectional area increases resistance. At fixed current this increases heating losses. Actual temperature also depends on cooling."
         },
         "diagram": "wire",
         "formula": "P = I²R",
         "labels": [
-          "Большое сечение|Large area",
-          "Малое сечение|Small area"
-        ]
+          "Тонкая жила|Thinner wire",
+          "Тот же ток и длина|Same current and length"
+        ],
+        "explanation": {
+          "ru": "Здесь одинаковы материал, длина, температура и ток. При меньшей площади сечения сопротивление выше. Поэтому при том же токе выделяется больше тепла за секунду.",
+          "en": "Compare the same material, length, temperature and current. Less cross-sectional area raises resistance and hence heating power at fixed current."
+        }
       },
       {
         "title": {
@@ -805,7 +853,7 @@
           "en": "Temperature does not jump"
         },
         "narration": {
-          "ru": "У меди сопротивление увеличивается с температурой. В лаборатории сравни два сечения, сохраняя остальные параметры и время. После отключения ток прекращается, но провод постепенно остывает.",
+          "ru": "Отключи питание. Ток исчезает сразу. А вот на то, чтобы остыть, нужно время. Смотри на правую часть графика.",
           "en": "Copper resistance increases with temperature. In the lab compare two areas with the other settings and duration unchanged. When switched off, current stops but the wire cools gradually."
         },
         "diagram": "thermal",
@@ -850,7 +898,7 @@
           "en": "Distance and direction"
         },
         "narration": {
-          "ru": "Для длинного тонкого провода при одном ампере на расстоянии один сантиметр поле двадцать микротесла. На расстоянии два сантиметра десять микротесла. Смена направления тока разворачивает поле.",
+          "ru": "Для длинного тонкого провода при одном ампере на расстоянии один сантиметр поле двадцать микротесла. На расстоянии два сантиметра десять микротесла.",
           "en": "For a long thin wire carrying one ampere, the field at one centimetre is twenty microteslas. At two centimetres it is ten microteslas. Reversing current reverses the field."
         },
         "diagram": "field",
@@ -882,14 +930,14 @@
           "en": "From loop to coil"
         },
         "narration": {
-          "ru": "Два почти совпадающих витка с одинаковым направлением тока дают почти удвоенное поле. С противоположными токами их поля в центре компенсируются. Это не означает, что ток исчезает.",
+          "ru": "Два почти совпадающих витка с одинаковым направлением тока дают почти удвоенное поле. С противоположными токами их поля в центре компенсируются.",
           "en": "Two nearly coincident loops carrying equal currents in the same direction nearly double the field. With opposite currents their central fields cancel. That does not mean the current disappears."
         },
         "diagram": "loops",
         "formula": "B ≈ 62.8 µT / 0 µT",
         "labels": [
-          "Согласованно|Same direction",
-          "Встречно|Opposite directions"
+          "Одинаковое направление|Same direction",
+          "Встречные токи|Opposite currents"
         ]
       },
       {
@@ -898,15 +946,19 @@
           "en": "What does the source hold constant?"
         },
         "narration": {
-          "ru": "При постоянном токе удвоение числа одинаковых близких витков удваивает поле. При постоянном напряжении и удвоении сопротивления ток уменьшается вдвое. Число ампер-витков не меняется. Проверь оба случая в модели.",
+          "ru": "Если витков вдвое больше, а ток вдвое меньше, число ампер-витков не меняется. Проверь это в модели.",
           "en": "At fixed current, doubling identical closely spaced turns doubles the field. At fixed voltage, doubling resistance halves the current. The ampere-turns remain unchanged. Test both cases in the model."
         },
         "diagram": "loops",
         "formula": "1 × 1 A = 2 × 0.5 A",
         "labels": [
-          "Ток постоянен|Fixed current",
-          "Напряжение постоянно|Fixed voltage"
-        ]
+          "1 A",
+          "2 × 0.5 A"
+        ],
+        "explanation": {
+          "ru": "Здесь сравниваются близкие одинаковые витки без сердечника. При неизменном напряжении удвоение сопротивления вдвое уменьшает ток. При неизменном токе число витков влияет на поле напрямую.",
+          "en": "Assume closely spaced identical air-core turns. At fixed voltage, doubling resistance halves current. At fixed current, doubling the turns approximately doubles the central field."
+        }
       }
     ],
     "durations": [
@@ -929,7 +981,7 @@
           "en": "An inductor stores field energy"
         },
         "narration": {
-          "ru": "Индуктивность измеряется в генри. При изменении тока катушка создаёт напряжение, связанное со скоростью изменения тока. В идеальной линейной катушке энергия поля равна половине индуктивности, умноженной на квадрат тока.",
+          "ru": "Катушка мешает току резко меняться. Чем больше её индуктивность, тем больше энергии она хранит при том же токе.",
           "en": "Inductance is measured in henries. A changing current produces voltage across an inductor. In an ideal linear inductor, field energy equals half the inductance times the current squared."
         },
         "diagram": "coil",
@@ -945,7 +997,7 @@
           "en": "Current rises gradually"
         },
         "narration": {
-          "ru": "Резистор и катушка соединены последовательно. После подачи постоянного напряжения ток растёт постепенно. Через одну постоянную времени он достигает примерно шестидесяти трёх процентов установившегося значения.",
+          "ru": "После подачи постоянного напряжения ток растёт постепенно. Через одну постоянную времени он достигает примерно шестидесяти трёх процентов установившегося значения.",
           "en": "A resistor and an inductor are connected in series. When DC voltage is applied, current rises gradually. At one time constant it reaches approximately sixty-three percent of its final value."
         },
         "diagram": "rl",
@@ -953,7 +1005,11 @@
         "labels": [
           "Нарастание|Rise",
           "Одна постоянная времени|One time constant"
-        ]
+        ],
+        "explanation": {
+          "ru": "Постоянная времени равна индуктивности, делённой на полное сопротивление последовательной цепи. При включении с нулевого тока за это время он достигает 63,2 % установившегося значения.",
+          "en": "The time constant equals inductance divided by total series resistance. Starting at zero, current reaches 63.2% of its final value in one time constant."
+        }
       },
       {
         "title": {
@@ -961,7 +1017,7 @@
           "en": "Remove the supply, keep the path"
         },
         "narration": {
-          "ru": "Переключатель лаборатории убирает источник, но оставляет замкнутый контур с резистором и катушкой. Ток в идеальной катушке не скачет. Он постепенно уменьшается, энергия магнитного поля превращается в тепло.",
+          "ru": "Источник отключили, но путь для тока остался. Смотри, как плавно падает ток. Энергия поля переходит в тепло.",
           "en": "The lab changeover removes the source but keeps a closed resistor-inductor loop. Ideal inductor current does not jump. It gradually decreases as magnetic field energy is converted to heat."
         },
         "diagram": "decay",
@@ -977,8 +1033,8 @@
           "en": "Check the model, not mains power"
         },
         "narration": {
-          "ru": "В лаборатории меняй индуктивность и сопротивление отдельно. Удвоение индуктивности удваивает постоянную времени. Не размыкай реальную цепь с током в катушке: здесь скачки напряжения и дуга не моделируются.",
-          "en": "In the lab change inductance and resistance separately. Doubling inductance doubles the time constant. Do not interrupt a real energized inductor: voltage spikes and arcing are outside this model."
+          "ru": "Удвой индуктивность. Теперь ток меняется медленнее. Выполняй этот опыт только в модели. Не разрывай реальную цепь под током.",
+          "en": "In the simulation, double the inductance and keep resistance fixed. The time constant doubles. Never open a live inductor circuit in a real experiment."
         },
         "diagram": "rl",
         "formula": "τ = L / R",
@@ -993,6 +1049,827 @@
       17,
       16,
       16
+    ]
+  },
+  "part-fixed": {
+    "title": {
+      "ru": "Постоянный резистор",
+      "en": "Fixed resistor"
+    },
+    "slides": [
+      {
+        "title": {
+          "ru": "Постоянный резистор",
+          "en": "Fixed resistor"
+        },
+        "narration": {
+          "ru": "Резистор ограничивает ток. Возьмём источник на шесть вольт. Чем больше номинал резистора, тем меньше ток.",
+          "en": "A resistor limits current in a circuit. With constant voltage, greater resistance gives less current. Electrical energy is converted to heat."
+        },
+        "diagram": "part-fixed",
+        "formula": "I = U / R",
+        "labels": [
+          "6 V",
+          "100 Ω → 60 mA",
+          "300 Ω → 20 mA"
+        ]
+      },
+      {
+        "title": {
+          "ru": "Подбери сопротивление",
+          "en": "Choose the resistance"
+        },
+        "narration": {
+          "ru": "Как получить двадцать миллиампер? Это две сотых ампера. Делим шесть на две сотых. Ответ — триста ом.",
+          "en": "We need twenty milliamperes from six volts. Convert milliamperes to amperes, divide voltage by current and check the result in the experiment."
+        },
+        "diagram": "part-fixed",
+        "formula": "R = 6 V / 0.020 A = 300 Ω",
+        "labels": [
+          "20 mA = 0.020 A",
+          "300 Ω"
+        ]
+      }
+    ],
+    "durations": [
+      12,
+      12
+    ]
+  },
+  "part-bands": {
+    "title": {
+      "ru": "Цветные полосы",
+      "en": "Colour bands"
+    },
+    "slides": [
+      {
+        "title": {
+          "ru": "Цветные полосы",
+          "en": "Colour bands"
+        },
+        "narration": {
+          "ru": "Красный цвет означает, что десять нужно умножить на сто. Золотая означает допуск пять процентов.",
+          "en": "Brown and black encode the digits one and zero. Red means a multiplier of one hundred. Gold means five percent tolerance."
+        },
+        "diagram": "bands",
+        "formula": "10 × 100 = 1000 Ω",
+        "labels": [
+          "1 · Коричневая|Brown",
+          "0 · Чёрная|Black",
+          "×100 · Красная|Red",
+          "±5% · Золотая|Gold"
+        ],
+        "explanation": {
+          "ru": "Коричневая полоса даёт цифру 1, чёрная — 0. Красная умножает 10 на 100, золотая задаёт допуск ±5 %.",
+          "en": "Brown gives 1 and black gives 0. Red multiplies 10 by 100 and gold sets a tolerance of ±5%."
+        }
+      },
+      {
+        "title": {
+          "ru": "Номинал и допуск",
+          "en": "Nominal value and tolerance"
+        },
+        "narration": {
+          "ru": "Номинал один килоом. Пять процентов от тысячи ом составляют пятьдесят ом. Допустимый диапазон от девятисот пятидесяти до тысячи пятидесяти ом.",
+          "en": "The nominal value is one kilo-ohm. Five percent of a thousand ohms is fifty ohms. The tolerance range is nine hundred fifty to one thousand fifty ohms."
+        },
+        "diagram": "part-tolerance",
+        "formula": "1000 Ω ± 50 Ω",
+        "labels": [
+          "950 Ω",
+          "1000 Ω",
+          "1050 Ω"
+        ]
+      }
+    ],
+    "durations": [
+      12,
+      14
+    ]
+  },
+  "part-pot": {
+    "title": {
+      "ru": "Три вывода потенциометра",
+      "en": "Three potentiometer terminals"
+    },
+    "slides": [
+      {
+        "title": {
+          "ru": "Три вывода потенциометра",
+          "en": "Three potentiometer terminals"
+        },
+        "narration": {
+          "ru": "У этой детали три вывода. Два по краям и один в середине. Двигай контакт и следи за тем, как меняется напряжение.",
+          "en": "The track between the end terminals is one kilo-ohm. A movable wiper divides it. With no external load, output voltage depends on wiper position."
+        },
+        "diagram": "pot",
+        "formula": "R₁ + R₂ = 1000 Ω",
+        "labels": [
+          "Дорожка|Track",
+          "Подвижный контакт|Wiper"
+        ]
+      },
+      {
+        "title": {
+          "ru": "Четверть напряжения",
+          "en": "One quarter of the voltage"
+        },
+        "narration": {
+          "ru": "От минуса до контакта двести пятьдесят ом. До плюса семьсот пятьдесят. При шести вольтах на выходе полтора вольта.",
+          "en": "From negative to the wiper is two hundred fifty ohms. To positive is seven hundred fifty. With six volts applied, output is one and a half volts."
+        },
+        "diagram": "part-pot",
+        "formula": "U₂ = 6 × 250 / 1000 = 1.5 V",
+        "labels": [
+          "250 Ω",
+          "750 Ω"
+        ]
+      }
+    ],
+    "durations": [
+      13,
+      14
+    ]
+  },
+  "part-ntc": {
+    "title": {
+      "ru": "Сопротивление датчика при нагреве",
+      "en": "NTC thermistor"
+    },
+    "slides": [
+      {
+        "title": {
+          "ru": "Сопротивление датчика при нагреве",
+          "en": "NTC thermistor"
+        },
+        "narration": {
+          "ru": "Нагреем датчик. В модели при двадцати пяти градусах оно равно десяти килоомам.",
+          "en": "This type of thermistor is called an N T C thermistor. Its resistance falls as it gets warmer. At twenty five degrees Celsius it measures ten thousand ohms."
+        },
+        "diagram": "part-ntc",
+        "formula": "R(25 °C) = 10 kΩ",
+        "labels": [
+          "25 °C",
+          "10 kΩ"
+        ],
+        "explanation": {
+          "ru": "У датчика NTC сопротивление падает с ростом температуры. В модели при 25 °C оно равно 10 кОм, при 40 °C примерно 5,3 кОм.",
+          "en": "NTC resistance falls as temperature rises. The model changes from 10 kΩ at 25 °C to about 5.3 kΩ at 40 °C."
+        }
+      },
+      {
+        "title": {
+          "ru": "Температура меняет ток",
+          "en": "Temperature changes current"
+        },
+        "narration": {
+          "ru": "При шести вольтах ток уже больше одного миллиампера. Самонагрев не учитываем.",
+          "en": "At forty degrees Celsius resistance is about five point three kilo-ohms. With six volts, current exceeds one milliampere. The model ignores self-heating."
+        },
+        "diagram": "part-ntc",
+        "formula": "R ≈ 5.30 kΩ     I ≈ 1.132 mA",
+        "labels": [
+          "25 °C → 0.6 mA",
+          "40 °C → 1.132 mA"
+        ]
+      }
+    ],
+    "durations": [
+      12,
+      12
+    ]
+  },
+  "part-rating": {
+    "title": {
+      "ru": "Сопротивление и мощность",
+      "en": "Resistance and power rating"
+    },
+    "slides": [
+      {
+        "title": {
+          "ru": "Сопротивление и мощность",
+          "en": "Resistance and power rating"
+        },
+        "narration": {
+          "ru": "На резисторе сто ом. Делим квадрат напряжения на сто. Получаем чуть больше трети ватта.",
+          "en": "Two resistors can have equal resistance but different power ratings. Six volts across one hundred ohms dissipates zero point three six watts."
+        },
+        "diagram": "part-rated",
+        "formula": "P = U² / R = 36 / 100 = 0.36 W",
+        "labels": [
+          "100 Ω",
+          "6 V"
+        ]
+      },
+      {
+        "title": {
+          "ru": "Запас мощности в модели",
+          "en": "Power margin in the model"
+        },
+        "narration": {
+          "ru": "В учебной задаче нужен двойной запас. Ноль целых семьдесят две сотых ватта. Из вариантов подходит один ватт. Ток не меняется.",
+          "en": "This exercise asks for a twofold margin: zero point seven two watts. One watt is the smallest suitable option. Current stays unchanged."
+        },
+        "diagram": "part-rated",
+        "formula": "2 × 0.36 W = 0.72 W   →   min 1 W",
+        "labels": [
+          "0.25 W",
+          "0.5 W",
+          "1 W",
+          "2 W"
+        ],
+        "explanation": {
+          "ru": "Требуется минимум 0,72 Вт. Подходят 1 и 2 Вт. Самый маленький подходящий номинал среди предложенных — 1 Вт.",
+          "en": "The example requires at least 0.72 W. Both 1 W and 2 W meet it. The smallest suitable option is 1 W."
+        }
+      }
+    ],
+    "durations": [
+      12,
+      12
+    ]
+  },
+  "part-insulator": {
+    "title": {
+      "ru": "Проводник и изолятор",
+      "en": "Conductor and insulator"
+    },
+    "slides": [
+      {
+        "title": {
+          "ru": "Проводник и изолятор",
+          "en": "Conductor and insulator"
+        },
+        "narration": {
+          "ru": "В меди есть свободные электроны. Через сухой пластик ток почти не идёт. В этой модели пластик даёт разрыв цепи.",
+          "en": "Copper has mobile electrons. Dry plastic and glass conduct much less under ordinary conditions. The model represents metal as a wire and insulation as an open circuit."
+        },
+        "diagram": "part-insulator",
+        "formula": "Cu → 2 A      PVC → 0 A",
+        "labels": [
+          "Медь|Copper",
+          "Пластик|Plastic"
+        ]
+      },
+      {
+        "title": {
+          "ru": "Замкни путь",
+          "en": "Complete the path"
+        },
+        "narration": {
+          "ru": "Выбери медь. Шесть вольт делим на три ома. Получаем два ампера.",
+          "en": "Replace the gap with copper. With six volts across a three ohm resistor, the current is two amps. Try it in the simulator."
+        },
+        "diagram": "part-insulator",
+        "formula": "I = 6 / 3 = 2 A",
+        "labels": [
+          "Проводит|Conducting",
+          "Разрыв|Open"
+        ]
+      }
+    ],
+    "durations": [
+      14,
+      12
+    ]
+  },
+  "part-length": {
+    "title": {
+      "ru": "Учитывай оба провода",
+      "en": "Count both leads"
+    },
+    "slides": [
+      {
+        "title": {
+          "ru": "Учитывай оба провода",
+          "en": "Count both leads"
+        },
+        "narration": {
+          "ru": "Ток проходит к нагрузке и обратно. Если каждый медный провод имеет длину двадцать метров, общая длина сорок метров.",
+          "en": "Current travels to the load and back. Two copper leads of twenty metres each give forty metres in total. Both resistances add."
+        },
+        "diagram": "part-length",
+        "formula": "R = 2ρℓ / A",
+        "labels": [
+          "ℓ = 20 m",
+          "A = 1 mm²"
+        ]
+      },
+      {
+        "title": {
+          "ru": "Что изменится при укорочении?",
+          "en": "What changes when leads shorten?"
+        },
+        "narration": {
+          "ru": "При длине двадцать метров на нагрузке около четырёх целых девяти десятых вольта. При пяти метрах около пяти целых семи десятых.",
+          "en": "With twenty metres per lead, load voltage is about four point nine volts. With five metres per lead it is about five point seven volts."
+        },
+        "diagram": "part-length",
+        "formula": "Cu, 1 mm²     U ≈ 4.879 V → 5.674 V",
+        "labels": [
+          "20 m → 4.879 V",
+          "5 m → 5.674 V"
+        ]
+      }
+    ],
+    "durations": [
+      12,
+      13
+    ]
+  },
+  "part-area": {
+    "title": {
+      "ru": "Сечение и материал",
+      "en": "Cross-section and material"
+    },
+    "slides": [
+      {
+        "title": {
+          "ru": "Сечение и материал",
+          "en": "Cross-section and material"
+        },
+        "narration": {
+          "ru": "Сравни медь и алюминий. Чем толще жила, тем меньше потери.",
+          "en": "Resistance rises with material resistivity and length, and falls when cross-section increases. Aluminium has higher resistance than copper for equal dimensions."
+        },
+        "diagram": "wire",
+        "formula": "R = ρℓ / A",
+        "labels": [
+          "Cu: 0.01724 Ω·mm²/m",
+          "Al: 0.0282 Ω·mm²/m"
+        ]
+      },
+      {
+        "title": {
+          "ru": "Сравни площади",
+          "en": "Compare cross-sections"
+        },
+        "narration": {
+          "ru": "Увеличь площадь сечения с полутора до двух с половиной квадратных миллиметров. Сравни потери в модели.",
+          "en": "In this model, one and a half square millimetres gives a drop above half a volt. Two and a half gives less. This is not cable safety sizing."
+        },
+        "diagram": "part-area",
+        "formula": "Al, 2 × 10 m     ΔU: 0.668 V → 0.420 V",
+        "labels": [
+          "1.5 mm²",
+          "2.5 mm²"
+        ]
+      }
+    ],
+    "durations": [
+      12,
+      14
+    ]
+  },
+  "part-cells": {
+    "title": {
+      "ru": "Напряжение отдельных элементов",
+      "en": "Individual cell voltage"
+    },
+    "slides": [
+      {
+        "title": {
+          "ru": "Напряжение отдельных элементов",
+          "en": "Individual cell voltage"
+        },
+        "narration": {
+          "ru": "У каждого элемента напряжение без нагрузки полтора вольта. Соединим три элемента в ряд в нашей модели.",
+          "en": "Each cell has an unloaded voltage of one and a half volts. Three identical series-aiding cells provide four and a half volts."
+        },
+        "diagram": "part-cells",
+        "formula": "1.5 + 1.5 + 1.5 = 4.5 V",
+        "labels": [
+          "3 × 1.5 V"
+        ]
+      },
+      {
+        "title": {
+          "ru": "Подключаем нагрузку",
+          "en": "Connect the load"
+        },
+        "narration": {
+          "ru": "Внутреннее сопротивление всей батареи три четверти ома. При нагрузке шесть ом получаем две трети ампера. На нагрузке остаются четыре вольта.",
+          "en": "The pack internal resistance is three quarters of an ohm. With a six-ohm load, current is two thirds of an ampere. Four volts remain across the load."
+        },
+        "diagram": "part-cellload",
+        "formula": "I = 4.5 / (6 + 0.75) ≈ 0.667 A",
+        "labels": [
+          "0.75 Ω",
+          "6 Ω",
+          "4 V"
+        ]
+      }
+    ],
+    "durations": [
+      12,
+      14
+    ]
+  },
+  "part-sag": {
+    "title": {
+      "ru": "Внутреннее сопротивление",
+      "en": "Internal resistance"
+    },
+    "slides": [
+      {
+        "title": {
+          "ru": "Внутреннее сопротивление",
+          "en": "Internal resistance"
+        },
+        "narration": {
+          "ru": "У четырёх элементов суммарное внутреннее сопротивление один ом. Без нагрузки напряжение шесть вольт. При протекании тока часть напряжения теряется внутри.",
+          "en": "Four cells have one ohm of combined internal resistance. Open-circuit voltage is six volts. When current flows, some voltage drops internally."
+        },
+        "diagram": "part-cellload",
+        "formula": "U = U₀ − I r",
+        "labels": [
+          "6 V",
+          "r = 1 Ω"
+        ]
+      },
+      {
+        "title": {
+          "ru": "Получаем пять вольт",
+          "en": "Obtain five volts"
+        },
+        "narration": {
+          "ru": "Пять ом нагрузки вместе с одним омом внутри дают шесть ом. Ток один ампер. Внутреннее падение один вольт. На выходе пять.",
+          "en": "Five ohms of load plus one ohm internally gives six ohms. Current is one ampere. Internal drop is one volt, leaving five at the terminals."
+        },
+        "diagram": "part-cellload",
+        "formula": "U = 6 − 1 × 1 = 5 V",
+        "labels": [
+          "1 Ω",
+          "5 Ω",
+          "5 V"
+        ]
+      }
+    ],
+    "durations": [
+      12,
+      13
+    ]
+  },
+  "part-pack": {
+    "title": {
+      "ru": "Последовательно или параллельно",
+      "en": "Series or parallel"
+    },
+    "slides": [
+      {
+        "title": {
+          "ru": "Последовательно или параллельно",
+          "en": "Series or parallel"
+        },
+        "narration": {
+          "ru": "При параллельном соединении двух одинаковых элементов напряжение одинаковое, а ток делится поровну. Не собирай реальные батареи.",
+          "en": "In the series model voltages add. In parallel, identical cells have the same voltage and share current equally. Do not build real battery packs."
+        },
+        "diagram": "part-pack",
+        "formula": "U₀: 3 V / 1.5 V",
+        "labels": [
+          "Последовательно|Series",
+          "Параллельно|Parallel"
+        ]
+      },
+      {
+        "title": {
+          "ru": "Ток каждой ветви",
+          "en": "Current in each branch"
+        },
+        "narration": {
+          "ru": "Весь ток делится на две равные части. Сложи оба числа на экране.",
+          "en": "In the parallel model, the load draws zero point four eight amperes. Each cell supplies half, zero point two four amperes."
+        },
+        "diagram": "part-pack",
+        "formula": "I = 0.24 + 0.24 = 0.48 A",
+        "labels": [
+          "R = 3 Ω",
+          "U = 1.44 V"
+        ]
+      }
+    ],
+    "durations": [
+      13,
+      12
+    ]
+  },
+  "part-capacity": {
+    "title": {
+      "ru": "Ампер-час измеряет заряд",
+      "en": "An ampere-hour measures charge"
+    },
+    "slides": [
+      {
+        "title": {
+          "ru": "Ампер-час измеряет заряд",
+          "en": "An ampere-hour measures charge"
+        },
+        "narration": {
+          "ru": "Ток измеряют в амперах. За час при токе в один ампер проходит один ампер-час.",
+          "en": "Amperes measure current. Ampere-hours measure charge that can be delivered. They are different quantities. One ampere-hour equals three thousand six hundred coulombs."
+        },
+        "diagram": "part-capacity",
+        "formula": "1 Ah = 3600 C",
+        "labels": [
+          "Ток|Current",
+          "Заряд|Charge"
+        ]
+      },
+      {
+        "title": {
+          "ru": "Идеальная оценка времени",
+          "en": "Ideal runtime estimate"
+        },
+        "narration": {
+          "ru": "Делим два ампер-часа на половину ампера. Получаем четыре часа. Это оценка для постоянного тока.",
+          "en": "Six volts across twelve ohms gives half an ampere. Two ampere-hours gives four hours. Real runtime depends on operating conditions."
+        },
+        "diagram": "part-capacity",
+        "formula": "t = 2 Ah / 0.5 A = 4 h",
+        "labels": [
+          "0.5 A",
+          "2 Ah",
+          "4 h"
+        ],
+        "explanation": {
+          "ru": "Расчёт предполагает постоянный ток и полностью доступную ёмкость. Температура и напряжение отключения могут изменить время работы.",
+          "en": "This estimate assumes constant current and full usable capacity. Temperature and cutoff voltage can change runtime."
+        }
+      }
+    ],
+    "durations": [
+      12,
+      12
+    ]
+  },
+  "part-normal": {
+    "title": {
+      "ru": "Вставка стоит в цепи последовательно",
+      "en": "The link is in series"
+    },
+    "slides": [
+      {
+        "title": {
+          "ru": "Вставка стоит в цепи последовательно",
+          "en": "The link is in series"
+        },
+        "narration": {
+          "ru": "Ток идёт через тонкую нить. Если она сильно нагреется, то расплавится.",
+          "en": "The same current passes through the fuse link and load. Under overload the link heats and may open the path. This model has an illustrative threshold."
+        },
+        "diagram": "part-fuse",
+        "formula": "I₁ = I₂",
+        "labels": [
+          "Замкнуто|Intact",
+          "Разрыв|Blown"
+        ]
+      },
+      {
+        "title": {
+          "ru": "От двух ампер к нулю",
+          "en": "From two amperes to zero"
+        },
+        "narration": {
+          "ru": "При шести вольтах и трёх омах начальный ток два ампера. В учебной модели за секунду вставка перегорает. После разрыва ток ноль.",
+          "en": "Six volts across three ohms initially gives two amperes. In this teaching model the link opens within one second. Once open, current is zero."
+        },
+        "diagram": "part-fuse",
+        "formula": "2 A → 0 A",
+        "labels": [
+          "t = 0 s",
+          "t = 1 s"
+        ]
+      }
+    ],
+    "durations": [
+      13,
+      13
+    ]
+  },
+  "part-pulse": {
+    "title": {
+      "ru": "Нагрев требует времени",
+      "en": "Heating takes time"
+    },
+    "slides": [
+      {
+        "title": {
+          "ru": "Нагрев требует времени",
+          "en": "Heating takes time"
+        },
+        "narration": {
+          "ru": "Холодная вставка нагревается постепенно. При коротком импульсе она может не достигнуть порога. Шкала модели показывает долю условного порога, не температуру.",
+          "en": "A cold fuse link heats gradually. A short pulse may not reach its threshold. The model shows a fraction of the illustrative threshold, not temperature."
+        },
+        "diagram": "part-fusecurve",
+        "formula": "h(t) = 2(1 − exp(−t/τ))",
+        "labels": [
+          "I = 2 A",
+          "τ = 1 s"
+        ]
+      },
+      {
+        "title": {
+          "ru": "Граница срабатывания",
+          "en": "Trip boundary"
+        },
+        "narration": {
+          "ru": "Сравни два момента. Через шесть десятых секунды ток ещё идёт. Через семь десятых секунды тока уже нет.",
+          "en": "At two amperes, the model reaches threshold after about zero point six nine three seconds. Test zero point six and zero point seven seconds."
+        },
+        "diagram": "part-fusecurve",
+        "formula": "0.6 s → I = 2 A     0.7 s → I = 0 A",
+        "labels": [
+          "0.693 s",
+          "h = 1"
+        ],
+        "explanation": {
+          "ru": "Для данной модели при 2 А и постоянной времени 1 с порог достигается через 0,693 с. У реальных предохранителей используют характеристики изготовителя.",
+          "en": "At 2 A with a one-second time constant this model reaches the threshold after 0.693 s. Actual fuse curves are specified by manufacturers."
+        }
+      }
+    ],
+    "durations": [
+      13,
+      13
+    ]
+  },
+  "part-delay": {
+    "title": {
+      "ru": "Быстрая и замедленная вставка",
+      "en": "Fast and delayed links"
+    },
+    "slides": [
+      {
+        "title": {
+          "ru": "Быстрая и замедленная вставка",
+          "en": "Fast and delayed links"
+        },
+        "narration": {
+          "ru": "Пусть ток один и тот же. Одна нить быстро нагревается. Другой нужно больше времени. Сравни обе кривые.",
+          "en": "At the same current and pulse length, compare two illustrative models. The fast link reaches threshold earlier, the delayed one later. Real characteristics are manufacturer-specific."
+        },
+        "diagram": "part-delay",
+        "formula": "I = 2 A; t = 0.5 s",
+        "labels": [
+          "τ = 0.3 s",
+          "τ = 2 s"
+        ]
+      },
+      {
+        "title": {
+          "ru": "Сработает или выдержит?",
+          "en": "Trip or survive?"
+        },
+        "narration": {
+          "ru": "Через полсекунды первая нить уже перегорела. Вторая ещё цела. Сама по себе нить не восстановится.",
+          "en": "For a half-second pulse, the fast link has opened. The delayed link in the model stays below threshold. A blown fuse does not reset itself."
+        },
+        "diagram": "part-delay",
+        "formula": "t: 0.208 s < 0.5 s < 1.386 s",
+        "labels": [
+          "Быстрая|Fast",
+          "Замедленная|Delayed"
+        ]
+      }
+    ],
+    "durations": [
+      13,
+      13
+    ]
+  },
+  "part-meter0": {
+    "title": {
+      "ru": "Вольтметр сравнивает точки",
+      "en": "A voltmeter compares two points"
+    },
+    "slides": [
+      {
+        "title": {
+          "ru": "Вольтметр сравнивает точки",
+          "en": "A voltmeter compares two points"
+        },
+        "narration": {
+          "ru": "Сравним две точки цепи. Для этого нужен вольтметр. В модели он не берёт ток из цепи.",
+          "en": "A voltmeter measures potential difference between two probes. An ideal meter draws no current from the circuit. Connect it across the load."
+        },
+        "diagram": "part-meterV",
+        "formula": "U = φ₁ − φ₂",
+        "labels": [
+          "Параллельно резистору|Across the resistor"
+        ]
+      },
+      {
+        "title": {
+          "ru": "Проверка шести вольт",
+          "en": "Check six volts"
+        },
+        "narration": {
+          "ru": "Коснись обоих концов резистора. Прибор покажет шесть вольт. Поменяй контакты местами, и знак изменится.",
+          "en": "Choose voltage mode and both resistor terminals. Turn on the virtual supply. The load reads six volts. Swapping probes reverses the sign."
+        },
+        "diagram": "part-meterV",
+        "formula": "U = +6 V",
+        "labels": [
+          "6 Ω",
+          "6 V"
+        ]
+      }
+    ],
+    "durations": [
+      12,
+      12
+    ]
+  },
+  "part-meter1": {
+    "title": {
+      "ru": "Амперметр измеряет ток через себя",
+      "en": "An ammeter measures current through itself"
+    },
+    "slides": [
+      {
+        "title": {
+          "ru": "Амперметр измеряет ток через себя",
+          "en": "An ammeter measures current through itself"
+        },
+        "narration": {
+          "ru": "Для измерения тока нужен амперметр. Через него идёт весь ток цепи. Никогда не ставь его прямо между полюсами батареи.",
+          "en": "An ammeter goes in series in a break in the circuit. The ideal meter has zero resistance. Connecting it across a supply can cause a short circuit."
+        },
+        "diagram": "part-meterA",
+        "formula": "I = U / R",
+        "labels": [
+          "Последовательно с резистором|In series with the resistor"
+        ],
+        "explanation": {
+          "ru": "Амперметр включается последовательно с нагрузкой. Модель блокирует подключение поперёк источника, поскольку это привело бы к короткому замыканию.",
+          "en": "Place the ammeter in series. The model blocks a connection directly across the supply because that would cause a short circuit."
+        }
+      },
+      {
+        "title": {
+          "ru": "Проверка одного ампера",
+          "en": "Check one ampere"
+        },
+        "narration": {
+          "ru": "Отключи питание в модели. Поставь прибор в разрыв цепи. Включи питание. Шесть вольт делим на шесть ом. Получаем один ампер.",
+          "en": "In the simulator switch power off, select current mode, insert the meter in series, then enable the virtual supply. Six volts across six ohms gives one ampere."
+        },
+        "diagram": "part-meterA",
+        "formula": "I = 6 V / 6 Ω = 1 A",
+        "labels": [
+          "6 Ω",
+          "1 A"
+        ]
+      }
+    ],
+    "durations": [
+      14,
+      14
+    ]
+  },
+  "part-meter2": {
+    "title": {
+      "ru": "Омметр имеет собственный источник",
+      "en": "An ohmmeter has its own source"
+    },
+    "slides": [
+      {
+        "title": {
+          "ru": "Омметр имеет собственный источник",
+          "en": "An ohmmeter has its own source"
+        },
+        "narration": {
+          "ru": "Измеряем только обесточенную, изолированную деталь. Внешнее питание должно быть отключено.",
+          "en": "An ohmmeter measures resistance using its own test current. Measure only an unpowered, isolated component. External power must be disconnected."
+        },
+        "diagram": "part-meterO",
+        "formula": "R = U / I",
+        "labels": [
+          "Источник отсоединён|Supply isolated"
+        ]
+      },
+      {
+        "title": {
+          "ru": "Получаем шесть ом",
+          "en": "Obtain six ohms"
+        },
+        "narration": {
+          "ru": "Тестовый ток один миллиампер. На резисторе шесть милливольт. Делим шесть тысячных вольта на одну тысячную ампера и получаем шесть ом.",
+          "en": "Test current is one milliampere. The resistor drops six millivolts. Divide six thousandths of a volt by one thousandth of an ampere to obtain six ohms."
+        },
+        "diagram": "part-meterO",
+        "formula": "R = 0.006 / 0.001 = 6 Ω",
+        "labels": [
+          "1 mA",
+          "6 mV"
+        ]
+      }
+    ],
+    "durations": [
+      12,
+      13
     ]
   }
 }

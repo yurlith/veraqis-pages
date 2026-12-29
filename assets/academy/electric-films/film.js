@@ -7,7 +7,7 @@ const pending=new WeakMap();
 let data;
 function load(){
   return data??=(Promise.all(['decks.json','media.json'].map(async name=>{
-    const res=await fetch(BASE+name);if(!res.ok)throw Error(name);return res.json()
+    const res=await fetch(BASE+name+'?v=2');if(!res.ok)throw Error(name);return res.json()
   })));
 }
 function node(parent,tag,text='',cls=''){
@@ -16,7 +16,58 @@ function node(parent,tag,text='',cls=''){
 function button(parent,text,action){
   const b=node(parent,'button',text);b.type='button';b.addEventListener('click',action);return b
 }
+// Read the localized script independently of the embedded recording. Only local
+// voices in the page language are eligible. Advance on speech end, not a timer.
+let activeReader;
+function readSlides(root,movie,deck,starts,chapters,status){
+  const synth=globalThis.speechSynthesis;
+  if(!synth||!globalThis.SpeechSynthesisUtterance)return;
+  const normal=status.textContent;
+  const label=T('Читать голосом устройства','Read with device voice');
+  let current=null;
+  const control=button(chapters,label,()=>{
+    if(activeReader?.root===root){cancel();return}
+    const voice=synth.getVoices().find(v=>v.localService&&v.lang.toLowerCase().split(/[-_]/)[0]===lang);
+    if(!voice){
+      status.textContent=T('На устройстве нет доступного русского голоса. Можно открыть сценарий ниже.','No local English voice is available. Open the script below.');
+      return;
+    }
+    activeReader?.cancel();
+    document.querySelectorAll('.vq-film video').forEach(v=>v.pause());
+    activeReader={root,cancel};
+    control.textContent=T('Остановить чтение','Stop reading');
+    status.textContent=T('Читает устройство. Слайды сменяются после каждой реплики.','Your device is reading. The slides advance after each passage.');
+    let i=movie.ended?0:Math.max(0,starts.findLastIndex(t=>movie.currentTime>=t));
+    function read(){
+      if(i>=starts.length||!root.isConnected){cancel();return}
+      const u=new SpeechSynthesisUtterance(deck.slides[i].narration[lang]);
+      u.lang=voice.lang;u.voice=voice;u.rate=.96;
+      current=u;
+      movie.currentTime=starts[i]+.1;
+      u.onend=()=>{if(current===u){i++;read()}};
+      u.onerror=()=>{if(current===u){cancel();status.textContent=T('Чтение прервано. Сценарий доступен ниже.','Reading stopped. The script is available below.')}};
+      synth.speak(u);
+    }
+    if(movie.readyState)read();
+    else{
+      const owner=activeReader;
+      movie.addEventListener('loadedmetadata',()=>{if(activeReader===owner)read()},{once:true});
+      movie.load();
+    }
+  });
+  function cancel(){
+    if(activeReader?.root!==root)return;
+    const speaking=!!current;
+    activeReader=null;current=null;
+    if(speaking)synth.cancel();
+    control.textContent=label;status.textContent=normal;
+  }
+  movie.addEventListener('play',()=>activeReader?.cancel());
+  movie.addEventListener('error',()=>{cancel();status.textContent=T('Видео недоступно. Открой сценарий ниже.','Video unavailable. Open the script below.')});
+}
+globalThis.addEventListener?.('pagehide',()=>activeReader?.cancel());
 export function stopFilm(root){
+  if(activeReader&&(root===activeReader.root||root.contains?.(activeReader.root)))activeReader.cancel();
   root.querySelectorAll('video').forEach(v=>v.pause());
 }
 export async function mountFilm(root,key){
@@ -43,7 +94,7 @@ export async function mountFilm(root,key){
       track.label=T('Русские субтитры','English captions');track.src=BASE+'media/'+key+'-'+lang+'.vtt';
       movie.addEventListener('play',()=>document.querySelectorAll('.vq-film video').forEach(v=>{if(v!==movie)v.pause()}));
       movie.addEventListener('error',()=>{status.textContent=T('Видео не загрузилось. Ниже доступен полный сценарий.','Video unavailable. The complete script is below.');});
-      status.textContent=T('Две отдельные языковые записи. Дорожки и сценарий проверены технически; окончательная проверка произношения ещё не выполнена.','Separate Russian and English recordings. Tracks and script have been technically checked; final pronunciation review is pending.');
+      status.textContent=T('Синтезированная озвучка. Возможны ошибки произношения. Точный текст и формулы есть под видео.','Synthetic narration. For exact wording and formulas, see the script below.');
     }else{
       node(shell,'p',T('Озвученное видео пока не готово. Изучи слайды по сценарию ниже.','Narrated video is not ready. Study the slide script below.'),'film-not-ready');
     }
@@ -58,7 +109,9 @@ export async function mountFilm(root,key){
       node(row,'strong',s.title[lang]);
       if(s.formula)node(row,'p',s.formula,'film-notation');
       node(row,'p',s.narration[lang]);
+      if(s.explanation)node(row,'p',s.explanation[lang],'film-explanation');
       return button(chapters,String(i+1),()=>{
+        activeReader?.cancel();
         if(!movie){transcript.open=true;row.scrollIntoView({block:'nearest'});return}
         if(movie.readyState===0){
           movie.addEventListener('loadedmetadata',()=>{movie.currentTime=starts[i];},{once:true});
@@ -70,6 +123,7 @@ export async function mountFilm(root,key){
     if(movie){
       const mark=()=>{let j=starts.findLastIndex(t=>movie.currentTime>=t);buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===j)))};
       movie.addEventListener('timeupdate',mark);mark();
+      readSlides(root,movie,deck,starts,chapters,status);
     }else transcript.open=true;
   }catch(e){
     if(pending.get(root)===token)status.textContent=T('Не удалось загрузить видео. Интерактивный опыт продолжает работать.','Could not load the film. The interactive experiment still works.');
