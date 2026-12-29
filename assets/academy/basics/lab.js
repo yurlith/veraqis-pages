@@ -1,4 +1,4 @@
-import {MNAAssembler,VoltageSource,Resistor,solveLU} from '../cryo/spice.js';
+import {solve} from '../electronics/engine.js';
 const ru=document.documentElement.lang==='ru',L=(a,b)=>ru?a:b, home=ru?'/academy/ru/':'/academy/';
 const $=id=>document.getElementById(id);
 const f=n=>Number(n.toFixed(3)).toLocaleString(ru?'ru':'en');
@@ -20,13 +20,11 @@ try{done=new Set(JSON.parse(localStorage.getItem(key)||'[]').filter(x=>names.inc
 const btn=(k,t,on=false)=>'<button type="button" data-act="'+k+'" aria-pressed="'+on+'">'+t+'</button>';
 const label=(t,v)=>'<div>'+t+'<strong>'+v+'</strong></div>';
 function net(v,branches){
- const nodes=branches.some(([a,b])=>a===1||b===1)?2:1;
- const m=new MNAAssembler(nodes,1),ctx=m.getStampContext();
- new VoltageSource('V',[0,-1],0,{type:'dc',value:v}).stamp(ctx);
- branches.forEach(([a,b,r],n)=>new Resistor('R'+n,[a,b],r).stamp(ctx));
- const solution=solveLU(m.G,m.b.slice()), b=solution[nodes-1], current=solution[nodes];
- if(!Number.isFinite(b+current))throw Error('DC');
- return {b,I:-current*1000};
+ const pin=n=>['0','p','b'][n+1];
+ const circuit=solve([['supply','V','p','0',v],
+  ...branches.map(([a,b,r],n)=>['R'+n,'R',pin(a),pin(b),r])]);
+ return {b:circuit.potential.get('b')??v,I:-circuit.branches.get('supply').i*1000,
+  first:circuit.branches.get('R0').i*1000};
 }
 function electrical(){
  const par=i===3&&s.on,inv=i===4,v=i===1&&s.on?-3:s.v;
@@ -34,14 +32,18 @@ function electrical(){
  // For an open switch the load remains referenced to ground.
  const legs=par?[[0,-1,r],[0,-1,r]]:i===3?[[0,1,r],[1,-1,r]]:
  inv?[[0,1,r],...(s.on?[[1,-1,1]]:[])]:[[connected?0:1,-1,r]];
- const {b,I}=net(v,legs);
+ const {b,I,first}=net(v,legs);
  const volt=L(' В',' V'),amp=L(' мА',' mA'),ohm=L(' кОм',' kΩ');
  let controls=i===2?['v','r'].map((k,n)=>'<label>'+k.toUpperCase()+' · '+s[k]+(n?ohm:volt)+'<input type="range" min="1" max="'+(n?4:6)+'" name="'+k+'" value="'+s[k]+'"></label>').join(''):
  btn('on',i===0?(s.on?L('Разомкнуть','Open switch'):L('Замкнуть','Close switch')):i===1?L('Сменить полярность','Reverse supply'):i===3?(par?L('Соединить последовательно','Connect in series'):L('Соединить параллельно','Connect in parallel')):'IN = '+Number(s.on),s.on);
  if(i===0){answer=Math.round(I);valid=s.on}
  if(i===1){answer=Math.round(I);valid=s.on}
  if(i===2){answer=Math.round(v*I);valid=Math.abs(I-2)<.0001}
- if(i===3){answer=4;valid=s.seen}
+ if(i===3){
+  const parallel=net(v,[[0,-1,r],[0,-1,r]]);
+  const series=net(v,[[0,1,r],[1,-1,r]]);
+  answer=parallel.I/series.I;valid=s.seen
+ }
  if(inv){answer=Number(b>4);valid=s.on}
  const top=i>=3&&!par;
  const resistor=(x,y,t)=>'<rect x="'+(x-47)+'" y="'+(y-17)+'" width="94" height="34" rx="6"/><text x="'+x+'" y="'+(y+6)+'">'+t+'</text>';
@@ -53,7 +55,7 @@ function electrical(){
  (top?resistor(177,53,s.r+ohm):par?resistor(177,138,s.r+ohm):'<path class="gap" d="M148 53H207"/><path class="lever" d="M148 53L207 '+(connected?53:21)+'"/>')+
  (inv?'<path class="gap" d="M298 109V165"/><path class="lever" d="M298 109L'+(s.on?298:335)+' 165"/><text x="298" y="85">B</text><text x="225" y="144">IN '+Number(s.on)+'</text>':resistor(298,138,s.r+ohm))+
  '<text x="180" y="240">I = '+f(I)+amp+'</text></svg>';
- return [drawing,controls,label('U',v+volt)+label('I',f(I)+amp)+label(inv?'B':i===3?'I₁':'P',inv?f(b)+volt:i===3?f(par?v/s.r:I)+amp:f(I*v)+L(' мВт',' mW'))];
+ return [drawing,controls,label('U',v+volt)+label('I',f(I)+amp)+label(inv?'B':i===3?'I₁':'P',inv?f(b)+volt:i===3?f(first)+amp:f(I*v)+L(' мВт',' mW'))];
 }
 function digital(){
  const a=+s.on,b=+s.b,bit=n=>n.toString(2).padStart(4,'0');
