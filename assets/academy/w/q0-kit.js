@@ -58,7 +58,7 @@ export function waves(L, { a = 1, b = 1, shift = 0, names } = {}) {
     f.forEach((fn, i) => { g.strokeStyle = 'rgba(255,255,255,.12)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(0, y0[i]); g.lineTo(720, y0[i]); g.stroke(); g.beginPath(); for (let x = 0; x <= 720; x += 4) { const y = y0[i] - fn(x / 57.3) * k[i]; if (x) g.lineTo(x, y); else g.moveTo(x, y); } g.strokeStyle = col[i]; g.lineWidth = i === 2 ? 7 : 5; g.shadowColor = col[i]; g.shadowBlur = 14; g.stroke(); g.shadowBlur = 0; g.fillStyle = col[i]; g.font = '600 21px system-ui,sans-serif'; g.fillText(n[i], 10, y0[i] - (i === 2 ? 92 : 40)); });
     raf = seen && !calm() ? requestAnimationFrame(frame) : 0; }
   new IntersectionObserver((e) => { seen = e.at(-1).isIntersecting; if (seen && !raf) frame(performance.now()); }, { threshold: 0.05 }).observe(el);
-  const api = { el, set(x) { v = { ...v, ...x }; const top = Math.hypot(v.a + v.b * Math.cos(v.shift * 2 * Math.PI), v.b * Math.sin(v.shift * 2 * Math.PI)); api.top = top; el.setAttribute('aria-label', L(`together ${num(L, top, 1)} high`, `вместе высота ${num(L, top, 1)}`)); if (!raf) frame(performance.now()); } }; api.set({}); return api;
+  const api = { el, set(x) { v = { ...v, ...x }; const top = Math.hypot(v.a + v.b * Math.cos(v.shift * 2 * Math.PI), v.b * Math.sin(v.shift * 2 * Math.PI)); api.top = top; el.setAttribute('aria-label', L(`together ${num(L, top, 1)} high`, `общая высота ${num(L, top, 1)}`)); if (!raf) frame(performance.now()); } }; api.set({}); return api;
 }
 
 /** Lamp, dark glasses one behind the other, a screen. angles: how each glass is turned. set(angles). The first glass lets half of the lamp's light through; here 100 is what comes out of the first one. */

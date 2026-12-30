@@ -10,7 +10,7 @@ export function mount(el, o, api) {
   const chain = [2, 9, 3, 14, 6];
   const W = 400, H = 250, n = chain.length;
   const pic = makePicture('crew', W, H);
-  const view = h('canvas', { class: 'w-canvas w-pic', width: String(W), height: String(H), 'aria-label': L('The photo, as rebuilt so far', 'Снимок в том виде, как он собран сейчас') });
+  const view = h('canvas', { class: 'w-canvas w-pic', width: String(W), height: String(H), 'aria-label': L('The photo, as rebuilt so far', 'Снимок: сколько уже собрано') });
   const vx = view.getContext('2d');
   const cells = {};
   const grid = h('div', { class: 'w-fatgrid', role: 'group', 'aria-label': 'FAT' });
@@ -21,7 +21,7 @@ export function mount(el, o, api) {
   }
   const say = h('p', { class: 'w-small', role: 'status' });
   const carved = h('div', { class: 'w-carved', hidden: true });
-  const goal = h('p', { class: 'w-goal' }, L('Goal: the folder says AURORA04.JPG starts at cluster 2. Click its clusters in the order the FAT gives, until EOF.', 'Цель: в папке сказано, что AURORA04.JPG начинается с кластера 2. Нажимай его кластеры в том порядке, который даёт FAT, до EOF.'));
+  const goal = h('p', { class: 'w-goal' }, L('Goal: the folder says AURORA04.JPG starts at cluster 2. Click its clusters in the order the FAT gives, until EOF.', 'Цель: собери снимок AURORA04.JPG. В папке записано, что он начинается с кластера 2. Нажимай на кластеры в том порядке, который указан в FAT, пока не дойдёшь до EOF, то есть до конца файла.'));
   el.append(h('p', { class: 'w-title' }, L('October image — FAT, clusters 2 to 17', 'Октябрьский образ — FAT, кластеры 2–17')),
     h('p', { class: 'w-mono w-small' }, `AURORA04.JPG · ${L('first cluster', 'первый кластер')} 2 · ${fmt(18000)} ${L('bytes', 'байт')}`), grid, say, view, carved, goal);
   let at = 0;
@@ -48,16 +48,16 @@ export function mount(el, o, api) {
       if (at === n) finish(false);
     } else {
       cells[c].classList.remove('w-shake'); void cells[c].offsetWidth; cells[c].classList.add('w-shake');
-      say.textContent = at === 0 ? L('Start where the folder entry says: cluster 2.', 'Начни там, где говорит запись в папке: с кластера 2.')
-        : L(`Not that one. Read the FAT entry of cluster ${chain[at - 1]}: it says → ${want}.`, `Не тот. Посмотри запись FAT кластера ${chain[at - 1]}: там → ${want}.`);
+      say.textContent = at === 0 ? L('Start where the folder entry says: cluster 2.', 'Начни с кластера 2: он указан в записи папки.')
+        : L(`Not that one. Read the FAT entry of cluster ${chain[at - 1]}: it says → ${want}.`, `Не тот. Посмотри, что записано в FAT у кластера ${chain[at - 1]}: там → ${want}.`);
     }
   }
   function finish(quiet) {
     paint();
-    goal.classList.add('ok'); goal.textContent = L('The whole photo: five pieces scattered over the card, joined by the FAT.', 'Снимок целиком: пять кусков, разбросанных по карте и связанных через FAT.');
+    goal.classList.add('ok'); goal.textContent = L('The whole photo: five pieces scattered over the card, joined by the FAT.', 'Снимок собран целиком: пять его кусков лежали в разных местах карты, а порядок подсказала FAT.');
     // what a carver would do: clusters 2, 3, 4, 5, 6 in a row
     const cw = 240, chh = 150, bh = chh / n;
-    const cv = h('canvas', { class: 'w-canvas w-pic small', width: String(cw), height: String(chh), 'aria-label': L('The same photo as a carving program would copy it', 'Тот же снимок в том виде, как его скопировала бы программа карвинга') });
+    const cv = h('canvas', { class: 'w-canvas w-pic small', width: String(cw), height: String(chh), 'aria-label': L('The same photo as a carving program would copy it', 'Тот же снимок, каким его собрала бы программа карвинга') });
     const cx = cv.getContext('2d');
     [2, 3, 4, 5, 6].forEach((c, k) => {
       const idx = chain.indexOf(c);
@@ -65,7 +65,7 @@ export function mount(el, o, api) {
       else noise(cx, 0, k * bh, cw, bh, c * 31, c === 4 || c === 5 ? [150, 150, 160] : [110, 120, 140]);
     });
     carved.textContent = '';
-    carved.append(h('p', { class: 'w-small' }, L('Without the FAT a carver would copy clusters 2, 3, 4, 5, 6 in a row — this is what comes out:', 'Без FAT программа карвинга скопировала бы кластеры 2, 3, 4, 5, 6 подряд — вот что получится:')), cv);
+    carved.append(h('p', { class: 'w-small' }, L('Without the FAT a carver would copy clusters 2, 3, 4, 5, 6 in a row — this is what comes out:', 'Без FAT программа карвинга скопировала бы кластеры 2, 3, 4, 5, 6 подряд. Вот что вышло бы:')), cv);
     carved.hidden = false;
     if (!quiet && !api.isSolved()) api.solved();
   }

@@ -20,7 +20,7 @@ function record(){
 function describe(r){return row[5][r.link]+' · '+r.values.map((v,j)=>row[6][j][0]+' = '+v).join(' · ')}
 function clean(){
  $('feedback').textContent='';$('answer').value='';$('meters').replaceChildren();
- $('plot').innerHTML='<span>'+L('Здесь появится результат после запуска','Run to display the result')+'</span>';
+ $('plot').innerHTML='<span>'+L('Запусти опыт, и здесь появится результат','Run to display the result')+'</span>';
 }
 function connect(k){
  link=k;clean();
@@ -60,9 +60,9 @@ $('check').onsubmit=e=>{
  e.preventDefault();
  if(i===12&&!calibration){$('feedback').textContent=L('Сначала запусти калибровку.','Run the calibration first.');return}
  const raw=$('answer').value.trim().replace(',','.').replace('−','-'),guess=Number(raw);
- if(link===null){$('feedback').textContent=L('Выбери один из двух контактов на стенде.','Select a terminal on the bench.');return}
+ if(link===null){$('feedback').textContent=L('Сначала выбери, к какому из двух контактов подключиться.','Select a terminal on the bench.');return}
  if(!/^(?:\d+\.?\d*|\.\d+)$/.test(raw)||!Number.isFinite(guess)||guess>1e6||row[2]==='%'&&guess>100){
-  $('feedback').textContent=L('Введи неотрицательное число в указанных единицах.','Enter a nonnegative number in the indicated units.');return;
+  $('feedback').textContent=L('Введи число не меньше нуля в тех единицах, которые указаны в вопросе.','Enter a nonnegative number in the indicated units.');return;
  }
  const values=[...$('params').querySelectorAll('select')].map(el=>+el.value);
  const [x,y,z]=values,id=ids[i],r=simulate(id,x,y,z,link),delta=guess-r.value;
@@ -73,11 +73,11 @@ $('check').onsubmit=e=>{
  try{localStorage.setItem(key,JSON.stringify(history))}catch{}
  plot(r);$('meters').replaceChildren();add(L('Прогноз','Prediction'),fmt(guess));add(L('Модель','Model'),fmt(r.value));add('Δ',diff(delta));
  if(n){add(L('Совпадения','Matches'),entry.matches+'/'+n);add(L('Частота','Frequency'),fmt(100*entry.matches/n)+'%');add('σ · %',fmt(Math.sqrt(r.value*(100-r.value)/n)))}
- const text=[entry.ok?L('Прогноз совпал с моделью.','Prediction matches the model.'):L('Проверь формулу и повтори опыт.','Check the formula and try again.'),row[9]];
- if(n)text.push(L('σ показывает ожидаемый разброс частоты в процентных пунктах. Проверяется прогноз вероятности, а не случайный исход.','σ is the expected spread in percentage points. Grading uses the model probability, independent of the sample.'));
+ const text=[entry.ok?L('Прогноз совпал с моделью.','Prediction matches the model.'):L('Прогноз не совпал с моделью. Проверь формулу и попробуй ещё раз.','Check the formula and try again.'),row[9]];
+ if(n)text.push(L('σ показывает, на сколько процентных пунктов частота обычно отклоняется от вероятности. Мы проверяем твой прогноз вероятности, а не случайный результат серии.','σ is the expected spread in percentage points. Grading uses the model probability, independent of the sample.'));
  if(previous){
   const changes=values.filter((v,j)=>v!==previous.values[j]).length+Number(previous.link!==link)+Number(previous.n!==n);
-  text.push(changes>1?L('Изменилось несколько условий. Для сравнения меняй по одному.','Several settings changed. Vary one at a time.'):L('Изменение результата модели с прошлого запуска: ','Model change since the last run: ')+diff(r.value-previous.value)+' '+row[2]);
+  text.push(changes>1?L('Изменилось сразу несколько условий. Чтобы увидеть, что на что влияет, меняй их по одному.','Several settings changed. Vary one at a time.'):L('На сколько изменился результат модели с прошлого запуска: ','Model change since the last run: ')+diff(r.value-previous.value)+' '+row[2]);
  }
  $('feedback').textContent=text.join(' ');record();
 };

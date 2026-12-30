@@ -42,7 +42,7 @@ application(document.querySelector('main'),project,ru,({log})=>{
  go.textContent=T('Записать хеш в новую локальную сеть','Stamp the digest on a fresh local chain');
  go.onclick=()=>{
   const worker=new Worker('./assets/academy/blockchain/worker.js',{type:'module'});
-  go.disabled=true;note.textContent=T('Согласование…','Confirming…');
+  go.disabled=true;note.textContent=T('Узлы договариваются…','Confirming…');
   const timer=setTimeout(()=>finish(null),60000);
   function finish(r){
    clearTimeout(timer);worker.terminate();go.disabled=false;
@@ -56,18 +56,18 @@ application(document.querySelector('main'),project,ru,({log})=>{
 });`],
  ['README.txt',`VERAQIS • Local blockchain project
 
-Распакуй ZIP. В этой папке запусти команду ниже с Python 3. Открой адрес в браузере.
+Распакуй ZIP. Открой терминал в этой папке и запусти команду ниже, для неё нужен Python 3. Потом открой адрес в браузере.
 Extract the ZIP. Run this command with Python 3 inside the folder and open the address.
 
 python3 -m http.server 8080 --bind 127.0.0.1
 http://127.0.0.1:8080/
 
-project.json — роли, состояния и переходы. Строка steps содержит четыре индекса от нуля: исходное состояние, роль, действие, новое состояние.
+project.json — роли, состояния и переходы. В каждой строке steps четыре номера, счёт с нуля: исходное состояние, роль, действие, новое состояние.
 project.json defines roles, states and transitions. Each steps row has zero-based indices for source state, role, action and new state.
 main.js — интерфейс и обращение к сети / interface and local chain call.
 assets/academy/blockchain/projects.js — функция transition / transition rule.
 
-Выполни действие и запиши хеш. Контракт работает в новой временной сети на этом устройстве. Роли выбирает пользователь. Нет реальной авторизации, денег, постоянного хранения или публичной отправки.
+Выполни действие и запиши хеш в сеть. Контракт работает в новой временной сети на этом устройстве. Роли ты выбираешь сам. Здесь нет настоящих денег и проверки личности, а данные не сохраняются и никуда не отправляются.
 Run an action and stamp the log digest. Each run creates a temporary local chain. Roles are simulated. No authentication, money, persistent storage or public submission.
 Third-party notices: assets/chain/vendor/LICENSES.txt`]);
  return archive(entries)

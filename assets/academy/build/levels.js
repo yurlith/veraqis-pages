@@ -33,7 +33,7 @@ export function levels(slot,kind,n,L,api){
  function refresh(){
   const flags=[api.isSolved(),bits&1,bits&2];
   steps.forEach((x,i)=>x.textContent=(flags[i]?'✓ ':i+1+' · ')+labels[i]);
-  info.textContent=L('Read the network to start. Bonus levels saved in this browser.','Запроси данные сети для старта. Дополнительные уровни сохраняются в этом браузере.');
+  info.textContent=L('Read the network to start. Bonus levels saved in this browser.','Для начала запроси данные сети. Дополнительные уровни сохраняются в этом браузере.');
  }
  function pass(bit){
   bits|=saved(id)|bit;refresh();
@@ -53,57 +53,57 @@ export function levels(slot,kind,n,L,api){
    [label,calc,unit,explain,question,answers,why]=[
     [L('Blocks after this one','Блоков после текущего'),x=>B(o.block)+x,'height',
      'height = '+o.block+' + Δ',
-     L('Your app expects chain ID '+o.chainId+' but the node returns a different ID.','Приложение ждёт chain ID '+o.chainId+', узел вернул другой ID.'),
-     [L('Stop and verify the endpoint','Остановиться и проверить адрес узла'),L('Trust the block height','Довериться высоте блока'),L('Rename the network','Переименовать сеть')],
-     L('Block numbers can coincide on different chains.','Высоты разных сетей могут совпадать.')],
+     L('Your app expects chain ID '+o.chainId+' but the node returns a different ID.','Приложение ждёт chain ID '+o.chainId+', а узел вернул другой ID. Что делать?'),
+     [L('Stop and verify the endpoint','Остановиться и проверить адрес узла'),L('Trust the block height','Поверить номеру блока'),L('Rename the network','Переименовать сеть')],
+     L('Block numbers can coincide on different chains.','Номера блоков в разных сетях могут совпадать, поэтому сеть по ним не проверишь.')],
     [L('Steps back','Шагов назад'),x=>B(o.block)-x,'height','height = '+o.block+' − Δ',
-     L('Adjacent heights, but parentHash differs from the earlier hash.','Высоты соседние, но parentHash отличается от хеша предыдущего блока.'),
-     [L('Fetch the pair again','Повторно запросить пару'),L('Accept by height','Принять по высоте'),L('Sort by timestamp','Отсортировать по времени')],
-     L('The hash links the actual pair. A reorganisation can change it.','Хеш связывает конкретные блоки. При реорганизации связь может измениться.')],
+     L('Adjacent heights, but parentHash differs from the earlier hash.','Номера у блоков соседние, но parentHash не совпадает с хешем предыдущего блока. Что делать?'),
+     [L('Fetch the pair again','Запросить оба блока ещё раз'),L('Accept by height','Поверить номерам'),L('Sort by timestamp','Отсортировать по времени')],
+     L('The hash links the actual pair. A reorganisation can change it.','Хеш связывает именно эти два блока. Если сеть перешла на другую ветку (это называется реорганизацией), связь может измениться.')],
     [L('Extra transactions','Добавлено транзакций'),x=>B(o.change)+x,'Δ tx',o.transactions+' + x − '+o.previousTx,
-     L('The chart always shows positive growth. Which formula preserves declines?','График всегда показывает рост. Какая формула сохранит спад?'),
+     L('The chart always shows positive growth. Which formula preserves declines?','График всегда показывает рост, даже когда транзакций стало меньше. Какая формула покажет и спад?'),
      ['current − previous','abs(current − previous)','current + previous'],
      L('A decrease must produce a negative difference.','При спаде разность должна быть отрицательной.')],
     [L('Gas limit increase, %','Рост лимита газа, %'),x=>scaled(B(o.gasLimit)*(100n+x),2),'gas',o.gasLimit+' × (100 + x) / 100',
-     L('Gas use is fixed. What happens to utilisation when the limit rises?','Расход газа неизменен. Что происходит с долей загрузки при росте лимита?'),
+     L('Gas use is fixed. What happens to utilisation when the limit rises?','Расход газа не меняется, а лимит газа растёт. Что будет с загрузкой блока в процентах?'),
      [L('Falls or stays zero','Снижается или остаётся нулевой'),L('Always rises','Всегда растёт'),L('Doubles','Удваивается')],
      'usage = gasUsed / gasLimit']
    ][n-1];
   }else if(kind==='token'){
    [label,calc,unit,explain,question,answers,why]=[
     [L('Additional bytes','Дополнительные байты'),x=>(B(o.codeBytes)+x)*2n,'hex',L('Hex digits without 0x = 2 × ','Цифр без 0x = 2 × ')+'('+o.codeBytes+' + x)',
-     L('eth_getCode returned 0x. What can you report?','eth_getCode вернул 0x. Что можно утверждать?'),
-     [L('No code returned at that block','В этом блоке код не получен'),L('Zero token supply','Выпуск равен нулю'),L('Valid ERC-20','Подтверждён ERC-20')],
-     L('Bytecode alone cannot confirm a token interface.','Наличие кода само по себе не подтверждает интерфейс токена.')],
+     L('eth_getCode returned 0x. What can you report?','eth_getCode вернул 0x. Что из этого точно следует?'),
+     [L('No code returned at that block','Для этого блока узел не вернул код'),L('Zero token supply','Выпущено ноль токенов'),L('Valid ERC-20','Это настоящий токен ERC-20')],
+     L('Bytecode alone cannot confirm a token interface.','Даже если код есть, это ещё не доказывает, что контракт работает как токен.')],
     [L('Whole tokens','Целых токенов'),x=>x*10n**B(o.decimals),'raw', 'raw = x × 10^'+o.decimals,
-     L('A token is displayed at the wrong scale. What should the app read?','Баланс отображается в неверном масштабе. Что запросить?'),
-     ['decimals()','symbol()','totalSupply()'],L('Precision comes from the selected contract.','Точность запрашивают у выбранного контракта.')],
-    [L('Incoming base units','Приход в минимальных единицах'),x=>B(o.rawBalance)+x,'raw',o.rawBalance+' + x',
-     L('Balance and supply came from different blocks. How should you compare them?','Баланс и выпуск получены из разных блоков. Как их сравнить?'),
-     [L('Read both at the same block and verify its hash','Запросить оба для одного блока и проверить хеш'),L('Average the balances','Усреднить балансы'),L('Round both','Округлить оба')],
-     L('State can change between reads.','Состояние может измениться между запросами.')],
+     L('A token is displayed at the wrong scale. What should the app read?','Запятая в балансе токена стоит не на месте. Что запросить у контракта?'),
+     ['decimals()','symbol()','totalSupply()'],L('Precision comes from the selected contract.','Сколько знаков после запятой у токена, знает его контракт.')],
+    [L('Incoming base units','Пришло минимальных единиц'),x=>B(o.rawBalance)+x,'raw',o.rawBalance+' + x',
+     L('Balance and supply came from different blocks. How should you compare them?','Баланс взяли из одного блока, а общий выпуск токенов — из другого. Как их правильно сравнить?'),
+     [L('Read both at the same block and verify its hash','Запросить оба числа из одного блока и проверить его хеш'),L('Average the balances','Усреднить балансы'),L('Round both','Округлить оба числа')],
+     L('State can change between reads.','Между двумя запросами данные в сети могут измениться.')],
     [L('Extra whole tokens','Добавлено целых токенов'),x=>scaled(B(o.rawBalance)+x*10n**B(o.decimals),o.decimals),'tokens',o.balance+' + x',
-     L('Which conversion keeps every digit of a large raw balance?','Как сохранить все цифры большого целого баланса?'),
-     ['BigInt(raw)','parseFloat(raw)','Number(raw)'],L('Keep integer arithmetic until formatting.','Сохраняй целочисленную арифметику до форматирования.')]
+     L('Which conversion keeps every digit of a large raw balance?','Баланс — очень большое целое число. Как прочитать его, не потеряв ни одной цифры?'),
+     ['BigInt(raw)','parseFloat(raw)','Number(raw)'],L('Keep integer arithmetic until formatting.','Считай в целых числах, а запятую ставь только перед выводом на экран.')]
    ][n-1];
   }else{
    [label,calc,unit,explain,question,answers,why]=[
-    [L('Blocks until the next status check','Блоков до повторной проверки статуса'),x=>B(o.observedHead)+x,'height',o.observedHead+' + x',
-     L('A receipt has status 0. How should support label it?','Квитанция содержит status 0. Что указать в отчёте?'),
+    [L('Blocks until the next status check','Через сколько блоков проверить статус снова'),x=>B(o.observedHead)+x,'height',o.observedHead+' + x',
+     L('A receipt has status 0. How should support label it?','В квитанции стоит status 0. Что написать в отчёте?'),
      [L('Execution failed','Ошибка исполнения'),L('Pending','В ожидании'),L('Payment confirmed','Оплата подтверждена')],
-     L('Inclusion does not guarantee successful execution.','Включение в блок не гарантирует успех исполнения.')],
+     L('Inclusion does not guarantee successful execution.','Транзакция может попасть в блок и всё равно закончиться ошибкой.')],
     [L('Extra events','Дополнительные события'),x=>B(o.logCount)+x,'logs',o.logCount+' + x',
-     L('The app labels every log as a payment. What should it inspect?','Приложение считает каждый лог оплатой. Что проверить?'),
-     [L('Emitter, event signature and arguments','Контракт, сигнатуру и аргументы события'),L('Only log count','Только число логов'),L('Only gas used','Только расход газа')],
-     L('Different contracts emit different events.','Контракты публикуют разные типы событий.')],
-    [L('Extra wei per gas','Надбавка в wei за газ'),x=>B(o.gasUsed)*(B(o.priceWei)+x),'wei',o.gasUsed+' × ('+o.priceWei+' + x)',
-     L('Which formula gives the execution component of the fee?','Какая формула даёт стоимость исполнения?'),
+     L('The app labels every log as a payment. What should it inspect?','Приложение принимает каждое событие в журнале за оплату. Что нужно проверять на самом деле?'),
+     [L('Emitter, event signature and arguments','Чей это контракт, сигнатуру и аргументы события'),L('Only log count','Только число событий'),L('Only gas used','Только расход газа')],
+     L('Different contracts emit different events.','Разные контракты создают разные события, и не каждое из них — оплата.')],
+    [L('Extra wei per gas','Прибавка к цене газа, wei'),x=>B(o.gasUsed)*(B(o.priceWei)+x),'wei',o.gasUsed+' × ('+o.priceWei+' + x)',
+     L('Which formula gives the execution component of the fee?','По какой формуле считают стоимость выполнения?'),
      ['gasUsed × effectiveGasPrice','gasLimit × effectiveGasPrice','value + gasUsed'],
-     L('Use consumed gas. Other network charges may apply.','Учитывай израсходованный газ. Возможны и другие сборы сети.')],
+     L('Use consumed gas. Other network charges may apply.','Считают по газу, который израсходован. Сеть может взять и другие сборы.')],
     [L('New blocks','Новых блоков'),x=>B(o.depth)+x,'depth',o.observedHead+' + x − '+o.block+' + 1',
-     L('The block hash changed at the same height. Can you retain the old depth?','Хеш на той же высоте изменился. Можно оставить прежнюю глубину?'),
-     [L('Recheck receipt and canonical block','Перепроверить квитанцию и канонический блок'),L('Add one','Прибавить единицу'),L('Declare finality','Объявить финальность')],
-     L('Depth assumes the transaction is still on the observed chain.','Глубина предполагает, что операция осталась в наблюдаемой цепочке.')]
+     L('The block hash changed at the same height. Can you retain the old depth?','Номер блока прежний, а хеш у него стал другим. Что делать с прежней глубиной?'),
+     [L('Recheck receipt and canonical block','Заново проверить квитанцию и блок в основной цепочке'),L('Add one','Прибавить единицу'),L('Declare finality','Объявить блок окончательным')],
+     L('Depth assumes the transaction is still on the observed chain.','Глубина имеет смысл, только если транзакция всё ещё в этой цепочке.')]
    ][n-1];
   }
   const goal=el(box,'p','','goal');
@@ -122,7 +122,7 @@ export function levels(slot,kind,n,L,api){
   };
   again.onclick=()=>{
    target=(target+Math.floor(Math.random()*19))%20+1;
-   goal.textContent=L('Move the slider to reach ','Добейся результата с помощью ползунка · ')+calc(B(target))+' '+unit;
+   goal.textContent=L('Move the slider to reach ','Двигай ползунок, пока не получится ')+calc(B(target))+' '+unit;
    range.value=0;range.oninput();
   };
   again.onclick();
@@ -146,9 +146,9 @@ export function levels(slot,kind,n,L,api){
   debug.hidden=!(bits&1);
   test.onclick=()=>{
    if(+range.value!==target){
-    msg.textContent=+range.value<target?L('Too low. Increase the input.','Слишком мало. Увеличь параметр.'):L('Too high. Reduce the input.','Слишком много. Уменьши параметр.');return;
+    msg.textContent=+range.value<target?L('Too low. Increase the input.','Слишком мало. Увеличь число.'):L('Too high. Reduce the input.','Слишком много. Уменьши число.');return;
    }
-   pass(1);test.disabled=true;debug.hidden=false;msg.textContent=L('Target reached. Try debugging below.','Цель достигнута. Переходи к отладке ниже.');
+   pass(1);test.disabled=true;debug.hidden=false;msg.textContent=L('Target reached. Try debugging below.','Получилось! Теперь найди ошибку в задании ниже.');
   };
  }
  return {start,refresh};
