@@ -37,7 +37,7 @@ export function createWorld(spec, seed = 1) {
   const nicOn = (d, vlan) => d.nics.filter((n) => n.state === 'up' && (d.nics.length === 1 || vlanOf(d, n) === vlan));
   W.vlanOf = vlanOf;
   W.nicFor = (d, dst) => { const up = d.nics.filter((n) => n.state === 'up' && n.ip); return up.find((n) => inNet(dst, n.ip)) || (d.gw && up.find((n) => inNet(d.gw, n.ip))) || null; };
-  const owner = (ip, d, nic) => { const v = vlanOf(d, nic), hits = []; for (const [id, path] of W.reach(d.id, v)) for (const n of nicOn(W.D[id], v)) if (n.ip && n.ip.split('/')[0] === ip) hits.push({ d: W.D[id], nic: n, path }); return hits; };
+  const owner = (ip, d, nic) => { const v = vlanOf(d, nic), hits = []; for (const [id, path] of W.reach(d.id, v)) for (const n of nicOn(W.D[id], v)) if ((n.ip && n.ip.split('/')[0] === ip) || n.more?.some((x) => x.split('/')[0] === ip)) hits.push({ d: W.D[id], nic: n, path }); return hits; };
   /** Who has this address? Asks everybody in the same network and remembers the answer. */
   W.ask = (d, nic, ip) => {
     const old = d.neigh.get(ip); if (old && old.state !== 'FAILED') { const o = owner(ip, d, nic).find((h) => h.nic.mac === old.mac); if (o) { old.state = 'REACHABLE'; return o; } d.neigh.delete(ip); }
@@ -49,20 +49,20 @@ export function createWorld(spec, seed = 1) {
     for (const id of o.path) { const s = W.D[id]; if (s.kind === 'switch') { s.table.set(nic.mac, o.path[o.path.indexOf(id) - 1]); s.table.set(o.nic.mac, o.path[o.path.indexOf(id) + 1]); } }
     if (hits.length > 1) o.clash = hits.map((h) => h.d.id); return o;
   };
-  const zone = (d, nic) => nic.zone || nic.name;
+  const zone = (d, nic) => nic.zone || nic.name, has = (d, ip) => d.nics.some((n) => n.ip?.split('/')[0] === ip || n.more?.some((x) => x.split('/')[0] === ip));
   const allowed = (d, src, port) => { if (!d.fw.on) return true; for (const x of d.fw.rules) if ((x.port == null || x.port === port) && (!x.from || (x.from.includes('/') ? inNet(src, x.from) : x.from === src))) return x.act === 'allow'; return d.fw.def === 'allow'; };
   W.allowed = allowed;
   /** One question and its answer. p: { dst, proto: icmp | tcp | udp, port, ttl, text }. Returns { ok, why, hops, at, service }. */
   W.send = (id, p) => {
     let d = W.D[id], ttl = p.ttl || 64, dst = p.dst, port = p.port, first = null, hops = [], src = null, via = null; const label = p.proto === 'icmp' ? 'ICMP echo request' : `${p.proto.toUpperCase()} ${p.text || 'SYN'}`;
-    if (d.nics.some((n) => n.ip && n.ip.split('/')[0] === dst) || dst.startsWith('127.')) { if (p.proto !== 'tcp') return { ok: true, hops: [], at: id, self: true }; const s = d.services.find((x) => x.on && x.port === port); return s ? { ok: true, hops: [], at: id, self: true, service: s } : { ok: false, why: 'refused', hops: [], at: id }; }
+    if (has(d, dst) || dst.startsWith('127.')) { if (p.proto !== 'tcp') return { ok: true, hops: [], at: id, self: true }; const s = d.services.find((x) => x.on && x.port === port); return s ? { ok: true, hops: [], at: id, self: true, service: s } : { ok: false, why: 'refused', hops: [], at: id }; }
     for (let guard = 0; guard < 12; guard++) {
       const nic = W.nicFor(d, dst); if (!nic) return { ok: false, why: hops.length ? 'nohost' : 'unreachable', hops, at: d.id };
       const me = nic.ip.split('/')[0]; if (!src) { src = me; first = me; }
       const next = inNet(dst, nic.ip) ? dst : d.gw, o = W.ask(d, nic, next); if (!o) return { ok: false, why: 'nohost', hops, at: d.id, next };
       if (d.kind === 'router' && zone(d, nic) === 'wan' && !d.nics.some((n) => n.ip?.split('/')[0] === src)) { const t = 40000 + d.nat.length + Math.floor(W.r() * 9); d.nat.push({ t, src, dst, port }); via = src; src = me; }
       note({ kind: p.proto, from: d.id, to: o.d.id, paths: [o.path], text: `IP ${src} > ${dst}${port ? `.${port}` : ''}: ${label}`, seen: [d.id, o.d.id], plain: p.plain || null, port });
-      d = o.d; const mine = d.nics.some((n) => n.ip && n.ip.split('/')[0] === dst);
+      d = o.d; const mine = has(d, dst);
       if (!mine || d.kind === 'router') {
         const inZone = zone(d, o.nic);
         if (mine && d.kind === 'router') {
@@ -89,16 +89,16 @@ export function createWorld(spec, seed = 1) {
   };
   /** Ask for an address: the server in the same network looks the card up in its book. */
   W.lease = (id, nic) => {
-    const d = W.D[id], v = vlanOf(d, nic); nic.ip = null; d.neigh.clear(); const reach = W.reach(id, v), all = [id, ...reach.keys()];
+    const d = W.D[id], v = vlanOf(d, nic); nic.ip = null; nic.more = []; d.neigh.clear(); const reach = W.reach(id, v), all = [id, ...reach.keys()];
     note({ kind: 'dhcp', from: id, to: '*', paths: [...reach.values()], text: `DHCP Discover from ${nic.mac}`, seen: all, dev: nic.name });
     for (const sid of reach.keys()) { const s = W.D[sid], pool = s.dhcpd && (s.dhcpd[v] || s.dhcpd.all); if (!pool || !s.power) continue; const [a, b] = pool.range.map(toInt); let ip = s.leases.get(nic.mac); const taken = new Set([...s.leases.values()]); for (const o of Object.values(W.D)) for (const n of o.nics) if (n.ip && o.id !== id) taken.add(n.ip.split('/')[0]); if (ip && (!inNet(ip, pool.net) || [...Object.values(W.D)].some((o) => o.id !== id && o.nics.some((n) => n.ip?.split('/')[0] === ip)))) ip = null;
       if (!ip) for (let x = a; x <= b; x++) if (!taken.has(toIp(x))) { ip = toIp(x); break; } if (!ip) { note({ kind: 'dhcp', from: sid, to: id, paths: [], text: 'DHCP: no free address', seen: [sid] }); return null; }
-      s.leases.set(nic.mac, ip); note({ kind: 'dhcp', from: sid, to: id, paths: [[...reach.get(sid)].reverse()], text: `DHCP ACK ${ip} for ${nic.mac}, 12 h`, seen: [sid, id] }); nic.ip = `${ip}/${pool.net.split('/')[1]}`; d.gw = pool.gw; d.dns = pool.dns; return ip; }
+      s.leases.set(nic.mac, ip); const me = s.nics.find((n) => n.ip && inNet(ip, n.ip))?.ip.split('/')[0] || pool.gw, back = [[...reach.get(sid)].reverse()]; note({ kind: 'dhcp', from: sid, to: id, paths: back, text: `DHCP Offer ${ip} from ${me}`, seen: [sid, id] }); note({ kind: 'dhcp', from: id, to: '*', paths: [reach.get(sid)], text: `DHCP Request ${ip} from ${nic.mac}`, seen: all }); note({ kind: 'dhcp', from: sid, to: id, paths: back, text: `DHCP ACK ${ip} for ${nic.mac}, 12 h, gateway ${pool.gw}`, seen: [sid, id] }); nic.ip = `${ip}/${pool.net.split('/')[1]}`; d.gw = pool.gw; d.dns = pool.dns; return ip; }
     return null;
   };
   W.newMac = (nic, net = 'home') => { nic.mac = nic.macMode === 'random' ? madeMac(W.r) : nic.macMode === 'stable' ? madeMac(rng(hash(`${nic.perm}|${net}`))) : nic.macMode === 'permanent' ? nic.perm : nic.mac; return nic.mac; };
   /** Connect again: a card with a changing address gets a new one, then the lease follows. */
-  W.connect = (id, nic, net) => { W.newMac(nic, net); nic.state = 'up'; if (nic.dhcp) return W.lease(id, nic); return nic.ip; };
+  W.connect = (id, nic, net) => { W.newMac(nic, net); nic.state = 'up'; nic.hand = false; if (nic.dhcp) return W.lease(id, nic); return nic.ip; };
   /** Name → number. The answer comes from the machine that is written down as name server. */
   W.resolve = (id, name) => {
     const d = W.D[id]; if (okIp(name)) return { ip: name, by: null }; if (d.hostfile[name]) return { ip: d.hostfile[name], by: 'hosts' }; if (!d.dns) return { ip: null, why: 'nodns' };
@@ -108,9 +108,14 @@ export function createWorld(spec, seed = 1) {
   };
   /** Ask a machine for a page. */
   W.fetch = (id, url) => { const m = /^(https?):\/\/([^/:]+)(?::(\d+))?(\/.*)?$/.exec(url); if (!m) return { ok: false, why: 'url' }; const n = W.resolve(id, m[2]); if (!n.ip) return { ok: false, why: 'name', name: m[2], n }; const port = Number(m[3] || (m[1] === 'https' ? 443 : 80)), a = W.send(id, { dst: n.ip, proto: 'tcp', port, text: m[1] === 'https' ? 'TLS ClientHello' : `GET ${m[4] || '/'}`, plain: m[1] === 'http' ? `GET ${m[4] || '/'} Host: ${m[2]}` : null }); if (!a.ok) return { ok: false, why: a.why, ip: n.ip, port, at: a.at }; if (m[1] === 'https' && !a.service?.tls) return { ok: false, why: 'tls', ip: n.ip, port, at: a.at }; return { ok: true, ip: n.ip, port, at: a.at, service: a.service, tls: m[1] === 'https', to: a.service?.redirect && m[1] === 'http' ? url.replace('http:', 'https:') : null }; };
-  W.dev = (ip) => Object.values(W.D).find((d) => d.nics.some((n) => n.ip?.split('/')[0] === ip)) || null;
+  W.dev = (ip) => Object.values(W.D).find((d) => has(d, ip)) || null;
+  /** The long addresses of a card: one for the house, one that stays, one that changes every day. */
+  W.long = (id) => { const n = W.D[id].nics[0], t = (x) => { const q = rng(hash(`${n.perm}|${x}`)); return [0, 1, 2, 3].map(() => Math.floor(4096 + q() * 61439).toString(16)).join(':'); }; return n.state !== 'up' ? [] : [{ ip: `fe80::${t('house')}`, scope: 'link' }, ...(spec.prefix ? [{ ip: `${spec.prefix}:${t('stay')}`, scope: 'global', stay: true }, ...(n.v6temp === false ? [] : [{ ip: `${spec.prefix}:${t(`day ${n.day || 0}`)}`, scope: 'global', temp: true }])] : [])]; };
+  W.byLong = (ip) => Object.values(W.D).find((d) => d.nics.length && W.long(d.id).some((x) => x.ip === ip)) || null;
   W.ip = (id, k = 0) => W.D[id].nics[k]?.ip?.split('/')[0] || null;
   W.plug = (a, b, vlan = 1) => { if (a === b || W.cables.some((c) => (c.a === a && c.b === b) || (c.a === b && c.b === a))) return false; W.cables.push({ a, b, vlan, on: true }); return true; };
+  /** Whoever has just been plugged in and has no number yet asks for one. */
+  W.settle = () => { for (const d of Object.values(W.D)) for (const n of d.nics) if (n.dhcp && !n.ip && n.state === 'up') W.lease(d.id, n); };
   W.unplug = (a, b) => { const i = W.cables.findIndex((c) => (c.a === a && c.b === b) || (c.a === b && c.b === a)); if (i < 0) return false; W.cables.splice(i, 1); return true; };
   if (spec.boot !== false) for (const d of Object.values(W.D)) for (const n of d.nics) if (n.dhcp && !n.ip) W.connect(d.id, n, n.ssid || 'home');
   W.wire.length = 0; for (const d of Object.values(W.D)) d.neigh.clear(); return W;

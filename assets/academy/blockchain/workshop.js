@@ -27,12 +27,12 @@ function customProject(){
   actions.push(action);states.push(to);steps.push([n,roles.indexOf(role),n,n+1]);
  }
  return {id:'custom',name:T('Моя задача','My own problem'),problem,object,roles,states,actions,steps,architecture:-1,
-  advice:T('Это линейный процесс. Проверь правильную последовательность, попытку пропустить этап и повтор последнего действия.','This is a linear workflow. Test the valid order, skipping a stage and repeating the final action.'),related:2}
+  advice:T('Здесь шаги идут один за другим. Проверь три случая: всё по порядку, один шаг пропустили, последний повторили.','This is a linear workflow. Test the valid order, skipping a stage and repeating the final action.'),related:2}
 }
 function designer(host){
  const root=el(host,'div','','bp-editor-custom');
  el(root,'h3',T('Опиши свой процесс','Describe your workflow'));
- el(root,'p',T('От 2 до 6 переходов. Пиши одинаковое имя для одной роли. Используй вымышленные данные.','Use 2 to 6 transitions. Use the same name for the same role. Use fictional data.'));
+ el(root,'p',T('От 2 до 6 шагов. Одну и ту же роль всегда называй одинаково. Настоящих данных не пиши.','Use 2 to 6 transitions. Use the same name for the same role. Use fictional data.'));
  const make=(p,label,value)=>{const x=el(el(p,'label',label),'input');x.maxLength=80;x.value=value;return x};
  const model=customProject();
  make(root,T('Какую проблему решаем?','What problem are we solving?'),model.problem);
@@ -78,7 +78,7 @@ const saveFile=(blob,name)=>{
 };
 function atlas(p){
  const d=details(p,T('Как выбрать технологию · 8 вариантов','Choosing a technology · 8 options'));
- el(d,'p',T('Сначала реши, кто может читать, кто записывает и кто оплачивает работу. Тип доступа, способ согласования и наличие токена — разные решения.','First decide who can read, who can write and who pays. Access, consensus and tokens are separate decisions.'));
+ el(d,'p',T('Сначала реши, кто читает, кто записывает и кто платит. Кого пускать, как договариваться и нужен ли токен — это три разных вопроса.','First decide who can read, who can write and who pays. Access, consensus and tokens are separate decisions.'));
  const cards=[
  ['SQL',T('Одна компания отвечает за данные. Для брони места нужны уникальный номер, транзакция и резервная копия.','One operator owns the data. A booking needs a unique seat, an atomic transaction and backups.')],
  ['Bitcoin · UTXO',T('Платёж расходует ранее непотраченные выходы. Из 10 единиц можно направить 6 продавцу, 3 вернуть себе и оставить 1 на комиссию.','A payment spends unspent outputs. From 10 units, send 6 to a seller, return 3 as change and leave 1 as the fee.')],
@@ -105,10 +105,10 @@ function cinema(root,project){
   v.onplay=()=>grid.querySelectorAll('video').forEach(other=>{if(v!==other)other.pause()});
   const transcript=details(card,T('Читать и перейти к сцене','Read and jump to a scene'));
   stories[i].forEach(([r,e],j)=>btn(transcript,'0:'+String(j*7).padStart(2,'0')+' · '+T(r,e),()=>{v.currentTime=j*7;v.scrollIntoView({block:'center'});v.play().catch(()=>{})}));
-  el(card,'p',i?T('Хеш получен. Уже можно считать контракт созданным?','You have a hash. Does that prove deployment?'):T('Клуб вправе выдавать дрель. Почему вторая выдача не прошла?','The club can lend tools. Why was the second loan denied?'));
+  el(card,'p',i?T('Хеш пришёл. Значит, контракт уже создан?','You have a hash. Does that prove deployment?'):T('Клуб имеет право выдавать дрель. Почему второй раз не вышло?','The club can lend tools. Why was the second loan denied?'));
   const row=el(card,'div','','bp-row'),note=status(card);
   (i?T(['Да','Нужна проверка'],['Yes','Check first']):T(['Дрель занята','Нет прав'],['Already on loan','No permission'])).forEach((label,k)=>btn(row,label,()=>{
-   note.textContent=(i===k?'✓ ':'↻ ')+(i?T('Хеш нужен для поиска. Проверь статус, адрес и код контракта.','The hash is for lookup. Check status, address and code.'):T('Роль подходила. После первой выдачи состояние уже 1, а для выдачи нужен 0.','The role was right. The first loan changed state to 1. Lending requires 0.'));
+   note.textContent=(i===k?'✓ ':'↻ ')+(i?T('Хеш — это только номер для поиска. Проверь статус, адрес и код.','The hash is for lookup. Check status, address and code.'):T('Роль подходила. Но после первой выдачи состояние стало 1, а выдавать можно только при 0.','The role was right. The first loan changed state to 1. Lending requires 0.'));
    if(i!==k){v.currentTime=i?35:28;v.play().catch(()=>{})}
   }))
  }
@@ -165,7 +165,7 @@ function workshop(host,app){
  el(brief,'pre',text);
  btn(brief,T('Скачать план проекта','Download project plan'),()=>saveFile(new Blob([text],{type:'text/plain'}),app.id+'-plan.txt'));
  el(host,'h3',T('1. Выбери архитектуру','1. Choose an architecture'),'bp-architecture');
- el(host,'p',T('Какое самое простое решение соответствует условиям этой задачи?','Which is the simplest fit for this brief?'));
+ el(host,'p',T('Какое самое простое решение здесь подойдёт?','Which is the simplest fit for this brief?'));
  const options=el(host,'div','','bp-row'),note=status(host);
  const projectKey=app.id+'.design';
  routes.forEach((name,i)=>btn(options,name,()=>{
@@ -193,7 +193,7 @@ function workshop(host,app){
  const permissions=app.steps.map(([from,who,what,to])=>pick(rules,app.states[from]+' → '+app.actions[what]+' → '+app.states[to],app.roles,who));
  roles.forEach((input,i)=>input.addEventListener('input',()=>permissions.forEach(x=>x.options[i].text=input.value||app.roles[i])));
  permissions.forEach(x=>roles.forEach((r,i)=>x.options[i].text=r.value||app.roles[i]));
- el(host,'p',T('Для каждого перехода выбери роль. Проверь один разрешённый сценарий и одну попытку без права. После изменения настроек запусти сборку снова.','Choose the role for each transition. Test one successful flow and one forbidden action. Rebuild after changing settings.'));
+ el(host,'p',T('Для каждого шага выбери роль. Проверь один раз, как должно быть, и один раз — когда права нет. Поменял настройки — собери заново.','Choose the role for each transition. Test one successful flow and one forbidden action. Rebuild after changing settings.'));
  const validation=status(host),result=el(host,'div');
  const build=btn(host,T('Проверить и собрать','Test and build'),()=>{
   result.replaceChildren();
@@ -213,7 +213,7 @@ function workshop(host,app){
   codingFinal(result,p);
   const source=details(result,T('Исходный код правила','Rule source code'));
   el(source,'pre',transition.toString()+'\n\nconst rules = '+JSON.stringify(p.steps)+';');
-  el(source,'p',T('Порядок чисел в строке — состояние до, роль, действие, состояние после. Нумерация начинается с нуля. null означает отказ.','Each row holds the initial state, role, action and resulting state. Numbering starts at zero. null means rejection.'));
+  el(source,'p',T('Четыре числа в строке: что было, кто, что сделал, что стало. Счёт идёт с нуля. null — это отказ.','Each row holds the initial state, role, action and resulting state. Numbering starts at zero. null means rejection.'));
   btn(result,T('Скачать приложение · HTML','Download app · HTML'),()=>saveFile(new Blob([standalone(p,ru)],{type:'text/html'}),'veraqis-'+p.id+'.html'));
   const kitNote=status(result);
   const download=btn(result,T('Исходники и локальная сеть · ZIP','Source and local chain · ZIP'),async()=>{
@@ -245,14 +245,14 @@ function check(p,app){
 }
 function publication(host,p,log){
  el(host,'h3',T('4. Запиши отпечаток журнала','4. Record the journal fingerprint'));
- el(host,'p',T('Для сравнения запусти локальную сеть из четырёх узлов. Контракт запишет хеш журнала. Правила приложения выполняются в браузере. Это временный опыт, публичной записи нет.','For comparison start four local nodes. A contract records a hash of the journal. The browser runs the app rules. The chain is temporary and nothing is published.'));
+ el(host,'p',T('Для сравнения запусти сеть из четырёх узлов прямо у себя. Контракт запишет отпечаток журнала. Всё происходит в браузере и пропадёт вместе со страницей.','For comparison start four local nodes. A contract records a hash of the journal. The browser runs the app rules. The chain is temporary and nothing is published.'));
  const documentText=JSON.stringify({version:1,type:p.id,object:p.object,roles:p.roles,actions:p.actions,states:p.states,steps:p.steps,log});
  const note=status(host);
  const go=btn(host,T('Запустить локальную EVM','Run local EVM'),()=>{
   go.disabled=true;note.textContent=T('Сеть проверяет операции…','Network checking transactions…');
   const worker=new Worker(new URL('./worker.js',import.meta.url),{type:'module'});
   const stop=()=>{clearTimeout(timer);worker.terminate();go.disabled=false};
-  const fail=()=>{stop();note.textContent=T('Подтверждение не получено. Повтори опыт.','No confirmed result. Retry the experiment.')};
+  const fail=()=>{stop();note.textContent=T('Подтверждение не пришло. Попробуй ещё раз.','No confirmed result. Retry the experiment.')};
   const timer=setTimeout(fail,60000);
   worker.onerror=fail;
   worker.onmessage=({data})=>{
@@ -260,7 +260,7 @@ function publication(host,p,log){
    if(!data.result)return fail();
    stop();
    const {trace,sha256,contract,network}=data.result;
-   note.textContent=T('Отметка принята. Повтор от того же автора отклонён.','Stamp accepted. Duplicate from the same author rejected.')+'  #'+trace[0].height+' · SHA-256 '+sha256;
+   note.textContent=T('Отметку приняли. А повторную от того же автора отклонили.','Stamp accepted. Duplicate from the same author rejected.')+'  #'+trace[0].height+' · SHA-256 '+sha256;
    const receipt={documentText,network,contract:contract.address,sha256,transaction:trace[0].transaction,block:trace[0].block};
    btn(host,T('Сохранить журнал и квитанцию','Save journal and receipt'),()=>saveFile(new Blob([JSON.stringify(receipt,null,2)],{type:'application/json'}),'veraqis-record.json'));
    const compare=details(host,T('Измени запись и сравни отпечаток','Edit the record and compare its digest'));
@@ -300,7 +300,7 @@ function repeat(host,n){
 }
 function codingFinal(result,p){
  const panel=details(result,T('Для разработчика · напиши правило перехода','Developer · implement a transition rule'));
- el(panel,'p',T('В таблице каждая строка содержит четыре числа — исходное состояние, роль, действие и новое состояние. Внутри цикла сравни первые три значения с аргументами. Верни новое состояние при совпадении и null, если строка не нашлась.','Each row contains four numbers for the source state, role, action and new state. Compare the first three values with the arguments inside the loop. Return the new state on a match or null if none matches.'));
+ el(panel,'p',T('В каждой строке таблицы четыре числа: что было, кто, что сделал, что стало. Сравни в цикле первые три с аргументами. Совпали — верни четвёртое. Ни одна строка не подошла — верни null.','Each row contains four numbers for the source state, role, action and new state. Compare the first three values with the arguments inside the loop. Return the new state on a match or null if none matches.'));
  el(panel,'pre',JSON.stringify(p.steps));
  const box=el(panel,'div','','bp-editor'),message=status(panel);
  let ready=false;
@@ -319,7 +319,7 @@ function codingFinal(result,p){
      message.textContent=ok?T('✓ Тесты пройдены. Сравни свой алгоритм с исходным кодом приложения ниже.','✓ Tests passed. Compare your algorithm with the app source below.'):''
     }});
    btn(panel,T('Скачать мою функцию · JS','Download my function · JS'),()=>saveFile(new Blob([bench.editor.value],{type:'text/javascript'}),'next.js'));
-   el(panel,'p',T('Твой код выполняется в изолированном редакторе. Экспорт приложения использует проверенное правило из таблицы.','Your code runs in an isolated editor. The app export uses the reference rule from the table.'));
+   el(panel,'p',T('Твой код работает в отдельном редакторе. А в готовое приложение попадёт проверенное правило из таблицы.','Your code runs in an isolated editor. The app export uses the reference rule from the table.'));
   }catch{message.textContent=T('Открой редактор повторно.','Reopen the editor.');ready=false}
  }
 }
@@ -348,7 +348,7 @@ export function practice(slot,n){
    if(!note.textContent)note.textContent='✓ '+T('Задача решена','Case solved');
    if(codeMode()&&!done(r,'code'))el(outcome,'p',T('Теперь допиши функцию и запусти тесты.','Now finish the function and run the tests.'));
    else{
-    el(outcome,'p',T('Теперь сравни результат с учебной сетью ниже. Запуск даёт отдельное задание на баллы.','Now try the local network below. Its graded task is separate.'));
+    el(outcome,'p',T('Теперь сравни с учебной сетью ниже. За этот опыт дают отдельные баллы.','Now try the local network below. Its graded task is separate.'));
     link(outcome,n===12?T('Собрать проект →','Build my app →'):T('Следующая тема →','Next topic →'),n===12?home+'#studio':lessonURL(rows[n]),'btn ghost')
    }
   }
@@ -374,7 +374,7 @@ export function practice(slot,n){
   try{
    const {mountCode}=await import('../run/task.js');
    const starter='function '+r.signature+' {\n  return '+(n===1?'previous':'null')+';\n}';
-   codeGuide.textContent=r.guide+' '+T('Замени выражение после return. Остальные строки оставь.','Replace the expression after return. Keep the other lines.');
+   codeGuide.textContent=r.guide+' '+T('Поменяй только то, что стоит после return.','Replace the expression after return. Keep the other lines.');
    await mountCode(box,{uid:'blockchain-zero/'+r.slug,id:'project-'+n,starter:{js:starter},check:{fn:r.signature.split('(')[0],cases:r.cases}},
     {lang:ru?'ru':'en',L:(e,r)=>T(r,e),T:s=>s,solved:()=>done(r,'code'),finish:ok=>{if(ok){save('code.'+r.slug,'1');project.open=true;refresh()}}});
   }catch{loaded=false;codeNote.textContent=T('Редактор не загрузился. Открой раздел повторно.','Editor unavailable. Reopen this section.')}
@@ -412,7 +412,7 @@ export function practice(slot,n){
  el(project,'p',app.problem);
  el(project,'p',app.states[from]+' → '+app.roles[who]+' · '+app.actions[what]+' → '+app.states[to],'bp-problem');
  const l=el(project,'label',prompts[n-1]),area=el(l,'textarea'),key=app.id+'.brief.'+n;
- area.value=read(key);area.maxLength=600;area.placeholder=T('Заметки на этом устройстве. Не вводи секреты.','Local notes. Do not enter secrets.');area.oninput=()=>save(key,area.value);
+ area.value=read(key);area.maxLength=600;area.placeholder=T('Заметки остаются на этом устройстве. Секретов сюда не пиши.','Local notes. Do not enter secrets.');area.oninput=()=>save(key,area.value);
  link(project,T('Мой проект →','My project →'),home+'#studio');
  const heading=slot.parentElement.querySelector('h2');
  if(heading)heading.textContent=T('Опыт в локальной сети · на баллы','Local network experiment · graded');

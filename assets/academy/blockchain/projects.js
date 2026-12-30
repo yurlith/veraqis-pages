@@ -41,7 +41,7 @@ export function application(root,p,ru,onChange){
   const el=document.createElement(tag);el.textContent=value??'';parent.append(el);return el;
  }
  add('h3',p.object);
- add('p',T('Локальная модель. Роли выбираются вручную. Нет реальных платежей и проверки личности.','Local model. Roles are chosen manually. No real payments or authentication.'));
+ add('p',T('Это модель на твоём устройстве. Роли ты выбираешь сам, настоящих денег здесь нет.','Local model. Roles are chosen manually. No real payments or authentication.'));
  const state=add('strong');state.className='bp-state';
  const pick=(label,items)=>{
   const wrap=add('label',label+' '),select=add('select','',wrap);

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>A window in which one asks with words | VERAQIS Academy</title>
+<meta name="description" content="The terminal looks strict. In fact it is a conversation: you type a word, the machine answers with a few lines. In this lesson you ask your first five questions." />
+<link rel="canonical" href="https://veraqis.tech/academy/net-deep/your-terminal/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/net-deep/your-terminal/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/net-deep/your-terminal/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/net-deep/your-terminal/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="A window in which one asks with words" />
+<meta property="og:description" content="The terminal looks strict. In fact it is a conversation: you type a word, the machine answers with a few lines. In this lesson you ask your first five questions." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/net-deep/your-terminal/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Academy", "item": "https://veraqis.tech/academy/"}, {"@type": "ListItem", "position": 3, "name": "Networks in depth: the terminal", "item": "https://veraqis.tech/academy/net-deep/"}, {"@type": "ListItem", "position": 4, "name": "A window in which one asks with words", "item": "https://veraqis.tech/academy/net-deep/your-terminal/"}]}, {"@type": "LearningResource", "name": "A window in which one asks with words", "description": "The terminal looks strict. In fact it is a conversation: you type a word, the machine answers with a few lines. In this lesson you ask your first five questions.", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Networks in depth: the terminal", "url": "https://veraqis.tech/academy/net-deep/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header class="vh"><nav aria-label="Main">
+<a class="vlogo" href="/" aria-label="VERAQIS home"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Courses</span></a><a href="/academy/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D Lab</span></a><a href="/play/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Games</span></a><a href="/news/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>News</span></a><a href="/tools/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Tools</span></a></div>
+<div class="vactions"><a href="/academy/ru/net-deep/your-terminal/" hreflang="ru" lang="ru" aria-label="RU: Русская версия" title="Русская версия">RU</a>
+<a class="vlogin" href="/academy/profile/#login" data-in="Profile"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9z M3.5 21q0-6 8.5-6t8.5 6"/></svg><span>Sign in</span></a>
+<a href="/#catalog" aria-label="Search catalog"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Menu" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button><a class="vfallback" href="/#catalog">All</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">All sections</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Close">×</button></div><div class="vmenu"><a href="/"><span>Home</span></a><a href="/#catalog"><span>Find a topic</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Learn</p><div class="vmenu"><a href="/academy/"><span>All courses</span></a><a href="/academy/path/"><span>The path: lessons and game</span></a><a href="/academy/computer-zero/lamp-and-bit/"><span>First lesson</span></a><a href="/academy/qc-lab/lab3d/"><span>3D lab</span></a><a href="/academy/qc-lab/q100/"><span>Q100 simulator</span></a><a href="/academy/code/"><span>Code: Python and JavaScript</span></a><a href="/academy/practice/"><span>Daily tasks and practice</span></a><a href="/academy/profile/"><span>My progress</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Practise and play</p><div class="vmenu"><a href="/academy/range/"><span>The proving ground: networks, contracts, hardware</span></a><a href="/play/neon-rift/"><span>Neon Rift</span></a><a href="/play/#arcade"><span>Mini-games</span></a><a href="/chain/"><span>Test blockchain</span></a><a href="/chain/requests/"><span>Ask a blockchain</span></a><a href="/chain/quantum/"><span>Quantum attacks on blockchains</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Tools</p><div class="vmenu"><a href="/studio/engine/"><span>Recover files</span></a><a href="/contracts/" hreflang="ru"><span>Contracts</span> <small class="ven">RU / DE</small></a><a href="/contracts/builder/"><span>Free smart contracts</span></a><a href="/contracts/check/"><span>Check a smart contract</span></a><a href="/mobile.html"><span>Android app</span></a><a href="/download.html"><span>Downloads</span></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Knowledge and help</p><div class="vmenu"><a href="/news/"><span>News</span></a><a href="/articles/"><span>Articles, one a day</span></a><a href="/guides/"><span>Guides</span></a><a href="/research/"><span>Research</span></a><a href="/docs.html"><span>Documentation</span></a><a href="/sqlite/"><span>SQLite</span></a><a href="/archives/"><span>Archives</span></a><a href="/contact.html"><span>Contact</span></a><a href="/privacy.html"><span>Privacy</span></a></div></div>
+</div></div><script type="module" src="/assets/account.js"></script></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/net-deep/">Networks in depth: the terminal</a> · lesson 1 / 13</p>
+<h1>A window in which one asks with words</h1>
+<p class="lead">The terminal looks strict. In fact it is a conversation: you type a word, the machine answers with a few lines. In this lesson you ask your first five questions.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/netdeep/your-terminal.jpg" alt="An open laptop in the dark, only its screen with a few lines of text gives light." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">No icons, no menus. Here one speaks.</figcaption></figure>
+<div class="ac-story"><p class="who">Why you need this</p><p>On the settings page of your phone there are three switches. In the terminal of a server there are hundreds of questions that you can ask it, from any place in the world. That is why everybody who looks after networks sits in front of this black window.</p><p><a href="#ac-widget">Straight to the terminal ↓</a></p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>A counter in a shop. You say a word, the shop assistant brings what you asked for. He does not guess and does not take offence. If you say it wrongly, he only says: “We do not have that.”</p></div>
+<div class="ac-tiny"><p>A command consists of up to three parts:</p><p class="ac-formula">ip &nbsp;-br &nbsp;addr</p><p><strong>ip</strong>: whom do I ask? <strong>-br</strong>: how should he answer? Briefly. <strong>addr</strong>: about what? About the addresses.</p></div>
+<h2>What the answer looks like</h2><p>After <code>ip -br addr</code> two lines come. The first word is the name of a card, then whether it is on, then its address.</p><p>The card <code>lo</code> exists on every machine. It is the way of the machine to itself: it posts a letter and has it in its hands at once. For the network only the other one counts.</p>
+<h2>Too many lines?</h2><p>Put a sieve behind the command: <code>ip addr | grep inet</code>. The upright stroke passes the answer on, <code>grep</code> lets through only the lines that contain your word.</p>
+<h2>Old words</h2><p>In many books you still find <code>ifconfig</code>, <code>netstat</code>, <code>arp</code>. These tools are not maintained any more, and most new Linux systems no longer install them. Their work is done by <code>ip</code> and <code>ss</code>. Here you learn only those.</p>
+<div class="ac-remember"><p>A word, a sign for the form, a thing. And then read the answer from left to right.</p></div>
+<p class="ac-can">Ask a machine for its name and its addresses and sieve a long answer. Next: what your address says about the street.</p></div>
+<h2>Try it</h2>
+<div id="ac-widget"><noscript>This part needs JavaScript.</noscript></div>
+<h2>Tasks</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Lesson complete: <strong>asked and understood ✓</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/net-deep/">← Networks in depth: the terminal</a><a class="btn primary" href="/academy/net-deep/same-street/">The number behind the stroke →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "net-deep", "slug": "your-terminal", "badge": "First word", "bonus": 50, "widget": {"name": "d0-term", "opts": {"m": "your-terminal"}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "In <code>ip -br addr</code>: what does <code>-br</code> do?", "explain": "br comes from brief.", "level": 1, "options": ["Asks a second machine", "Deletes the address", "Makes the answer short"], "digest": "19bbd5473f964a7db0835efdc30cb64bbb4de5698d4eeb95b05c6bc321b0ae98"}, {"id": "t2", "type": "choice", "points": 5, "q": "A machine has two cards: <code>lo</code> and <code>eth0</code>. Over which one do letters go to other machines?", "explain": "lo leads only back to itself.", "level": 1, "options": ["<code>eth0</code>", "<code>lo</code>", "over both at once"], "digest": "83fa9da361465a35fca7c19f0287efd09c46f75923bc1d25157fa173fb2f3360"}, {"id": "t3", "type": "input", "points": 5, "q": "An answer has 9 lines. In 6 of them there is no word <code>inet</code>. How many lines are left behind <code>| grep inet</code>?", "hint": "The sieve lets through only the lines with the word.", "example": "<p>8 lines, 7 without the word.</p><ol><li>8 − 7 = 1.</li><li><b>1 line</b> is left.</li></ol>", "level": 1, "kind": "num", "digest": "6dbbd86606fa06ea00a69741259fac97caba0ed97d2ac1fda256e9fe19f70574"}, {"id": "t4", "type": "choice", "points": 5, "q": "In an old book stands <code>netstat</code>. What do you type today?", "explain": "ss shows open doors and conversations, only faster.", "level": 2, "options": ["<code>netstat</code>, there is nothing better", "<code>ss</code>", "<code>lo</code>"], "digest": "69d2df74faf7be1af2f27c46f8728fc8ed8b35460d48c727f3d43ca54eeab094"}, {"id": "t5", "type": "code", "points": 20, "q": "Build your own sieve. <span class=\"c0-more\">Keep only the lines in which the word occurs. At present all of them get through.</span>", "hint": "Python: <code>word in line</code>. JavaScript: <code>line.includes(word)</code>.", "example": "<p>Lines “cat”, “dog”, word “dog”.</p><ol><li>“cat”: no dog in it, away.</li><li>“dog”: stays.</li><li><b>[“dog”]</b></li></ol>", "level": 3, "starter": {"py": "def sieve(lines, word):\n    kept = []\n    for line in lines:\n        if True:                     # fix this line\n            kept.append(line)\n    return kept\n", "js": "function sieve(lines, word) {\n  const kept = [];\n  for (const line of lines) {\n    if (true) {                      // fix this line\n      kept.push(line);\n    }\n  }\n  return kept;\n}\n"}, "check": {"fn": "sieve", "cases": [[[["lo up", "eth0 inet", "wlan0 inet"], "inet"], ["eth0 inet", "wlan0 inet"]], [[["a", "b"], "c"], []], [[["door 22", "door 443"], "22"], ["door 22"]]]}}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Proof-first safety tools.</p>
+      </div>
+      <div>
+        <div class="colhead">Fix an error</div>
+        <a href="/guides/repair-corrupted-zip/">Corrupted ZIP file</a>
+        <a href="/guides/zip-file-wont-open/">A ZIP that will not open</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/guides/compressed-zipped-folder-is-invalid/">“Compressed (zipped) Folder is invalid”</a>
+        <a href="/guides/7-zip-errors/">7-Zip error messages</a>
+        <a href="/guides/tar-gz-errors/">tar / gzip: unexpected end of file</a>
+        <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
+        <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Repair a file</div>
+        <a href="/engine/structural-repair/">ZIP, TAR, GZIP, ISO repair</a>
+        <a href="/engine/repair-pdf/">Repair a PDF</a>
+        <a href="/engine/recover-office-documents/">Recover DOCX, XLSX, PPTX</a>
+        <a href="/engine/recover-sqlite-database/">Recover a SQLite database</a>
+        <a href="/engine/7z-recovery/">Recover a 7z archive</a>
+        <a href="/engine/open-rar-online/">Open a RAR file online</a>
+        <a href="/engine/check-file-integrity/">Check if a file is corrupted</a>
+        <a href="/tools/">All browser tools</a>
+      </div>
+      <div>
+        <div class="colhead">Products</div>
+        <a href="/studio/engine/">Full engine — free in your browser</a>
+        <a href="/engine/">How the engine works</a>
+        <a href="/recovery.html">Verified ZIP recovery</a>
+        <a href="/mobile.html">VERAQIS Archiver for Android</a>
+        <a href="/studio/">VERAQIS Studio (in-browser)</a>
+        <a href="/download.html">Downloads &amp; release status</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <div class="colhead">Evidence</div>
+        <a href="/reference/evidence-model/">Evidence model</a>
+        <a href="/testing.html">Test record</a>
+        <a href="/research/">Research</a>
+        <a href="/formats/zip/">ZIP format reference</a>
+        <a href="/formats/">All format references</a>
+        <a href="/play/">Archive safety games</a>
+        <a href="/reference/">Reference &amp; glossary</a>
+        <a href="/reports.html">Reports &amp; verification</a>
+      </div>
+      <div>
+        <div class="colhead">Company</div>
+        <a href="/about.html">About VERAQIS</a>
+        <a href="/contact.html">Contact / Support</a>
+        <a href="/security.html">Security</a>
+        <a href="/changelog.html">Changelog</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · offline-first, no telemetry · <span class="mono">v0.2.1 beta</span> ·
+      this site is statically hosted and does not upload files or send telemetry.
+      <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>

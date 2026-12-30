@@ -32,7 +32,7 @@ export function mount(el, o, api) {
     if (stage === 't1') {
       if (Math.abs(v - T1) / T1 > 0.1) { say.textContent = v < T1 ? L('The curve falls too fast — the qubit lives longer than that.', 'Кривая падает слишком быстро — кубит живёт дольше.') : L('The curve falls too slowly — the qubit decays faster than that.', 'Кривая падает слишком медленно — кубит распадается быстрее.'); return; }
       fit1 = v; stage = 't2'; sl.value = '40';
-      say.textContent = L(`T1 ≈ ${v} µs (the lab’s long fit says ${T1} µs). Now the Ramsey experiment: π/2, wait, π/2. The oscillation comes from a small detuning; fit how fast it fades.`, `T1 ≈ ${v} мкс (точная подгонка лаборатории даёт ${T1} мкс). Теперь эксперимент Рамсея: π/2, ожидание, π/2. Колебания возникают из-за небольшой отстройки; подбери, как быстро они затухают.`);
+      say.textContent = L(`T1 ≈ ${v} µs (the lab’s long fit says ${T1} µs). Now the Ramsey experiment: π/2, wait, π/2. The oscillation comes from a small detuning; fit how fast it fades.`, `T1 ≈ ${v} мкс (точная подгонка лаборатории даёт ${T1} мкс). Теперь эксперимент Рамзи: π/2, ожидание, π/2. Колебания возникают из-за небольшой отстройки; подбери, как быстро они затухают.`);
     } else if (stage === 't2') {
       if (Math.abs(v - T2) / T2 > 0.15) { say.textContent = v < T2 ? L('The wiggles in the data last longer than your curve.', 'Колебания в данных живут дольше, чем на твоей кривой.') : L('Your curve keeps wiggling after the data has gone flat.', 'Твоя кривая всё ещё колеблется, а данные уже выровнялись.'); return; }
       fit2 = v; stage = 'done';
@@ -44,7 +44,7 @@ export function mount(el, o, api) {
   function draw() {
     const v = Number(sl.value); so.textContent = `${v} ${L('µs', 'мкс')}`;
     const isT1 = stage === 't1', d = isT1 ? d1 : d2;
-    title.textContent = isT1 ? L('T1 — π pulse, wait τ, measure', 'T1 — π-импульс, ожидание τ, измерение') : L('T2 (Ramsey) — π/2, wait τ, π/2, measure', 'T2 (Рамсей) — π/2, ожидание τ, π/2, измерение');
+    title.textContent = isT1 ? L('T1 — π pulse, wait τ, measure', 'T1 — π-импульс, ожидание τ, измерение') : L('T2 (Ramsey) — π/2, wait τ, π/2, measure', 'T2 (Рамзи) — π/2, ожидание τ, π/2, измерение');
     lab.textContent = isT1 ? L('Your T1', 'Твой T1') : L('Your T2', 'Твой T2');
     if (stage === 'done') { plot(cv, { xmin: 0, xmax: 240, ymin: 0, ymax: 1, xlabel: L('wait τ, µs', 'ожидание τ, мкс'), ylabel: 'P₁', series: [{ kind: 'dots', pts: d2, color: '#7c3aed' }, { pts: Array.from({ length: 241 }, (_, t) => [t, 0.5 + 0.5 * Math.exp(-t / fit2) * Math.cos(2 * Math.PI * DET * t)]), color: '#db2777' }] }); sl.disabled = true; bCheck.disabled = true; info.textContent = `T1 = ${fit1} µs · T2 = ${fit2} µs`; return; }
     const xmax = isT1 ? 300 : 240;
