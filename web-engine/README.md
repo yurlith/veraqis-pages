@@ -12,7 +12,7 @@ is specific to the web version.
 |---|---|
 | `phx_web/` | The browser adapter: one Rust file. It takes the same protocol-v1 JSON the desktop and Android apps send, runs it through the engine's desktop dispatcher, and returns the same envelope. It also sets the web edition's entitlement: every gated end-user function is open. |
 | `patches/phx_api-browser.patch` | The only two changes to the engine. In a browser there is no thread pool, so blocking work runs inline in the worker (a panic still becomes an error, not a crash); and the API builder can take a ready-made policy. |
-| `build.sh` | Rebuilds `phx_web.wasm` from the engine workspace (`PHX_PLATFORM`, commit `3b8b356d95a7eddfa63e45cb5313e089e00e9ba3`). |
+| `build.sh` | Rebuilds `phx_web.wasm` from the engine workspace (`PHX_PLATFORM`, at the commit that `SOURCE.json` names). |
 | `unrar/` | The UnRAR adapter (`unrar_web.cpp`: list, test, extract) and its build script. |
 | `../studio/engine/index.html`, `../studio/engine-worker.js` | The page and the worker entry point (inside the `/studio/` service-worker scope so it works offline). |
 | `../assets/studio/engine/` | The page code (`app.js`, `ops.js`, `worker.js`, `zip.js`, `engine.css`) and the built modules (`phx_web.*`, `unrar.*`) with their provenance in `SOURCE.json`. |

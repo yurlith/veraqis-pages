@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <title>How good are the gates? Randomized benchmarking | VERAQIS Academy</title>
 <meta name="description" content="Testing one gate at a time mixes its error with preparation and readout errors. Chain hundreds of random gates, watch how fast the qubit forgets, and pull out one honest number per gate." />
@@ -29,6 +29,7 @@
 <link rel="stylesheet" href="/assets/academy/3d/lab3d.css?v=20261224d" />
 <script src="/assets/academy/3d/ac3d.js?v=20261224d" defer></script>
 <link rel="stylesheet" href="/assets/explore.css">
+<!--short--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "How good is one push?", "description": "How do you measure a mistake that happens once in a thousand times? Like in the game of whispers. After one person you notice nothing. After a hundred you do. So you turn the qubit ten times, a hundred times, five hundred times. Always so that the end should be zero. How often is it really zero? The points sink along a curve. And from its slope comes one honest number: so many mistakes per turn.", "thumbnailUrl": "https://veraqis.tech/assets/academy/shorts/qc-lab--benchmarking.jpg", "uploadDate": "2026-12-30T08:00:00Z", "duration": "PT28S", "contentUrl": "https://veraqis.tech/assets/academy/shorts/qc-lab--benchmarking.mp4", "inLanguage": "en", "transcript": "How do you measure a mistake that happens once in a thousand times? Like in the game of whispers. After one person you notice nothing. After a hundred you do. So you turn the qubit ten times, a hundred times, five hundred times. Always so that the end should be zero. How often is it really zero? The points sink along a curve. And from its slope comes one honest number: so many mistakes per turn."}</script><!--/short-->
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to main content</a>
@@ -57,6 +58,7 @@
 <div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
 <figure class="q3d-mount" data-q3d data-focus="benchmarking" data-lang="en"><img class="q3d-poster" src="/assets/academy/3d/poster-chip.jpg?v=20261224d" alt="A four-qubit superconducting chip in its box with resonators, control lines and wire bonds" width="1198" height="749" loading="lazy" decoding="async" /><button class="btn primary q3d-go" type="button">Start the 3D model</button><figcaption class="q3d-cap">3D model: a chip with four flux-tunable Xmon qubits, drawn down to the two junctions of the SQUID, with readout resonators, XY and Z lines and wire bonds. Pulses turn the Bloch vectors with the T1, T2 and gate errors of published processors (Google Willow, IBM Heron r2).</figcaption></figure>
 <div class="ac-story"><p class="who">Quarterly report, Friday</p><p>The report needs one number: how good are the gates? Measured one at a time, every gate looks perfect — and that says almost nothing, because the readout error is larger than the gate error.</p></div>
+<!--short--><details class="fold ac-short"><summary><h2>Film: 28 seconds</h2></summary><video controls playsinline preload="none" width="720" height="1280" poster="/assets/academy/shorts/qc-lab--benchmarking.jpg" src="/assets/academy/shorts/qc-lab--benchmarking.mp4" aria-label="How good is one push?"><track kind="subtitles" srclang="ru" label="Русский" src="/assets/academy/shorts/qc-lab--benchmarking.ru.vtt"></video></details><!--/short-->
 <div class="ac-learn"><!--plain--><h2>First in plain words</h2>
 <div class="ac-assoc"><p>The game of whispers. One mistake is hard to notice. After a hundred people you see at once how well they whisper.</p></div>
 <div class="ac-tiny"><p>Do 10 mirrors, then 100, then 500, always so that the end should be 0 again. Count how often it really is.</p><p class="ac-formula">the slower the curve falls, the better the gate</p></div>

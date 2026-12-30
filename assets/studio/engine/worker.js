@@ -324,16 +324,28 @@ async function runRar(msg) {
     const args = [mode, '/in/' + msg.archive, '/out', msg.password || '', selected.join('\n')].map((s) => M.stringToNewUTF8(s));
     try { return JSON.parse(M.UTF8ToString(M._rar_run(...args))); } catch (err) { unrar = null; throw new Error('UnRAR stopped unexpectedly (' + ((err && err.message) || err) + '). It has been restarted — try again.'); } finally { if (unrar) args.forEach((p) => M._free(p)); }
   };
+  // With encrypted names the archive cannot be prepared, and UnRAR cuts a name at its first letter outside plain Latin. Each file then
+  // gets a number for a name, in the order of the archive's own list, and its real name back afterwards.
+  let place = null; const open = M.FS.open;
+  if (msg.mode === 'extract' && !known.length) {
+    const all = call('list', []).entries || [];
+    if (all.some((x) => /[^\x00-\x7f]/.test(x.name))) {
+      const cut = all.map((x) => (x.dir ? null : '/out/' + x.name.replace(/\\/g, '/').replace(/[^\x00-\x7f][^]*$/, ''))); let next = 0; place = (name) => { next = Math.max(0, all.findIndex((x) => x.name === name)); }; mkdirp(M.FS, '/out/_vq_');
+      M.FS.open = function (path, flags, ...more) { if (typeof path === 'string' && path.startsWith('/out/') && (Number(flags) & 64)) { const k = cut.indexOf(path, next); if (k >= 0) { next = k + 1; real.set(`_vq_/${k}`, all[k].name); path = `/out/_vq_/${k}`; } } return open.call(M.FS, path, flags, ...more); };
+      known = all.map((x) => ({ plain: x.name, real: x.name, dir: x.dir }));
+    }
+  }
   const result = call(msg.mode, wanted ? [...wanted] : []);
   // UnRAR ends at the first damaged file. The files after it are then asked for one by one.
   if (msg.mode !== 'list' && !result.need_password && !result.missing_volume && !(result.entries || []).some((x) => x.result_code === 24)) {
     const key = (x) => x.name; const seen = new Set((result.entries || []).map(key)); const rest = known.filter((f) => !seen.has(f.plain) && (!wanted || wanted.has(f.plain))); const until = performance.now() + 60000;
     for (const f of rest) {
-      if (performance.now() > until || (result.archive && result.archive.volume)) break; const x = call('extract', [f.plain]); const e = (x.entries || []).find((q) => q.name === f.plain); if (!e) { if (x.need_password || !(x.entries || []).length) break; continue; }
+      if (performance.now() > until || (result.archive && result.archive.volume)) break; if (place) place(f.plain); const x = call('extract', [f.plain]); const e = (x.entries || []).find((q) => q.name === f.plain); if (!e) { if (x.need_password || !(x.entries || []).length) break; continue; }
       result.entries.push(e); result.entries_processed = (result.entries_processed || 0) + 1; if (e.result_code) result.entries_failed = (result.entries_failed || 0) + 1; if (msg.mode === 'test') { rmrf(M.FS, '/out'); mkdirp(M.FS, '/out'); }
     }
   }
-  const ms = performance.now() - t0;
+  const ms = performance.now() - t0; M.FS.open = open;
+  if (place) for (const x of result.entries || []) if (x.result_code) for (const [k, name] of real) if (name === x.name && k.startsWith('_vq_/')) try { M.FS.unlink('/out/' + k); } catch { /* UnRAR has not written it */ }
   const out = collect(M, new Set()); for (const f of out.files) f.path = safePath(real.get(f.path) || f.path); for (const x of result.entries || []) x.name = real.get(x.name) || x.name;
   const twice = new Map(); for (const f of out.files) { const n = (twice.get(f.path) || 0) + 1; twice.set(f.path, n); if (n > 1) f.path = f.path.replace(/(\.[^./]*)?$/, (x) => ` (${n})${x}`); }
   release(M);

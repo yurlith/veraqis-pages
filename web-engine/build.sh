@@ -2,8 +2,8 @@
 # Build phx_web.js + phx_web.wasm: the complete VERAQIS engine for the browser.
 #
 # Usage: PHX_PLATFORM=/path/to/phx-platform ./build.sh [out-dir]
-#   PHX_PLATFORM  the VERAQIS engine workspace at commit
-#                 3b8b356d95a7eddfa63e45cb5313e089e00e9ba3. The engine's own source
+#   PHX_PLATFORM  the VERAQIS engine workspace at the commit that
+#                 assets/studio/engine/SOURCE.json names. The engine's own source
 #                 is not part of this folder; this script records exactly how the
 #                 published WebAssembly is produced from it.
 #   out-dir       where phx_web.js / phx_web.wasm go

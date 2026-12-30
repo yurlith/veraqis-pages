@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <title>Число после черты | VERAQIS Academy</title>
 <meta name="description" content="192.168.1.23/24: первая часть — улица, вторая — дом. А число после черты говорит, где кончается одно и начинается другое." />
@@ -24,6 +24,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Академия", "item": "https://veraqis.tech/academy/ru/"}, {"@type": "ListItem", "position": 3, "name": "Сети глубже: терминал", "item": "https://veraqis.tech/academy/ru/net-deep/"}, {"@type": "ListItem", "position": 4, "name": "Число после черты", "item": "https://veraqis.tech/academy/ru/net-deep/same-street/"}]}, {"@type": "LearningResource", "name": "Число после черты", "description": "192.168.1.23/24: первая часть — улица, вторая — дом. А число после черты говорит, где кончается одно и начинается другое.", "inLanguage": "ru", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Сети глубже: терминал", "url": "https://veraqis.tech/academy/ru/net-deep/"}}]}</script>
 <script type="module" src="/assets/academy/academy.js"></script>
 <link rel="stylesheet" href="/assets/explore.css">
+<!--short--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "What does /24 mean?", "description": "Your address ends with a stroke and a number. What is that for? It says where the street ends, and where the house number begins. Same street? Your machine brings the letter over itself. Another street? Then off to the crossroads. A street with stroke twenty-four has room for two hundred and fifty-four houses.", "thumbnailUrl": "https://veraqis.tech/assets/academy/shorts/net-deep--same-street.jpg", "uploadDate": "2026-12-30T08:00:00Z", "duration": "PT21S", "contentUrl": "https://veraqis.tech/assets/academy/shorts/net-deep--same-street.mp4", "inLanguage": "en", "transcript": "Your address ends with a stroke and a number. What is that for? It says where the street ends, and where the house number begins. Same street? Your machine brings the letter over itself. Another street? Then off to the crossroads. A street with stroke twenty-four has room for two hundred and fifty-four houses."}</script><!--/short-->
 </head>
 <body>
 <a class="skip-link" href="#content">Перейти к содержимому</a>
@@ -51,6 +52,7 @@
 <section><div class="wrap">
 <div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
 <figure class="ac-scene ac-pic"><img src="/assets/academy/zero/netdeep/same-street.jpg" alt="Четыре домика в ряд на одной улице, пятый стоит отдельно, за роутером." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">С четырьмя можно говорить через забор. К пятому — только через перекрёсток.</figcaption></figure>
+<!--short--><details class="fold ac-short"><summary><h2>Видео на 21 секунду, с русскими субтитрами</h2></summary><video controls playsinline preload="none" width="720" height="1280" poster="/assets/academy/shorts/net-deep--same-street.jpg" src="/assets/academy/shorts/net-deep--same-street.mp4" aria-label="What does /24 mean?"><track kind="subtitles" srclang="ru" label="Русский" src="/assets/academy/shorts/net-deep--same-street.ru.vtt" default></video></details><!--/short-->
 <div class="ac-story"><p class="who">Зачем это нужно</p><p>Ты вписал принтеру адрес вручную, кабель вставлен, лампочка горит, а печатать никто не может. В девяти случаях из десяти адрес совершенно правильный, только с другой улицы.</p><p><a href="#ac-widget">Сразу к терминалу ↓</a></p></div>
 <div class="ac-learn"><div class="ac-assoc"><p>Письмо, на нём «Садовая, 23». Почтальон на Садовой отнесёт его сам, грузовик не нужен. А если улица другая, письмо едет на перекрёсток.</p></div>
 <div class="ac-tiny"><p>/24 значит: первые 24 бита — это улица. А это как раз первые три числа.</p><p class="ac-formula">192.168.1 | 23 → улица 192.168.1, дом 23</p><p>Дома от 0 до 255. Ноль — это имя самой улицы, 255 — «всем сразу». Жить можно в 254.</p></div>

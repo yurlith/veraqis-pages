@@ -92,31 +92,6 @@ function atlas(p){
  for(const [name,text] of cards){el(d,'h3',name);el(d,'p',text)}
  el(d,'p',T('В этом курсе код работает в браузере и в учебной EVM. Публичные опыты читают Ethereum и Base через RPC. Остальные системы здесь разбираем для сравнения.','Code runs in the browser and the training EVM. Public labs read Ethereum and Base via RPC. The other systems are comparisons.'))
 }
-const stories=[[["Аня и Макс одновременно видят свободную дрель в каталоге клуба. Могут ли оба её получить?", "Anya and Max see the same drill listed as available at the club. Can both of them take it?"], ["Если выдачей управляет один клуб, хватит общей базы. Важно проверить и изменить запись за один шаг.", "If one club manages loans, a shared database is enough. Check and change the record in one operation."], ["У клубов нет общего администратора. Если все согласны на открытый учёт, правило можно записать в блокчейн.", "The clubs share no administrator. If public records are acceptable, they could put the rule on a blockchain."], ["Лена действует от имени клуба. Только клуб может выдать дрель. Аня может попросить, но не выдать.", "Lena represents the club. Only the club can issue a loan. Anya can ask for one, but cannot approve it herself."], ["Клуб выдаёт дрель Ане. Запись меняется со «свободна» на «на руках». Теперь очередь Макса.", "The club lends the drill to Anya. The record changes from available to on loan. Max is next."], ["Клуб повторяет выдачу. Право есть, но дрель уже на руках. Поэтому вторая попытка отклонена.", "The club tries again. It has permission, but the drill is already out. The second request is rejected."], ["Аня отмечает возврат. Программа видит её команду. Проверить дрель на полке должен человек.", "Anya marks the drill returned. The program sees her command. Someone must still check the shelf."], ["Добавь в мастерской ещё один шаг. После возврата клуб проверяет дрель и только потом разрешает выдачу.", "Add one more step in the workshop. After a return, have the club inspect the drill before lending it again."]], [["В проекте есть имена и правила. В сеть отправим только адреса ролей и номера переходов.", "Our project has names and rules. Only role addresses and numbered transitions go into the contract."], ["0 — дрель свободна. Роль 0 — клуб. Действие 0 — выдать. Последняя цифра 1 означает «на руках».", "State 0 means available. Role 0 is the club. Action 0 means lend. The last digit, 1, means the drill is on loan."], ["Компилятор переводит код в команды. К ним добавляем адреса и правила. Так получается задание для сети.", "A compiler turns code into instructions. We append addresses and rules. This is what we ask the network to run."], ["Для опыта выбери Ethereum Sepolia. Сверь номер сети в кошельке. Если он равен 1, остановись.", "Choose Ethereum Sepolia for this lab. Check the network ID in your wallet. Stop if the ID is 1."], ["Газ измеряет работу сети. Даже если отправляем ноль монет, за выполнение нужен тестовый эфир.", "Gas measures the work done. Even when the transfer value is zero, execution costs test ETH."], ["После подписи получаем номер заявки. Это хеш транзакции. Пока квитанции нет, результат неизвестен.", "After signing we get a tracking ID, the transaction hash. Until a receipt arrives, the outcome is unknown."], ["В квитанции ищем успех и адрес. Читаем код по этому адресу и сравниваем с нашей сборкой.", "Find success and a contract address in the receipt. Read the deployed code and compare it with our build."], ["Код совпал. Дрель свободна. Кто может перевести её в состояние 1? Проверь ответ в мастерской.", "The code matches. The drill is available. Who can move it to state 1? Try your answer in the workshop."]]];
-function cinema(root,project){
- const section=el(root,'section');section.id='films';
- el(section,'h2',T('Клуб инструментов · два видео по 56 секунд','Tool club · two 56-second videos'));
- const grid=el(section,'div','','bp-grid');
- for(const [i,name] of ['flow','launch'].entries()){
-  const card=el(grid,'article');
-  el(card,'h3',i?T('02 / Что отправит кошелёк?','02 / What does the wallet send?'):T('01 / Две заявки на одну дрель','01 / Two requests, one drill'));
-  const v=el(card,'video');v.controls=true;v.playsInline=true;v.preload='metadata';
-  v.src='/assets/academy/films/'+name+(ru?'-ru':'-en')+'.mp4#t=0.01';
-  v.onplay=()=>grid.querySelectorAll('video').forEach(other=>{if(v!==other)other.pause()});
-  const transcript=details(card,T('Читать и перейти к сцене','Read and jump to a scene'));
-  stories[i].forEach(([r,e],j)=>btn(transcript,'0:'+String(j*7).padStart(2,'0')+' · '+T(r,e),()=>{v.currentTime=j*7;v.scrollIntoView({block:'center'});v.play().catch(()=>{})}));
-  el(card,'p',i?T('Хеш пришёл. Значит, контракт уже создан?','You have a hash. Does that prove deployment?'):T('Клуб имеет право выдавать дрель. Почему второй раз не вышло?','The club can lend tools. Why was the second loan denied?'));
-  const row=el(card,'div','','bp-row'),note=status(card);
-  (i?T(['Да','Нужна проверка'],['Yes','Check first']):T(['Дрель занята','Нет прав'],['Already on loan','No permission'])).forEach((label,k)=>btn(row,label,()=>{
-   note.textContent=(i===k?'✓ ':'↻ ')+(i?T('Хеш — это только номер для поиска. Проверь статус, адрес и код.','The hash is for lookup. Check status, address and code.'):T('Роль подходила. Но после первой выдачи состояние стало 1, а выдавать можно только при 0.','The role was right. The first loan changed state to 1. Lending requires 0.'));
-   if(i!==k){v.currentTime=i?35:28;v.play().catch(()=>{})}
-  }))
- }
- btn(section,T('Открыть «Моя задача» · пример с дрелью или сохранённый процесс','Open My own problem · drill example or saved workflow'),()=>{
-  project.value=String(apps.length-1);project.onchange();location.hash='studio';document.getElementById('studio').scrollIntoView()
- })
-}
-
 function hub(){
  const list=document.getElementById('lessons'),progress=list.previousElementSibling;
  const root=el(list.parentNode,'div','','bp bp-hub');root.id='road';progress.before(root);
@@ -127,7 +102,6 @@ function hub(){
  const mode=pick(fields,T('Как учиться','How to learn'),modes,codeMode()?1:0);
  const summary=el(root,'div');
  atlas(root);
- cinema(root,project);
  const studio=el(list.parentNode,'div','','bp bp-studio');studio.id='studio';list.after(studio);
  function show(){
   const app=apps[+project.value];summary.replaceChildren();

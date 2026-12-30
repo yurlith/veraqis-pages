@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <title>Fast pulses without leakage: the DRAG trick | VERAQIS Academy</title>
 <meta name="description" content="A shorter gate gives the qubit less time to decay — but a short pulse has a wide spectrum and kicks the qubit into a third level. Shape the pulse so it is fast and clean." />
@@ -29,6 +29,7 @@
 <link rel="stylesheet" href="/assets/academy/3d/lab3d.css?v=20261224d" />
 <script src="/assets/academy/3d/ac3d.js?v=20261224d" defer></script>
 <link rel="stylesheet" href="/assets/explore.css">
+<!--short--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Fast, but do not spill it", "description": "Carry a full cup of tea across the room. Quickly. What do you do? Start with a jerk, and it spills. Start softly and stop softly, and you may be fast. A qubit spills too: too sharp a push also hits the third step. The remedy is a second, small push across it. It holds back exactly what would spill. This trick is called DRAG. With it a push lasts only some thousand-millionths of a second.", "thumbnailUrl": "https://veraqis.tech/assets/academy/shorts/qc-lab--drag.jpg", "uploadDate": "2026-12-30T08:00:00Z", "duration": "PT28S", "contentUrl": "https://veraqis.tech/assets/academy/shorts/qc-lab--drag.mp4", "inLanguage": "en", "transcript": "Carry a full cup of tea across the room. Quickly. What do you do? Start with a jerk, and it spills. Start softly and stop softly, and you may be fast. A qubit spills too: too sharp a push also hits the third step. The remedy is a second, small push across it. It holds back exactly what would spill. This trick is called DRAG. With it a push lasts only some thousand-millionths of a second."}</script><!--/short-->
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to main content</a>
@@ -57,6 +58,7 @@
 <div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
 <figure class="q3d-mount" data-q3d data-focus="drag" data-lang="en"><img class="q3d-poster" src="/assets/academy/3d/poster-chip.jpg?v=20261224d" alt="A four-qubit superconducting chip in its box with resonators, control lines and wire bonds" width="1198" height="749" loading="lazy" decoding="async" /><button class="btn primary q3d-go" type="button">Start the 3D model</button><figcaption class="q3d-cap">3D model: a chip with four flux-tunable Xmon qubits, drawn down to the two junctions of the SQUID, with readout resonators, XY and Z lines and wire bonds. Pulses turn the Bloch vectors with the T1, T2 and gate errors of published processors (Google Willow, IBM Heron r2).</figcaption></figure>
 <div class="ac-story"><p class="who">Control rack, the day after the Rabi scan</p><p>The π pulse works in 40 nanoseconds; the target is 10. At 10 ns, though, a few qubits in a thousand end up in a level the program knows nothing about — the same effect that makes a sharply keyed radio transmitter click on the neighbouring channel.</p></div>
+<!--short--><details class="fold ac-short"><summary><h2>Film: 28 seconds</h2></summary><video controls playsinline preload="none" width="720" height="1280" poster="/assets/academy/shorts/qc-lab--drag.jpg" src="/assets/academy/shorts/qc-lab--drag.mp4" aria-label="Fast, but do not spill it"><track kind="subtitles" srclang="ru" label="Русский" src="/assets/academy/shorts/qc-lab--drag.ru.vtt"></video></details><!--/short-->
 <div class="ac-learn"><!--plain--><h2>First in plain words</h2>
 <div class="ac-assoc"><p>Carrying a full cup of tea quickly. Start with a jerk, and it spills. Start and stop softly, and you may be fast.</p></div>
 <div class="ac-tiny"><p>A push that is too sharp also hits the next step, the 2, which we do not want.</p><p class="ac-formula">short + soft + a small counter-push</p></div>

@@ -1,11 +1,11 @@
 {
   "note": "Provenance of the full engine's WebAssembly modules. Rebuild with web-engine/build.sh and web-engine/unrar/build.sh rather than editing by hand.",
-  "builtAt": "2026-11-22",
+  "builtAt": "2026-12-30",
   "engine": {
     "files": {
       "phx_web.wasm": {
-        "sha256": "d855c1086f7f60c73fe178cf102e7760833038f896a7215f8b669679c2694d8c",
-        "bytes": 2247917
+        "sha256": "9c26dfd9c36cf096bfdf41dd2e07cad392b871afb2143c27ef7c748b42a56b40",
+        "bytes": 2655854
       },
       "phx_web.js": {
         "sha256": "d5e974c101b5498073f16903664b3b932712b94521e7f25936fa468c96dc710c",
@@ -13,7 +13,7 @@
       }
     },
     "builtFrom": {
-      "engineWorkspace": "phx-platform (not published) at commit 3b8b356d95a7eddfa63e45cb5313e089e00e9ba3",
+      "engineWorkspace": "phx-platform (not published): commit 3b8b356d95a7eddfa63e45cb5313e089e00e9ba3 with the repairs of December 2026 on top (local commit cf36648b4dc4f9aaafbe76db9b33aef6e557c327)",
       "patch": {
         "path": "web-engine/patches/phx_api-browser.patch",
         "sha256": "7a3b3041918fd8268c3084af8a51a00f574353d9d531bd36bdb66ce9cdbb40a0"
@@ -30,7 +30,7 @@
       "emscripten": "4.0.9",
       "binaryen": "123"
     },
-    "reproduced": "Rebuilt from a clean copy with web-engine/build.sh on 2026-11-22: phx_web.wasm and phx_web.js byte-identical to these files."
+    "reproduced": "Built twice from clean copies with web-engine/build.sh on 2026-12-30: phx_web.wasm and phx_web.js byte-identical both times and to these files."
   },
   "unrar": {
     "files": {
