@@ -309,7 +309,7 @@ export function passportText(t, d, sections, lang) {
   out.push(`${L ? 'ПАСПОРТ КОНТРАКТА' : 'CONTRACT PASSPORT'} · VERAQIS`, t.name[lang] + (d.title ? ` · ${d.title}` : ''), '');
   for (const r of terms(t, p.values, lang)) out.push(`${r.label}: ${r.value}`);
   for (const s of passport(t, d, sections, lang)) { out.push('', s.title.toUpperCase()); for (const i of s.items) out.push('- ' + i); }
-  out.push('', L ? 'ПРОВЕРКА' : 'CHECK', `${L ? 'Отпечаток описания (SHA-256)' : 'Description fingerprint (SHA-256)'}: ${p.id}`, `${L ? 'Адрес в сетях EVM' : 'Address on EVM networks'}: ${p.address}`, `${L ? 'Шаблон' : 'Template'}: ${t.id}, Solidity ${t.compiler.version}, OpenZeppelin Contracts ${t.compiler.openzeppelin}`, '');
+  out.push('', L ? 'ПРОВЕРКА' : 'CHECK', `${L ? 'Хеш описания (SHA-256)' : 'Description fingerprint (SHA-256)'}: ${p.id}`, `${L ? 'Адрес в сетях EVM' : 'Address on EVM networks'}: ${p.address}`, `${L ? 'Шаблон' : 'Template'}: ${t.id}, Solidity ${t.compiler.version}, OpenZeppelin Contracts ${t.compiler.openzeppelin}`, '');
   return out.join('\n').replace(/\u00a0/g, ' ');
 }
 

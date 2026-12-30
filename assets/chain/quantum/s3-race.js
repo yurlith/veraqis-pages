@@ -58,7 +58,7 @@ export function mount(el) {
     stop(); one.disabled = false; histBox.hidden = true;
     const p = pAttack(t, T, chain.kind), fixed = chain.kind === 'fixed';
     big.textContent = share(p); bigNote.textContent = L('of attacks would be fast enough', 'атак успели бы');
-    formula.replaceChildren(...(fixed ? [h('span', {}, L('Blocks come in a fixed rhythm. A payment waits for one block at most, if there is room in it.', 'Блоки выходят в твёрдом ритме. Платёж ждёт не дольше одного блока, если в нём есть место.'))]
+    formula.replaceChildren(...(fixed ? [h('span', {}, L('Blocks come in a fixed rhythm. A payment waits for one block at most, if there is room in it.', 'Блоки выходят через равные промежутки времени. Платёж ждёт не дольше одного блока, если в нём есть место.'))]
       : [h('span', { class: 'm' }, `P = e^(−t/T) = e^(−${time(t)} / ${time(T)})`), h('span', {}, L('Blocks come at random moments. T is the average gap, t the length of the attack.', 'Блоки выходят в случайные моменты. T — средний промежуток, t — время атаки.'))]));
     for (const x of [thief, block]) { x.fill.style.width = '0'; x.flag.hidden = true; x.classList.remove('won'); }
     scale(Math.max(1.25 * t, 1.6 * T)); sT.set(fromT(t)); sB.set(fromB(T));
