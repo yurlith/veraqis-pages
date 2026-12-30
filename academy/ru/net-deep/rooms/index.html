@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <title>Три сети в одной коробке | VERAQIS Academy</title>
 <meta name="description" content="Один коммутатор может вести себя как три, которые друг о друге не знают. Так дешёвая камера и касса висят на одном устройстве и никогда не встречаются." />
@@ -24,6 +24,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Академия", "item": "https://veraqis.tech/academy/ru/"}, {"@type": "ListItem", "position": 3, "name": "Сети глубже: терминал", "item": "https://veraqis.tech/academy/ru/net-deep/"}, {"@type": "ListItem", "position": 4, "name": "Три сети в одной коробке", "item": "https://veraqis.tech/academy/ru/net-deep/rooms/"}]}, {"@type": "LearningResource", "name": "Три сети в одной коробке", "description": "Один коммутатор может вести себя как три, которые друг о друге не знают. Так дешёвая камера и касса висят на одном устройстве и никогда не встречаются.", "inLanguage": "ru", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Сети глубже: терминал", "url": "https://veraqis.tech/academy/ru/net-deep/"}}]}</script>
 <script type="module" src="/assets/academy/academy.js"></script>
 <link rel="stylesheet" href="/assets/explore.css">
+<!--short--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "The camera must not see the till", "description": "A cheap camera and the till of a shop, on the same box. A bad idea? Not if you put up walls inside the box. Each socket gets a room number. Whoever sits in one room does not hear the others. That is a VLAN: three networks in one box. But the router between them is polite. So put up the wall, and shut the door as well.", "thumbnailUrl": "https://veraqis.tech/assets/academy/shorts/net-deep--rooms.jpg", "uploadDate": "2026-12-30T08:00:00Z", "duration": "PT24S", "contentUrl": "https://veraqis.tech/assets/academy/shorts/net-deep--rooms.mp4", "inLanguage": "en", "transcript": "A cheap camera and the till of a shop, on the same box. A bad idea? Not if you put up walls inside the box. Each socket gets a room number. Whoever sits in one room does not hear the others. That is a VLAN: three networks in one box. But the router between them is polite. So put up the wall, and shut the door as well."}</script><!--/short-->
 </head>
 <body>
 <a class="skip-link" href="#content">Перейти к содержимому</a>
@@ -51,6 +52,7 @@
 <section><div class="wrap">
 <div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
 <figure class="ac-scene ac-pic"><img src="/assets/academy/zero/netdeep/rooms.jpg" alt="Коммутатор, от него три пучка кабелей: к компьютеру, к камере и к телефону." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">Одна коробка, три комнаты.</figcaption></figure>
+<!--short--><details class="fold ac-short"><summary><h2>Видео на 24 секунды, с русскими субтитрами</h2></summary><video controls playsinline preload="none" width="720" height="1280" poster="/assets/academy/shorts/net-deep--rooms.jpg" src="/assets/academy/shorts/net-deep--rooms.mp4" aria-label="The camera must not see the till"><track kind="subtitles" srclang="ru" label="Русский" src="/assets/academy/shorts/net-deep--rooms.ru.vtt" default></video></details><!--/short-->
 <div class="ac-story"><p class="who">Зачем это нужно</p><p>Камера, телевизор, пылесос, лампочка: вещи, у которых есть адрес, но почти не бывает обновлений. Пусть живут. Только не в одной комнате с твоими документами.</p><p><a href="#ac-widget">Сразу к терминалу ↓</a></p></div>
 <div class="ac-learn"><div class="ac-assoc"><p>Большой зал. Поставили перегородки — стало три комнаты. Крыша и пол общие, но кто сидит в одной, других не слышит. Хочешь перейти — иди через дверь, а у двери кто-то стоит.</p></div>
 <div class="ac-tiny"><p>У каждого гнезда свой номер комнаты:</p><p class="ac-formula">гнёзда 1–4 → комната 1 &nbsp; · &nbsp; гнездо 5 → комната 30</p><p>Такие комнаты называются <strong>VLAN</strong>, номера бывают от 1 до 4094.</p></div>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <title>Логический кубит: много неидеальных кубитов, один хороший | VERAQIS Academy</title>
 <meta name="description" content="Идеального физического кубита не будет никогда. Распредели один бит по многим, проверяй их чётности, не глядя на данные, и исправляй ошибки быстрее, чем они появляются, — если железо достаточно хорошее." />
@@ -30,6 +30,7 @@
 <link rel="stylesheet" href="/assets/academy/3d/lab3d.css?v=20261224d" />
 <script src="/assets/academy/3d/ac3d.js?v=20261224d" defer></script>
 <link rel="stylesheet" href="/assets/explore.css">
+<!--short--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Many bad qubits make one good one", "description": "One singer hits a wrong note. The choir still sounds right. A good qubit is built like that: out of many weaker ones that watch each other. Google measured it. Three wide, five wide, seven wide: each time the mistakes were halved. But only if each single one is good enough. A large choir of bad singers is even worse. The border between the two is called the threshold. In twenty twenty-four it was crossed.", "thumbnailUrl": "https://veraqis.tech/assets/academy/shorts/qc-lab--logical-qubit.jpg", "uploadDate": "2026-12-30T08:00:00Z", "duration": "PT28S", "contentUrl": "https://veraqis.tech/assets/academy/shorts/qc-lab--logical-qubit.mp4", "inLanguage": "en", "transcript": "One singer hits a wrong note. The choir still sounds right. A good qubit is built like that: out of many weaker ones that watch each other. Google measured it. Three wide, five wide, seven wide: each time the mistakes were halved. But only if each single one is good enough. A large choir of bad singers is even worse. The border between the two is called the threshold. In twenty twenty-four it was crossed."}</script><!--/short-->
 </head>
 <body>
 <a class="skip-link" href="#content">Перейти к содержимому</a>
@@ -63,6 +64,7 @@
 <div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
 <figure class="q3d-mount" data-q3d data-focus="logical-qubit" data-lang="ru"><img class="q3d-poster" src="/assets/academy/3d/poster-research.jpg?v=20261224d" alt="Рендер 3D-модели участка поверхностного кода расстояния 7: кресты — кубиты данных, синие и зелёные диски — измерительные кубиты, оранжевые вспышки — события детектирования" width="1198" height="749" loading="lazy" decoding="async" /><button class="btn primary q3d-go" type="button">Запустить 3D-модель</button><figcaption class="q3d-cap">3D-модель: логический кубит на поверхностном коде — 2d² − 1 трансмонов — с прогнозом по масштабированию, измеренному на Google Willow, и опубликованными оценками того, что потребуется для взлома RSA-2048 и 256-битных эллиптических кривых, — для планирования перехода на постквантовую криптографию.</figcaption></figure>
 <div class="ac-story"><p class="who">Ночь перед первым запуском</p><p>У машины два кубита, и завтра она заработает. Следующий вопрос проектирования другой: не больше кубитов ради кубитов, а столько, чтобы хранить один бит лучше, чем умеет любой отдельный. Эту машину набрасывают на стенде Q100.</p></div>
+<!--short--><details class="fold ac-short"><summary><h2>Видео на 28 секунд, с русскими субтитрами</h2></summary><video controls playsinline preload="none" width="720" height="1280" poster="/assets/academy/shorts/qc-lab--logical-qubit.jpg" src="/assets/academy/shorts/qc-lab--logical-qubit.mp4" aria-label="Many bad qubits make one good one"><track kind="subtitles" srclang="ru" label="Русский" src="/assets/academy/shorts/qc-lab--logical-qubit.ru.vtt" default></video></details><!--/short-->
 <div class="ac-learn"><!--plain--><h2>Сначала простыми словами</h2>
 <div class="ac-assoc"><p>Хор. Один взял неверную ноту, а песня всё равно звучит верно, потому что её держат остальные.</p></div>
 <div class="ac-tiny"><p>Девять певцов вместо трёх помогают, только если каждый поёт достаточно хорошо. Из плохих певцов большой хор выйдет ещё хуже.</p><p class="ac-formula">певцы хорошие: больше хор — меньше ошибок</p></div>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <title>Считывание кубита: резонатор и плоскость IQ | VERAQIS Academy</title>
 <meta name="description" content="Посмотреть на кубит напрямую нельзя. Резонатор рядом с ним чуть сдвигает свою частоту в зависимости от |0⟩ или |1⟩; каждое измерение ложится точкой на плоскость IQ — а где провести черту, решаешь ты." />
@@ -29,6 +29,7 @@
 <link rel="stylesheet" href="/assets/academy/3d/lab3d.css?v=20261224d" />
 <script src="/assets/academy/3d/ac3d.js?v=20261224d" defer></script>
 <link rel="stylesheet" href="/assets/explore.css">
+<!--short--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Reading without looking inside", "description": "How do you read a qubit without looking inside? Tap a glass with a spoon. A full one sounds deeper than an empty one. Beside every qubit stands a tiny bell. It sounds a trace higher or lower. Every measurement is a dot on a map. Soon there are two clouds. Now draw a line between them. On this side zero, on the other side one.", "thumbnailUrl": "https://veraqis.tech/assets/academy/shorts/qc-lab--readout.jpg", "uploadDate": "2026-12-30T08:00:00Z", "duration": "PT24S", "contentUrl": "https://veraqis.tech/assets/academy/shorts/qc-lab--readout.mp4", "inLanguage": "en", "transcript": "How do you read a qubit without looking inside? Tap a glass with a spoon. A full one sounds deeper than an empty one. Beside every qubit stands a tiny bell. It sounds a trace higher or lower. Every measurement is a dot on a map. Soon there are two clouds. Now draw a line between them. On this side zero, on the other side one."}</script><!--/short-->
 </head>
 <body>
 <a class="skip-link" href="#content">Перейти к содержимому</a>
@@ -58,6 +59,7 @@
 <div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
 <figure class="q3d-mount" data-q3d data-focus="readout" data-lang="ru"><img class="q3d-poster" src="/assets/academy/3d/poster-chip.jpg?v=20261224d" alt="Четырёхкубитный сверхпроводящий чип в корпусе: резонаторы, линии управления и сварные проволочки" width="1198" height="749" loading="lazy" decoding="async" /><button class="btn primary q3d-go" type="button">Запустить 3D-модель</button><figcaption class="q3d-cap">3D-модель: чип с четырьмя перестраиваемыми кубитами Xmon, прорисованный вплоть до двух переходов СКВИДа, с резонаторами считывания, линиями XY и Z и сварными проволочками. Импульсы поворачивают векторы Блоха с T1, T2 и ошибками вентилей опубликованных процессоров (Google Willow, IBM Heron r2).</figcaption></figure>
 <div class="ac-story"><p class="who">Стойка управления, следующее утро</p><p>Импульсы работают, но пока лаборатория видела только средние по тысячам прогонов. Чтобы запустить программу, каждый отдельный прогон нужно прочитать как 0 или 1 — и правильно, почти всегда.</p></div>
+<!--short--><details class="fold ac-short"><summary><h2>Видео на 24 секунды, с русскими субтитрами</h2></summary><video controls playsinline preload="none" width="720" height="1280" poster="/assets/academy/shorts/qc-lab--readout.jpg" src="/assets/academy/shorts/qc-lab--readout.mp4" aria-label="Reading without looking inside"><track kind="subtitles" srclang="ru" label="Русский" src="/assets/academy/shorts/qc-lab--readout.ru.vtt" default></video></details><!--/short-->
 <div class="ac-learn"><!--plain--><h2>Сначала простыми словами</h2>
 <div class="ac-assoc"><p>Стукни ложкой по стакану: полный звучит ниже пустого. Заглядывать внутрь не нужно.</p></div>
 <div class="ac-tiny"><p>Рядом с кубитом стоит маленький колокольчик. Он звучит чуть выше или чуть ниже — смотря 0 там или 1.</p><p class="ac-formula">точки слева: 0 · точки справа: 1</p></div>

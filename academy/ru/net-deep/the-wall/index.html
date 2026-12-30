@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <title>Список, который читают сверху вниз | VERAQIS Academy</title>
 <meta name="description" content="Привратник не думает. Он идёт по списку строка за строкой и останавливается на первой подходящей. Поэтому порядок решает всё." />
@@ -24,6 +24,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Академия", "item": "https://veraqis.tech/academy/ru/"}, {"@type": "ListItem", "position": 3, "name": "Сети глубже: терминал", "item": "https://veraqis.tech/academy/ru/net-deep/"}, {"@type": "ListItem", "position": 4, "name": "Список, который читают сверху вниз", "item": "https://veraqis.tech/academy/ru/net-deep/the-wall/"}]}, {"@type": "LearningResource", "name": "Список, который читают сверху вниз", "description": "Привратник не думает. Он идёт по списку строка за строкой и останавливается на первой подходящей. Поэтому порядок решает всё.", "inLanguage": "ru", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Сети глубже: терминал", "url": "https://veraqis.tech/academy/ru/net-deep/"}}]}</script>
 <script type="module" src="/assets/academy/academy.js"></script>
 <link rel="stylesheet" href="/assets/explore.css">
+<!--short--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Why this firewall does nothing", "description": "The rule is right. The stranger comes in all the same. Why? A firewall reads its list from the top, and stops at the first line that fits. Line one fits everybody. So line two is never read. Turn them round, and it works. Better still: forbid everything, and allow only what you know.", "thumbnailUrl": "https://veraqis.tech/assets/academy/shorts/net-deep--the-wall.jpg", "uploadDate": "2026-12-30T08:00:00Z", "duration": "PT22S", "contentUrl": "https://veraqis.tech/assets/academy/shorts/net-deep--the-wall.mp4", "inLanguage": "en", "transcript": "The rule is right. The stranger comes in all the same. Why? A firewall reads its list from the top, and stops at the first line that fits. Line one fits everybody. So line two is never read. Turn them round, and it works. Better still: forbid everything, and allow only what you know."}</script><!--/short-->
 </head>
 <body>
 <a class="skip-link" href="#content">Перейти к содержимому</a>
@@ -51,6 +52,7 @@
 <section><div class="wrap">
 <div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
 <figure class="ac-scene ac-pic"><img src="/assets/academy/zero/netdeep/the-wall.jpg" alt="Железные ворота перед сервером." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">Он читает свой список сверху вниз. Всегда.</figcaption></figure>
+<!--short--><details class="fold ac-short"><summary><h2>Видео на 22 секунды, с русскими субтитрами</h2></summary><video controls playsinline preload="none" width="720" height="1280" poster="/assets/academy/shorts/net-deep--the-wall.jpg" src="/assets/academy/shorts/net-deep--the-wall.mp4" aria-label="Why this firewall does nothing"><track kind="subtitles" srclang="ru" label="Русский" src="/assets/academy/shorts/net-deep--the-wall.ru.vtt" default></video></details><!--/short-->
 <div class="ac-story"><p class="who">Зачем это нужно</p><p>Не проходит и часа, как новый сервер получил адрес в мире, а его двери уже дёргают чужие: машины, которые перебирают все номера подряд. Ничего личного. Это как дождь — просто нужна крыша.</p><p><a href="#ac-widget">Сразу к терминалу ↓</a></p></div>
 <div class="ac-learn"><div class="ac-assoc"><p>Швейцар со списком гостей. Сверху написано: «Всех в красных шарфах пускать». В самом низу: «Господина Кляйна не пускать». Приходит Кляйн в красном шарфе. Швейцар читает первую строчку и пускает.</p></div>
 <div class="ac-tiny"><p>Две строчки, два порядка, два исхода:</p><p class="ac-formula">1. allow 22 всем &nbsp; 2. deny Кляйн → <strong>вошёл</strong></p><p>1. deny Кляйн &nbsp; 2. allow 22 всем → <strong>не вошёл</strong></p></div>

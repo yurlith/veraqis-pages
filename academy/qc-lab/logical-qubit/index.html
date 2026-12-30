@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <title>A logical qubit: many imperfect qubits, one better one | VERAQIS Academy</title>
 <meta name="description" content="No physical qubit will ever be perfect. Spread one bit over many, check their parities without looking at the data, and fix errors faster than they appear — if the hardware is good enough." />
@@ -30,6 +30,7 @@
 <link rel="stylesheet" href="/assets/academy/3d/lab3d.css?v=20261224d" />
 <script src="/assets/academy/3d/ac3d.js?v=20261224d" defer></script>
 <link rel="stylesheet" href="/assets/explore.css">
+<!--short--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Many bad qubits make one good one", "description": "One singer hits a wrong note. The choir still sounds right. A good qubit is built like that: out of many weaker ones that watch each other. Google measured it. Three wide, five wide, seven wide: each time the mistakes were halved. But only if each single one is good enough. A large choir of bad singers is even worse. The border between the two is called the threshold. In twenty twenty-four it was crossed.", "thumbnailUrl": "https://veraqis.tech/assets/academy/shorts/qc-lab--logical-qubit.jpg", "uploadDate": "2026-12-30T08:00:00Z", "duration": "PT28S", "contentUrl": "https://veraqis.tech/assets/academy/shorts/qc-lab--logical-qubit.mp4", "inLanguage": "en", "transcript": "One singer hits a wrong note. The choir still sounds right. A good qubit is built like that: out of many weaker ones that watch each other. Google measured it. Three wide, five wide, seven wide: each time the mistakes were halved. But only if each single one is good enough. A large choir of bad singers is even worse. The border between the two is called the threshold. In twenty twenty-four it was crossed."}</script><!--/short-->
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to main content</a>
@@ -63,6 +64,7 @@
 <div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
 <figure class="q3d-mount" data-q3d data-focus="logical-qubit" data-lang="en"><img class="q3d-poster" src="/assets/academy/3d/poster-research.jpg?v=20261224d" alt="Rendered 3D model of a distance-7 surface-code patch: crosses are data qubits, blue and green discs measure qubits, orange flashes detection events" width="1198" height="749" loading="lazy" decoding="async" /><button class="btn primary q3d-go" type="button">Start the 3D model</button><figcaption class="q3d-cap">3D model: a surface-code logical qubit — 2d² − 1 transmons — with predictions from the scaling measured on Google Willow, and published estimates of what breaking RSA-2048 and 256-bit elliptic curves would take, for planning the move to post-quantum cryptography.</figcaption></figure>
 <div class="ac-story"><p class="who">The night before the first run</p><p>The machine has two qubits and runs tomorrow. The next design question is different: not more qubits for their own sake, but enough of them to store one bit better than any single one can. That machine is sketched on the Q100 bench.</p></div>
+<!--short--><details class="fold ac-short"><summary><h2>Film: 28 seconds</h2></summary><video controls playsinline preload="none" width="720" height="1280" poster="/assets/academy/shorts/qc-lab--logical-qubit.jpg" src="/assets/academy/shorts/qc-lab--logical-qubit.mp4" aria-label="Many bad qubits make one good one"><track kind="subtitles" srclang="ru" label="Русский" src="/assets/academy/shorts/qc-lab--logical-qubit.ru.vtt"></video></details><!--/short-->
 <div class="ac-learn"><!--plain--><h2>First in plain words</h2>
 <div class="ac-assoc"><p>A choir. One singer hits a wrong note, and the song still sounds right, because the others hold it.</p></div>
 <div class="ac-tiny"><p>Nine singers instead of three help only if each of them is good enough. Bad singers in a large choir make it worse.</p><p class="ac-formula">good singers: larger choir = fewer mistakes</p></div>

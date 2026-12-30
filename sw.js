@@ -21,7 +21,7 @@
 // v6: online, a page and its scripts come from the server as one set; the cache is what remains when there is no
 // network. Before, every file was served from the cache and renewed one by one, so scripts of two versions could
 // meet. The engine has a cache of its own that outlives this number, with its files filed under their checksums.
-const VERSION = 'v6';
+const VERSION = 'v7';
 const CACHE = `veraqis-studio-${VERSION}`;
 const ENGINE_CACHE = 'veraqis-studio-engine';
 
@@ -80,6 +80,8 @@ const PRECACHE = [
   '/assets/zip-checker/second-look.js',
   '/assets/zip-checker/zip-core.js',
   '/manifest.webmanifest',
+  '/assets/account.js',
+  '/assets/academy/photo.js',
 ];
 
 // The engine itself (about 2.6 MB) is not part of the shell: a Studio visitor who never opens the full engine never
