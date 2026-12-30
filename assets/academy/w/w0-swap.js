@@ -1,0 +1,17 @@
+// Lesson 7. A handshake through a third person: join two links, then four, then see why it does not help without waiting. Bonus: what every swap costs.
+import { steps, Q } from './w0-kit.js';
+export function mount(el, o, api) {
+  steps(el, o, api, (K, L, h) => { const A = [L('Anna', 'Анна'), 'pc'], B = [L('Ben', 'Бен'), 'pc'];
+    return { title: L('Hand in hand', 'Рука в руку'),
+      steps: [
+        { say: L('Link Clara with both neighbours. Then press Clara: she puts the two hands together.', 'Свяжи Клару с обоими соседями. Потом нажми на Клару: она соединит руки.'), done: L('Anna and Ben are linked and have never met. Clara has gone home.', 'Анна и Бен связаны, хотя никогда не встречались. Клара ушла домой.'),
+          enter: (c) => { const S = Q.line(L, { nodes: [A, [L('Clara', 'Клара'), 'jar1'], B], onjoin: (x) => { if (x.whole()) c.win(); } }); const add = (a, b) => { if (!c.won && !S.whole()) S.link(a, b); }; c.stage.append(S.el, K.mid(K.btn(L('link on the left', 'связь слева'), () => add(0, 1)), K.btn(L('link on the right', 'связь справа'), () => add(1, 2)))); } },
+        { say: L('Three stations, four links. Make one single link out of them. In which order?', 'Три станции, четыре связи. Сделай из них одну. В каком порядке?'), done: L('Any order works. Three swaps, and the two at the ends hold hands.', 'Порядок любой. Три обмена — и крайние держатся за руки.'),
+          enter: (c) => c.stage.append(Q.line(L, { nodes: [A, ['1', 'jar1'], ['2', 'jar1'], ['3', 'jar1'], B], links: [[0, 1], [1, 2], [2, 3], [3, 4]], onjoin: (x) => { if (x.whole()) c.win(); else c.note(L(`Links left: ${x.S.length}.`, `Осталось связей: ${x.S.length}.`)); } }).el) },
+        { say: L('Now the catch. Each half succeeds in one of 4 tries, and Clara needs both at the same moment. Let it run three times.', 'А теперь подвох. Каждая половинка удаётся в одной попытке из 4, а Кларе нужны обе в один миг. Запусти трижды.'), done: L('On average it takes 4 × 4 = 16 tries. The shorter way has brought nothing yet.', 'В среднем уходит 4 × 4 = 16 попыток. Короткая дорога пока ничего не дала.'),
+          enter: (c) => c.stage.append(Q.duo(L, { p: 0.25, ondone: (r) => { if (r.length === 3) c.win(); } }).el) },
+        { say: L('What would help Clara most?', 'Что помогло бы Кларе больше всего?'), done: L('Exactly. A bench at the station. That is the next lesson.', 'Именно. Скамейка на станции. О ней следующий урок.'),
+          enter: (c) => c.stage.append(K.ask(c, [[L('If one trusted her', 'Если бы ей доверяли'), L('She does not need trust at all, she learns nothing.', 'Доверие ей ни к чему: она ничего не узнаёт.')], [L('If the half that comes first could wait for the other one', 'Если бы первая половинка могла подождать вторую'), null], [L('If she had a third hand', 'Если бы у неё была третья рука'), L('Two are enough. What is missing is time.', 'Хватит и двух. Не хватает времени.')]])) },
+      ],
+      bonus: (box) => { const out = h('div', { class: 'k0-out', role: 'status' }), draw = (n) => { const left = Math.floor(5400 / 2 ** n); out.textContent = L(`Of 5,400 pairs an hour ${Q.num(left, L)} are left.`, `Из 5400 пар в час осталось ${Q.num(left, L)}.`); }; box.append(h('p', {}, L('With ordinary glass optics a swap succeeds only every second time. How many in a row can you afford?', 'С обычной стеклянной оптикой обмен удаётся через раз. Сколько подряд ты можешь себе позволить?')), Q.slider(L('swaps in a row', 'обменов подряд'), { min: 0, max: 12, value: 3, on: draw }).el, out); draw(3); } }; });
+}
