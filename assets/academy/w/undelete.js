@@ -58,7 +58,7 @@ export function mount(el, o, api) {
     sel = id; const f = files.find((x) => x.id === id);
     tools.hidden = !(f.del && state[id] === 'deleted');
     if (f.del && state[id] === 'deleted') { say.textContent = L(`Deleted entry: “?${f.name.slice(1)}.${f.ext}”. Its clusters (${f.cl.join(', ')}) are marked free — the bytes marked * are still there. Which letter did E5 replace?`, `Удалённая запись: «?${f.name.slice(1)}.${f.ext}». Её кластеры (${f.cl.join(', ')}) помечены свободными — байты со звёздочкой ещё на месте. Какую букву заменил E5?`); letter.value = ''; letter.focus(); }
-    else if (!f.del) say.textContent = f.newest ? L('SOUP.JPG was written after the delete. It took the first free clusters it found: 8 and 9.', 'SOUP.JPG записан после удаления. Он занял первые свободные кластеры, какие нашёл: 8 и 9.') : L('A normal, living file.', 'Обычный живой файл.');
+    else if (!f.del) say.textContent = f.newest ? L('SOUP.JPG was written after the delete. It took the first free clusters it found: 8 and 9.', 'SOUP.JPG записан после удаления. Он занял первые свободные кластеры, какие нашёл: 8 и 9.') : L('A normal, living file.', 'Обычный файл, его не удаляли.');
     else say.textContent = '';
     draw();
   }

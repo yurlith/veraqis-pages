@@ -19,7 +19,7 @@ export function mount(el, o, api) {
   const lab = h('span', {});
   const info = h('p', { class: 'w-mono w-small' });
   const say = h('p', { class: 'w-small', role: 'status' });
-  const goal = h('p', { class: 'w-goal' }, L('Goal: fit the curve to the data — first T1, then T2. A close fit (within 10% for T1, 15% for T2) passes.', 'Цель: подгони кривую под данные — сначала T1, потом T2. Проходит близкий подбор (в пределах 10 % для T1 и 15 % для T2).'));
+  const goal = h('p', { class: 'w-goal' }, L('Goal: fit the curve to the data — first T1, then T2. A close fit (within 10% for T1, 15% for T2) passes.', 'Цель: подгони кривую под данные — сначала T1, потом T2. Подбор засчитывается, если ошибка не больше 10% для T1 и 15% для T2.'));
   el.append(title, cv, h('label', { class: 'w-sl' }, lab, sl, so), h('div', { class: 'w-row' }, bCheck, rms), info, say, goal);
   sl.addEventListener('input', draw);
   if (api.isSolved()) { stage = 'done'; fit1 = T1; fit2 = T2; }
@@ -36,7 +36,7 @@ export function mount(el, o, api) {
     } else if (stage === 't2') {
       if (Math.abs(v - T2) / T2 > 0.15) { say.textContent = v < T2 ? L('The wiggles in the data last longer than your curve.', 'Колебания в данных живут дольше, чем на твоей кривой.') : L('Your curve keeps wiggling after the data has gone flat.', 'Твоя кривая всё ещё колеблется, а данные уже выровнялись.'); return; }
       fit2 = v; stage = 'done';
-      goal.classList.add('ok'); goal.textContent = L(`Measured: T1 ≈ ${fit1} µs, T2 ≈ ${fit2} µs. With 50 ns gates that is room for about ${Math.round(Math.min(fit1, fit2) * 1000 / 50).toLocaleString()} operations.`, `Измерено: T1 ≈ ${fit1} мкс, T2 ≈ ${fit2} мкс. При вентилях по 50 нс это место примерно для ${Math.round(Math.min(fit1, fit2) * 1000 / 50).toLocaleString('ru-RU')} операций.`);
+      goal.classList.add('ok'); goal.textContent = L(`Measured: T1 ≈ ${fit1} µs, T2 ≈ ${fit2} µs. With 50 ns gates that is room for about ${Math.round(Math.min(fit1, fit2) * 1000 / 50).toLocaleString()} operations.`, `Измерено: T1 ≈ ${fit1} мкс, T2 ≈ ${fit2} мкс. При вентилях по 50 нс за это время успеет пройти примерно ${Math.round(Math.min(fit1, fit2) * 1000 / 50).toLocaleString('ru-RU')} операций.`);
       if (!api.isSolved()) api.solved();
     }
     draw();

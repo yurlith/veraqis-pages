@@ -12,7 +12,7 @@ export function mount(el, o, api) {
   const R = Math.SQRT1_2;
   const targets = [
     { name: '(|00⟩ + |11⟩)/√2', amp: [R, 0, 0, R], note: L('the Bell pair: always the same', 'пара Белла: всегда одинаковы') },
-    { name: '(|01⟩ + |10⟩)/√2', amp: [0, R, R, 0], note: L('the twin pair: always opposite', 'пара-близнец: всегда противоположны') },
+    { name: '(|01⟩ + |10⟩)/√2', amp: [0, R, R, 0], note: L('the twin pair: always opposite', 'вторая пара Белла: всегда противоположны') },
   ];
   let seq = [], ti = 0;
   const btns = ops.map(([k, label]) => h('button', { type: 'button', class: 'w-gate wide' + (k === 'CX' ? ' g-C' : ' g-' + k[0]), onclick: () => add(k) }, label));

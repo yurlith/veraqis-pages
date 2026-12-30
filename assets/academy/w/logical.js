@@ -11,7 +11,7 @@ export function mount(el, o, api) {
   const rnd = seeded((Date.now() & 0xffff) + 5);
   let d = 5, err = Array(5).fill(0), broke = api.isSolved();
   const dBtns = [3, 5, 7].map((k) => { const b = h('button', { type: 'button', class: 'btn' }, `d = ${k}`); b.addEventListener('click', () => { d = k; err = Array(k).fill(0); draw(); }); return [k, b]; });
-  const chain = h('div', { class: 'w-rep', role: 'group', 'aria-label': L('Repetition code: data qubits and checks', 'Повторяющий код: кубиты данных и проверки') });
+  const chain = h('div', { class: 'w-rep', role: 'group', 'aria-label': L('Repetition code: data qubits and checks', 'Код с повторением: кубиты данных и проверки') });
   const out = h('p', { class: 'w-small', role: 'status' });
   const rand = h('button', { type: 'button', class: 'btn' }, L('Random flips, 10% each', 'Случайные перевороты, по 10%'));
   const many = h('button', { type: 'button', class: 'btn' }, L('Run 10 000 rounds', 'Прогнать 10 000 раундов'));
@@ -23,7 +23,7 @@ export function mount(el, o, api) {
   const stats = h('div', { class: 'w-ctr' });
   const goal = h('p', { class: 'w-goal' }, L('Goal: 1) on the d = 5 code, cause a logical error with the fewest possible flips; 2) choose a physical error rate at which each step d → d + 2 cuts the logical error at least twofold (Λ ≥ 2) and d = 7 reaches 0.15% per cycle or better.',
     'Цель: 1) на коде d = 5 вызови логическую ошибку минимальным числом переворотов; 2) подбери физическую ошибку, при которой каждый шаг d → d + 2 снижает логическую ошибку хотя бы вдвое (Λ ≥ 2), а d = 7 даёт 0,15% за цикл или лучше.'));
-  el.append(h('p', { class: 'w-title' }, L('Part 1 · repetition code: click a qubit to flip it', 'Часть 1 · повторяющий код: нажми на кубит, чтобы перевернуть его')),
+  el.append(h('p', { class: 'w-title' }, L('Part 1 · repetition code: click a qubit to flip it', 'Часть 1 · код с повторением: нажми на кубит, чтобы перевернуть его')),
     h('div', { class: 'w-togs' }, ...dBtns.map(([, b]) => b)), chain, out, h('div', { class: 'w-togs' }, rand, many, clear), mc,
     h('p', { class: 'w-title' }, L('Part 2 · surface code: how big must the code be?', 'Часть 2 · поверхностный код: насколько большим должен быть код?')),
     h('label', { class: 'w-sl' }, h('span', {}, L('Physical error p (threshold 1%)', 'Физическая ошибка p (порог 1%)')), ps, po), cv, stats, goal);
@@ -33,7 +33,7 @@ export function mount(el, o, api) {
     for (let k = 0; k < 10000; k++) { let w = 0; for (let j = 0; j < d; j++) if (rnd() < p) w++; if (w > d / 2) fails++; }
     let th = 0; for (let k = Math.ceil((d + 1) / 2); k <= d; k++) th += comb(d, k) * p ** k * (1 - p) ** (d - k);
     mc.textContent = L(`d = ${d}, each qubit flips with 10% per round: ${fails} logical errors in 10 000 rounds (theory ${(th * 1e4).toFixed(0)}). One bare qubit would fail about 1000 times.`,
-      `d = ${d}, каждый кубит переворачивается с вероятностью 10% за раунд: ${fails} логических ошибок за 10 000 раундов (теория ${(th * 1e4).toFixed(0)}). Один голый кубит ошибся бы около 1000 раз.`);
+      `d = ${d}, каждый кубит переворачивается с вероятностью 10% за раунд: ${fails} логических ошибок за 10 000 раундов (теория ${(th * 1e4).toFixed(0)}). Один незащищённый кубит ошибся бы около 1000 раз.`);
   });
   clear.addEventListener('click', () => { err = Array(d).fill(0); draw(); });
   ps.addEventListener('input', draw);
@@ -57,7 +57,7 @@ export function mount(el, o, api) {
     const fixed = fix.map((f, i) => (f ? `q${i}` : null)).filter(Boolean);
     out.textContent = w === 0 ? L('No errors: every check reads 0.', 'Ошибок нет: все проверки показывают 0.')
       : L(`Checks that fired: ${syn.reduce((a, b) => a + b, 0)}. The decoder flips back ${fixed.join(', ')} — `, `Сработало проверок: ${syn.reduce((a, b) => a + b, 0)}. Декодер переворачивает обратно ${fixed.join(', ')} — `)
-        + (logical ? L(`but that is the wrong guess: ${w} of ${d} were flipped, so the logical bit is now wrong.`, `но это неверная догадка: перевёрнуто ${w} из ${d}, и логический бит теперь неверен.`)
+        + (logical ? L(`but that is the wrong guess: ${w} of ${d} were flipped, so the logical bit is now wrong.`, `но догадка неверная: перевёрнуто ${w} из ${d}, и логический бит теперь неверен.`)
           : L('the logical bit survives.', 'логический бит сохранён.'));
     out.classList.toggle('w-bad', logical);
     if (logical && d === 5 && w === 3) broke = true;
@@ -76,16 +76,16 @@ export function mount(el, o, api) {
     c(L('d = 7, per cycle', 'd = 7, за цикл'), `${(eps(7) * 100).toLocaleString(loc, { maximumFractionDigits: 3 })}%`, eps(7) > 0.0015);
     c(L('qubits for d = 7 (2d² − 1)', 'кубитов для d = 7 (2d² − 1)'), '97');
     c(L('pink dot: Google Willow, d = 7', 'розовая точка: Google Willow, d = 7'), o.lang === 'ru' ? '0,143%' : '0.143%');
-    c(L('grey dashed line: one bare qubit', 'серая пунктирная линия: один голый кубит'), `${p.toLocaleString(loc)}%`);
+    c(L('grey dashed line: one bare qubit', 'серая пунктирная линия: один незащищённый кубит'), `${p.toLocaleString(loc)}%`);
     const okScale = lam >= 2 && eps(7) <= 0.0015;
     if (broke && okScale) {
       goal.classList.add('ok');
       goal.textContent = L(`Logical qubit planned: 3 flips break d = 5 (it corrects 2), and at p = ${p}% every step in distance divides the error by ${lam.toFixed(2)}. Below threshold, bigger is better.`,
-        `Логический кубит спланирован: d = 5 ломают 3 переворота (2 он исправляет), а при p = ${p.toLocaleString(loc)}% каждый шаг расстояния делит ошибку на ${lam.toLocaleString(loc, { maximumFractionDigits: 2 })}. Ниже порога — чем больше, тем лучше.`);
+        `Логический кубит спланирован: d = 5 ломают 3 переворота (2 он исправляет), а при p = ${p.toLocaleString(loc)}% каждый шаг расстояния делит ошибку на ${lam.toLocaleString(loc, { maximumFractionDigits: 2 })}. Ниже порога чем больше код, тем он надёжнее.`);
       if (!api.isSolved()) api.solved();
     } else if (!api.isSolved()) {
       goal.classList.remove('ok');
-      if (broke) goal.textContent = L('Part 1 done: three flips are the fewest that break d = 5. Now part 2.', 'Часть 1 готова: три переворота — минимум, ломающий d = 5. Теперь часть 2.');
+      if (broke) goal.textContent = L('Part 1 done: three flips are the fewest that break d = 5. Now part 2.', 'Часть 1 готова: чтобы сломать код с d = 5, нужно не меньше трёх переворотов. Теперь часть 2.');
     }
   }
 }

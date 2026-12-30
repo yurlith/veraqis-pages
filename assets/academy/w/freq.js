@@ -47,7 +47,7 @@ export function mount(el, o, api) {
   const goal = h('p', { class: 'w-goal' }, L('Goal: a frequency plan with no collisions, then a batch of 1000 chips as fabricated and a batch after laser tuning — with at least 60% of the tuned chips collision-free.',
     'Цель: план частот без столкновений, потом партия из 1000 чипов как есть и партия после лазерной подстройки — и хотя бы 60% подстроенных чипов без столкновений.'));
   el.append(h('p', { class: 'w-title' }, L('A 3 × 3 chip of fixed-frequency transmons', 'Чип 3 × 3 из трансмонов с фиксированной частотой')),
-    h('div', { class: 'w-qrow' }, grid, h('div', { class: 'w-qside' }, h('p', { class: 'w-small' }, L('Anharmonicity α = −330 MHz. Press a qubit to step its planned frequency: ', 'Ангармоничность α = −330 МГц. Нажимай на кубит, чтобы менять его плановую частоту: ') + PAL.map(fmtG).join(' · ') + L(' GHz.', ' ГГц.')), rules)),
+    h('div', { class: 'w-qrow' }, grid, h('div', { class: 'w-qside' }, h('p', { class: 'w-small' }, L('Anharmonicity α = −330 MHz. Press a qubit to step its planned frequency: ', 'Ангармонизм α = −330 МГц. Нажимай на кубит, чтобы менять его плановую частоту: ') + PAL.map(fmtG).join(' · ') + L(' GHz.', ' ГГц.')), rules)),
     h('div', { class: 'w-togs' }, tog, build), fab, goal);
   tog.addEventListener('click', () => { laser = !laser; draw(); });
   build.addEventListener('click', () => {
@@ -57,7 +57,7 @@ export function mount(el, o, api) {
       const c = collisions(f); if (!c.length) ok++; else for (const [k] of c) why[k]++;
     }
     const top = Object.entries(why).sort((a, b) => b[1] - a[1])[0];
-    const names = { deg: L('neighbours on one frequency', 'соседи на одной частоте'), alpha: L('a 1→2 transition on a neighbour', 'переход 1→2 на соседе'), far: L('neighbours too far apart', 'соседи слишком далеко'), spec: L('spectators on one frequency', 'зрители на одной частоте') };
+    const names = { deg: L('neighbours on one frequency', 'соседи на одной частоте'), alpha: L('a 1→2 transition on a neighbour', 'переход 1→2 попал на соседа'), far: L('neighbours too far apart', 'частоты соседей слишком далеки'), spec: L('spectators on one frequency', 'одна частота у кубитов с общим соседом') };
     if (laser) lastYield = ok / 1000; else ranRaw = true;
     fab.textContent = L(`σ = ${sigma} MHz: ${ok} of 1000 chips have no collision (${(ok / 10).toFixed(1)}%).`, `σ = ${String(sigma).replace('.', ',')} МГц: без столкновений ${ok} чипов из 1000 (${(ok / 10).toLocaleString(loc, { maximumFractionDigits: 1 })}%).`)
       + (ok < 1000 && top[1] ? L(` Most common failure: ${names[top[0]]}.`, ` Чаще всего мешает: ${names[top[0]]}.`) : '');
@@ -72,7 +72,7 @@ export function mount(el, o, api) {
       b.textContent = ''; b.append(h('span', { class: 'w-small' }, `q${i}`), h('b', {}, fmtG(f[i])));
       b.style.background = `hsl(${260 - plan[i] * 40} 70% ${88 - plan[i] * 3}%)`;
       b.classList.toggle('spec', specQ.has(i));
-      b.setAttribute('aria-label', `q${i}: ${fmtG(f[i])} ${L('GHz', 'ГГц')}${specQ.has(i) ? L(', spectator collision', ', столкновение зрителей') : ''}`);
+      b.setAttribute('aria-label', `q${i}: ${fmtG(f[i])} ${L('GHz', 'ГГц')}${specQ.has(i) ? L(', spectator collision', ', столкновение с кубитом через одного') : ''}`);
     });
     Object.entries({ ...hEdge, ...vEdge }).forEach(([k, e]) => e.classList.toggle('bad', badEdge.has(k)));
     const count = (k) => col.filter(([x]) => x === k).length;
@@ -88,7 +88,7 @@ export function mount(el, o, api) {
     if (clean && ranRaw && lastYield !== null && lastYield >= 0.6) {
       goal.classList.add('ok');
       goal.textContent = L(`Plan accepted: no collisions on paper, and ${(lastYield * 100).toFixed(1)}% of tuned chips come out clean. Without tuning almost none would.`,
-        `План принят: на бумаге столкновений нет, и ${(lastYield * 100).toLocaleString(loc, { maximumFractionDigits: 1 })}% подстроенных чипов выходят чистыми. Без подстройки — почти ни одного.`);
+        `План принят: на бумаге столкновений нет, и ${(lastYield * 100).toLocaleString(loc, { maximumFractionDigits: 1 })}% подстроенных чипов выходят без столкновений. Без подстройки — почти ни одного.`);
       if (!api.isSolved()) api.solved();
     } else if (!api.isSolved()) {
       goal.classList.remove('ok');

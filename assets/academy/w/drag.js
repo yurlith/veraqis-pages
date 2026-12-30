@@ -86,9 +86,9 @@ export function mount(el, o, api) {
     c(L('leakage P(2)', 'утечка P(2)'), sci(leak), leak >= 1e-4);
     c(L('peak drive', 'пик силы'), `${(2 * Math.PI / T * toMHz).toLocaleString(loc, { maximumFractionDigits: 0 })} ${L('MHz', 'МГц')}`);
     const fast = T <= 10, okE = err < 1e-3, okL = leak < 1e-4;
-    say.textContent = !fast ? (okE && okL ? L('Clean, but slow. Every nanosecond of a gate is a nanosecond of decoherence — go faster.', 'Чисто, но медленно. Каждая наносекунда вентиля — наносекунда декогеренции. Сделай быстрее.') : '')
+    say.textContent = !fast ? (okE && okL ? L('Clean, but slow. Every nanosecond of a gate is a nanosecond of decoherence — go faster.', 'Утечки нет, но вентиль слишком длинный: кубит за это время теряет когерентность. Сделай его короче.') : '')
       : !okL ? L('A short pulse has a wide spectrum, and part of it hits the 1→2 transition. Turn up β to carve a notch there.', 'У короткого импульса широкий спектр, и его часть попадает на переход 1→2. Подними β, чтобы вырезать там провал.')
-        : !okE ? L('Leakage is down, but |1⟩ is not reached: the drive shifts the qubit frequency while it acts. Correct the frequency.', 'Утечка ушла, но |1⟩ не достигнут: импульс сам сдвигает частоту кубита. Поправь частоту.') : '';
+        : !okE ? L('Leakage is down, but |1⟩ is not reached: the drive shifts the qubit frequency while it acts. Correct the frequency.', 'Утечки больше нет, но кубит не доходит до |1⟩: импульс сам сдвигает его частоту. Поправь частоту.') : '';
     if (fast && okE && okL) {
       goal.classList.add('ok');
       goal.textContent = L(`Fast X: ${T} ns, β = ${beta}, correction ${d} MHz — error ${sci(err)}, leakage ${sci(leak)}. Without DRAG this pulse would leak ${sci(sim(T, 0, 0).p2)}.`,

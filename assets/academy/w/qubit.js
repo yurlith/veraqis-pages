@@ -13,11 +13,11 @@ export function mount(el, o, api) {
   const bar = (k) => { const fill = h('span', { class: 'w-pbar-f' + (k ? ' one' : '') }); const lab = h('span', { class: 'w-pbar-l' }); return { row: h('div', { class: 'w-pbar' }, h('b', {}, `P(${k})`), h('span', { class: 'w-pbar-t' }, fill), lab), fill, lab }; };
   const b0 = bar(0), b1 = bar(1);
   const once = h('button', { type: 'button', class: 'btn', onclick: measureOnce }, L('Measure once', 'Измерить один раз'));
-  const many = h('button', { type: 'button', class: 'btn primary', onclick: measureMany }, L('Measure 100 fresh copies', 'Измерить 100 свежих копий'));
+  const many = h('button', { type: 'button', class: 'btn primary', onclick: measureMany }, L('Measure 100 fresh copies', 'Приготовить и измерить 100 раз'));
   const reset = h('button', { type: 'button', class: 'btn ghost', hidden: true, onclick: () => { collapsed = null; reset.hidden = true; draw(); } }, L('Prepare it again', 'Приготовить заново'));
   const say = h('p', { class: 'w-small', role: 'status' });
   const hist = h('div', { class: 'w-hist', hidden: true });
-  const goal = h('p', { class: 'w-goal' }, L('Goal: Mira needs a qubit that gives 1 three times out of four. Tilt the arrow until P(1) = 0.75, then measure 100 copies to check.', 'Цель: Мире нужен кубит, который даёт 1 три раза из четырёх. Наклони стрелку так, чтобы P(1) = 0,75, и проверь, измерив 100 копий.'));
+  const goal = h('p', { class: 'w-goal' }, L('Goal: Mira needs a qubit that gives 1 three times out of four. Tilt the arrow until P(1) = 0.75, then measure 100 copies to check.', 'Цель: Мире нужен кубит, который даёт 1 три раза из четырёх. Наклони стрелку так, чтобы P(1) = 0,75, и проверь себя, измерив кубит 100 раз.'));
   el.append(h('p', { class: 'w-title' }, L('One qubit', 'Один кубит')),
     h('div', { class: 'w-qrow' }, cv, h('div', { class: 'w-qside' }, h('label', { class: 'w-small' }, L('Tilt θ: ', 'Наклон θ: '), angle), range, ket, b0.row, b1.row, h('div', { class: 'w-row' }, once, many, reset), say, hist)), goal);
   range.addEventListener('input', () => { deg = Number(range.value); collapsed = null; reset.hidden = true; draw(); });
@@ -47,7 +47,7 @@ export function mount(el, o, api) {
     const col = (k, n) => { const f = h('span', { class: 'w-hist-f' + (k ? ' one' : '') }); f.style.height = `${n}%`; return h('div', { class: 'w-hist-c' }, h('span', { class: 'w-hist-n' }, String(n)), h('span', { class: 'w-hist-b' }, f), h('b', {}, String(k))); };
     hist.append(col(0, 100 - ones), col(1, ones));
     const p1 = s.prob1(0);
-    say.textContent = L(`100 fresh copies: ${100 - ones} × 0, ${ones} × 1. Expected about ${Math.round(p1 * 100)} ones — chance makes it wobble a little.`, `100 свежих копий: ${100 - ones} раз 0, ${ones} раз 1. Ожидалось около ${Math.round(p1 * 100)} единиц — случай немного раскачивает результат.`);
+    say.textContent = L(`100 fresh copies: ${100 - ones} × 0, ${ones} × 1. Expected about ${Math.round(p1 * 100)} ones — chance makes it wobble a little.`, `100 измерений: ${100 - ones} раз 0, ${ones} раз 1. Ожидалось около ${Math.round(p1 * 100)} единиц — из-за случайности результат немного колеблется.`);
     draw();
     if (Math.abs(p1 - 0.75) < 0.006) {
       goal.classList.add('ok'); goal.textContent = L(`Exactly: θ = ${deg}° gives amplitudes ${s.re[0].toFixed(3)} and ${s.re[1].toFixed(3)}, so P(1) = 0.75 — and ${ones} ones out of 100 in this run.`, `Точно: θ = ${deg}° даёт амплитуды ${s.re[0].toFixed(3)} и ${s.re[1].toFixed(3)}, значит P(1) = 0,75 — и ${ones} единиц из 100 в этом прогоне.`);

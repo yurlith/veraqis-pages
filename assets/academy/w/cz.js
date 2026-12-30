@@ -13,7 +13,7 @@ export function mount(el, o, api) {
   const cv = h('canvas', { class: 'w-plot wide', width: '560', height: '200' });
   const stats = h('div', { class: 'w-ctr' });
   const say = h('p', { class: 'w-small', role: 'status' });
-  const goal = h('p', { class: 'w-goal' }, L('Goal: a CZ gate — |11⟩ comes back with a phase of π (a minus sign) and less than 1% of it left in |20⟩.', 'Цель: вентиль CZ — |11⟩ возвращается с фазой π (знак минус), а в |20⟩ остаётся меньше 1 %.'));
+  const goal = h('p', { class: 'w-goal' }, L('Goal: a CZ gate — |11⟩ comes back with a phase of π (a minus sign) and less than 1% of it left in |20⟩.', 'Цель: вентиль CZ — |11⟩ возвращается с фазой π (знак минус), а в |20⟩ остаётся меньше 1%.'));
   el.append(h('p', { class: 'w-title' }, L('Two-qubit gate — |11⟩ visits |20⟩ and comes back', 'Двухкубитный вентиль — |11⟩ уходит в |20⟩ и возвращается')),
     h('div', { class: 'w-qrow' }, dial, h('div', { class: 'w-qside' },
       h('label', { class: 'w-sl' }, h('span', {}, L('Interaction time t', 'Время взаимодействия t')), ts, tso),
@@ -50,9 +50,9 @@ export function mount(el, o, api) {
     c(L('leakage into |20⟩', 'утечка в |20⟩'), `${(leak * 100).toFixed(1)}%`, leak > 0.01);
     const okPhase = Math.abs(ph - Math.PI) <= 0.05, okLeak = leak < 0.01;
     say.textContent = leak > 0.3 ? L('Much of |11⟩ is still out in |20⟩. Let it finish the round trip.', 'Большая часть |11⟩ всё ещё в |20⟩. Дай ей завершить круг.')
-      : okLeak && !okPhase ? (Math.abs(d) > 0.4 ? L('Back home, no leakage — but off resonance the phase is not π. Tune Δ to the crossing and readjust t.', 'Вернулось, без утечки, — но вне резонанса фаза не π. Поставь Δ точно на пересечение и снова подбери t.') : L('Back home, but the phase is not π yet — one full round trip is needed.', 'Вернулось, но фаза ещё не π — нужен ровно один полный круг.')) : '';
+      : okLeak && !okPhase ? (Math.abs(d) > 0.4 ? L('Back home, no leakage — but off resonance the phase is not π. Tune Δ to the crossing and readjust t.', 'Состояние вернулось без утечки, но вне резонанса фаза не равна π. Поставь Δ точно в резонанс и снова подбери t.') : L('Back home, but the phase is not π yet — one full round trip is needed.', 'Состояние вернулось, но фаза ещё не π. Нужен ровно один полный круг.')) : '';
     if (okPhase && okLeak) {
-      goal.classList.add('ok'); goal.textContent = L(`CZ tuned: t = ${t} ns at Δ = ${d} MHz, phase ${phDeg.toFixed(1)}°, leakage ${(leak * 100).toFixed(2)}%. With H on either side, this is your CNOT.`, `CZ настроен: t = ${t} нс при Δ = ${d} МГц, фаза ${phDeg.toFixed(1)}°, утечка ${(leak * 100).toFixed(2)} %. С H по обе стороны это твой CNOT.`);
+      goal.classList.add('ok'); goal.textContent = L(`CZ tuned: t = ${t} ns at Δ = ${d} MHz, phase ${phDeg.toFixed(1)}°, leakage ${(leak * 100).toFixed(2)}%. With H on either side, this is your CNOT.`, `CZ настроен: t = ${t} нс при Δ = ${d} МГц, фаза ${phDeg.toFixed(1)}°, утечка ${(leak * 100).toFixed(2)}%. Добавь H до и после, и получится CNOT.`);
       if (!api.isSolved()) api.solved();
     } else if (!api.isSolved()) goal.classList.remove('ok');
   }

@@ -28,7 +28,7 @@ export function mount(el, o, api) {
     if (stage === 'raw') { say.textContent = L('Encode first — an unprotected qubit just gets ruined.', 'Сначала закодируй — незащищённый кубит буря просто испортит.'); return; }
     if (stage !== 'safe') { say.textContent = L('Deal with the last storm first.', 'Сначала разберись с прошлой бурей.'); return; }
     err = Math.floor(rnd() * 3); s.gate('X', err); stage = 'hit'; syn = [null, null];
-    say.textContent = L('⚡ Something flipped one of the qubits. Which one? Do not look at them — compare them.', '⚡ Что-то перевернуло один из кубитов. Какой? Не смотри на них — сравни их.');
+    say.textContent = L('⚡ Something flipped one of the qubits. Which one? Do not look at them — compare them.', '⚡ Что-то перевернуло один из кубитов. Какой? Не измеряй их, а сравни между собой.');
     draw();
   }
   function parity(a, b) {           // deterministic for the code states: compare bits a and b of any basis state with weight
@@ -43,7 +43,7 @@ export function mount(el, o, api) {
   }
   function fix(q) {
     if (stage !== 'hit') { say.textContent = stage === 'raw' ? L('Encode first.', 'Сначала закодируй.') : L('No storm yet — flipping now would cause an error, not fix one.', 'Бури ещё не было — переворот сейчас создаст ошибку, а не исправит.'); return; }
-    if (syn[0] == null || syn[1] == null) { say.textContent = L('Run both parity checks first — guessing is how archives get lost.', 'Сначала выполни обе проверки чётности — гадание губит архивы.'); return; }
+    if (syn[0] == null || syn[1] == null) { say.textContent = L('Run both parity checks first — guessing is how archives get lost.', 'Сначала выполни обе проверки чётности: если действовать наугад, можно всё испортить.'); return; }
     s.gate('X', q);
     if (q === err) {
       fixed++; stage = 'safe';

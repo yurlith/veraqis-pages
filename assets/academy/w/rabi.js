@@ -50,10 +50,10 @@ export function mount(el, o, api) {
     const t = Number(ts.value), p = rabiP(t, (fset - fq) * 1000);
     if (which === 'pi') {
       if (p < 0.97) { say.textContent = L(`P₁ = ${p.toFixed(2)} at ${t} ns — a π pulse must take |0⟩ all the way to |1⟩. Find a peak.`, `P₁ = ${p.toFixed(2).replace('.', ',')} при ${t} нс — π-импульс должен довести |0⟩ до |1⟩ целиком. Найди вершину.`); return; }
-      tpi = t; say.textContent = t > 60 ? L(`Works, but ${t} ns is a later peak. The first one is shorter — shorter pulses leave less time for errors.`, `Работает, но ${t} нс — это не первая вершина. Первая короче, а у короткого импульса меньше времени на ошибки.`) : L(`π pulse = ${t} ns. That is your X gate.`, `π-импульс = ${t} нс. Это твой вентиль X.`);
+      tpi = t; say.textContent = t > 60 ? L(`Works, but ${t} ns is a later peak. The first one is shorter — shorter pulses leave less time for errors.`, `Работает, но ${t} нс — это не первая вершина. Возьми первую: чем короче импульс, тем меньше времени на ошибки.`) : L(`π pulse = ${t} ns. That is your X gate.`, `π-импульс = ${t} нс. Это твой вентиль X.`);
     } else {
       if (Math.abs(p - 0.5) > 0.04) { say.textContent = L(`P₁ = ${p.toFixed(2)} — a π/2 pulse should leave the qubit halfway: P₁ = 0.5.`, `P₁ = ${p.toFixed(2).replace('.', ',')} — π/2-импульс должен оставить кубит на полпути: P₁ = 0,5.`); return; }
-      if (tpi != null && t >= tpi) { say.textContent = L('Halfway, yes — but on the way back down. Take the point before the first peak.', 'Половина — да, но уже на обратном пути. Возьми точку до первой вершины.'); return; }
+      if (tpi != null && t >= tpi) { say.textContent = L('Halfway, yes — but on the way back down. Take the point before the first peak.', 'Половина верная, но кубит уже на обратном пути. Возьми точку до первой вершины.'); return; }
       tpi2 = t; say.textContent = L(`π/2 pulse = ${t} ns.`, `π/2-импульс = ${t} нс.`);
     }
     if (tpi != null && tpi2 != null) {
