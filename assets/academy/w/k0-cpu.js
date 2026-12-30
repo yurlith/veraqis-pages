@@ -2,13 +2,13 @@
 // A program is a list of lines [name, n]; lines are numbered from 1. Boxes are numbered from 0 and hold one byte, 0–255:
 // a sum that does not fit starts again from 0, like a mileage counter. The bowl is the register. Every line is one tick.
 export const OPS = {
-  LOAD: { arg: 'box', en: 'copy the number from box n into the bowl', ru: 'скопировать число из ящика n в миску' },
-  ADD: { arg: 'box', en: 'add the number from box n to the bowl', ru: 'прибавить к миске число из ящика n' },
-  SUB: { arg: 'box', en: 'take the number in box n away from the bowl', ru: 'вычесть из миски число из ящика n' },
-  STORE: { arg: 'box', en: 'copy the bowl into box n', ru: 'скопировать миску в ящик n' },
-  OUT: { arg: null, en: 'show the bowl on the display', ru: 'показать миску на табло' },
+  LOAD: { arg: 'box', en: 'copy the number from box n into the bowl', ru: 'скопировать число из ячейки n в регистр' },
+  ADD: { arg: 'box', en: 'add the number from box n to the bowl', ru: 'прибавить к регистру число из ячейки n' },
+  SUB: { arg: 'box', en: 'take the number in box n away from the bowl', ru: 'вычесть из регистра число из ячейки n' },
+  STORE: { arg: 'box', en: 'copy the bowl into box n', ru: 'скопировать число из регистра в ячейку n' },
+  OUT: { arg: null, en: 'show the bowl on the display', ru: 'показать число из регистра на табло' },
   JUMP: { arg: 'line', en: 'go to line n', ru: 'перейти на строку n' },
-  JZ: { arg: 'line', en: 'if the bowl holds 0, go to line n; if not, go on', ru: 'если в миске 0, перейти на строку n, иначе идти дальше' },
+  JZ: { arg: 'line', en: 'if the bowl holds 0, go to line n; if not, go on', ru: 'если в регистре 0, перейти на строку n, иначе идти дальше' },
   HALT: { arg: null, en: 'stop', ru: 'остановиться' },
 };
 export const show = ([name, n]) => (OPS[name].arg === 'box' ? `${name} [${n}]` : OPS[name].arg === 'line' ? `${name} ${n}` : name);

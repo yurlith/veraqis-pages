@@ -28,7 +28,7 @@ export function stepper(el, o, api, { title, steps, bonus }) {
   const near = (e) => requestAnimationFrame(() => e.scrollIntoView({ block: 'nearest', behavior: calm() ? 'auto' : 'smooth' }));      // only moves the page when the message is out of sight
   const root = h('div', { class: 'k0' }, h('div', { class: 'k0-head' }, h('p', { class: 'k0-title' }, title), dots), say, stage, note, nav, extra);
   root.style.visibility = 'hidden'; el.append(root); css().then(() => { root.style.visibility = ''; });
-  const showBonus = () => { if (!extra.hidden || !bonus) return; extra.hidden = false; extra.append(h('p', { class: 'k0-title' }, L('Yours to keep', 'Забирай с собой'))); bonus(extra); };
+  const showBonus = () => { if (!extra.hidden || !bonus) return; extra.hidden = false; extra.append(h('p', { class: 'k0-title' }, L('Yours to keep', 'Сделай своё и забери с собой'))); bonus(extra); };
   const ctl = {
     stage, note(html, kind = '') { note.className = `k0-note ${kind}`; note.innerHTML = html || ''; if (html) near(note); },
     win(html) {
@@ -60,14 +60,14 @@ export function kit(o) {
   };
   K.dotsRow = (s) => h('span', { class: 'k0-mini', 'aria-hidden': 'true' }, [...s].map((c) => h('i', { class: c === '1' ? 'on' : '' })));
   K.choices = (list, onpick) => h('div', { class: 'k0-row', role: 'group' }, list.map(([text, v]) => K.btn(text, (e) => onpick(v, e.currentTarget))));
-  K.copy = (get) => { const t = L('Copy', 'Скопировать'); const b = K.btn(t, async () => { try { await navigator.clipboard.writeText(get()); b.textContent = L('Copied ✓', 'Скопировано ✓'); } catch { b.textContent = L('Could not copy', 'Не получилось'); } setTimeout(() => { b.textContent = t; }, 1600); }); return b; };
+  K.copy = (get) => { const t = L('Copy', 'Скопировать'); const b = K.btn(t, async () => { try { await navigator.clipboard.writeText(get()); b.textContent = L('Copied ✓', 'Скопировано ✓'); } catch { b.textContent = L('Could not copy', 'Не скопировалось'); } setTimeout(() => { b.textContent = t; }, 1600); }); return b; };
   K.field = (label, attrs = {}) => { const i = h('input', { class: 'k0-in', type: 'text', autocomplete: 'off', spellcheck: 'false', ...attrs }); const w = h('label', { class: 'k0-field' }, h('span', {}, label), i); w.input = i; return w; };
   // − value + with keyboard access
   K.count = (label, v, min, max, onchange) => { const out = h('output', { class: 'k0-num' }, String(v)); const set = (x) => { v = Math.max(min, Math.min(max, x)); out.textContent = String(v); onchange?.(v); }; const w = h('div', { class: 'k0-count2', role: 'group', 'aria-label': label }, h('span', {}, label), K.btn('−', () => set(v - 1), 'sq'), out, K.btn('+', () => set(v + 1), 'sq')); w.children[1].setAttribute('aria-label', L('less', 'меньше')); w.children[3].setAttribute('aria-label', L('more', 'больше')); w.get = () => v; w.set = set; return w; };
   // the toy processor's things: recipe with a pointer, boxes, bowl, display
-  K.recipe = (lines) => { const rows = lines.map((t, i) => h('li', {}, h('span', { class: 'n' }, String(i + 1)), h('code', {}, t))); const ol = h('ol', { class: 'k0-recipe', 'aria-label': L('The recipe', 'Рецепт') }, rows); ol.at = (n) => rows.forEach((r, i) => { const on = i === n - 1; r.classList.toggle('at', on); if (on) r.setAttribute('aria-current', 'step'); else r.removeAttribute('aria-current'); }); return ol; };
-  K.boxes = (list) => { const cells = new Map(); const w = h('div', { class: 'k0-boxes' }, list.map((a) => { const v = h('b'); cells.set(a, v); return h('div', { class: 'k0-box' }, h('span', {}, L('box ', 'ящик ') + a), v); })); w.show = (boxes, hot) => cells.forEach((v, a) => { v.textContent = String(boxes[a] ?? 0); v.parentNode.classList.toggle('hot', a === hot); }); return w; };
-  K.bowl = () => { const n = h('b', {}, '0'); const w = h('div', { class: 'k0-bowl' }, h('span', {}, L('bowl', 'миска')), n, K.img('bowl')); w.set = (v) => { n.textContent = String(v); }; return w; };
+  K.recipe = (lines) => { const rows = lines.map((t, i) => h('li', {}, h('span', { class: 'n' }, String(i + 1)), h('code', {}, t))); const ol = h('ol', { class: 'k0-recipe', 'aria-label': L('The recipe', 'Программа') }, rows); ol.at = (n) => rows.forEach((r, i) => { const on = i === n - 1; r.classList.toggle('at', on); if (on) r.setAttribute('aria-current', 'step'); else r.removeAttribute('aria-current'); }); return ol; };
+  K.boxes = (list) => { const cells = new Map(); const w = h('div', { class: 'k0-boxes' }, list.map((a) => { const v = h('b'); cells.set(a, v); return h('div', { class: 'k0-box' }, h('span', {}, L('box ', 'ячейка ') + a), v); })); w.show = (boxes, hot) => cells.forEach((v, a) => { v.textContent = String(boxes[a] ?? 0); v.parentNode.classList.toggle('hot', a === hot); }); return w; };
+  K.bowl = () => { const n = h('b', {}, '0'); const w = h('div', { class: 'k0-bowl' }, h('span', {}, L('bowl', 'регистр')), n, K.img('bowl')); w.set = (v) => { n.textContent = String(v); }; return w; };
   K.display = () => { const n = h('b', { 'aria-live': 'polite' }); const w = h('div', { class: 'k0-disp' }, h('span', {}, L('display', 'табло')), n); w.set = (a) => { n.textContent = a.length ? a.join(' ') : '–'; }; w.set([]); return w; };
   return K;
 }

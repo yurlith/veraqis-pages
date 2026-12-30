@@ -18,7 +18,7 @@ export function mount(el, o, api) {
     function draw() {
       M.forEach((m, i) => { const x = on.has(m); keys[i].classList.toggle('on', x); keys[i].setAttribute('aria-pressed', String(x)); keys[i].d.textContent = x ? '1' : '0'; });
       const s = sum(), p = [...on].sort((a, b) => b - a).join(' + '); line.textContent = s ? `${p}${on.size > 1 ? ` = ${s}` : ''} → ${bits(s, 4)}` : '0000';
-      if (ctl.won) return; if (s === goal) ctl.win(); else if (s) ctl.note(s < goal ? L('Too light. The sack still goes down.', 'Легковато. Мешочек перевешивает.') : L('Too heavy. The weights go down.', 'Тяжеловато. Гирьки перевешивают.'), 'bad'); else ctl.note('');
+      if (ctl.won) return; if (s === goal) ctl.win(); else if (s) ctl.note(s < goal ? L('Too light. The sack still goes down.', 'Маловато: мешочек перевешивает.') : L('Too heavy. The weights go down.', 'Многовато: гирьки перевешивают.'), 'bad'); else ctl.note('');
     }
     ctl.stage.append(stage, tray, line); t = aim(); pose(); draw();
   }
@@ -33,15 +33,15 @@ export function mount(el, o, api) {
     title: L('Weigh the sack', 'Взвесь мешочек'),
     steps: [
       { say: L('The sack weighs 1. Press the smallest weight.', 'Мешочек весит 1. Нажми на самую маленькую гирьку.'), done: L('Balanced! The weight 1 is on the pan, so its digit is <b>1</b>.', 'Весы в равновесии! Гирька 1 стоит на чаше, поэтому под ней цифра <b>1</b>.'), enter: (c) => scale(c, 1) },
-      { say: L('This sack weighs 3. There is no weight 3, so take two.', 'Этот мешочек весит 3. Гирьки 3 нет, возьми две.'), done: L('2 + 1 = 3. Written with digits: <b>0011</b>.', '2 + 1 = 3. Цифрами это записывается так: <b>0011</b>.'), enter: (c) => scale(c, 3) },
-      { say: L('Now 5.', 'Теперь 5.'), done: L('4 + 1 = 5: <b>0101</b>. The 8 and the 2 stay aside.', '4 + 1 = 5: <b>0101</b>. Гирьки 8 и 2 остались в стороне.'), enter: (c) => scale(c, 5) },
-      { say: L('Now 11. Start with the heaviest weight.', 'Теперь 11. Начни с самой тяжёлой гирьки.'), done: L('8 + 2 + 1 = 11: <b>1011</b>.', '8 + 2 + 1 = 11: <b>1011</b>.'), enter: (c) => scale(c, 11) },
+      { say: L('This sack weighs 3. There is no weight 3, so take two.', 'Этот мешочек весит 3. Гирьки 3 нет, возьми две.'), done: L('2 + 1 = 3. Written with digits: <b>0011</b>.', '2 + 1 = 3. В двоичной записи это <b>0011</b>.'), enter: (c) => scale(c, 3) },
+      { say: L('Now 5.', 'Теперь мешочек весит 5.'), done: L('4 + 1 = 5: <b>0101</b>. The 8 and the 2 stay aside.', '4 + 1 = 5: <b>0101</b>. Гирьки 8 и 2 остались в стороне.'), enter: (c) => scale(c, 5) },
+      { say: L('Now 11. Start with the heaviest weight.', 'Теперь мешочек весит 11. Начни с самой тяжёлой гирьки.'), done: L('8 + 2 + 1 = 11: <b>1011</b>.', '8 + 2 + 1 = 11: <b>1011</b>.'), enter: (c) => scale(c, 11) },
       { say: L('A sack without a number. Balance it, and the weights will tell you how heavy it is.', 'Мешочек без номера. Уравновесь его, и гирьки сами скажут, сколько он весит.'), done: L('8 + 4 + 1: the sack weighs <b>13</b>, in binary <b>1101</b>. No other set of weights would do.', '8 + 4 + 1: мешочек весит <b>13</b>, а в двоичной записи <b>1101</b>. Другой набор гирек не подошёл бы.'), enter: (c) => scale(c, 13, true) },
     ],
     bonus: (box) => {
       const f = K.field(L('Your age, your house number or your lucky number, from 0 to 255', 'Твой возраст, номер дома или любимое число, от 0 до 255'), { inputmode: 'numeric', maxlength: '3', value: '27' }), out = h('div', { class: 'k0-out', role: 'status' });
       const draw = () => { const n = Number(f.input.value.replace(/\D/g, '')); out.textContent = f.input.value.trim() && n <= 255 ? `${n} = ${terms(n)}\n${bits(n, 8).slice(0, 4)} ${bits(n, 8).slice(4)}` : L('A byte holds numbers from 0 to 255.', 'В байт помещаются числа от 0 до 255.'); };
-      f.input.addEventListener('input', draw); draw(); box.append(h('p', {}, L('Your number, weighed with the eight weights of a byte.', 'Твоё число, взвешенное восемью гирьками байта.')), f, out, K.copy(() => out.textContent));
+      f.input.addEventListener('input', draw); draw(); box.append(h('p', {}, L('Your number, weighed with the eight weights of a byte.', 'Твоё число, записанное одним байтом: восемь гирек, восемь битов.')), f, out, K.copy(() => out.textContent));
     },
   });
 }
