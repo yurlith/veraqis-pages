@@ -1,0 +1,23 @@
+// Lesson 1. Two colleagues: hand out the jobs, turn the knob and ask a hundred times, see how the answer calms down. Bonus: jitter and time.
+import { steps, Q, pic2 } from './w0-kit.js';
+export function mount(el, o, api) {
+  steps(el, o, api, (K, L, h) => ({
+    title: L('At one table', 'За одним столом'),
+    steps: [
+      { say: L('Five jobs. Who does which?', 'Пять дел. Кто какое делает?'), done: L('Four of the five belong to the ordinary machine. But without the fifth all the others would be pointless.', 'Четыре из пяти — за обычной машиной. Но без пятого остальные четыре были бы ни к чему.'),
+        enter: (c) => c.stage.append(pic2(K, 'pc', 'fridge'), K.sort(c, [L('ordinary computer', 'обычный компьютер'), L('quantum chip', 'квантовый чип')], [
+          [L('Turn the program into radio pulses.', 'Превратить программу в радиоимпульсы.'), 0, L('The chip does not know any programs. It only feels pulses.', 'Чип никаких программ не знает. Он только чувствует импульсы.')],
+          [L('Let several qubits work together.', 'Дать нескольким кубитам поработать вместе.'), 1, L('An ordinary computer has no qubits.', 'У обычного компьютера нет кубитов.')],
+          [L('Count a thousand zeros and ones.', 'Сосчитать тысячу нулей и единиц.'), 0, L('The chip forgets every answer at once.', 'Чип тут же забывает любой ответ.')],
+          [L('Keep the photographs.', 'Хранить фотографии.'), 0, L('In there they would last for a blink.', 'Там они прожили бы одно мгновение.')],
+          [L('Decide what to ask next.', 'Решить, о чём спросить дальше.'), 0, L('For that one has to remember the earlier answers.', 'Для этого надо помнить прошлые ответы.')]])) },
+      { say: L('Turn the knob and ask a hundred times. Find the place where a one comes about 75 times.', 'Крути ручку и спрашивай по сто раз. Найди место, где единица выпадает примерно 75 раз.'), done: L('You have just done what the ordinary machine does all day: set, ask, count, compare.', 'Ты сделал то, чем обычная машина занята весь день: настроить, спросить, посчитать, сравнить.'),
+        enter: (c) => { const p = (k) => Math.sin((k * Math.PI) / 24) ** 2, S = Q.shots(L, { p: p(2), sizes: [100], onrun: (n, per) => { if (c.won) return; if (per >= 68 && per <= 82 && Math.abs(100 * S.p - 75) < 13) c.win(); else c.note(per < 68 ? L('Too few ones.', 'Единиц маловато.') : L('Too many ones.', 'Единиц многовато.')); } }), s = Q.slider(L('knob', 'ручка'), { min: 0, max: 12, value: 2, on: (k) => { S.p = p(k); } }); c.stage.append(s.el, S.el); } },
+      { say: L('The knob stays where it is. Ask four times with 10 tries, then four times with 1,000.', 'Ручку больше не трогаем. Спроси четыре раза по 10 попыток, потом четыре раза по 1000.'), done: L('With ten tries the dots jump about, with a thousand they sit on one spot.', 'При десяти попытках точки прыгают, при тысяче сидят на одном месте.'),
+        enter: (c) => c.stage.append(Q.shots(L, { p: 0.75, sizes: [10, 1000], onrun: (n, per, A) => { if (A.n[10].length > 3 && A.n[1000].length > 3) c.win(); } }).el) },
+      { say: L('The chip was asked once and said: 1. The professor wants to know the answer. What do you say?', 'Чип спросили один раз, и он сказал: 1. Профессор ждёт ответа. Что ты скажешь?'), done: L('That is how it is done. One answer is a dot, a thousand are a picture.', 'Так и делают. Один ответ — это точка, а тысяча — уже картина.'),
+        enter: (c) => c.stage.append(K.ask(c, [[L('“The answer is 1.”', '«Ответ — 1»'), L('Ask again and it may be 0. One try is hardly more than a tossed coin.', 'Спроси ещё раз — может выйти 0. Одна попытка немногим лучше брошенной монеты.')], [L('“One moment, I will ask another 999 times.”', '«Минутку, спрошу ещё 999 раз»'), null], [L('“The chip is broken.”', '«Чип сломан»'), L('It is not. It always answers with one 0 or one 1.', 'Нет, он всегда отвечает одним нулём или единицей.')]])) },
+    ],
+    bonus: (box) => { const N = [10, 30, 100, 300, 1000, 3000, 10000, 100000], out = h('div', { class: 'k0-out', role: 'status' }), draw = (i) => { const n = N[i], t = n * 250e-6; out.textContent = L(`${Q.num(n, L)} tries: the answer jitters by about ± ${Q.num(Math.round(500 / Math.sqrt(n)) / 10, L)} of 100. At 250 millionths each that takes ${Q.num(Math.round(t * 1000) / 1000, L)} s.`, `Попыток: ${Q.num(n, L)}. Ответ скачет примерно на ± ${Q.num(Math.round(500 / Math.sqrt(n)) / 10, L)} из 100. По 250 миллионных на каждую — это ${Q.num(Math.round(t * 1000) / 1000, L)} с.`); }; box.append(h('p', {}, L('How often do you want to ask?', 'Сколько раз будешь спрашивать?')), Q.slider(L('tries', 'попытки'), { min: 0, max: 7, value: 4, fmt: (i) => Q.num(N[i], L), on: draw }).el, out); draw(4); },
+  }));
+}
