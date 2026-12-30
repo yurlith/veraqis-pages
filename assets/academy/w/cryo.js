@@ -5,8 +5,8 @@ export function mount(el, o, api) {
   const lang = o.lang === 'ru' ? 'ru-RU' : 'en-US';
   const HF_K = 0.24;                                       // hf/k for 5 GHz, kelvin
   const PLATES = [
-    { k: 'p50', name: L('50 K plate', 'пластина 50 K') }, { k: 'p4', name: L('4 K plate', 'пластина 4 K') },
-    { k: 'still', name: L('still', 'испаритель') }, { k: 'cp', name: L('cold plate', 'холодная пластина') }, { k: 'mxc', name: L('mixing chamber + chip', 'камера смешения + чип') },
+    { k: 'p50', name: L('50 K plate', 'плита 50 K') }, { k: 'p4', name: L('4 K plate', 'плита 4 K') },
+    { k: 'still', name: L('still', 'испаритель') }, { k: 'cp', name: L('cold plate', 'холодная плита') }, { k: 'mxc', name: L('mixing chamber + chip', 'камера смешения + чип') },
   ];
   const STEPS = [
     { k: 'vac', label: L('Pump the vacuum cans', 'Откачать вакуум в кожухах') },
@@ -37,8 +37,8 @@ export function mount(el, o, api) {
     if (done.includes(k)) { say.textContent = L('Already done.', 'Уже сделано.'); return; }
     if (k !== need) {
       const msg = {
-        pt: L('Cooling without vacuum: the air inside freezes onto the plates as ice. Warm up, pump out, start again — a week lost.', 'Охлаждение без вакуума: воздух внутри намерзает на пластины льдом. Отогреть, откачать, начать заново — неделя потеряна.'),
-        cond: done.includes('pt') ? '' : L('The mixture needs cold plates to condense on — at room temperature it just stays a gas.', 'Смеси нужны холодные пластины, чтобы сконденсироваться, — при комнатной температуре она так и останется газом.'),
+        pt: L('Cooling without vacuum: the air inside freezes onto the plates as ice. Warm up, pump out, start again — a week lost.', 'Охлаждение без вакуума: воздух внутри намерзает на плиты льдом. Придётся отогреть холодильник, откачать воздух и начать заново. Неделя потеряна.'),
+        cond: done.includes('pt') ? '' : L('The mixture needs cold plates to condense on — at room temperature it just stays a gas.', 'Смесь конденсируется только на холодных плитах, а при комнатной температуре она так и останется газом.'),
         circ: L('There is no liquid in the still yet — pumping it does nothing. Condense the mixture first.', 'В испарителе ещё нет жидкости — откачка ничего не даст. Сначала сконденсируй смесь.'),
         vac: '',
       }[k] || L('Not yet — something has to happen first.', 'Ещё рано — сначала должно произойти кое-что другое.');
@@ -48,7 +48,7 @@ export function mount(el, o, api) {
     }
     done.push(k);
     const tgt = k === 'vac' ? T : TARGET[k];
-    say.textContent = { vac: L('Cans pumped to a high vacuum: nothing left to carry heat in.', 'Кожухи откачаны до глубокого вакуума: теплу больше не по чему проникать внутрь.'), pt: L('The pulse tube runs. Plates sink towards 50 K and 4 K over about a day.', 'Пульсационная трубка работает. Пластины примерно за сутки опускаются к 50 K и 4 K.'), cond: L('The mixture condenses into the still and the mixing chamber.', 'Смесь конденсируется в испарителе и камере смешения.'), circ: L('Helium-3 is pumped from the still and crosses into the dilute phase in the mixing chamber. Each crossing takes heat with it.', 'Гелий-3 откачивают из испарителя, и он переходит в разбавленную фазу в камере смешения. Каждый переход уносит с собой тепло.') }[k];
+    say.textContent = { vac: L('Cans pumped to a high vacuum: nothing left to carry heat in.', 'Кожухи откачаны до глубокого вакуума: теперь тепло не проникает внутрь через воздух.'), pt: L('The pulse tube runs. Plates sink towards 50 K and 4 K over about a day.', 'Пульсационная трубка работает. Плиты примерно за сутки остывают до 50 K и 4 K.'), cond: L('The mixture condenses into the still and the mixing chamber.', 'Смесь конденсируется в испарителе и камере смешения.'), circ: L('Helium-3 is pumped from the still and crosses into the dilute phase in the mixing chamber. Each crossing takes heat with it.', 'Гелий-3 откачивают из испарителя, и он переходит в разбавленную фазу в камере смешения. Каждый переход уносит с собой тепло.') }[k];
     hours += { vac: 6, pt: 26, cond: 4, circ: 12 }[k];
     animate(tgt);
   }

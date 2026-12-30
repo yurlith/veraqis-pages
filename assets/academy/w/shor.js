@@ -26,10 +26,10 @@ export function mount(el, o, api) {
     [...picks.children].forEach((b) => b.classList.toggle('on', Number(b.textContent) === v));
     const g = gcd(v, N);
     if (g > 1) {
-      say.textContent = L(`gcd(${v}, 15) = ${g}: ${g} already divides 15 — a lucky guess. For a 617-digit number such luck practically never happens, so pick an a that shares nothing with 15.`, `НОД(${v}, 15) = ${g}: ${g} уже делит 15 — повезло. Для числа из 617 цифр такого везения практически не бывает, так что выбери a без общих делителей с 15.`);
+      say.textContent = L(`gcd(${v}, 15) = ${g}: ${g} already divides 15 — a lucky guess. For a 617-digit number such luck practically never happens, so pick an a that shares nothing with 15.`, `НОД(${v}, 15) = ${g}: ${g} уже делит 15 — повезло. Для числа из 617 цифр так практически не везёт, поэтому выбери a без общих делителей с 15.`);
       run.disabled = true; meas.disabled = true; phase = 'pick'; drawStrip(); return;
     }
-    say.textContent = L(`a = ${v}. Its powers mod 15 are below. Can you see the rhythm? A quantum computer cannot just look — for real-size numbers the row is astronomically long.`, `a = ${v}. Его степени по модулю 15 — ниже. Видишь ритм? Квантовый компьютер не может просто посмотреть: для чисел настоящего размера ряд астрономически длинный.`);
+    say.textContent = L(`a = ${v}. Its powers mod 15 are below. Can you see the rhythm? A quantum computer cannot just look — for real-size numbers the row is astronomically long.`, `a = ${v}. Его степени по модулю 15 — ниже. Видишь, через сколько шагов они повторяются? Это и есть период. У чисел настоящего размера просто выписать ряд нельзя: он астрономически длинный.`);
     run.disabled = false; meas.disabled = true; drawStrip();
   }
   function drawStrip() {
@@ -76,7 +76,7 @@ export function mount(el, o, api) {
     if (den % 2) { lines.push(L('r is odd — this a will not work. Pick another.', 'r нечётный — с этим a не выйдет. Выбери другое.')); show(lines); return; }
     const h2 = powmod(a, den / 2, N);
     lines.push(`${a}^(${den}/2) mod 15 = ${h2}`);
-    if (h2 === N - 1) { lines.push(L(`${h2} ≡ −1 (mod 15): the gcds give only 1 and 15. This a is unlucky — pick another.`, `${h2} ≡ −1 (mod 15): НОД дадут только 1 и 15. Этому a не повезло — выбери другое.`)); show(lines); phase = 'pick'; meas.disabled = true; return; }
+    if (h2 === N - 1) { lines.push(L(`${h2} ≡ −1 (mod 15): the gcds give only 1 and 15. This a is unlucky — pick another.`, `${h2} ≡ −1 (mod 15): НОД дадут только 1 и 15. С этим a не вышло — выбери другое.`)); show(lines); phase = 'pick'; meas.disabled = true; return; }
     const p = gcd(h2 - 1, N), q = gcd(h2 + 1, N);
     lines.push(`${L('gcd', 'НОД')}(${h2} − 1, 15) = ${p}, ${L('gcd', 'НОД')}(${h2} + 1, 15) = ${q}`);
     lines.push(`15 = ${Math.min(p, q)} × ${Math.max(p, q)}`);

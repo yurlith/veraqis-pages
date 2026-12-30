@@ -35,9 +35,9 @@ export function mount(el, o, api) {
     if (phase !== 'diff') { say.textContent = phase === 'start' ? L('Spread out first.', 'Сначала разложи.') : L('Mark first — reflecting an unmarked state changes nothing.', 'Сначала отметь — отражение неотмеченного состояния ничего не меняет.'); return; }
     s.diffuse(); rounds++; phase = 'mark';
     const p = s.probs()[marked];
-    say.textContent = rounds === 1 ? L(`Round 1: the flipped bar was far below the mean, so it landed far above it. One drawer is now at ${(p * 100).toFixed(1)}%.`, `Круг 1: отмеченный столбик был далеко ниже среднего и оказался далеко выше. У одного ящика теперь ${(p * 100).toFixed(1)} %.`)
-      : rounds === 2 ? L(`Round 2: ${(p * 100).toFixed(1)}%. That is the best you can get with 8 drawers.`, `Круг 2: ${(p * 100).toFixed(1)} %. Лучше с 8 ящиками не бывает.`)
-        : L(`Round ${rounds}: ${(p * 100).toFixed(1)}%. Too far — the amplitude overshot and is falling again.`, `Круг ${rounds}: ${(p * 100).toFixed(1)} %. Перебор — амплитуда проскочила максимум и снова падает.`);
+    say.textContent = rounds === 1 ? L(`Round 1: the flipped bar was far below the mean, so it landed far above it. One drawer is now at ${(p * 100).toFixed(1)}%.`, `Круг 1: отмеченный столбик был намного ниже среднего, а стал намного выше. У одного ящика теперь ${(p * 100).toFixed(1)}%.`)
+      : rounds === 2 ? L(`Round 2: ${(p * 100).toFixed(1)}%. That is the best you can get with 8 drawers.`, `Круг 2: ${(p * 100).toFixed(1)}%. Лучше с 8 ящиками не бывает.`)
+        : L(`Round ${rounds}: ${(p * 100).toFixed(1)}%. Too far — the amplitude overshot and is falling again.`, `Круг ${rounds}: ${(p * 100).toFixed(1)}%. Этот круг уже лишний: амплитуда проскочила максимум и снова падает.`);
     draw();
   }
   function measure() {
@@ -45,15 +45,15 @@ export function mount(el, o, api) {
     const p = s.probs()[marked], got = s.sample(rnd), lab = got.toString(2).padStart(3, '0');
     cols.forEach((x, i) => x.c.classList.toggle('open', i === got));
     if (got === marked && p > 0.9) {
-      say.textContent = L(`Drawer ${lab}: the key! Found with one look, after ${rounds} rounds (chance ${(p * 100).toFixed(1)}%).`, `Ящик ${lab}: ключ! Найден с одного взгляда после ${rounds} кругов (шанс ${(p * 100).toFixed(1)} %).`);
-      goal.classList.add('ok'); goal.textContent = L('Found. A classical search would have opened 4 or 5 drawers on average; Grover needed 2 rounds and one look.', 'Найдено. Классический поиск открыл бы в среднем 4–5 ящиков, а Гроверу понадобилось 2 круга и один взгляд.');
+      say.textContent = L(`Drawer ${lab}: the key! Found with one look, after ${rounds} rounds (chance ${(p * 100).toFixed(1)}%).`, `Ящик ${lab}: ключ! Найден одним измерением после ${rounds} кругов (шанс ${(p * 100).toFixed(1)}%).`);
+      goal.classList.add('ok'); goal.textContent = L('Found. A classical search would have opened 4 or 5 drawers on average; Grover needed 2 rounds and one look.', 'Найдено. При обычном поиске пришлось бы открыть в среднем 4–5 ящиков, а алгоритму Гровера хватило 2 кругов и одного измерения.');
       cols[marked].c.classList.add('key');
       if (!api.isSolved()) api.solved();
       setTimeout(reset, 2600);
       return;
     }
-    say.textContent = got === marked ? L(`Drawer ${lab} — the key, but only by luck: the chance was ${(p * 100).toFixed(1)}%. Make the bar tower first. The key moves to a new drawer.`, `Ящик ${lab} — ключ, но только по везению: шанс был ${(p * 100).toFixed(1)} %. Сначала сделай столбик самым высоким. Ключ переезжает в новый ящик.`)
-      : L(`Drawer ${lab}: empty. The key’s chance was ${(p * 100).toFixed(1)}%. Measuring ended the superposition, so start again — the key moves to a new drawer.`, `Ящик ${lab}: пусто. Шанс ключа был ${(p * 100).toFixed(1)} %. Измерение разрушило суперпозицию, так что начинай заново — ключ переезжает в новый ящик.`);
+    say.textContent = got === marked ? L(`Drawer ${lab} — the key, but only by luck: the chance was ${(p * 100).toFixed(1)}%. Make the bar tower first. The key moves to a new drawer.`, `Ящик ${lab} — ключ, но тебе просто повезло: шанс был ${(p * 100).toFixed(1)}%. Сначала сделай столбик самым высоким. Ключ переезжает в новый ящик.`)
+      : L(`Drawer ${lab}: empty. The key’s chance was ${(p * 100).toFixed(1)}%. Measuring ended the superposition, so start again — the key moves to a new drawer.`, `Ящик ${lab}: пусто. Шанс ключа был ${(p * 100).toFixed(1)}%. Измерение разрушило суперпозицию, так что начинай заново — ключ переезжает в новый ящик.`);
     setTimeout(reset, 2200);
   }
   function draw() {

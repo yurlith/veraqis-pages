@@ -45,7 +45,7 @@ export function mount(el, o, api) {
       r.res.push(r.tb[i] === basis ? bit : (rnd() < 0.5 ? 1 : 0));
     }
     r.step = 'measured';
-    say.textContent = L('Measured. Some results are Mira’s bits, some are coin tosses — you cannot tell which yet.', 'Измерено. Часть результатов — биты Миры, часть — подброшенная монетка; какие именно, пока не понять.');
+    say.textContent = L('Measured. Some results are Mira’s bits, some are coin tosses — you cannot tell which yet.', 'Измерено. Часть результатов — биты Миры, часть случайна, как подброшенная монета. Какие именно, пока не понять.');
     draw();
   }
   function compare() {
@@ -61,21 +61,21 @@ export function mount(el, o, api) {
     r.errs = r.samp.filter((i) => r.res[i] !== r.a[i]).length;
     r.step = 'checked';
     const rate = r.samp.length ? Math.round((100 * r.errs) / r.samp.length) : 0;
-    say.textContent = L(`Sample of ${r.samp.length} bits compared in the open: ${r.errs} disagree (${rate}%). Those bits are burnt now; the other ${r.keep.length - r.samp.length} would be the key.`, `Открыто сравнили ${r.samp.length} битов: не совпали ${r.errs} (${rate} %). Эти биты теперь сожжены; остальные ${r.keep.length - r.samp.length} стали бы ключом.`);
+    say.textContent = L(`Sample of ${r.samp.length} bits compared in the open: ${r.errs} disagree (${rate}%). Those bits are burnt now; the other ${r.keep.length - r.samp.length} would be the key.`, `Открыто сравнили ${r.samp.length} битов: не совпали ${r.errs} (${rate}%). Эти биты в ключ больше не годятся; остальные ${r.keep.length - r.samp.length} стали бы ключом.`);
     draw();
   }
   function decide(keep) {
     if (r.step !== 'checked') { say.textContent = L('Check a sample before you decide.', 'Прежде чем решать, проверь часть битов.'); return; }
     let msg;
-    if (keep && r.errs === 0 && !r.eve) { okKeep = true; msg = L('Clean key kept: the line was quiet, and Mira and you now share bits nobody else has.', 'Чистый ключ сохранён: на линии было тихо, и теперь у вас с Мирой есть биты, которых больше ни у кого нет.'); }
+    if (keep && r.errs === 0 && !r.eve) { okKeep = true; msg = L('Clean key kept: the line was quiet, and Mira and you now share bits nobody else has.', 'Чистый ключ сохранён: линию никто не подслушивал, и теперь у вас с Мирой есть биты, которых больше ни у кого нет.'); }
     else if (!keep && r.errs > 0) { okCatch = true; msg = L('Right call: errors in the sample mean someone measured the photons on the way. Key thrown away — the listener got nothing usable.', 'Верное решение: ошибки в выборке значат, что кто-то измерял фотоны по дороге. Ключ выброшен — подслушивающему ничего не досталось.'); }
     else if (keep && r.errs > 0) msg = L('Unsafe: the sample had errors, so someone was listening. Never keep a key with errors.', 'Опасно: в выборке были ошибки, значит, кто-то подслушивал. Ключ с ошибками оставлять нельзя.');
-    else if (keep && r.eve) msg = L('A listener was on the line but slipped through this short check by luck. Real systems compare hundreds of bits, so that never happens in practice.', 'На линии был подслушивающий, но в этой короткой проверке ему повезло проскочить. Настоящие системы сравнивают сотни битов, так что на практике такого не бывает.');
+    else if (keep && r.eve) msg = L('A listener was on the line but slipped through this short check by luck. Real systems compare hundreds of bits, so that never happens in practice.', 'На линии был подслушивающий, но такая короткая проверка его не заметила. Настоящие системы сравнивают сотни битов, так что на практике такого не бывает.');
     else if (r.eve) msg = L('No errors showed up in this short sample, so there was no evidence — the listener got lucky this time. Throwing the key away was still safe.', 'В этой короткой выборке ошибок не нашлось, так что улик не было — подслушивающему в этот раз повезло. Выбросить ключ всё равно было безопасно.');
     else msg = L('No errors at all — you threw away a good key. Nothing bad happened, but the line was clean.', 'Ошибок не было вовсе — ты выбросил хороший ключ. Ничего страшного, но линия была чистой.');
     say.textContent = msg + L(r.eve ? ' (This round, someone really was listening.)' : ' (This round, nobody was listening.)', r.eve ? ' (В этом раунде кто-то действительно подслушивал.)' : ' (В этом раунде никто не подслушивал.)');
     r.step = 'done';
-    if (okKeep && okCatch) { goal.classList.add('ok'); goal.textContent = L('Mission complete: one key delivered clean, one listener caught. That is quantum key distribution.', 'Миссия выполнена: один ключ доставлен чисто, один подслушивающий пойман. Это и есть квантовое распределение ключа.'); if (!api.isSolved()) api.solved(); }
+    if (okKeep && okCatch) { goal.classList.add('ok'); goal.textContent = L('Mission complete: one key delivered clean, one listener caught. That is quantum key distribution.', 'Миссия выполнена: один чистый ключ доставлен, один подслушивающий пойман. Это и есть квантовое распределение ключа.'); if (!api.isSolved()) api.solved(); }
     draw();
     setTimeout(() => { if (r.step === 'done') newRound(); }, 3200);
   }

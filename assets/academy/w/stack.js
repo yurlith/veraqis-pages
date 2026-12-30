@@ -8,7 +8,7 @@ export function mount(el, o, api) {
   const lang = o.lang === 'ru' ? 'ru-RU' : 'en-US';
   const LAYERS = [
     L('Quantum chip in a shielded box', 'Квантовый чип в экранированном корпусе'),
-    L('Mixing-chamber plate, 10 mK', 'Пластина камеры смешения, 10 мК'),
+    L('Mixing-chamber plate, 10 mK', 'Плита камеры смешения, 10 мК'),
     L('Coax lines: attenuators down, amplifiers up', 'Коаксиальные линии: аттенюаторы вниз, усилители вверх'),
     L('Room-temperature electronics: microwave sources and waveform generators', 'Электроника при комнатной температуре: микроволновые источники и генераторы сигналов'),
     L('Calibration software', 'Программы калибровки'),
@@ -24,14 +24,14 @@ export function mount(el, o, api) {
   const sPi = sl(10, 80, 1, 30, L('π-pulse length', 'Длина π-импульса'), L('ns', 'нс'));
   const sRo = sl(0.25, 8, 0.25, 0.5, L('Readout time', 'Время считывания'), L('µs', 'мкс'));
   const sCz = sl(20, 80, 0.5, 35, L('CZ interaction time (at resonance)', 'Время взаимодействия CZ (в резонансе)'), L('ns', 'нс'));
-  const sAt = sl(0, 40, 10, 0, L('Cold attenuation (cold plate + mixing chamber, 20 dB already at 4 K)', 'Холодное затухание (холодная плита + камера смешения, 20 дБ уже на 4 K)'), L('dB', 'дБ'));
+  const sAt = sl(0, 40, 10, 0, L('Cold attenuation (cold plate + mixing chamber, 20 dB already at 4 K)', 'Затухание на холодных ступенях (холодная плита + камера смешения, 20 дБ уже на 4 K)'), L('dB', 'дБ'));
   const bars = h('div', { class: 'w-budget' });
   const run = h('button', { type: 'button', class: 'btn primary', onclick: doRun }, L('Run 1,000 shots', 'Запустить 1000 прогонов'));
   const hist = h('div', { class: 'w-hist four', hidden: true });
   const say = h('p', { class: 'w-small', role: 'status' });
-  const goal = h('p', { class: 'w-goal' }, L('Goal: build the stack from the coldest layer up, set the calibrations and the cold attenuation from your earlier stages, and get P(00) + P(11) of at least 0.90.', 'Цель: собери стек от самого холодного слоя вверх, выставь калибровки и холодное затухание по прошлым этапам и получи P(00) + P(11) не меньше 0,90.'));
+  const goal = h('p', { class: 'w-goal' }, L('Goal: build the stack from the coldest layer up, set the calibrations and the cold attenuation from your earlier stages, and get P(00) + P(11) of at least 0.90.', 'Цель: собери компьютер слой за слоем, от самого холодного вверх, введи калибровки и затухание из прошлых этапов и получи P(00) + P(11) не меньше 0,90.'));
   calib.append(h('p', { class: 'w-title' }, L('Calibrations (from your notebook)', 'Калибровки (из твоего блокнота)')), sPi.row, sRo.row, sCz.row, sAt.row, bars, h('div', { class: 'w-row' }, run), hist);
-  el.append(h('p', { class: 'w-title' }, L('Build the machine — click the layers from the bottom (coldest) up', 'Собери машину — нажимай слои снизу (самый холодный) вверх')), h('div', { class: 'w-qrow' }, pool, tower), calib, say, goal);
+  el.append(h('p', { class: 'w-title' }, L('Build the machine — click the layers from the bottom (coldest) up', 'Собери компьютер: нажимай на слои снизу вверх, начиная с самого холодного')), h('div', { class: 'w-qrow' }, pool, tower), calib, say, goal);
   if (api.isSolved()) { built = [0, 1, 2, 3, 4, 5, 6]; sPi.i.value = '40'; sRo.i.value = '2'; sCz.i.value = '50'; sAt.i.value = '40'; }
   drawStack(); budget();
 
@@ -45,10 +45,10 @@ export function mount(el, o, api) {
   function add(k) {
     const want = built.length;
     if (k !== want) {
-      const hint = [L('Start with what has to be coldest.', 'Начни с того, что должно быть холоднее всего.'), L('The chip needs something cold to sit on.', 'Чипу нужно на чём-то холодном стоять.'), L('How do signals get between the cold chip and the warm racks?', 'Как сигналы проходят между холодным чипом и тёплыми стойками?'), L('Something has to generate the pulses.', 'Кто-то должен генерировать импульсы.'), L('Before any program, the machine needs its numbers measured.', 'До любой программы машине нужны измеренные параметры.'), L('Programs are written in gates; the hardware speaks pulses.', 'Программы пишут на вентилях, а железо понимает импульсы.'), L('Last: the thing you actually want to run.', 'Последнее — то, что ты хочешь запустить.')][want];
+      const hint = [L('Start with what has to be coldest.', 'Начни с того, что должно быть холоднее всего.'), L('The chip needs something cold to sit on.', 'Чипу нужно на чём-то холодном стоять.'), L('How do signals get between the cold chip and the warm racks?', 'Как сигналы проходят между холодным чипом и тёплыми стойками?'), L('Something has to generate the pulses.', 'Кто-то должен генерировать импульсы.'), L('Before any program, the machine needs its numbers measured.', 'Перед запуском программы нужно ввести измеренные параметры.'), L('Programs are written in gates; the hardware speaks pulses.', 'Программы пишут на вентилях, а железо понимает импульсы.'), L('Last: the thing you actually want to run.', 'Последнее — то, что ты хочешь запустить.')][want];
       say.textContent = L('Not yet. ', 'Пока нет. ') + hint; return;
     }
-    built.push(k); say.textContent = built.length === LAYERS.length ? L('The machine is assembled. Now the numbers.', 'Машина собрана. Теперь числа.') : '';
+    built.push(k); say.textContent = built.length === LAYERS.length ? L('The machine is assembled. Now the numbers.', 'Компьютер собран. Теперь введи числа.') : '';
     drawStack(); budget();
   }
   // error model, in the same units as the earlier stages

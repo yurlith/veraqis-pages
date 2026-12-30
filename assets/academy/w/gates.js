@@ -7,7 +7,7 @@ export function mount(el, o, api) {
   const targets = [
     { name: '|1⟩', v: { x: 0, y: 0, z: -1 }, hint: L('Turn the arrow upside down.', 'Переверни стрелку вниз.') },
     { name: '|−⟩', v: { x: -1, y: 0, z: 0 }, hint: L('Lay it on the equator, on the back side. Two gates are enough.', 'Положи её на экватор, на заднюю сторону. Хватит двух вентилей.') },
-    { name: '(|0⟩ + i|1⟩)/√2', v: { x: 0, y: 1, z: 0 }, hint: L('On the equator again, but a quarter turn from |+⟩. Which gate turns by a quarter?', 'Снова на экваторе, но на четверть оборота от |+⟩. Какой вентиль поворачивает на четверть?') },
+    { name: '(|0⟩ + i|1⟩)/√2', v: { x: 0, y: 1, z: 0 }, hint: L('On the equator again, but a quarter turn from |+⟩. Which gate turns by a quarter?', 'Стрелка снова на экваторе, но на четверть оборота от |+⟩. Какой вентиль поворачивает на четверть?') },
   ];
   let seq = [], ti = 0;
   const cv = h('canvas', { class: 'w-bloch', width: '300', height: '300', 'aria-label': L('Bloch sphere', 'Сфера Блоха') });
@@ -32,7 +32,7 @@ export function mount(el, o, api) {
     const after = state().bloch();
     const n = seq.length;
     if (n >= 2 && seq[n - 1] === seq[n - 2] && 'XYZH'.includes(g)) say.textContent = L(`${g} twice in a row: back where you were. Every gate can be undone.`, `${g} дважды подряд — и ты там же, где был. Любой вентиль можно отменить.`);
-    else if (close(before, after)) say.textContent = L(`${g} did not move the arrow here: on the axis it turns around, the point stays put — only a hidden phase changed.`, `${g} не сдвинул стрелку: на оси вращения точка остаётся на месте — изменилась только скрытая фаза.`);
+    else if (close(before, after)) say.textContent = L(`${g} did not move the arrow here: on the axis it turns around, the point stays put — only a hidden phase changed.`, `${g} не сдвинул стрелку: она лежит на оси вращения, поэтому изменилась только скрытая фаза.`);
     else say.textContent = '';
     draw();
   }

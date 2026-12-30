@@ -7,7 +7,7 @@ export function mount(el, o, api) {
   const pow = (b, x, m) => { let r = 1n, B = BigInt(b) % BigInt(m), X = BigInt(x), M = BigInt(m); while (X > 0n) { if (X & 1n) r = (r * B) % M; B = (B * B) % M; X >>= 1n; } return Number(r); };
   const m = h('input', { class: 'ac-input', value: '42', inputmode: 'numeric', 'aria-label': L('Message number', 'Число-сообщение') });
   const out = h('div', { class: 'w-mono' });
-  const cv = h('canvas', { class: 'w-canvas', width: '420', height: '420', style: 'max-width:420px', role: 'img', 'aria-label': L('Clock of remainders modulo n', 'Часы остатков по модулю n') });
+  const cv = h('canvas', { class: 'w-canvas', width: '420', height: '420', style: 'max-width:420px', role: 'img', 'aria-label': L('Clock of remainders modulo n', 'Циферблат остатков по модулю n') });
   const goal = h('p', { class: 'w-goal' }, L('Goal: encrypt a number, then decrypt it back with the private key d.', 'Цель: зашифруй число и расшифруй его обратно закрытым ключом d.'));
   let enc = null;
   const encB = h('button', { type: 'button', class: 'btn', onclick: () => { const x = clamp(); enc = { m: x, c: pow(x, e, n) }; draw(); } }, L('Encrypt', 'Зашифровать'));

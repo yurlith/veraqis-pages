@@ -48,9 +48,9 @@
     const tphi = 2 / (n * 2 * Math.PI * 2e6);
     return [[L('photons at the qubit:', 'фотонов у кубита:'), num(n)], [L('T_φ limit (κ/2π = 2 MHz):', 'предел T_φ (κ/2π = 2 МГц):'), si(tphi, L('s', 'с'))]];
   });
-  card(L('Randomized benchmarking', 'Рандомизированный бенчмаркинг'), [[L('Decay p', 'Затухание p'), 0.996], [L('Interleaved p_C', 'С вставкой p_C'), 0.99]], ([p, pc]) => {
+  card(L('Randomized benchmarking', 'Рандомизированный бенчмаркинг'), [[L('Decay p', 'Затухание p'), 0.996], [L('Interleaved p_C', 'Со вставкой p_C'), 0.99]], ([p, pc]) => {
     const r = (1 - p) / 2;
-    return [[L('error per Clifford r:', 'ошибка на Клиффорд r:'), `${num(r * 100)}%`], [L('per physical gate (÷ 1.875):', 'на физический вентиль (÷ 1,875):'), `${num((r / 1.875) * 100)}%`], [L('interleaved gate error r_C:', 'ошибка вставленного вентиля r_C:'), `${num(((1 - pc / p) / 2) * 100)}%`]];
+    return [[L('error per Clifford r:', 'ошибка вентиля Клиффорда r:'), `${num(r * 100)}%`], [L('per physical gate (÷ 1.875):', 'на физический вентиль (÷ 1,875):'), `${num((r / 1.875) * 100)}%`], [L('interleaved gate error r_C:', 'ошибка вставленного вентиля r_C:'), `${num(((1 - pc / p) / 2) * 100)}%`]];
   });
   card(L('Surface code', 'Поверхностный код'), [[L('Physical error p, %', 'Физическая ошибка p, %'), 0.47], [L('Threshold p_thr, %', 'Порог p_thr, %'), 1], [L('Distance d (odd)', 'Расстояние d (нечётное)'), 7, '2']], ([p, pt, d]) => {
     const eps = (k) => 0.03 * (p / pt) ** ((k + 1) / 2);

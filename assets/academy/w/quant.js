@@ -5,7 +5,7 @@ export function mount(el, o, api) {
   const rate = h('input', { type: 'range', class: 'w-range', min: '8', max: '96', value: '48', 'aria-label': L('Samples', 'Отсчётов') });
   const cv = h('canvas', { class: 'w-canvas', width: '720', height: '300', role: 'img', 'aria-label': L('A signal and its quantized copy', 'Сигнал и его квантованная копия') });
   const info = h('p', { class: 'w-mono' });
-  const goal = h('p', { class: 'w-goal' }, L(`Goal: find the smallest number of bits that keeps every sample within ${o.tol * 100}% of full scale.`, `Цель: найди наименьшее число битов, при котором каждый отсчёт отличается не больше чем на ${o.tol * 100}% от полной шкалы.`));
+  const goal = h('p', { class: 'w-goal' }, L(`Goal: find the smallest number of bits that keeps every sample within ${o.tol * 100}% of full scale.`, `Цель: найди наименьшее число битов, при котором ошибка каждого отсчёта не больше ${o.tol * 100}% от полной шкалы.`));
   el.append(h('p', { class: 'w-title' }, L('Sampling and quantization', 'Дискретизация и квантование')),
     h('label', { class: 'w-row' }, L('bits per sample ', 'битов на отсчёт '), bits), h('label', { class: 'w-row' }, L('samples ', 'отсчётов '), rate), cv, info, goal);
   const f = (t) => 0.6 * Math.sin(2 * Math.PI * t) + 0.3 * Math.sin(2 * Math.PI * 3.1 * t + 0.7);   // stays inside ±1

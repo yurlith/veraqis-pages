@@ -40,7 +40,7 @@ export function mount(el, o, api) {
   const say = h('p', { class: 'w-small', role: 'status' });
   const goal = h('p', { class: 'w-goal' }, L('Goal for 100 drive lines: at most 0.003 thermal photons reach the qubit, no plate spends more than 10% of its cooling power on the drive, and the generator needs no more than +10 dBm.',
     'Цель для 100 линий управления: до кубита доходит не больше 0,003 теплового фотона, ни одна плита не тратит на сигнал больше 10% своей холодопроизводительности, а генератору хватает не больше +10 дБм.'));
-  el.append(h('p', { class: 'w-title' }, L('One drive line, from 300 K down to the chip', 'Одна линия управления — от 300 K до чипа')),
+  el.append(h('p', { class: 'w-title' }, L('One drive line, from 300 K down to the chip', 'Одна линия управления: от 300 K до чипа')),
     h('div', { class: 'w-wiring' }, src, ...rows.map((r) => r.row), chip), stats, say, goal);
   draw();
 
@@ -59,7 +59,7 @@ export function mount(el, o, api) {
       r.nOut.textContent = sci(n);
       r.load.firstChild.style.width = `${Math.min(100, heat * 1000)}%`;
       r.load.classList.toggle('bad', heat > 0.1);
-      r.pct.textContent = `${heat >= 10 ? num(heat * 100, 0) : num(heat * 100, heat < 0.001 ? 3 : 1)}% ${L('of cooling', 'холода')}`;
+      r.pct.textContent = `${heat >= 10 ? num(heat * 100, 0) : num(heat * 100, heat < 0.001 ? 3 : 1)}% ${L('of cooling', 'мощности')}`;
       if (heat > worst) { worst = heat; worstI = i; }
     });
     const tphi = 2 / (n * 2 * Math.PI * 2e6) * 1e6;                 // µs, κ/2π = 2 MHz, dispersive shift matched to κ
@@ -69,19 +69,19 @@ export function mount(el, o, api) {
     const c = (label, v, bad) => stats.append(h('span', { class: 'w-c' + (bad ? ' bad' : '') }, h('b', {}, v), ' ', label));
     c(L('total attenuation', 'суммарное затухание'), `${total} ${L('dB', 'дБ')}`);
     c(L('thermal photons at the qubit', 'тепловых фотонов у кубита'), sci(n), n > 0.003);
-    c(L('worst plate load', 'худшая нагрузка плиты'), `${num(worst * 100, worst < 0.01 ? 2 : 1)}%`, worst > 0.1);
+    c(L('worst plate load', 'самая загруженная плита'), `${num(worst * 100, worst < 0.01 ? 2 : 1)}%`, worst > 0.1);
     c(L('generator', 'генератор'), `${srcDbm >= 0 ? '+' : ''}${num(srcDbm, 0)} ${L('dBm', 'дБм')}`, srcDbm > 10);
     const okN = n <= 0.003, okH = worst <= 0.1, okS = srcDbm <= 10;
     say.textContent = !okS ? L('The generator cannot push that much power. Too much attenuation in total.', 'Генератор столько не выдаст. Суммарно слишком много затухания.')
       : !okH ? (PLATES[worstI].mxc || worstI === 3 ? L(`The ${PLATES[worstI].n.toLowerCase()} is boiling: the colder the plate, the less power it can take. Move attenuation up to warmer plates.`, `${PLATES[worstI].n} перегревается: чем холоднее плита, тем меньше мощности она выдерживает. Перенеси затухание выше, на тёплые плиты.`)
         : L('A warm plate is overloaded — that only happens with a huge generator power. Remove some attenuation.', 'Перегружена тёплая плита — так бывает только при огромной мощности генератора. Убери часть затухания.'))
-      : !okN ? (total < 50 ? L('Room-temperature noise is still pouring down the line. Add attenuation.', 'Шум комнатной температуры всё ещё течёт по линии. Добавь затухания.')
-        : L('An attenuator glows at its own temperature. The warm plates alone cannot make the noise small — put the last attenuators on the cold plates.', 'Аттенюатор сам светится при своей температуре. Одни тёплые плиты шум не уберут — последние аттенюаторы ставь на холодные плиты.'))
+      : !okN ? (total < 50 ? L('Room-temperature noise is still pouring down the line. Add attenuation.', 'По линии всё ещё идёт шум комнатной температуры. Добавь затухания.')
+        : L('An attenuator glows at its own temperature. The warm plates alone cannot make the noise small — put the last attenuators on the cold plates.', 'Аттенюатор и сам излучает шум при своей температуре. Одни тёплые плиты шум не уберут — последние аттенюаторы ставь на холодные плиты.'))
         : '';
     if (okN && okH && okS) {
       goal.classList.add('ok');
       goal.textContent = L(`Line ready: ${att.join(' / ')} dB, ${sci(n)} photons at the qubit, worst plate at ${num(worst * 100, 1)}%. ETH Zurich’s 100-qubit setup uses 0 / 20 / 0 / 20 / 20.`,
-        `Линия готова: ${att.join(' / ')} дБ, у кубита ${sci(n)} фотона, худшая плита загружена на ${num(worst * 100, 1)}%. В установке ETH Zurich на 100 кубитов — 0 / 20 / 0 / 20 / 20.`);
+        `Линия готова: ${att.join(' / ')} дБ, у кубита ${sci(n)} фотона, самая нагруженная плита занята на ${num(worst * 100, 1)}%. В установке ETH Zurich на 100 кубитов — 0 / 20 / 0 / 20 / 20.`);
       if (!api.isSolved()) api.solved();
     } else if (!api.isSolved()) goal.classList.remove('ok');
   }

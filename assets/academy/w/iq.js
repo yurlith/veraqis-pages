@@ -15,7 +15,7 @@ export function mount(el, o, api) {
   const tio = h('b', { class: 'w-mono' }), tho = h('b', { class: 'w-mono' });
   const stats = h('div', { class: 'w-ctr' });
   const say = h('p', { class: 'w-small', role: 'status' });
-  const goal = h('p', { class: 'w-goal' }, L('Goal: reach a readout fidelity of at least 96%. Choose how long to listen and where to draw the line.', 'Цель: добейся точности считывания не меньше 96 %. Выбери, сколько слушать и где провести черту.'));
+  const goal = h('p', { class: 'w-goal' }, L('Goal: reach a readout fidelity of at least 96%. Choose how long to listen and where to draw the line.', 'Цель: добейся точности считывания не меньше 96%. Выбери, сколько времени измерять и где провести границу.'));
   el.append(h('p', { class: 'w-title' }, L('Readout — 300 shots in |0⟩ (blue) and 300 in |1⟩ (red)', 'Считывание — 300 прогонов в |0⟩ (синие) и 300 в |1⟩ (красные)')),
     h('div', { class: 'w-qrow' }, cv, h('div', { class: 'w-qside' },
       h('label', { class: 'w-sl' }, h('span', {}, L('Integration time', 'Время интегрирования')), ti, tio),
@@ -49,10 +49,10 @@ export function mount(el, o, api) {
     c('P(1|0)', (e10 * 100).toFixed(1) + '%', e10 > 0.04); c('P(0|1)', (e01 * 100).toFixed(1) + '%', e01 > 0.04);
     c(L('decayed during readout (yellow)', 'распались во время считывания (жёлтые)'), (decayed * 100).toFixed(1) + '%', decayed > 0.08);
     c(L('fidelity F', 'точность F'), (F * 100).toFixed(1) + '%', F < 0.96);
-    say.textContent = t < 1 ? L('The clouds overlap: too little time to average out the noise.', 'Облака перекрываются: слишком мало времени, чтобы усреднить шум.')
-      : decayed > 0.1 ? L('So many yellow dots: during this long measurement plenty of |1⟩ shots decayed into |0⟩.', 'Сколько жёлтых точек: за такое долгое измерение многие прогоны в |1⟩ успели распасться в |0⟩.') : '';
+    say.textContent = t < 1 ? L('The clouds overlap: too little time to average out the noise.', 'Облака перекрываются: измерение слишком короткое, шум не успел усредниться.')
+      : decayed > 0.1 ? L('So many yellow dots: during this long measurement plenty of |1⟩ shots decayed into |0⟩.', 'Слишком много жёлтых точек: за такое долгое измерение многие кубиты успели распасться из |1⟩ в |0⟩.') : '';
     if (F >= 0.96) {
-      goal.classList.add('ok'); goal.textContent = L(`Readout fidelity ${(F * 100).toFixed(1)}% with ${t} µs of listening. Every shot now reads as a 0 or a 1.`, `Точность считывания ${(F * 100).toFixed(1)} % при ${t} мкс прослушивания. Теперь каждый прогон читается как 0 или 1.`);
+      goal.classList.add('ok'); goal.textContent = L(`Readout fidelity ${(F * 100).toFixed(1)}% with ${t} µs of listening. Every shot now reads as a 0 or a 1.`, `Точность считывания ${(F * 100).toFixed(1)}% при ${t} мкс измерения. Теперь каждый прогон читается как 0 или 1.`);
       if (!api.isSolved()) api.solved();
     } else if (!api.isSolved()) goal.classList.remove('ok');
   }

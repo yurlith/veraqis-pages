@@ -7,7 +7,7 @@ export function mount(el, o, api) {
     { y: '2015', t: L('The station’s message system goes live.', 'Система сообщений станции запущена.') },
     { y: '2017', t: L('SHAttered: the first real SHA-1 collision. SHA-1 can no longer be trusted.', 'SHAttered: первая настоящая коллизия SHA-1. Доверять SHA-1 больше нельзя.') },
     { y: '2024', t: L('NIST publishes the post-quantum standards: ML-KEM (FIPS 203), ML-DSA (FIPS 204), SLH-DSA (FIPS 205).', 'NIST публикует постквантовые стандарты: ML-KEM (FIPS 203), ML-DSA (FIPS 204), SLH-DSA (FIPS 205).') },
-    { y: '2030', t: L('NIST deprecates RSA and elliptic-curve algorithms; after 2035 they are disallowed.', 'NIST объявляет RSA и алгоритмы на эллиптических кривых устаревшими; после 2035 года они запрещены.') },
+    { y: '2030', t: L('NIST deprecates RSA and elliptic-curve algorithms; after 2035 they are disallowed.', 'NIST объявляет RSA и алгоритмы на эллиптических кривых устаревшими, а после 2035 года запрещает их.') },
     { y: 'Q-day', t: L('A large quantum computer is switched on somewhere. Nobody knows the year in advance.', 'Где-то включают большой квантовый компьютер. Год заранее не знает никто.') },
   ];
   const SLOTS = [
@@ -25,22 +25,22 @@ export function mount(el, o, api) {
   const slotsEl = h('div', { class: 'w-slots' });
   const mk = (label, note) => { const box = h('input', { type: 'checkbox' }); return { box, el: h('label', { class: 'w-tog' }, box, h('span', {}, h('b', {}, label), h('br'), h('span', { class: 'w-small' }, note))) }; };
   const tIds = mk(L('Algorithm ID in every message header', 'ID алгоритма в заголовке каждого сообщения'), L('each stored message says how it was protected', 'каждое сообщение само говорит, чем оно защищено'));
-  const tIf = mk(L('Crypto behind one interface', 'Криптография за одним интерфейсом'), L('algorithms are chosen in one config, not hard-coded', 'алгоритмы выбираются в одном конфиге, а не зашиты в код'));
+  const tIf = mk(L('Crypto behind one interface', 'Криптография за одним интерфейсом'), L('algorithms are chosen in one config, not hard-coded', 'алгоритмы выбирают в настройках, а не зашивают в код'));
   const counters = h('div', { class: 'w-ctr' });
   const say = h('p', { class: 'w-small', role: 'status' });
   const next = h('button', { type: 'button', class: 'btn primary', onclick: advance }, L('Next event →', 'Следующее событие →'));
   const again = h('button', { type: 'button', class: 'btn ghost', onclick: reset }, L('Start over', 'Начать заново'));
-  const goal = h('p', { class: 'w-goal' }, L('Goal: reach Q-day with every part of the system safe and every old message still readable. Hint: make the system agile before you need it.', 'Цель: дойти до Q-day, когда каждая часть системы в безопасности, а все старые сообщения по-прежнему читаются. Подсказка: сделай систему гибкой до того, как это понадобится.'));
+  const goal = h('p', { class: 'w-goal' }, L('Goal: reach Q-day with every part of the system safe and every old message still readable. Hint: make the system agile before you need it.', 'Цель: встретить Q-day (день Q) так, чтобы каждая часть системы была в безопасности, а все старые сообщения по-прежнему читались. Подсказка: сделай систему гибкой до того, как это понадобится.'));
   el.append(h('p', { class: 'w-title' }, L('The station’s message system, 2015 → Q-day', 'Система сообщений станции, 2015 → Q-day')), tl, ev,
     h('div', { class: 'w-togs' }, tIds.el, tIf.el), slotsEl, counters, h('div', { class: 'w-row' }, next, again), say, goal);
   tIds.box.addEventListener('change', () => { st.ids = tIds.box.checked; say.textContent = st.ids ? L('From now on every message carries an algorithm ID, like “alg: AES-128-GCM”. Messages already stored get one added from the system’s records.', 'Теперь каждое сообщение несёт ID алгоритма, например «alg: AES-128-GCM». Уже сохранённым сообщениям ID дописывается по записям системы.') : ''; draw(); });
-  tIf.box.addEventListener('change', () => { st.iface = tIf.box.checked; say.textContent = st.iface ? L('All crypto calls now go through one module; changing an algorithm is one line of config.', 'Все вызовы криптографии теперь идут через один модуль; сменить алгоритм — одна строка конфига.') : ''; draw(); });
+  tIf.box.addEventListener('change', () => { st.iface = tIf.box.checked; say.textContent = st.iface ? L('All crypto calls now go through one module; changing an algorithm is one line of config.', 'Все вызовы криптографии теперь идут через один модуль. Чтобы сменить алгоритм, достаточно одной строки в настройках.') : ''; draw(); });
   reset();
 
   function status(alg, yi) {
     if (alg === 'MD5') return ['bad', L('broken since 2004', 'сломан с 2004')];
     if (alg === 'SHA-1') return yi >= 1 ? ['bad', L('broken', 'сломан')] : ['ok', 'ok'];
-    if (CLASSIC_PK.has(alg)) return yi >= 4 ? ['bad', L('broken by Shor', 'сломан Шором')] : yi >= 3 ? ['warn', L('deprecated', 'устарел')] : yi >= 2 ? ['warn', L('quantum-vulnerable', 'уязвим для квантов')] : ['ok', 'ok'];
+    if (CLASSIC_PK.has(alg)) return yi >= 4 ? ['bad', L('broken by Shor', 'взломан (Шор)')] : yi >= 3 ? ['warn', L('deprecated', 'устарел')] : yi >= 2 ? ['warn', L('quantum-vulnerable', 'квантово-уязвим')] : ['ok', 'ok'];
     if (alg === 'AES-128-GCM') return yi >= 4 ? ['bad', L('Grover: ~64-bit', 'Гровер: ~64 бита')] : ['ok', 'ok'];
     if (PQ.has(alg)) return ['pq', L('quantum-safe', 'квантово-стоек')];
     return ['ok', yi >= 2 ? L('quantum-safe', 'квантово-стоек') : 'ok'];
@@ -56,9 +56,9 @@ export function mount(el, o, api) {
     if (PQ.has(v) && st.yi < 2) { say.textContent = L('That algorithm does not exist yet — wait for 2024.', 'Этого алгоритма ещё нет — дождись 2024 года.'); draw(); return; }
     st.cfg[k] = v;
     const msgs = [];
-    if (st.iface) msgs.push(L(`Changed one line of config: ${was} → ${v}.`, `Изменена одна строка конфига: ${was} → ${v}.`));
+    if (st.iface) msgs.push(L(`Changed one line of config: ${was} → ${v}.`, `Изменена одна строка в настройках: ${was} → ${v}.`));
     else { st.rewrites += 6; msgs.push(L(`${was} was hard-coded in 6 modules — rewrote and retested them all by hand.`, `${was} был зашит в 6 модулей — все переписаны и проверены вручную.`)); }
-    if (st.sent && !st.ids) { st.unreadable += st.sent; msgs.push(L(`${st.sent} stored messages don’t say they used ${was} — the new code tries ${v} on them and fails. They are unreadable now.`, `${st.sent} сохранённых сообщений не говорят, что в них был ${was}, — новый код пробует ${v} и ошибается. Теперь их не прочитать.`)); }
+    if (st.sent && !st.ids) { st.unreadable += st.sent; msgs.push(L(`${st.sent} stored messages don’t say they used ${was} — the new code tries ${v} on them and fails. They are unreadable now.`, `${st.sent} сохранённых сообщений отправлены без пометки, что в них был ${was}, — новый код пробует ${v} и ошибается. Теперь их не прочитать.`)); }
     else if (st.sent) msgs.push(L(`Old messages are marked “alg: ${was}”, so they still open; new ones use ${v}.`, `Старые сообщения помечены «alg: ${was}», поэтому по-прежнему открываются; новые идут с ${v}.`));
     say.textContent = msgs.join(' ');
     draw();
@@ -83,13 +83,13 @@ export function mount(el, o, api) {
     tIds.box.disabled = true; tIf.box.disabled = true;
     if (!unsafe.length && st.unreadable === 0) {
       goal.classList.add('ok');
-      goal.textContent = L(`Q-day survived: every algorithm is safe and all ${st.sent} messages still open. But the ${st.harvested} messages sent with a quantum-vulnerable key exchange were recorded and can now be read — that is why the key exchange is moved first, as early as possible.`, `Q-day пережит: все алгоритмы в безопасности, и все ${st.sent} сообщений открываются. Но ${st.harvested} сообщений, отправленных с квантово-уязвимым обменом ключами, были записаны и теперь читаются — поэтому обмен ключами переводят первым и как можно раньше.`);
+      goal.textContent = L(`Q-day survived: every algorithm is safe and all ${st.sent} messages still open. But the ${st.harvested} messages sent with a quantum-vulnerable key exchange were recorded and can now be read — that is why the key exchange is moved first, as early as possible.`, `Система пережила Q-day: все алгоритмы в безопасности, и все ${st.sent} сообщений открываются. Но ${st.harvested} сообщений, отправленных с квантово-уязвимым обменом ключами, были записаны и теперь читаются — поэтому обмен ключами меняют первым и как можно раньше.`);
       say.textContent = notes.join(' ');
       if (!api.isSolved()) api.solved();
     } else {
       goal.classList.add('bad');
       const why = [];
-      if (unsafe.length) why.push(L(`still unsafe at Q-day: ${unsafe.map((s) => `${s.name} (${st.cfg[s.k]})`).join(', ')}`, `на Q-day всё ещё небезопасно: ${unsafe.map((s) => `${s.name} (${st.cfg[s.k]})`).join(', ')}`));
+      if (unsafe.length) why.push(L(`still unsafe at Q-day: ${unsafe.map((s) => `${s.name} (${st.cfg[s.k]})`).join(', ')}`, `к Q-day всё ещё небезопасно: ${unsafe.map((s) => `${s.name} (${st.cfg[s.k]})`).join(', ')}`));
       if (st.unreadable) why.push(L(`${st.unreadable} messages were lost along the way`, `по дороге потеряно ${st.unreadable} сообщений`));
       goal.textContent = L(`Not yet: ${why.join('; ')}. Start over and try again.`, `Пока нет: ${why.join('; ')}. Начни заново и попробуй ещё раз.`);
       say.textContent = notes.join(' ');
