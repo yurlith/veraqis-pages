@@ -1,2 +1,59 @@
-// Living pictures under the questions of this course: none yet (see tasks/crypto-zero.js for the form).
-export const tasks = {}, code = {};
+// What stands under the questions of the course "Deleted is not gone: how files are recovered".
+import * as R from '../tools-rescue.js';
+const el = (e) => ({ el: e.el || e }), B = (t) => t.split(' ').map((x) => parseInt(x, 16));
+export const tasks = {}, code = {}; const T = (o) => Object.assign(tasks, o);
+/* Two real, very small JPEG files made from the photo of the course: the second one has restart markers. */
+const JPG = 'ffd8ffe000104a46494600010100000100010000ffdb0043001b12141714111b1716171e1c1b2028422b28252528513a3d3042605565645f555d5b6a7899816a7190735b5d85b586909ea3abadab6780bcc9baa6c799a8aba4ffc0000b080010002001011100ffc400160001010100000000000000000000000000020304ffc400221000010401030501000000000000000000010002031121041231134142516171ffda0008010100003f001d58c12280dbdd4d9a98e4bc8c7b5174f1590481940c8df13bbf14dda98ddc839f8b297d586e0142d264ae67057fffd9';
+const RST = 'ffd8ffe000104a46494600010100000100010000ffdb0043001b12141714111b1716171e1c1b2028422b28252528513a3d3042605565645f555d5b6a7899816a7190735b5d85b586909ea3abadab6780bcc9baa6c799a8aba4ffc0000b080058000801011100ffc40017000101010100000000000000000000000005030604ffc4002010000104020105000000000000000000000100030411023123426282a1f0ffdd00040001ffda0008010100003f0083f8d6217fffd094ad2fffd18c836bffd2e678ecfda5ffd33de77a6b66bd05ffd421d36fd772ffd519e3523c97ffd61251e6257fffd70e51b78affd0cfe66f2b5fffd1cf15ffd9';
+
+/* ---------------------------------------------------------------- 1 clusters and slack */
+T({
+  'clusters-and-slack/t1': (L) => el(R.pour(L, { size: 10000 }, L('Pour the photo of 10,000 bytes into boxes of 4096. How many boxes do you take?', 'Раскладывай снимок в 10 000 байт по коробкам на 4096. Сколько коробок понадобится?'))),
+  'clusters-and-slack/t2': (L) => el(R.lastBox(L, { size: 10000 }, L('This is the last cluster of the photo. Move the mark to the place where the data ends.', 'Это последний кластер снимка. Поставь метку туда, где заканчиваются данные.'))),
+  'clusters-and-slack/t3': (L) => el(R.sectors(L, L('Fill one cluster with sectors and count them.', 'Заполни один кластер секторами и посчитай их.'))),
+  'clusters-and-slack/t4': (L) => el(R.grow(L, L('Type one letter into the empty file. What does the disk give it?', 'Добавь в пустой файл одну букву. Сколько места выделит диск?'))),
+  'clusters-and-slack/t5': (L) => el(R.cutCard(L, L('Cut the 2 GiB card in two until every piece holds 32 KiB.', 'Режь карту на 2 ГиБ пополам, пока в каждом куске не останется 32 КиБ.'))),
+  'clusters-and-slack/t6': (L) => el(R.shelf(L, L('Look into four places. Where does it say which cluster comes next?', 'Загляни в четыре места. Где написано, какой кластер идёт следующим?'), [[L('start of the disk', 'начало диска'), 'FAT[12]=13  FAT[13]=14  FAT[14]=EOF', false], [L('cluster 12', 'кластер 12'), 'FF D8 FF E1 1C 9A 45 78'], [L('cluster 13', 'кластер 13'), '7B 04 E2 90 C5 3F A8 11'], [L('memory of the camera, switched off', 'память выключенной камеры'), L('empty', 'пусто'), false]])),
+});
+/* ---------------------------------------------------------------- 2 what Delete does */
+const mast = { name: 'AURORA03.JPG', what: 'photo', chain: [12, 13, 14] }, log = { name: 'LOG.TXT', what: 'text', chain: [16] }, cells = [11, 12, 13, 14, 15, 16];
+T({
+  'what-delete-does/t1': (L) => el(R.sdCard(L, { files: [mast], cells, acts: ['del'], hint: L('The folder keeps the name in bytes: 41 is A, 55 is U. Press Delete and watch the first byte.', 'Папка хранит имя байтами: 41 — это A, 55 — это U. Нажми «Удалить» и следи за первым байтом.') })),
+  'what-delete-does/t2': (L) => el(R.sdCard(L, { files: [mast], cells, acts: ['del'], hint: L('Delete the photo, then press clusters 12, 13 and 14 to look inside.', 'Удали снимок, а потом нажми на кластеры 12, 13 и 14 и загляни внутрь.') })),
+  'what-delete-does/t3': (L) => el(R.letterFix(L, 'ESSAGE.TXT', L('Delete wiped only the first letter. Try letters until the name makes sense.', 'Удаление стёрло только первую букву. Подставляй буквы, пока имя не станет понятным.'))),
+  'what-delete-does/t4': (L) => el(R.sdCard(L, { files: [mast], cells, acts: ['del', 'soup'], soup: [14, 15], hint: L('Delete the photo, then take the soup picture. Which clusters still show the photo?', 'Удали снимок, потом сними суп. В каких кластерах ещё виден старый снимок?') })),
+  'what-delete-does/t5': (L) => el(R.sdCard(L, { files: [mast, log], cells, acts: ['format'], hint: L('Format the card and compare: the folder, the table, the clusters.', 'Отформатируй карту и сравни, что стало с папкой, с таблицей и с кластерами.') })),
+  'what-delete-does/t6': (L) => el(R.survive(L, [
+    [L('install a program', 'поставить программу'), 8, L('8 clusters were written.', 'Записано 8 кластеров.')], [L('fill the disk', 'заполнить диск'), 24, L('Every free cluster was written.', 'Записаны все свободные кластеры.')], [L('write nothing', 'ничего не писать'), 0, L('Nothing was written.', 'Ничего не записано.')], [L('format', 'отформатировать'), 0, L('The table is empty now: nobody knows which clusters belong together.', 'Таблица теперь пуста, и неизвестно, какие кластеры относятся к одному файлу.')],
+  ], L('The photo was deleted a minute ago. Try each action, it starts from the same disk every time.', 'Снимок удалили минуту назад. Попробуй каждое действие, диск каждый раз тот же.'))),
+});
+/* ---------------------------------------------------------------- 3 signatures */
+/** Opens the packages: a .docx is one of them. */
+const unpack = (L) => { const files = { 'photos.zip': ['mast.jpg', 'storm.jpg', 'crew.jpg'], 'report.docx': ['[Content_Types].xml', '_rels/.rels', 'word/document.xml', 'word/styles.xml'], 'notes.txt': null }, out = R.live(), tape = R.h('div', { class: 'rs-tape', translate: 'no' }); out.style.minHeight = '1.4em'; return el(R.stack(R.shelf(L, L('Read the first bytes of the three files. Then open each of them with an unpacker.', 'Прочитай первые байты трёх файлов. Потом открой каждый архиватором.'), [['photos.zip', '50 4B 03 04'], ['report.docx', '50 4B 03 04'], ['notes.txt', '4D 61 73 74']]), R.btns(Object.keys(files).map((n) => R.btn(n, () => { const l = files[n]; tape.replaceChildren(...(l || []).map((x) => R.h('span', {}, x))); out.textContent = l ? L(`Inside ${n}:`, `Внутри ${n}:`) : L(`${n} is not an archive.`, `${n} — не архив.`); }))), out, tape)); };
+T({
+  'file-signatures/t1': (L) => el(R.shelf(L, L('Our cluster is at the top. Read how known files begin and compare.', 'Наверху байты нашего кластера. Посмотри, с чего начинаются известные файлы, и сравни.'), [['report.pdf', '25 50 44 46'], ['mast.jpg', 'FF D8 FF E1'], ['cores.zip', '50 4B 03 04'], [L('middle of a big file', 'середина большого файла'), '9A 1C 7F 03']], 'FF D8 FF E1')),
+  'file-signatures/t2': (L) => el(R.ascii(L, B('25 50 44 46'), { lines: [2, 4, 5], hint: L('The first digit of a code chooses the line, the second chooses the character.', 'Первая цифра кода выбирает строку, вторая выбирает символ.') })),
+  'file-signatures/t3': (L) => el(R.reader(L, JPG, { hint: L('A real JPEG of 220 bytes. Scroll to the end. Which pair of bytes closes it?', 'Настоящий JPEG, всего 220 байт. Пролистай его до конца. Какой парой байтов он закрывается?') })),
+  'file-signatures/t4': unpack,
+  'file-signatures/t5': (L) => el(R.ascii(L, B('89 50 4E 47'), { locked: { 0: '·' }, lines: [4, 5], hint: L('Byte 89 is not a letter. Read the other three from the table.', 'Байт 89 — не буква. Остальные три прочитай по таблице.') })),
+  'file-signatures/t6': (L) => el(R.scan(L, [[2049, '00 00 00 00'], [2050, '9A 1C 7F 03'], [2051, 'FF D8 FF E1'], [2052, '7B 04 E2 90'], [2053, 'FF D8 FF E0'], [2054, '25 50 44 46']], L('The card is formatted. Read the clusters one by one and see what the program recognises.', 'Карта отформатирована. Читай кластеры один за другим и смотри, что узнаёт программа.'))),
+});
+/* ---------------------------------------------------------------- 4 chains */
+const five = { 5: 6, 6: 9, 9: 'EOF', 2: 3, 3: 'EOF' }, two = { 2: 7, 7: 3, 3: 8, 8: 'EOF', 5: 'EOF' }, big = { name: 'STORM.JPG', what: 'photo', chain: [20, 21, 40] };
+T({
+  'cluster-chains/t1': (L) => el(R.chainWalk(L, { start: 5, fat: five }, L('The file starts at cluster 5. Press it, read the number inside and go on.', 'Файл начинается с кластера 5. Нажми на него, прочитай число внутри и иди дальше.'))),
+  'cluster-chains/t2': (L) => el(R.chainWalk(L, { start: 5, fat: five }, L('The same chain. Walk to the cluster where the table says EOF.', 'Та же цепочка. Дойди до кластера, у которого в таблице стоит EOF.'))),
+  'cluster-chains/t3': (L) => el(R.chainWalk(L, { start: 2, fat: two }, L('The file starts at cluster 2. Press the clusters in the order of the chain.', 'Файл начинается с кластера 2. Нажимай на кластеры в том порядке, который даёт цепочка.'))),
+  'cluster-chains/t4': (L) => el(R.lastBox(L, { size: 9000 }, L('The first two clusters are full, this is the third. Move the mark to the end of the data.', 'Первые два кластера заполнены, это третий. Поставь метку туда, где заканчиваются данные.'))),
+  'cluster-chains/t5': (L) => el(R.carve(L, L('The program knows only the beginning, cluster 20. Let it copy one cluster after another.', 'Программа знает только начало, кластер 20. Пусть копирует кластеры один за другим.'))),
+  'cluster-chains/t6': (L) => el(R.sdCard(L, { files: [big], cells: [20, 21, 22, 39, 40, 41], acts: ['walk', 'format'], hint: L('Read the photo by the table. Then format the card and try again.', 'Прочитай снимок по таблице. Потом отформатируй карту и попробуй ещё раз.') })),
+});
+/* ---------------------------------------------------------------- 5 the last photo */
+T({
+  'rescue-the-photos/t1': (L) => el(R.shelf(L, L('Three whole photos from the lab. Read how each begins and how it ends.', 'Три целых снимка из лаборатории. Прочитай, как каждый начинается и чем заканчивается.'), [['AURORA01.JPG', 'FF D8 FF E1', '6E 7F FF D9'], ['AURORA02.JPG', 'FF D8 FF E1', '45 AF FF D9'], ['SOUP.JPG', 'FF D8 FF E0', '5F EC FF D9']])),
+  'rescue-the-photos/t2': (L) => el(R.pour(L, { size: 23000 }, L('Pour the 23,000 bytes into clusters of 4096 and count the boxes.', 'Разложи 23 000 байт по кластерам на 4096 и посчитай коробки.'))),
+  'rescue-the-photos/t3': (L) => el(R.lastBox(L, { size: 23000 }, L('The last cluster of the photo of 23,000 bytes. Put the mark on the end marker, where the data ends.', 'Последний кластер снимка в 23 000 байт. Поставь метку на маркер конца, где заканчиваются данные.'))),
+  'rescue-the-photos/t4': (L) => el(R.reader(L, RST, { collect: true, hint: L('A real small JPEG with restart markers. Scroll towards the end and press the marked pairs to write them down in order.', 'Настоящий маленький JPEG с маркерами перезапуска. Листай к концу и нажимай на выделенные пары, чтобы выписать их по порядку.') })),
+  'rescue-the-photos/t5': (L) => el(R.ascii(L, B('E5 55 52 4F 52 41 30 35'), { locked: { 0: '?' }, lines: [3, 4, 5], tail: '.JPG', hint: L('Delete wrote E5 over the first letter. Read the rest and think of the word.', 'При удалении на место первой буквы записан байт E5. Прочитай остальное и догадайся, что это за слово.') })),
+  'rescue-the-photos/t6': (L) => el(R.backups(L, [[L('card in the camera', 'карта в камере'), 'chain/s/cam', ['station', 'card', 'hand']], [L('second folder on the same card', 'вторая папка на той же карте'), 'chain/s/photo', ['station', 'card', 'hand']], [L('laptop at the station', 'ноутбук на станции'), 'net/s/laptop', ['station']], [L('disk at home, in the city', 'диск дома, в городе'), 'net/s/house', []]], [[L('the card breaks', 'карта сломалась'), 'card'], [L('format by mistake', 'случайно отформатировали'), 'hand'], [L('fire at the station', 'пожар на станции'), 'station']], L('Choose where the copies are kept, then try each accident. Which set survives all three?', 'Выбери, где лежат копии, и устрой беду. Какой набор переживёт все три?'))),
+});
