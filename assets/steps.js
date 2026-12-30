@@ -24,8 +24,13 @@ export function steps(root, { after = null, initial = null } = {}) {
   back.onclick = () => go(at - 1); next.onclick = () => go(at + 1); addEventListener('popstate', () => { const i = find(location.hash); show(i < 0 ? initialIndex : i, true); });
   document.addEventListener('click', (e) => { const a = e.target.closest?.('a[href^="#"]'); if (!a || e.defaultPrevented || e.ctrlKey || e.metaKey) return; if (a.classList.contains('skip-link') || a.classList.contains('skip')) { const t = heading(); if (t) { e.preventDefault(); t.scrollIntoView({ block: 'center' }); t.focus({ preventScroll: true }); } return; } const i = find(a.hash); if (i >= 0) { e.preventDefault(); go(i); } });
   addEventListener('beforeprint', () => { for (const e of [...all, ...tied, ...holders]) e.hidden = false; }); addEventListener('afterprint', () => show(at));
-  const first = find(location.hash);
+  const first = find(location.hash); if (first >= 0) document.documentElement.style.scrollBehavior = 'auto';
   const initialIndex = initial ? Math.max(0,find(initial)) : 0;
-  show(first < 0 ? initialIndex : first, first > 0 && first !== initialIndex); return { go: (id) => go(all.findIndex((s) => name(s) === id || s.dataset.stepAlias === id)), bar };
+  show(first < 0 ? initialIndex : first, first >= 0 && first !== initialIndex);
+  if (first >= 0) {      // the browser itself jumps to the address as well, softly, to the place where the step stood in the long page: no soft scrolling until that is over
+    const html = document.documentElement; let mine = false; for (const e of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(e, () => { mine = true; }, { once: true, passive: true });
+    const again = () => { if (!mine && at === first) root.scrollIntoView({ block: 'start', behavior: 'instant' }); }, twice = () => { requestAnimationFrame(again); setTimeout(again, 80); setTimeout(() => { again(); html.style.scrollBehavior = ''; }, 400); }; if (document.readyState === 'complete') twice(); else addEventListener('load', twice, { once: true });
+  }
+  return { go: (id) => go(all.findIndex((s) => name(s) === id || s.dataset.stepAlias === id)), bar };
 }
 for (const root of document.querySelectorAll('[data-steps]')) steps(root);

@@ -65,3 +65,9 @@
 @media(max-height:560px) and (min-width:701px){.sc.live .sc-lines{height:38svh}.sc-on .ac-steps>.sc .sc-box{min-height:calc(100svh - 60px)}.sc .sc-lines p{font-size:19px}}
 @media(prefers-reduced-motion:reduce){.sc *{animation:none!important;transition:none!important}.sc.live .sc-lines{height:auto;overflow:visible;-webkit-mask:none;mask:none}.sc.live .sc-lines p span{opacity:1}.sc .sc-lines p,.sc.live .sc-lines p.old{font-size:clamp(17px,1vw + 11px,22px);line-height:1.32}.sc-bits b{opacity:.85}}
 @media print{.sc-keys,.sc-view{display:none}.sc-box{min-height:0;background:none}.sc .sc-lines p{color:#000;display:block!important}}
+/* the same place seen through a camera above a door */
+.sc-tv{display:none;position:absolute;inset:0;z-index:1;pointer-events:none;background:repeating-linear-gradient(0deg,#0000 0 2px,#0004 2px 4px),radial-gradient(ellipse at center,#0000 55%,#000a);color:#e8efe9;font:700 14px/1.2 "Courier New",Courier,monospace;letter-spacing:.06em;padding:44px 18px;text-shadow:0 1px 4px #000}
+.sc-view.tv .sc-tv{display:block}
+.sc-view.tv canvas{filter:grayscale(1) contrast(1.2) brightness(1.5)}
+.sc-tv::before{content:"";display:inline-block;width:10px;height:10px;margin-right:8px;border-radius:50%;background:#ff3b30;animation:sc-rec 1.6s steps(2,jump-none) infinite}
+@keyframes sc-rec{0%{opacity:1}100%{opacity:.15}}

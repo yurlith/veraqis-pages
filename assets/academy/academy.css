@@ -550,3 +550,17 @@ html[lang=en] .ac-can::before{content:"Now you can"}html[lang=ru] .ac-can::befor
 #basics .scope{scroll-margin-top:90px}
 .ac-back{margin-top:12px}
 .page-head p>.btn{margin:0 6px 8px 0}
+/* the way into a story: above the first question of a lesson, on the page of a course, in the catalogue */
+.sc-tease{position:relative;display:flex;align-items:flex-end;min-height:15rem;margin:0 0 1.25rem;border-radius:18px;overflow:hidden;background:#07080c;color:#f4f1e8;text-decoration:none;isolation:isolate}
+.sc-tease img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s ease}
+.sc-tease::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,6,10,.1) 0,rgba(5,6,10,.35) 38%,rgba(5,6,10,.93) 100%)}
+.sc-tt{display:grid;gap:.35rem;padding:1.1rem;max-width:40rem}
+.sc-tt b{font-size:1.35rem;line-height:1.2}
+.sc-tt small{font-size:.8rem;letter-spacing:.06em;color:#f4c27a}
+.sc-tt span{font-size:1rem;line-height:1.45}
+.sc-tt em{justify-self:start;margin-top:.35rem;padding:.6rem 1.1rem;border-radius:12px;background:#f4c27a;color:#1b1208;font-style:normal;font-weight:700}
+.sc-tease:hover img,.sc-tease:focus-visible img{transform:scale(1.04)}
+.sc-tease:focus-visible{outline:3px solid #f4c27a;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.sc-tease img{transition:none}}
+.acst{display:grid;gap:1rem}.acst .sc-tease{margin:0}
+@media(min-width:900px){.acst{grid-template-columns:repeat(3,1fr)}.acst .sc-tease{min-height:22rem}}
