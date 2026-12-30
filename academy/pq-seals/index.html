@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Post-quantum signatures: how a new seal works | VERAQIS Academy</title>
+<meta name="description" content="How do you prove that a letter is yours, so that even a quantum computer cannot forge it? Nine lessons take the new seals apart: boxes in pairs, ladders, trees, a whole forest, an answer behind a mask and the nearest crossing. With small numbers, with our own measurements, and with an honest look at what already works." />
+<link rel="canonical" href="https://veraqis.tech/academy/pq-seals/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/pq-seals/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/pq-seals/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/pq-seals/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Post-quantum signatures: how a new seal works" />
+<meta property="og:description" content="How do you prove that a letter is yours, so that even a quantum computer cannot forge it? Nine lessons take the new seals apart: boxes in pairs, ladders, trees, a whole forest, an answer behind a mask and the nearest crossing. With small numbers, with our own measurements, and with an honest look at what already works." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/pq-seals/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Academy", "item": "https://veraqis.tech/academy/"}, {"@type": "ListItem", "position": 3, "name": "Post-quantum signatures: how a new seal works", "item": "https://veraqis.tech/academy/pq-seals/"}]}, {"@type": "Course", "name": "Post-quantum signatures: how a new seal works", "description": "How do you prove that a letter is yours, so that even a quantum computer cannot forge it? Nine lessons take the new seals apart: boxes in pairs, ladders, trees, a whole forest, an answer behind a mask and the nearest crossing. With small numbers, with our own measurements, and with an honest look at what already works.", "inLanguage": "en", "isAccessibleForFree": true, "provider": {"@type": "Organization", "name": "VERAQIS", "sameAs": "https://veraqis.tech/"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT5H"}, "offers": {"@type": "Offer", "price": 0, "priceCurrency": "EUR", "category": "Free"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header class="vh"><nav aria-label="Main">
+<a class="vlogo" href="/" aria-label="VERAQIS home"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Courses</span></a><a href="/academy/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D Lab</span></a><a href="/play/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Games</span></a><a href="/news/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>News</span></a><a href="/tools/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Tools</span></a></div>
+<div class="vactions"><a href="/academy/ru/pq-seals/" hreflang="ru" lang="ru" aria-label="RU: Русская версия" title="Русская версия">RU</a>
+<a class="vlogin" href="/academy/profile/#login" data-in="Profile"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9z M3.5 21q0-6 8.5-6t8.5 6"/></svg><span>Sign in</span></a>
+<a href="/#catalog" aria-label="Search catalog"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Menu" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button><a class="vfallback" href="/#catalog">All</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">All sections</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Close">×</button></div><div class="vmenu"><a href="/"><span>Home</span></a><a href="/#catalog"><span>Find a topic</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Learn</p><div class="vmenu"><a href="/academy/"><span>All courses</span></a><a href="/academy/path/"><span>The path: lessons and game</span></a><a href="/academy/computer-zero/lamp-and-bit/"><span>First lesson</span></a><a href="/academy/qc-lab/lab3d/"><span>3D lab</span></a><a href="/academy/qc-lab/q100/"><span>Q100 simulator</span></a><a href="/academy/code/"><span>Code: Python and JavaScript</span></a><a href="/academy/practice/"><span>Daily tasks and practice</span></a><a href="/academy/profile/"><span>My progress</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Practise and play</p><div class="vmenu"><a href="/play/neon-rift/"><span>Neon Rift</span></a><a href="/play/#arcade"><span>Mini-games</span></a><a href="/chain/"><span>Test blockchain</span></a><a href="/chain/requests/"><span>Ask a blockchain</span></a><a href="/chain/quantum/"><span>Quantum attacks on blockchains</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Tools</p><div class="vmenu"><a href="/studio/engine/"><span>Recover files</span></a><a href="/contracts/" hreflang="ru"><span>Contracts</span> <small class="ven">RU / DE</small></a><a href="/contracts/builder/"><span>Free smart contracts</span></a><a href="/contracts/check/"><span>Check a smart contract</span></a><a href="/mobile.html"><span>Android app</span></a><a href="/download.html"><span>Downloads</span></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Knowledge and help</p><div class="vmenu"><a href="/news/"><span>News</span></a><a href="/articles/"><span>Articles, one a day</span></a><a href="/guides/"><span>Guides</span></a><a href="/research/"><span>Research</span></a><a href="/docs.html"><span>Documentation</span></a><a href="/sqlite/"><span>SQLite</span></a><a href="/archives/"><span>Archives</span></a><a href="/contact.html"><span>Contact</span></a><a href="/privacy.html"><span>Privacy</span></a></div></div>
+</div></div><script type="module" src="/assets/account.js"></script></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/">Academy</a></p>
+<h1>Post-quantum signatures: how a new seal works</h1>
+<p class="lead">How do you prove that a letter is yours, so that even a quantum computer cannot forge it? Nine lessons take the new seals apart: boxes in pairs, ladders, trees, a whole forest, an answer behind a mask and the nearest crossing. With small numbers, with our own measurements, and with an honest look at what already works.</p><div class="ac-me"></div>
+</div></div>
+<section><div class="wrap" data-course="pq-seals" data-lessons="10">
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/pqseals/course.jpg" alt="An open envelope and one closed with a dark blue wax seal; between them a gold signet ring and an old red seal." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">Red is the old one, blue the new one. This course looks inside the blue one.</figcaption></figure>
+<details class="fold ac-before"><summary><h2>Before you start</h2></summary>
+<p>Every night millions of devices install new programs. They trust a <strong>seal</strong>, also called a digital signature. If somebody could forge it, he could send your phone anything he liked. That is why the seals of the world are being changed now.</p><p>In this course you look inside the new ones. You need only what a fingerprint and a seal are (<a href="/academy/crypto-zero/fingerprint-and-seal/">here is the reminder</a>) and, best of all, the course <a href="/academy/pqc-zero/">Post-quantum cryptography from zero</a>.</p><p>We work with numbers that fit on a slip of paper. They are toys: never seal anything real with them. At the end you meet the real seals again, on the scale.</p>
+</details>
+<div class="ac-course-progress" role="progressbar"><span></span></div>
+<ol class="ac-lessons"><li data-lesson="pq-seals/what-a-seal-must-do" data-tasks="7"><a href="/academy/pq-seals/what-a-seal-must-do/"><span class="ac-num">1</span><span><strong>What must a seal be able to do?</strong><br><span class="note">Everybody can check it, only one can make it, and it does not fit any other letter. Three demands, and the old seals will not meet the second one for ever.</span></span><span class="ac-done"></span></a></li><li data-lesson="pq-seals/boxes-in-pairs" data-tasks="7"><a href="/academy/pq-seals/boxes-in-pairs/"><span class="ac-num">2</span><span><strong>Boxes in pairs: a seal made only of fingerprints</strong><br><span class="note">The oldest answer is also the simplest. For each zero or one of the letter there are two closed boxes, and you open one of them. That is the whole seal.</span></span><span class="ac-done"></span></a></li><li data-lesson="pq-seals/ladder-of-fingerprints" data-tasks="7"><a href="/academy/pq-seals/ladder-of-fingerprints/"><span class="ac-num">3</span><span><strong>A ladder of fingerprints</strong><br><span class="note">Take the fingerprint of a fingerprint of a fingerprint. That is a ladder: up is easy, down is impossible. One ladder replaces a whole row of boxes.</span></span><span class="ac-done"></span></a></li><li data-lesson="pq-seals/tree-of-seals" data-tasks="7"><a href="/academy/pq-seals/tree-of-seals/"><span class="ac-num">4</span><span><strong>A tree of seals: one root for thousands</strong><br><span class="note">Single-use seals are safe but awkward: for each letter everybody would need new lids from you. A tree puts them all under one single number.</span></span><span class="ac-done"></span></a></li><li data-lesson="pq-seals/forest-without-memory" data-tasks="7"><a href="/academy/pq-seals/forest-without-memory/"><span class="ac-num">5</span><span><strong>A forest without memory</strong><br><span class="note">The counter is the weak spot of the tree. SLH-DSA simply leaves it out: the forest is so large that you may close your eyes and pick any tip.</span></span><span class="ac-done"></span></a></li><li data-lesson="pq-seals/answer-with-a-mask" data-tasks="7"><a href="/academy/pq-seals/answer-with-a-mask/"><span class="ac-num">6</span><span><strong>An answer behind a mask</strong><br><span class="note">Prove that you know a secret without telling it: with a promise, a question and an answer in disguise. And if the disguise slips, into the bin with it. That is how ML-DSA works.</span></span><span class="ac-done"></span></a></li><li data-lesson="pq-seals/short-seal" data-tasks="7"><a href="/academy/pq-seals/short-seal/"><span class="ac-num">7</span><span><strong>The short seal: the way to the nearest crossing</strong><br><span class="note">The letter drops a coin on the crooked map. Whoever has the straight map finds a crossing close by. The short way there is the seal: FN-DSA, also called Falcon.</span></span><span class="ac-done"></span></a></li><li data-lesson="pq-seals/seals-on-the-scale" data-tasks="7"><a href="/academy/pq-seals/seals-on-the-scale/"><span class="ac-num">8</span><span><strong>Seals on the scale</strong><br><span class="note">How heavy is it, how quickly is it made, how quickly checked? We measured all of them ourselves. Now you choose.</span></span><span class="ac-done"></span></a></li><li data-lesson="pq-seals/out-in-the-world" data-tasks="7"><a href="/academy/pq-seals/out-in-the-world/"><span class="ac-num">9</span><span><strong>Out in the world: who seals in the new way already?</strong><br><span class="note">A phone can change in one night, the passports of the web cannot. Why seals are changed more slowly than locks, and what December 2026 looks like.</span></span><span class="ac-done"></span></a></li><li data-lesson="pq-seals/final-mission" data-tasks="7"><a href="/academy/pq-seals/final-mission/"><span class="ac-num">★</span><span><strong>Final mission: the desk with the seals</strong><br><span class="note">For one day you run the sealing office of a town. Three customers, one dangerous saving, five letters. And one of them is forged.</span></span><span class="ac-done"></span></a></li></ol>
+<div data-ending="pq-seals" data-lessons="10" hidden><figure class="ac-scene ac-pic"><img src="/assets/academy/zero/pqseals/ending.jpg" alt="An envelope with a large dark blue wax seal in warm evening light, a gold ring next to it." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">Yours, and nobody can say otherwise.</figcaption></figure><div class="ac-story"><p class="who">The seal holds</p><p><strong>ONE PERSON CAN MAKE IT. EVERYBODY CAN CHECK IT. AND THE MACHINE FINDS NO RHYTHM IN IT.</strong></p><p>Boxes, ladders, a tree, a forest, a mask, a crooked map. The next time your phone writes “verifying update”, you know what is going on behind those two words.</p><p>Where to go next: <a href="/research/new-signatures/">all the numbers we measured</a>, or <a href="/academy/chain-zero/">a notebook that nobody can rewrite</a>, which is made of seals and trees like these.</p></div></div>
+</div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Proof-first safety tools.</p>
+      </div>
+      <div>
+        <div class="colhead">Fix an error</div>
+        <a href="/guides/repair-corrupted-zip/">Corrupted ZIP file</a>
+        <a href="/guides/zip-file-wont-open/">A ZIP that will not open</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/guides/compressed-zipped-folder-is-invalid/">“Compressed (zipped) Folder is invalid”</a>
+        <a href="/guides/7-zip-errors/">7-Zip error messages</a>
+        <a href="/guides/tar-gz-errors/">tar / gzip: unexpected end of file</a>
+        <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
+        <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Repair a file</div>
+        <a href="/engine/structural-repair/">ZIP, TAR, GZIP, ISO repair</a>
+        <a href="/engine/repair-pdf/">Repair a PDF</a>
+        <a href="/engine/recover-office-documents/">Recover DOCX, XLSX, PPTX</a>
+        <a href="/engine/recover-sqlite-database/">Recover a SQLite database</a>
+        <a href="/engine/7z-recovery/">Recover a 7z archive</a>
+        <a href="/engine/open-rar-online/">Open a RAR file online</a>
+        <a href="/engine/check-file-integrity/">Check if a file is corrupted</a>
+        <a href="/tools/">All browser tools</a>
+      </div>
+      <div>
+        <div class="colhead">Products</div>
+        <a href="/studio/engine/">Full engine — free in your browser</a>
+        <a href="/engine/">How the engine works</a>
+        <a href="/recovery.html">Verified ZIP recovery</a>
+        <a href="/mobile.html">VERAQIS Archiver for Android</a>
+        <a href="/studio/">VERAQIS Studio (in-browser)</a>
+        <a href="/download.html">Downloads &amp; release status</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <div class="colhead">Evidence</div>
+        <a href="/reference/evidence-model/">Evidence model</a>
+        <a href="/testing.html">Test record</a>
+        <a href="/research/">Research</a>
+        <a href="/formats/zip/">ZIP format reference</a>
+        <a href="/formats/">All format references</a>
+        <a href="/play/">Archive safety games</a>
+        <a href="/reference/">Reference &amp; glossary</a>
+        <a href="/reports.html">Reports &amp; verification</a>
+      </div>
+      <div>
+        <div class="colhead">Company</div>
+        <a href="/about.html">About VERAQIS</a>
+        <a href="/contact.html">Contact / Support</a>
+        <a href="/security.html">Security</a>
+        <a href="/changelog.html">Changelog</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · offline-first, no telemetry · <span class="mono">v0.2.1 beta</span> ·
+      this site is statically hosted and does not upload files or send telemetry.
+      <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>

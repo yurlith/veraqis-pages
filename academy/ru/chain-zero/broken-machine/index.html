@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Сломанный автомат: знаменитые ошибки и как их чинят | VERAQIS Academy</title>
+<meta name="description" content="Автомат, который никто не остановит, и ошибается без остановки. Две настоящие аварии и три правила, которые от них спасают." />
+<link rel="canonical" href="https://veraqis.tech/academy/ru/chain-zero/broken-machine/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/chain-zero/broken-machine/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/chain-zero/broken-machine/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/chain-zero/broken-machine/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Сломанный автомат: знаменитые ошибки и как их чинят" />
+<meta property="og:description" content="Автомат, который никто не остановит, и ошибается без остановки. Две настоящие аварии и три правила, которые от них спасают." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/ru/chain-zero/broken-machine/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Академия", "item": "https://veraqis.tech/academy/ru/"}, {"@type": "ListItem", "position": 3, "name": "Блокчейн без криптовалют", "item": "https://veraqis.tech/academy/ru/chain-zero/"}, {"@type": "ListItem", "position": 4, "name": "Сломанный автомат: знаменитые ошибки и как их чинят", "item": "https://veraqis.tech/academy/ru/chain-zero/broken-machine/"}]}, {"@type": "LearningResource", "name": "Сломанный автомат: знаменитые ошибки и как их чинят", "description": "Автомат, который никто не остановит, и ошибается без остановки. Две настоящие аварии и три правила, которые от них спасают.", "inLanguage": "ru", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Блокчейн без криптовалют", "url": "https://veraqis.tech/academy/ru/chain-zero/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Перейти к содержимому</a>
+<header class="vh"><nav aria-label="Главное меню">
+<a class="vlogo" href="/ru/" aria-label="VERAQIS, главная"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/ru/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Курсы</span></a><a href="/academy/ru/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D-лаб</span></a><a href="/play/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Игры</span></a><a href="/news/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>Новости</span></a><a href="/tools/" hreflang="en"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Сервисы <small class="ven">EN</small></span></a></div>
+<div class="vactions"><a href="/academy/chain-zero/broken-machine/" hreflang="en" lang="en" aria-label="EN: English version" title="English version">EN</a>
+<a class="vlogin" href="/academy/ru/profile/#login" data-in="Профиль"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9z M3.5 21q0-6 8.5-6t8.5 6"/></svg><span>Войти</span></a>
+<a href="/ru/#catalog" aria-label="Поиск в каталоге"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Меню" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Меню</span></button><a class="vfallback" href="/ru/#catalog">Все</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">Все разделы</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Закрыть">×</button></div><div class="vmenu"><a href="/ru/"><span>Главная</span></a><a href="/ru/#catalog"><span>Найти тему</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Учиться</p><div class="vmenu"><a href="/academy/ru/"><span>Все курсы</span></a><a href="/academy/ru/path/"><span>Путь: уроки и игра</span></a><a href="/academy/ru/computer-zero/lamp-and-bit/"><span>Первый урок</span></a><a href="/academy/ru/qc-lab/lab3d/"><span>3D-лаборатория</span></a><a href="/academy/ru/qc-lab/q100/"><span>Симулятор Q100</span></a><a href="/academy/ru/code/"><span>Код: Python и JavaScript</span></a><a href="/academy/ru/practice/"><span>Задание дня и тренировка</span></a><a href="/academy/ru/profile/"><span>Мой прогресс</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Практика и игры</p><div class="vmenu"><a href="/play/neon-rift/ru/"><span>Neon Rift</span></a><a href="/play/ru/#arcade"><span>Мини-игры</span></a><a href="/chain/ru/"><span>Тестовый блокчейн</span></a><a href="/chain/ru/requests/"><span>Запросы к блокчейну</span></a><a href="/chain/ru/quantum/"><span>Квантовые атаки на блокчейн</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Сервисы</p><div class="vmenu"><a href="/studio/engine/" hreflang="en"><span>Восстановить файлы</span> <small class="ven">EN</small></a><a href="/contracts/"><span>Условия приёмки</span></a><a href="/contracts/builder/ru/"><span>Бесплатные смарт-контракты</span></a><a href="/contracts/check/ru/"><span>Проверка смарт-контракта</span></a><a href="/mobile.html" hreflang="en"><span>Приложение для Android</span> <small class="ven">EN</small></a><a href="/download.html" hreflang="en"><span>Скачать</span> <small class="ven">EN</small></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Знания и помощь</p><div class="vmenu"><a href="/news/ru/"><span>Новости</span></a><a href="/articles/ru/"><span>Статьи, одна в день</span></a><a href="/guides/" hreflang="en"><span>Инструкции</span> <small class="ven">EN</small></a><a href="/research/" hreflang="en"><span>Исследования</span> <small class="ven">EN</small></a><a href="/docs.html" hreflang="en"><span>Документация</span> <small class="ven">EN</small></a><a href="/sqlite/" hreflang="en"><span>SQLite</span> <small class="ven">EN</small></a><a href="/archives/" hreflang="en"><span>Архивы</span> <small class="ven">EN</small></a><a href="/contact.html" hreflang="en"><span>Контакты</span> <small class="ven">EN</small></a><a href="/privacy.html" hreflang="en"><span>Конфиден­циальность</span> <small class="ven">EN</small></a></div></div>
+</div></div><script type="module" src="/assets/account.js"></script></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/ru/chain-zero/">Блокчейн без криптовалют</a> · урок 10 / 17</p>
+<h1>Сломанный автомат: знаменитые ошибки и как их чинят</h1>
+<p class="lead">Автомат, который никто не остановит, и ошибается без остановки. Две настоящие аварии и три правила, которые от них спасают.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/chain/broken-machine.jpg" alt="Лупа лежит на латунной шестерёнке, у которой не хватает зубьев. Рядом две шестерёнки поменьше и обломки, позади стоит автомат." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">Ошибка в автомате работает так же исправно, как и всё остальное.</figcaption></figure>
+<div class="ac-story"><p class="who">Зачем это нужно</p><p>Программа лежит в книге у всех на виду вместе со всем, что она стережёт. Чужой нашёл ошибку раньше тебя. Что нужно было предусмотреть?</p><p><a href="#ac-widget">Хочешь сначала руками? Почини кассу ↓</a></p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>Кассирша выдаёт тебе твои десять жетонов. И только потом вычёркивает их из списка. Она ещё отсчитывает, а ты уже говоришь: «Мне десять жетонов». Она смотрит в список. Там по-прежнему десять. И она отсчитывает снова.</p></div>
+<div class="ac-tiny"><p>Те же три шага, но в правильном порядке:</p><p class="ac-formula">1 проверь → 2 вычеркни → 3 отдай</p><p>Кто переспросит, пока она считает, увидит в списке уже ноль.</p></div>
+<h2>Почему здесь ошибка дороже</h2><p>В обычной программе нашли ошибку, исправили — и завтра работает новая версия. Контракт в книге просто так не поменяешь. Читать его могут все, в том числе те, кто ищет дыры. И ценности он часто стережёт сам. Поэтому всю работу нужно сделать <em>заранее</em>.</p><h2>Правило 1: проверь, измени, отправь</h2><p>Когда контракт отправляет что-то другому, тот на мгновение получает слово и может тут же позвонить обратно, прямо посреди твоей функции. Это называется <strong>повторный вход</strong>, по-английски re-entrancy. Защита — в порядке действий: сначала проверь, потом измени собственное состояние и только в самом конце обращайся к другим. Многие добавляют ещё простую защёлку: пока функция работает, дверь закрыта.</p><h2>Правило 2: спроси, кто нажимает</h2><p>Одни кнопки для всех, другие только для хозяина: выключить, поменять цену, забрать запас. Перед каждой такой должна стоять проверка: ты кто? Забыли её — и кнопка доступна всему миру. А хозяина новый контракт должен получить в тот же миг, когда появился на свет, а не когда-нибудь потом.</p><h2>Правило 3: кто может переделать автомат?</h2><p>Часто контракт строят так, чтобы его внутренности всё-таки можно было заменить. Для ремонта это хорошо, но означает и другое: кто может заменить, тот превратит его во что угодно. Поэтому такое право прячут под несколько ключей и добавляют время ожидания. Если об изменении объявили, а подействует оно только через два дня, у всех есть время посмотреть. И уйти.</p><h2>А люди всё равно ошибаются</h2><p>Проверочные запуски, вторая пара глаз со стороны, небольшой предел на день, кнопка остановки на короткое время. По отдельности ни одно средство не идеально. Вместе они превращают катастрофу в неприятность.</p><h2>Где это было на самом деле</h2><p><strong>The DAO, 2016 год.</strong> Множество людей сложило монеты в один общий контракт. 17 июня его опустошили — ровно из-за неправильного порядка, как в примере с кассой: он сначала платил, а вычёркивал потом. Сама цепь была исправна, подвёл один этот контракт. И что делать? 20 июля, на странице 1 920 000, большинство перешло на такую версию книги, где около 12 миллионов монет были перенесены туда, откуда хозяева могли их забрать. За ней пошло примерно 85 процентов вычислительной силы. Остальные сказали: «Что написано, то написано» — и продолжили старую книгу. Она жива до сих пор и называется Ethereum Classic. Выходит, какая книга считается, в конце концов решают люди.</p><p><strong>Библиотека без хозяина, 2017 год.</strong> Сотни хранилищ фирмы Parity пользовались одной общей частью программы. Хозяина у этой части никто не записал. 6 ноября кто-то назначил хозяином себя и нажал «выключить». 587 хранилищ остались без внутренностей, а 513 774 монеты оказались заперты внутри. Исправление предложили ещё в августе. Его просто не успели поставить.</p><p class="note">Источники: <a href="https://blog.ethereum.org/2016/06/17/critical-update-re-dao-vulnerability/" rel="noopener">Ethereum Foundation, 17 июня 2016 года</a>; <a href="https://blog.ethereum.org/2016/07/20/hard-fork-completed" rel="noopener">Ethereum Foundation, 20 июля 2016 года</a>; <a href="https://medium.com/paritytech/a-postmortem-on-the-parity-multi-sig-library-self-destruct-63daca3a4cf7" rel="noopener">Parity, отчёт, ноябрь 2017 года</a>.</p>
+<div class="ac-remember"><p>Проверь, измени, отправь. И спроси, кто нажимает.</p></div>
+<p class="ac-can">Расставить шаги в безопасном порядке и закрыть опасные кнопки. Дальше — откуда автомату знать, какая на улице погода?</p></div>
+<h2>Попробуй сам</h2>
+<div id="ac-widget"><noscript>Для этой части нужен JavaScript.</noscript></div>
+<h2>Задания</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Урок пройден: <strong>проверь, измени, отправь ✓</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/ru/chain-zero/vending-machine/">← Автомат с газировкой: программа в тетради</a><a class="btn primary" href="/academy/ru/chain-zero/outside-world/">Мир снаружи: чего цепь не видит →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "chain-zero", "slug": "broken-machine", "badge": "Ремонтник", "bonus": 50, "widget": {"name": "b0-repair", "opts": {}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "Контракт должен что-то выдать. Какой порядок безопасен?", "level": 1, "options": ["Отдать, проверить, вычеркнуть", "Проверить, отдать, вычеркнуть", "Проверить, вычеркнуть, отдать"], "digest": "19bbd5473f964a7db0835efdc30cb64bbb4de5698d4eeb95b05c6bc321b0ae98"}, {"id": "t2", "type": "input", "points": 10, "q": "У Бена в списке 10. Касса сначала выдаёт, а вычёркивает в самом конце. Пока она считает, он просит ещё два раза. Сколько она выдала всего?", "hint": "Каждый раз в списке всё ещё стоит 10.", "explain": "При правильном порядке вышло бы 10.", "example": "<p>В списке 5, переспросили один раз.</p><ol><li>Первый раз 5.</li><li>Второй раз снова 5: список ведь прежний.</li><li>Всего <b>10</b>.</li></ol>", "level": 2, "kind": "num", "digest": "3fc37cbc23367268e2edfdf20054e0a70191e589d655856c40d216b5540b9282"}, {"id": "t3", "type": "choice", "points": 10, "q": "У контракта есть функция «выключить». Работает безупречно, у кого угодно. Чего не хватает?", "level": 2, "options": ["Вопроса, кто нажимает", "Названия получше", "Газа побольше"], "digest": "b8c22cebefd373c293a0c5791ddfe80da9f821f06f4836c5e94dff02db0becf8"}, {"id": "t4", "type": "choice", "points": 10, "q": "Внутренности контракта можно заменить одним-единственным ключом, и сразу. Кто на самом деле распоряжается ценностями?", "hint": "Вспомни рубильник из урока 8.", "level": 2, "options": ["Никто, это же блокчейн", "Тот, у кого этот ключ", "Все пользователи вместе"], "digest": "69d2df74faf7be1af2f27c46f8728fc8ed8b35460d48c727f3d43ca54eeab094"}, {"id": "t5", "type": "input", "points": 10, "q": "В хранилище 10 000. За день оно выдаёт не больше 100. Вор пробрался, а заметили его через три дня. Сколько пропало самое большее?", "hint": "Три дня, и каждый день не больше предела.", "explain": "Без предела пропало бы 10 000.", "example": "<p>Предел 50 в день, заметили через 4 дня.</p><ol><li>4 × 50 = <b>200</b>.</li></ol>", "level": 2, "kind": "num", "digest": "8fcc54312700a16b8bccb59ad5d9623f4a3039b17251dfc5f6187c7a14e03be6"}, {"id": "t6", "type": "code", "points": 20, "q": "Почини кассу. <span class=\"c0-more\">Кто-то просит несколько раз подряд, каждый раз 10. Касса всякий раз проверяет, хватает ли в списке, но вычёркивать забывает. Верни, сколько выдано всего.</span>", "hint": "Вычеркни до того, как отдашь: минус 10.", "example": "<p>В списке 30, попросили дважды.</p><ol><li>30 → 20, выдано 10.</li><li>20 → 10, выдано 20.</li><li>Всего <b>20</b>.</li></ol>", "level": 3, "starter": {"py": "def desk(in_list, asked):\n    given = 0\n    for turn in range(asked):\n        if in_list >= 10:\n            in_list = in_list      # допиши эту строку\n            given = given + 10\n    return given\n", "js": "function desk(in_list, asked) {\n  let given = 0;\n  for (let turn = 0; turn < asked; turn++) {\n    if (in_list >= 10) {\n      in_list = in_list;      // допиши эту строку\n      given = given + 10;\n    }\n  }\n  return given;\n}\n"}, "check": {"fn": "desk", "cases": [[[10, 3], 10], [[25, 5], 20], [[0, 2], 0]]}}, {"id": "t7", "type": "code", "points": 20, "q": "Два замка на переделку. <span class=\"c0-more\">Заменить внутренности автомата можно, только если подписалось достаточно людей <em>и</em> прошло время ожидания. Второго условия не хватает. «И» в Python пишется <code>and</code>, в JavaScript — <code>&amp;&amp;</code>.</span>", "hint": "Прошедших часов должно быть не меньше, чем положено ждать.", "example": "<p>Открыто только в будни и после 8?</p><ol><li><code>weekday and hour >= 8</code></li><li>Верно должно быть и то, и другое.</li></ol>", "level": 3, "starter": {"py": "def may_change(signed, need, waited, delay):\n    return signed >= need      # допиши эту строку\n", "js": "function may_change(signed, need, waited, delay) {\n  return signed >= need;      // допиши эту строку\n}\n"}, "check": {"fn": "may_change", "cases": [[[3, 3, 48, 48], true], [[3, 3, 2, 48], false], [[1, 3, 99, 48], false]]}}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/ru/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Инструменты безопасности, где всё доказуемо.</p>
+      </div>
+            <div>
+        <div class="colhead">Исправить ошибку</div>
+        <a href="/guides/repair-corrupted-zip/" hreflang="en">Повреждённый ZIP-файл</a>
+        <a href="/guides/zip-file-wont-open/" hreflang="en">ZIP не открывается</a>
+        <a href="/guides/central-directory-not-found/" hreflang="en">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/" hreflang="en">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/" hreflang="en">Unexpected end of archive</a>
+        <a href="/tools/zip-checker/" hreflang="en">Проверить ZIP в браузере</a>
+        <a href="/guides/" hreflang="en">Все руководства</a>
+      </div>
+      <div>
+        <div class="colhead">Продукты</div>
+        <a href="/studio/engine/" hreflang="en">Полный движок — бесплатно в браузере</a>
+        <a href="/engine/" hreflang="en">Как работает движок</a>
+        <a href="/recovery.html" hreflang="en">Проверяемое восстановление ZIP</a>
+        <a href="/mobile.html" hreflang="en">VERAQIS Archiver для Android</a>
+        <a href="/studio/" hreflang="en">VERAQIS Studio (в браузере)</a>
+        <a href="/download.html" hreflang="en">Загрузки и статус релизов</a>
+        <a href="/pricing.html" hreflang="en">Цены</a>
+      </div>
+      <div>
+        <div class="colhead">Доказательства</div>
+        <a href="/reference/evidence-model/" hreflang="en">Модель доказательств</a>
+        <a href="/testing.html" hreflang="en">Журнал тестов</a>
+        <a href="/research/" hreflang="en">Исследования</a>
+        <a href="/formats/zip/" hreflang="en">Справочник по формату ZIP</a>
+        <a href="/formats/" hreflang="en">Все справочники форматов</a>
+        <a href="/play/ru/">Игры о безопасности архивов</a>
+        <a href="/reference/" hreflang="en">Справочник и глоссарий</a>
+        <a href="/reports.html" hreflang="en">Отчёты и проверка</a>
+      </div>
+      <div>
+        <div class="colhead">Компания</div>
+        <a href="/about.html" hreflang="en">О VERAQIS</a>
+        <a href="/contact.html" hreflang="en">Контакты и поддержка</a>
+        <a href="/security.html" hreflang="en">Безопасность</a>
+        <a href="/changelog.html" hreflang="en">Журнал изменений</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · <span class="mono">v0.2.1 beta</span></p>
+  </div>
+</footer>
+</body>
+</html>
