@@ -52,7 +52,7 @@ export function guide(root, lesson, tools) {
       observer.observe(root.querySelector('#incident'),{childList:true,subtree:true});
     }
   }
-  progress.setAttribute('aria-label',L('Graded work','Задания на зачёт'));
+  progress.setAttribute('aria-label',L('Graded work','Зачётные задания'));
   root.addEventListener('step',({detail:id})=>{
     const index = steps.indexOf(find(id));
     mark(id==='*' ? -1 : id==='end' ? 3 : index<=steps.indexOf(start) ? 0 :
@@ -88,12 +88,12 @@ export function guide(root, lesson, tools) {
       }
       const good = warm ? source[value].dataset.right==='1' :
         (await sha(task.id+':'+value))===task.digest;
-      message.replaceChildren(first, h('strong',{},good ? L('Correct. ','Верно. ') : L('Try again. ','Попробуй ещё. ')));
+      message.replaceChildren(first, h('strong',{},good ? L('Correct. ','Верно. ') : L('Try again. ','Попробуй ещё раз. ')));
       if (good) {
         const explanation=h('span');
         if (warm) explanation.textContent=warm.querySelector('[data-why]').dataset.why;
         else if (task.explain) explanation.innerHTML=T(task.explain);
-        else explanation.textContent=L('Explain your reasoning in one sentence.', 'Объясни ход решения одним предложением.');
+        else explanation.textContent=L('Explain your reasoning in one sentence.', 'Объясни своё решение одним предложением.');
         message.append(explanation);
         group.replaceChildren(h('b',{},label));
       } else {
@@ -124,7 +124,7 @@ export function guide(root, lesson, tools) {
     intro.append(h('strong',{},L('Make a prediction · no points','Твой прогноз · без баллов')),question.cloneNode(true),controls(false));
     start.prepend(intro);
   }
-  const reveal=h('button',{type:'button',class:'btn ghost'},L('Check my answer','Сверить ответ'));
+  const reveal=h('button',{type:'button',class:'btn ghost'},L('Check my answer','Сравнить с ответом'));
   reveal.onclick=()=>{
     const group=controls(true);
     reveal.replaceWith(group);
@@ -141,7 +141,7 @@ export function labGuide(tools) {
   const root=document.getElementById('basics');
   const review=h('div',{class:'ac-reflect'},h('h3',{},L('Explain the result','Объясни результат')),
     h('p',{},L('What did you expect? Which reading supports or contradicts it? Change one setting and test again.',
-    'Что ты ожидал увидеть? Какое показание подтверждает или опровергает прогноз? Измени один параметр и повтори опыт.')));
+    'Какой результат ты ожидал? По какому показанию видно, что прогноз верен или неверен? Измени что-нибудь одно и повтори опыт.')));
   root.querySelector('.work').after(review);
   const targets=['#title','.scope','#question'].map(s=>root.querySelector(s)).concat(review);
   const {bar,mark}=route(tools,targets.map((el,i)=>()=>{
