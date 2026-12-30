@@ -29,7 +29,13 @@ export function guide(root, lesson, tools) {
   for (const box of steps) {
     if (!document.getElementById(box.dataset.step)) box.id=box.dataset.step;
   }
-  if (find('scene')) start.append(h('a',{class:'btn ghost',href:'#scene'},L('Watch the opening story','Посмотреть историю')));
+  const scene = find('scene');
+  if (scene) {                                   // the story begins here: its picture stands above the first question
+    const text = q => scene.querySelector(q)?.textContent || '';
+    start.prepend(h('a',{class:'sc-tease',href:'#scene'},
+      h('img',{src:scene.querySelector('.sc-still')?.getAttribute('src')||'',alt:'',width:960,height:540}),
+      h('span',{class:'sc-tt'},h('b',{},text('.sc-h')),h('small',{},text('.sc-time')),h('span',{},text('.sc-lines p')),h('em',{},L('Watch the story','Смотреть историю')))));
+  }
   if (root.querySelector('#incident')) {
     const focusPractice=()=>{
       const panel=document.getElementById('practice');
@@ -122,7 +128,8 @@ export function guide(root, lesson, tools) {
     warm.classList.add('ac-reflect');
   } else {
     intro.append(h('strong',{},L('Make a prediction · no points','Твой прогноз · без баллов')),question.cloneNode(true),controls(false));
-    start.prepend(intro);
+    const tease=start.querySelector('.sc-tease');
+    if (tease) tease.after(intro); else start.prepend(intro);
   }
   const reveal=h('button',{type:'button',class:'btn ghost'},L('Check my answer','Сравнить с ответом'));
   reveal.onclick=()=>{
