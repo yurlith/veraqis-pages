@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Yes, no, and silence | VERAQIS Academy</title>
+<meta name="description" content="A machine has 65,535 numbered doors. Behind most of them there is nobody. Whoever knocks gets one of three answers, and each one tells something else." />
+<link rel="canonical" href="https://veraqis.tech/academy/net-deep/doors/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/net-deep/doors/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/net-deep/doors/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/net-deep/doors/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Yes, no, and silence" />
+<meta property="og:description" content="A machine has 65,535 numbered doors. Behind most of them there is nobody. Whoever knocks gets one of three answers, and each one tells something else." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/net-deep/doors/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Academy", "item": "https://veraqis.tech/academy/"}, {"@type": "ListItem", "position": 3, "name": "Networks in depth: the terminal", "item": "https://veraqis.tech/academy/net-deep/"}, {"@type": "ListItem", "position": 4, "name": "Yes, no, and silence", "item": "https://veraqis.tech/academy/net-deep/doors/"}]}, {"@type": "LearningResource", "name": "Yes, no, and silence", "description": "A machine has 65,535 numbered doors. Behind most of them there is nobody. Whoever knocks gets one of three answers, and each one tells something else.", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Networks in depth: the terminal", "url": "https://veraqis.tech/academy/net-deep/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header class="vh"><nav aria-label="Main">
+<a class="vlogo" href="/" aria-label="VERAQIS home"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Courses</span></a><a href="/academy/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D Lab</span></a><a href="/play/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Games</span></a><a href="/news/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>News</span></a><a href="/tools/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Tools</span></a></div>
+<div class="vactions"><a href="/academy/ru/net-deep/doors/" hreflang="ru" lang="ru" aria-label="RU: Русская версия" title="Русская версия">RU</a>
+<a class="vlogin" href="/academy/profile/#login" data-in="Profile"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9z M3.5 21q0-6 8.5-6t8.5 6"/></svg><span>Sign in</span></a>
+<a href="/#catalog" aria-label="Search catalog"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Menu" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button><a class="vfallback" href="/#catalog">All</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">All sections</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Close">×</button></div><div class="vmenu"><a href="/"><span>Home</span></a><a href="/#catalog"><span>Find a topic</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Learn</p><div class="vmenu"><a href="/academy/"><span>All courses</span></a><a href="/academy/path/"><span>The path: lessons and game</span></a><a href="/academy/computer-zero/lamp-and-bit/"><span>First lesson</span></a><a href="/academy/qc-lab/lab3d/"><span>3D lab</span></a><a href="/academy/qc-lab/q100/"><span>Q100 simulator</span></a><a href="/academy/code/"><span>Code: Python and JavaScript</span></a><a href="/academy/practice/"><span>Daily tasks and practice</span></a><a href="/academy/profile/"><span>My progress</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Practise and play</p><div class="vmenu"><a href="/academy/range/"><span>The proving ground: networks, contracts, hardware</span></a><a href="/play/neon-rift/"><span>Neon Rift</span></a><a href="/play/#arcade"><span>Mini-games</span></a><a href="/chain/"><span>Test blockchain</span></a><a href="/chain/requests/"><span>Ask a blockchain</span></a><a href="/chain/quantum/"><span>Quantum attacks on blockchains</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Tools</p><div class="vmenu"><a href="/studio/engine/"><span>Recover files</span></a><a href="/contracts/" hreflang="ru"><span>Contracts</span> <small class="ven">RU / DE</small></a><a href="/contracts/builder/"><span>Free smart contracts</span></a><a href="/contracts/check/"><span>Check a smart contract</span></a><a href="/mobile.html"><span>Android app</span></a><a href="/download.html"><span>Downloads</span></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Knowledge and help</p><div class="vmenu"><a href="/news/"><span>News</span></a><a href="/articles/"><span>Articles, one a day</span></a><a href="/guides/"><span>Guides</span></a><a href="/research/"><span>Research</span></a><a href="/docs.html"><span>Documentation</span></a><a href="/sqlite/"><span>SQLite</span></a><a href="/archives/"><span>Archives</span></a><a href="/contact.html"><span>Contact</span></a><a href="/privacy.html"><span>Privacy</span></a></div></div>
+</div></div><script type="module" src="/assets/account.js"></script></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/net-deep/">Networks in depth: the terminal</a> · lesson 8 / 13</p>
+<h1>Yes, no, and silence</h1>
+<p class="lead">A machine has 65,535 numbered doors. Behind most of them there is nobody. Whoever knocks gets one of three answers, and each one tells something else.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/netdeep/doors.jpg" alt="A server with three small doors in front of it: one open, two shut." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">One answers, one says no, one is silent.</figcaption></figure>
+<div class="ac-story"><p class="who">Why you need this</p><p>Every service that you once installed “just to try it” may still be running today and open a door that you have forgotten. The most dangerous doors are not the bad ones, but the forgotten ones.</p><p><a href="#ac-widget">Straight to the terminal ↓</a></p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>A long corridor with numbered doors. At 443 somebody calls “Come in!” At 8001 you hear: “Nobody lives here.” And at 9000 you knock and knock, and nothing happens at all: a guard stands in front of it and does not even report that you have come.</p></div>
+<div class="ac-tiny"><p>Open doors of your own machine:</p><p class="ac-formula">ss -tln</p><p><strong>t</strong>: only TCP, <strong>l</strong>: only those that are waiting, <strong>n</strong>: numbers instead of names. With <strong>p</strong> one also sees which program is behind it.</p></div>
+<h2>For whom is it open?</h2><p>In front of the number stands an address. <code>0.0.0.0:443</code> means: for everybody. <code>127.0.0.1:6379</code> means: only for this machine itself. A database that only the website on the same machine needs belongs to the second kind.</p>
+<h2>Three answers from outside</h2><ul><li>A page comes: somebody is there.</li><li><code>Connection refused</code>, at once: the machine is awake, but nobody is behind this door.</li><li><code>timed out</code>, after a long wait: somebody throws your letters away in silence, or the machine is not there at all.</li></ul>
+<h2>Shut for good</h2><p><code>systemctl stop</code> stops a service until the next start. Only <code>disable --now</code> also takes it off the list of those that get up by themselves in the morning.</p>
+<div class="ac-remember"><p>Refused: nobody there. Silence: somebody is guarding.</p></div>
+<p class="ac-can">Read the list of doors and understand the three answers. Next: what one can read while listening.</p></div>
+<h2>Try it</h2>
+<div id="ac-widget"><noscript>This part needs JavaScript.</noscript></div>
+<h2>Tasks</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Lesson complete: <strong>knocked and listened ✓</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/net-deep/names/">← The book in which everybody looks</a><a class="btn primary" href="/academy/net-deep/on-the-wire/">Postcard or envelope? →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "net-deep", "slug": "doors", "badge": "Door inspector", "bonus": 50, "widget": {"name": "d0-term", "opts": {"m": "doors"}, "points": 30, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "In <code>ss -tln</code> stands <code>127.0.0.1:5432</code>. Who gets in there?", "explain": "127.0.0.1 is “I myself”.", "level": 1, "options": ["Everybody", "Only programs on this machine itself", "Only the router"], "digest": "4db5deff3c7938d500eb131ea4e3e8ee09e5a6b60881d343c94faa5e1ae967c7"}, {"id": "t2", "type": "choice", "points": 5, "q": "<code>Connection refused</code> comes at once. What do you know now?", "explain": "Somebody has to be there in order to refuse.", "level": 1, "options": ["The way is in order and the machine is awake", "The cable is broken", "You have been recognised"], "digest": "83fa9da361465a35fca7c19f0287efd09c46f75923bc1d25157fa173fb2f3360"}, {"id": "t3", "type": "input", "points": 5, "q": "Doors: <code>0.0.0.0:22</code>, <code>0.0.0.0:443</code>, <code>127.0.0.1:6379</code>, <code>127.0.0.1:631</code>, <code>0.0.0.0:8000</code>. How many can one knock at from the network?", "hint": "Leave out those with 127.0.0.1.", "example": "<p><code>0.0.0.0:80</code>, <code>127.0.0.1:25</code></p><ol><li>The second one is only for the machine itself.</li><li><b>1</b>.</li></ol>", "level": 2, "kind": "num", "digest": "6dbbd86606fa06ea00a69741259fac97caba0ed97d2ac1fda256e9fe19f70574"}, {"id": "t4", "type": "choice", "points": 5, "q": "You have typed <code>systemctl stop demo</code>. In the night the server restarts. What about demo?", "explain": "stop is for today. disable is for tomorrow.", "level": 2, "options": ["It is gone for ever", "It asks whether it may start", "It is running again"], "digest": "08737c9663b612c54f3a20ce92a1b67c2a38f156dd6dcaef645cd326e4df83ed"}, {"id": "t5", "type": "code", "points": 20, "q": "Which doors are open to everybody? <span class=\"c0-more\">Every line is “address:door”. Collect the doors that do not begin with 127.0.0.1. At present all of them end up in the list.</span>", "hint": "Compare the address with 127.0.0.1.", "example": "<p>“0.0.0.0:80”, “127.0.0.1:25”</p><ol><li>80: for everybody.</li><li>25: only for itself.</li><li><b>[80]</b></li></ol>", "level": 3, "starter": {"py": "def open_to_all(lines):\n    doors = []\n    for line in lines:\n        address, door = line.split(\":\")\n        if address != \"\":            # fix this line\n            doors.append(int(door))\n    return doors\n", "js": "function open_to_all(lines) {\n  const doors = [];\n  for (const line of lines) {\n    const [address, door] = line.split(\":\");\n    if (address !== \"\") {            // fix this line\n      doors.push(Number(door));\n    }\n  }\n  return doors;\n}\n"}, "check": {"fn": "open_to_all", "cases": [[[["0.0.0.0:22", "127.0.0.1:6379", "0.0.0.0:443"]], [22, 443]], [[["127.0.0.1:631"]], []], [[["0.0.0.0:8000"]], [8000]]]}}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Proof-first safety tools.</p>
+      </div>
+      <div>
+        <div class="colhead">Fix an error</div>
+        <a href="/guides/repair-corrupted-zip/">Corrupted ZIP file</a>
+        <a href="/guides/zip-file-wont-open/">A ZIP that will not open</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/guides/compressed-zipped-folder-is-invalid/">“Compressed (zipped) Folder is invalid”</a>
+        <a href="/guides/7-zip-errors/">7-Zip error messages</a>
+        <a href="/guides/tar-gz-errors/">tar / gzip: unexpected end of file</a>
+        <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
+        <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Repair a file</div>
+        <a href="/engine/structural-repair/">ZIP, TAR, GZIP, ISO repair</a>
+        <a href="/engine/repair-pdf/">Repair a PDF</a>
+        <a href="/engine/recover-office-documents/">Recover DOCX, XLSX, PPTX</a>
+        <a href="/engine/recover-sqlite-database/">Recover a SQLite database</a>
+        <a href="/engine/7z-recovery/">Recover a 7z archive</a>
+        <a href="/engine/open-rar-online/">Open a RAR file online</a>
+        <a href="/engine/check-file-integrity/">Check if a file is corrupted</a>
+        <a href="/tools/">All browser tools</a>
+      </div>
+      <div>
+        <div class="colhead">Products</div>
+        <a href="/studio/engine/">Full engine — free in your browser</a>
+        <a href="/engine/">How the engine works</a>
+        <a href="/recovery.html">Verified ZIP recovery</a>
+        <a href="/mobile.html">VERAQIS Archiver for Android</a>
+        <a href="/studio/">VERAQIS Studio (in-browser)</a>
+        <a href="/download.html">Downloads &amp; release status</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <div class="colhead">Evidence</div>
+        <a href="/reference/evidence-model/">Evidence model</a>
+        <a href="/testing.html">Test record</a>
+        <a href="/research/">Research</a>
+        <a href="/formats/zip/">ZIP format reference</a>
+        <a href="/formats/">All format references</a>
+        <a href="/play/">Archive safety games</a>
+        <a href="/reference/">Reference &amp; glossary</a>
+        <a href="/reports.html">Reports &amp; verification</a>
+      </div>
+      <div>
+        <div class="colhead">Company</div>
+        <a href="/about.html">About VERAQIS</a>
+        <a href="/contact.html">Contact / Support</a>
+        <a href="/security.html">Security</a>
+        <a href="/changelog.html">Changelog</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · offline-first, no telemetry · <span class="mono">v0.2.1 beta</span> ·
+      this site is statically hosted and does not upload files or send telemetry.
+      <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>

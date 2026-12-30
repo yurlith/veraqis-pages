@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Three networks in one box | VERAQIS Academy</title>
+<meta name="description" content="One switch can behave like three that know nothing of one another. That is how a cheap camera and the till can hang on the same device without ever meeting." />
+<link rel="canonical" href="https://veraqis.tech/academy/net-deep/rooms/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/net-deep/rooms/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/net-deep/rooms/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/net-deep/rooms/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Three networks in one box" />
+<meta property="og:description" content="One switch can behave like three that know nothing of one another. That is how a cheap camera and the till can hang on the same device without ever meeting." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/net-deep/rooms/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Academy", "item": "https://veraqis.tech/academy/"}, {"@type": "ListItem", "position": 3, "name": "Networks in depth: the terminal", "item": "https://veraqis.tech/academy/net-deep/"}, {"@type": "ListItem", "position": 4, "name": "Three networks in one box", "item": "https://veraqis.tech/academy/net-deep/rooms/"}]}, {"@type": "LearningResource", "name": "Three networks in one box", "description": "One switch can behave like three that know nothing of one another. That is how a cheap camera and the till can hang on the same device without ever meeting.", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Networks in depth: the terminal", "url": "https://veraqis.tech/academy/net-deep/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header class="vh"><nav aria-label="Main">
+<a class="vlogo" href="/" aria-label="VERAQIS home"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Courses</span></a><a href="/academy/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D Lab</span></a><a href="/play/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Games</span></a><a href="/news/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>News</span></a><a href="/tools/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Tools</span></a></div>
+<div class="vactions"><a href="/academy/ru/net-deep/rooms/" hreflang="ru" lang="ru" aria-label="RU: Русская версия" title="Русская версия">RU</a>
+<a class="vlogin" href="/academy/profile/#login" data-in="Profile"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9z M3.5 21q0-6 8.5-6t8.5 6"/></svg><span>Sign in</span></a>
+<a href="/#catalog" aria-label="Search catalog"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Menu" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button><a class="vfallback" href="/#catalog">All</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">All sections</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Close">×</button></div><div class="vmenu"><a href="/"><span>Home</span></a><a href="/#catalog"><span>Find a topic</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Learn</p><div class="vmenu"><a href="/academy/"><span>All courses</span></a><a href="/academy/path/"><span>The path: lessons and game</span></a><a href="/academy/computer-zero/lamp-and-bit/"><span>First lesson</span></a><a href="/academy/qc-lab/lab3d/"><span>3D lab</span></a><a href="/academy/qc-lab/q100/"><span>Q100 simulator</span></a><a href="/academy/code/"><span>Code: Python and JavaScript</span></a><a href="/academy/practice/"><span>Daily tasks and practice</span></a><a href="/academy/profile/"><span>My progress</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Practise and play</p><div class="vmenu"><a href="/academy/range/"><span>The proving ground: networks, contracts, hardware</span></a><a href="/play/neon-rift/"><span>Neon Rift</span></a><a href="/play/#arcade"><span>Mini-games</span></a><a href="/chain/"><span>Test blockchain</span></a><a href="/chain/requests/"><span>Ask a blockchain</span></a><a href="/chain/quantum/"><span>Quantum attacks on blockchains</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Tools</p><div class="vmenu"><a href="/studio/engine/"><span>Recover files</span></a><a href="/contracts/" hreflang="ru"><span>Contracts</span> <small class="ven">RU / DE</small></a><a href="/contracts/builder/"><span>Free smart contracts</span></a><a href="/contracts/check/"><span>Check a smart contract</span></a><a href="/mobile.html"><span>Android app</span></a><a href="/download.html"><span>Downloads</span></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Knowledge and help</p><div class="vmenu"><a href="/news/"><span>News</span></a><a href="/articles/"><span>Articles, one a day</span></a><a href="/guides/"><span>Guides</span></a><a href="/research/"><span>Research</span></a><a href="/docs.html"><span>Documentation</span></a><a href="/sqlite/"><span>SQLite</span></a><a href="/archives/"><span>Archives</span></a><a href="/contact.html"><span>Contact</span></a><a href="/privacy.html"><span>Privacy</span></a></div></div>
+</div></div><script type="module" src="/assets/account.js"></script></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/net-deep/">Networks in depth: the terminal</a> · lesson 11 / 13</p>
+<h1>Three networks in one box</h1>
+<p class="lead">One switch can behave like three that know nothing of one another. That is how a cheap camera and the till can hang on the same device without ever meeting.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/netdeep/rooms.jpg" alt="A switch from which three groups of cables lead to a till, a camera and a phone." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">One box, three rooms.</figcaption></figure>
+<div class="ac-story"><p class="who">Why you need this</p><p>Camera, television, vacuum cleaner, light bulb: things that have an address, but hardly ever get an update. They may stay. But not in the same room as your papers.</p><p><a href="#ac-widget">Straight to the terminal ↓</a></p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>A large hall. One puts up walls, and it becomes three rooms. The roof and the floor are shared, but whoever sits in one room does not hear the others. Whoever wants to go over has to pass the door, and at the door stands somebody.</p></div>
+<div class="ac-tiny"><p>Every socket gets a room number:</p><p class="ac-formula">sockets 1–4 → room 1 &nbsp; · &nbsp; socket 5 → room 30</p><p>The rooms are called <strong>VLAN</strong>, the numbers go from 1 to 4094.</p></div>
+<h2>One cable for all rooms</h2><p>Between the switch and the router there is only one cable. That is why the switch glues a little label with the room number on every letter: a <strong>tag</strong>. Such a cable for several rooms is called a <strong>trunk</strong>. A Wi-Fi access point too can have several networks, one per room.</p>
+<h2>Walls alone are not enough</h2><p>Between the rooms stands the router. It is polite and passes everything on, as long as nobody forbids it. So there are always two steps: put up the wall, and shut the door.</p>
+<h2>A door with one direction</h2><p>You want to see the camera, but the camera is not to visit you. The gatekeeper in the router remembers who has begun the conversation: the answer to your question may come back in, a question from the camera may not.</p>
+<div class="ac-remember"><p>Put up a wall. Shut the door. Then test from the other side.</p></div>
+<p class="ac-can">Divide a network into rooms and check whether the door is really shut. Next: the same in the air.</p></div>
+<h2>Try it</h2>
+<div id="ac-widget"><noscript>This part needs JavaScript.</noscript></div>
+<h2>Tasks</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Lesson complete: <strong>three rooms ✓</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/net-deep/the-wall/">← The list that is read from top to bottom</a><a class="btn primary" href="/academy/net-deep/radio/">Wi-Fi at the end of 2026 →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "net-deep", "slug": "rooms", "badge": "Builder of walls", "bonus": 50, "widget": {"name": "d0-term", "opts": {"m": "rooms"}, "points": 30, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "Two machines hang on the same switch, one in room 1, one in room 30. Do they hear each other’s calls?", "explain": "A room is a street of its own.", "level": 1, "options": ["Yes, it is the same box", "Only by day", "No, for them these are two networks"], "digest": "19bbd5473f964a7db0835efdc30cb64bbb4de5698d4eeb95b05c6bc321b0ae98"}, {"id": "t2", "type": "choice", "points": 5, "q": "The camera has been put into a room of its own and still reaches the till. What has been forgotten?", "explain": "Wall and door are two different steps.", "level": 1, "options": ["A second switch", "To shut the door in the router", "To paint the cable"], "digest": "db173f70f00030155c9a3fecdb7e6fb188fef6bd5e1643227de8398c5617e771"}, {"id": "t3", "type": "input", "points": 5, "q": "A shop has: own machines, guests, things, and all of it on one switch. How many room numbers does one need?", "hint": "One for each group.", "example": "<p>Own machines and guests.</p><ol><li>Two groups.</li><li><b>2</b>.</li></ol>", "level": 2, "kind": "num", "digest": "6dbbd86606fa06ea00a69741259fac97caba0ed97d2ac1fda256e9fe19f70574"}, {"id": "t4", "type": "choice", "points": 5, "q": "You open the picture of the camera from your laptop. May the camera’s answer come into your room?", "explain": "The gatekeeper remembers questions and lets in their answers.", "level": 2, "options": ["Yes, because you have begun the conversation", "No, never", "Only with a password for the letter"], "digest": "95d0207580180c60ed9700ef8798773b5b65f7790d0ab3bdc7d7b02e6618af29"}, {"id": "t5", "type": "code", "points": 20, "q": "Who hears the call? <span class=\"c0-more\">Every machine has a room. Collect all machines in the same room as the caller, but not the caller itself. At present everybody hears it.</span>", "hint": "Two conditions at once: another machine <b>and</b> the same room.", "example": "<p>A in 1, B in 2, C in 1. A calls.</p><ol><li>B: another room.</li><li>C: the same room.</li><li><b>[C]</b></li></ol>", "level": 3, "starter": {"py": "def who_hears(machines, caller):\n    room = dict(machines)[caller]\n    heard = []\n    for name, number in machines:\n        if name != caller:           # fix this line\n            heard.append(name)\n    return heard\n", "js": "function who_hears(machines, caller) {\n  const room = Object.fromEntries(machines)[caller];\n  const heard = [];\n  for (const [name, number] of machines) {\n    if (name !== caller) {           // fix this line\n      heard.push(name);\n    }\n  }\n  return heard;\n}\n"}, "check": {"fn": "who_hears", "cases": [[[[["till", 1], ["server", 1], ["camera", 30]], "till"], ["server"]], [[[["till", 1], ["camera", 30]], "camera"], []], [[[["a", 20], ["b", 20], ["c", 20]], "b"], ["a", "c"]]]}}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Proof-first safety tools.</p>
+      </div>
+      <div>
+        <div class="colhead">Fix an error</div>
+        <a href="/guides/repair-corrupted-zip/">Corrupted ZIP file</a>
+        <a href="/guides/zip-file-wont-open/">A ZIP that will not open</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/guides/compressed-zipped-folder-is-invalid/">“Compressed (zipped) Folder is invalid”</a>
+        <a href="/guides/7-zip-errors/">7-Zip error messages</a>
+        <a href="/guides/tar-gz-errors/">tar / gzip: unexpected end of file</a>
+        <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
+        <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Repair a file</div>
+        <a href="/engine/structural-repair/">ZIP, TAR, GZIP, ISO repair</a>
+        <a href="/engine/repair-pdf/">Repair a PDF</a>
+        <a href="/engine/recover-office-documents/">Recover DOCX, XLSX, PPTX</a>
+        <a href="/engine/recover-sqlite-database/">Recover a SQLite database</a>
+        <a href="/engine/7z-recovery/">Recover a 7z archive</a>
+        <a href="/engine/open-rar-online/">Open a RAR file online</a>
+        <a href="/engine/check-file-integrity/">Check if a file is corrupted</a>
+        <a href="/tools/">All browser tools</a>
+      </div>
+      <div>
+        <div class="colhead">Products</div>
+        <a href="/studio/engine/">Full engine — free in your browser</a>
+        <a href="/engine/">How the engine works</a>
+        <a href="/recovery.html">Verified ZIP recovery</a>
+        <a href="/mobile.html">VERAQIS Archiver for Android</a>
+        <a href="/studio/">VERAQIS Studio (in-browser)</a>
+        <a href="/download.html">Downloads &amp; release status</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <div class="colhead">Evidence</div>
+        <a href="/reference/evidence-model/">Evidence model</a>
+        <a href="/testing.html">Test record</a>
+        <a href="/research/">Research</a>
+        <a href="/formats/zip/">ZIP format reference</a>
+        <a href="/formats/">All format references</a>
+        <a href="/play/">Archive safety games</a>
+        <a href="/reference/">Reference &amp; glossary</a>
+        <a href="/reports.html">Reports &amp; verification</a>
+      </div>
+      <div>
+        <div class="colhead">Company</div>
+        <a href="/about.html">About VERAQIS</a>
+        <a href="/contact.html">Contact / Support</a>
+        <a href="/security.html">Security</a>
+        <a href="/changelog.html">Changelog</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · offline-first, no telemetry · <span class="mono">v0.2.1 beta</span> ·
+      this site is statically hosted and does not upload files or send telemetry.
+      <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>
