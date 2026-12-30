@@ -7,7 +7,7 @@ export function mount(el, o, api) {
   let work, step, crc = null, sent = null;
   const pre = h('pre', { class: 'w-mono', style: 'background:#1b1233;color:#e9e4ff;padding:12px;border-radius:8px;overflow:auto' });
   const msgRow = h('div', { class: 'w-row' });
-  const goal = h('p', { class: 'w-goal' }, L('Goal: work out the CRC, send the message, then flip any one bit of it — and watch the check catch the damage.', 'Цель: посчитай CRC, отправь сообщение, потом переверни в нём любой бит — и посмотри, как проверка поймает порчу.'));
+  const goal = h('p', { class: 'w-goal' }, L('Goal: work out the CRC, send the message, then flip any one bit of it — and watch the check catch the damage.', 'Цель: посчитай CRC, отправь сообщение, потом переверни в нём любой бит и посмотри, как проверка заметит ошибку.'));
   const nextB = h('button', { type: 'button', class: 'btn', onclick: () => next() }, L('Next step', 'Следующий шаг'));
   const sendB = h('button', { type: 'button', class: 'btn ghost', onclick: () => send(), disabled: true }, L('Send with CRC', 'Отправить с CRC'));
   el.append(h('p', { class: 'w-title' }, L(`Dividing by the generator ${o.gen}`, `Делим на образующий многочлен ${o.gen}`)), msgRow, h('div', { class: 'w-row' }, nextB, sendB), pre, goal);
@@ -35,7 +35,7 @@ export function mount(el, o, api) {
       const r = check(sent);
       const bad = r.includes('1');
       msgRow.append(h('span', { class: 'w-mono' }, L(` receiver's remainder: ${r} `, ` остаток у получателя: ${r} `), bad ? L('✗ damaged', '✗ повреждено') : L('✓ intact', '✓ цело')));
-      if (bad) { goal.classList.add('ok'); goal.textContent = L('Caught it: a single flipped bit always leaves a non-zero remainder.', 'Поймали: один перевёрнутый бит всегда оставляет ненулевой остаток.'); if (!api.isSolved()) api.solved(); }
+      if (bad) { goal.classList.add('ok'); goal.textContent = L('Caught it: a single flipped bit always leaves a non-zero remainder.', 'Ошибка найдена: если перевернуть один бит, остаток никогда не будет нулевым.'); if (!api.isSolved()) api.solved(); }
     }
   }
   reset(); drawMsg(false); drawPre();

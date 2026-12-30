@@ -1,15 +1,15 @@
 import {studio} from './studio.js';
 const labels={
- ledger:['Баланс','Перевод','Новый остаток','Balance','Transfer','New balance'],
+ ledger:['Баланс','Перевод','Новый баланс','Balance','Transfer','New balance'],
  address:['Получатель','Подпись','Проверка','Recipient','Signature','Verification'],
  payment:['Отправка','Очередь','Квитанция','Submission','Queue','Receipt'],
- blocks:['Блок 7','Отпечаток','Блок 8','Block 7','Fingerprint','Block 8'],
+ blocks:['Блок 7','Хеш','Блок 8','Block 7','Fingerprint','Block 8'],
  validators:['Участники','Отключение','Голосование','Participants','Offline','Vote'],
  finality:['Изменения','Подтверждение','Сверка','Changes','Commit','Compare'],
  fees:['Списано','Получено','Комиссия','Debit','Credit','Fee'],
  rpc:['Запрос','Ответ узла','Перевод числа','Request','Node reply','Conversion'],
- escrow:['Взнос','Условие','Ранний вывод','Deposit','Condition','Early withdrawal'],
- document:['Текст','Отпечаток','Новый знак','Text','Fingerprint','New character'],
+ escrow:['Взнос','Условие','Досрочный вывод','Deposit','Condition','Early withdrawal'],
+ document:['Текст','Хеш','Новый знак','Text','Fingerprint','New character'],
  networks:['Два журнала','Перевод в A','Проверка B','Two ledgers','Transfer on A','Check B'],
  mission:['Оплата','Приёмка','Выплата','Deposit','Approval','Release'],
  identity:['Номер сети','Страница','Выбор сети','Chain ID','Page','Network selection'],
@@ -18,12 +18,12 @@ const labels={
  dashboard:['Лимит','Расход','Загрузка','Limit','Usage','Utilisation'],
  contract:['Адрес','Код','Размер','Address','Code','Size'],
  scale:['Единица','Деление','Точность','Unit','Division','Precision'],
- holder:['Сумма','Масштаб','Мелкие доли','Amount','Scale','Base units'],
+ holder:['Сумма','Масштаб','Минимальные единицы','Amount','Scale','Base units'],
  viewer:['Хранение','Деление','Отображение','Storage','Division','Display'],
  lookup:['Номер','Поиск','Результат','ID','Lookup','Result'],
- logs:['Команда','События','Записи','Instruction','Events','Logs'],
- cost:['Работа','Цена','Расход','Work','Price','Cost'],
- support:['Включение','Новый блок','Глубина','Inclusion','Next block','Depth']
+ logs:['Транзакция','События','Записи','Instruction','Events','Logs'],
+ cost:['Работа','Цена','Стоимость','Work','Price','Cost'],
+ support:['Запись в блок','Новый блок','Глубина','Inclusion','Next block','Depth']
 };
 const story=document.querySelector('.story');
 const root=document.getElementById('film');

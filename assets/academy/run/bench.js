@@ -132,7 +132,7 @@ export function createBench(options) {
     network: L('Python could not be downloaded. Check the connection and press Run again.', 'Python не загрузился. Проверь связь и нажми «Запустить» ещё раз.'),
     script: L('The code runner could not be loaded. Reload the page; if that does not help, try a newer browser.', 'Не удалось загрузить среду запуска. Обнови страницу. Если не поможет, попробуй более новый браузер.'),
     wasm: L('This browser does not let WebAssembly run here, so Python cannot start. JavaScript programs still work.', 'Этот браузер не разрешает здесь WebAssembly, поэтому Python не запустится. Программы на JavaScript работают.'),
-    sandbox: L('This browser did not let the sandbox be closed, so programs are not run in it.', 'В этом браузере не удалось закрыть песочницу, поэтому программы в нём не запускаются.'),
+    sandbox: L('This browser did not let the sandbox be closed, so programs are not run in it.', 'В этом браузере не удалось надёжно изолировать песочницу, поэтому программы в нём не запускаются.'),
     crash: L('Python stopped unexpectedly and is starting again. Press Run once more.', 'Python неожиданно остановился и запускается заново. Нажми «Запустить» ещё раз.'),
     start: L('Python could not start in this browser. A newer browser version usually helps.', 'Python не запустился в этом браузере. Обычно помогает более новая версия браузера.'),
   };

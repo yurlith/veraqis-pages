@@ -52,12 +52,12 @@ if(home){
  const link=el(footer,'a',next.name+' →');link.href=prefix+next.id+'/#incident';
  let selected,locked,stage,errors;
  function paint(){
-  const names=[L('Найди проблему','Find the issue'),L('Останови риск','Contain the risk'),L('Устрани причину','Remediate'),L('Проверь результат','Verify recovery'),L('Восстановлено','Recovered')];
+  const names=[L('Найди проблему','Find the issue'),L('Останови ущерб','Contain the risk'),L('Устрани причину','Remediate'),L('Проверь результат','Verify recovery'),L('Восстановлено','Recovered')];
   phase.textContent=(stage<4?(stage+1)+'/4 · ':'✓ ')+names[stage];
   switches.forEach((b,i)=>{
    b.disabled=stage!==0;b.setAttribute('aria-pressed',String(selected.has(i)));
    b.children[1].textContent=stage===4&&selected.has(i)?c.result:c.values[i];
-   b.lastChild.textContent=stage===4?L('Проверено','Checked'):selected.has(i)?locked?L('Пауза','Paused'):L('Выбрано','Selected'):L('Источник','Source');
+   b.lastChild.textContent=stage===4?L('Проверено','Checked'):selected.has(i)?locked?L('Отключён','Paused'):L('Выбрано','Selected'):L('Источник','Source');
   });
  }
  function note(s,fail=false){
@@ -73,9 +73,9 @@ if(home){
   paint();note(L('Выбрано источников · ','Selected sources · ')+selected.size);
  }
  function diagnose(){
-  if(!selected.size)return note(L('Коснись показаний A, B или C.','Tap a reading A, B or C.'));
+  if(!selected.size)return note(L('Нажми на карточку A, B или C.','Tap a reading A, B or C.'));
   if(all?selected.size!==3:selected.size!==1||!selected.has(c.bad)){
-   return note(all?L('Сравни начало и конец на всех трёх карточках.','Compare the start and end of all three cards.'):L('Сравни ещё раз. Здесь отличается только один источник. Нажми повторно, чтобы снять выбор.','Compare again. Only one source is different here. Tap again to deselect.'),true);
+   return note(all?L('Сравни первое и второе число на всех трёх карточках.','Compare the start and end of all three cards.'):L('Сравни ещё раз: от остальных отличается только одна карточка. Чтобы снять выбор, нажми на карточку повторно.','Compare again. Only one source is different here. Tap again to deselect.'),true);
   }
   advance(T(c.risk));
  }
@@ -84,8 +84,8 @@ if(home){
   const act=(name,fn,cls)=>button(actions,name,fn,cls);
   if(stage===0)act(L('Проверить выбор','Check selection'),diagnose,'primary');
   if(stage===1){
-   act(all?L('Приостановить подтверждения','Pause confirmations'):c.id==='networks'?L('Закрыть выдачу гостям','Suspend guest access'):L('Исключить выбранный источник','Suspend selected source'),()=>{
-    locked=true;advance(all?L('Ожидающие операции сохранены. Пока не выдаём подтверждения.','Pending transactions retained. Confirmations suspended.'):L('Риск ограничен. Исходные показания сохранены для разбора.','Risk contained. Original readings preserved for review.'));
+   act(all?L('Пока не подтверждать платежи','Pause confirmations'):c.id==='networks'?L('Закрыть доступ гостям','Suspend guest access'):L('Отключить выбранный источник','Suspend selected source'),()=>{
+    locked=true;advance(all?L('Платежи, которые ждут, сохранены. Подтверждать их пока не будем.','Pending transactions retained. Confirmations suspended.'):L('Дальше ущерб не растёт. Исходные показания сохранены для разбора.','Risk contained. Original readings preserved for review.'));
    });
    act(L('Продолжить как обычно','Continue as usual'),()=>note(L('Опасное решение. ','Unsafe decision. ')+T(c.risk),true));
   }
@@ -93,22 +93,22 @@ if(home){
    const choices=[true,false];if(Math.random()<.5)choices.reverse();
    for(const good of choices)act(T(good?c.remedy:c.wrong),()=>{
     if(!good)return note(L('Проблема осталась. ','Issue unresolved. ')+T(c.risk),true);
-    advance(L('Мера применена в модели. До проверки выдача результатов ограничена.','Simulated change applied. Results remain restricted pending verification.'));
+    advance(L('Исправление внесли. Но в работу пока не возвращаем: сначала нужна проверка.','Simulated change applied. Results remain restricted pending verification.'));
    });
   }
   if(stage===3){
-   act(L('Сразу вернуть в работу','Resume immediately'),()=>note(L('Сначала проверь, исчез ли симптом. Одной смены настроек недостаточно.','Test for the original symptom before resuming. A settings change alone is insufficient.'),true));
+   act(L('Сразу вернуть в работу','Resume immediately'),()=>note(L('Сначала проверь, исчезла ли проблема. Просто поменять настройки мало.','Test for the original symptom before resuming. A settings change alone is insufficient.'),true));
    act(L('Провести контрольную проверку','Run recovery test'),()=>{
     locked=false;advance(T(c.test));completed.add(c.id);score();
     let saved=true;try{localStorage.setItem(saveKey(c.id),'1')}catch{saved=false}
-    note(T(c.test)+L(' Ошибок в этой попытке · ',' Mistakes this round · ')+errors+(saved?'':L(' · Результат только на этой странице',' · Session only')));
+    note(T(c.test)+L(' Ошибок в этой попытке · ',' Mistakes this round · ')+errors+(saved?'':L(' · Результат не сохранится, когда закроешь страницу',' · Session only')));
     feedback.tabIndex=-1;feedback.focus({preventScroll:true});
    },'verify');
   }
  }
  function reset(){
   stage=0;selected=new Set();errors=0;locked=false;log.replaceChildren();paint();menu();
-  note(L('Нажми на подозрительные карточки. Показания вымышлены. Симптом сам по себе не доказывает взлом.','Tap the suspect cards. Readings are fictional. A symptom alone does not prove an attack.'));
+  note(L('Нажми на подозрительные карточки. Показания придуманы. Странные цифры сами по себе ещё не доказывают взлом.','Tap the suspect cards. Readings are fictional. A symptom alone does not prove an attack.'));
  }
  reset();
 }

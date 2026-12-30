@@ -9,7 +9,7 @@ function display(p,n,r,L){
  const show=(a,b,v)=>row(p,L(a,b),v);
  if(r.trace){
   show('Contract','Контракт',r.contract.address);
-  const actions={'deposit':'Взнос','early withdrawal':'Раннее снятие','delivery':'Сдача работы','accept':'Приёмка','withdraw':'Выплата','stamp':'Отметка','stamp by Anya':'Отметка Ани','repeat stamp':'Повторная отметка'};
+  const actions={'deposit':'Взнос','early withdrawal':'Попытка забрать до приёмки','delivery':'Сдача работы','accept':'Приёмка','withdraw':'Выплата','stamp':'Запись хеша','stamp by Anya':'Запись хеша от Ани','repeat stamp':'Повторная запись'};
   for(const t of r.trace)row(p,'#'+t.height+' · '+L(t.action,actions[t.action]),(t.ok?yes:no)+(n===10?'':' · '+coins(t.held)));
   if(n===10){show('Text','Текст',r.document);row(p,'SHA-256',r.sha256);show('After adding !','После добавления !',r.changed)}
   return;
@@ -18,7 +18,7 @@ function display(p,n,r,L){
   show('Before','До перевода',coins(r.recipientBefore));
   show('Added','Прибавили',coins(BigInt(r.recipientAfter)-BigInt(r.recipientBefore)));
   show('After','После перевода',coins(r.recipientAfter));
-  add(p,'p',L('Compare the amount added with the change in balance. VQT is a practice unit.', 'Сравни сумму перевода с изменением остатка. VQT — учебная единица.'));
+  add(p,'p',L('Compare the amount added with the change in balance. VQT is a practice unit.', 'Сравни сумму перевода с тем, насколько вырос баланс. VQT — учебные монеты.'));
   return;
  }
  if(r.nodes)for(const node of r.nodes)row(p,node.name,node.off?L('Offline','Отключён'):'#'+node.height);
@@ -31,7 +31,7 @@ function display(p,n,r,L){
  if(n===11){row(p,'A',r.network);row(p,'B',r.otherChain);show('Anya on B','Аня в сети B',coins(r.otherBalance))}
  show('Received by Anya','Получено Аней',coins(BigInt(r.recipientAfter)-BigInt(r.recipientBefore)));
  show('New balance','Новый баланс',coins(r.recipientAfter));
- show('Transaction ID','ID перевода',r.transaction);
+ show('Transaction ID','ID транзакции',r.transaction);
  show('Execution','Исполнение',yes+' · #'+r.height);
  show('Block signers','Подписали блок',r.signers.map(i=>r.validators[i]).join(', '));
 }
@@ -78,7 +78,7 @@ export function mount(slot,{n,L,question,correct,wrong,explain},api){
     if(worker!==w)return;
     if(data.pending){status.textContent=L('Queued · ','В очереди · ')+data.pending.slice(0,16)+'…';return}
     if(!data.result)return fail();
-    stop();status.textContent=L('Local run complete','Опыт завершён на устройстве');
+    stop();status.textContent=L('Local run complete','Опыт завершён, всё прошло на твоём устройстве');
     display(facts,n,data.result,L);raw(facts,L('Run log','Журнал опыта'),data.result);ask(data.result);
    };
    w.postMessage({n,amount:Number(amount.value)});
@@ -96,9 +96,9 @@ export function mount(slot,{n,L,question,correct,wrong,explain},api){
    if(c!==ctrl)return;
    out.replaceChildren();add(out,'b','Ethereum Sepolia · '+new Date().toISOString().slice(11,19)+' UTC');
    for(const [k,v] of Object.entries(o))row(out,field(k,L(false,true)),v??L('Contract creation','Создание контракта'));
-   if(o.status) add(out,'p',o.status==='0x1'?L('Execution succeeded. Check who received what.','Исполнение успешно. Проверь получателя и сумму.'):L('Execution failed.','Исполнение завершилось ошибкой.'));
+   if(o.status) add(out,'p',o.status==='0x1'?L('Execution succeeded. Check who received what.','Транзакция выполнена успешно. Проверь получателя и сумму.'):L('Execution failed.','Транзакция закончилась ошибкой.'));
    raw(out,L('RPC methods','Методы RPC'),log);
-  }catch{if(c===ctrl)out.textContent=L('No consistent RPC response. Retry or continue locally.','Не удалось получить согласованный ответ RPC. Повтори запрос или продолжи локально.')}
+  }catch{if(c===ctrl)out.textContent=L('No consistent RPC response. Retry or continue locally.','Не удалось получить от узла согласованный ответ. Повтори запрос или продолжай на своём устройстве.')}
   finally{clearTimeout(t);if(c===ctrl)load.disabled=false}
  };
  addEventListener('pagehide',()=>{if(worker)fail();if(load.disabled){ctrl?.abort();ctrl=null;load.disabled=false;out.textContent=''}});

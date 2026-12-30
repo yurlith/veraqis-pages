@@ -18,8 +18,8 @@ export function mount(el, o, api) {
   const labels = {};
   for (const [pos, [x, y]] of Object.entries(spots)) { const t = document.createElementNS(svgNS, 'text'); t.setAttribute('x', x - 6); t.setAttribute('y', y + 6); t.setAttribute('font-family', 'monospace'); t.setAttribute('font-size', '20'); t.setAttribute('font-weight', '700'); svg.append(t); labels[pos] = t; }
   const info = h('p', { class: 'w-mono' });
-  const goal = h('p', { class: 'w-goal' }, L('Goal: one bit arrived flipped. Find it with the circles and click it to fix the word.', 'Цель: один бит пришёл перевёрнутым. Найди его по кругам и нажми, чтобы исправить слово.'));
-  el.append(h('p', { class: 'w-title' }, L('Hamming (7,4) — each circle must hold an even number of 1s', 'Хэмминг (7,4) — в каждом круге должно быть чётное число единиц')), row, svg, info, goal);
+  const goal = h('p', { class: 'w-goal' }, L('Goal: one bit arrived flipped. Find it with the circles and click it to fix the word.', 'Цель: один бит пришёл с ошибкой. Найди его по кругам и нажми на него, чтобы исправить.'));
+  el.append(h('p', { class: 'w-title' }, L('Hamming (7,4) — each circle must hold an even number of 1s', 'Код Хэмминга (7,4): в каждом круге должно быть чётное число единиц')), row, svg, info, goal);
   function draw() {
     row.replaceChildren(...w.map((b, i) => h('button', { type: 'button', class: 'w-bit' + (b ? ' on' : ''), 'aria-label': L(`position ${i + 1}`, `позиция ${i + 1}`), onclick: () => { w[i] ^= 1; draw(); } }, String(b))), h('span', { class: 'w-small' }, L('positions 1…7', 'позиции 1…7')));
     let syn = 0;
@@ -27,7 +27,7 @@ export function mount(el, o, api) {
     for (const [pos, t] of Object.entries(labels)) t.textContent = String(w[pos - 1]);
     info.textContent = syn ? L(`Failing circles add up to ${syn}: look at position ${syn}.`, `Сломанные круги дают в сумме ${syn}: смотри на позицию ${syn}.`) : L('All three circles are even.', 'Все три круга чётные.');
     const flips = w.reduce((a, b, i) => a + (b !== start[i]), 0);
-    if (!syn && flips === 1) { goal.classList.add('ok'); goal.textContent = L('Fixed with a single flip — that is error correction, not just detection.', 'Исправлено одним переворотом — это исправление ошибки, а не только её обнаружение.'); if (!api.isSolved()) api.solved(); }
+    if (!syn && flips === 1) { goal.classList.add('ok'); goal.textContent = L('Fixed with a single flip — that is error correction, not just detection.', 'Исправлено одним нажатием. Код Хэмминга не только замечает ошибку, но и показывает, где она.'); if (!api.isSolved()) api.solved(); }
   }
   draw();
 }

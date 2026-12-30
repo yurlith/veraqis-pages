@@ -15,7 +15,7 @@ export function copper({root,T,F,el,row,button,picker}){
  const box=row(root,'panel');box.id='heat';root.querySelector("#rc-bench").before(box);
  el(box,'small',T('ПОСТОЯННЫЙ ТОК','DIRECT CURRENT'));
  el(box,'h2',T('Почему нагревается провод?','Why does a wire get hot?'));
- el(box,'p',T('Источник передаёт энергию нагрузке по двум одинаковым медным проводам. В металле движущиеся электроны передают часть энергии решётке. Провода нагреваются, их сопротивление растёт, а ток при том же напряжении падает.','A source powers a load through two identical copper leads. Moving electrons transfer energy to the metal lattice. The leads heat up, resistance rises and current drops at fixed voltage.'));
+ el(box,'p',T('Энергия идёт от источника к нагрузке по двум одинаковым медным проводам. Электроны по дороге отдают часть энергии атомам меди. Провода нагреваются, их сопротивление растёт, а ток при том же напряжении падает.','A source powers a load through two identical copper leads. Moving electrons transfer energy to the metal lattice. The leads heat up, resistance rises and current drops at fixed voltage.'));
  el(box,'p',T('Замкни ключ и добавь 60 секунд. Затем разомкни ключ. Что исчезнет сразу — ток или тепло? Продвинь время ещё на минуту.','Close the switch and add 60 seconds. Then open it. What disappears immediately, current or heat? Advance another minute.'),'note');
  const layout=row(box,'heat-layout'),left=row(layout),right=row(layout);
  let p=defaults(),z=fresh(p),history=[z],previous=null;
@@ -33,14 +33,14 @@ export function copper({root,T,F,el,row,button,picker}){
  const status=el(left,'p','','note');status.setAttribute('role','status');
  const readings=el(left,'p');
  el(right,'b',T('Условия опыта','Experiment settings'));
- el(right,'small',T('Отдельная цепь. Любое изменение условий начинает опыт заново. Выключатель сохраняет температуру.','Independent circuit. Changing settings restarts the experiment. Switching preserves temperature.'));
+ el(right,'small',T('Это отдельная цепь. Если изменить условия, опыт начнётся заново. А если только щёлкнуть выключателем, температура сохранится.','Independent circuit. Changing settings restarts the experiment. Switching preserves temperature.'));
  const settings=[
   ['u',T('Источник','Supply'),[12,24,36],'V'],
   ['load',T('Нагрузка','Load'),[1,3,12],'Ω'],
   ['length',T('Длина одного провода','Length per lead'),[2,10,30],'m'],
   ['area',T('Сечение','Cross-section'),[.5,1,1.5,2.5],'mm²'],
   ['ambient',T('Воздух','Room'),[5,20,35],'°C'],
-  ['G',T('Теплоотдача пары','Pair conductance'),[.2,.5,2],'W/K']
+  ['G',T('Теплоотдача двух проводов','Pair conductance'),[.2,.5,2],'W/K']
  ];
  const selects=settings.map(([key,name,choices,unit])=>picker(right,name,choices.map(v=>F(v)+' '+unit),choices.indexOf(p[key]),i=>{
   p={...p,[key]:choices[i]};reset()
@@ -50,22 +50,22 @@ export function copper({root,T,F,el,row,button,picker}){
  });
  const energy=el(box,'details');energy.open=true;el(energy,'summary',T('Куда ушла энергия?','Where did the energy go?'));
  const balance=el(energy,'p'),balance2=el(energy,'p');
- el(energy,'small',T('Ватт показывает скорость передачи энергии. Один ватт за одну секунду даёт один джоуль. Здесь энергия отсчитывается от начала опыта.','Watts measure the rate of energy transfer. One watt for one second delivers one joule. Energy totals start at the beginning of this run.'));
+ el(energy,'small',T('В ваттах измеряют, как быстро передаётся энергия: один ватт — это один джоуль за секунду. Здесь энергию считаем от начала опыта.','Watts measure the rate of energy transfer. One watt for one second delivers one joule. Energy totals start at the beginning of this run.'));
  el(box,'h3',T('Проверь свой прогноз','Test your prediction'));
- el(box,'p',T('При одинаковом времени и напряжении какой провод нагреется сильнее? Два независимых расчёта по 60 секунд при 24 В и 3 Ом. Меняется только сечение.','Which wire gets hotter in the same time at the same voltage? Two independent 60-second runs at 24 V and 3 Ω. Only the cross-section changes.'));
+ el(box,'p',T('Какой провод нагреется сильнее за одно и то же время и при одном напряжении? Модель посчитает два случая по 60 секунд при 24 В и 3 Ом. Разница только в сечении провода.','Which wire gets hotter in the same time at the same voltage? Two independent 60-second runs at 24 V and 3 Ω. Only the cross-section changes.'));
  const choices=row(box,'row'),answer=el(box,'p');answer.setAttribute('role','status');
  for(const a of [1,2.5])button(choices,F(a)+' mm²',()=>{
   const runs=[1,2.5].map(area=>{
    const v={...defaults(),area};return advance(v,{...fresh(v),on:true},60).T
   });
-  answer.textContent=(a===1?'✓ ':T('Посмотри на результат. ','Look at the result. '))+'1 mm² → '+F(runs[0])+' °C · '+F(2.5)+' mm² → '+F(runs[1])+' °C. '+T('У тонкого провода больше сопротивление и меньше масса. При этих условиях в нём выделилось больше энергии, а для нагрева на один градус нужно меньше.','The thin wire has higher resistance and less mass. Here it dissipated more energy and needed less energy per degree of warming.')
+  answer.textContent=(a===1?'✓ ':T('Посмотри на результат. ','Look at the result. '))+'1 mm² → '+F(runs[0])+' °C · '+F(2.5)+' mm² → '+F(runs[1])+' °C. '+T('У тонкого провода больше сопротивление и меньше масса. При этих условиях в нём выделилось больше энергии, а чтобы нагреть его на один градус, энергии нужно меньше.','The thin wire has higher resistance and less mass. Here it dissipated more energy and needed less energy per degree of warming.')
  });
  const info=el(box,'details');el(info,'summary',T('Модель, допущения и проверка','Model, assumptions and checks'));
  for(const text of [
   T('Для одного провода R = ρL/A · [1 + α(T − 20)]. L — длина, A — сечение. При 20 °C берём ρ = 0,01724 Ом·мм²/м и α = 0,00393 на градус.','Per lead R = ρL/A · [1 + α(T − 20)]. L is length and A is area. At 20 °C we use ρ = 0.01724 Ω·mm²/m and α = 0.00393 per degree.'),
   T('Для пары I = U/(R нагрузки + 2R), P = 2I²R. Скорость изменения температуры равна [P − G(T − T воздуха)]/C. Здесь C — теплоёмкость двух проводов, масса × 385 Дж/(кг·К). Плотность меди принята 8960 кг/м³.','For both leads I = U/(R load + 2R), P = 2I²R. Temperature changes at [P − G(T − T room)]/C. Here C is heat capacity of both wires, mass × 385 J/(kg·K). Assumed copper density is 8960 kg/m³.'),
-  T('Теплоотдача G задана отдельно для всей пары. В опыте считаем температуру однородной, нагрузку постоянной, источник идеальным. Нет изоляции, локального перегрева контактов и защиты. Расчёт останавливается при 100 °C по границе модели. Это не допустимая температура и не расчёт сечения для монтажа.','G is an independent heat transfer parameter for both wires. Temperature is uniform, load resistance fixed and the source ideal. Insulation, contact hot spots and protection are omitted. Computation stops at a model boundary of 100 °C. This is not a temperature rating or a wire sizing tool.'),
-  T('Проверка при отключении питания. Через время C/G разность температур провода и воздуха уменьшится до 36,8 % исходной.','Cooling check. With power off, the difference between wire and room temperature falls to 36.8% of its initial value after C/G seconds.')
+  T('Теплоотдача G задана отдельно, сразу для двух проводов. Мы считаем, что температура по всему проводу одинаковая, нагрузка постоянная, а источник идеальный. Изоляции, перегрева в контактах и защиты в модели нет. При 100 °C расчёт останавливается: дальше модель не работает. Это не значит, что такая температура допустима. И выбирать по этому расчёту сечение для монтажа нельзя.','G is an independent heat transfer parameter for both wires. Temperature is uniform, load resistance fixed and the source ideal. Insulation, contact hot spots and protection are omitted. Computation stops at a model boundary of 100 °C. This is not a temperature rating or a wire sizing tool.'),
+  T('Модель можно проверить, если отключить питание. Через время C/G разница температур провода и воздуха уменьшится до 36,8% от начальной.','Cooling check. With power off, the difference between wire and room temperature falls to 36.8% of its initial value after C/G seconds.')
  ])el(info,'p',text);
  function render(){
   const m=sample(p,z);
@@ -84,7 +84,7 @@ export function copper({root,T,F,el,row,button,picker}){
   caption.textContent=T('Температура меди во времени','Copper temperature over time')+' · '+F(z.t)+' s'+(previous?T(' · пунктир — прошлый опыт',' · dashed line = previous run'):'');
   toggle.textContent=z.on?T('Разомкнуть','Open switch'):T('Замкнуть','Close switch');toggle.setAttribute('aria-pressed',z.on);
   for(const b of [toggle,...steps])b.disabled=!!z.stopped;
-  status.textContent=z.stopped?T('Достигнута граница модели 100 °C. Расчёт остановлен. Начни новый опыт.','Model boundary of 100 °C reached. Simulation stopped. Restart the experiment.'):z.on?T('Ключ замкнут. ','Circuit closed. ')+T('Нагрев минус теплоотдача','Heat input minus cooling')+' = '+F(m.heat-m.air)+' W.':z.T>p.ambient+.0005?T('Цепь разомкнута. Ток уже нулевой, медь ещё отдаёт энергию воздуху.','Open circuit. Current is already zero but copper is still releasing heat.'):T('Цепь разомкнута. Температура равна комнатной.','Open circuit at room temperature.');
+  status.textContent=z.stopped?T('Провод нагрелся до 100 °C, дальше модель не работает. Расчёт остановлен, начни новый опыт.','Model boundary of 100 °C reached. Simulation stopped. Restart the experiment.'):z.on?T('Ключ замкнут. ','Circuit closed. ')+T('Нагрев минус теплоотдача','Heat input minus cooling')+' = '+F(m.heat-m.air)+' W.':z.T>p.ambient+.0005?T('Цепь разомкнута. Тока уже нет, но медь ещё отдаёт тепло воздуху.','Open circuit. Current is already zero but copper is still releasing heat.'):T('Цепь разомкнута. Температура равна комнатной.','Open circuit at room temperature.');
   readings.textContent=T('Два провода','Both leads')+' · '+F(2*m.R)+' Ω · '+T('падение','drop')+' '+F(2*m.R*m.I)+' V · '+T('остывание C/G','cooling C/G')+' '+F(m.C/p.G)+' s';
   balance.textContent=T('Источник ','Supply ')+F(z.source)+' J ≈ '+T('нагрузка ','load ')+F(z.load)+' J + '+T('нагрев проводов ','lead heating ')+F(z.heat)+' J';
   balance2.textContent=T('Нагрев проводов ','Lead heating ')+F(z.heat)+' J ≈ '+T('в меди ','stored ')+F(m.stored)+' J + '+T('в воздухе ','released ')+F(z.air)+' J'

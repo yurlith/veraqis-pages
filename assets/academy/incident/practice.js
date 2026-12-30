@@ -2,7 +2,7 @@ import {problem,ids} from './problems.js';
 export function practice(root,cases){
  const ru=document.documentElement.lang.startsWith('ru'),L=(r,e)=>ru?r:e;
  const names=[L('Начальный','Beginner'),L('Средний','Intermediate'),L('Сложный','Advanced')];
- const intro=[L('Выбери один ответ.','Choose one answer.'),L('Введи целое число. Меняй данные и решай снова.','Enter a whole number. Change the data to practise again.'),L('Отметь все подходящие варианты. Ответов может быть несколько.','Select every matching option. There may be several.')];
+ const intro=[L('Выбери один ответ.','Choose one answer.'),L('Введи целое число. Потом можно взять новые числа и решить ещё раз.','Enter a whole number. Change the data to practise again.'),L('Отметь все подходящие варианты. Ответов может быть несколько.','Select every matching option. There may be several.')];
  const make=(p,tag,value='',cls='')=>{const x=document.createElement(tag);x.textContent=value;x.className=cls;p.append(x);return x};
  const btn=(p,text,fn,cls)=>{const x=make(p,'button',text,cls);x.type='button';x.onclick=fn;return x};
  const box=make(root,'div','','problem-box');
@@ -97,7 +97,7 @@ export function practice(root,cases){
    }
    saved.add(i);update();
    let warning='';
-   try{localStorage.setItem(key(i),'1')}catch{warning=L(' Прогресс только до перезагрузки.',' Progress lasts until reload.')}
+   try{localStorage.setItem(key(i),'1')}catch{warning=L(' Решённые задачи запомнятся только до перезагрузки страницы.',' Progress lasts until reload.')}
    feedback.textContent=L('Верно! ','Correct! ')+q.why+warning;
    for(const el of form.querySelectorAll('input,button[type=submit]'))el.disabled=true;
    const next=btn(pane,L('Следующая задача →','Next problem →'),()=>{

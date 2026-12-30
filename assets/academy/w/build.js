@@ -25,22 +25,22 @@ export function project(root,config,training){
  const off=input('offset',L('Blocks back · 0–64','Блоков назад · 0–64'),true);
  off.type='number';off.min=0;off.max=64;
  if(kind==='token'){
-  input('token',L('ERC-20 contract · blank for USDC','Контракт ERC-20 · пусто для USDC'),true).placeholder='0x…';
+  input('token',L('ERC-20 contract · blank for USDC','Контракт ERC-20 · если пусто, возьмём USDC'),true).placeholder='0x…';
   input('owner',L('Public account to inspect','Публичный адрес для проверки'),true);
  }
  if(kind==='receipt'){
-  input('link',L('Explorer transaction URL · blank for a sample','Ссылка на транзакцию · пусто для примера'),true);
+  input('link',L('Explorer transaction URL · blank for a sample','Ссылка на транзакцию · если пусто, возьмём пример'),true);
  }
- const rule=add(fields,'label',L('Watch this field','Отслеживать поле'));
+ const rule=add(fields,'label',L('Watch this field','За каким полем следить'));
  const key=controls.metric=add(rule,'select');key.name='metric';
  const metrics={blocks:['transactions','gasUsed','seconds'],token:['rawBalance','rawSupply','codeBytes'],receipt:['depth','executionFeeWei','logCount']}[kind];
  for(const m of metrics)add(key,'option',field(m,ru)).value=m;
  key.value=metrics.includes(config.metric)?config.metric:metrics[0];
- const limit=input('limit',L('Flag at or above · integer','Отметить при ≥ · целое число'));
+ const limit=input('limit',L('Flag at or above · integer','Отметить, если ≥ · целое число'));
  limit.inputMode='numeric';limit.maxLength=78;
  const hint=add(settings,'div','','lab-label');
  const networkLabel=add(root,'p');
- const note=L('Read only. PublicNode sees your IP and queried addresses or transaction IDs. Use only public data. Never enter keys or seed phrases.','Только чтение. PublicNode увидит IP и запрошенные адреса или ID операций. Используй только публичные данные. Не вводи приватные ключи и фразы восстановления.');
+ const note=L('Read only. PublicNode sees your IP and queried addresses or transaction IDs. Use only public data. Never enter keys or seed phrases.','Страница только читает данные. Сервис PublicNode увидит твой IP и те адреса или ID транзакций, которые ты запросишь. Вводи только публичные данные. Приватные ключи и секретные фразы не вводи никогда.');
  add(root,'p',note,'lab-label');
  const run=add(root,'button',L('Read network','Запросить данные'),'run');
  const status=add(root,'p');status.setAttribute('role','status');
@@ -88,14 +88,14 @@ export function project(root,config,training){
    if(controller!==c)return;
    const errors={
     limit:L('Use a non-negative integer threshold.','Укажи целый неотрицательный порог.'),
-    link:L('Use a full /tx/ URL from the selected explorer.','Нужна полная ссылка /tx/ из выбранного обозревателя.'),
-    address:L('Enter a public 0x address with 40 hex digits.','Нужен публичный адрес 0x и 40 шестнадцатеричных цифр.'),
+    link:L('Use a full /tx/ URL from the selected explorer.','Нужна полная ссылка с /tx/ из обозревателя выбранной сети.'),
+    address:L('Enter a public 0x address with 40 hex digits.','Нужен публичный адрес: 0x и 40 шестнадцатеричных цифр.'),
     offset:L('Use a whole number from 0 to 64.','Нужно целое число от 0 до 64.'),
-    code:L('No bytecode at that address. Check the network.','По адресу нет кода. Проверь сеть.'),
-    interface:L('This contract did not return a supported ERC-20 value.','Контракт не вернул поддерживаемое значение ERC-20.'),
-    chain:L('Unexpected chain ID. No results.','Неожиданный ID сети. Результат скрыт.'),
+    code:L('No bytecode at that address. Check the network.','По этому адресу нет кода контракта. Проверь, та ли сеть выбрана.'),
+    interface:L('This contract did not return a supported ERC-20 value.','Контракт ответил не так, как отвечает токен ERC-20.'),
+    chain:L('Unexpected chain ID. No results.','Узел ответил из другой сети, поэтому результат скрыт.'),
     changed:L('Block data changed or disagreed. Read again.','Данные блоков расходятся. Повтори запрос.'),
-    missing:L('No matching transaction or block yet. Try another block.','Операция или блок не найдены. Попробуй другой блок.')
+    missing:L('No matching transaction or block yet. Try another block.','Транзакция или блок не найдены. Попробуй другой блок.')
    };
    status.textContent=errors[e.message]||L('RPC unavailable or incompatible. Retry or change network.','Узел недоступен или не поддерживает запрос. Повтори или смени сеть.');
   }finally{clearTimeout(timer);if(controller===c){controller=null;run.disabled=false}}
@@ -136,6 +136,6 @@ export function mount(slot,{kind,n,name,lang,L,question,tip},api){
   const exportBtn=add(extra,'button',L('Download my app · HTML','Скачать своё приложение · HTML'));exportBtn.className='export';
   exportBtn.onclick=()=>save('veraqis-'+kind+'.html',html,'text/html;charset=utf-8');
   const code=add(extra,'details');add(code,'summary',L('View editable source','Показать исходники'));add(code,'pre',html);
-  add(extra,'small',L('Your settings are embedded in the file. Inspect them before sharing. Open it in a browser and click Read network. Internet required.','Настройки входят в файл. Проверь их перед передачей. Открой файл в браузере и нажми «Запросить данные». Нужен интернет.'));
+  add(extra,'small',L('Your settings are embedded in the file. Inspect them before sharing. Open it in a browser and click Read network. Internet required.','Твои настройки сохраняются внутри файла, поэтому проверь их, прежде чем кому-то его отправить. Для запуска открой файл в браузере и нажми «Запросить данные». Нужен интернет.'));
  }});
 }

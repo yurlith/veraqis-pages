@@ -15,7 +15,7 @@ const pick=(p,label,items,value=0)=>{
  const l=el(p,'label',label),s=el(l,'select');items.forEach((item,i)=>el(s,'option',item).value=i);s.value=value;return s
 };
 function customProject(){
- const sample=T(['Клуб выдаёт оборудование участнику и проверяет возврат.','Дрель 05','Свободна','Клуб','Выдать','На руках','Участник','Вернуть','Возвращена'],['A club lends equipment and checks returns.','Drill 05','Available','Club','Lend','On loan','Member','Return','Returned']);
+ const sample=T(['Клуб выдаёт участникам инструменты и следит, чтобы их вернули.','Дрель 05','Свободна','Клуб','Выдать','На руках','Участник','Вернуть','Возвращена'],['A club lends equipment and checks returns.','Drill 05','Available','Club','Lend','On loan','Member','Return','Returned']);
  let form;
  try{form=JSON.parse(read('custom.data'))}catch{}
  if(!Array.isArray(form)||form.length<9||form.length>21||(form.length-3)%3||form.some(x=>typeof x!=='string'||!x.trim()))form=sample;
@@ -64,7 +64,7 @@ function designer(host){
 apps.push(customProject());
 const projectIndex=()=>Math.max(0,apps.findIndex(a=>a.id===read('project')));
 const modes=T(['С объяснениями','С JavaScript'],['Guided','With JavaScript']);
-const routes=T(['Обычная база данных','Сеть с допуском','Публичная сеть'],['Database','Permissioned network','Public network']);
+const routes=T(['Обычная база данных','Закрытая сеть','Публичная сеть'],['Database','Permissioned network','Public network']);
 const refs=['build-blocks/','build-token/','build-receipt/'];
 const nextNames=T(['Собрать монитор сети','Собрать просмотр баланса','Собрать проверку квитанций'],['Build a network monitor','Build a balance viewer','Build a receipt checker']);
 const related=(p,app)=>link(p,nextNames[app.related]+' →',base+refs[app.related]);
@@ -80,17 +80,17 @@ function atlas(p){
  const d=details(p,T('Как выбрать технологию · 8 вариантов','Choosing a technology · 8 options'));
  el(d,'p',T('Сначала реши, кто читает, кто записывает и кто платит. Кого пускать, как договариваться и нужен ли токен — это три разных вопроса.','First decide who can read, who can write and who pays. Access, consensus and tokens are separate decisions.'));
  const cards=[
- ['SQL',T('Одна компания отвечает за данные. Для брони места нужны уникальный номер, транзакция и резервная копия.','One operator owns the data. A booking needs a unique seat, an atomic transaction and backups.')],
- ['Bitcoin · UTXO',T('Платёж расходует ранее непотраченные выходы. Из 10 единиц можно направить 6 продавцу, 3 вернуть себе и оставить 1 на комиссию.','A payment spends unspent outputs. From 10 units, send 6 to a seller, return 3 as change and leave 1 as the fee.')],
- ['Ethereum · EVM',T('Программа контракта хранит состояние и проверяет вызовы. Чтение через RPC обычно не требует транзакции. Для записи нужен газ. Не публикуй личные данные.','Contract code stores state and checks calls. An RPC read usually requires no transaction. Writes need gas. Keep personal data private.')],
- ['L2 · Base',T('Роллап исполняет операции вне основной сети и отправляет в неё данные или обязательства. Учитывай собственный ID, комиссии, сроки вывода и риски моста.','A rollup executes outside the base chain and posts data or commitments to it. Check chain ID, fees, withdrawal delays and bridge risks.')],
- ['Solana',T('Программы обрабатывают инструкции. Изменяемые данные размещают в аккаунтах. Для инвентаря задай, какой аккаунт предмета меняется и кто может подписать команду.','Programs process instructions. Mutable data lives in accounts. For inventory specify the item account and the required signer.')],
- ['Hyperledger Fabric',T('Организации управляют допуском участников. В консорциуме завод и склад могут совместно подтверждать поставку. Обязательной монеты нет, инфраструктура стоит денег.','Organisations manage membership. A factory and warehouse can endorse a delivery together. There is no required coin, but infrastructure has costs.')],
- [T('Токены и игры','Tokens and games'),T('Нативная монета оплачивает работу сети. Токен задаётся приложением. ERC-20 — взаимозаменяемые единицы, ERC-721 — уникальные объекты, ERC-1155 — несколько типов в одном контракте.','The native coin pays network costs. App tokens can represent interchangeable units (ERC-20), unique items (ERC-721) or several types in one contract (ERC-1155).')],
- [T('Внешние данные','External data'),T('Оракул сообщает внешнее событие, например температуру груза. Проверяй источник, время измерения и пропуски. Подпись датчика не доказывает его исправность.','An oracle reports an external fact such as cargo temperature. Check the source, freshness and gaps. A sensor signature cannot prove it works correctly.')]
+ ['SQL',T('Подходит, когда за данные отвечает одна компания. Чтобы бронировать места, нужны уникальный номер места, транзакции и резервные копии.','One operator owns the data. A booking needs a unique seat, an atomic transaction and backups.')],
+ ['Bitcoin · UTXO',T('Платёж тратит выходы: так называют суммы, которые пришли раньше и ещё не потрачены. Из 10 единиц можно отправить 6 продавцу, 3 вернуть себе как сдачу, а 1 оставить на комиссию.','A payment spends unspent outputs. From 10 units, send 6 to a seller, return 3 as change and leave 1 as the fee.')],
+ ['Ethereum · EVM',T('Смарт-контракт хранит состояние и проверяет вызовы. Чтобы прочитать данные через RPC, транзакция обычно не нужна. А за запись платят газом. Личные данные не публикуй.','Contract code stores state and checks calls. An RPC read usually requires no transaction. Writes need gas. Keep personal data private.')],
+ ['L2 · Base',T('Роллап выполняет транзакции вне основной сети, а в неё отправляет данные или их короткое криптографическое подтверждение. Учитывай, что у него свой chain ID, свои комиссии, сроки вывода денег и риски моста.','A rollup executes outside the base chain and posts data or commitments to it. Check chain ID, fees, withdrawal delays and bridge risks.')],
+ ['Solana',T('Программы выполняют инструкции, а данные, которые меняются, лежат отдельно, в аккаунтах. Например, для инвентаря в игре нужно указать, аккаунт какого предмета меняется и кто вправе подписать инструкцию.','Programs process instructions. Mutable data lives in accounts. For inventory specify the item account and the required signer.')],
+ ['Hyperledger Fabric',T('Организации сами решают, кого пустить в сеть. Например, завод и склад могут вместе подтверждать поставку. Своя монета не обязательна, но серверы стоят денег.','Organisations manage membership. A factory and warehouse can endorse a delivery together. There is no required coin, but infrastructure has costs.')],
+ [T('Токены и игры','Tokens and games'),T('Монетой самой сети платят за её работу, а токены создают приложения. ERC-20 — одинаковые единицы, ERC-721 — уникальные предметы, ERC-1155 — несколько видов в одном контракте.','The native coin pays network costs. App tokens can represent interchangeable units (ERC-20), unique items (ERC-721) or several types in one contract (ERC-1155).')],
+ [T('Внешние данные','External data'),T('Оракул передаёт в сеть данные снаружи, например температуру груза. Проверяй, откуда они, когда измерены и нет ли пропусков. Подпись датчика не доказывает, что он исправен.','An oracle reports an external fact such as cargo temperature. Check the source, freshness and gaps. A sensor signature cannot prove it works correctly.')]
  ];
  for(const [name,text] of cards){el(d,'h3',name);el(d,'p',text)}
- el(d,'p',T('В этом курсе код работает в браузере и в учебной EVM. Публичные опыты читают Ethereum и Base через RPC. Остальные системы здесь разбираем для сравнения.','Code runs in the browser and the training EVM. Public labs read Ethereum and Base via RPC. The other systems are comparisons.'))
+ el(d,'p',T('В этом курсе код работает в браузере и в учебной EVM, виртуальной машине Ethereum. В публичных опытах мы читаем данные Ethereum и Base через RPC. Остальные системы здесь только для сравнения.','Code runs in the browser and the training EVM. Public labs read Ethereum and Base via RPC. The other systems are comparisons.'))
 }
 function hub(){
  const list=document.getElementById('lessons'),progress=list.previousElementSibling;
@@ -144,12 +144,12 @@ function workshop(host,app){
  const projectKey=app.id+'.design';
  routes.forEach((name,i)=>btn(options,name,()=>{
   if(app.id==='custom'){
-   note.textContent=T(['Подходит для одного оператора. Уточни, кто исправляет ошибки.','Определи, какие организации выдают доступ и кто согласует запись.','Уточни стоимость, приватность и кто подписывает запросы.'],['Fits one operator. Decide who can correct errors.','Define who grants access and who endorses writes.','Check fees, privacy and signing authority.'])[i];
+   note.textContent=T(['Подходит, когда данными управляет один оператор. Реши, кто будет исправлять ошибки.','Реши, какие организации дают доступ и кто подтверждает записи.','Выясни, сколько это стоит, какие данные увидят все и кто подписывает запросы.'],['Fits one operator. Decide who can correct errors.','Define who grants access and who endorses writes.','Check fees, privacy and signing authority.'])[i];
    options.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
    save(projectKey,String(i));return;
   }
   const ok=app.architecture===i;
-  note.textContent=(ok?T('Подходит. ','Good fit. '):T('Сравни с условиями. ','Revisit the requirements. '))+app.why;
+  note.textContent=(ok?T('Подходит. ','Good fit. '):T('Пока не то, перечитай условия. ','Revisit the requirements. '))+app.why;
   if(ok){save(projectKey,'1');options.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)))}
  }));
  if(read(projectKey))options.children[app.id==='custom'?+read(projectKey):app.architecture]?.click();
@@ -167,7 +167,7 @@ function workshop(host,app){
  const permissions=app.steps.map(([from,who,what,to])=>pick(rules,app.states[from]+' → '+app.actions[what]+' → '+app.states[to],app.roles,who));
  roles.forEach((input,i)=>input.addEventListener('input',()=>permissions.forEach(x=>x.options[i].text=input.value||app.roles[i])));
  permissions.forEach(x=>roles.forEach((r,i)=>x.options[i].text=r.value||app.roles[i]));
- el(host,'p',T('Для каждого шага выбери роль. Проверь один раз, как должно быть, и один раз — когда права нет. Поменял настройки — собери заново.','Choose the role for each transition. Test one successful flow and one forbidden action. Rebuild after changing settings.'));
+ el(host,'p',T('Для каждого шага выбери роль. Потом проверь два случая: когда всё по правилам и когда у роли нет права. После каждой смены настроек собирай приложение заново.','Choose the role for each transition. Test one successful flow and one forbidden action. Rebuild after changing settings.'));
  const validation=status(host),result=el(host,'div');
  const build=btn(host,T('Проверить и собрать','Test and build'),()=>{
   result.replaceChildren();
@@ -196,12 +196,12 @@ function workshop(host,app){
     const {kit}=await import('./kit.js');
     const blob=await kit(p,ru);saveFile(blob,'veraqis-'+p.id+'.zip');
     kitNote.textContent=T('Запуск описан в README.txt внутри архива.','See README.txt in the archive for setup.');
-   }catch{kitNote.textContent=T('Архив не собран. Проверь соединение и попробуй снова.','Could not assemble the kit. Check your connection and retry.')}
+   }catch{kitNote.textContent=T('Не удалось собрать архив. Проверь соединение и попробуй снова.','Could not assemble the kit. Check your connection and retry.')}
    finally{download.disabled=false}
   });
-  el(result,'p',T('HTML открывается прямо на устройстве. ZIP включает исходники и локальную сеть. Для запуска распакуй архив и выполни из его папки python3 -m http.server 8080 --bind 127.0.0.1, затем открой http://127.0.0.1:8080/.','HTML opens directly on your device. The ZIP includes source and a local chain. Extract it, run python3 -m http.server 8080 --bind 127.0.0.1 in the folder and open http://127.0.0.1:8080/.'));
+  el(result,'p',T('Файл HTML можно просто открыть в браузере. В архиве ZIP лежат исходники и локальная сеть. Чтобы её запустить, распакуй архив и выполни в его папке python3 -m http.server 8080 --bind 127.0.0.1, затем открой http://127.0.0.1:8080/.','HTML opens directly on your device. The ZIP includes source and a local chain. Extract it, run python3 -m http.server 8080 --bind 127.0.0.1 in the folder and open http://127.0.0.1:8080/.'));
   const launch=el(result,'div');
-  import('./launch.js').then(m=>m.mount(launch,p,{el,btn,pick,status,details,T})).catch(()=>{launch.textContent=T('Перезагрузи страницу для опыта с тестовой сетью.','Reload the page for the testnet lab.')});
+  import('./launch.js').then(m=>m.mount(launch,p,{el,btn,pick,status,details,T})).catch(()=>{launch.textContent=T('Опыт с тестовой сетью не загрузился. Перезагрузи страницу.','Reload the page for the testnet lab.')});
   related(result,p);
  },'bp-primary');
  validation.before(build);
@@ -218,12 +218,12 @@ function check(p,app){
  return {ok,total,error}
 }
 function publication(host,p,log){
- el(host,'h3',T('4. Запиши отпечаток журнала','4. Record the journal fingerprint'));
- el(host,'p',T('Для сравнения запусти сеть из четырёх узлов прямо у себя. Контракт запишет отпечаток журнала. Всё происходит в браузере и пропадёт вместе со страницей.','For comparison start four local nodes. A contract records a hash of the journal. The browser runs the app rules. The chain is temporary and nothing is published.'));
+ el(host,'h3',T('4. Запиши хеш журнала в сеть','4. Record the journal fingerprint'));
+ el(host,'p',T('Запусти сеть из четырёх узлов прямо у себя. Контракт запишет в неё хеш журнала, и потом с ним можно будет сравнить. Всё происходит в браузере и пропадёт, когда закроешь страницу.','For comparison start four local nodes. A contract records a hash of the journal. The browser runs the app rules. The chain is temporary and nothing is published.'));
  const documentText=JSON.stringify({version:1,type:p.id,object:p.object,roles:p.roles,actions:p.actions,states:p.states,steps:p.steps,log});
  const note=status(host);
  const go=btn(host,T('Запустить локальную EVM','Run local EVM'),()=>{
-  go.disabled=true;note.textContent=T('Сеть проверяет операции…','Network checking transactions…');
+  go.disabled=true;note.textContent=T('Сеть проверяет транзакции…','Network checking transactions…');
   const worker=new Worker(new URL('./worker.js',import.meta.url),{type:'module'});
   const stop=()=>{clearTimeout(timer);worker.terminate();go.disabled=false};
   const fail=()=>{stop();note.textContent=T('Подтверждение не пришло. Попробуй ещё раз.','No confirmed result. Retry the experiment.')};
@@ -234,15 +234,15 @@ function publication(host,p,log){
    if(!data.result)return fail();
    stop();
    const {trace,sha256,contract,network}=data.result;
-   note.textContent=T('Отметку приняли. А повторную от того же автора отклонили.','Stamp accepted. Duplicate from the same author rejected.')+'  #'+trace[0].height+' · SHA-256 '+sha256;
+   note.textContent=T('Хеш записан. Вторую такую же запись от того же автора сеть отклонила.','Stamp accepted. Duplicate from the same author rejected.')+'  #'+trace[0].height+' · SHA-256 '+sha256;
    const receipt={documentText,network,contract:contract.address,sha256,transaction:trace[0].transaction,block:trace[0].block};
    btn(host,T('Сохранить журнал и квитанцию','Save journal and receipt'),()=>saveFile(new Blob([JSON.stringify(receipt,null,2)],{type:'application/json'}),'veraqis-record.json'));
-   const compare=details(host,T('Измени запись и сравни отпечаток','Edit the record and compare its digest'));
+   const compare=details(host,T('Измени журнал и сравни хеш','Edit the record and compare its digest'));
    const input=el(compare,'textarea');input.value=documentText;input.setAttribute('aria-label',T('Журнал','Journal'));
    const answer=status(compare);
-   btn(compare,T('Сверить байты','Compare bytes'),async()=>{
+   btn(compare,T('Сравнить хеши','Compare bytes'),async()=>{
     const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(input.value));
-    answer.textContent=Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('')===sha256?T('Совпадает с отметкой.','Matches the stamp.'):T('Отпечаток другой.','Different digest.')
+    answer.textContent=Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('')===sha256?T('Хеш совпадает с записанным.','Matches the stamp.'):T('Хеш другой.','Different digest.')
    });
    go.remove()
   };
@@ -265,7 +265,7 @@ function repeat(host,n){
  const check=()=>{
   const answer=input.value.trim().toUpperCase();
   const ok=answer===String(task[1]);
-  note.textContent=(ok?T('✓ Верно. ','✓ Correct. '):T('Ещё раз. ','Try again. '))+task[2]
+  note.textContent=(ok?T('✓ Верно. ','✓ Correct. '):T('Попробуй ещё раз. ','Try again. '))+task[2]
  };
  input.onkeydown=e=>{if(e.key==='Enter')check()};
  btn(card,T('Проверить','Check'),check,'bp-primary');
@@ -274,7 +274,7 @@ function repeat(host,n){
 }
 function codingFinal(result,p){
  const panel=details(result,T('Для разработчика · напиши правило перехода','Developer · implement a transition rule'));
- el(panel,'p',T('В каждой строке таблицы четыре числа: что было, кто, что сделал, что стало. Сравни в цикле первые три с аргументами. Совпали — верни четвёртое. Ни одна строка не подошла — верни null.','Each row contains four numbers for the source state, role, action and new state. Compare the first three values with the arguments inside the loop. Return the new state on a match or null if none matches.'));
+ el(panel,'p',T('В каждой строке таблицы четыре числа: что было, кто, что сделал, что стало. Сравни в цикле первые три с аргументами. Если они совпали, верни четвёртое. Если не подошла ни одна строка, верни null.','Each row contains four numbers for the source state, role, action and new state. Compare the first three values with the arguments inside the loop. Return the new state on a match or null if none matches.'));
  el(panel,'pre',JSON.stringify(p.steps));
  const box=el(panel,'div','','bp-editor'),message=status(panel);
  let ready=false;
@@ -294,7 +294,7 @@ function codingFinal(result,p){
     }});
    btn(panel,T('Скачать мою функцию · JS','Download my function · JS'),()=>saveFile(new Blob([bench.editor.value],{type:'text/javascript'}),'next.js'));
    el(panel,'p',T('Твой код работает в отдельном редакторе. А в готовое приложение попадёт проверенное правило из таблицы.','Your code runs in an isolated editor. The app export uses the reference rule from the table.'));
-  }catch{message.textContent=T('Открой редактор повторно.','Reopen the editor.');ready=false}
+  }catch{message.textContent=T('Открой редактор ещё раз.','Reopen the editor.');ready=false}
  }
 }
 
@@ -322,7 +322,7 @@ export function practice(slot,n){
    if(!note.textContent)note.textContent='✓ '+T('Задача решена','Case solved');
    if(codeMode()&&!done(r,'code'))el(outcome,'p',T('Теперь допиши функцию и запусти тесты.','Now finish the function and run the tests.'));
    else{
-    el(outcome,'p',T('Теперь сравни с учебной сетью ниже. За этот опыт дают отдельные баллы.','Now try the local network below. Its graded task is separate.'));
+    el(outcome,'p',T('Теперь попробуй то же самое в учебной сети ниже. За этот опыт дают отдельные баллы.','Now try the local network below. Its graded task is separate.'));
     link(outcome,n===12?T('Собрать проект →','Build my app →'):T('Следующая тема →','Next topic →'),n===12?home+'#studio':lessonURL(rows[n]),'btn ghost')
    }
   }
@@ -351,24 +351,24 @@ export function practice(slot,n){
    codeGuide.textContent=r.guide+' '+T('Поменяй только то, что стоит после return.','Replace the expression after return. Keep the other lines.');
    await mountCode(box,{uid:'blockchain-zero/'+r.slug,id:'project-'+n,starter:{js:starter},check:{fn:r.signature.split('(')[0],cases:r.cases}},
     {lang:ru?'ru':'en',L:(e,r)=>T(r,e),T:s=>s,solved:()=>done(r,'code'),finish:ok=>{if(ok){save('code.'+r.slug,'1');project.open=true;refresh()}}});
-  }catch{loaded=false;codeNote.textContent=T('Редактор не загрузился. Открой раздел повторно.','Editor unavailable. Reopen this section.')}
+  }catch{loaded=false;codeNote.textContent=T('Редактор не загрузился. Открой раздел ещё раз.','Editor unavailable. Reopen this section.')}
  };
  code.open=codeMode();refresh();
  const project=details(host,T('Для моего проекта · ','For my project · ')+app.name);
  const [from,who,what,to]=app.steps[0];
  const prompts=T([
   'Запиши начальное состояние объекта и первое изменение.',
-  'Назови роль, которая вправе сделать первую запись.',
-  'Добавь статус ожидания между нажатием кнопки и принятием записи.',
-  'Объясни, как обнаружить изменение старой версии журнала.',
-  'Выбери участников, которые должны совместно подтвердить действие.',
+  'Назови роль, которой разрешено сделать первую запись.',
+  'Реши, что увидит пользователь после нажатия кнопки, пока запись ещё не приняли.',
+  'Объясни, как ты заметишь, что старую запись в журнале изменили.',
+  'Выбери участников, которые должны вместе подтвердить действие.',
   'Реши, когда можно показать пользователю окончательный результат.',
-  'Кто оплачивает инфраструктуру или комиссию? Нужна ли собственная монета?',
+  'Кто платит за серверы или комиссию? Нужна ли своя монета?',
   'Какие данные приложение будет читать, не меняя их?',
-  'Опиши условие, без которого следующий переход запрещён.',
-  'Какие сведения нельзя публиковать вместе с отпечатком?',
+  'Опиши условие, без которого нельзя перейти к следующему шагу.',
+  'Какие сведения нельзя публиковать вместе с хешем?',
   'Выбери базу данных, закрытую или публичную сеть и объясни выбор.',
-  'Запиши один допустимый сценарий и один сценарий отказа.'
+  'Запиши один случай, когда приложение разрешит действие, и один, когда откажет.'
  ],[
   'Write the initial state and the first change.',
   'Which role may create the first record?',

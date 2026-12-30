@@ -10,7 +10,7 @@ export function mount(el, o, api) {
   const btns = mine.map((_, i) => h('button', { type: 'button', class: 'w-bit', 'aria-pressed': 'false', onclick: () => { mine[i] ^= 1; draw(); } }, '0'));
   row.append(...btns);
   const check = h('div', { class: 'w-mono w-small' });
-  const goal = h('p', { class: 'w-goal' }, L('Goal: set the eight bits of disk B so that A ⊕ B ⊕ C equals P again.', 'Цель: выставь восемь битов диска B так, чтобы A ⊕ B ⊕ C снова равнялось P.'));
+  const goal = h('p', { class: 'w-goal' }, L('Goal: set the eight bits of disk B so that A ⊕ B ⊕ C equals P again.', 'Цель: подбери восемь битов диска B так, чтобы A ⊕ B ⊕ C снова равнялось P.'));
   el.append(h('p', { class: 'w-title' }, L('Disk array — one disk failed', 'Массив дисков — один диск сломан')), disks, h('p', { class: 'w-small' }, L('Your disk B:', 'Твой диск B:')), row, check, goal);
   function draw() {
     const b = mine.reduce((a, x) => a * 2 + x, 0);
@@ -18,7 +18,7 @@ export function mount(el, o, api) {
     const x = A ^ b ^ C;
     const ok = bitsOf(x).map((v, i) => (v === bitsOf(P)[i] ? '✓' : '✗')).join('');
     check.textContent = `A ⊕ B ⊕ C = ${x.toString(2).padStart(8, '0')}   P = ${P.toString(2).padStart(8, '0')}   ${ok}`;
-    if (b === B) { goal.classList.add('ok'); goal.textContent = L('Disk B is back: every column agrees with the parity again.', 'Диск B вернулся: каждый столбец снова сходится с чётностью.'); if (!api.isSolved()) api.solved(); }
+    if (b === B) { goal.classList.add('ok'); goal.textContent = L('Disk B is back: every column agrees with the parity again.', 'Диск B восстановлен: каждый столбец снова сходится с чётностью P.'); if (!api.isSolved()) api.solved(); }
   }
   draw();
 }
