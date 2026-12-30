@@ -44,7 +44,7 @@ export function broken(el) {
   function show() {
     for (const r of rows) { const good = holds(r.s, st); r.className = good ? 'yes' : 'no'; r.v.textContent = good ? L('✓ still safe', '✓ держится') : L('✗ can be forged', '✗ можно подделать'); }
     const b = st.classic + 2 * st.pq;
-    msg.textContent = [L('Nothing is broken: all three hold.', 'Ничего не взломано: держатся все три.'), L('Today’s signature falls. The new one and the pair still hold.', 'Сегодняшняя подпись пала. Новая и пара держатся.'), L('The new scheme is young, so this can happen too. The pair still holds.', 'Новая схема молода, так что бывает и такое. Пара держится.'), L('Only when both fall does the pair fall.', 'Пара падает, только когда взломаны обе.')][b];
+    msg.textContent = [L('Nothing is broken: all three hold.', 'Ничего не взломано: держатся все три.'), L('Today’s signature falls. The new one and the pair still hold.', 'Сегодняшнюю подпись взломали. Новая и пара держатся.'), L('The new scheme is young, so this can happen too. The pair still holds.', 'Новая схема молода, так что бывает и такое. Пара держится.'), L('Only when both fall does the pair fall.', 'Пару можно подделать, только когда взломаны обе подписи.')][b];
   }
   el.append(box('classic', L('A quantum computer breaks Ed25519', 'Квантовый компьютер взломал Ed25519')), box('pq', L('Somebody finds a flaw in ML\u2011DSA\u201165', 'Кто-то нашёл слабость в ML\u2011DSA\u201165')), h('ul', { class: 'qk-hold' }, rows), msg);
   show();

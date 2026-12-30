@@ -7,7 +7,7 @@ const LEVEL = { high: ['serious', 'серьёзно'], medium: ['worth checking'
 export const level = (l, ru) => LEVEL[l][ru ? 1 : 0];
 export const NOT = {
   en: ['Faults that need a large loan, a shifted market price or a certain order of payments in a block', 'Signatures: the attack cannot make a valid one, the rules only read the program', 'Whether prices, rewards and percentages make sense', 'Contracts of other people that yours will talk to; here they are replaced by simple stand-ins', 'What happens while a view function is read in the middle of a payment', 'Passwords and keys of the owner, the website, the wallet'],
-  ru: ['Ошибки, для которых нужен большой заём, сдвинутая рыночная цена или особый порядок платежей в блоке', 'Подписи: сделать настоящую атака не может, правила только читают программу', 'Разумны ли цены, награды и проценты', 'Чужие контракты, с которыми будет говорить твой: здесь вместо них простые заменители', 'Что увидит тот, кто читает view-функцию посреди выплаты', 'Пароли и ключи владельца, сайт, кошелёк'],
+  ru: ['Ошибки, для которых нужен большой заём, сдвинутая рыночная цена или особый порядок платежей в блоке', 'Подписи: сделать настоящую атака не может, правила только читают программу', 'Разумны ли цены, награды и проценты', 'Чужие контракты, с которыми будет говорить твой: здесь вместо них простые заглушки', 'Что увидит тот, кто читает view-функцию посреди выплаты', 'Пароли и ключи владельца, сайт, кошелёк'],
 };
 /** state: { files, built, attack, chosen, seed, budget, intended:Set, lang } → plain data */
 export function collect(state) {
