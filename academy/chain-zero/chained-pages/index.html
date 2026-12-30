@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Chained pages: each one remembers the last | VERAQIS Academy</title>
+<meta name="description" content="Every page carries the seal of the page before it. Change one digit, and everything after it falls apart." />
+<link rel="canonical" href="https://veraqis.tech/academy/chain-zero/chained-pages/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/chain-zero/chained-pages/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/chain-zero/chained-pages/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/chain-zero/chained-pages/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Chained pages: each one remembers the last" />
+<meta property="og:description" content="Every page carries the seal of the page before it. Change one digit, and everything after it falls apart." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/chain-zero/chained-pages/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Academy", "item": "https://veraqis.tech/academy/"}, {"@type": "ListItem", "position": 3, "name": "Blockchain without cryptocurrency", "item": "https://veraqis.tech/academy/chain-zero/"}, {"@type": "ListItem", "position": 4, "name": "Chained pages: each one remembers the last", "item": "https://veraqis.tech/academy/chain-zero/chained-pages/"}]}, {"@type": "LearningResource", "name": "Chained pages: each one remembers the last", "description": "Every page carries the seal of the page before it. Change one digit, and everything after it falls apart.", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Blockchain without cryptocurrency", "url": "https://veraqis.tech/academy/chain-zero/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header class="vh"><nav aria-label="Main">
+<a class="vlogo" href="/" aria-label="VERAQIS home"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Courses</span></a><a href="/academy/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D Lab</span></a><a href="/play/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Games</span></a><a href="/news/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>News</span></a><a href="/tools/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Tools</span></a></div>
+<div class="vactions"><a href="/academy/ru/chain-zero/chained-pages/" hreflang="ru" lang="ru" aria-label="RU: Русская версия" title="Русская версия">RU</a>
+<a class="vlogin" href="/academy/profile/#login" data-in="Profile"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9z M3.5 21q0-6 8.5-6t8.5 6"/></svg><span>Sign in</span></a>
+<a href="/#catalog" aria-label="Search catalog"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Menu" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button><a class="vfallback" href="/#catalog">All</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">All sections</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Close">×</button></div><div class="vmenu"><a href="/"><span>Home</span></a><a href="/#catalog"><span>Find a topic</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Learn</p><div class="vmenu"><a href="/academy/"><span>All courses</span></a><a href="/academy/path/"><span>The path: lessons and game</span></a><a href="/academy/computer-zero/lamp-and-bit/"><span>First lesson</span></a><a href="/academy/qc-lab/lab3d/"><span>3D lab</span></a><a href="/academy/qc-lab/q100/"><span>Q100 simulator</span></a><a href="/academy/code/"><span>Code: Python and JavaScript</span></a><a href="/academy/practice/"><span>Daily tasks and practice</span></a><a href="/academy/profile/"><span>My progress</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Practise and play</p><div class="vmenu"><a href="/play/neon-rift/"><span>Neon Rift</span></a><a href="/play/#arcade"><span>Mini-games</span></a><a href="/chain/"><span>Test blockchain</span></a><a href="/chain/requests/"><span>Ask a blockchain</span></a><a href="/chain/quantum/"><span>Quantum attacks on blockchains</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Tools</p><div class="vmenu"><a href="/studio/engine/"><span>Recover files</span></a><a href="/contracts/" hreflang="ru"><span>Contracts</span> <small class="ven">RU / DE</small></a><a href="/contracts/builder/"><span>Free smart contracts</span></a><a href="/contracts/check/"><span>Check a smart contract</span></a><a href="/mobile.html"><span>Android app</span></a><a href="/download.html"><span>Downloads</span></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Knowledge and help</p><div class="vmenu"><a href="/news/"><span>News</span></a><a href="/articles/"><span>Articles, one a day</span></a><a href="/guides/"><span>Guides</span></a><a href="/research/"><span>Research</span></a><a href="/docs.html"><span>Documentation</span></a><a href="/sqlite/"><span>SQLite</span></a><a href="/archives/"><span>Archives</span></a><a href="/contact.html"><span>Contact</span></a><a href="/privacy.html"><span>Privacy</span></a></div></div>
+</div></div><script type="module" src="/assets/account.js"></script></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/chain-zero/">Blockchain without cryptocurrency</a> · lesson 2 / 17</p>
+<h1>Chained pages: each one remembers the last</h1>
+<p class="lead">Every page carries the seal of the page before it. Change one digit, and everything after it falls apart.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/chain/chained-pages.jpg" alt="Four written sheets in a row, each with a wax seal. Steel links join them, but the last link is torn open." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">The third page was changed. From there on the chain does not hold.</figcaption></figure>
+<div class="ac-story"><p class="who">Why you need this</p><p>Comparing a thousand pages line by line takes days. What if one short number told you whether the whole book is untouched?</p><p><a href="#ac-widget">Hands first? Change a page and watch the seals ↓</a></p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>You press a seal into warm wax. But this is a special press: its pattern depends on what the page says <em>and</em> on the seal of the page before. So each page holds on to the last one, like links of a chain.</p></div>
+<div class="ac-tiny"><p>Our toy press multiplies the seal before by 3, adds the number on the page and keeps the last two digits.</p><p class="ac-formula">seal before 05, number 8 → 3 × 5 + 8 = 23</p><p>The next page begins with 23.</p></div>
+<h2>The words: block, hash, chain</h2><p>A page is called a <strong>block</strong>. Its seal is the fingerprint you know, in English a <strong>hash</strong>. Because each block carries the hash of the one before, they form a <strong>blockchain</strong>. The first block has nothing before it, so it starts with zero.</p><h2>One change runs to the end</h2><p>Change page 2, and its seal no longer fits. Give page 2 a new seal, and now page 3 remembers the wrong one. Seal page 3 again, and page 4 complains. Whoever changes something old has to redo every page after it.</p><h2>The last seal guards the whole book</h2><p>This is the beautiful part. The last seal depends on all pages. If your last seal and mine are equal, our whole books are equal. A million pages, one comparison.</p><h2>What the chain cannot do alone</h2><p>A patient cheat can seal all pages again, right to the end. His book then looks perfect. Only one thing gives him away: his last seal is not the one that everybody else remembers. So a chain without witnesses proves little. Seals <em>and</em> many copies belong together.</p><h2>The real press</h2><p>Our press has only 100 different seals, and with pencil and paper you can make two pages fit the same one. The real one, SHA-256, gives a number of 256 bits, written as 64 characters. Nobody has ever found two texts with the same one. In a real block there is also the time and one more seal for all its entries together. That one is the subject of the next lesson.</p><h2>Where it really happened</h2><p>The idea is older than the word blockchain. Stuart Haber and Scott Stornetta described it in 1991: they wanted to prove when a document was written. Their firm Surety sealed the documents of its customers, and since 1995 it printed one short seal for everything of the week in a newspaper, among the small ads of the New York Times. To cheat, somebody would have had to change all the printed newspapers in all the libraries.</p><p class="note">Source: <a href="https://www.vice.com/en/article/what-was-the-first-blockchain/" rel="noopener">Vice, “What was the first blockchain?”</a>.</p>
+<div class="ac-remember"><p>Each page holds on to the last. The last seal guards them all.</p></div>
+<p class="ac-can">Seal a page and find the first broken one. Next: proving one line without showing the whole book.</p></div>
+<h2>Try it</h2>
+<div id="ac-widget"><noscript>This part needs JavaScript.</noscript></div>
+<h2>Tasks</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Lesson complete: <strong>every seal fits ✓</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/chain-zero/shared-notebook/">← The shared notebook: ten neighbours, no master</a><a class="btn primary" href="/academy/chain-zero/tree-of-seals/">The tree of seals: one entry among a million →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "chain-zero", "slug": "chained-pages", "badge": "Seal keeper", "bonus": 50, "widget": {"name": "b0-pages", "opts": {}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "A book has 5 pages. Somebody changes the number on page 2. Which seals no longer fit what they should be?", "level": 1, "options": ["Only that of page 2", "Those of pages 2, 3, 4 and 5", "Those of pages 1 and 2"], "digest": "4db5deff3c7938d500eb131ea4e3e8ee09e5a6b60881d343c94faa5e1ae967c7"}, {"id": "t2", "type": "input", "points": 10, "q": "The seal before is 12, the page says 9. What is its seal? (3 × the seal before + the number, last two digits.)", "hint": "First 3 × 12.", "example": "<p>Seal before 7, number 4.</p><ol><li>3 × 7 = 21.</li><li>21 + 4 = <b>25</b>.</li></ol>", "level": 2, "kind": "num", "digest": "fbe7eed3ad737982bf23ac0ae76ce0df5042413c4cc18694708dbbfa28bea8c3"}, {"id": "t3", "type": "input", "points": 10, "q": "Now it gets bigger than 99. The seal before is 41, the number is 8. The seal?", "hint": "Only the last two digits stay in the wax.", "example": "<p>Seal before 50, number 6.</p><ol><li>3 × 50 + 6 = 156.</li><li>Keep the last two digits: <b>56</b>.</li></ol>", "level": 2, "kind": "num", "digest": "27bf1451e78cce3712445c3992fb3913c4f07be8f0209f67108ada1cdd8d9ee5"}, {"id": "t4", "type": "input", "points": 10, "q": "A new book: nothing before the first page, so start with 0. The pages say 2, 7 and 5. What is the seal of the third page?", "hint": "Three times the same step. The result of one page goes into the next.", "example": "<p>Pages 1, 4, 2.</p><ol><li>3 × 0 + 1 = 1.</li><li>3 × 1 + 4 = 7.</li><li>3 × 7 + 2 = <b>23</b>.</li></ol>", "level": 2, "kind": "num", "digest": "2d08f7b931246367094143df9e1cae374e6f54be8927b8882c94149b91b3ef7f"}, {"id": "t5", "type": "choice", "points": 10, "q": "A cheat changes page 2 and then seals every following page again. In his book all seals fit. How do you catch him?", "hint": "What do the neighbours remember that he cannot change?", "level": 2, "options": ["Not at all", "Look for wax stains", "Compare his last seal with that of the others"], "digest": "f69b1b03a6ad346d2158def026da7d195dabae6c074773882838d5f15e02bb48"}, {"id": "t6", "type": "code", "points": 20, "q": "Build the press. <span class=\"c0-more\">In go the seal before and the number on the page. The program multiplies and adds, but it forgets to keep only the last two digits. The remainder after dividing by 100 is written <code>% 100</code>.</span>", "hint": "<code>131 % 100</code> gives 31.", "example": "<p>Keep only the last digit of 47.</p><ol><li>Divide by 10: four times, 7 are left.</li><li><code>47 % 10</code> gives <b>7</b>.</li></ol>", "level": 3, "starter": {"py": "def seal(before, number):\n    wax = 3 * before + number\n    return wax      # fix this line\n", "js": "function seal(before, number) {\n  const wax = 3 * before + number;\n  return wax;      // fix this line\n}\n"}, "check": {"fn": "seal", "cases": [[[12, 9], 45], [[41, 8], 31], [[0, 2], 2], [[99, 60], 57]]}}, {"id": "t7", "type": "code", "points": 20, "q": "Find the first broken page. <span class=\"c0-more\">Each page is written as <code>[seal before, number, seal]</code>. The program keeps in mind the last good seal. A page is sound if it remembers that seal and if its own seal is right. The second check is missing. Return the number of the first broken page, or 0.</span>", "hint": "The right seal is what the press gives: <code>join(before, number)</code>.", "explain": "This is the core of every program that checks a blockchain.", "example": "<p>Is the page [5, 8, 23] sound?</p><ol><li>The press gives 3 × 5 + 8 = 23.</li><li>On the page there is 23 too.</li><li>Sound.</li></ol>", "level": 3, "starter": {"py": "def join(a, b):\n    return (3 * a + b) % 100\n\ndef first_broken(pages):\n    last = 0\n    for i in range(len(pages)):\n        before, number, seal = pages[i]\n        right = seal      # fix this line\n        if before != last or seal != right:\n            return i + 1\n        last = seal\n    return 0\n", "js": "function join(a, b) {\n  return (3 * a + b) % 100;\n}\n\nfunction first_broken(pages) {\n  let last = 0;\n  for (let i = 0; i < pages.length; i++) {\n    const [before, number, seal] = pages[i];\n    const right = seal;      // fix this line\n    if (before !== last || seal !== right) {\n      return i + 1;\n    }\n    last = seal;\n  }\n  return 0;\n}\n"}, "check": {"fn": "first_broken", "cases": [[[[[0, 2, 2], [2, 7, 13], [13, 5, 44]]], 0], [[[[0, 2, 2], [2, 9, 13], [13, 5, 44]]], 2], [[[[0, 2, 2], [2, 7, 13], [12, 5, 41]]], 3]]}}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Proof-first safety tools.</p>
+      </div>
+      <div>
+        <div class="colhead">Fix an error</div>
+        <a href="/guides/repair-corrupted-zip/">Corrupted ZIP file</a>
+        <a href="/guides/zip-file-wont-open/">A ZIP that will not open</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/guides/compressed-zipped-folder-is-invalid/">“Compressed (zipped) Folder is invalid”</a>
+        <a href="/guides/7-zip-errors/">7-Zip error messages</a>
+        <a href="/guides/tar-gz-errors/">tar / gzip: unexpected end of file</a>
+        <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
+        <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Repair a file</div>
+        <a href="/engine/structural-repair/">ZIP, TAR, GZIP, ISO repair</a>
+        <a href="/engine/repair-pdf/">Repair a PDF</a>
+        <a href="/engine/recover-office-documents/">Recover DOCX, XLSX, PPTX</a>
+        <a href="/engine/recover-sqlite-database/">Recover a SQLite database</a>
+        <a href="/engine/7z-recovery/">Recover a 7z archive</a>
+        <a href="/engine/open-rar-online/">Open a RAR file online</a>
+        <a href="/engine/check-file-integrity/">Check if a file is corrupted</a>
+        <a href="/tools/">All browser tools</a>
+      </div>
+      <div>
+        <div class="colhead">Products</div>
+        <a href="/studio/engine/">Full engine — free in your browser</a>
+        <a href="/engine/">How the engine works</a>
+        <a href="/recovery.html">Verified ZIP recovery</a>
+        <a href="/mobile.html">VERAQIS Archiver for Android</a>
+        <a href="/studio/">VERAQIS Studio (in-browser)</a>
+        <a href="/download.html">Downloads &amp; release status</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <div class="colhead">Evidence</div>
+        <a href="/reference/evidence-model/">Evidence model</a>
+        <a href="/testing.html">Test record</a>
+        <a href="/research/">Research</a>
+        <a href="/formats/zip/">ZIP format reference</a>
+        <a href="/formats/">All format references</a>
+        <a href="/play/">Archive safety games</a>
+        <a href="/reference/">Reference &amp; glossary</a>
+        <a href="/reports.html">Reports &amp; verification</a>
+      </div>
+      <div>
+        <div class="colhead">Company</div>
+        <a href="/about.html">About VERAQIS</a>
+        <a href="/contact.html">Contact / Support</a>
+        <a href="/security.html">Security</a>
+        <a href="/changelog.html">Changelog</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · offline-first, no telemetry · <span class="mono">v0.2.1 beta</span> ·
+      this site is statically hosted and does not upload files or send telemetry.
+      <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>

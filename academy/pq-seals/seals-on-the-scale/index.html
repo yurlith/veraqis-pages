@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Seals on the scale | VERAQIS Academy</title>
+<meta name="description" content="How heavy is it, how quickly is it made, how quickly checked? We measured all of them ourselves. Now you choose." />
+<link rel="canonical" href="https://veraqis.tech/academy/pq-seals/seals-on-the-scale/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/pq-seals/seals-on-the-scale/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/pq-seals/seals-on-the-scale/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/pq-seals/seals-on-the-scale/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Seals on the scale" />
+<meta property="og:description" content="How heavy is it, how quickly is it made, how quickly checked? We measured all of them ourselves. Now you choose." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/pq-seals/seals-on-the-scale/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Academy", "item": "https://veraqis.tech/academy/"}, {"@type": "ListItem", "position": 3, "name": "Post-quantum signatures: how a new seal works", "item": "https://veraqis.tech/academy/pq-seals/"}, {"@type": "ListItem", "position": 4, "name": "Seals on the scale", "item": "https://veraqis.tech/academy/pq-seals/seals-on-the-scale/"}]}, {"@type": "LearningResource", "name": "Seals on the scale", "description": "How heavy is it, how quickly is it made, how quickly checked? We measured all of them ourselves. Now you choose.", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Post-quantum signatures: how a new seal works", "url": "https://veraqis.tech/academy/pq-seals/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header class="vh"><nav aria-label="Main">
+<a class="vlogo" href="/" aria-label="VERAQIS home"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Courses</span></a><a href="/academy/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D Lab</span></a><a href="/play/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Games</span></a><a href="/news/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>News</span></a><a href="/tools/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Tools</span></a></div>
+<div class="vactions"><a href="/academy/ru/pq-seals/seals-on-the-scale/" hreflang="ru" lang="ru" aria-label="RU: Русская версия" title="Русская версия">RU</a>
+<a class="vlogin" href="/academy/profile/#login" data-in="Profile"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9z M3.5 21q0-6 8.5-6t8.5 6"/></svg><span>Sign in</span></a>
+<a href="/#catalog" aria-label="Search catalog"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Menu" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button><a class="vfallback" href="/#catalog">All</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">All sections</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Close">×</button></div><div class="vmenu"><a href="/"><span>Home</span></a><a href="/#catalog"><span>Find a topic</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Learn</p><div class="vmenu"><a href="/academy/"><span>All courses</span></a><a href="/academy/path/"><span>The path: lessons and game</span></a><a href="/academy/computer-zero/lamp-and-bit/"><span>First lesson</span></a><a href="/academy/qc-lab/lab3d/"><span>3D lab</span></a><a href="/academy/qc-lab/q100/"><span>Q100 simulator</span></a><a href="/academy/code/"><span>Code: Python and JavaScript</span></a><a href="/academy/practice/"><span>Daily tasks and practice</span></a><a href="/academy/profile/"><span>My progress</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Practise and play</p><div class="vmenu"><a href="/play/neon-rift/"><span>Neon Rift</span></a><a href="/play/#arcade"><span>Mini-games</span></a><a href="/chain/"><span>Test blockchain</span></a><a href="/chain/requests/"><span>Ask a blockchain</span></a><a href="/chain/quantum/"><span>Quantum attacks on blockchains</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Tools</p><div class="vmenu"><a href="/studio/engine/"><span>Recover files</span></a><a href="/contracts/" hreflang="ru"><span>Contracts</span> <small class="ven">RU / DE</small></a><a href="/contracts/builder/"><span>Free smart contracts</span></a><a href="/contracts/check/"><span>Check a smart contract</span></a><a href="/mobile.html"><span>Android app</span></a><a href="/download.html"><span>Downloads</span></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Knowledge and help</p><div class="vmenu"><a href="/news/"><span>News</span></a><a href="/articles/"><span>Articles, one a day</span></a><a href="/guides/"><span>Guides</span></a><a href="/research/"><span>Research</span></a><a href="/docs.html"><span>Documentation</span></a><a href="/sqlite/"><span>SQLite</span></a><a href="/archives/"><span>Archives</span></a><a href="/contact.html"><span>Contact</span></a><a href="/privacy.html"><span>Privacy</span></a></div></div>
+</div></div><script type="module" src="/assets/account.js"></script></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/pq-seals/">Post-quantum signatures: how a new seal works</a> · lesson 8 / 9</p>
+<h1>Seals on the scale</h1>
+<p class="lead">How heavy is it, how quickly is it made, how quickly checked? We measured all of them ourselves. Now you choose.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/pqseals/seals-on-the-scale.jpg" alt="A brass balance with a heavy blue seal on one side and a light red one on the other. Next to it stands a stopwatch." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">Two questions to every seal: how heavy, and how quick?</figcaption></figure>
+<div class="ac-story"><p class="who">Why you need this</p><p>Three people write to you. One builds a messenger, one brakes for trains, one a blockchain. All three ask: “Which seal is the best?” And you answer: “Best for what?”</p><p><a href="#ac-widget">Hands first? To the scale ↓</a></p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>A bicycle, a lorry and an aeroplane. Which is the best? For the baker round the corner the bicycle, for a wardrobe the lorry, for the other side of the sea the plane. Seals are the same: first look at the <strong>road</strong>, then choose the vehicle.</p></div>
+<div class="ac-tiny"><p>You send ten sealed letters. With ML-DSA each seal weighs 2,420 bytes:</p><p class="ac-formula">10 × 2,420 = 24,200 bytes</p><p>With FN-DSA ten of them make about 6,600, with SLH-DSA 78,560.</p></div>
+<h2>What we measured</h2><p>On <a href="/research/new-signatures/">our own server</a>, one core, middle value of many runs:</p>
+<table><thead><tr><th>Seal</th><th>Weight, bytes</th><th>In one second</th><th>Check</th></tr></thead><tbody><tr><td>Ed25519 (old)</td><td>64</td><td>34,000</td><td>0.09 ms</td></tr><tr><td>ML-DSA-44</td><td>2,420</td><td>23,000</td><td>0.02 ms</td></tr><tr><td>FN-DSA-512</td><td>about 660</td><td>5,900</td><td>0.03 ms</td></tr><tr><td>SLH-DSA-128s</td><td>7,856</td><td>1</td><td>0.45 ms</td></tr></tbody></table>
+<p>“ms” is a thousandth of a second. You see: checking is quick with all of them. The difference lies in the weight and in the making.</p>
+<h2>Do not forget the key</h2><p>Whoever checks needs the public key as well. If it travels along each time, it counts too: with ML-DSA-44 another 1,312 bytes, with SLH-DSA only 32.</p>
+<h2>Four questions before you choose</h2><ol><li>How <strong>often</strong> is a seal made? A thousand times a second or once a year?</li><li>How much <strong>room</strong> is there? A chip, a website, a wire to a satellite?</li><li>How many <strong>years</strong> must it hold?</li><li>Is its rule <strong>finished</strong>? For ML-DSA and SLH-DSA it is. For FN-DSA it was still being written in December 2026.</li></ol>
+<h2>Do others measure the same?</h2><p><a href="https://blog.cloudflare.com/ml-dsa-will-have-to-do/" rel="noopener">Cloudflare</a> publishes numbers as well. There ML-DSA is also the quick one, FN-DSA needs about three times as long for sealing (we: almost four), and SLH-DSA about 14,000 times (we: 16,000). Different processors, the same picture.</p>
+<h2>Where you have met this</h2><p>The three names come from <a href="/academy/pqc-zero/new-seals/">Three new seals</a>. A notebook in which every seal stays for ever is built in <a href="/academy/chain-zero/signed-entry/">Signed entry</a>.</p>
+<div class="ac-remember"><p>There is no best seal. How often, how much room, how many years, is the rule finished?</p></div>
+<p class="ac-can">Choose a seal for a job and give the reason with measured numbers. Next: where they are already in use.</p></div>
+<h2>Try it</h2>
+<div id="ac-widget"><noscript>This part needs JavaScript.</noscript></div>
+<h2>Tasks</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Lesson complete: <strong>scale read ✓</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/pq-seals/short-seal/">← The short seal: the way to the nearest crossing</a><a class="btn primary" href="/academy/pq-seals/out-in-the-world/">Out in the world: who seals in the new way already? →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "pq-seals", "slug": "seals-on-the-scale", "badge": "Weigher of seals", "bonus": 50, "widget": {"name": "s0-scale", "opts": {}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "Which of the new seals is the lightest, without the key?", "level": 1, "options": ["ML-DSA-44", "FN-DSA-512", "SLH-DSA-128s"], "digest": "4db5deff3c7938d500eb131ea4e3e8ee09e5a6b60881d343c94faa5e1ae967c7"}, {"id": "t2", "type": "input", "points": 10, "q": "One ML-DSA seal weighs 2,420 bytes. You send five sealed photos. How many bytes do the seals add?", "hint": "5 × 2,000 and 5 × 420.", "example": "<p>Three photos.</p><ol><li>3 × 2,000 = 6,000.</li><li>3 × 420 = 1,260.</li><li>Together <b>7,260</b>.</li></ol>", "level": 2, "kind": "num", "digest": "88927393a6e11ee8e6bb5f098e6bae175ec974629abfef2448c03391e51ca511"}, {"id": "t3", "type": "input", "points": 10, "q": "A visitor to a website gets the seal (2,420 bytes) and the public key (1,312 bytes). How many bytes is that together?", "hint": "2,420 + 1,312.", "example": "<p>SLH-DSA: seal 7,856, key 32.</p><ol><li>7,856 + 32 = <b>7,888</b>.</li><li>The key hardly matters here.</li></ol>", "level": 2, "kind": "num", "digest": "df527f7df86dfa940d2f871f7bd926d7efaa4e857c199aa47ba3f336a302c7d5"}, {"id": "t4", "type": "choice", "points": 15, "q": "The program of a lift is sealed once a year. The lift will run for 40 years. The rule must be finished. Which seal do you take?", "hint": "Go through the four questions: how often, how much room, how many years, is the rule finished?", "explain": "Once a year 0.7 seconds disturb nobody.", "example": "<p>A messenger with thousands of seals a second.</p><ol><li>How often: very often, SLH-DSA is out.</li><li>Rule finished: FN-DSA is out for now.</li><li><b>ML-DSA</b> remains.</li></ol>", "level": 2, "options": ["SLH-DSA: slow, but it stands on fingerprints alone", "FN-DSA: it is the shortest", "Ed25519: it has proved itself"], "digest": "95d0207580180c60ed9700ef8798773b5b65f7790d0ab3bdc7d7b02e6618af29"}, {"id": "t5", "type": "code", "points": 20, "q": "Weigh the parcel. <span class=\"c0-more\">The function gets the weight of the seal and of the key. For now it puts only the seal on the scale. Add <code>key</code>.</span>", "hint": "<code>seal + key</code>", "example": "<p>Apples 700 grams, bag 20 grams.</p><ol><li>Both lie on the scale.</li><li>700 + 20 = <b>720</b>.</li></ol>", "level": 3, "starter": {"py": "def weight(seal, key):\n    return seal                    # fix this line\n", "js": "function weight(seal, key) {\n  return seal;                     // fix this line\n}\n"}, "check": {"fn": "weight", "cases": [[[2420, 1312], 3732], [[7856, 32], 7888], [[64, 32], 96]]}}, {"id": "t6", "type": "code", "points": 20, "q": "Find the lightest. <span class=\"c0-more\">The program goes through the list and remembers the lightest seal so far in <code>best</code>. When it finds a lighter one, it should remember it. For now it simply keeps the old one. Write <code>s</code>.</span>", "hint": "<code>best = s</code>", "example": "<p>Prices in three shops: 9, 5, 7.</p><ol><li>Remember 9.</li><li>5 is less: remember 5.</li><li>7 is not less. The answer: <b>5</b>.</li></ol>", "level": 3, "starter": {"py": "def lightest(sizes):\n    best = sizes[0]\n    for s in sizes:\n        if s < best:\n            best = best            # fix this line\n    return best\n", "js": "function lightest(sizes) {\n  let best = sizes[0];\n  for (const s of sizes) {\n    if (s < best) {\n      best = best;                 // fix this line\n    }\n  }\n  return best;\n}\n"}, "check": {"fn": "lightest", "cases": [[[[2420, 656, 7856]], 656], [[[64]], 64], [[[9, 5, 7, 3]], 3]]}}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Proof-first safety tools.</p>
+      </div>
+      <div>
+        <div class="colhead">Fix an error</div>
+        <a href="/guides/repair-corrupted-zip/">Corrupted ZIP file</a>
+        <a href="/guides/zip-file-wont-open/">A ZIP that will not open</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/guides/compressed-zipped-folder-is-invalid/">“Compressed (zipped) Folder is invalid”</a>
+        <a href="/guides/7-zip-errors/">7-Zip error messages</a>
+        <a href="/guides/tar-gz-errors/">tar / gzip: unexpected end of file</a>
+        <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
+        <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Repair a file</div>
+        <a href="/engine/structural-repair/">ZIP, TAR, GZIP, ISO repair</a>
+        <a href="/engine/repair-pdf/">Repair a PDF</a>
+        <a href="/engine/recover-office-documents/">Recover DOCX, XLSX, PPTX</a>
+        <a href="/engine/recover-sqlite-database/">Recover a SQLite database</a>
+        <a href="/engine/7z-recovery/">Recover a 7z archive</a>
+        <a href="/engine/open-rar-online/">Open a RAR file online</a>
+        <a href="/engine/check-file-integrity/">Check if a file is corrupted</a>
+        <a href="/tools/">All browser tools</a>
+      </div>
+      <div>
+        <div class="colhead">Products</div>
+        <a href="/studio/engine/">Full engine — free in your browser</a>
+        <a href="/engine/">How the engine works</a>
+        <a href="/recovery.html">Verified ZIP recovery</a>
+        <a href="/mobile.html">VERAQIS Archiver for Android</a>
+        <a href="/studio/">VERAQIS Studio (in-browser)</a>
+        <a href="/download.html">Downloads &amp; release status</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <div class="colhead">Evidence</div>
+        <a href="/reference/evidence-model/">Evidence model</a>
+        <a href="/testing.html">Test record</a>
+        <a href="/research/">Research</a>
+        <a href="/formats/zip/">ZIP format reference</a>
+        <a href="/formats/">All format references</a>
+        <a href="/play/">Archive safety games</a>
+        <a href="/reference/">Reference &amp; glossary</a>
+        <a href="/reports.html">Reports &amp; verification</a>
+      </div>
+      <div>
+        <div class="colhead">Company</div>
+        <a href="/about.html">About VERAQIS</a>
+        <a href="/contact.html">Contact / Support</a>
+        <a href="/security.html">Security</a>
+        <a href="/changelog.html">Changelog</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · offline-first, no telemetry · <span class="mono">v0.2.1 beta</span> ·
+      this site is statically hosted and does not upload files or send telemetry.
+      <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>

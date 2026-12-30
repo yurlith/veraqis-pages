@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Дерево печатей: одна запись из миллиона | VERAQIS Academy</title>
+<meta name="description" content="Двадцать коротких печатей докажут, что твоя запись есть в книге на миллион строк. Саму книгу присылать не придётся." />
+<link rel="canonical" href="https://veraqis.tech/academy/ru/chain-zero/tree-of-seals/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/chain-zero/tree-of-seals/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/chain-zero/tree-of-seals/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/chain-zero/tree-of-seals/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Дерево печатей: одна запись из миллиона" />
+<meta property="og:description" content="Двадцать коротких печатей докажут, что твоя запись есть в книге на миллион строк. Саму книгу присылать не придётся." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/ru/chain-zero/tree-of-seals/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Академия", "item": "https://veraqis.tech/academy/ru/"}, {"@type": "ListItem", "position": 3, "name": "Блокчейн без криптовалют", "item": "https://veraqis.tech/academy/ru/chain-zero/"}, {"@type": "ListItem", "position": 4, "name": "Дерево печатей: одна запись из миллиона", "item": "https://veraqis.tech/academy/ru/chain-zero/tree-of-seals/"}]}, {"@type": "LearningResource", "name": "Дерево печатей: одна запись из миллиона", "description": "Двадцать коротких печатей докажут, что твоя запись есть в книге на миллион строк. Саму книгу присылать не придётся.", "inLanguage": "ru", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Блокчейн без криптовалют", "url": "https://veraqis.tech/academy/ru/chain-zero/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Перейти к содержимому</a>
+<header class="vh"><nav aria-label="Главное меню">
+<a class="vlogo" href="/ru/" aria-label="VERAQIS, главная"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/ru/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Курсы</span></a><a href="/academy/ru/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D-лаб</span></a><a href="/play/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Игры</span></a><a href="/news/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>Новости</span></a><a href="/tools/" hreflang="en"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Сервисы <small class="ven">EN</small></span></a></div>
+<div class="vactions"><a href="/academy/chain-zero/tree-of-seals/" hreflang="en" lang="en" aria-label="EN: English version" title="English version">EN</a>
+<a class="vlogin" href="/academy/ru/profile/#login" data-in="Профиль"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9z M3.5 21q0-6 8.5-6t8.5 6"/></svg><span>Войти</span></a>
+<a href="/ru/#catalog" aria-label="Поиск в каталоге"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Меню" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Меню</span></button><a class="vfallback" href="/ru/#catalog">Все</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">Все разделы</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Закрыть">×</button></div><div class="vmenu"><a href="/ru/"><span>Главная</span></a><a href="/ru/#catalog"><span>Найти тему</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Учиться</p><div class="vmenu"><a href="/academy/ru/"><span>Все курсы</span></a><a href="/academy/ru/path/"><span>Путь: уроки и игра</span></a><a href="/academy/ru/computer-zero/lamp-and-bit/"><span>Первый урок</span></a><a href="/academy/ru/qc-lab/lab3d/"><span>3D-лаборатория</span></a><a href="/academy/ru/qc-lab/q100/"><span>Симулятор Q100</span></a><a href="/academy/ru/code/"><span>Код: Python и JavaScript</span></a><a href="/academy/ru/practice/"><span>Задание дня и тренировка</span></a><a href="/academy/ru/profile/"><span>Мой прогресс</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Практика и игры</p><div class="vmenu"><a href="/play/neon-rift/ru/"><span>Neon Rift</span></a><a href="/play/ru/#arcade"><span>Мини-игры</span></a><a href="/chain/ru/"><span>Тестовый блокчейн</span></a><a href="/chain/ru/requests/"><span>Запросы к блокчейну</span></a><a href="/chain/ru/quantum/"><span>Квантовые атаки на блокчейн</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Сервисы</p><div class="vmenu"><a href="/studio/engine/" hreflang="en"><span>Восстановить файлы</span> <small class="ven">EN</small></a><a href="/contracts/"><span>Условия приёмки</span></a><a href="/contracts/builder/ru/"><span>Бесплатные смарт-контракты</span></a><a href="/contracts/check/ru/"><span>Проверка смарт-контракта</span></a><a href="/mobile.html" hreflang="en"><span>Приложение для Android</span> <small class="ven">EN</small></a><a href="/download.html" hreflang="en"><span>Скачать</span> <small class="ven">EN</small></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Знания и помощь</p><div class="vmenu"><a href="/news/ru/"><span>Новости</span></a><a href="/articles/ru/"><span>Статьи, одна в день</span></a><a href="/guides/" hreflang="en"><span>Инструкции</span> <small class="ven">EN</small></a><a href="/research/" hreflang="en"><span>Исследования</span> <small class="ven">EN</small></a><a href="/docs.html" hreflang="en"><span>Документация</span> <small class="ven">EN</small></a><a href="/sqlite/" hreflang="en"><span>SQLite</span> <small class="ven">EN</small></a><a href="/archives/" hreflang="en"><span>Архивы</span> <small class="ven">EN</small></a><a href="/contact.html" hreflang="en"><span>Контакты</span> <small class="ven">EN</small></a><a href="/privacy.html" hreflang="en"><span>Конфиден­циальность</span> <small class="ven">EN</small></a></div></div>
+</div></div><script type="module" src="/assets/account.js"></script></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/ru/chain-zero/">Блокчейн без криптовалют</a> · урок 3 / 17</p>
+<h1>Дерево печатей: одна запись из миллиона</h1>
+<p class="lead">Двадцать коротких печатей докажут, что твоя запись есть в книге на миллион строк. Саму книгу присылать не придётся.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/chain/tree-of-seals.jpg" alt="Пятнадцать сургучных печатей на тёмном камне соединены нитями, как дерево: внизу восемь, наверху одна. От одной нижней печати к верхней ведёт золотая дорога." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">Золотая — дорога наверх. Чтобы её проверить, хватит трёх зелёных печатей.</figcaption></figure>
+<div class="ac-story"><p class="who">Зачем это нужно</p><p>Телефону нужно проверить одну строку огромной книги. В ней миллион строк, и в телефон она не помещается. О чём попросить?</p><p><a href="#ac-widget">Хочешь сначала руками? Поднимись по дереву ↓</a></p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>Футбольный кубок. В первом круге играют соседи, победители встречаются в следующем, и наверху остаётся одно имя. Теперь вместо матча поставь пресс: две печати входят, одна выходит. На самом верху — одна печать на всех.</p></div>
+<div class="ac-tiny"><p>Четыре записи: 5, 8, 4, 1. Соседей кладём под пресс: 3 × левый + правый.</p><p class="ac-formula">5, 8 → 23 &nbsp; 4, 1 → 13<br>23, 13 → 82</p><p>Верхняя печать — 82. Чтобы доказать четвёрку, нужно показать всего две вещи: её соседа 1 и печать 23.</p></div>
+<h2>Как зовут это дерево</h2><p>Называется оно <strong>деревом Меркла</strong> — по имени Ральфа Меркла, который его придумал. Печать на самом верху зовут <strong>корень</strong>. (У программистов деревья растут корнем вверх.) Корень кладут в блок — и этим одним движением запечатаны сразу все записи.</p><h2>Как работает доказательство</h2><p>Корень ты знаешь: он известен всем. Кто-то утверждает: «В книге есть четвёрка». Он даёт тебе печати, которые лежат <em>рядом с дорогой</em> от четвёрки наверх. Прессуешь ты сам, шаг за шагом. Вышел в конце корень — запись правда там. Соврали — выйдет другое число.</p><h2>Почему хватает так мало</h2><p>Каждый шаг наверх делит толпу пополам. Восемь записей: 4, 2, 1 — три шага. Тысяча — десять шагов. Миллион — двадцать. Миллиард — всего тридцать. Книга стала в тысячу раз длиннее, а доказательство выросло на десять печатей.</p><h2>Второе доказательство: ничего не убрали</h2><p>Дерево умеет и другое. Если ты помнишь вчерашний корень, несколько печатей докажут, что сегодняшнее дерево целиком содержит вчерашнее, а новые записи добавились только в конец. Дописать хранитель может, забрать назад — нет.</p><h2>Мелочь для внимательных</h2><p>В нашей игрушке запись и внутренняя печать выглядят одинаково. Обманщик мог бы выдать внутреннюю печать за запись. Настоящее правило этого не даёт: перед прессом к записи приписывают впереди 0, а к паре печатей — 1.</p><h2>Где это было на самом деле</h2><p>У каждого сайта есть паспорт — сертификат. В 2011 году посторонний проник в голландскую фирму DigiNotar, которая выдавала такие паспорта, и наделал не меньше 531 фальшивого. Фирма этого не пережила. Ответом стала <strong>Certificate Transparency</strong>, «прозрачность сертификатов»: каждый новый паспорт заносят в открытые книги, которые устроены как деревья Меркла и могут только расти. Владелец сайта может посмотреть, не выписал ли кто паспорт на его имя. Один только Let’s Encrypt в конце 2025 года выдавал около десяти миллионов в день. В феврале 2026 года он выключил старые книги и заменил их более простыми: это обычные файлы, которые может скачать кто угодно. Дерево внутри осталось прежним.</p><p>Обрати внимание: у каждой такой книги <em>один</em> хранитель. Честным его делает дерево, ведь пересчитать может любой. Это идея блокчейна без самого блокчейна.</p><p class="note">Источники: <a href="https://cyberlaw.ccdcoe.org/wiki/DigiNotar_(2011)" rel="noopener">NATO CCDCOE, DigiNotar</a>; <a href="https://datatracker.ietf.org/doc/html/rfc9162" rel="noopener">RFC 9162</a>; <a href="https://letsencrypt.org/2025/08/14/rfc-6962-logs-eol" rel="noopener">Let’s Encrypt, новые книги</a>; <a href="https://letsencrypt.org/2025/12/09/10-years" rel="noopener">Let’s Encrypt, десять лет</a>.</p>
+<div class="ac-remember"><p>Знай корень, попроси печати вдоль дороги, прессуй сам.</p></div>
+<p class="ac-can">Доказать одну запись горсткой печатей. Дальше — а кто её написал?</p></div>
+<h2>Попробуй сам</h2>
+<div id="ac-widget"><noscript>Для этой части нужен JavaScript.</noscript></div>
+<h2>Задания</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Урок пройден: <strong>запись доказана ✓</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/ru/chain-zero/chained-pages/">← Страницы в цепи: каждая помнит предыдущую</a><a class="btn primary" href="/academy/ru/chain-zero/signed-entry/">Запись с подписью: кто это написал? →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "chain-zero", "slug": "tree-of-seals", "badge": "Верхолаз", "bonus": 50, "widget": {"name": "b0-tree", "opts": {}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "Восемь записей под одним корнем. Что тебе нужно получить, чтобы проверить одну?", "level": 1, "options": ["Все остальные семь", "Три печати рядом с её дорогой", "Ничего, хватит корня"], "digest": "4db5deff3c7938d500eb131ea4e3e8ee09e5a6b60881d343c94faa5e1ae967c7"}, {"id": "t2", "type": "input", "points": 10, "q": "Рядом лежат записи 6 и 9. Что выдаст пресс? (3 × левая + правая.)", "hint": "Слева 6, справа 9.", "example": "<p>4 и 1.</p><ol><li>3 × 4 = 12.</li><li>12 + 1 = <b>13</b>.</li></ol>", "level": 2, "kind": "num", "digest": "9566fd733a2e1765df164b5fd107ae3721ba65fbf169263dc3728548b21fdecc"}, {"id": "t3", "type": "input", "points": 10, "q": "Четыре записи: 3, 1, 2, 5. Каким будет корень?", "hint": "Сначала две нижние пары, потом два результата.", "example": "<p>Записи 1, 2, 1, 1.</p><ol><li>1, 2 → 5.</li><li>1, 1 → 4.</li><li>5, 4 → <b>19</b>.</li></ol>", "level": 2, "kind": "num", "digest": "98847411eb10671c8aaad120e2aee6c0fbbacec84e95845d82beebf5bced4253"}, {"id": "t4", "type": "input", "points": 10, "q": "Проверь доказательство. Запись — 7. Рядом с ней справа лежит 2. Этажом выше слева лежит печать 15. Какой корень должен получиться?", "hint": "Следи за сторонами: на 3 умножают то, что слева.", "example": "<p>Запись 4, справа от неё 1, потом слева 23.</p><ol><li>4, 1 → 13.</li><li>23, 13 → 69 + 13 = <b>82</b>.</li></ol>", "level": 2, "kind": "num", "digest": "8e2424c54b99f5b52954055017d82b33e54e9d073db7c2c47bbc51c84eb85f8c"}, {"id": "t5", "type": "input", "points": 10, "q": "В книге 1024 записи. Сколько печатей в доказательстве одной записи?", "hint": "Дели пополам, пока не останется одна, и считай, сколько раз делил.", "example": "<p>32 записи.</p><ol><li>32 → 16 → 8 → 4 → 2 → 1.</li><li>Делили <b>5</b> раз.</li></ol>", "level": 2, "kind": "num", "digest": "96f2eeab4abef173c481c226c8c95c2deb66c46fff23e37b9bc36b036ea81ce1"}, {"id": "t6", "type": "code", "points": 20, "q": "Вырасти дерево. <span class=\"c0-more\">На входе нижний ряд, например <code>[5, 8, 4, 1]</code>. Программа прессует соседей ряд за рядом, пока не останется одна печать. Но сейчас она прессует каждую печать с самой собой.</span>", "hint": "Сосед места <code>i</code> стоит на месте <code>i + 1</code>.", "example": "<p>Сложим соседей в [1, 2, 3, 4].</p><ol><li>i = 0: места 0 и 1, значит 1 + 2 = 3.</li><li>i = 2: места 2 и 3, значит 3 + 4 = 7.</li><li>Получилось <b>[3, 7]</b>.</li></ol>", "level": 3, "starter": {"py": "def join(a, b):\n    return (3 * a + b) % 100\n\ndef root(row):\n    while len(row) > 1:\n        up = []\n        for i in range(0, len(row), 2):\n            up.append(join(row[i], row[i]))      # допиши эту строку\n        row = up\n    return row[0]\n", "js": "function join(a, b) {\n  return (3 * a + b) % 100;\n}\n\nfunction root(row) {\n  while (row.length > 1) {\n    const up = [];\n    for (let i = 0; i < row.length; i += 2) {\n      up.push(join(row[i], row[i]));      // допиши эту строку\n    }\n    row = up;\n  }\n  return row[0];\n}\n"}, "check": {"fn": "root", "cases": [[[[5, 8, 4, 1]], 82], [[[3, 1, 2, 5]], 41], [[[6, 9]], 27], [[[1, 2, 3, 4, 5, 6, 7, 8]], 76]]}}, {"id": "t7", "type": "code", "points": 20, "q": "Проверь доказательство. <span class=\"c0-more\">Доказательство — список шагов вроде <code>[\"R\", 2]</code>: печать 2 лежит справа. Если стоит <code>\"L\"</code>, она слева. Случай «слева» готов. А когда чужая печать справа, твоя должна стоять слева.</span>", "hint": "Сначала левая, потом правая: <code>join(now, seal)</code>.", "explain": "То же самое делают настоящие программы, только с SHA-256 вместо нашего пресса.", "example": "<p>Запись 5, шаг [\"R\", 8].</p><ol><li>Восьмёрка справа, значит, 5 слева.</li><li>join(5, 8) = <b>23</b>.</li></ol>", "level": 3, "starter": {"py": "def join(a, b):\n    return (3 * a + b) % 100\n\ndef proven(entry, proof, top):\n    now = entry\n    for side, seal in proof:\n        if side == \"L\":\n            now = join(seal, now)\n        else:\n            now = seal      # допиши эту строку\n    return now == top\n", "js": "function join(a, b) {\n  return (3 * a + b) % 100;\n}\n\nfunction proven(entry, proof, top) {\n  let now = entry;\n  for (const [side, seal] of proof) {\n    if (side === \"L\") {\n      now = join(seal, now);\n    } else {\n      now = seal;      // допиши эту строку\n    }\n  }\n  return now === top;\n}\n"}, "check": {"fn": "proven", "cases": [[[4, [["R", 1], ["L", 23]], 82], true], [[9, [["R", 1], ["L", 23]], 82], false], [[7, [["R", 2], ["L", 15]], 68], true]]}}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/ru/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Инструменты безопасности, где всё доказуемо.</p>
+      </div>
+            <div>
+        <div class="colhead">Исправить ошибку</div>
+        <a href="/guides/repair-corrupted-zip/" hreflang="en">Повреждённый ZIP-файл</a>
+        <a href="/guides/zip-file-wont-open/" hreflang="en">ZIP не открывается</a>
+        <a href="/guides/central-directory-not-found/" hreflang="en">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/" hreflang="en">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/" hreflang="en">Unexpected end of archive</a>
+        <a href="/tools/zip-checker/" hreflang="en">Проверить ZIP в браузере</a>
+        <a href="/guides/" hreflang="en">Все руководства</a>
+      </div>
+      <div>
+        <div class="colhead">Продукты</div>
+        <a href="/studio/engine/" hreflang="en">Полный движок — бесплатно в браузере</a>
+        <a href="/engine/" hreflang="en">Как работает движок</a>
+        <a href="/recovery.html" hreflang="en">Проверяемое восстановление ZIP</a>
+        <a href="/mobile.html" hreflang="en">VERAQIS Archiver для Android</a>
+        <a href="/studio/" hreflang="en">VERAQIS Studio (в браузере)</a>
+        <a href="/download.html" hreflang="en">Загрузки и статус релизов</a>
+        <a href="/pricing.html" hreflang="en">Цены</a>
+      </div>
+      <div>
+        <div class="colhead">Доказательства</div>
+        <a href="/reference/evidence-model/" hreflang="en">Модель доказательств</a>
+        <a href="/testing.html" hreflang="en">Журнал тестов</a>
+        <a href="/research/" hreflang="en">Исследования</a>
+        <a href="/formats/zip/" hreflang="en">Справочник по формату ZIP</a>
+        <a href="/formats/" hreflang="en">Все справочники форматов</a>
+        <a href="/play/ru/">Игры о безопасности архивов</a>
+        <a href="/reference/" hreflang="en">Справочник и глоссарий</a>
+        <a href="/reports.html" hreflang="en">Отчёты и проверка</a>
+      </div>
+      <div>
+        <div class="colhead">Компания</div>
+        <a href="/about.html" hreflang="en">О VERAQIS</a>
+        <a href="/contact.html" hreflang="en">Контакты и поддержка</a>
+        <a href="/security.html" hreflang="en">Безопасность</a>
+        <a href="/changelog.html" hreflang="en">Журнал изменений</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · <span class="mono">v0.2.1 beta</span></p>
+  </div>
+</footer>
+</body>
+</html>

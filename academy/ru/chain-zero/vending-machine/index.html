@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Автомат с газировкой: программа в тетради | VERAQIS Academy</title>
+<meta name="description" content="До сих пор строки в тетрадь писали люди. Теперь в ней поселится автомат: он действует по своему правилу, и уговорить его нельзя." />
+<link rel="canonical" href="https://veraqis.tech/academy/ru/chain-zero/vending-machine/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/chain-zero/vending-machine/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/chain-zero/vending-machine/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/chain-zero/vending-machine/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Автомат с газировкой: программа в тетради" />
+<meta property="og:description" content="До сих пор строки в тетрадь писали люди. Теперь в ней поселится автомат: он действует по своему правилу, и уговорить его нельзя." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/ru/chain-zero/vending-machine/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Академия", "item": "https://veraqis.tech/academy/ru/"}, {"@type": "ListItem", "position": 3, "name": "Блокчейн без криптовалют", "item": "https://veraqis.tech/academy/ru/chain-zero/"}, {"@type": "ListItem", "position": 4, "name": "Автомат с газировкой: программа в тетради", "item": "https://veraqis.tech/academy/ru/chain-zero/vending-machine/"}]}, {"@type": "LearningResource", "name": "Автомат с газировкой: программа в тетради", "description": "До сих пор строки в тетрадь писали люди. Теперь в ней поселится автомат: он действует по своему правилу, и уговорить его нельзя.", "inLanguage": "ru", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Блокчейн без криптовалют", "url": "https://veraqis.tech/academy/ru/chain-zero/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Перейти к содержимому</a>
+<header class="vh"><nav aria-label="Главное меню">
+<a class="vlogo" href="/ru/" aria-label="VERAQIS, главная"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/ru/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Курсы</span></a><a href="/academy/ru/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D-лаб</span></a><a href="/play/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Игры</span></a><a href="/news/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>Новости</span></a><a href="/tools/" hreflang="en"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Сервисы <small class="ven">EN</small></span></a></div>
+<div class="vactions"><a href="/academy/chain-zero/vending-machine/" hreflang="en" lang="en" aria-label="EN: English version" title="English version">EN</a>
+<a class="vlogin" href="/academy/ru/profile/#login" data-in="Профиль"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9z M3.5 21q0-6 8.5-6t8.5 6"/></svg><span>Войти</span></a>
+<a href="/ru/#catalog" aria-label="Поиск в каталоге"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Меню" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Меню</span></button><a class="vfallback" href="/ru/#catalog">Все</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">Все разделы</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Закрыть">×</button></div><div class="vmenu"><a href="/ru/"><span>Главная</span></a><a href="/ru/#catalog"><span>Найти тему</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Учиться</p><div class="vmenu"><a href="/academy/ru/"><span>Все курсы</span></a><a href="/academy/ru/path/"><span>Путь: уроки и игра</span></a><a href="/academy/ru/computer-zero/lamp-and-bit/"><span>Первый урок</span></a><a href="/academy/ru/qc-lab/lab3d/"><span>3D-лаборатория</span></a><a href="/academy/ru/qc-lab/q100/"><span>Симулятор Q100</span></a><a href="/academy/ru/code/"><span>Код: Python и JavaScript</span></a><a href="/academy/ru/practice/"><span>Задание дня и тренировка</span></a><a href="/academy/ru/profile/"><span>Мой прогресс</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Практика и игры</p><div class="vmenu"><a href="/play/neon-rift/ru/"><span>Neon Rift</span></a><a href="/play/ru/#arcade"><span>Мини-игры</span></a><a href="/chain/ru/"><span>Тестовый блокчейн</span></a><a href="/chain/ru/requests/"><span>Запросы к блокчейну</span></a><a href="/chain/ru/quantum/"><span>Квантовые атаки на блокчейн</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Сервисы</p><div class="vmenu"><a href="/studio/engine/" hreflang="en"><span>Восстановить файлы</span> <small class="ven">EN</small></a><a href="/contracts/"><span>Условия приёмки</span></a><a href="/contracts/builder/ru/"><span>Бесплатные смарт-контракты</span></a><a href="/contracts/check/ru/"><span>Проверка смарт-контракта</span></a><a href="/mobile.html" hreflang="en"><span>Приложение для Android</span> <small class="ven">EN</small></a><a href="/download.html" hreflang="en"><span>Скачать</span> <small class="ven">EN</small></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Знания и помощь</p><div class="vmenu"><a href="/news/ru/"><span>Новости</span></a><a href="/articles/ru/"><span>Статьи, одна в день</span></a><a href="/guides/" hreflang="en"><span>Инструкции</span> <small class="ven">EN</small></a><a href="/research/" hreflang="en"><span>Исследования</span> <small class="ven">EN</small></a><a href="/docs.html" hreflang="en"><span>Документация</span> <small class="ven">EN</small></a><a href="/sqlite/" hreflang="en"><span>SQLite</span> <small class="ven">EN</small></a><a href="/archives/" hreflang="en"><span>Архивы</span> <small class="ven">EN</small></a><a href="/contact.html" hreflang="en"><span>Контакты</span> <small class="ven">EN</small></a><a href="/privacy.html" hreflang="en"><span>Конфиден­циальность</span> <small class="ven">EN</small></a></div></div>
+</div></div><script type="module" src="/assets/account.js"></script></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/ru/chain-zero/">Блокчейн без криптовалют</a> · урок 9 / 17</p>
+<h1>Автомат с газировкой: программа в тетради</h1>
+<p class="lead">До сих пор строки в тетрадь писали люди. Теперь в ней поселится автомат: он действует по своему правилу, и уговорить его нельзя.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/chain/vending-machine.jpg" alt="Небольшой красный автомат с разноцветными банками на тёмном столе. Слева латунные шестерёнки, справа раскрытая книга записей." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">Он знает своё правило, взяток не берёт и всё записывает.</figcaption></figure>
+<div class="ac-story"><p class="who">Зачем это нужно</p><p>Двое, которые друг другу не доверяют, хотят обменяться. Кто отдаст первым? А если между ними поставить автомат, устройство которого оба заранее прочитали?</p><p><a href="#ac-widget">Хочешь сначала руками? Попробуй обмануть автомат ↓</a></p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>Автомат с напитками в школьном коридоре. Бросаешь жетоны, жмёшь кнопку — падает банка. Ни продавца, ни споров. Жетонов мало — ничего не будет. С директором автомат обходится точно так же, как с тобой.</p></div>
+<div class="ac-tiny"><p>Весь автомат — несколько чисел и одно правило:</p><p class="ac-formula">paid = 2, cans = 3</p><p>Нажали кнопку: заплачено хотя бы 2? Банки ещё есть? Тогда paid становится 0, а cans — 2. Иначе ничего не меняется.</p></div>
+<h2>Его называют смарт-контрактом</h2><p>Программа, которая лежит в общей книге, называется <strong>смарт-контракт</strong>, буквально «умный договор». Она не умная и не договор в юридическом смысле. Это автомат. Ты отправляешь ему подписанную строку «нажать кнопку», и программу выполняет у себя <em>каждая</em> проверяющая машина. Результат у всех должен сойтись, иначе страница не считается.</p><h2>Состояние, функция, событие</h2><p>То, что автомат помнит, — его <strong>состояние</strong>: сколько заплачено, сколько осталось банок. То, что можно нажать, — <strong>функция</strong>. А когда что-то случилось, автомат звякает и печатает строчку на ленте, например «Продано 1». Это <strong>событие</strong>. Программы снаружи слушают ленту, и им не нужно каждый раз перечитывать всю книгу.</p><h2>Всё или ничего</h2><p>Допустим, в функции пять шагов, а четвёртый не получился. Тогда отменяются и первые три, как будто никто ничего не нажимал. Обмена наполовину не бывает: либо каждый получил своё, либо всё осталось как было. Пожалуй, это самое полезное его свойство.</p><h2>Чего автомату нельзя</h2><p>Бросать кости, смотреть на собственные часы, скачивать страницу из интернета. У каждой проверяющей машины вышло бы что-то своё, и договориться они не смогли бы никогда. Поэтому смарт-контракт знает только то, что написано в книге. Как туда попадают новости снаружи, расскажет урок 11.</p><h2>Тормоз</h2><p>А если программа побежит по кругу и не остановится? Зависнут сразу все машины. Угадать это заранее по любой программе невозможно. Поэтому за каждый шаг берут маленькую плату, её считают в единицах под названием <strong>газ</strong>. Ты заранее говоришь, сколько готов потратить. Кончился газ — автомат встаёт: все изменения отменяются, а плата пропала, ведь работу машины действительно сделали. В Ethereum самая простая запись стоит 21 000 единиц, а с декабря 2025 года одна запись может потратить не больше 16 777 216.</p><h2>Попробуй на настоящем</h2><p>В конце практики ты положишь в нашу тренировочную сеть настоящий контракт. Она работает прямо на этой странице, с четырьмя проверяющими машинами. Другие ждут тебя <a href="/chain/ru/">в тестовом блокчейне</a>.</p><h2>Где это было на самом деле</h2><p>Сравнение с торговым автоматом придумал Ник Сабо в 1997 году, задолго до первого блокчейна с программами. А вот настоящее применение: в сентябре 2017 года страховая компания AXA выпустила fizzy. Купил такую страховку на рейс — и если самолёт сильно опоздал, деньги приходили сами, без заявлений и споров. Автомат работал. И всё-таки в конце 2019 года его закрыли: желающих оказалось слишком мало. Запомни это. Если что-то работает само, это ещё не значит, что оно кому-то нужно.</p><p class="note">Источники: <a href="https://www.fon.hum.uva.nl/rob/Courses/InformationInSpeech/CDROM/Literature/LOTwinterschool2006/szabo.best.vwh.net/idea.html" rel="noopener">Ник Сабо, 1997</a>; <a href="https://ethereum.org/en/developers/docs/gas/" rel="noopener">ethereum.org, что такое газ</a>; <a href="https://ethereum.org/roadmap/fusaka.md" rel="noopener">ethereum.org, обновление декабря 2025 года</a>; <a href="https://www.artificiallawyer.com/2020/10/08/axa-scraps-fizzy-insurance-smart-contract-but-still-interested-in-the-tech/" rel="noopener">Artificial Lawyer, 2020</a>.</p>
+<div class="ac-remember"><p>Правило видно всем, выполняют его все, и всегда — либо всё, либо ничего.</p></div>
+<p class="ac-can">Читать состояние автомата и объяснить отказ и газ. Дальше — автоматы, в которых ошибка.</p></div>
+<h2>Попробуй сам</h2>
+<div id="ac-widget"><noscript>Для этой части нужен JavaScript.</noscript></div>
+<h2>Задания</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Урок пройден: <strong>продано 1 ✓</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/ru/chain-zero/who-may-join/">← Кого пускать? Открытые, закрытые и что между ними</a><a class="btn primary" href="/academy/ru/chain-zero/broken-machine/">Сломанный автомат: знаменитые ошибки и как их чинят →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "chain-zero", "slug": "vending-machine", "badge": "Мастер автоматов", "bonus": 50, "widget": {"name": "b0-vend", "opts": {}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "Что такое смарт-контракт?", "level": 1, "options": ["Бумага, которую подписал юрист", "Программа в общей книге, которую выполняет каждая проверяющая машина", "Очень умный робот"], "digest": "4db5deff3c7938d500eb131ea4e3e8ee09e5a6b60881d343c94faa5e1ae967c7"}, {"id": "t2", "type": "input", "points": 10, "q": "Банка стоит 2 жетона. Ты бросаешь 5 жетонов и трижды жмёшь кнопку. Сколько банок выпадет?", "hint": "После каждой банки спроси снова: заплачено ещё достаточно?", "example": "<p>3 жетона, нажали дважды.</p><ol><li>Первое нажатие: 3 ≥ 2, банка падает, остаётся 1.</li><li>Второе: 1 мало, отказ.</li><li><b>1</b> банка.</li></ol>", "level": 2, "kind": "num", "digest": "1e8fd1abbc443588139e2c9f3b9e7fad78ae55be34a87d322264c11e41da3534"}, {"id": "t3", "type": "choice", "points": 10, "q": "Игра хочет, чтобы контракт сам бросал кость, на каждой машине отдельно. Почему так не выйдет?", "level": 2, "options": ["Компьютеры не умеют считать до шести", "У каждой машины выпадет своё, и они не смогут договориться", "Это слишком медленно"], "digest": "bcc70488ce7758e23d4e32d47efbea2d20ca98a210cb93e8f4f58ae5c1201d91"}, {"id": "t4", "type": "input", "points": 10, "q": "Любая запись начинается с 21 000 единиц. Потом программа 40 раз проходит цикл, каждый проход стоит 15 единиц. Сколько единиц всего?", "hint": "Сначала цикл: 40 × 15.", "example": "<p>10 проходов по 20 единиц.</p><ol><li>10 × 20 = 200.</li><li>21 000 + 200 = <b>21 200</b>.</li></ol>", "level": 2, "kind": "num", "digest": "81a4234c25aa93ff3adfd3482c7ef9fe0ee7e10f82a61d3428a32b1b99c3f5e1"}, {"id": "t5", "type": "choice", "points": 10, "q": "Посреди функции кончился газ. Что останется?", "hint": "Машины ведь по-настоящему поработали.", "level": 2, "options": ["Сделанные шаги сохранятся", "Всё отменится, и плата вернётся", "Всё отменится, но плата пропала"], "digest": "f69b1b03a6ad346d2158def026da7d195dabae6c074773882838d5f15e02bb48"}, {"id": "t6", "type": "code", "points": 20, "q": "Кнопка автомата. <span class=\"c0-more\">На входе: сколько заплачено, цена и сколько банок. Чего-то не хватает — всё остаётся как было. Иначе из заплаченного уходит цена, а с полки — одна банка. Пока программа ничего не отнимает.</span>", "hint": "Сначала цена, потом одна банка.", "example": "<p>paid 3, цена 2, банок 5.</p><ol><li>Трёх хватает, банки есть.</li><li>3 − 2 = 1 и 5 − 1 = 4.</li><li>Новое состояние: <b>[1, 4]</b>.</li></ol>", "level": 3, "starter": {"py": "def press(paid, price, cans):\n    if paid < price or cans == 0:\n        return [paid, cans]\n    off = [0, 0]      # допиши эту строку\n    return [paid - off[0], cans - off[1]]\n", "js": "function press(paid, price, cans) {\n  if (paid < price || cans === 0) {\n    return [paid, cans];\n  }\n  const off = [0, 0];      // допиши эту строку\n  return [paid - off[0], cans - off[1]];\n}\n"}, "check": {"fn": "press", "cases": [[[5, 2, 3], [3, 2]], [[1, 2, 3], [1, 3]], [[4, 2, 0], [4, 0]]]}}, {"id": "t7", "type": "code", "points": 20, "q": "Собери тормоз. <span class=\"c0-more\">На входе цена каждого шага и запас газа. Перед каждым шагом программа проверяет, хватит ли газа. Но сама ничего не отнимает. Верни \"готово\" или \"отмена\".</span>", "hint": "После каждого шага газа меньше: минус <code>cost</code>.", "example": "<p>Шаги 3 и 4, газа 6.</p><ol><li>3 помещается, остаётся 3.</li><li>4 уже не помещается.</li><li>Всё отменяется.</li></ol>", "level": 3, "starter": {"py": "def run(costs, gas):\n    for cost in costs:\n        if gas < cost:\n            return \"отмена\"\n        gas = gas      # допиши эту строку\n    return \"готово\"\n", "js": "function run(costs, gas) {\n  for (const cost of costs) {\n    if (gas < cost) {\n      return \"отмена\";\n    }\n    gas = gas;      // допиши эту строку\n  }\n  return \"готово\";\n}\n"}, "check": {"fn": "run", "cases": [[[[5, 5, 5], 15], "готово"], [[[5, 5, 5], 12], "отмена"], [[[1, 9, 4, 4], 14], "отмена"]]}}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/ru/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Инструменты безопасности, где всё доказуемо.</p>
+      </div>
+            <div>
+        <div class="colhead">Исправить ошибку</div>
+        <a href="/guides/repair-corrupted-zip/" hreflang="en">Повреждённый ZIP-файл</a>
+        <a href="/guides/zip-file-wont-open/" hreflang="en">ZIP не открывается</a>
+        <a href="/guides/central-directory-not-found/" hreflang="en">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/" hreflang="en">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/" hreflang="en">Unexpected end of archive</a>
+        <a href="/tools/zip-checker/" hreflang="en">Проверить ZIP в браузере</a>
+        <a href="/guides/" hreflang="en">Все руководства</a>
+      </div>
+      <div>
+        <div class="colhead">Продукты</div>
+        <a href="/studio/engine/" hreflang="en">Полный движок — бесплатно в браузере</a>
+        <a href="/engine/" hreflang="en">Как работает движок</a>
+        <a href="/recovery.html" hreflang="en">Проверяемое восстановление ZIP</a>
+        <a href="/mobile.html" hreflang="en">VERAQIS Archiver для Android</a>
+        <a href="/studio/" hreflang="en">VERAQIS Studio (в браузере)</a>
+        <a href="/download.html" hreflang="en">Загрузки и статус релизов</a>
+        <a href="/pricing.html" hreflang="en">Цены</a>
+      </div>
+      <div>
+        <div class="colhead">Доказательства</div>
+        <a href="/reference/evidence-model/" hreflang="en">Модель доказательств</a>
+        <a href="/testing.html" hreflang="en">Журнал тестов</a>
+        <a href="/research/" hreflang="en">Исследования</a>
+        <a href="/formats/zip/" hreflang="en">Справочник по формату ZIP</a>
+        <a href="/formats/" hreflang="en">Все справочники форматов</a>
+        <a href="/play/ru/">Игры о безопасности архивов</a>
+        <a href="/reference/" hreflang="en">Справочник и глоссарий</a>
+        <a href="/reports.html" hreflang="en">Отчёты и проверка</a>
+      </div>
+      <div>
+        <div class="colhead">Компания</div>
+        <a href="/about.html" hreflang="en">О VERAQIS</a>
+        <a href="/contact.html" hreflang="en">Контакты и поддержка</a>
+        <a href="/security.html" hreflang="en">Безопасность</a>
+        <a href="/changelog.html" hreflang="en">Журнал изменений</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · <span class="mono">v0.2.1 beta</span></p>
+  </div>
+</footer>
+</body>
+</html>

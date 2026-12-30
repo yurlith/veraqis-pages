@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>An answer behind a mask | VERAQIS Academy</title>
+<meta name="description" content="Prove that you know a secret without telling it: with a promise, a question and an answer in disguise. And if the disguise slips, into the bin with it. That is how ML-DSA works." />
+<link rel="canonical" href="https://veraqis.tech/academy/pq-seals/answer-with-a-mask/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/pq-seals/answer-with-a-mask/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/pq-seals/answer-with-a-mask/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/pq-seals/answer-with-a-mask/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="An answer behind a mask" />
+<meta property="og:description" content="Prove that you know a secret without telling it: with a promise, a question and an answer in disguise. And if the disguise slips, into the bin with it. That is how ML-DSA works." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/pq-seals/answer-with-a-mask/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Academy", "item": "https://veraqis.tech/academy/"}, {"@type": "ListItem", "position": 3, "name": "Post-quantum signatures: how a new seal works", "item": "https://veraqis.tech/academy/pq-seals/"}, {"@type": "ListItem", "position": 4, "name": "An answer behind a mask", "item": "https://veraqis.tech/academy/pq-seals/answer-with-a-mask/"}]}, {"@type": "LearningResource", "name": "An answer behind a mask", "description": "Prove that you know a secret without telling it: with a promise, a question and an answer in disguise. And if the disguise slips, into the bin with it. That is how ML-DSA works.", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Post-quantum signatures: how a new seal works", "url": "https://veraqis.tech/academy/pq-seals/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header class="vh"><nav aria-label="Main">
+<a class="vlogo" href="/" aria-label="VERAQIS home"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Courses</span></a><a href="/academy/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D Lab</span></a><a href="/play/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Games</span></a><a href="/news/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>News</span></a><a href="/tools/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Tools</span></a></div>
+<div class="vactions"><a href="/academy/ru/pq-seals/answer-with-a-mask/" hreflang="ru" lang="ru" aria-label="RU: Русская версия" title="Русская версия">RU</a>
+<a class="vlogin" href="/academy/profile/#login" data-in="Profile"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9z M3.5 21q0-6 8.5-6t8.5 6"/></svg><span>Sign in</span></a>
+<a href="/#catalog" aria-label="Search catalog"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Menu" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button><a class="vfallback" href="/#catalog">All</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">All sections</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Close">×</button></div><div class="vmenu"><a href="/"><span>Home</span></a><a href="/#catalog"><span>Find a topic</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Learn</p><div class="vmenu"><a href="/academy/"><span>All courses</span></a><a href="/academy/path/"><span>The path: lessons and game</span></a><a href="/academy/computer-zero/lamp-and-bit/"><span>First lesson</span></a><a href="/academy/qc-lab/lab3d/"><span>3D lab</span></a><a href="/academy/qc-lab/q100/"><span>Q100 simulator</span></a><a href="/academy/code/"><span>Code: Python and JavaScript</span></a><a href="/academy/practice/"><span>Daily tasks and practice</span></a><a href="/academy/profile/"><span>My progress</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Practise and play</p><div class="vmenu"><a href="/play/neon-rift/"><span>Neon Rift</span></a><a href="/play/#arcade"><span>Mini-games</span></a><a href="/chain/"><span>Test blockchain</span></a><a href="/chain/requests/"><span>Ask a blockchain</span></a><a href="/chain/quantum/"><span>Quantum attacks on blockchains</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Tools</p><div class="vmenu"><a href="/studio/engine/"><span>Recover files</span></a><a href="/contracts/" hreflang="ru"><span>Contracts</span> <small class="ven">RU / DE</small></a><a href="/contracts/builder/"><span>Free smart contracts</span></a><a href="/contracts/check/"><span>Check a smart contract</span></a><a href="/mobile.html"><span>Android app</span></a><a href="/download.html"><span>Downloads</span></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Knowledge and help</p><div class="vmenu"><a href="/news/"><span>News</span></a><a href="/articles/"><span>Articles, one a day</span></a><a href="/guides/"><span>Guides</span></a><a href="/research/"><span>Research</span></a><a href="/docs.html"><span>Documentation</span></a><a href="/sqlite/"><span>SQLite</span></a><a href="/archives/"><span>Archives</span></a><a href="/contact.html"><span>Contact</span></a><a href="/privacy.html"><span>Privacy</span></a></div></div>
+</div></div><script type="module" src="/assets/account.js"></script></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/pq-seals/">Post-quantum signatures: how a new seal works</a> · lesson 6 / 9</p>
+<h1>An answer behind a mask</h1>
+<p class="lead">Prove that you know a secret without telling it: with a promise, a question and an answer in disguise. And if the disguise slips, into the bin with it. That is how ML-DSA works.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/pqseals/answer-with-a-mask.jpg" alt="A wire basket full of crumpled paper. More balls lie on the table next to a written sheet with a blue seal." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">Three attempts went into the bin. They would have given something away.</figcaption></figure>
+<div class="ac-story"><p class="who">Why you need this</p><p>“I know the code of the safe.” “Then say it.” “If I say it, it is no longer a secret.” How do you get out of this? With a little arithmetic and a waste-paper basket.</p><p><a href="#ac-widget">Hands first? Make an answer ↓</a></p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>You step onto the stage with a <strong>mask</strong>. First you show the mask from afar: that is the promise. Then somebody calls out a question that you could not have known. You answer with the mask on. The answer fits the promise, the question and your face, and yet nobody has seen your face. Now and then the mask <strong>slips</strong>. Then you leave the stage and begin again with a new one.</p></div>
+<div class="ac-tiny"><p>The secret is 3. As a mask you draw a number between 0 and 20, today 11. The question is 2.</p><p class="ac-formula">answer = mask + question × secret = 11 + 2 × 3 = 17</p><p>A stranger sees 17. Was it 11 + 6? Or 15 + 2? He cannot tell.</p></div>
+<h2>Why the basket is needed</h2><p>Another time you draw the mask 18. The answer would be 18 + 6 = 24. But everybody knows that masks go only up to 20! So at least 4 of it must come from the secret. A little has slipped out.</p><p>The rule is therefore: only answers between 6 and 20 may leave the house. These could come from any secret alike. Everything else goes <strong>into the basket</strong>, and you start again with a new mask.</p>
+<h2>How the friend checks</h2><p>In public there are a clock with 97 hours, the number 20 and your public key: 3 × 20 = 60. Your promise was the mask times 20: 11 × 20 = 220, on the clock 26. Your friend works out:</p><p class="ac-formula">17 × 20 − 2 × 60 = 340 − 120 = 220 → 26 ✓</p><p>It fits the promise. He has not learned the secret, but he knows that you know it.</p><p>In our toy you could simply divide 60 by 20. In the real seal the public key is written as <a href="/academy/pqc-zero/sums-with-mistakes/">bills with small mistakes</a>. There is no dividing there.</p>
+<h2>Who asks the question?</h2><p>With a letter nobody stands opposite you and asks. So the question is taken from the <strong>fingerprint</strong> of the letter and the promise. Nobody can wish for it, and it is different for every letter. So the seal fits only this one.</p>
+<h2>Does it really happen?</h2><p>Yes, all the time. We let ML-DSA-44 make <a href="/research/new-signatures/">a thousand seals</a> and counted: 4.5 attempts on average, and only 22 of 100 were good at once. The <a href="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf" rel="noopener">standard</a> expects 4.25. Everything together still takes less than a tenth of a thousandth of a second.</p>
+<h2>Where you have met this</h2><p>A clock with many hours comes from <a href="/academy/crypto-zero/clock-arithmetic/">Clock arithmetic</a>, the small mistakes from <a href="/academy/pqc-zero/sums-with-mistakes/">Bills with small mistakes</a>.</p>
+<div class="ac-remember"><p>Promise, question, answer behind a mask. If something would slip out: basket, new mask.</p></div>
+<p class="ac-can">Prove that you know a secret without telling it, and explain why ML-DSA throws answers away. Next: the shortest of the new seals.</p></div>
+<h2>Try it</h2>
+<div id="ac-widget"><noscript>This part needs JavaScript.</noscript></div>
+<h2>Tasks</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Lesson complete: <strong>mask stayed on ✓</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/pq-seals/forest-without-memory/">← A forest without memory</a><a class="btn primary" href="/academy/pq-seals/short-seal/">The short seal: the way to the nearest crossing →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "pq-seals", "slug": "answer-with-a-mask", "badge": "Master of masks", "bonus": 50, "widget": {"name": "s0-mask", "opts": {}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "Why does ML-DSA throw some answers away?", "explain": "Such an answer would even be accepted. It only talks too much.", "level": 1, "options": ["Because they are wrong", "Because they would give away a little of the secret", "To save space"], "digest": "4db5deff3c7938d500eb131ea4e3e8ee09e5a6b60881d343c94faa5e1ae967c7"}, {"id": "t2", "type": "input", "points": 10, "q": "The mask is 9, the question 2, the secret 3. What is the answer?", "hint": "First question × secret, then add the mask.", "example": "<p>Mask 5, question 1, secret 3.</p><ol><li>1 × 3 = 3.</li><li>5 + 3 = <b>8</b>.</li></ol>", "level": 2, "kind": "num", "digest": "a03878e7e883292482980dab190c38a12d75e8747132becfdbf5f80d15212a29"}, {"id": "t3", "type": "choice", "points": 10, "q": "Only answers from 6 to 20 may leave the house. Which one goes into the basket?", "hint": "Which number lies outside?", "explain": "Masks go up to 20. A 22 would say: at least 2 come from the secret.", "example": "<p>And 4?</p><ol><li>6 to 20 is allowed.</li><li>4 is less than 6.</li><li>Into the <b>basket</b>.</li></ol>", "level": 2, "options": ["17", "6", "22"], "digest": "d370713f3d067343e9638792c773eecbbc982f2452b3675332edbd3448379271"}, {"id": "t4", "type": "input", "points": 15, "q": "Somebody was careless and sent the answer 24. The largest mask is 20. How much of it at least must come from question × secret?", "hint": "Even with the largest mask: 20 + ? = 24.", "explain": "That is exactly why such an answer belongs in the basket.", "example": "<p>The answer 21.</p><ol><li>The mask can be 20 at most.</li><li>21 − 20 = <b>1</b>, at least that comes from the secret.</li></ol>", "level": 2, "kind": "num", "digest": "1c604091d2ea7b7bfb885648eaaf26d21141fbd1104e704361a7f19dc31a7f48"}, {"id": "t5", "type": "code", "points": 20, "q": "The guard at the door. <span class=\"c0-more\">He lets only answers from 6 to 20 out. For now he looks only at the lower end. Add the second condition: not more than 20.</span>", "hint": "Python: <code>and answer <= 20</code>. JavaScript: <code>&& answer <= 20</code>.", "example": "<p>A swimming pool for children from 4 to 12.</p><ol><li><code>age >= 4 and age <= 12</code>.</li><li>7: both true, <b>come in</b>.</li><li>14: the second is false, <b>sorry</b>.</li></ol>", "level": 3, "starter": {"py": "def may_leave(answer):\n    return answer >= 6                 # fix this line\n", "js": "function may_leave(answer) {\n  return answer >= 6;                  // fix this line\n}\n"}, "check": {"fn": "may_leave", "cases": [[[17], true], [[24], false], [[6], true], [[20], true], [[3], false]]}}, {"id": "t6", "type": "code", "points": 20, "q": "How many attempts? <span class=\"c0-more\">The list holds masks in the order in which they are drawn. The program tries one after the other and stops at the first good answer. But it forgets the secret: for now the answer is only the mask. Add <code>question * secret</code>.</span>", "hint": "<code>mask + question * secret</code>", "example": "<p>Masks 18 and 11, question 2, secret 3.</p><ol><li>18 + 6 = 24: basket.</li><li>11 + 6 = 17: good.</li><li>Two attempts: <b>2</b>.</li></ol>", "level": 3, "starter": {"py": "def attempts(masks, question, secret):\n    tries = 0\n    for mask in masks:\n        tries = tries + 1\n        answer = mask                  # fix this line\n        if answer >= 6 and answer <= 20:\n            return tries\n    return 0\n", "js": "function attempts(masks, question, secret) {\n  let tries = 0;\n  for (const mask of masks) {\n    tries = tries + 1;\n    const answer = mask;               // fix this line\n    if (answer >= 6 && answer <= 20) {\n      return tries;\n    }\n  }\n  return 0;\n}\n"}, "check": {"fn": "attempts", "cases": [[[[18, 11, 5], 2, 3], 2], [[[4, 11], 1, 3], 1], [[[19, 20, 16, 2], 2, 3], 4]]}}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Proof-first safety tools.</p>
+      </div>
+      <div>
+        <div class="colhead">Fix an error</div>
+        <a href="/guides/repair-corrupted-zip/">Corrupted ZIP file</a>
+        <a href="/guides/zip-file-wont-open/">A ZIP that will not open</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/guides/compressed-zipped-folder-is-invalid/">“Compressed (zipped) Folder is invalid”</a>
+        <a href="/guides/7-zip-errors/">7-Zip error messages</a>
+        <a href="/guides/tar-gz-errors/">tar / gzip: unexpected end of file</a>
+        <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
+        <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Repair a file</div>
+        <a href="/engine/structural-repair/">ZIP, TAR, GZIP, ISO repair</a>
+        <a href="/engine/repair-pdf/">Repair a PDF</a>
+        <a href="/engine/recover-office-documents/">Recover DOCX, XLSX, PPTX</a>
+        <a href="/engine/recover-sqlite-database/">Recover a SQLite database</a>
+        <a href="/engine/7z-recovery/">Recover a 7z archive</a>
+        <a href="/engine/open-rar-online/">Open a RAR file online</a>
+        <a href="/engine/check-file-integrity/">Check if a file is corrupted</a>
+        <a href="/tools/">All browser tools</a>
+      </div>
+      <div>
+        <div class="colhead">Products</div>
+        <a href="/studio/engine/">Full engine — free in your browser</a>
+        <a href="/engine/">How the engine works</a>
+        <a href="/recovery.html">Verified ZIP recovery</a>
+        <a href="/mobile.html">VERAQIS Archiver for Android</a>
+        <a href="/studio/">VERAQIS Studio (in-browser)</a>
+        <a href="/download.html">Downloads &amp; release status</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <div class="colhead">Evidence</div>
+        <a href="/reference/evidence-model/">Evidence model</a>
+        <a href="/testing.html">Test record</a>
+        <a href="/research/">Research</a>
+        <a href="/formats/zip/">ZIP format reference</a>
+        <a href="/formats/">All format references</a>
+        <a href="/play/">Archive safety games</a>
+        <a href="/reference/">Reference &amp; glossary</a>
+        <a href="/reports.html">Reports &amp; verification</a>
+      </div>
+      <div>
+        <div class="colhead">Company</div>
+        <a href="/about.html">About VERAQIS</a>
+        <a href="/contact.html">Contact / Support</a>
+        <a href="/security.html">Security</a>
+        <a href="/changelog.html">Changelog</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · offline-first, no telemetry · <span class="mono">v0.2.1 beta</span> ·
+      this site is statically hosted and does not upload files or send telemetry.
+      <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>

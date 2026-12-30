@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Лес, в котором не нужна память | VERAQIS Academy</title>
+<meta name="description" content="Слабое место дерева — счётчик. SLH-DSA обходится без него: лес так велик, что можно закрыть глаза и ткнуть в любой кончик." />
+<link rel="canonical" href="https://veraqis.tech/academy/ru/pq-seals/forest-without-memory/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/pq-seals/forest-without-memory/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/pq-seals/forest-without-memory/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/pq-seals/forest-without-memory/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Лес, в котором не нужна память" />
+<meta property="og:description" content="Слабое место дерева — счётчик. SLH-DSA обходится без него: лес так велик, что можно закрыть глаза и ткнуть в любой кончик." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/ru/pq-seals/forest-without-memory/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Академия", "item": "https://veraqis.tech/academy/ru/"}, {"@type": "ListItem", "position": 3, "name": "Постквантовые подписи: как устроена новая печать", "item": "https://veraqis.tech/academy/ru/pq-seals/"}, {"@type": "ListItem", "position": 4, "name": "Лес, в котором не нужна память", "item": "https://veraqis.tech/academy/ru/pq-seals/forest-without-memory/"}]}, {"@type": "LearningResource", "name": "Лес, в котором не нужна память", "description": "Слабое место дерева — счётчик. SLH-DSA обходится без него: лес так велик, что можно закрыть глаза и ткнуть в любой кончик.", "inLanguage": "ru", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Постквантовые подписи: как устроена новая печать", "url": "https://veraqis.tech/academy/ru/pq-seals/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Перейти к содержимому</a>
+<header class="vh"><nav aria-label="Главное меню">
+<a class="vlogo" href="/ru/" aria-label="VERAQIS, главная"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/ru/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Курсы</span></a><a href="/academy/ru/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D-лаб</span></a><a href="/play/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Игры</span></a><a href="/news/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>Новости</span></a><a href="/tools/" hreflang="en"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Сервисы <small class="ven">EN</small></span></a></div>
+<div class="vactions"><a href="/academy/pq-seals/forest-without-memory/" hreflang="en" lang="en" aria-label="EN: English version" title="English version">EN</a>
+<a class="vlogin" href="/academy/ru/profile/#login" data-in="Профиль"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9z M3.5 21q0-6 8.5-6t8.5 6"/></svg><span>Войти</span></a>
+<a href="/ru/#catalog" aria-label="Поиск в каталоге"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Меню" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Меню</span></button><a class="vfallback" href="/ru/#catalog">Все</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">Все разделы</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Закрыть">×</button></div><div class="vmenu"><a href="/ru/"><span>Главная</span></a><a href="/ru/#catalog"><span>Найти тему</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Учиться</p><div class="vmenu"><a href="/academy/ru/"><span>Все курсы</span></a><a href="/academy/ru/path/"><span>Путь: уроки и игра</span></a><a href="/academy/ru/computer-zero/lamp-and-bit/"><span>Первый урок</span></a><a href="/academy/ru/qc-lab/lab3d/"><span>3D-лаборатория</span></a><a href="/academy/ru/qc-lab/q100/"><span>Симулятор Q100</span></a><a href="/academy/ru/code/"><span>Код: Python и JavaScript</span></a><a href="/academy/ru/practice/"><span>Задание дня и тренировка</span></a><a href="/academy/ru/profile/"><span>Мой прогресс</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Практика и игры</p><div class="vmenu"><a href="/play/neon-rift/ru/"><span>Neon Rift</span></a><a href="/play/ru/#arcade"><span>Мини-игры</span></a><a href="/chain/ru/"><span>Тестовый блокчейн</span></a><a href="/chain/ru/requests/"><span>Запросы к блокчейну</span></a><a href="/chain/ru/quantum/"><span>Квантовые атаки на блокчейн</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Сервисы</p><div class="vmenu"><a href="/studio/engine/" hreflang="en"><span>Восстановить файлы</span> <small class="ven">EN</small></a><a href="/contracts/"><span>Условия приёмки</span></a><a href="/contracts/builder/ru/"><span>Бесплатные смарт-контракты</span></a><a href="/contracts/check/ru/"><span>Проверка смарт-контракта</span></a><a href="/mobile.html" hreflang="en"><span>Приложение для Android</span> <small class="ven">EN</small></a><a href="/download.html" hreflang="en"><span>Скачать</span> <small class="ven">EN</small></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Знания и помощь</p><div class="vmenu"><a href="/news/ru/"><span>Новости</span></a><a href="/articles/ru/"><span>Статьи, одна в день</span></a><a href="/guides/" hreflang="en"><span>Инструкции</span> <small class="ven">EN</small></a><a href="/research/" hreflang="en"><span>Исследования</span> <small class="ven">EN</small></a><a href="/docs.html" hreflang="en"><span>Документация</span> <small class="ven">EN</small></a><a href="/sqlite/" hreflang="en"><span>SQLite</span> <small class="ven">EN</small></a><a href="/archives/" hreflang="en"><span>Архивы</span> <small class="ven">EN</small></a><a href="/contact.html" hreflang="en"><span>Контакты</span> <small class="ven">EN</small></a><a href="/privacy.html" hreflang="en"><span>Конфиден­циальность</span> <small class="ven">EN</small></a></div></div>
+</div></div><script type="module" src="/assets/account.js"></script></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/ru/pq-seals/">Постквантовые подписи: как устроена новая печать</a> · урок 5 / 9</p>
+<h1>Лес, в котором не нужна память</h1>
+<p class="lead">Слабое место дерева — счётчик. SLH-DSA обходится без него: лес так велик, что можно закрыть глаза и ткнуть в любой кончик.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/pqseals/forest-without-memory.jpg" alt="Лес из маленьких латунных деревьев с синими и красными печатями." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">Закрой глаза и ткни в любой кончик. В таком лесу дважды в один не попадёшь.</figcaption></figure>
+<div class="ac-story"><p class="who">Зачем это нужно</p><p>Ты ставишь печати на трёх компьютерах и на телефоне. Кто теперь ведёт счёт? А если один из них неделю был выключен? Лучше всего, если помнить не нужно вообще никому ничего.</p><p><a href="#ac-widget">Хочешь сначала руками? Тыкай наугад ↓</a></p></div>
+<div class="ac-learn"><div class="ac-assoc"><p><strong>Лес</strong> до самого горизонта. На каждом кончике висит маленький блокнот с печатями. Ты закрываешь глаза, протягиваешь руку и берёшь первый кончик, который нащупал. В саду, где их десять, ты быстро попал бы дважды в один. В этом лесу — <strong>никогда</strong>, хотя списка никто не ведёт.</p></div>
+<div class="ac-tiny"><p>Сад, где 10 кончиков. Первое письмо берёт любой. Шанс, что второе попадёт в тот же самый:</p><p class="ac-formula">1 из 10</p><p>Если кончиков миллион — один из миллиона. А в настоящем лесу их число состоит из 19 цифр.</p></div>
+<h2>Насколько он велик?</h2><p>Дерево удваивается 63 раза. Выходит</p><p class="ac-formula">9 223 372 036 854 775 808 кончиков</p><p>Всех их никто не выращивает. Кончик вычисляют только тогда, когда он понадобился, из одного короткого секретного числа. Поэтому и открытый ключ крошечный: один корень, 32 байта.</p>
+<h2>А если всё же попадёшь?</h2><p>Если писем очень много, кто-нибудь может нащупать один кончик дважды. На этот случай там висит не одноразовая печать, а <strong>маленький блокнот</strong>, который выдержит несколько раз. Так что редкое совпадение не повредит.</p>
+<h2>Цена</h2><p>Доказательство ведёт от блокнота к корню через несколько этажей деревьев, а на каждом стыке стоят лестницы. В самом маленьком наборе это 7856 байт, то есть 491 число по 16 байт. И компьютеру приходится обойти уйму лестниц: нашему серверу понадобилось <a href="/research/ru/new-signatures/">0,7 секунды</a> на одну печать. Зато проверка быстрая — полтысячной доли секунды.</p><p>Бывают наборы покрупнее и побыстрее: до <a href="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf" rel="noopener">49 856 байт</a>.</p>
+<h2>За что её любят</h2><p>Верить здесь нужно только в одно: отпечаток нельзя повернуть назад. Ни карты, ни скрытого ритма. Если однажды падёт кривая карта, SLH-DSA останется стоять. Она <a href="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf" rel="noopener">стала стандартом в августе 2024 года</a>; встречается и под первым именем — SPHINCS+.</p>
+<h2>Где ты это уже встречал</h2><p>Коробки, лестница и дерево из трёх прошлых уроков — всё это здесь внутри. А о том, что второе семейство стоит своих денег, был урок <a href="/academy/ru/pqc-zero/locks-that-broke/">«Замки, которые сломались»</a>.</p>
+<div class="ac-remember"><p>Лес так велик, что считать не нужно никому.</p></div>
+<p class="ac-can">Объяснить, почему SLH-DSA не нужна память и чем за это платят. Дальше — другая дорога, ответ под маской.</p></div>
+<h2>Попробуй сам</h2>
+<div id="ac-widget"><noscript>Для этой части нужен JavaScript.</noscript></div>
+<h2>Задания</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Урок пройден: <strong>лес пройден ✓</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/ru/pq-seals/tree-of-seals/">← Дерево печатей: один корень на тысячи</a><a class="btn primary" href="/academy/ru/pq-seals/answer-with-a-mask/">Ответ под маской →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "pq-seals", "slug": "forest-without-memory", "badge": "Лесной ходок", "bonus": 50, "widget": {"name": "s0-forest", "opts": {}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "Почему SLH-DSA не нужен счётчик?", "level": 1, "options": ["Она ставит только одну печать", "Его ведёт кто-то другой", "Лес так велик, что случай практически никогда не попадёт в один кончик дважды"], "digest": "19bbd5473f964a7db0835efdc30cb64bbb4de5698d4eeb95b05c6bc321b0ae98"}, {"id": "t2", "type": "input", "points": 10, "q": "В саду 100 кончиков. Первое письмо заняло один. Шанс, что второе попадёт в тот же, — 1 из скольких?", "hint": "Из скольких кончиков выбирает второе письмо?", "example": "<p>Кубик с 6 гранями. Выпала четвёрка. Каков шанс, что выпадет ещё одна?</p><ol><li>У кубика 6 граней, все равны.</li><li>Четвёрка — одна из них.</li><li>Значит, 1 из <b>6</b>.</li></ol>", "level": 2, "kind": "num", "digest": "596228ae7fcbfc43432e6ca2972c510aa22f32aec1267fc58c8f351bad970f39"}, {"id": "t3", "type": "input", "points": 10, "q": "Одна печать занимает 0,7 секунды. Завод опечатывает 20 программ подряд. Сколько это секунд?", "hint": "10 печатей — это 7 секунд.", "example": "<p>А 30 программ?</p><ol><li>10 — это 7 секунд.</li><li>30 — втрое больше: 7 × 3 = <b>21</b>.</li></ol>", "level": 2, "kind": "num", "digest": "7525f47c1bd21092189d2b915065032a199cd6ef895838408654ec42dfbdd5b8"}, {"id": "t4", "type": "choice", "points": 15, "q": "Завтра кто-то разгадает загадку кривой карты. Какая печать устоит?", "hint": "В какой карты внутри нет?", "example": "<p>Через реку два моста, деревянный и каменный. Приходит жук-древоточец.</p><ol><li>Жук ест дерево.</li><li>Камень ему не по вкусу.</li><li>Остаётся <b>каменный мост</b>.</li></ol>", "level": 2, "options": ["SLH-DSA, она стоит на одних отпечатках", "ML-DSA, она стоит на карте", "FN-DSA, она тоже стоит на карте"], "digest": "95d0207580180c60ed9700ef8798773b5b65f7790d0ab3bdc7d7b02e6618af29"}, {"id": "t5", "type": "code", "points": 20, "q": "Следи за повторами. <span class=\"c0-more\">Программа просматривает кончики, которые выбирали. Если кончик ей знаком, она считает повтор. Но в свой список она ничего не записывает, поэтому ей всё кажется новым. Добавь <code>p</code> в <code>seen</code>.</span>", "hint": "Поставь <code>p</code> между квадратными скобками.", "example": "<p>Список гостей у двери: Анна, Борис, Анна.</p><ol><li>Анна: в списке нет, записываем.</li><li>Борис: в списке нет, записываем.</li><li>Анна: уже есть. Повторов: <b>1</b>.</li></ol>", "level": 3, "starter": {"py": "def repeats(picks):\n    seen = []\n    count = 0\n    for p in picks:\n        if p in seen:\n            count = count + 1\n        seen = seen + []           # допиши эту строку\n    return count\n", "js": "function repeats(picks) {\n  let seen = [];\n  let count = 0;\n  for (const p of picks) {\n    if (seen.includes(p)) {\n      count = count + 1;\n    }\n    seen = seen.concat([]);        // допиши эту строку\n  }\n  return count;\n}\n"}, "check": {"fn": "repeats", "cases": [[[[4, 9, 4]], 1], [[[1, 2, 3]], 0], [[[7, 7, 7]], 2]]}}, {"id": "t6", "type": "code", "points": 20, "q": "Сколько чисел в печати? <span class=\"c0-more\">Печать SLH-DSA — это длинный ряд чисел по 16 байт. Функция получает длину печати в байтах и должна сказать, сколько в ней чисел. Раздели на 16.</span>", "hint": "Python: <code>seal_bytes // 16</code>, JavaScript: <code>seal_bytes / 16</code>.", "example": "<p>Печать из лестниц — 2144 байта, каждое число — 32.</p><ol><li>2144 : 32.</li><li>32 × 60 = 1920, осталось 224, это ещё 7.</li><li><b>67</b> чисел.</li></ol>", "level": 3, "starter": {"py": "def numbers_in(seal_bytes):\n    n = seal_bytes                 # допиши эту строку\n    return n\n", "js": "function numbers_in(seal_bytes) {\n  const n = seal_bytes;            // допиши эту строку\n  return n;\n}\n"}, "check": {"fn": "numbers_in", "cases": [[[7856], 491], [[17088], 1068], [[16], 1]]}}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/ru/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Инструменты безопасности, где всё доказуемо.</p>
+      </div>
+            <div>
+        <div class="colhead">Исправить ошибку</div>
+        <a href="/guides/repair-corrupted-zip/" hreflang="en">Повреждённый ZIP-файл</a>
+        <a href="/guides/zip-file-wont-open/" hreflang="en">ZIP не открывается</a>
+        <a href="/guides/central-directory-not-found/" hreflang="en">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/" hreflang="en">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/" hreflang="en">Unexpected end of archive</a>
+        <a href="/tools/zip-checker/" hreflang="en">Проверить ZIP в браузере</a>
+        <a href="/guides/" hreflang="en">Все руководства</a>
+      </div>
+      <div>
+        <div class="colhead">Продукты</div>
+        <a href="/studio/engine/" hreflang="en">Полный движок — бесплатно в браузере</a>
+        <a href="/engine/" hreflang="en">Как работает движок</a>
+        <a href="/recovery.html" hreflang="en">Проверяемое восстановление ZIP</a>
+        <a href="/mobile.html" hreflang="en">VERAQIS Archiver для Android</a>
+        <a href="/studio/" hreflang="en">VERAQIS Studio (в браузере)</a>
+        <a href="/download.html" hreflang="en">Загрузки и статус релизов</a>
+        <a href="/pricing.html" hreflang="en">Цены</a>
+      </div>
+      <div>
+        <div class="colhead">Доказательства</div>
+        <a href="/reference/evidence-model/" hreflang="en">Модель доказательств</a>
+        <a href="/testing.html" hreflang="en">Журнал тестов</a>
+        <a href="/research/" hreflang="en">Исследования</a>
+        <a href="/formats/zip/" hreflang="en">Справочник по формату ZIP</a>
+        <a href="/formats/" hreflang="en">Все справочники форматов</a>
+        <a href="/play/ru/">Игры о безопасности архивов</a>
+        <a href="/reference/" hreflang="en">Справочник и глоссарий</a>
+        <a href="/reports.html" hreflang="en">Отчёты и проверка</a>
+      </div>
+      <div>
+        <div class="colhead">Компания</div>
+        <a href="/about.html" hreflang="en">О VERAQIS</a>
+        <a href="/contact.html" hreflang="en">Контакты и поддержка</a>
+        <a href="/security.html" hreflang="en">Безопасность</a>
+        <a href="/changelog.html" hreflang="en">Журнал изменений</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · <span class="mono">v0.2.1 beta</span></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Больше места: почему цепи медленные и что с этим делают | VERAQIS Academy</title>
+<meta name="description" content="Все пишут всё: от этого книга честная и медленная. Место ей добавляют черновики сбоку, отдельная полка для данных и хитрые выборочные проверки." />
+<link rel="canonical" href="https://veraqis.tech/academy/ru/chain-zero/more-room/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/chain-zero/more-room/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/chain-zero/more-room/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/chain-zero/more-room/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Больше места: почему цепи медленные и что с этим делают" />
+<meta property="og:description" content="Все пишут всё: от этого книга честная и медленная. Место ей добавляют черновики сбоку, отдельная полка для данных и хитрые выборочные проверки." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/ru/chain-zero/more-room/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Академия", "item": "https://veraqis.tech/academy/ru/"}, {"@type": "ListItem", "position": 3, "name": "Блокчейн без криптовалют", "item": "https://veraqis.tech/academy/ru/chain-zero/"}, {"@type": "ListItem", "position": 4, "name": "Больше места: почему цепи медленные и что с этим делают", "item": "https://veraqis.tech/academy/ru/chain-zero/more-room/"}]}, {"@type": "LearningResource", "name": "Больше места: почему цепи медленные и что с этим делают", "description": "Все пишут всё: от этого книга честная и медленная. Место ей добавляют черновики сбоку, отдельная полка для данных и хитрые выборочные проверки.", "inLanguage": "ru", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Блокчейн без криптовалют", "url": "https://veraqis.tech/academy/ru/chain-zero/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Перейти к содержимому</a>
+<header class="vh"><nav aria-label="Главное меню">
+<a class="vlogo" href="/ru/" aria-label="VERAQIS, главная"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/ru/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Курсы</span></a><a href="/academy/ru/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D-лаб</span></a><a href="/play/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Игры</span></a><a href="/news/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>Новости</span></a><a href="/tools/" hreflang="en"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Сервисы <small class="ven">EN</small></span></a></div>
+<div class="vactions"><a href="/academy/chain-zero/more-room/" hreflang="en" lang="en" aria-label="EN: English version" title="English version">EN</a>
+<a class="vlogin" href="/academy/ru/profile/#login" data-in="Профиль"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9z M3.5 21q0-6 8.5-6t8.5 6"/></svg><span>Войти</span></a>
+<a href="/ru/#catalog" aria-label="Поиск в каталоге"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Меню" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Меню</span></button><a class="vfallback" href="/ru/#catalog">Все</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">Все разделы</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Закрыть">×</button></div><div class="vmenu"><a href="/ru/"><span>Главная</span></a><a href="/ru/#catalog"><span>Найти тему</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Учиться</p><div class="vmenu"><a href="/academy/ru/"><span>Все курсы</span></a><a href="/academy/ru/path/"><span>Путь: уроки и игра</span></a><a href="/academy/ru/computer-zero/lamp-and-bit/"><span>Первый урок</span></a><a href="/academy/ru/qc-lab/lab3d/"><span>3D-лаборатория</span></a><a href="/academy/ru/qc-lab/q100/"><span>Симулятор Q100</span></a><a href="/academy/ru/code/"><span>Код: Python и JavaScript</span></a><a href="/academy/ru/practice/"><span>Задание дня и тренировка</span></a><a href="/academy/ru/profile/"><span>Мой прогресс</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Практика и игры</p><div class="vmenu"><a href="/play/neon-rift/ru/"><span>Neon Rift</span></a><a href="/play/ru/#arcade"><span>Мини-игры</span></a><a href="/chain/ru/"><span>Тестовый блокчейн</span></a><a href="/chain/ru/requests/"><span>Запросы к блокчейну</span></a><a href="/chain/ru/quantum/"><span>Квантовые атаки на блокчейн</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Сервисы</p><div class="vmenu"><a href="/studio/engine/" hreflang="en"><span>Восстановить файлы</span> <small class="ven">EN</small></a><a href="/contracts/"><span>Условия приёмки</span></a><a href="/contracts/builder/ru/"><span>Бесплатные смарт-контракты</span></a><a href="/contracts/check/ru/"><span>Проверка смарт-контракта</span></a><a href="/mobile.html" hreflang="en"><span>Приложение для Android</span> <small class="ven">EN</small></a><a href="/download.html" hreflang="en"><span>Скачать</span> <small class="ven">EN</small></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Знания и помощь</p><div class="vmenu"><a href="/news/ru/"><span>Новости</span></a><a href="/articles/ru/"><span>Статьи, одна в день</span></a><a href="/guides/" hreflang="en"><span>Инструкции</span> <small class="ven">EN</small></a><a href="/research/" hreflang="en"><span>Исследования</span> <small class="ven">EN</small></a><a href="/docs.html" hreflang="en"><span>Документация</span> <small class="ven">EN</small></a><a href="/sqlite/" hreflang="en"><span>SQLite</span> <small class="ven">EN</small></a><a href="/archives/" hreflang="en"><span>Архивы</span> <small class="ven">EN</small></a><a href="/contact.html" hreflang="en"><span>Контакты</span> <small class="ven">EN</small></a><a href="/privacy.html" hreflang="en"><span>Конфиден­циальность</span> <small class="ven">EN</small></a></div></div>
+</div></div><script type="module" src="/assets/account.js"></script></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/ru/chain-zero/">Блокчейн без криптовалют</a> · урок 12 / 17</p>
+<h1>Больше места: почему цепи медленные и что с этим делают</h1>
+<p class="lead">Все пишут всё: от этого книга честная и медленная. Место ей добавляют черновики сбоку, отдельная полка для данных и хитрые выборочные проверки.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/chain/more-room.jpg" alt="Деревянный ящик, доверху полный исписанных листов. Справа раскрытая книга, а в ней всего один маленький запечатанный конверт." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">Ящик остаётся снаружи. В большую книгу попадает только маленький конверт.</figcaption></figure>
+<div class="ac-story"><p class="who">Зачем это нужно</p><p>Тысяча человек хочет что-то записать одновременно. Книга принимает страницу раз в двенадцать секунд. Купить побольше машин? Как раз это и не поможет.</p><p><a href="#ac-widget">Хочешь сначала руками? Упакуй записи ↓</a></p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>Весь класс переписывает с доски один и тот же текст. От тридцатого ученика быстрее не станет: он просто перепишет его ещё раз. Быстрее будет, если группа посчитает что-то за своим столом, а на доску вынесет только ответ и доказательство, что считала честно.</p></div>
+<div class="ac-tiny"><p>Строка на доске стоит 2000 единиц места. Группа упаковала в одну строку 500 записей:</p><p class="ac-formula">2000 : 500 = 4</p><p>Теперь запись обходится всего в 4 единицы.</p></div>
+<h2>Почему не помогают новые машины</h2><p>В дата-центре машины делят работу между собой. В блокчейне каждая её <em>повторяет</em>, чтобы никому не пришлось верить на слово. Поэтому книга работает со скоростью одной обычной машины. Посчитаем: пусть на странице есть место для 60 миллионов единиц, а самая простая запись занимает 21 000. Тогда на страницу влезет 2857 записей, а при одной странице в 12 секунд это около 238 в секунду — на весь мир. Можно сделать страницы больше, но тогда угонятся только крупные дата-центры, и книга опять окажется в руках немногих.</p><h2>Тетрадь сбоку: роллап</h2><p><strong>Роллап</strong> — отдельная тетрадь рядом с большой книгой. Записи она принимает быстро, упаковывает сотнями и тысячами, а в большую книгу пишет только короткий итог. Почему этому итогу верят? Есть два способа. <strong>Оптимистичный</strong>: итог считается верным, если за несколько дней никто не докажет обратного. Второй — <strong>доказательство с нулевым разглашением</strong>: короткий кусочек математики, который любой проверит сразу. О нём урок 14.</p><h2>Данные должны лежать на столе</h2><p>Есть одна загвоздка. Если роллап показал итог, а сами записи спрятал, никто не сможет его проверить или продолжить без него. Поэтому упакованные данные надо опубликовать. С 2024 года у большой книги есть для этого отдельная полка. Посылка на ней называется <strong>блоб</strong>, в ней 131 072 байта. Машины хранят её около 18 дней, а потом выбрасывают. Всем, кто хочет проверить, этого хватит, а обходится гораздо дешевле, чем хранить вечно.</p><h2>Попробовать, а не съедать</h2><p>Чтобы понять, солёный ли суп, достаточно ложки. Вот и машине не нужно скачивать все данные, чтобы убедиться: они на месте. Данные режут на 128 столбцов, и делают это с математической хитростью: <em>любой</em> половины столбцов хватит, чтобы восстановить всё. Кто хочет что-то утаить, должен спрятать больше половины. Но тогда случайный вопрос попадает в пустоту хотя бы в одном случае из двух. Спроси восемь раз — и обманщик почти наверняка попадётся. По-английски это <strong>data availability sampling</strong>, проверка доступности по образцам.</p><h2>А это всё та же книга?</h2><p>Задай и здесь вопрос из урока 8: кто может её остановить? Во многих роллапах порядок записей определяет одна-единственная фирма, а небольшой совет может поменять программу. Поэтому наблюдатели ставят им оценки — от ступени 0 до ступени 2. В конце 2025 года даже крупные были на ступени 1, а многие мелкие — на нулевой. Так что «это в блокчейне» — не ответ. Ответ: на какой ступени и у кого ключи.</p><h2>Где это было на самом деле</h2><p>Как обстоят дела в декабре 2026 года — на примере Ethereum. 3 декабря 2025 года заработала проверка по 128 столбцам. Обычная машина хранит всего 4 столбца, машина с залогом — не меньше 8. Потом полку расширяли по шагам: было 6 блобов на страницу (самое большее 9), 9 декабря 2025 года стало 10 (самое большее 15), 7 января 2026 года — 14 (самое большее 21). Следующее крупное изменение называется Glamsterdam. Среди прочего у страниц появится список, какая запись что затрагивает, и независимые записи машины смогут обрабатывать одновременно. В испытательной сети оно работает с октября. Для основной разработчики называют 26 января 2027 года, но добавляют, что дата ещё не окончательная.</p><p class="note">Источники: <a href="https://ethereum.org/roadmap/fusaka.md" rel="noopener">ethereum.org, Fusaka</a>; <a href="https://www.theblock.co/post/384709/ethereum-rolls-out-final-planned-blob-parameters-only-fork-as-final-step-in-fusaka-upgrade" rel="noopener">The Block, 7 января 2026 года</a>; <a href="https://eips.ethereum.org/EIPS/eip-4844" rel="noopener">EIP-4844, блобы</a>; <a href="https://ethereum.org/en/roadmap/glamsterdam/" rel="noopener">ethereum.org, Glamsterdam</a>; <a href="https://www.theblock.co/post/383329/2026-layer-2-outlook" rel="noopener">The Block, роллапы в конце 2025 года</a>.</p>
+<div class="ac-remember"><p>Считай снаружи, доказывай внутри, а данные оставь на столе.</p></div>
+<p class="ac-can">Объяснить, почему не помогают новые машины и зачем нужен блоб. Дальше — документы, которые лежат в твоём собственном кармане.</p></div>
+<h2>Попробуй сам</h2>
+<div id="ac-widget"><noscript>Для этой части нужен JavaScript.</noscript></div>
+<h2>Задания</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Урок пройден: <strong>упаковано и доказано ✓</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/ru/chain-zero/outside-world/">← Мир снаружи: чего цепь не видит</a><a class="btn primary" href="/academy/ru/chain-zero/folder-of-papers/">Своя папка: у кого лежат твои документы? →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "chain-zero", "slug": "more-room", "badge": "Упаковщик", "bonus": 50, "widget": {"name": "b0-room", "opts": {}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "В блокчейн добавили ещё тысячу проверяющих машин. Стал он записывать больше в секунду?", "level": 1, "options": ["Да, в тысячу раз", "Нет, каждая повторяет ту же работу", "Да, вдвое"], "digest": "4db5deff3c7938d500eb131ea4e3e8ee09e5a6b60881d343c94faa5e1ae967c7"}, {"id": "t2", "type": "input", "points": 10, "q": "На страницу помещается 2400 записей, новая страница выходит каждые 12 секунд. Сколько это записей в секунду?", "hint": "Раздели записи одной страницы на секунды.", "example": "<p>600 записей каждые 10 секунд.</p><ol><li>600 : 10 = <b>60</b>.</li></ol>", "level": 2, "kind": "num", "digest": "c3d8a75fe75cc90798d596bf45aee93577f2d27d2b5da739b95c72a2cf88b460"}, {"id": "t3", "type": "input", "points": 10, "q": "Строка в большой книге стоит 3000 единиц. Тетрадь сбоку упаковывает в неё 600 записей. Во сколько единиц обходится одна запись?", "hint": "Цену строки делят на всех 600.", "example": "<p>2000 единиц, 500 записей.</p><ol><li>2000 : 500 = <b>4</b>.</li></ol>", "level": 2, "kind": "num", "digest": "246cbf802a24b93e318c0f34bce2fbeb29ad838991c6c306eb1aa94313bc5b9c"}, {"id": "t4", "type": "input", "points": 10, "q": "В блобе 128 килобайт. На странице место для 14 штук. Сколько это килобайт?", "hint": "128 × 10, потом 128 × 4.", "example": "<p>6 блобов, как до декабря 2025 года.</p><ol><li>128 × 6 = <b>768</b>.</li></ol>", "level": 2, "kind": "num", "digest": "2d8963c69a9f4f3d2b8b3c89656ca323364f15e82d3442ea6cffba353d45d499"}, {"id": "t5", "type": "input", "points": 10, "q": "Обманщик спрятал половину столбцов. Каждая машина спрашивает 3 случайных, и каждый вопрос попадает в пустоту в одном случае из двух. Сколько из 1000 машин в среднем ничего не заметят?", "hint": "Раздели 1000 пополам три раза.", "explain": "875 поднимут тревогу. С восемью вопросами их было бы около 996.", "example": "<p>2 вопроса, 1000 машин.</p><ol><li>После первого ничего не подозревают 500.</li><li>После второго — <b>250</b>.</li></ol>", "level": 2, "kind": "num", "digest": "6ff359c33d9a45bf349351d6ed48d172c2c2b3981397df3995891aa708a050a5"}, {"id": "t6", "type": "code", "points": 20, "q": "Сколько посылок? <span class=\"c0-more\">На входе число записей и сколько их влезает в посылку. Если несколько осталось, им тоже нужна посылка. Программа остаток выбрасывает. Хитрость: перед делением прибавь <code>size - 1</code>.</span>", "hint": "Сумму возьми в скобки.", "example": "<p>7 человек, в лодке 3 места.</p><ol><li>7 + 3 − 1 = 9.</li><li>9 : 3 = <b>3</b> лодки.</li></ol>", "level": 3, "starter": {"py": "def parcels(entries, size):\n    return entries // size      # допиши эту строку\n", "js": "function parcels(entries, size) {\n  return Math.floor(entries / size);      // допиши эту строку\n}\n"}, "check": {"fn": "parcels", "cases": [[[1000, 500], 2], [[1001, 500], 3], [[3, 500], 1], [[0, 500], 0]]}}, {"id": "t7", "type": "code", "points": 20, "q": "Можно ли восстановить? <span class=\"c0-more\">На входе список: 1 — столбец на месте, 0 — его нет. Хватит половины. А программа требует все.</span>", "hint": "Удвоенное число имеющихся должно быть не меньше, чем всех.", "example": "<p>3 столбца из 6.</p><ol><li>3 × 2 = 6.</li><li>6 не меньше 6: да.</li></ol>", "level": 3, "starter": {"py": "def restorable(columns):\n    there = sum(columns)\n    return there == len(columns)      # допиши эту строку\n", "js": "function restorable(columns) {\n  const there = columns.reduce((a, b) => a + b, 0);\n  return there === columns.length;      // допиши эту строку\n}\n"}, "check": {"fn": "restorable", "cases": [[[[1, 0, 1, 0, 1, 0, 0, 1]], true], [[[1, 0, 0, 0, 1, 0, 0, 1]], false], [[[1, 1, 1, 1]], true]]}}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/ru/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Инструменты безопасности, где всё доказуемо.</p>
+      </div>
+            <div>
+        <div class="colhead">Исправить ошибку</div>
+        <a href="/guides/repair-corrupted-zip/" hreflang="en">Повреждённый ZIP-файл</a>
+        <a href="/guides/zip-file-wont-open/" hreflang="en">ZIP не открывается</a>
+        <a href="/guides/central-directory-not-found/" hreflang="en">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/" hreflang="en">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/" hreflang="en">Unexpected end of archive</a>
+        <a href="/tools/zip-checker/" hreflang="en">Проверить ZIP в браузере</a>
+        <a href="/guides/" hreflang="en">Все руководства</a>
+      </div>
+      <div>
+        <div class="colhead">Продукты</div>
+        <a href="/studio/engine/" hreflang="en">Полный движок — бесплатно в браузере</a>
+        <a href="/engine/" hreflang="en">Как работает движок</a>
+        <a href="/recovery.html" hreflang="en">Проверяемое восстановление ZIP</a>
+        <a href="/mobile.html" hreflang="en">VERAQIS Archiver для Android</a>
+        <a href="/studio/" hreflang="en">VERAQIS Studio (в браузере)</a>
+        <a href="/download.html" hreflang="en">Загрузки и статус релизов</a>
+        <a href="/pricing.html" hreflang="en">Цены</a>
+      </div>
+      <div>
+        <div class="colhead">Доказательства</div>
+        <a href="/reference/evidence-model/" hreflang="en">Модель доказательств</a>
+        <a href="/testing.html" hreflang="en">Журнал тестов</a>
+        <a href="/research/" hreflang="en">Исследования</a>
+        <a href="/formats/zip/" hreflang="en">Справочник по формату ZIP</a>
+        <a href="/formats/" hreflang="en">Все справочники форматов</a>
+        <a href="/play/ru/">Игры о безопасности архивов</a>
+        <a href="/reference/" hreflang="en">Справочник и глоссарий</a>
+        <a href="/reports.html" hreflang="en">Отчёты и проверка</a>
+      </div>
+      <div>
+        <div class="colhead">Компания</div>
+        <a href="/about.html" hreflang="en">О VERAQIS</a>
+        <a href="/contact.html" hreflang="en">Контакты и поддержка</a>
+        <a href="/security.html" hreflang="en">Безопасность</a>
+        <a href="/changelog.html" hreflang="en">Журнал изменений</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · <span class="mono">v0.2.1 beta</span></p>
+  </div>
+</footer>
+</body>
+</html>
