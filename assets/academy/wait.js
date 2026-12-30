@@ -2,7 +2,7 @@
 const RU = document.documentElement.lang === 'ru', L = (e, r) => (RU ? r : e), make = (t, c, x) => { const e = document.createElement(t); e.className = c; if (x) e.textContent = x; return e; };
 export function waiting(slot, { what = L('Loading the model', 'Загружаю модель'), cover = false } = {}) {
   const box = make('div', `ac-wait${cover ? ' cover' : ''}`), ring = make('i', 'ac-ring'), title = make('b', '', what), bar = make('span', 'ac-wait-bar'), fill = make('i', ''), note = make('small', ''); box.setAttribute('role', 'status'); ring.setAttribute('aria-hidden', 'true'); bar.append(fill); bar.hidden = true; box.append(ring, title, bar, note);
-  const t = [setTimeout(() => { note.textContent = L('The first time takes a little longer. After that it is stored in your browser.', 'В первый раз чуть дольше. Потом всё хранится в браузере.'); }, 2500), setTimeout(() => { note.textContent = L('The connection is slow. You can read on, this will appear by itself.', 'Связь медленная. Можно читать дальше, всё появится само.'); }, 9000)]; let gone = false; slot.append(box);
+  const t = [setTimeout(() => { note.textContent = L('The first time takes a little longer. After that it is stored in your browser.', 'В первый раз это чуть дольше, потом модель берётся из памяти браузера.'); }, 2500), setTimeout(() => { note.textContent = L('The connection is slow. You can read on, this will appear by itself.', 'Связь медленная. Читай пока дальше, модель появится сама.'); }, 9000)]; let gone = false; slot.append(box);
   return {
     el: box,
     say(x) { title.textContent = x; },

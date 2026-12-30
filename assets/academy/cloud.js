@@ -151,7 +151,7 @@ export function sync() {
       setStatus('synced');
     } catch (e) {
       console.info('Academy: sync failed', e && e.message);
-      setStatus('error', api.L('Could not reach the cloud — progress is safe in this browser and will sync later.', 'Не удалось связаться с облаком — прогресс в этом браузере сохранён и синхронизируется позже.'));
+      setStatus('error', api.L('Could not reach the cloud — progress is safe in this browser and will sync later.', 'Не удалось связаться с облаком. Прогресс сохранён в этом браузере и попадёт в облако позже.'));
     }
   })().finally(() => { syncing = null; if (again) { again = false; sync(); } });
   return syncing;
@@ -196,7 +196,7 @@ async function need() {
 const fail = (e) => {
   const m = String((e && (e.code || e.message)) || '');
   if (/anonymous_provider_disabled|Anonymous sign-ins are disabled/i.test(m)) return api.L('Quick accounts are switched off right now.', 'Быстрые аккаунты сейчас выключены.');
-  if (/rate|429/i.test(m)) return api.L('Too many tries — wait a few minutes.', 'Слишком много попыток — подожди несколько минут.');
+  if (/rate|429/i.test(m)) return api.L('Too many tries — wait a few minutes.', 'Слишком много попыток. Подожди несколько минут.');
   return api.L('That did not work. Please try again.', 'Не получилось. Попробуй ещё раз.');
 };
 export const actions = {
@@ -242,16 +242,16 @@ function card(root) {
     const kids = [h('h2', { id: 'login' }, u ? L('Your account', 'Твой аккаунт') : L('Sign in', 'Вход'))];
     if (!u) {
       kids.push(
-        h('p', {}, L('Your points and badges then stay with you on any device. The courses and the game Neon Rift share one account.', 'Баллы и значки останутся с тобой на любом устройстве. Аккаунт один и для курсов, и для игры Neon Rift.')),
+        h('p', {}, L('Your points and badges then stay with you on any device. The courses and the game Neon Rift share one account.', 'Твои баллы и значки будут доступны на любом устройстве. Один аккаунт подходит и для курсов, и для игры Neon Rift.')),
         h('div', { class: 'ac-row' },
           h('button', { type: 'button', class: 'btn primary', disabled: busy, onclick: actions.google }, L('Continue with Google', 'Войти через Google')),
           h('button', { type: 'button', class: 'btn ghost', disabled: busy, onclick: actions.quick }, L('Without email', 'Войти без почты'))),
-        h('p', { class: 'note' }, L('Signing in contacts our account service (Supabase) and stores your progress there. Without it nothing leaves this browser. ', 'При входе сайт обращается к сервису аккаунтов (Supabase) и хранит там твой прогресс. Без входа ничего не покидает этот браузер. '), privacy));
+        h('p', { class: 'note' }, L('Signing in contacts our account service (Supabase) and stores your progress there. Without it nothing leaves this browser. ', 'Если ты войдёшь, твой прогресс будет храниться в сервисе аккаунтов Supabase. Без входа все данные остаются в этом браузере. '), privacy));
     } else {
       kids.push(h('p', {}, h('strong', {}, u.anon ? L('Quick account', 'Быстрый аккаунт') : (u.email || L('Signed in', 'Вход выполнен'))), ' · ',
         busy ? L('syncing…', 'синхронизация…') : status === 'synced' ? L('progress saved ☁', 'прогресс сохранён ☁') : L('not synced yet', 'ещё не синхронизировано')));
-      if (u.anon) kids.push(h('p', { class: 'note' }, L('A quick account lives in this browser only. Add Google to open your progress on other devices and to keep it if this browser is cleared.', 'Быстрый аккаунт живёт только в этом браузере. Добавь Google, чтобы открыть прогресс на других устройствах и не потерять его при очистке браузера.')));
-      if (linkClash) kids.push(h('p', { class: 'note' }, L('That Google account already has its own account here. You can switch to it — the progress in this browser will be added to it.', 'У этого Google-аккаунта здесь уже есть свой аккаунт. Можно перейти в него — прогресс из этого браузера добавится туда.')));
+      if (u.anon) kids.push(h('p', { class: 'note' }, L('A quick account lives in this browser only. Add Google to open your progress on other devices and to keep it if this browser is cleared.', 'Быстрый аккаунт работает только в этом браузере. Привяжи Google, чтобы видеть прогресс на других устройствах и не потерять его, если очистишь браузер.')));
+      if (linkClash) kids.push(h('p', { class: 'note' }, L('That Google account already has its own account here. You can switch to it — the progress in this browser will be added to it.', 'С этим аккаунтом Google здесь уже входили. Можно перейти в него, прогресс из этого браузера туда добавится.')));
       kids.push(h('div', { class: 'ac-row' },
         u.anon && !linkClash ? h('button', { type: 'button', class: 'btn', disabled: busy, onclick: actions.google }, L('Add Google', 'Добавить Google')) : null,
         u.anon && linkClash ? h('button', { type: 'button', class: 'btn', disabled: busy, onclick: actions.googleSwitch }, L('Switch to that Google account', 'Перейти в этот Google-аккаунт')) : null,
@@ -264,7 +264,7 @@ function card(root) {
         } }, L('Delete account', 'Удалить аккаунт'))),
       h('p', { class: 'note' }, privacy));
     }
-    const back = backTo(); if (back) kids.splice(u ? 1 : 3, 0, h('p', {}, h('a', { class: 'btn ghost', href: back }, L('← Back to where you were', '← Вернуться туда, где ты был'))));
+    const back = backTo(); if (back) kids.splice(u ? 1 : 3, 0, h('p', { class: 'ac-back' }, h('a', { class: 'btn ghost', href: back }, L('← Back to where you were', '← Вернуться туда, где ты был'))));
     if (note) kids.push(h('p', { class: 'note', role: 'status' }, note));
     root.replaceChildren(...kids.filter(Boolean));
   };
@@ -282,9 +282,9 @@ export async function openLogin() {
     const g = h('button', { type: 'button', class: 'btn primary', onclick: actions.google }, L('Continue with Google', 'Войти через Google'));
     const q = h('button', { type: 'button', class: 'btn ghost', onclick: async () => { await actions.quick(); if (user()) close(); } }, L('Without email', 'Войти без почты'));
     dlg = h('dialog', { class: 'ac-login', 'aria-label': L('Sign in', 'Вход') }, h('h2', {}, L('Save your progress', 'Сохранить прогресс')),
-      h('p', {}, L('Sign in and your points and badges stay with you on any device. You will come back to this very page.', 'Войди — баллы и значки останутся с тобой на любом устройстве. После входа ты вернёшься на эту же страницу.')),
+      h('p', {}, L('Sign in and your points and badges stay with you on any device. You will come back to this very page.', 'Войди, и твои баллы и значки будут доступны на любом устройстве. После входа ты вернёшься на эту же страницу.')),
       h('div', { class: 'ac-row' }, g, q), msg,
-      h('p', { class: 'note' }, L('Signing in contacts our account service (Supabase) and stores your progress there. Without it nothing leaves this browser. ', 'При входе сайт обращается к сервису аккаунтов (Supabase) и хранит там твой прогресс. Без входа ничего не покидает этот браузер. '), h('a', { href: '/privacy.html#accounts' }, L('Privacy', 'Конфиденциальность'))),
+      h('p', { class: 'note' }, L('Signing in contacts our account service (Supabase) and stores your progress there. Without it nothing leaves this browser. ', 'Если ты войдёшь, твой прогресс будет храниться в сервисе аккаунтов Supabase. Без входа все данные остаются в этом браузере. '), h('a', { href: '/privacy.html#accounts' }, L('Privacy', 'Конфиденциальность'))),
       h('button', { type: 'button', class: 'btn ghost ac-login-x', onclick: close }, L('Not now', 'Не сейчас')));
     document.body.append(dlg); dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });
     watchers.add(() => { const b = status === 'busy'; g.disabled = q.disabled = b; msg.textContent = b ? L('One moment…', 'Секунду…') : note; });
