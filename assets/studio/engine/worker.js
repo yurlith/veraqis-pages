@@ -15,7 +15,7 @@
 // contains and whether its stored checksums match, found without asking the engine.
 // The engine's own history lives in /phx/history and is kept in this browser's
 // IndexedDB ("veraqis-engine") between visits; nothing else is kept.
-import { checkFile, lookInside, goodFiles, compareRepair, repairStrategy, rarForReading, safePath, readRar, finishRar, slim, MAX_CHECK } from './check.js';
+import { checkFile, lookInside, goodFiles, compareRepair, rarForReading, safePath, readRar, finishRar, slim, MAX_CHECK } from './check.js';
 import { joinWal } from './wal.js';
 
 const HISTORY_DIR = '/phx/history';
@@ -285,32 +285,48 @@ async function lookAt(name, file, volumes, deep) {
   const d = await readAll(file); const r = await checkFile(d, name, tools); if (deep) r.inner = await lookInside(d, r); return r;
 }
 
-// Structural repair: look first, ask the engine for a repair that keeps the stored checksums, then compare the
-// two files. What the page says about the result comes from that comparison.
+// Repair: look first, ask the engine, then compare the two files. What the page says about a repaired file comes
+// from that comparison. Where no repair is possible the engine takes the contents out one by one; then there is no
+// repaired file, only what was in it, each file with what is known about it.
 async function runRepair(msg) {
-  const [input] = msg.inputs; const before = await lookAt(input.name, input.file); const request = { ...msg.request }; let changed = null;
-  if (!request.strategy && !before.tooBig) {
-    const s = repairStrategy(before); if (s === 'skip') return { envelope: { v: 1, response: { result: 'recovery', success: false } }, ms: 0, files: [], transfer: [], before: slim(before), after: null, compare: null, skipped: true };
-    if (s) { request.strategy = s; changed = s; }
-  }
+  const [input] = msg.inputs; const before = await lookAt(input.name, input.file);
   // A file without a fault is not repaired: rebuilding its structure can only lose something.
   if (['confirmed', 'clean'].includes(before.verdict) && !before.extra) return { envelope: { v: 1, response: { result: 'recovery', success: false } }, ms: 0, files: [], transfer: [], before: slim(before), after: null, compare: null, whole: true };
-  const x = await runPhx({ ...msg, request }); const made = x.files.find((f) => /\.recovered$/.test(f.path)); let after = null; let compare = null;
+  const x = await runPhx(msg); const made = x.files.find((f) => /\.recovered$/.test(f.path)); let after = null; let compare = null;
   if (made && !before.tooBig && made.size <= MAX_CHECK) { const was = await readAll(input.file); const now = new Uint8Array(made.bytes); if (was.length === now.length && was.every((b, i) => b === now[i])) return { ...x, files: [], transfer: [], before: slim(before), after: null, compare: null, same: true }; after = await checkFile(now, input.name, {}); compare = compareRepair(before, after); }
-  return { ...x, before: slim(before), after: slim(after), compare, strategy: changed };
+  return { ...x, before: slim(before), after: slim(after), compare, taken: !made && x.files.length > 0 };
 }
 
-// The intact files of a ZIP, 7z or TAR: found, unpacked and compared with their checksums by the page's own reader. It
-// also reads what the engine passes over: files the list of a ZIP no longer names, ZIP files packed with bzip2 or
-// LZMA, the files in front of the damage in a solid 7z. For an Office document the engine adds its report on the parts.
+// The intact files of a ZIP or TAR: found, unpacked and compared with their checksums by the page's own reader, which
+// also finds files the list of a ZIP no longer names. What is damaged comes from the engine, marked as such. For an
+// Office document the engine adds its report on the parts.
 async function runTake(msg) {
-  const [input] = msg.inputs; const kind = msg.request.kind; const engine = async (check) => (['opc', '7z'].includes(kind) ? { ...(await runPhx(msg)), check } : { envelope: { v: 1, response: { result: 'page' } }, ms: 0, files: [], transfer: [], check });
+  const [input] = msg.inputs; const kind = msg.request.kind; const engine = async (check) => (kind === 'opc' ? { ...(await runPhx(msg)), check } : { envelope: { v: 1, response: { result: 'page' } }, ms: 0, files: [], transfer: [], check });
   if (input.file.size > MAX_CHECK) return engine(slim(await lookAt(input.name, input.file)));
   const t0 = performance.now(); const d = await readAll(input.file); const kept = []; let room = 600 * 1024 * 1024; const r = await checkFile(d, input.name, { keep: (f, b) => { room -= b.length; if (room > 0) kept.push([f, b]); } });
-  if (!['zip', '7z', 'tar'].includes(r.format) || room < 0 || (r.format === '7z' && (!kept.length || r.files.some((f) => f.state === 'open' || f.state === 'locked')))) return engine(slim(r));
-  const files = []; const transfer = []; let extra = 0; for (const g of goodFiles(d, r, kept)) { const b = g.bytes.byteOffset || g.bytes.length !== g.bytes.buffer.byteLength ? g.bytes.slice() : g.bytes; files.push({ path: `${kind}/${g.path}`, size: b.length, bytes: b.buffer }); transfer.push(b.buffer); if (!g.listed) extra++; } const count = files.length;
+  if (!['zip', 'tar'].includes(r.format) || room < 0) return engine(slim(r));
+  const files = []; const transfer = []; let extra = 0; let twins = 0; const take = (d, r, kept) => { for (const g of goodFiles(d, r, kept)) { if (g.old) twins++; const b = g.bytes.byteOffset || g.bytes.length !== g.bytes.buffer.byteLength ? g.bytes.slice() : g.bytes; files.push({ path: `${kind}/${g.path}`, size: b.length, bytes: b.buffer }); transfer.push(b.buffer); if (!g.listed) extra++; } }; take(d, r, kept);
+  if (!files.length && kind === 'tar') {
+    // The headers are out of step or damaged: read what the engine makes of the archive.
+    try { const x = await runPhx({ ...msg, request: { op: 'recover', path: msg.request.path, output: '/out' } }); const made = x.files.find((f) => /\.recovered$/.test(f.path)); if (made) { const b = new Uint8Array(made.bytes); take(b, await checkFile(b, input.name, {}), []); } } catch { /* nothing more to take */ }
+  }
+  let count = files.length; const torn = []; const guessed = []; let byEngine = false;
   let envelope = { v: 1, response: { result: 'page' } }; if (r.format === 'zip' && r.entries.some((e) => e.name === '[Content_Types].xml')) { try { const x = await runPhx(msg); envelope = x.envelope; for (const f of x.files) if (/\/(health|missing|relationships)\.json$/.test(f.path)) { files.push({ ...f, path: 'opc/reports/' + f.path.split('/').pop() }); transfer.push(f.bytes); } } catch { /* the files are there without the engine's report */ } }
-  return { envelope, ms: performance.now() - t0, files, transfer, check: slim(r), take: { files: count, unlisted: extra, listLost: r.format === 'zip' && !!r.entries.length && !r.indexed } };
+  let hurt = 0; if (kind === 'tar' && r.verdict === 'damaged' && count) {
+    // A TAR has no checksums, but the engine sees where a file is torn and finds what stands behind the damage. What it
+    // has put together is read here; it replaces this page's own cut when it holds at least as much.
+    try {
+      const x = await runPhx({ ...msg, request: { op: 'recover', path: msg.request.path, output: '/out' } }); const made = x.files.find((f) => /\.recovered$/.test(f.path)); const b = made && new Uint8Array(made.bytes); const all = b ? [...goodFiles(b, await checkFile(b, input.name, {}), [])] : []; const part = (g) => /\.partial$/.test(g.path);
+      if (all.length >= files.length && all.length) {
+        byEngine = true; files.length = transfer.length = 0; count = 0; for (const g of all) { if (part(g)) { hurt++; torn.push(g.name.replace(/\.partial$/, '')); } else count++; files.push({ path: `${kind}/${part(g) ? 'damaged/' : ''}${g.path}`, size: g.bytes.length, bytes: g.bytes.buffer }); transfer.push(g.bytes.buffer); }
+        for (const m of (x.envelope.response || {}).members || []) if (m.state === 'header_unproven' && !/^\(member/.test(m.name)) guessed.push(m.name);
+      }
+    } catch { /* what this page has read is there without it */ }
+  } else if (r.verdict === 'damaged') {
+    // The parts that are damaged, under names that say so. The page's own list decides which files are intact.
+    try { const x = await runPhx({ ...msg, request: { op: 'recover', path: msg.request.path, output: '/out' } }); const inside = x.files.flatMap((f) => (/\.contents\//.test(f.path) ? [{ path: f.path.replace(/^[^/]*\.contents\//, ''), bytes: f.bytes }] : [])); for (const f of inside) if (/\.partial(~\d+)?$/.test(f.path)) { files.push({ path: `${kind}/damaged/${f.path}`, size: f.bytes.byteLength, bytes: f.bytes }); transfer.push(f.bytes); hurt++; } } catch { /* the intact files are there without them */ }
+  }
+  return { envelope, ms: performance.now() - t0, files, transfer, check: slim(r), take: { files: count, hurt, torn, guessed, byEngine, twins, unlisted: extra, listLost: r.format === 'zip' && !!r.entries.length && !r.indexed } };
 }
 
 async function runRar(msg) {

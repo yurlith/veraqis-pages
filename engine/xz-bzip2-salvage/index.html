@@ -54,7 +54,7 @@
       "name": "Recover a damaged .xz or .bz2 file block by block | VERAQIS",
       "description": "xz -d gives up on one bad block. The engine recovers every block that still passes its own CRC: 9 of 10 in our xz test. In your browser, free.",
       "datePublished": "2026-11-23",
-      "dateModified": "2026-11-23",
+      "dateModified": "2026-12-31",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://veraqis.tech/#website"
@@ -142,7 +142,7 @@
           "name": "Does this work for gzip, lz4 or zstd?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. gzip has one checksum for the whole stream, and lz4 and zstd blocks are not independently verifiable, so the engine abstains."
+            "text": "Only up to the damage. gzip has one checksum for the whole stream, and lz4 and zstd files usually carry none for a single block. “Take out what is intact” gives you the part in front of the damage and says that it is a part."
           }
         }
       ]
@@ -180,7 +180,7 @@
     <p class="lead">One bad block should not cost the whole file. The engine decodes past the damage and keeps every block of a bzip2 or xz stream that passes its own independent checksum. In your browser, free, nothing uploaded.</p>
     <div class="cta"><a class="btn primary" href="/studio/engine/#fn-recover_salvage">Salvage a file now</a><a class="btn ghost" href="/research/recovering-past-corruption-xz-bzip2/">The experiment</a></div>
     <p class="note mt-14">Engine lifecycle: production for both methods, with independent per-block CRC evidence.</p>
-    <p class="status-line"><span class="mono">Published <time datetime="2026-11-23">23 November 2026</time></span> · <span class="mono">engine build of 22 November 2026</span></p>
+    <p class="status-line"><span class="mono">Published <time datetime="2026-11-23">23 November 2026</time></span> · <span class="mono">engine build of 31 December 2026</span></p>
   </div>
 </div>
 
@@ -203,7 +203,7 @@
         <tr><td>xz, one corrupted block among 10</td><td>9 of 10 blocks recovered, each re-verified by its own CRC-64</td></tr>
         <tr><td>bzip2 and xz, truncation and mid-stream damage</td><td>Recovery yield 1.000</td></tr>
         <tr><td>xz, truncated stream</td><td>Blocks recovered by walking block headers forward, without the index</td></tr>
-        <tr><td>lz4 and zstd</td><td>Detected and abstained — no independent per-block verifier exists</td></tr>
+        <tr><td>lz4 and zstd</td><td>Everything up to the damage, marked as unproven — these formats usually store no checksum per block</td></tr>
       </tbody>
     </table></div>
     <p class="note"><a href="/research/recovering-past-corruption-xz-bzip2/">Read the experiment</a> and the <a href="/formats/xz-bzip2/">xz and bzip2 reference</a>.</p></div>
@@ -220,9 +220,9 @@
 </section>
 <section class="band">
   <div class="wrap">
-    <details class="fold vlong"><summary><h2>Why gzip cannot be salvaged the same way</h2></summary>
+    <details class="fold vlong"><summary><h2>Why gzip is a different case</h2></summary>
 <div class="vlin">
-    <p>A .gz has exactly one CRC-32 for the whole stream, stored at the end, and no resync point. There is nothing to verify a single block against, so the engine does not claim block salvage for gzip. See <a href="/formats/gzip-tar/">gzip and tar</a>.</p></div>
+    <p>A .gz has exactly one CRC-32 for the whole stream, stored at the end, and no resync point. There is nothing to verify a single block against, so there is no block salvage for gzip. Two things do work: what stands in front of the damage comes out, and a single flipped bit can be found with the help of the checksum and put right. See <a href="/formats/gzip-tar/">gzip and tar</a>.</p></div>
 </details>
 </div>
 </section>
@@ -234,7 +234,7 @@
     <div class="faq">
       <div class="qa"><h3>Can I recover data from a corrupted .xz file?</h3><p>Usually most of it. xz stores a checksum per block; the engine skips the bad block, keeps decoding, and returns every block that verifies.</p></div>
       <div class="qa"><h3>What about .tar.xz or .tar.bz2?</h3><p>Salvage recovers the decompressed stream block by block. The tar inside can then be checked and extracted; members inside a lost block are gone.</p></div>
-      <div class="qa"><h3>Does this work for gzip, lz4 or zstd?</h3><p>No. gzip has one checksum for the whole stream, and lz4 and zstd blocks are not independently verifiable, so the engine abstains.</p></div>
+      <div class="qa"><h3>Does this work for gzip, lz4 or zstd?</h3><p>Only up to the damage. gzip has one checksum for the whole stream, and lz4 and zstd files usually carry none for a single block. “Take out what is intact” gives you the part in front of the damage and says that it is a part.</p></div>
     </div></div>
 </details>
 </div>

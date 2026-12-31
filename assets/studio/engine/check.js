@@ -220,7 +220,7 @@ export function readTar(d) {
     }
     if (!Number.isFinite(n)) { r.bad('tar.header', { name: cstr(d, p, 100), at: p }); break; }
     if (pax.size && 'xgLK'.indexOf(type) < 0) n = Number(pax.size); const body = p + 512; const next = body + Math.ceil(n / 512) * 512;
-    if (type === 'L' || type === 'K') { if (type === 'L') long = cstr(d, body, n); } else if (type === 'x' || type === 'g') { const s = text(d.subarray(body, Math.min(d.length, body + n))); let i = 0; while (i < s.length) { const sp = s.indexOf(' ', i); const len = Number(s.slice(i, sp)); if (!(len > 0)) break; const kv = s.slice(sp + 1, i + len - 1); const eq = kv.indexOf('='); pax[kv.slice(0, eq)] = kv.slice(eq + 1); i += len; } if (type === 'g') { pax = {}; } } else {
+    if (type === 'L' || type === 'K') { if (type === 'L') long = cstr(d, body, n); } else if (type === 'x' || type === 'g') { const s = d.subarray(body, Math.min(d.length, body + n)); let i = 0; while (i < s.length) { const sp = s.indexOf(32, i); const len = sp < 0 ? 0 : Number(latin(s, i, sp)); if (!(len > 0)) break; const kv = text(s.subarray(sp + 1, i + len - 1)); const eq = kv.indexOf('='); pax[kv.slice(0, eq)] = kv.slice(eq + 1); i += len; } if (type === 'g') { pax = {}; } } else {
       const prefix = magic && d[p + 263] === 48 ? cstr(d, p + 345, 155) : ''; const name = pax.path || long || (prefix ? prefix + '/' : '') + cstr(d, p, 100); long = null; pax = {}; const link = type === '1' || type === '2'; const has = !link && type !== '5' ? n : 0;
       if (type === '4' && 0) return r; r.headers.push({ name, size: has, good: true, at: p });
       const f = r.file(name, has, 'open', null, { dir: type === '5', offset: p, from: body, link }); if (link) r.trap('trap.link', { name }); else if ('346'.includes(type)) r.trap('trap.device', { name }); if (seen.has(name) && type !== '5') { f.twin = true; r.trap('trap.twin', { name }); } seen.add(name); nameTraps(r, name);
@@ -569,12 +569,13 @@ export const safePath = (name) => String(name).split(/[\\/]+/).map((x) => x.repl
 /** Every file that can be taken out: from a ZIP or 7z those that match their stored checksum, whether the list of the
  *  archive names them or not; from a TAR those with an intact header (it has no checksums of contents). */
 export function* goodFiles(d, r, kept) {
-  const used = new Set(); const some = r.format === 'zip' && r.entries.some((e) => e.listed); const name = (raw, folder = '') => { const p = folder + safePath(raw); let path = p; for (let i = 2; used.has(path.toLowerCase()); i++) path = p.replace(/(\.[^./]*)?$/, (x) => ` (${i})${x}`); used.add(path.toLowerCase()); return path; };
+  // A name that stands there twice belongs to the last version, as in every other program; earlier ones say what they are.
+  const used = new Set(); const last = new Map(); (r.format === 'zip' ? r.entries : r.files).forEach((e, i) => { if (!e.dir && !e.link) last.set(e.name, i); }); const some = r.format === 'zip' && r.entries.some((e) => e.listed); const name = (raw, folder = '', old = false) => { const p = folder + (old ? safePath(raw).replace(/(\.[^./]*)?$/, (x) => ` (older)${x}`) : safePath(raw)); let path = p; for (let i = 2; used.has(path.toLowerCase()); i++) path = p.replace(/(\.[^./]*)?$/, (x) => ` (${i})${x}`); used.add(path.toLowerCase()); return path; };
   if (r.format === '7z') { for (const [f, b] of kept) yield { name: f.name, path: name(f.name), bytes: b, listed: true }; return; }
-  if (r.format === 'tar') { for (const f of r.files) if (f.state === 'open' && !f.dir && !f.link) yield { name: f.name, path: name(f.name), bytes: d.slice(f.from, f.from + f.size), listed: true }; return; }
+  if (r.format === 'tar') { for (const [i, f] of r.files.entries()) if (f.state === 'open' && !f.dir && !f.link) yield { name: f.name, path: name(f.name, '', last.get(f.name) !== i), old: last.get(f.name) !== i, bytes: d.slice(f.from, f.from + f.size), listed: true }; return; }
   if (r.format !== 'zip') return;
-  for (const e of r.entries) {
-    if (!(e.state === 'ok' || (e.sumOk && !(e.lies && e.got > 64 << 20))) || e.dir || e.link) continue; const b = openZip(d, e); if (b) yield { name: e.name, path: name(e.name, some && !e.listed ? 'not-in-the-list/' : ''), bytes: b, listed: e.listed || !some };
+  for (const [i, e] of r.entries.entries()) {
+    if (!(e.state === 'ok' || (e.sumOk && !(e.lies && e.got > 64 << 20))) || e.dir || e.link) continue; const b = openZip(d, e); const old = last.get(e.name) !== i && (e.listed || !some); if (b) yield { name: e.name, old, path: name(e.name, some && !e.listed ? 'not-in-the-list/' : '', old), bytes: b, listed: e.listed || !some };
   }
 }
 /** Checks the archives inside an archive, and those inside them. A file can be stored without a fault and still be damaged itself. */
@@ -608,10 +609,10 @@ export function compareRepair(before, after) {
     const left = after.entries.filter((e) => !e.dir); const take = (f) => { const i = left.findIndex(f); return i < 0 ? null : left.splice(i, 1)[0]; };
     for (const e of before.entries) {
       if (e.dir) continue; const alt = e.local ? zipName(e.local.nameBytes) : e.name; const n = take((x) => (x.name === e.name || x.name === alt) && (e.actual === undefined || same(x, e))) || take((x) => x.name === e.name || x.name === alt); const size = e.size;
-      if (!n) { row(e.name, e.state === 'ok' ? 'dropped' : e.state === 'cut' ? 'cutOff' : 'gone', { size, missing: e.missing }); worse('damaged'); continue; }
+      if (!n) { if (e.state !== 'ok' && take((x) => x.name === e.name + '.partial' || x.name === alt + '.partial')) { row(e.name, 'partial', { size, missing: e.missing }); worse('damaged'); continue; } row(e.name, e.state === 'ok' ? 'dropped' : e.state === 'cut' ? 'cutOff' : 'gone', { size, missing: e.missing }); worse('damaged'); continue; }
       if (e.state === 'cut') { row(e.name, 'cutOff', { size, missing: e.missing }); worse('damaged'); continue; }
       if (n.actual === undefined) { row(e.name, 'untested', { size }); worse('unproven'); continue; }
-      if (n.state === 'ok' && e.stored.includes(n.actual)) { row(e.name, 'intact', { size }); continue; }
+      if (n.state === 'ok' && e.stored.includes(n.actual)) { const fixed = e.state === 'bad' && e.actual !== undefined && e.actual !== n.actual; row(e.name, fixed ? 'corrected' : 'intact', { size }); if (fixed) worse('unproven'); continue; }
       if (n.state === 'ok') { row(e.name, 'rewritten', { size, was: e.stored, now: n.stored }); worse('damaged'); say('cmp.rewritten', { name: e.name }); continue; }
       row(e.name, 'wrong', { size }); worse('damaged');
     }
@@ -624,7 +625,7 @@ export function compareRepair(before, after) {
     for (const f of before.files) { if (f.dir || f.state === 'bad') continue; if (f.state === 'cut') { row(f.name, 'cutOff', { size: f.size, missing: f.missing }); worse('damaged'); } else { const i = now.findIndex((h) => h.name === f.name && h.size === f.size); if (i < 0) { row(f.name, 'dropped', { size: f.size }); worse('damaged'); } else { now.splice(i, 1); row(f.name, 'noSum', { size: f.size }); } } }
     if (before.problems.some((p) => ['tar.hole', 'tar.cutHeader', 'tar.after'].includes(p.id))) { say('cmp.tarGap'); worse('damaged'); } if (before.problems.some((p) => p.id === 'tar.noEnd' || p.id === 'tar.shortEnd')) say('cmp.tarEnd'); if (after.problems.length) { say('cmp.still'); worse('damaged'); } worse('unproven'); say('sums.tar');
   } else if (before.format === 'gzip' && after.format === 'gzip') {
-    const got = after.files.slice(); before.files.forEach((f, i) => { const k = got.findIndex((x) => same(x, f)); const n = k < 0 ? null : got.splice(k, 1)[0]; const name = f.name || '#' + (i + 1); if (n && n.state === 'ok' && f.stored === n.actual) row(name, 'intact', { size: n.size }); else if (n && n.state === 'ok') { row(name, 'rewritten', { size: n.size, was: [f.stored], now: [n.stored] }); say('cmp.rewritten', { name }); worse('damaged'); } else { row(name, f.state === 'cut' ? 'cutOff' : n ? 'wrong' : 'gone', { size: f.size }); worse('damaged'); } });
+    const got = after.files.slice(); before.files.forEach((f, i) => { const k = got.findIndex((x) => same(x, f)); const n = k < 0 ? null : got.splice(k, 1)[0]; const name = f.name || '#' + (i + 1); if (n && n.state === 'ok' && f.stored === n.actual) row(name, 'intact', { size: n.size }); else if (!n && before.files.length === after.files.length && after.files[i].state === 'ok') { got.splice(got.indexOf(after.files[i]), 1); row(name, 'corrected', { size: after.files[i].size }); worse('unproven'); } else if (n && n.state === 'ok') { row(name, 'rewritten', { size: n.size, was: [f.stored], now: [n.stored] }); say('cmp.rewritten', { name }); worse('damaged'); } else { row(name, f.state === 'cut' ? 'cutOff' : n ? 'wrong' : 'gone', { size: f.size }); worse('damaged'); } });
     for (const n of got) { row(n.name || '?', n.state === 'ok' ? 'new' : 'wrong', { size: n.size }); worse('damaged'); } if (before.problems.some((p) => p.id === 'gz.junk' || p.id === 'gz.cut')) { say('cmp.gzRest'); worse('damaged'); } if (!before.files.length && after.verdict !== 'confirmed') worse('damaged'); if (after.problems.length) { say('cmp.still'); worse('damaged'); }
   } else if (before.format === 'sqlite' && after.format === 'sqlite') {
     if (after.pages < before.pages || before.problems.some((p) => p.id === 'sq.cut')) { const c = before.problems.find((p) => p.id === 'sq.cut'); say('cmp.pages', { n: c ? c.v.n : before.pages - after.pages, says: c ? c.v.says : before.pages }); worse('damaged'); } if (after.problems.length) { say('cmp.still'); worse('damaged'); } worse('unproven'); say('sums.sqlite');
@@ -633,17 +634,6 @@ export function compareRepair(before, after) {
     if (after.verdict === 'damaged') { say('cmp.still'); worse('damaged'); } else if (after.verdict !== 'confirmed') { worse('unproven'); const n = after.notes.find((x) => /^sums\./.test(x.id)); if (n) say(n.id); }
   }
   return { level, rows, lines, before: before.verdict, after: after.verdict };
-}
-
-/**
- * Which repair to ask the engine for. Left alone it may "repair" damaged contents of a ZIP by writing a new
- * checksum over the old one, which hides the damage. Asked for its index rebuild it keeps the stored checksums.
- * @returns {'skip'|string|null} skip: nothing in the structure needs repair, only contents are damaged
- */
-export function repairStrategy(before) {
-  if (before.format !== 'zip') return null;
-  const hurt = before.files.some((f) => f.state === 'bad') || before.problems.some((p) => p.id === 'zip.header' && p.v.what.includes('checksum')); if (!hurt) return null;
-  return before.problems.length ? 'zip-rebuild' : 'skip';
 }
 
 /** A report without its working data, small enough to hand from the worker to the page. */

@@ -22,7 +22,7 @@ exactly how the published WebAssembly is made from it.
 
 ## How the page works
 
-- The engine (`phx_web.wasm`, 2.25 MB, about 0.9 MB compressed) and UnRAR (`unrar.wasm`, 0.2 MB)
+- The engine (`phx_web.wasm`, 3 MB, about 1.2 MB compressed) and UnRAR (`unrar.wasm`, 0.2 MB)
   run in a module Web Worker, one job at a time.
 - The visitor's files are mounted read-only with Emscripten's WORKERFS, so they are read in
   place in pieces and never uploaded. A small read-ahead cache serves the engine's small reads
@@ -37,7 +37,16 @@ exactly how the published WebAssembly is made from it.
 - Vendor-only operations stay closed: `license_gen` is refused by the same allowlist as in the
   desktop app. Experimental methods keep their label and are hidden until switched on.
 
-## How it was checked (22 November 2026)
+## How it was checked (31 December 2026)
+
+- 746 files damaged on purpose, in two sets, and 98 healthy ones went through the real page in
+  headless Chromium. Every byte that came back was compared with the original. Results, including
+  what does not work: [how it was tested](https://veraqis.tech/engine/how-it-was-tested/).
+- The page itself: 131 of 131 checks, through the page's own controls.
+- The engine workspace: 899 tests, `cargo fmt` and `clippy` with warnings denied.
+- The two modules were built twice from clean copies and came out byte-identical.
+
+## How the first version was checked (22 November 2026)
 
 - All 35 engine operations ran in WebAssembly. 34 work; `license_gen` is refused by design.
 - Equivalence with native builds: 73 of 74 requests gave identical answers. The one difference

@@ -54,7 +54,7 @@
       "name": "Recover a corrupted DOCX, XLSX or PPTX file — free, no upload | VERAQIS",
       "description": "Get back the parts of a damaged Word, Excel or PowerPoint file that still pass their checksum: text XML, sheets, slides, images. In your browser, free.",
       "datePublished": "2026-11-23",
-      "dateModified": "2026-11-23",
+      "dateModified": "2026-12-31",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://veraqis.tech/#website"
@@ -197,7 +197,7 @@
     <div class="cta"><a class="btn primary" href="/studio/engine/#fn-recover_semantic">Recover a document now</a><a class="btn ghost" href="/formats/zip/">How ZIP breaks</a></div>
     <p class="note mt-14">Have an earlier copy and the original SHA-256? <a href="/tools/office-restore/">Try whole-file restoration in Office Restore →</a></p>
     <p class="note mt-14">Engine lifecycle for this method: production, with checksum-verified evidence.</p>
-    <p class="status-line"><span class="mono">Published <time datetime="2026-11-23">23 November 2026</time></span> · <span class="mono">engine build of 22 November 2026</span></p>
+    <p class="status-line"><span class="mono">Published <time datetime="2026-11-23">23 November 2026</time></span> · <span class="mono">engine build of 31 December 2026</span></p>
   </div>
 </div>
 
@@ -214,7 +214,7 @@
   <div class="wrap">
     <details class="fold vlong"><summary><h2>What it recovers — and what it will not invent</h2></summary>
 <div class="vlin">
-    <div class="compare"><div class="side veraqis"><h3>What the engine proves</h3><ul><li>Every part whose bytes still match their CRC-32 — document XML, worksheets, slides, images and other media.</li><li>The content-type list and the relationship graph, checked for parts that are referenced but missing.</li><li>A report that names which parts are verified, damaged or absent.</li><li>The ZIP container itself, rebuilt by <a href="/engine/structural-repair/">structural repair</a> if its index is broken.</li></ul></div><div class="side"><h3>What it will not claim</h3><ul><li>It does not invent missing application content just to make the document open.</li><li>It does not rewrite damaged XML into something plausible.</li><li>It does not open password-protected (encrypted) Office files.</li><li>It does not guarantee that Word, Excel or PowerPoint will open the result.</li></ul></div></div></div>
+    <div class="compare"><div class="side veraqis"><h3>What the engine proves</h3><ul><li>Every part whose bytes still match their CRC-32 — document XML, worksheets, slides, images and other media.</li><li>The content-type list and the relationship graph, checked for parts that are referenced but missing.</li><li>A report that names which parts are verified, damaged or absent.</li><li>The ZIP container itself, rebuilt by <a href="/engine/structural-repair/">structural repair</a> if its index is broken.</li></ul></div><div class="side"><h3>What it will not claim</h3><ul><li>It does not invent missing application content just to make the document open.</li><li>It does not rewrite damaged XML into something plausible. A single flipped bit is put right only when the checksum of the part matches again. A single flipped bit is put right only when the checksum of the part matches again.</li><li>It does not open password-protected (encrypted) Office files.</li><li>It does not guarantee that Word, Excel or PowerPoint will open the result.</li></ul></div></div></div>
 </details>
 </div>
 </section>
@@ -222,7 +222,7 @@
   <div class="wrap">
     <details class="fold vlong"><summary><h2>Recover a corrupted Word, Excel or PowerPoint file</h2></summary>
 <div class="vlin">
-    <div class="card"><ol><li>Open <a href="/studio/engine/#fn-recover_semantic">the full engine</a> and add the .docx, .xlsx or .pptx file.</li><li>Run <strong>Analyze a file</strong> to see whether the container or individual parts are damaged.</li><li>If the ZIP index is broken, run <strong>Structural repair</strong> first.</li><li>Open <strong>Recover contents</strong>, choose <em>Office document (DOCX, XLSX, PPTX)</em> and press Run.</li><li>Download the verified parts and the report. In a Word file the text lives in <code>word/document.xml</code>; in Excel the sheets are under <code>xl/worksheets/</code>, in PowerPoint the slides under <code>ppt/slides/</code>, and images sit in each package’s <code>media</code> folder.</li></ol></div></div>
+    <div class="card"><ol><li>Open <a href="/studio/engine/#fn-recover_semantic">the full engine</a> and add the .docx, .xlsx or .pptx file.</li><li>Run <strong>Analyze a file</strong> to see whether the container or individual parts are damaged.</li><li>Run <strong>Repair the file</strong>. A missing list of parts or a single flipped bit is put right, and you get a document back.</li><li>If a part is damaged beyond that, run <strong>Take out what is intact</strong>.</li><li>Download the verified parts and the report. In a Word file the text lives in <code>word/document.xml</code>; in Excel the sheets are under <code>xl/worksheets/</code>, in PowerPoint the slides under <code>ppt/slides/</code>, and images sit in each package’s <code>media</code> folder.</li></ol></div></div>
 </details>
 </div>
 </section>

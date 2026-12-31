@@ -54,7 +54,7 @@
       "name": "Recover a corrupted SQLite database in your browser | VERAQIS",
       "description": "Rebuild the schema and verified rows of a damaged .db, .sqlite or .sqlite3 file on your device, WAL included. 0 false rows in our benchmark. Free, no upload.",
       "datePublished": "2026-11-23",
-      "dateModified": "2026-11-23",
+      "dateModified": "2026-12-31",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://veraqis.tech/#website"
@@ -130,7 +130,7 @@
           "name": "Can I recover a corrupted SQLite database without uploading it?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Add the file to the full engine and run “Recover contents” with SQLite database. The database is read in your browser and the results come back as downloads."
+            "text": "Yes. Add the file to the full engine and run “Take out what is intact”. The database is read in your browser and the results come back as downloads."
           }
         },
         {
@@ -154,7 +154,7 @@
           "name": "Is this “database is malformed” repair?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It is recovery rather than an in-place fix: it reads what survives and gives you the verified tables and rows. The original file is never modified."
+            "text": "Both ways exist. “Repair the file” writes a new database with a corrected header and pages in their places; “Take out what is intact” gives you the tables and rows that can still be read. The original file is never modified."
           }
         },
         {
@@ -200,7 +200,7 @@
     <p class="lead">Schema and verified rows from the surviving pages of a damaged SQLite file, with the WAL applied and overflow chains followed. Every emitted row has passed every structural check. Runs free in your browser; the database is never uploaded.</p>
     <div class="cta"><a class="btn primary" href="/studio/engine/#fn-recover_semantic">Recover a database now</a><a class="btn ghost" href="/sqlite/">SQLite research</a></div>
     <p class="note mt-14">Works on the SQLite file format (.db, .sqlite, .sqlite3) — not MySQL, PostgreSQL or SQL Server.</p>
-    <p class="status-line"><span class="mono">Published <time datetime="2026-11-23">23 November 2026</time></span> · <span class="mono">engine build of 22 November 2026</span></p>
+    <p class="status-line"><span class="mono">Published <time datetime="2026-11-23">23 November 2026</time></span> · <span class="mono">engine build of 31 December 2026</span></p>
   </div>
 </div>
 
@@ -217,7 +217,7 @@
   <div class="wrap">
     <details class="fold vlong"><summary><h2>What it recovers</h2></summary>
 <div class="vlin">
-    <div class="grid g2"><div class="card"><h3>Schema</h3><p>Tables and their declared columns, read back from the database’s own schema pages.</p></div><div class="card"><h3>Verified rows</h3><p>Rows from surviving table pages, each one passing every structural check before it is emitted.</p></div><div class="card"><h3>WAL overlay</h3><p>If you add the <code>-wal</code> file, committed frames are applied over the main file, so you read the newer state.</p></div><div class="card"><h3>Overflow chains</h3><p>Long values that spill onto overflow pages are followed and reassembled when the chain is intact.</p></div></div>
+    <div class="grid g2"><div class="card"><h3>Schema</h3><p>Tables and their declared columns, read back from the database’s own schema pages. If the first page is gone, the tables are found in the other pages and get names such as found_2. If the first page is gone, the tables are found in the other pages and get names such as <code>found_2</code>.</p></div><div class="card"><h3>Verified rows</h3><p>Rows from surviving table pages, each one passing every structural check before it is emitted.</p></div><div class="card"><h3>WAL overlay</h3><p>If you add the <code>-wal</code> file, committed frames are applied over the main file, so you read the newer state.</p></div><div class="card"><h3>Overflow chains</h3><p>Long values that spill onto overflow pages are followed and reassembled when the chain is intact.</p></div></div>
     <p class="note">Deleted and free-list content is <strong>off by default</strong>. Recovering it is a separate forensic opt-in in the engine, not something it does silently.</p></div>
 </details>
 </div>
@@ -226,7 +226,7 @@
   <div class="wrap">
     <details class="fold vlong"><summary><h2>Recover a corrupted SQLite database in your browser</h2></summary>
 <div class="vlin">
-    <div class="card"><ol><li>Open <a href="/studio/engine/#fn-recover_semantic">the full engine</a>.</li><li>Add the damaged <code>.db</code>, <code>.sqlite</code> or <code>.sqlite3</code> file — and its <code>-wal</code> file if you have it. Copying the database without its WAL is the most common acquisition mistake.</li><li>Optionally run <strong>Analyze a file</strong> first: SQLite has 17 rules, the second-largest family after ZIP.</li><li>Open <strong>Recover contents (rows, parts, objects)</strong>, choose <em>SQLite database</em> and press Run.</li><li>Download the recovered tables and the report. Only rows that passed every check are marked verified.</li></ol></div></div>
+    <div class="card"><ol><li>Open <a href="/studio/engine/#fn-recover_semantic">the full engine</a>.</li><li>Add the damaged <code>.db</code>, <code>.sqlite</code> or <code>.sqlite3</code> file — and its <code>-wal</code> file if you have it. Copying the database without its WAL is the most common acquisition mistake.</li><li>Optionally run <strong>Analyze a file</strong> first: SQLite has 18 rules, the second-largest family after ZIP.</li><li>Open <strong>Take out what is intact</strong> and press Run. If only the header is damaged, <strong>Repair the file</strong> gives you a database that opens again.</li><li>Download the recovered tables and the report. Only rows that passed every check are marked verified.</li></ol></div></div>
 </details>
 </div>
 </section>
@@ -263,10 +263,10 @@
     <details class="fold vlong"><summary><h2 id="faq">Questions</h2></summary>
 <div class="vlin">
     <div class="faq">
-      <div class="qa"><h3>Can I recover a corrupted SQLite database without uploading it?</h3><p>Yes. Add the file to <a href="/studio/engine/#fn-recover_semantic">the full engine</a> and run “Recover contents” with <em>SQLite database</em>. The database is read in your browser and the results come back as downloads.</p></div>
+      <div class="qa"><h3>Can I recover a corrupted SQLite database without uploading it?</h3><p>Yes. Add the file to <a href="/studio/engine/#fn-recover_semantic">the full engine</a> and run “Take out what is intact”. The database is read in your browser and the results come back as downloads.</p></div>
       <div class="qa"><h3>Should I include the -wal file?</h3><p>Yes, if you have it. The WAL holds everything since the last checkpoint; without it the rows you recover may not be the current ones, and nothing in the main file says so.</p></div>
       <div class="qa"><h3>Does it recover deleted rows?</h3><p>Not by default. Deleted and free-list content is a separate forensic opt-in in the engine. The default output is the live database as far as surviving pages can prove it.</p></div>
-      <div class="qa"><h3>Is this “database is malformed” repair?</h3><p>It is recovery rather than an in-place fix: it reads what survives and gives you the verified tables and rows. The original file is never modified.</p></div>
+      <div class="qa"><h3>Is this “database is malformed” repair?</h3><p>Both ways exist. “Repair the file” writes a new database with a corrected header and pages in their places; “Take out what is intact” gives you the tables and rows that can still be read. The original file is never modified.</p></div>
       <div class="qa"><h3>Does it work for MySQL or SQL Server?</h3><p>No. Everything here concerns the SQLite file format only.</p></div>
     </div></div>
 </details>

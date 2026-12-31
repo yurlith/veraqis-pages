@@ -6,14 +6,14 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <title>How the VERAQIS browser engine was tested | VERAQIS</title>
-<meta name="description" content="422 archives, documents and databases, 373 of them damaged on purpose: what the browser engine brings back, what it misses, and how it was checked. Reproducible build." />
+<meta name="description" content="844 archives, documents and databases, 746 of them damaged on purpose: what the browser engine brings back, what it misses, and how it was checked. Reproducible build." />
 <link rel="canonical" href="https://veraqis.tech/engine/how-it-was-tested/" />
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
 <link rel="stylesheet" href="/assets/veraqis.css" />
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="VERAQIS" />
 <meta property="og:title" content="How the VERAQIS browser engine was tested" />
-<meta property="og:description" content="422 archives, documents and databases, 373 of them damaged on purpose: what the browser engine brings back, what it misses, and how it was checked. Reproducible build." />
+<meta property="og:description" content="844 archives, documents and databases, 746 of them damaged on purpose: what the browser engine brings back, what it misses, and how it was checked. Reproducible build." />
 <meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -22,7 +22,7 @@
 <meta property="og:url" content="https://veraqis.tech/engine/how-it-was-tested/" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="How the VERAQIS browser engine was tested" />
-<meta name="twitter:description" content="422 archives, documents and databases, 373 of them damaged on purpose: what the browser engine brings back, what it misses, and how it was checked. Reproducible build." />
+<meta name="twitter:description" content="844 archives, documents and databases, 746 of them damaged on purpose: what the browser engine brings back, what it misses, and how it was checked. Reproducible build." />
 <meta name="twitter:image" content="https://veraqis.tech/assets/veraqis-card.png" />
 <script type="application/ld+json" data-veraqis-schema="page">
 {
@@ -52,9 +52,9 @@
       "url": "https://veraqis.tech/engine/how-it-was-tested/",
       "headline": "How the browser engine was tested",
       "name": "How the VERAQIS browser engine was tested | VERAQIS",
-      "description": "422 archives, documents and databases, 373 of them damaged on purpose: what the browser engine brings back, what it misses, and how it was checked. Reproducible build.",
+      "description": "844 archives, documents and databases, 746 of them damaged on purpose: what the browser engine brings back, what it misses, and how it was checked. Reproducible build.",
       "datePublished": "2026-11-23",
-      "dateModified": "2026-12-30",
+      "dateModified": "2026-12-31",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://veraqis.tech/#website"
@@ -122,7 +122,7 @@
           "name": "Is the browser engine the same as the native engine?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes — the same Rust code, with two documented changes for the browser (no thread pool; a ready-made policy). 73 of 74 requests gave identical answers."
+            "text": "Yes — the same Rust code, with two documented changes for the browser (no thread pool; a ready-made policy). On 22 November 2026 we compared them: 73 of 74 requests gave identical answers."
           }
         },
         {
@@ -173,41 +173,87 @@
   <div class="wrap">
     <p class="crumb"><a href="/">VERAQIS</a> / <a href="/engine/">Engine</a> / How it was tested</p>
     <h1>How the browser engine was tested</h1>
-    <p class="lead">We damaged 373 files on purpose, opened every one through the real page and compared the result with the original byte by byte. This page says what came back, what did not, and what changed after the first round showed serious faults.</p>
+    <p class="lead">We damaged 746 files on purpose, opened every one through the real page and compared the result with the original byte by byte. This page says what came back, what did not, and what was wrong at first.</p>
     <div class="cta"><a class="btn primary" href="/studio/engine/#fn-self_test">Run the self-test</a><a class="btn ghost" href="/testing.html">Full test record</a></div>
-    <p class="note mt-14">Everything on this page comes from the published <a href="https://github.com/yurlith/veraqis-pages/tree/main/web-engine">web-engine README</a> and <a href="/assets/studio/engine/SOURCE.json">SOURCE.json</a>.</p>
-    <p class="status-line"><span class="mono">Published <time datetime="2026-11-23">23 November 2026</time></span> · <span class="mono">engine build of <time datetime="2026-12-30">30 December 2026</time></span></p>
+    <p class="note mt-14">How the engine is built is described in the published <a href="https://github.com/yurlith/veraqis-pages/tree/main/web-engine">web-engine README</a> and <a href="/assets/studio/engine/SOURCE.json">SOURCE.json</a>.</p>
+    <p class="status-line"><span class="mono">Published <time datetime="2026-11-23">23 November 2026</time></span> · <span class="mono">engine build of <time datetime="2026-12-31">31 December 2026</time></span></p>
   </div>
 </div>
 
 <section>
   <div class="wrap">
-    <details class="fold vlong" open><summary><h2 class="mt-0">373 damaged files, before and after the repair of the engine</h2></summary>
+    <details class="fold vlong" open><summary><h2 class="mt-0">Before and after: 373 damaged files</h2></summary>
 <div class="vlin">
-    <p>The set holds ZIP, Office, TAR, GZIP, BZIP2, XZ, LZ4, Zstandard, 7z, RAR, ISO, SQLite and PDF files. Bits were flipped, blocks zeroed, pieces cut out, headers destroyed. We know the original of each file, so every returned byte can be compared. The columns are the engine built on 22 November, the engine built on 30 December, and the usual programs.</p>
-    <div class="table-scroll"><table>
-      <thead><tr><th scope="col">Result</th><th scope="col">22 Nov</th><th scope="col">30 Dec</th><th scope="col">Common tools</th></tr></thead>
+    <p>The set holds ZIP, Office, TAR, gzip, bzip2, xz, LZ4, Zstandard, 7z, RAR, ISO, SQLite and PDF files. We flipped bits, zeroed blocks, cut pieces out and destroyed headers. We have the original of every file, so every byte that comes back can be compared.</p>
+    <figure class="chart"><svg viewBox="0 0 440 262" width="440" height="262" role="img" aria-label="Engine of 22 November: 50 files in full, 200 in part, 123 not at all; Engine of 31 December: 188 files in full, 179 in part, 6 not at all; Other programs: 104 files in full, 211 in part, 58 not at all"><text x="0" y="17" font-size="16" fill="#17211f">Engine of 22 November</text><rect x="0.0" y="24" width="54.3" height="30" rx="4" fill="#5b2bd6"/><text x="27.2" y="45" font-size="16" text-anchor="middle" fill="#ffffff">50</text><rect x="56.3" y="24" width="223.2" height="30" rx="4" fill="#b9a3f3"/><text x="167.9" y="45" font-size="16" text-anchor="middle" fill="#17211f">200</text><rect x="281.5" y="24" width="136.5" height="30" rx="4" fill="#dcd9e6"/><text x="349.8" y="45" font-size="16" text-anchor="middle" fill="#17211f">123</text><text x="0" y="81" font-size="16" fill="#17211f">Engine of 31 December</text><rect x="0.0" y="88" width="209.7" height="30" rx="4" fill="#5b2bd6"/><text x="104.8" y="109" font-size="16" text-anchor="middle" fill="#ffffff">188</text><rect x="211.7" y="88" width="199.6" height="30" rx="4" fill="#b9a3f3"/><text x="311.5" y="109" font-size="16" text-anchor="middle" fill="#17211f">179</text><rect x="413.2" y="88" width="4.8" height="30" rx="4" fill="#dcd9e6"/><text x="424.0" y="109" font-size="16" fill="#17211f">6</text><text x="0" y="145" font-size="16" fill="#17211f">Other programs</text><rect x="0.0" y="152" width="115.1" height="30" rx="4" fill="#5b2bd6"/><text x="57.6" y="173" font-size="16" text-anchor="middle" fill="#ffffff">104</text><rect x="117.1" y="152" width="235.6" height="30" rx="4" fill="#b9a3f3"/><text x="234.9" y="173" font-size="16" text-anchor="middle" fill="#17211f">211</text><rect x="354.7" y="152" width="63.3" height="30" rx="4" fill="#dcd9e6"/><text x="386.3" y="173" font-size="16" text-anchor="middle" fill="#17211f">58</text><rect x="0" y="208" width="15" height="15" rx="3" fill="#5b2bd6"/><text x="22" y="221" font-size="15" fill="#17211f">everything came back</text><rect x="200" y="208" width="15" height="15" rx="3" fill="#b9a3f3"/><text x="222" y="221" font-size="15" fill="#17211f">a part came back</text><rect x="0" y="236" width="15" height="15" rx="3" fill="#dcd9e6"/><text x="22" y="249" font-size="15" fill="#17211f">nothing came back</text></svg></figure>
+    <table>
+      <thead><tr><th scope="col">Result</th><th scope="col">22 Nov</th><th scope="col">30 Dec</th><th scope="col">31 Dec</th><th scope="col">Other programs</th></tr></thead>
       <tbody>
-        <tr><td>Damaged file, everything came back</td><td>50</td><td>91</td><td>104</td></tr>
-        <tr><td>Damaged file, a part came back</td><td>200</td><td>209</td><td>211</td></tr>
-        <tr><td>Damaged file, nothing came back</td><td>123</td><td>73</td><td>58</td></tr>
-        <tr><td>Something wrong was reported as right</td><td>228</td><td>29</td><td>not measured</td></tr>
-        <tr><td>Healthy file (49) called damaged</td><td>7</td><td>0</td><td>not measured</td></tr>
+        <tr><td>Everything came back</td><td>50</td><td>91</td><td>188</td><td>104</td></tr>
+        <tr><td>A part came back</td><td>200</td><td>209</td><td>179</td><td>211</td></tr>
+        <tr><td>Nothing came back</td><td>123</td><td>73</td><td>6</td><td>58</td></tr>
+        <tr><td>Wrong contents called right</td><td>228</td><td>29</td><td>0</td><td>–</td></tr>
+        <tr><td>Healthy files called damaged (of 49)</td><td>7</td><td>0</td><td>0</td><td>–</td></tr>
       </tbody>
-    </table></div>
-    <p>Common tools are the usual programs for each format, such as <code>unzip</code>, <code>zip -FF</code>, <code>tar</code>, <code>7z</code>, <code>unrar</code>, <code>sqlite3 .recover</code> and <code>qpdf</code>, and we took the best result among them. They still bring back more files in full than this engine does. For PDF the engine returns the objects of the document, not a repaired PDF; those 20 files count as a part.</p>
-    <h3>The 29 that are left</h3>
+    </table>
+    <p>Other programs are the ones people use for each format, such as <code>unzip</code>, <code>zip -FF</code>, <code>tar</code>, <code>7z</code>, <code>unrar</code>, <code>rar r</code>, <code>sqlite3 .recover</code> and <code>qpdf</code>. For every file we took the best result among them. The last two rows were not measured for them.</p>
+    <p><strong>Zero is not the whole story.</strong> In 16 of the 373 files a changed piece came out, and the page said beside it that it cannot be checked. TAR, ISO and SQLite store no checksum of the contents, and a single Zstandard or LZ4 file often has none either. No program can see such a change. The page never calls such contents verified.</p></div>
+</details>
+<details class="fold vlong"><summary><h2>A second set, with files the engine had never seen</h2></summary>
+<div class="vlin">
+    <p>An engine that is repaired with the help of one set of files may simply have learned that set by heart. So we made another 373 damaged files, with other contents, other sizes, other settings and damage in other places.</p>
+    <table>
+      <thead><tr><th scope="col">Result</th><th scope="col">Engine</th><th scope="col">Other programs</th></tr></thead>
+      <tbody>
+        <tr><td>Everything came back</td><td>188</td><td>105</td></tr>
+        <tr><td>A part came back</td><td>179</td><td>211</td></tr>
+        <tr><td>Nothing came back</td><td>6</td><td>57</td></tr>
+        <tr><td>Wrong contents called right</td><td>0</td><td>–</td></tr>
+        <tr><td>Changed contents, marked “cannot be checked”</td><td>15</td><td>–</td></tr>
+        <tr><td>Healthy files called damaged (of 49)</td><td>0</td><td>–</td></tr>
+      </tbody>
+    </table>
+    <p>The picture is the same. This set showed a few faults that the first one had not, and we repaired them. So by now the engine knows this set too, and the next measurement needs a new one.</p></div>
+</details>
+<details class="fold vlong"><summary><h2>Format by format</h2></summary>
+<div class="vlin">
+    <p>Both sets together, 746 damaged files.</p>
+    <div class="table-scroll"><table>
+      <thead><tr><th scope="col">Format</th><th scope="col">Files</th><th scope="col">Engine: all</th><th scope="col">part</th><th scope="col">none</th><th scope="col">Others: all</th><th scope="col">part</th><th scope="col">none</th></tr></thead>
+      <tbody>
+        <tr><td>ZIP</td><td>170</td><td>106</td><td>64</td><td>0</td><td>60</td><td>108</td><td>2</td></tr>
+        <tr><td>ZIP, password</td><td>12</td><td>4</td><td>6</td><td>2</td><td>4</td><td>8</td><td>0</td></tr>
+        <tr><td>Office</td><td>70</td><td>44</td><td>26</td><td>0</td><td>18</td><td>52</td><td>0</td></tr>
+        <tr><td>TAR</td><td>56</td><td>18</td><td>38</td><td>0</td><td>12</td><td>42</td><td>2</td></tr>
+        <tr><td>gzip</td><td>48</td><td>30</td><td>18</td><td>0</td><td>12</td><td>28</td><td>8</td></tr>
+        <tr><td>bzip2</td><td>28</td><td>10</td><td>16</td><td>2</td><td>10</td><td>16</td><td>2</td></tr>
+        <tr><td>xz</td><td>48</td><td>10</td><td>38</td><td>0</td><td>6</td><td>38</td><td>4</td></tr>
+        <tr><td>LZ4, Zstandard</td><td>8</td><td>0</td><td>8</td><td>0</td><td>0</td><td>8</td><td>0</td></tr>
+        <tr><td>7z</td><td>84</td><td>42</td><td>42</td><td>0</td><td>6</td><td>18</td><td>60</td></tr>
+        <tr><td>7z, password</td><td>12</td><td>4</td><td>2</td><td>6</td><td>0</td><td>4</td><td>8</td></tr>
+        <tr><td>RAR</td><td>64</td><td>28</td><td>36</td><td>0</td><td>32</td><td>32</td><td>0</td></tr>
+        <tr><td>RAR, password</td><td>8</td><td>0</td><td>6</td><td>2</td><td>0</td><td>8</td><td>0</td></tr>
+        <tr><td>ISO</td><td>38</td><td>26</td><td>12</td><td>0</td><td>8</td><td>12</td><td>18</td></tr>
+        <tr><td>SQLite</td><td>52</td><td>16</td><td>36</td><td>0</td><td>12</td><td>36</td><td>4</td></tr>
+        <tr><td>PDF</td><td>48</td><td>38</td><td>10</td><td>0</td><td>29</td><td>12</td><td>7</td></tr>
+      </tbody>
+    </table></div></div>
+</details>
+<details class="fold vlong"><summary><h2>Where other programs do better, and what nobody can save</h2></summary>
+<div class="vlin">
+    <h3>Take another program for these</h3>
     <ul>
-      <li>20 damaged RAR archives. The page calls them damaged, but the technical report has a field named <code>files_with_verified_crc32</code> that counts file headers, not file contents.</li>
-      <li>7 SQLite databases with a changed value inside a row. SQLite stores no checksum for a row, so no program can see such a change. The page says so.</li>
-      <li>2 TAR archives with a piece missing from the middle of a file. TAR has a checksum for the header only.</li>
+      <li><strong>RAR with a recovery record.</strong> The archive carries spare data for its own repair, and the RAR program itself can use it (<code>rar r</code>). This page cannot: it returns the undamaged files and names the others.</li>
+      <li><strong>ZIP and 7z with AES encryption.</strong> This page does not open them, damaged or not. With the password, <code>7z</code> gives you every file inside that is not damaged.</li>
+      <li><strong>A RAR with encrypted names, cut in half.</strong> <code>unrar</code> with the password still gives the files in front of the cut.</li>
     </ul>
-    <h3>Where it is weak</h3>
+    <h3>Nobody can bring this back</h3>
     <ul>
-      <li>ISO images: nothing came back from any of the 19 damaged ones, while common tools read 10 of them.</li>
-      <li>LZ4 and Zstandard: the engine recognises them and stops, because the blocks depend on each other.</li>
-      <li>7z is the opposite: 12 of 42 came back in full and 12 in part; common tools managed 3 and 9.</li>
-    </ul></div>
+      <li>A block that was overwritten with zeros or cut out, if there is no second copy of it. That is why so many files are in the row “a part”.</li>
+      <li>In a solid 7z: what stands behind the damage. Each piece there is built on the piece before it.</li>
+      <li>A forgotten password. The engine does not try any.</li>
+    </ul>
+    <p>Against the first two there is a remedy, but only before the damage happens: a copy, or <a href="/engine/repair-data/">repair data</a>.</p></div>
 </details>
 </div>
 </section>
@@ -223,7 +269,7 @@
         <tr><td>Files written by the engine, second pass</td><td>84 of 85 byte-identical to the native build. The 85th is a signed repair manifest, which uses a fresh key on every run</td></tr>
         <tr><td>UnRAR reference archives (RAR 1.3 to RAR 5, solid, multi-volume, filters, PPMd, RarVM)</td><td>29 of 29 extract to the reference SHA-256</td></tr>
         <tr><td>Encrypted RAR headers</td><td>Right password opens; wrong passwords refused every time; three deliberately broken headers refused even with the right password</td></tr>
-        <tr><td>The page, through its own controls, in headless Chromium</td><td>59 of 59 checks pass; on 30 December 2026 a new and longer list: 119 of 119</td></tr>
+        <tr><td>The page, through its own controls, in headless Chromium</td><td>59 of 59 checks pass; on 31 December 2026 a new and longer list: 131 of 131</td></tr>
       </tbody>
     </table></div></div>
 </details>
@@ -231,7 +277,7 @@
 </section>
 <section class="band">
   <div class="wrap">
-    <details class="fold vlong"><summary><h2>What the 59 page checks cover</h2></summary>
+    <details class="fold vlong"><summary><h2>What the page checks cover</h2></summary>
 <div class="vlin">
     <div class="grid g3"><div class="card"><h3>Every function</h3><p>Each one run through the page’s own buttons, as a visitor would.</p></div><div class="card"><h3>Repair data</h3><p>Byte-exact restores from repair data; a protected folder damaged and repaired.</p></div><div class="card"><h3>Crypto</h3><p>Encryption with right and wrong passwords; signatures made and checked.</p></div><div class="card"><h3>RAR and history</h3><p>Multi-volume RAR; history surviving a reload.</p></div><div class="card"><h3>Security policy</h3><p>No console errors and no Content-Security-Policy violations.</p></div><div class="card"><h3>Phones</h3><p>No horizontal scrolling at phone width.</p></div></div></div>
 </details>
@@ -244,10 +290,10 @@
     <div class="table-scroll"><table>
       <thead><tr><th scope="col">Module</th><th scope="col">SHA-256</th><th scope="col">Size</th></tr></thead>
       <tbody>
-        <tr><td><code>phx_web.wasm</code> (engine)</td><td><code>9c26dfd9c36cf096bfdf41dd2e07cad392b871afb2143c27ef7c748b42a56b40</code></td><td>2,655,854 bytes</td></tr>
+        <tr><td><code>phx_web.wasm</code> (engine)</td><td><code>5375c0265d4df439d571ae99539465d310caa27e8fc5b93bb15a3b866ac37d18</code></td><td>3,113,356 bytes</td></tr>
         <tr><td><code>unrar.wasm</code></td><td><code>b80483e7935b5161731099aa723bb2f6a421e384efc8399dff5a5411a49711e8</code></td><td>230,503 bytes</td></tr>
       </tbody>
-    </table></div>    <p>Built on 30 December 2026 from the engine workspace at commit <code>3b8b356d</code> with the repairs of December on top, with rustc 1.100.0, Emscripten 4.0.9 and binaryen 123; UnRAR 7.23. Built twice from clean copies with the published scripts, the engine module came out byte-identical both times. Provenance: <a href="/assets/studio/engine/SOURCE.json">SOURCE.json</a>; scripts and adapter: <a href="https://github.com/yurlith/veraqis-pages/tree/main/web-engine">web-engine</a>.</p></div>
+    </table></div>    <p>Built on 31 December 2026 from the engine workspace at commit <code>3b8b356d</code> with the repairs of December on top, with rustc 1.100.0, Emscripten 4.0.9 and binaryen 123; UnRAR 7.23. Built twice from clean copies with the published scripts, the engine module came out byte-identical both times. Provenance: <a href="/assets/studio/engine/SOURCE.json">SOURCE.json</a>; scripts and adapter: <a href="https://github.com/yurlith/veraqis-pages/tree/main/web-engine">web-engine</a>.</p></div>
 </details>
 </div>
 </section>
@@ -255,7 +301,7 @@
   <div class="wrap">
     <details class="fold vlong"><summary><h2>The engine’s own gates</h2></summary>
 <div class="vlin">
-    <p>Behind the browser build sit the engine’s release gates: the Rust workspace test suite (855 tests on 30 December 2026), <code>cargo fmt</code> and <code>clippy</code> with warnings denied, and a recovery rule that a method returning one wrong byte does not ship (<code>false_recovered_bytes = 0</code>). That rule is checked on the engine’s own test files; on the larger set at the top of this page 29 cases are still open, and they are listed there. Published measurements, negative results included, are in <a href="/research/">research</a>; the release-level record is the <a href="/testing.html">test record</a>.</p></div>
+    <p>Behind the browser build sit the engine’s release gates: the Rust workspace test suite (899 tests on 31 December 2026), <code>cargo fmt</code> and <code>clippy</code> with warnings denied, and a recovery rule that a method returning one wrong byte does not ship (<code>false_recovered_bytes = 0</code>). That rule is checked on the engine’s own test files and, since 31 December, on the two sets at the top of this page. Published measurements, negative results included, are in <a href="/research/">research</a>; the release-level record is the <a href="/testing.html">test record</a>.</p></div>
 </details>
 </div>
 </section>
@@ -265,7 +311,7 @@
     <details class="fold vlong"><summary><h2 id="faq">Questions</h2></summary>
 <div class="vlin">
     <div class="faq">
-      <div class="qa"><h3>Is the browser engine the same as the native engine?</h3><p>Yes — the same Rust code, with two documented changes for the browser (no thread pool; a ready-made policy). 73 of 74 requests gave identical answers.</p></div>
+      <div class="qa"><h3>Is the browser engine the same as the native engine?</h3><p>Yes — the same Rust code, with two documented changes for the browser (no thread pool; a ready-made policy). On 22 November 2026 we compared them: 73 of 74 requests gave identical answers.</p></div>
       <div class="qa"><h3>Can I verify the WebAssembly myself?</h3><p>Yes. Compare the SHA-256 of the files your browser loads with SOURCE.json, or rebuild them with the published scripts.</p></div>
       <div class="qa"><h3>Can I run the checks in my browser?</h3><p>The engine’s start-up checks, yes: <a href="/studio/engine/#fn-self_test">Self-test</a>. The page suite, the damaged files and the native comparison ran in our environment.</p></div>
     </div></div>
