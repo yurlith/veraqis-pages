@@ -4,7 +4,7 @@ import * as Q from '../tools-qc.js';
 import { sim } from '../../w/drag.js';
 const { h, svg, btn, btns, say, stack, bars, binom, knob, choose, toggle, live, times, fmt, sci, ball, sphere, circuit, amps, dots, stats, meters, play, plot, curve, fit, fridge, cloud, QState } = Q;
 const el = (e, more) => ({ el: e.el || e, ...more }), again = (L) => L('start again', 'сначала'), PI = Math.PI, box = (cls, ...k) => h('div', { class: cls }, k), small = (t) => h('small', { class: 'lv-hint' }, t);
-export const tasks = {}, code = {}; const T = (o) => Object.assign(tasks, o);
+export const tasks = {}; export { lab as code } from './quantum-code.js'; const T = (o) => Object.assign(tasks, o);
 const GHz = (L) => L('GHz', 'ГГц'), MHz = (L) => L('MHz', 'МГц'), ns = (L) => L('ns', 'нс'), us = (L) => L('µs', 'мкс'), pc = (L, x, d = 1) => `${fmt(L, x, d)}%`;
 
 /** Response of a qubit to a weak signal. lines: frequencies at which it answers; states of the qubit may be chosen. */

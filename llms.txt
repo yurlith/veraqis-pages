@@ -52,7 +52,7 @@ from an experiment in our own repository and the page names the experiment and l
 
 ## Reference — definitions
 
-- [Rule ID reference](https://veraqis.tech/reference/rule-ids/): all 87 damage-classification
+- [Rule ID reference](https://veraqis.tech/reference/rule-ids/): all 133 damage-classification
   rules across 11 formats (ZIP 24, TAR 15, PDF 14, ISO 12, GZIP 9, 7Z 3, others 2 each), each
   with the format field, category, severity and evidence type. Generated from the engine registry.
 - [The evidence model](https://veraqis.tech/reference/evidence-model/): two orthogonal axes.
@@ -66,16 +66,16 @@ from an experiment in our own repository and the page names the experiment and l
 ## The engine — how it works, function by function
 
 - [How the VERAQIS engine works](https://veraqis.tech/engine/): Rust engine compiled to WebAssembly
-  (2.25 MB, about 0.9 MB compressed) running in a browser worker; files are read in place and never
+  (3 MB, about 1.2 MB compressed) running in a browser worker; files are read in place and never
   uploaded. Lists the engine's own registry of 13 recovery methods with lifecycle (production,
   limited, experimental) and evidence type, all 32 functions the page offers, and the browser limits
   (4 GB memory, one thread, no OS sandbox so reports say isolation: limits_only).
 - [Check if a file is corrupted](https://veraqis.tech/engine/check-file-integrity/): health score out
-  of 100, rule-keyed findings (87 rules, 11 formats), SHA-256 or SHA3-512, reports in text,
+  of 100, rule-keyed findings (133 rules, 12 formats), SHA-256 or SHA3-512, reports in text,
   Markdown, HTML or JSON.
-- [Structural repair](https://veraqis.tech/engine/structural-repair/): ZIP central-directory rebuild,
-  TAR/GZIP header repair, ISO descriptor and path-table reconciliation; repaired copy plus a signed
-  repair manifest; dry-run repair plan.
+- [Structural repair](https://veraqis.tech/engine/structural-repair/): ZIP list of parts rebuilt,
+  TAR, GZIP, bzip2, xz, 7z, ISO, SQLite and PDF structure repaired, a single flipped bit found with
+  the help of a checksum and put right; repaired copy plus a signed repair manifest; dry-run plan.
 - [Recover a SQLite database](https://veraqis.tech/engine/recover-sqlite-database/): schema and
   verified rows from surviving pages, WAL overlay, overflow chains; deleted content off by default;
   0 false rows across 16 benchmark fixtures.
@@ -83,10 +83,11 @@ from an experiment in our own repository and the page names the experiment and l
 - [Recover DOCX, XLSX, PPTX](https://veraqis.tech/engine/recover-office-documents/): the OPC parts
   whose CRC-32 still matches plus the content-type and relationship graph; nothing invented to make
   a document open.
-- [Repair a damaged PDF](https://veraqis.tech/engine/repair-pdf/): rebuild the cross-reference table
-  from the objects themselves; objects reachable from the root; encrypted PDFs abstain.
-- [Recover a 7z archive](https://veraqis.tech/engine/7z-recovery/): limited — signature/start-header
-  repair, verified inventory, intact non-solid folders, solid prefix salvage.
+- [Repair a damaged PDF](https://veraqis.tech/engine/repair-pdf/): index, root and list of pages
+  written anew from the objects themselves; the result is a PDF that opens. The text of an
+  encrypted PDF stays encrypted.
+- [Recover a 7z archive](https://veraqis.tech/engine/7z-recovery/): start record and list of files
+  found again, every file whose checksum matches extracted, in a solid archive those before the damage.
 - [Open RAR in the browser](https://veraqis.tech/engine/open-rar-online/): UnRAR 7.23 in WebAssembly;
   RAR 1.3 to RAR 5, solid, multi-volume, password you type; 29 of 29 reference archives extract to
   their reference SHA-256.
@@ -99,9 +100,9 @@ from an experiment in our own repository and the page names the experiment and l
 - [Safe extraction](https://veraqis.tech/engine/safe-extraction/): zip bombs, Zip Slip path
   traversal, absolute/UNC/reserved paths, symlinks and overlapping entries refused before
   extraction; structural safety, not antivirus.
-- [How the browser engine was tested](https://veraqis.tech/engine/how-it-was-tested/): 73 of 74
-  requests identical to the native build, 84 of 85 output files byte-identical, 59 of 59 page
-  checks, reproducible WebAssembly with published SHA-256.
+- [How the browser engine was tested](https://veraqis.tech/engine/how-it-was-tested/): 746 files
+  damaged on purpose, format by format, beside the usual programs, limits included; reproducible
+  WebAssembly with published SHA-256.
 
 ## Formats
 

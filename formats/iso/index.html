@@ -173,7 +173,7 @@ byte 32768  ├─────────────────────�
             │ file data — 2048-byte sectors│
             └──────────────────────────────┘</pre></div>
       <p>Three rules key on that one sector. <code>ISO_PVD_001</code> — its magic is gone — is Catastrophic and <strong>recoverable</strong>: the descriptor is a fixed-layout structure at a known offset, and the data it describes is untouched. <code>ISO_TRUNC_003</code> — the file is truncated at sector 16 — is Catastrophic and not recoverable, because there the descriptor is not damaged but absent, along with everything after it.</p>
-      <div class="claim" id="undefined"><p class="claim-text">A file that is 700 MB of intact ISO with 32 KB of damage at the front is, to every operating system, not an ISO. The gap between "unmountable" and "lost" is wider for this format than for almost any other.</p><p class="claim-src">undefined</p></div></div>
+      <div class="claim"><p class="claim-text">A file that is 700 MB of intact ISO with 32 KB of damage at the front is, to every operating system, not an ISO. The gap between "unmountable" and "lost" is wider for this format than for almost any other.</p></div></div>
 </details>
 <details class="fold vlong"><summary><h2 id="joliet">The spare tree</h2></summary>
 <div class="vlin">

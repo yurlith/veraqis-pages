@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <link rel="alternate" type="application/atom+xml" title="VERAQIS Research" href="/feed.xml" />
 <title>xz and bzip2 — small formats that recover well | VERAQIS</title>
-<meta name="description" content="Two rules each, the same as 7z, and the opposite recoverability. Per-block checksums are what let a reader skip damage and resume." />
+<meta name="description" content="Three rules and five, about as many as 7z, and the opposite recoverability. Per-block checksums are what let a reader skip damage and resume." />
 <link rel="canonical" href="https://veraqis.tech/formats/xz-bzip2/" />
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
 <link rel="stylesheet" href="/assets/veraqis.css" />
@@ -52,9 +52,9 @@
       "@type": "TechArticle",
       "@id": "https://veraqis.tech/formats/xz-bzip2/#article",
       "url": "https://veraqis.tech/formats/xz-bzip2/",
-      "headline": "xz and bzip2 — why two rules can mean excellent recovery",
+      "headline": "xz and bzip2 — why a few rules can mean excellent recovery",
       "name": "xz and bzip2 — small formats that recover well | VERAQIS",
-      "description": "Two rules each, the same as 7z, and the opposite recoverability. Per-block checksums are what let a reader skip damage and resume.",
+      "description": "Three rules and five, about as many as 7z, and the opposite recoverability. Per-block checksums are what let a reader skip damage and resume.",
       "datePublished": "2026-08-08",
       "dateModified": "2026-08-08",
       "inLanguage": "en",
@@ -145,8 +145,8 @@
   <div class="wrap">
     <p class="crumb"><a href="/">VERAQIS</a> / <a href="/formats/">Formats</a></p>
     <p class="kicker">Format reference</p>
-    <h1>xz and bzip2 — why two rules can mean excellent recovery</h1>
-    <p class="lead">xz has two classifier rules. bzip2 has two. So does nothing much, on the face of it — 7-Zip also has three, and 7-Zip is the format where damage costs you everything after it. Rule count measures how much structure can be <em>wrong</em>, not how much can be <em>recovered</em>, and these two formats are the clearest demonstration of the difference.</p>
+    <h1>xz and bzip2 — why a few rules can mean excellent recovery</h1>
+    <p class="lead">xz has three classifier rules, bzip2 has five. That is not much: ZIP has 27. 7-Zip has five as well, and 7-Zip is the format where damage costs you everything after it. Rule count measures how much structure can be <em>wrong</em>, not how much can be <em>recovered</em>, and these two formats are the clearest demonstration of the difference.</p>
     <p class="status-line"><span class="mono">Published <time datetime="2026-08-08">8 August 2026</time></span></p>
   </div>
 </div>
@@ -154,7 +154,7 @@
 <section>
   <div class="wrap">
     <div class="prose">
-      <div class="cap-card"><h3>xz and bzip2 — current capability</h3><dl class="cap-list"><div class="cap-row"><dt>Browser detection</dt><dd>Yes — both by magic at offset 0</dd></div><div class="cap-row"><dt>Browser analysis</dt><dd>Yes — in the <a href="/studio/engine/">full engine</a>, free. The quick ZIP check reads ZIP only</dd></div><div class="cap-row"><dt>Engine rules</dt><dd>Two each — a damaged stream magic, and a failed check</dd></div><div class="cap-row"><dt>Independent payload verifier</dt><dd>xz: CRC-32 or CRC-64 per block. bzip2: CRC-32 per block</dd></div><div class="cap-row"><dt>Salvage past damage</dt><dd>Yes — measured at 9 of 10 blocks in the headline xz case; bzip2 reaches the safe optimum</dd></div></dl></div>
+      <div class="cap-card"><h3>xz and bzip2 — current capability</h3><dl class="cap-list"><div class="cap-row"><dt>Browser detection</dt><dd>Yes — both by magic at offset 0</dd></div><div class="cap-row"><dt>Browser analysis</dt><dd>Yes — in the <a href="/studio/engine/">full engine</a>, free. The quick ZIP check reads ZIP only</dd></div><div class="cap-row"><dt>Engine rules</dt><dd>Three for xz, five for bzip2: a damaged signature, a failed check, a missing end</dd></div><div class="cap-row"><dt>Independent payload verifier</dt><dd>xz: CRC-32 or CRC-64 per block. bzip2: CRC-32 per block</dd></div><div class="cap-row"><dt>Salvage past damage</dt><dd>Yes — measured at 9 of 10 blocks in the headline xz case; bzip2 reaches the safe optimum</dd></div></dl></div>
       <details class="fold vlong" open><summary><h2 id="the-word">The word that carries the difference</h2></summary>
 <div class="vlin">
       <p>The engine's rule for a failed bzip2 checksum reads: <em>"BZIP2 <strong>block</strong> CRC mismatch"</em>. gzip's equivalent reads <em>"Content CRC32 mismatch"</em>, singular, because a gzip has exactly one checksum covering the whole stream. That is the entire structural difference between a format you can salvage and one you cannot.</p>
@@ -168,12 +168,12 @@
       <div class="callout">This is why the recoverability matrix on this site says <em>yes</em> for xz and bzip2 and <em>prefix only</em> for solid 7z. Both are statements about the format. Neither is a claim that our implementation is cleverer than someone else's.</div>
       <p>One practical consequence: block size is a recovery decision. A bzip2 compressed with <code>-9</code> uses 900 KB blocks, so one damaged block costs up to 900 KB of output. <code>-1</code> uses 100 KB blocks and costs proportionally less per hit, at some ratio. Nobody chooses that setting for recovery reasons, but it is what the choice does.</p></div>
 </details>
-<details class="fold vlong"><summary><h2 id="rules">What the two rules actually are</h2></summary>
+<details class="fold vlong"><summary><h2 id="rules">What the rules actually are</h2></summary>
 <div class="vlin">
-      <p>Both formats get a magic rule and a check rule. In both, only the magic rule is marked recoverable — a damaged stream header over intact compressed data is repairable; a failed check is a statement about the data itself.</p>
-      <div class="rule-filter"><a href="#fmt-bzip2">BZIP2 (2)</a><a href="#fmt-xz">XZ (2)</a></div><h3 id="fmt-bzip2">BZIP2 — 2 rules</h3><div class="rule" id="bz2_magic_001"><h3>BZ2_MAGIC_001</h3><p>BZh stream magic corrupted.</p><dl><dt>field</dt><dd>signature</dd><dt>category</dt><dd>Structural Corruption</dd><dt>severity</dt><dd class="sev-Catastrophic">Catastrophic</dd><dt>evidence</dt><dd>Signature Mismatch</dd></dl></div><div class="rule" id="bz2_crc_001"><h3>BZ2_CRC_001</h3><p>BZIP2 block CRC mismatch.</p><dl><dt>field</dt><dd>trailer.checksum</dd><dt>category</dt><dd>Checksum Mismatch</dd><dt>severity</dt><dd class="sev-Major">Major</dd><dt>evidence</dt><dd>Checksum Mismatch</dd></dl></div>
-<h3 id="fmt-xz">XZ — 2 rules</h3><div class="rule" id="xz_magic_001"><h3>XZ_MAGIC_001</h3><p>XZ stream header magic corrupted.</p><dl><dt>field</dt><dd>signature</dd><dt>category</dt><dd>Structural Corruption</dd><dt>severity</dt><dd class="sev-Catastrophic">Catastrophic</dd><dt>evidence</dt><dd>Signature Mismatch</dd></dl></div><div class="rule" id="xz_crc_001"><h3>XZ_CRC_001</h3><p>XZ check mismatch.</p><dl><dt>field</dt><dd>trailer.checksum</dd><dt>category</dt><dd>Checksum Mismatch</dd><dt>severity</dt><dd class="sev-Major">Major</dd><dt>evidence</dt><dd>Checksum Mismatch</dd></dl></div>
-      <p class="note">Plus the fourteen rules that apply to any container. Note also <code>LZ4</code> and <code>ZSTD</code>, which have two rules each for a different reason: there is very little in their frames that can be independently verified, which is <a href="/reference/rule-ids/">why we abstain on them</a>.</p></div>
+      <p>Both formats get a rule for the signature, one for the check value of a block and one for a missing end. bzip2 has two more: for the checksum over all blocks and for foreign bytes behind the end. A damaged signature in front of intact compressed data can be repaired. A failed check says something about the data itself.</p>
+      <div class="rule-filter"><a href="#fmt-bzip2">BZIP2 (5)</a><a href="#fmt-xz">XZ (3)</a></div><h3 id="fmt-bzip2">BZIP2 — 5 rules</h3><div class="rule" id="bz2_magic_001"><h3>BZ2_MAGIC_001</h3><p>BZh stream magic corrupted.</p><dl><dt>field</dt><dd>signature</dd><dt>category</dt><dd>Structural Corruption</dd><dt>severity</dt><dd class="sev-Catastrophic">Catastrophic</dd><dt>evidence</dt><dd>Signature Mismatch</dd></dl></div><div class="rule" id="bz2_crc_001"><h3>BZ2_CRC_001</h3><p>BZIP2 block CRC mismatch.</p><dl><dt>field</dt><dd>trailer.checksum</dd><dt>category</dt><dd>Checksum Mismatch</dd><dt>severity</dt><dd class="sev-Major">Major</dd><dt>evidence</dt><dd>Checksum Mismatch</dd></dl></div><div class="rule" id="bz2_crc_002"><h3>BZ2_CRC_002</h3><p>BZIP2 checksum over all blocks mismatch.</p><dl><dt>field</dt><dd>trailer.checksum</dd><dt>category</dt><dd>Checksum Mismatch</dd><dt>severity</dt><dd class="sev-Major">Major</dd><dt>evidence</dt><dd>Checksum Mismatch</dd></dl></div><div class="rule" id="bz2_trunc_001"><h3>BZ2_TRUNC_001</h3><p>BZIP2 end marker missing.</p><dl><dt>field</dt><dd>stream.tail</dd><dt>category</dt><dd>Truncation</dd><dt>severity</dt><dd class="sev-Major">Major</dd><dt>evidence</dt><dd>Truncation Marker</dd></dl></div><div class="rule" id="bz2_tail_001"><h3>BZ2_TAIL_001</h3><p>Unreadable data behind the last BZIP2 stream.</p><dl><dt>field</dt><dd>stream.tail</dd><dt>category</dt><dd>Structural Corruption</dd><dt>severity</dt><dd class="sev-Minor">Minor</dd><dt>evidence</dt><dd>Value Out Of Range</dd></dl></div>
+<h3 id="fmt-xz">XZ — 3 rules</h3><div class="rule" id="xz_magic_001"><h3>XZ_MAGIC_001</h3><p>XZ stream header magic corrupted.</p><dl><dt>field</dt><dd>signature</dd><dt>category</dt><dd>Structural Corruption</dd><dt>severity</dt><dd class="sev-Catastrophic">Catastrophic</dd><dt>evidence</dt><dd>Signature Mismatch</dd></dl></div><div class="rule" id="xz_crc_001"><h3>XZ_CRC_001</h3><p>XZ check mismatch.</p><dl><dt>field</dt><dd>trailer.checksum</dd><dt>category</dt><dd>Checksum Mismatch</dd><dt>severity</dt><dd class="sev-Major">Major</dd><dt>evidence</dt><dd>Checksum Mismatch</dd></dl></div><div class="rule" id="xz_trunc_001"><h3>XZ_TRUNC_001</h3><p>XZ index or footer missing or damaged.</p><dl><dt>field</dt><dd>stream.tail</dd><dt>category</dt><dd>Truncation</dd><dt>severity</dt><dd class="sev-Major">Major</dd><dt>evidence</dt><dd>Truncation Marker</dd></dl></div>
+      <p class="note">Plus the fourteen rules that apply to any container. Note also <code>LZ4</code> and <code>ZSTD</code>, which have two rules each for a different reason: there is very little in their frames that can be independently verified, so the engine <a href="/reference/rule-ids/">cannot vouch for what comes out of them</a>.</p></div>
 </details>
 <details class="fold vlong"><summary><h2 id="limits">Honest limits</h2></summary>
 <div class="vlin">

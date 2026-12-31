@@ -122,7 +122,18 @@
 
 <section>
   <div class="wrap prose">
-    <details class="fold vlong" open><summary><h2>Full engine in the browser — every function, free <span class="tag t-exact">published</span></h2></summary>
+    <details class="fold vlong" open><summary><h2>Full engine in the browser: repairs for every format <span class="tag t-exact">published</span></h2></summary>
+<div class="vlin">
+    <p class="note">31 December 2026 · <a href="/studio/engine/">veraqis.tech/studio/engine/</a></p>
+    <ul class="checks">
+      <li>“Repair the file” now covers PDF, 7z, bzip2 and xz as well as ZIP, Office, TAR, gzip, ISO and SQLite. If the file itself cannot be repaired, what is inside comes out one file at a time.</li>
+      <li>A single flipped bit in ZIP, Office, gzip or PDF is found with the help of the checksum and put right. Such a file is called “put right”, never “verified”.</li>
+      <li>Parts of a damaged file end in <code>.partial</code>. Where a format stores no checksum of the contents, the page says so beside every result.</li>
+      <li>Measured on 746 files damaged on purpose. Numbers for every format, and what still does not work: <a href="/engine/how-it-was-tested/">how it was tested</a>.</li>
+      <li>The list of <a href="/reference/rule-ids/">damage rules</a> has grown from 118 to 133.</li>
+    </ul></div>
+</details>
+<details class="fold vlong"><summary><h2>Full engine in the browser — every function, free <span class="tag t-exact">published</span></h2></summary>
 <div class="vlin">
     <p class="note">22 November 2026 · <a href="/studio/engine/">veraqis.tech/studio/engine/</a> · source of
       the web version in <a href="https://github.com/yurlith/veraqis-pages/tree/main/web-engine">web-engine/</a></p>

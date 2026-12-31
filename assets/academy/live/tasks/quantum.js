@@ -5,7 +5,7 @@ import { coin, floor, waves } from '../../w/q0-kit.js';
 import { field, dial } from '../kit.js';
 const { h, btn, btns, say, stack, bars, binom, knob, choose, toggle, live, times, fmt, ball, sphere, circuit, amps, dots, stats, meters, play, sample, tally, QState } = Q;
 const el = (e, more) => ({ el: e.el || e, ...more }), again = (L) => L('start again', 'сначала');
-export const tasks = {}, code = {}; const T = (o) => Object.assign(tasks, o);
+export const tasks = {}; export { quantum as code } from './quantum-code.js'; const T = (o) => Object.assign(tasks, o);
 
 /** How many amplitudes a register has: the list itself while it is short, a field of lights after that. */
 const register = (L, { max, hint, count = false }) => {

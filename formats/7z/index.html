@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <link rel="alternate" type="application/atom+xml" title="VERAQIS Research" href="/feed.xml" />
 <title>7-Zip — what solid compression costs you | VERAQIS</title>
-<meta name="description" content="7z has three classifier rules where ZIP has 24, and the reason is the format itself: solid compression leaves almost nothing to check independently." />
+<meta name="description" content="7z has five classifier rules where ZIP has 27, and the reason is the format itself: solid compression leaves almost nothing to check independently." />
 <link rel="canonical" href="https://veraqis.tech/formats/7z/" />
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
 <link rel="stylesheet" href="/assets/veraqis.css" />
@@ -54,7 +54,7 @@
       "url": "https://veraqis.tech/formats/7z/",
       "headline": "7-Zip — excellent compression, and the recovery bill that comes with it",
       "name": "7-Zip — what solid compression costs you | VERAQIS",
-      "description": "7z has three classifier rules where ZIP has 24, and the reason is the format itself: solid compression leaves almost nothing to check independently.",
+      "description": "7z has five classifier rules where ZIP has 27, and the reason is the format itself: solid compression leaves almost nothing to check independently.",
       "datePublished": "2026-08-08",
       "dateModified": "2026-08-08",
       "inLanguage": "en",
@@ -146,7 +146,7 @@
     <p class="crumb"><a href="/">VERAQIS</a> / <a href="/formats/">Formats</a></p>
     <p class="kicker">Format reference</p>
     <h1>7-Zip — excellent compression, and the recovery bill that comes with it</h1>
-    <p class="lead">A solid 7z archive compresses several files as one continuous stream, so a repeated string in file 40 can be encoded as a reference back into file 3. That is why 7z beats ZIP on ratio. It is also why a single flipped bit stops recovery at the damage instead of stepping over it — and why this engine has three rules for 7z and twenty-four for ZIP.</p>
+    <p class="lead">A solid 7z archive compresses several files as one continuous stream, so a repeated string in file 40 can be encoded as a reference back into file 3. That is why 7z beats ZIP on ratio. It is also why a single flipped bit stops recovery at the damage instead of stepping over it — and why this engine has five rules for 7z and twenty-seven for ZIP.</p>
     <p class="status-line"><span class="mono">Published <time datetime="2026-08-08">8 August 2026</time></span></p>
   </div>
 </div>
@@ -154,12 +154,12 @@
 <section>
   <div class="wrap">
     <div class="prose">
-      <div class="cap-card"><h3>7z — current capability</h3><dl class="cap-list"><div class="cap-row"><dt>Browser detection</dt><dd>Yes — by magic at offset 0</dd></div><div class="cap-row"><dt>Browser analysis</dt><dd>Yes — in the <a href="/studio/engine/">full engine</a>, free. The quick ZIP check reads ZIP only</dd></div><div class="cap-row"><dt>Engine rules</dt><dd>Three. That number is a property of the format, not of the effort spent</dd></div><div class="cap-row"><dt>Independent payload verifier</dt><dd>CRC-32 per file, stored in the end header</dd></div><div class="cap-row"><dt>Salvage past damage</dt><dd>No. Prefix only — files stored before the damage, measured, with false recoveries at zero</dd></div></dl><p class="note">The prefix salvage is a shipped path, not a plan. What it does <strong>not</strong> do is recover anything after the damage in a solid block, because nothing in the format makes that possible.</p></div>
-      <details class="fold vlong" open><summary><h2 id="three-rules">Why only three rules</h2></summary>
+      <div class="cap-card"><h3>7z — current capability</h3><dl class="cap-list"><div class="cap-row"><dt>Browser detection</dt><dd>Yes — by magic at offset 0</dd></div><div class="cap-row"><dt>Browser analysis</dt><dd>Yes — in the <a href="/studio/engine/">full engine</a>, free. The quick ZIP check reads ZIP only</dd></div><div class="cap-row"><dt>Engine rules</dt><dd>Five. That number is a property of the format, not of the effort spent</dd></div><div class="cap-row"><dt>Independent payload verifier</dt><dd>CRC-32 per file, stored in the end header</dd></div><div class="cap-row"><dt>Salvage past damage</dt><dd>No. Prefix only — files stored before the damage, measured, with false recoveries at zero</dd></div></dl><p class="note">The prefix salvage is a shipped path, not a plan. What it does <strong>not</strong> do is recover anything after the damage in a solid block, because nothing in the format makes that possible.</p></div>
+      <details class="fold vlong" open><summary><h2 id="three-rules">Why only five rules</h2></summary>
 <div class="vlin">
       <p>Rule count tracks how much of a format can be checked against itself. A ZIP states every entry twice — once in a local header, once in the central directory — and ends with a record saying where that index begins. Those copies can disagree, and each disagreement is a finding with a name.</p>
-      <p>A 7z states things once. There is a signature header at the front, one end header at the back describing everything, and between them a compressed stream. There is no second opinion to compare against, so there are three things that can be said: the signature is wrong, the end header is unreachable, or a CRC failed.</p>
-      <div class="claim" id="undefined"><p class="claim-text">Two of those three carry <code>recoverable_hint: false</code>. Only <code>7Z_MAGIC_001</code> — a damaged signature over an otherwise intact archive — is marked recoverable, because it is the one fault where the data was never touched.</p><p class="claim-src">undefined</p></div></div>
+      <p>A 7z states things once. There is a signature header at the front, one end header at the back describing everything, and between them a compressed stream. There is no second opinion to compare against, so there is little that can be said: the signature is wrong, the list of files is damaged or out of reach, or a CRC failed.</p>
+      <div class="claim"><p class="claim-text">Two of the five can be repaired completely: <code>7Z_MAGIC_001</code>, a damaged signature in front of an intact archive, and <code>7Z_HDR_001</code>, a fault around the list of files. Since December 2026 the engine looks for that list even when the record that points to it is gone. In both cases the data itself was never touched.</p></div></div>
 </details>
 <details class="fold vlong"><summary><h2 id="solid">What a solid block does to damage</h2></summary>
 <div class="vlin">
@@ -176,12 +176,12 @@
 </details>
 <details class="fold vlong"><summary><h2 id="rules">Every fault the engine names</h2></summary>
 <div class="vlin">
-      <div class="rule-filter"><a href="#fmt-7z">7Z (3)</a></div><h3 id="fmt-7z">7Z — 3 rules</h3><div class="rule" id="7z_magic_001"><h3>7Z_MAGIC_001</h3><p>7z signature header corrupted.</p><dl><dt>field</dt><dd>signature</dd><dt>category</dt><dd>Structural Corruption</dd><dt>severity</dt><dd class="sev-Catastrophic">Catastrophic</dd><dt>evidence</dt><dd>Signature Mismatch</dd></dl></div><div class="rule" id="7z_crc_001"><h3>7Z_CRC_001</h3><p>7z CRC mismatch.</p><dl><dt>field</dt><dd>trailer.checksum</dd><dt>category</dt><dd>Checksum Mismatch</dd><dt>severity</dt><dd class="sev-Major">Major</dd><dt>evidence</dt><dd>Checksum Mismatch</dd></dl></div><div class="rule" id="7z_trunc_001"><h3>7Z_TRUNC_001</h3><p>7z end header beyond EOF (truncated).</p><dl><dt>field</dt><dd>stream.tail</dd><dt>category</dt><dd>Truncation</dd><dt>severity</dt><dd class="sev-Catastrophic">Catastrophic</dd><dt>evidence</dt><dd>Truncation Marker</dd></dl></div>
-      <p class="note">Three format rules, plus the fourteen that apply to any container — generic truncation and bit-flip findings, and the security set. See the <a href="/reference/rule-ids/">rule ID reference</a>.</p></div>
+      <div class="rule-filter"><a href="#fmt-7z">7Z (5)</a></div><h3 id="fmt-7z">7Z — 5 rules</h3><div class="rule" id="7z_magic_001"><h3>7Z_MAGIC_001</h3><p>7z signature header corrupted.</p><dl><dt>field</dt><dd>signature</dd><dt>category</dt><dd>Structural Corruption</dd><dt>severity</dt><dd class="sev-Catastrophic">Catastrophic</dd><dt>evidence</dt><dd>Signature Mismatch</dd></dl></div><div class="rule" id="7z_crc_001"><h3>7Z_CRC_001</h3><p>7z CRC mismatch.</p><dl><dt>field</dt><dd>trailer.checksum</dd><dt>category</dt><dd>Checksum Mismatch</dd><dt>severity</dt><dd class="sev-Major">Major</dd><dt>evidence</dt><dd>Checksum Mismatch</dd></dl></div><div class="rule" id="7z_trunc_001"><h3>7Z_TRUNC_001</h3><p>7z end header beyond EOF (truncated).</p><dl><dt>field</dt><dd>stream.tail</dd><dt>category</dt><dd>Truncation</dd><dt>severity</dt><dd class="sev-Catastrophic">Catastrophic</dd><dt>evidence</dt><dd>Truncation Marker</dd></dl></div><div class="rule" id="7z_hdr_001"><h3>7Z_HDR_001</h3><p>7z list of files damaged.</p><dl><dt>field</dt><dd>end_header</dd><dt>category</dt><dd>Checksum Mismatch</dd><dt>severity</dt><dd class="sev-Catastrophic">Catastrophic</dd><dt>evidence</dt><dd>Checksum Mismatch</dd></dl></div><div class="rule" id="7z_data_001"><h3>7Z_DATA_001</h3><p>7z file content does not match its checksum.</p><dl><dt>field</dt><dd>payload</dd><dt>category</dt><dd>Checksum Mismatch</dd><dt>severity</dt><dd class="sev-Major">Major</dd><dt>evidence</dt><dd>Checksum Mismatch</dd></dl></div>
+      <p class="note">Five format rules, plus the fourteen that apply to any container — generic truncation and bit-flip findings, and the security set. See the <a href="/reference/rule-ids/">rule ID reference</a>.</p></div>
 </details>
 <details class="fold vlong"><summary><h2 id="limits">Honest limits</h2></summary>
 <div class="vlin">
-      <ul><li>The browser check names 7z and declines to read it. Everything here comes from the desktop engine.</li><li>The bit-flip result is from that experiment and its corpus. It is a strong negative — self-healing did not work at any reset level tested — not a proof that no method could ever exist.</li><li>Prefix salvage is scoped to LZMA2 solid folders. Other codecs inside a 7z container were not measured.</li></ul></div>
+      <ul><li>The quick ZIP check only names 7z. Everything here comes from the <a href="/studio/engine/">full engine</a>, which runs in the browser too.</li><li>The bit-flip result is from that experiment and its corpus. It is a strong negative — self-healing did not work at any reset level tested — not a proof that no method could ever exist.</li><li>Prefix salvage is scoped to LZMA2 solid folders. Other codecs inside a 7z container were not measured.</li></ul></div>
 </details>
 </div>
   </div>
