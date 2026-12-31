@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Память: как схема считает | VERAQIS Academy</title>
+<meta name="description" content="До сих пор любая схема всё сразу забывала. Два логических элемента, которые удерживают друг друга, помнят один бит. Этого уже достаточно, чтобы считать." />
+<link rel="canonical" href="https://veraqis.tech/academy/ru/electronics-zero/counter/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/electronics-zero/counter/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/electronics-zero/counter/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/electronics-zero/counter/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Память: как схема считает" />
+<meta property="og:description" content="До сих пор любая схема всё сразу забывала. Два логических элемента, которые удерживают друг друга, помнят один бит. Этого уже достаточно, чтобы считать." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/ru/electronics-zero/counter/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Академия", "item": "https://veraqis.tech/academy/ru/"}, {"@type": "ListItem", "position": 3, "name": "Электроника с нуля", "item": "https://veraqis.tech/academy/ru/electronics-zero/"}, {"@type": "ListItem", "position": 4, "name": "Память: как схема считает", "item": "https://veraqis.tech/academy/ru/electronics-zero/counter/"}]}, {"@type": "LearningResource", "name": "Память: как схема считает", "description": "До сих пор любая схема всё сразу забывала. Два логических элемента, которые удерживают друг друга, помнят один бит. Этого уже достаточно, чтобы считать.", "inLanguage": "ru", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Электроника с нуля", "url": "https://veraqis.tech/academy/ru/electronics-zero/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Перейти к содержимому</a>
+<header class="vh"><nav aria-label="Главное меню">
+<a class="vlogo" href="/ru/" aria-label="VERAQIS, главная"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/ru/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Курсы</span></a><a href="/academy/ru/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D-лаб</span></a><a href="/play/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Игры</span></a><a href="/news/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>Новости</span></a><a href="/tools/" hreflang="en"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Сервисы <small class="ven">EN</small></span></a></div>
+<div class="vactions"><a href="/academy/electronics-zero/counter/" hreflang="en" lang="en" aria-label="EN: English version" title="English version">EN</a>
+<a class="vlogin" href="/academy/ru/profile/#login" data-in="Профиль"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9z M3.5 21q0-6 8.5-6t8.5 6"/></svg><span>Войти</span></a>
+<a href="/ru/#catalog" aria-label="Поиск в каталоге"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Меню" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Меню</span></button><a class="vfallback" href="/ru/#catalog">Все</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">Все разделы</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Закрыть">×</button></div><div class="vmenu"><a href="/ru/"><span>Главная</span></a><a href="/ru/#catalog"><span>Найти тему</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Учиться</p><div class="vmenu"><a href="/academy/ru/"><span>Все курсы</span></a><a href="/academy/ru/path/"><span>Путь: уроки и игра</span></a><a href="/academy/ru/computer-zero/lamp-and-bit/"><span>Первый урок</span></a><a href="/academy/ru/qc-lab/lab3d/"><span>3D-лаборатория</span></a><a href="/academy/ru/qc-lab/q100/"><span>Симулятор Q100</span></a><a href="/academy/ru/code/"><span>Код: Python и JavaScript</span></a><a href="/academy/ru/practice/"><span>Задание дня и тренировка</span></a><a href="/academy/ru/profile/"><span>Мой прогресс</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Практика и игры</p><div class="vmenu"><a href="/circuit/ru/"><span>Лаборатория схем: собери и измерь</span></a><a href="/academy/ru/range/"><span>Учебный полигон: сети, контракты, железо</span></a><a href="/play/neon-rift/ru/"><span>Neon Rift</span></a><a href="/play/ru/#arcade"><span>Мини-игры</span></a><a href="/chain/ru/"><span>Тестовый блокчейн</span></a><a href="/chain/ru/requests/"><span>Запросы к блокчейну</span></a><a href="/chain/ru/quantum/"><span>Квантовые атаки на блокчейн</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Сервисы</p><div class="vmenu"><a href="/studio/engine/" hreflang="en"><span>Восстановить файлы</span> <small class="ven">EN</small></a><a href="/contracts/"><span>Условия приёмки</span></a><a href="/contracts/builder/ru/"><span>Бесплатные смарт-контракты</span></a><a href="/contracts/check/ru/"><span>Проверка смарт-контракта</span></a><a href="/mobile.html" hreflang="en"><span>Приложение для Android</span> <small class="ven">EN</small></a><a href="/download.html" hreflang="en"><span>Скачать</span> <small class="ven">EN</small></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Знания и помощь</p><div class="vmenu"><a href="/news/ru/"><span>Новости</span></a><a href="/articles/ru/"><span>Статьи, одна в день</span></a><a href="/guides/" hreflang="en"><span>Инструкции</span> <small class="ven">EN</small></a><a href="/research/" hreflang="en"><span>Исследования</span> <small class="ven">EN</small></a><a href="/docs.html" hreflang="en"><span>Документация</span> <small class="ven">EN</small></a><a href="/sqlite/" hreflang="en"><span>SQLite</span> <small class="ven">EN</small></a><a href="/archives/" hreflang="en"><span>Архивы</span> <small class="ven">EN</small></a><a href="/contact.html" hreflang="en"><span>Контакты</span> <small class="ven">EN</small></a><a href="/privacy.html" hreflang="en"><span>Конфиден­циальность</span> <small class="ven">EN</small></a></div></div>
+</div></div><script type="module" src="/assets/account.js"></script></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/ru/electronics-zero/">Электроника с нуля</a> · урок 16 / 19</p>
+<h1>Память: как схема считает</h1>
+<p class="lead">До сих пор любая схема всё сразу забывала. Два логических элемента, которые удерживают друг друга, помнят один бит. Этого уже достаточно, чтобы считать.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/electron/counter.jpg" alt="Синяя плата с четырьмя красными лампочками, вторая не горит." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">Горит, не горит, горит, горит. Какое это число?</figcaption></figure>
+<div class="ac-story"><p class="who">Зачем это нужно</p><p>Часы, шагомер, память компьютера: в основе всегда одна и та же ячейка с двумя состояниями.</p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>Фотограф говорит «внимание» и нажимает на кнопку. До и после ты можешь двигаться как угодно. На снимке останется только то, что было <strong>в момент щелчка</strong>.</p></div>
+<div class="ac-tiny"><p>Две ячейки: 00, 01, 10, 11. Четыре состояния.</p><p class="ac-formula">n ячеек → 2ⁿ состояний: 2, 4, 8, 16, 32 …</p></div>
+<h2>D-триггер</h2><p>У него есть вход данных D и вход тактов C. В тот миг, когда такт прыгает с 0 на 1, триггер копирует D на выход Q и держит до следующего прыжка. На выходе Q̅ всегда обратное значение.</p><h2>Сам на себя</h2><p>Верни Q̅ на вход D, и при каждом щелчке ячейка будет переворачиваться: 0, 1, 0, 1. На два щелчка на входе приходится один на выходе. Частота уменьшилась вдвое.</p><h2>Цепочка считает</h2><p>Каждая следующая ячейка снова делит пополам. Их выходы, если поставить их рядом, показывают число щелчков в двоичной записи: первая ячейка стоит 1, вторая 2, третья 4, четвёртая 8.</p><h2>Твои часы</h2><p>В кварцевых часах кристалл колеблется 32 768 раз в секунду. Это 2 в пятнадцатой степени. Пятнадцать ячеек подряд, и остаётся ровно один щелчок в секунду.</p>
+<div class="ac-remember"><p>Триггер хранит один бит. Замкнутый сам на себя, он делит пополам, а цепочка триггеров считает.</p></div>
+<p class="ac-can">Запомнить бит, поделить частоту и прочитать двоичный счётчик. Дальше вместо паяльника будет клавиатура.</p></div>
+<h2>Попробуй сам</h2>
+<div id="ac-widget"><noscript>Для этой части нужен JavaScript.</noscript></div>
+<h2>Задания</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Урок пройден: <strong>Триггер хранит один бит. Замкнутый сам на себя, он делит пополам, а цепочка триггеров считает.</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/ru/electronics-zero/timer/">← Таймер 555: микросхема, которая отсчитывает время</a><a class="btn primary" href="/academy/ru/electronics-zero/program/">Контроллер: писать вместо того, чтобы паять →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "electronics-zero", "slug": "counter", "badge": "Хорошая память", "bonus": 50, "widget": {"name": "l0-lab", "opts": {"title": "Бит, который остаётся", "steps": [{"say": "Запомни единицу: включи S1, нажми кнопку S2, потом выключи S1. Светодиод должен гореть и дальше.", "done": "На входе снова 0, а ячейка помнит, что там было в момент щелчка.", "lab": {"c": "bat B1 2,8 v=4.5 fix; sw S1 9,3; btn S2 9,11; res R1 14,7 r=1 v=10000 fix; res R2 14,15 r=1 v=10000 fix; dff U1 21,8; res R3 28,5 v=330 fix; led D1 33,9 r=1 c=green; w B1.0 S1.0; w B1.0 S2.0; w S1.1 R1.0; w R1.0 U1.0; w S2.1 R2.0; w R2.0 U1.1; w R1.1 B1.1; w R2.1 B1.1; w U1.2 R3.0; w R3.1 D1.0; w D1.1 B1.1"}, "goals": ["did press S2", "set S1 on 0", "on D1"], "sol": ["tap S1", "press S2", "wait 0.3", "free S2", "tap S1", "wait 1"]}, {"say": "Генератор щёлкает 4 раза в секунду. Верни нижний выход Q̅ на вход D, и светодиод станет мигать вдвое реже.", "done": "При каждом щелчке ячейка переворачивается. Вошло четыре щелчка, вышло две вспышки.", "lab": {"c": "gen G1 2,8 w=sq a=2.5 o=2.5 f=4; dff U1 10,6; res R1 16,5 v=330 fix; led D1 21,9 r=1; w G1.0 U1.1; w U1.2 R1.0; w R1.1 D1.0; w D1.1 G1.1", "s": ["V G1.0", "V U1.2"], "x": 1, "wire": true}, "goals": ["link U1.3 U1.0", "f D1 2 0.1"], "sol": ["wire U1.3 U1.0", "wait 7"]}, {"say": "Две ячейки подряд. Зелёный светодиод стоит 1, жёлтый 2. Нажимай кнопку, пока счётчик не покажет 3.", "done": "1 + 2 = 3. Ещё один щелчок, и он начнёт с нуля: больше в две ячейки не помещается.", "lab": {"c": "bat B1 2,9 v=4.5 fix; btn S1 8,7; res R1 11,12 r=1 v=10000 fix; dff U1 17,6; dff U2 27,6; res R2 21,12 r=1 v=330 fix; led D1 21,17 r=1 c=green name=1; res R3 32,10 r=1 v=330 fix; led D2 32,16 r=1 c=yellow name=2; w B1.0 S1.0; w S1.1 U1.1; w S1.1 R1.0; w R1.1 B1.1; w U1.3 U1.0; w U1.3 U2.1; w U2.3 U2.0; w U1.2 R2.0; w R2.1 D1.0; w U2.2 R3.0; w R3.1 D2.0; w D1.1 B1.1; w D2.1 D1.1", "s": ["V U1.2", "V U2.2"]}, "goals": ["on D1", "on D2"], "sol": ["press S1", "wait 0.2", "free S1", "wait 0.2", "press S1", "wait 0.2", "free S1", "wait 0.2", "press S1", "wait 0.2", "free S1", "wait 1"]}, {"say": "Три ячейки начинают с нуля. Через сколько щелчков они снова покажут ноль?", "done": "2 · 2 · 2 = 8: от 0 до 7, а потом сначала.", "lab": {"c": "bat B1 2,9 v=4.5 fix; btn S1 8,7; res R1 11,12 r=1 v=10000 fix; dff U1 17,6; dff U2 27,6; res R2 21,12 r=1 v=330 fix; led D1 21,17 r=1 c=green name=1; res R3 32,10 r=1 v=330 fix; led D2 32,16 r=1 c=yellow name=2; w B1.0 S1.0; w S1.1 U1.1; w S1.1 R1.0; w R1.1 B1.1; w U1.3 U1.0; w U1.3 U2.1; w U2.3 U2.0; w U1.2 R2.0; w R2.1 D1.0; w U2.2 R3.0; w R3.1 D2.0; w D1.1 B1.1; w D2.1 D1.1", "s": ["V U1.2", "V U2.2"]}, "num": ["щелчков", 8, "У двух ячеек четыре состояния. Третья удваивает их число."]}]}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "S1 выключен, светодиод горит, потому что в ячейке хранится 1. Ты нажимаешь кнопку такта. Что будет?", "hint": "Что в этот момент на входе D?", "level": 1, "b": {"c": "bat B1 2,8 v=4.5 fix; sw S1 9,3; btn S2 9,11; res R1 14,7 r=1 v=10000 fix; res R2 14,15 r=1 v=10000 fix; dff U1 21,8; res R3 28,5 v=330 fix; led D1 33,9 r=1 c=green; w B1.0 S1.0; w B1.0 S2.0; w S1.1 R1.0; w R1.0 U1.0; w S2.1 R2.0; w R2.0 U1.1; w R1.1 B1.1; w R2.1 B1.1; w U1.2 R3.0; w R3.1 D1.0; w D1.1 B1.1"}, "options": ["Погаснет: скопировался 0", "Будет гореть дальше", "Замигает"], "digest": "da4b67039c7ca8ed14115bb85bc65f336f31da1753be32d6e411519e5998c971"}, {"id": "t2", "type": "lab", "points": 20, "q": "Тренировка: прочитай двоичный счётчик. Реши верно пять задач.", "hint": "Сложи числа рядом с горящими светодиодами.", "level": 2, "drill": ["bin"], "n": 5}, {"id": "t3", "type": "input", "points": 10, "q": "Кварц в часах даёт 32 768 щелчков в секунду, а нужен один. Сколько ячеек поставить подряд?", "hint": "Дели пополам и считай шаги: 16384, 8192, 4096 …", "example": "<p>От 8 до 1</p><ol><li>8 → 4 → 2 → 1</li><li><b>3</b> ячейки</li></ol>", "level": 2, "b": {"c": "gen G1 2,8 w=sq a=2.5 o=2.5 f=8; dff U1 10,6; res R1 16,5 v=330 fix; led D1 21,9 r=1; w G1.0 U1.1; w U1.2 R1.0; w R1.1 D1.0; w D1.1 G1.1; w U1.3 U1.0", "s": ["V G1.0", "V U1.2"], "x": 1, "pick": "G1"}, "kind": "num", "digest": "7c1dcc71d6d4eb7082f324a7f1c05bb318e4c9c2b7ebebc30fbf25f4a2f2c248"}, {"id": "t4", "type": "lab", "points": 15, "q": "Генератор даёт 8 щелчков в секунду, а светодиод должен вспыхивать дважды. Первая ячейка уже делит пополам. Подключи вторую.", "hint": "Нужны два провода: Q̅ первой к такту второй и Q̅ второй к её же входу D.", "level": 2, "b": {"c": "gen G1 2,8 w=sq a=2.5 o=2.5 f=8 fix; dff U1 10,6; dff U2 20,6; res R1 27,5 v=330 fix; led D1 32,9 r=1; w G1.0 U1.1; w U1.3 U1.0; w U2.2 R1.0; w R1.1 D1.0; w D1.1 G1.1", "s": ["V G1.0", "V U1.2", "V U2.2"], "x": 1, "wire": true}, "goals": [["link U1.3 U2.1", "вторая ячейка получает такт от первой"], ["link U2.3 U2.0", "вторая замкнута сама на себя"], ["f D1 2 0.1", "две вспышки в секунду"]]}, {"id": "t5", "type": "code", "points": 20, "q": "Из числа в лампы. <span class=\"c0-more\">Функция возвращает двоичные цифры числа, начиная с последней: 6 даёт [0, 1, 1]. Не хватает одной строки.</span>", "hint": "Каждая ячейка делит пополам. Сделай то же с числом, без остатка.", "example": "<p>5</p><ol><li>5 % 2 = 1, 5 // 2 = 2</li><li>2 % 2 = 0, 2 // 2 = 1</li><li>1 % 2 = 1: <b>[1, 0, 1]</b></li></ol>", "level": 3, "starter": {"py": "def lamps(n):\n    out = []\n    while n > 0:\n        out.append(n % 2)\n        n = 0            # допиши эту строку\n    return out\n\nprint(lamps(6))\n", "js": "function lamps(n) {\n  const out = [];\n  while (n > 0) {\n    out.push(n % 2);\n    n = 0;            // допиши эту строку\n  }\n  return out;\n}\n\nconsole.log(lamps(6));\n"}, "check": {"fn": "lamps", "cases": [[[6], [0, 1, 1]], [[1], [1]], [[13], [1, 0, 1, 1]]]}}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/ru/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Инструменты безопасности, где всё доказуемо.</p>
+      </div>
+            <div>
+        <div class="colhead">Исправить ошибку</div>
+        <a href="/guides/repair-corrupted-zip/" hreflang="en">Повреждённый ZIP-файл</a>
+        <a href="/guides/zip-file-wont-open/" hreflang="en">ZIP не открывается</a>
+        <a href="/guides/central-directory-not-found/" hreflang="en">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/" hreflang="en">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/" hreflang="en">Unexpected end of archive</a>
+        <a href="/tools/zip-checker/" hreflang="en">Проверить ZIP в браузере</a>
+        <a href="/guides/" hreflang="en">Все руководства</a>
+      </div>
+      <div>
+        <div class="colhead">Продукты</div>
+        <a href="/studio/engine/" hreflang="en">Полный движок — бесплатно в браузере</a>
+        <a href="/engine/" hreflang="en">Как работает движок</a>
+        <a href="/recovery.html" hreflang="en">Проверяемое восстановление ZIP</a>
+        <a href="/mobile.html" hreflang="en">VERAQIS Archiver для Android</a>
+        <a href="/studio/" hreflang="en">VERAQIS Studio (в браузере)</a>
+        <a href="/download.html" hreflang="en">Загрузки и статус релизов</a>
+        <a href="/pricing.html" hreflang="en">Цены</a>
+      </div>
+      <div>
+        <div class="colhead">Доказательства</div>
+        <a href="/reference/evidence-model/" hreflang="en">Модель доказательств</a>
+        <a href="/testing.html" hreflang="en">Журнал тестов</a>
+        <a href="/research/" hreflang="en">Исследования</a>
+        <a href="/formats/zip/" hreflang="en">Справочник по формату ZIP</a>
+        <a href="/formats/" hreflang="en">Все справочники форматов</a>
+        <a href="/play/ru/">Игры о безопасности архивов</a>
+        <a href="/reference/" hreflang="en">Справочник и глоссарий</a>
+        <a href="/reports.html" hreflang="en">Отчёты и проверка</a>
+      </div>
+      <div>
+        <div class="colhead">Компания</div>
+        <a href="/about.html" hreflang="en">О VERAQIS</a>
+        <a href="/contact.html" hreflang="en">Контакты и поддержка</a>
+        <a href="/security.html" hreflang="en">Безопасность</a>
+        <a href="/changelog.html" hreflang="en">Журнал изменений</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · <span class="mono">v0.2.1 beta</span></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>The coil: current that will not stop | VERAQIS Academy</title>
+<meta name="description" content="A few hundred turns of wire, and the current gets a will of its own: it starts slowly and refuses to stop. Whoever does not know this burns transistors." />
+<link rel="canonical" href="https://veraqis.tech/academy/electronics-zero/coil/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/electronics-zero/coil/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/electronics-zero/coil/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/electronics-zero/coil/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="The coil: current that will not stop" />
+<meta property="og:description" content="A few hundred turns of wire, and the current gets a will of its own: it starts slowly and refuses to stop. Whoever does not know this burns transistors." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/electronics-zero/coil/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Academy", "item": "https://veraqis.tech/academy/"}, {"@type": "ListItem", "position": 3, "name": "Electronics from zero", "item": "https://veraqis.tech/academy/electronics-zero/"}, {"@type": "ListItem", "position": 4, "name": "The coil: current that will not stop", "item": "https://veraqis.tech/academy/electronics-zero/coil/"}]}, {"@type": "LearningResource", "name": "The coil: current that will not stop", "description": "A few hundred turns of wire, and the current gets a will of its own: it starts slowly and refuses to stop. Whoever does not know this burns transistors.", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Electronics from zero", "url": "https://veraqis.tech/academy/electronics-zero/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header class="vh"><nav aria-label="Main">
+<a class="vlogo" href="/" aria-label="VERAQIS home"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Courses</span></a><a href="/academy/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D Lab</span></a><a href="/play/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Games</span></a><a href="/news/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>News</span></a><a href="/tools/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Tools</span></a></div>
+<div class="vactions"><a href="/academy/ru/electronics-zero/coil/" hreflang="ru" lang="ru" aria-label="RU: Русская версия" title="Русская версия">RU</a>
+<a class="vlogin" href="/academy/profile/#login" data-in="Profile"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9z M3.5 21q0-6 8.5-6t8.5 6"/></svg><span>Sign in</span></a>
+<a href="/#catalog" aria-label="Search catalog"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Menu" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button><a class="vfallback" href="/#catalog">All</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">All sections</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Close">×</button></div><div class="vmenu"><a href="/"><span>Home</span></a><a href="/#catalog"><span>Find a topic</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Learn</p><div class="vmenu"><a href="/academy/"><span>All courses</span></a><a href="/academy/path/"><span>The path: lessons and game</span></a><a href="/academy/computer-zero/lamp-and-bit/"><span>First lesson</span></a><a href="/academy/qc-lab/lab3d/"><span>3D lab</span></a><a href="/academy/qc-lab/q100/"><span>Q100 simulator</span></a><a href="/academy/code/"><span>Code: Python and JavaScript</span></a><a href="/academy/practice/"><span>Daily tasks and practice</span></a><a href="/academy/profile/"><span>My progress</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Practise and play</p><div class="vmenu"><a href="/circuit/"><span>Circuit lab: build and measure</span></a><a href="/academy/range/"><span>The proving ground: networks, contracts, hardware</span></a><a href="/play/neon-rift/"><span>Neon Rift</span></a><a href="/play/#arcade"><span>Mini-games</span></a><a href="/chain/"><span>Test blockchain</span></a><a href="/chain/requests/"><span>Ask a blockchain</span></a><a href="/chain/quantum/"><span>Quantum attacks on blockchains</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Tools</p><div class="vmenu"><a href="/studio/engine/"><span>Recover files</span></a><a href="/contracts/" hreflang="ru"><span>Contracts</span> <small class="ven">RU / DE</small></a><a href="/contracts/builder/"><span>Free smart contracts</span></a><a href="/contracts/check/"><span>Check a smart contract</span></a><a href="/mobile.html"><span>Android app</span></a><a href="/download.html"><span>Downloads</span></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Knowledge and help</p><div class="vmenu"><a href="/news/"><span>News</span></a><a href="/articles/"><span>Articles, one a day</span></a><a href="/guides/"><span>Guides</span></a><a href="/research/"><span>Research</span></a><a href="/docs.html"><span>Documentation</span></a><a href="/sqlite/"><span>SQLite</span></a><a href="/archives/"><span>Archives</span></a><a href="/contact.html"><span>Contact</span></a><a href="/privacy.html"><span>Privacy</span></a></div></div>
+</div></div><script type="module" src="/assets/account.js"></script></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/electronics-zero/">Electronics from zero</a> · lesson 8 / 19</p>
+<h1>The coil: current that will not stop</h1>
+<p class="lead">A few hundred turns of wire, and the current gets a will of its own: it starts slowly and refuses to stop. Whoever does not know this burns transistors.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/electron/coil.jpg" alt="A copper coil, a blue relay and a diode on a dark table." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">Wherever a coil is, a diode should be nearby.</figcaption></figure>
+<div class="ac-story"><p class="who">Why you need this</p><p>Every motor, every relay and every transformer is a coil. When it is switched off, it strikes back.</p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>A loaded shopping trolley. You push, and it only starts moving little by little. Once it rolls, it does not stop at once: if there is a wall in the way, there is a bang.</p></div>
+<div class="ac-tiny"><p>A coil of 0.1 H, a current of 0.2 A.</p><p class="ac-formula">E = L · I² / 2 = 0.1 · 0.04 / 2 = 0.002 J</p><p>This energy has to go somewhere when you switch off.</p></div>
+<h2>What it does</h2><p>The current makes a magnetic field round the coil. Building it up costs energy, and as long as it grows, the coil resists. So the current rises gradually:</p><p class="ac-formula">τ = L / R</p><p>After this time it has reached 63 % of its final value. L is the <strong>inductance</strong>, in henries.</p><h2>Switching off</h2><p>If the circuit is opened, the current wants to go on at any price. The voltage jumps up until something gives way: a spark leaps over the switch, or a transistor breaks through. In a car exactly this trick lights the petrol: 12 V become many thousands.</p><h2>The way back</h2><p>A diode across the coil gives the current a detour. While the switch is closed, it blocks. At the moment of opening it takes over, and the current runs down quietly in a circle. It is called a <strong>flyback diode</strong>.</p><h2>Coil and capacitor</h2><p>Together they swing like a pendulum: the energy wanders from the field into the charge and back. At one frequency the swing becomes very large. That is <strong>resonance</strong>, and with it a radio picks one station out of all.</p><p class="ac-formula">f = 1 / (6.28 · √(L · C))</p>
+<div class="ac-remember"><p>The current in a coil never jumps. Give it a way back: a diode across the coil.</p></div>
+<p class="ac-can">Protect a switch from a coil and find the resonance. Next: the part on which all electronics stands.</p></div>
+<h2>Try it</h2>
+<div id="ac-widget"><noscript>This part needs JavaScript.</noscript></div>
+<h2>Tasks</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Lesson complete: <strong>The current in a coil never jumps. Give it a way back: a diode across the coil.</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/electronics-zero/steady/">← Steady voltage: the Zener diode</a><a class="btn primary" href="/academy/electronics-zero/transistor/">The transistor as a switch →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "electronics-zero", "slug": "coil", "badge": "Stubborn", "bonus": 50, "widget": {"name": "l0-lab", "opts": {"title": "It starts slowly and does not want to stop", "steps": [{"say": "Two equal LEDs. The right one sits behind a coil. Time runs a hundred times slower. Close the switch and watch which lights up first.", "done": "The left one at once, the right one later: the coil lets the current grow only gradually.", "lab": {"c": "bat B1 2,8 v=9; sw S1 7,2 on=0; res R1 12,5 r=1 v=330; led D1 12,11 r=1; ind L1 19,5 r=1 v=10 rs=330; led D2 19,11 r=1; w B1.0 S1.0; w S1.1 R1.0; w R1.1 D1.0; w R1.0 L1.0; w L1.1 D2.0; w D1.1 B1.1; w D2.1 D1.1", "s": ["I D1", "I D2"], "x": 0.01}, "goals": ["set S1 on 1", "on D2"], "sol": ["tap S1", "wait 6"]}, {"say": "0.2 A flow through the coil. Now open the switch and look at the voltage on it. The battery has only 12 V.", "done": "Thousands of volts. In reality it does not get that far: a spark jumps over in the switch or an insulation breaks through.", "lab": {"c": "bat B1 2,8 v=12 fix; ind L1 12,5 r=1 v=0.1 rs=60 fix; sw S1 12,12 r=1 on=1; w B1.0 L1.0; w L1.1 S1.0; w S1.1 B1.1", "s": ["V S1.0", "I L1"], "x": 0.001, "pick": "S1"}, "goals": ["set S1 on 0", "pp S1.0 > 200"], "sol": ["tap S1", "wait 1"]}, {"say": "Give the current a way back: put a diode across the coil. The stripe goes to plus. Then open the switch.", "done": "Now the voltage stops at 12.7 V, and the current dies away quietly in a circle through the coil and the diode.", "lab": {"c": "bat B1 2,8 v=12 fix; ind L1 12,5 r=1 v=0.1 rs=60 fix; sw S1 12,12 r=1 on=1; w B1.0 L1.0; w L1.1 S1.0; w S1.1 B1.1", "s": ["V S1.0", "I L1"], "x": 0.001, "tray": ["dio"]}, "goals": ["has dio", "set S1 on 0", "U S1 > 11", "pp S1.0 < 14", "safe"], "sol": ["add dio", "wire D1.1 L1.0", "wire D1.0 L1.1", "wait 1", "tap S1", "wait 3"]}, {"say": "Coil and capacitor in a row. Turn the frequency and look for the place where the capacitor swings most. More than 5.5 V from bottom to top is possible, while only 2 V go in.", "done": "Resonance at about 5000 Hz: 1 / (6.28 · √(0.001 · 0.000001)) = 5030. The pushes come exactly in time, as with a swing.", "lab": {"c": "gen G1 2,7 a=1 f=1000; res R1 8,3 v=10 fix; ind L1 14,3 v=0.001 fix; cap C1 20,7 r=1 v=1e-6 fix; w G1.0 R1.0; w R1.1 L1.0; w L1.1 C1.0; w C1.1 G1.1", "s": ["V G1.0", "V C1.0"], "tabs": ["scope", "bode"], "pick": "G1"}, "goals": ["pp C1.0 > 5.5"], "sol": ["set G1 f 5000", "wait 4"]}]}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "What does a coil resist?", "hint": "Once the current is steady, it flows quite unhindered.", "level": 1, "b": {"c": "bat B1 2,8 v=9; sw S1 7,2 on=0; ind L1 14,2 v=10 rs=330; led D1 19,8 r=1; w B1.0 S1.0; w S1.1 L1.0; w L1.1 D1.0; w D1.1 B1.1", "s": ["I L1"], "x": 0.01}, "options": ["Any current", "A change of the current", "Only a small current"], "digest": "4db5deff3c7938d500eb131ea4e3e8ee09e5a6b60881d343c94faa5e1ae967c7"}, {"id": "t2", "type": "input", "points": 10, "q": "A coil of 0.5 H and 100 Ω in all. How many milliseconds until the current has reached 63 %?", "hint": "τ = L / R. Then from seconds to milliseconds.", "example": "<p>0.2 H and 50 Ω</p><ol><li>0.2 / 50 = 0.004 s</li><li>= <b>4</b> ms</li></ol>", "level": 2, "b": {"c": "bat B1 2,8 v=9; sw S1 7,2 on=0; ind L1 14,2 v=0.47 rs=1 fix name=; res R1 20,8 r=1 v=100 fix; w B1.0 S1.0; w S1.1 L1.0; w L1.1 R1.0; w R1.1 B1.1", "s": ["I L1"], "x": 0.005}, "kind": "num", "digest": "27295d160dee45baee2fdaa86241bf9752ae1ac3ccd1c85c4f52b400ce6ce748"}, {"id": "t3", "type": "choice", "points": 10, "q": "A relay is switched by a transistor. After a week the transistor is dead. What was missing?", "hint": "The transistor is the switch here. What happens to a switch when the coil is turned off?", "level": 2, "b": {"c": "bat B1 2,8 v=12 fix; ind L1 12,5 r=1 v=0.1 rs=60 fix; sw S1 12,12 r=1 on=1; w B1.0 L1.0; w L1.1 S1.0; w S1.1 B1.1; dio D1 18,5 r=3; w L1.0 D1.1; w L1.1 D1.0", "s": ["V S1.0"], "x": 0.001}, "options": ["A larger battery", "A diode across the relay’s coil", "A capacitor at the battery"], "digest": "bcc70488ce7758e23d4e32d47efbea2d20ca98a210cb93e8f4f58ae5c1201d91"}, {"id": "t4", "type": "lab", "points": 15, "q": "The builder has put the diode in the wrong way round: the battery is short-circuited. Repair it.", "hint": "While the switch is closed, the diode must block.", "level": 2, "b": {"c": "bat B1 2,8 v=12 fix; ind L1 12,5 r=1 v=0.1 rs=60 fix; sw S1 12,12 r=1 on=1; w B1.0 L1.0; w L1.1 S1.0; w S1.1 B1.1; dio D1 18,5 r=1; w L1.0 D1.0; w L1.1 D1.1", "flip": true, "show": "i"}, "goals": [["safe", "no short circuit"], ["I L1 0.194 0.08", "0.2 A flow through the coil"]]}, {"id": "t5", "type": "code", "points": 20, "q": "Tune a radio. <span class=\"c0-more\">The function gets the inductance in henries and the capacitance in farads. It shall return the resonance frequency in hertz. The line with the root is missing.</span>", "hint": "A root is the same as “to the power of 0.5”.", "example": "<p>L = 0.0001 H, C = 0.0000001 F</p><ol><li>L · C = 0.00000000001</li><li>root: 0.00000316</li><li>1 / (6.2832 · 0.00000316) = <b>50329</b> Hz</li></ol>", "level": 3, "starter": {"py": "def resonance(l, c):\n    root = 1            # fix this line\n    return round(1 / (6.2832 * root))\n\nprint(resonance(0.001, 0.000001))\n", "js": "function resonance(l, c) {\n  const root = 1;            // fix this line\n  return Math.round(1 / (6.2832 * root));\n}\n\nconsole.log(resonance(0.001, 0.000001));\n"}, "check": {"fn": "resonance", "cases": [[[0.001, 1e-06], 5033], [[0.1, 0.0001], 50], [[0.01, 1e-06], 1592]]}}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Proof-first safety tools.</p>
+      </div>
+      <div>
+        <div class="colhead">Fix an error</div>
+        <a href="/guides/repair-corrupted-zip/">Corrupted ZIP file</a>
+        <a href="/guides/zip-file-wont-open/">A ZIP that will not open</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/guides/compressed-zipped-folder-is-invalid/">“Compressed (zipped) Folder is invalid”</a>
+        <a href="/guides/7-zip-errors/">7-Zip error messages</a>
+        <a href="/guides/tar-gz-errors/">tar / gzip: unexpected end of file</a>
+        <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
+        <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Repair a file</div>
+        <a href="/engine/structural-repair/">ZIP, TAR, GZIP, ISO repair</a>
+        <a href="/engine/repair-pdf/">Repair a PDF</a>
+        <a href="/engine/recover-office-documents/">Recover DOCX, XLSX, PPTX</a>
+        <a href="/engine/recover-sqlite-database/">Recover a SQLite database</a>
+        <a href="/engine/7z-recovery/">Recover a 7z archive</a>
+        <a href="/engine/open-rar-online/">Open a RAR file online</a>
+        <a href="/engine/check-file-integrity/">Check if a file is corrupted</a>
+        <a href="/tools/">All browser tools</a>
+      </div>
+      <div>
+        <div class="colhead">Products</div>
+        <a href="/studio/engine/">Full engine — free in your browser</a>
+        <a href="/engine/">How the engine works</a>
+        <a href="/recovery.html">Verified ZIP recovery</a>
+        <a href="/mobile.html">VERAQIS Archiver for Android</a>
+        <a href="/studio/">VERAQIS Studio (in-browser)</a>
+        <a href="/download.html">Downloads &amp; release status</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <div class="colhead">Evidence</div>
+        <a href="/reference/evidence-model/">Evidence model</a>
+        <a href="/testing.html">Test record</a>
+        <a href="/research/">Research</a>
+        <a href="/formats/zip/">ZIP format reference</a>
+        <a href="/formats/">All format references</a>
+        <a href="/play/">Archive safety games</a>
+        <a href="/reference/">Reference &amp; glossary</a>
+        <a href="/reports.html">Reports &amp; verification</a>
+      </div>
+      <div>
+        <div class="colhead">Company</div>
+        <a href="/about.html">About VERAQIS</a>
+        <a href="/contact.html">Contact / Support</a>
+        <a href="/security.html">Security</a>
+        <a href="/changelog.html">Changelog</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · offline-first, no telemetry · <span class="mono">v0.2.1 beta</span> ·
+      this site is statically hosted and does not upload files or send telemetry.
+      <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>

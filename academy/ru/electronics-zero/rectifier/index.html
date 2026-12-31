@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Как из переменного тока сделать постоянный | VERAQIS Academy</title>
+<meta name="description" content="В розетке волна, а телефону нужно ровное напряжение. Между ними четыре диода и конденсатор." />
+<link rel="canonical" href="https://veraqis.tech/academy/ru/electronics-zero/rectifier/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/electronics-zero/rectifier/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/electronics-zero/rectifier/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/electronics-zero/rectifier/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Как из переменного тока сделать постоянный" />
+<meta property="og:description" content="В розетке волна, а телефону нужно ровное напряжение. Между ними четыре диода и конденсатор." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/ru/electronics-zero/rectifier/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Академия", "item": "https://veraqis.tech/academy/ru/"}, {"@type": "ListItem", "position": 3, "name": "Электроника с нуля", "item": "https://veraqis.tech/academy/ru/electronics-zero/"}, {"@type": "ListItem", "position": 4, "name": "Как из переменного тока сделать постоянный", "item": "https://veraqis.tech/academy/ru/electronics-zero/rectifier/"}]}, {"@type": "LearningResource", "name": "Как из переменного тока сделать постоянный", "description": "В розетке волна, а телефону нужно ровное напряжение. Между ними четыре диода и конденсатор.", "inLanguage": "ru", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Электроника с нуля", "url": "https://veraqis.tech/academy/ru/electronics-zero/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Перейти к содержимому</a>
+<header class="vh"><nav aria-label="Главное меню">
+<a class="vlogo" href="/ru/" aria-label="VERAQIS, главная"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/ru/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Курсы</span></a><a href="/academy/ru/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D-лаб</span></a><a href="/play/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Игры</span></a><a href="/news/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>Новости</span></a><a href="/tools/" hreflang="en"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Сервисы <small class="ven">EN</small></span></a></div>
+<div class="vactions"><a href="/academy/electronics-zero/rectifier/" hreflang="en" lang="en" aria-label="EN: English version" title="English version">EN</a>
+<a class="vlogin" href="/academy/ru/profile/#login" data-in="Профиль"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9z M3.5 21q0-6 8.5-6t8.5 6"/></svg><span>Войти</span></a>
+<a href="/ru/#catalog" aria-label="Поиск в каталоге"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Меню" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Меню</span></button><a class="vfallback" href="/ru/#catalog">Все</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">Все разделы</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Закрыть">×</button></div><div class="vmenu"><a href="/ru/"><span>Главная</span></a><a href="/ru/#catalog"><span>Найти тему</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Учиться</p><div class="vmenu"><a href="/academy/ru/"><span>Все курсы</span></a><a href="/academy/ru/path/"><span>Путь: уроки и игра</span></a><a href="/academy/ru/computer-zero/lamp-and-bit/"><span>Первый урок</span></a><a href="/academy/ru/qc-lab/lab3d/"><span>3D-лаборатория</span></a><a href="/academy/ru/qc-lab/q100/"><span>Симулятор Q100</span></a><a href="/academy/ru/code/"><span>Код: Python и JavaScript</span></a><a href="/academy/ru/practice/"><span>Задание дня и тренировка</span></a><a href="/academy/ru/profile/"><span>Мой прогресс</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Практика и игры</p><div class="vmenu"><a href="/circuit/ru/"><span>Лаборатория схем: собери и измерь</span></a><a href="/academy/ru/range/"><span>Учебный полигон: сети, контракты, железо</span></a><a href="/play/neon-rift/ru/"><span>Neon Rift</span></a><a href="/play/ru/#arcade"><span>Мини-игры</span></a><a href="/chain/ru/"><span>Тестовый блокчейн</span></a><a href="/chain/ru/requests/"><span>Запросы к блокчейну</span></a><a href="/chain/ru/quantum/"><span>Квантовые атаки на блокчейн</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Сервисы</p><div class="vmenu"><a href="/studio/engine/" hreflang="en"><span>Восстановить файлы</span> <small class="ven">EN</small></a><a href="/contracts/"><span>Условия приёмки</span></a><a href="/contracts/builder/ru/"><span>Бесплатные смарт-контракты</span></a><a href="/contracts/check/ru/"><span>Проверка смарт-контракта</span></a><a href="/mobile.html" hreflang="en"><span>Приложение для Android</span> <small class="ven">EN</small></a><a href="/download.html" hreflang="en"><span>Скачать</span> <small class="ven">EN</small></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Знания и помощь</p><div class="vmenu"><a href="/news/ru/"><span>Новости</span></a><a href="/articles/ru/"><span>Статьи, одна в день</span></a><a href="/guides/" hreflang="en"><span>Инструкции</span> <small class="ven">EN</small></a><a href="/research/" hreflang="en"><span>Исследования</span> <small class="ven">EN</small></a><a href="/docs.html" hreflang="en"><span>Документация</span> <small class="ven">EN</small></a><a href="/sqlite/" hreflang="en"><span>SQLite</span> <small class="ven">EN</small></a><a href="/archives/" hreflang="en"><span>Архивы</span> <small class="ven">EN</small></a><a href="/contact.html" hreflang="en"><span>Контакты</span> <small class="ven">EN</small></a><a href="/privacy.html" hreflang="en"><span>Конфиден­циальность</span> <small class="ven">EN</small></a></div></div>
+</div></div><script type="module" src="/assets/account.js"></script></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/ru/electronics-zero/">Электроника с нуля</a> · урок 6 / 19</p>
+<h1>Как из переменного тока сделать постоянный</h1>
+<p class="lead">В розетке волна, а телефону нужно ровное напряжение. Между ними четыре диода и конденсатор.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/electron/rectifier.jpg" alt="Трансформатор, четыре диода в два ряда, большой синий конденсатор и зелёный огонёк." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">Слева направо: уменьшить, направить, сгладить.</figcaption></figure>
+<div class="ac-story"><p class="who">Зачем это нужно</p><p>Так начинается любое зарядное устройство. Если блок питания гудит, а прибор то и дело перезапускается, виноваты очень часто именно эти пять деталей.</p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>Толпа напирает то с одной стороны, то с другой. Четыре турникета поставили так, что все, откуда бы ни пришли, выходят в одну дверь. За дверью зал ожидания: люди входят волнами, а выходят ровным потоком.</p></div>
+<div class="ac-tiny"><p>Вершины 12 В, ток проходит через два диода.</p><p class="ac-formula">12 − 0,7 − 0,7 = 10,6 В</p></div>
+<h2>Половина и целое</h2><p>Один диод отрезает половину волны. Это просто, но половину времени тока нет вообще. Четыре диода, соединённые <strong>мостом</strong>, переворачивают нижнюю половину вверх. В каждый момент два из них открыты, а два закрыты. Из 50 волн в секунду получается 100 горбов.</p><h2>Зал ожидания</h2><p>Большой конденсатор после моста заряжается на каждом горбе и питает прибор в промежутках. Напряжение всё равно немного проседает. Эти провалы называют <strong>пульсациями</strong>:</p><p class="ac-formula">ΔU = I / (100 · C)</p><p>Чем больше ток, тем глубже провал. Чем больше конденсатор, тем он мельче.</p><h2>А как же 230 вольт?</h2><p>Сначала их уменьшает трансформатор: две катушки на одном железном сердечнике. Если во второй витков в 20 раз меньше, из 230 В получается 11,5 В. Современная зарядка сначала выпрямляет ток, а потом очень быстро его прерывает, и тогда хватает совсем маленького трансформатора.</p><p><strong>Никогда не открывай прибор, включённый в розетку.</strong> Заряженный конденсатор может ударить током, даже когда вилка уже вынута.</p>
+<div class="ac-remember"><p>Мост из четырёх диодов направляет волну в одну сторону, конденсатор заполняет провалы.</p></div>
+<p class="ac-can">Собрать блок питания и подобрать к нему конденсатор. Дальше сделаем напряжение по-настоящему ровным.</p></div>
+<h2>Попробуй сам</h2>
+<div id="ac-widget"><noscript>Для этой части нужен JavaScript.</noscript></div>
+<h2>Задания</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Урок пройден: <strong>Мост из четырёх диодов направляет волну в одну сторону, конденсатор заполняет провалы.</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/ru/electronics-zero/diode/">← Диод: только в одну сторону</a><a class="btn primary" href="/academy/ru/electronics-zero/steady/">Ровное напряжение: стабилитрон →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "electronics-zero", "slug": "rectifier", "badge": "Укротитель волн", "bonus": 50, "widget": {"name": "l0-lab", "opts": {"title": "От волны к ровной линии", "steps": [{"say": "Один диод и медленная волна. Посмотри, какая половина доходит до лампы. Потом разверни диод и сравни.", "done": "Теперь проходит другая половина. В обоих случаях половина времени пропадает.", "lab": {"c": "gen G1 2,7 a=12 f=1; dio D1 9,3; lamp H1 16,7 r=1 un=12 pn=1; w G1.0 D1.0; w D1.1 H1.0; w H1.1 G1.1", "s": ["V G1.0", "U H1"], "x": 1, "pick": "D1", "flip": true}, "goals": ["did flip D1"], "sol": ["flip D1", "wait 2"]}, {"say": "Четыре диода образуют мост: весь ток должен выходить сверху и возвращаться снизу. Один стоит наоборот, и источник перегружен. Найди его и разверни.", "done": "Теперь все полоски смотрят вверх. Обе половины волны идут через лампу в одну сторону: 100 горбов в секунду.", "lab": {"c": "gen G1 2,8 a=12 f=50; dio D1 9,5 r=3; dio D2 15,5 r=3; dio D3 9,11 r=1; dio D4 15,11 r=3; o J1 9,8; o J2 15,8; w D3.0 J1; w J1 D1.0; w D4.1 J2; w J2 D2.0; w G1.0 J1; w G1.1 J2; w D1.1 D2.1; w D3.1 D4.0; lamp H1 21,8 r=1 un=12 pn=1 fix; w D2.1 H1.0; w D4.0 H1.1; gnd G01 21,13; w H1.1 G01.0", "s": ["U H1"], "x": 0.01, "flip": true}, "goals": ["f H1 100 0.05", "safe"], "sol": ["flip D3", "wait 4"]}, {"say": "Конденсатор заполняет провалы. Увеличивай его, пока напряжение не станет проседать меньше чем на 1 В.", "done": "Между горбами лампа теперь питается зарядом, который накопил конденсатор.", "lab": {"c": "gen G1 2,8 a=12 f=50; dio D1 9,5 r=3; dio D2 15,5 r=3; dio D3 9,11 r=3; dio D4 15,11 r=3; o J1 9,8; o J2 15,8; w D3.1 J1; w J1 D1.0; w D4.1 J2; w J2 D2.0; w G1.0 J1; w G1.1 J2; w D1.1 D2.1; w D3.0 D4.0; ecap C1 20,8 r=1 v=1e-5; w D2.1 C1.0; w D4.0 C1.1; lamp H1 25,8 r=1 un=12 pn=1 fix; w C1.0 H1.0; w C1.1 H1.1; gnd G01 20,13; w C1.1 G01.0", "s": ["U H1"], "x": 0.01, "pick": "C1"}, "goals": ["pp C1.0 < 1", "U H1 > 9"], "sol": ["set C1 v 1e-3", "wait 6"]}, {"say": "Вершины волны на 17 В. По пути ток проходит через два диода. Сколько вольт будет на конденсаторе?", "done": "17 − 0,7 − 0,7 = 15,6 В. При таком маленьком токе диоды берут чуть меньше, поэтому прибор показывает капельку больше.", "lab": {"c": "gen G1 2,8 a=17 f=50 fix; dio D1 9,5 r=3; dio D2 15,5 r=3; dio D3 9,11 r=3; dio D4 15,11 r=3; o J1 9,8; o J2 15,8; w D3.1 J1; w J1 D1.0; w D4.1 J2; w J2 D2.0; w G1.0 J1; w G1.1 J2; w D1.1 D2.1; w D3.0 D4.0; ecap C1 20,8 r=1 v=1e-4 fix; w D2.1 C1.0; w D4.0 C1.1; vm V1 25,8 r=1 hide; w C1.0 V1.0; w C1.1 V1.1", "x": 0.02}, "num": ["вольт", 15.6, "Дважды вычти 0,7 В."]}]}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "Ток в розетке колеблется 50 раз в секунду. Сколько горбов в секунду выходит из моста?", "hint": "У каждой волны две половины, и ни одна не пропадает.", "level": 1, "b": {"c": "gen G1 2,8 a=12 f=50; dio D1 9,5 r=3; dio D2 15,5 r=3; dio D3 9,11 r=3; dio D4 15,11 r=3; o J1 9,8; o J2 15,8; w D3.1 J1; w J1 D1.0; w D4.1 J2; w J2 D2.0; w G1.0 J1; w G1.1 J2; w D1.1 D2.1; w D3.0 D4.0; lamp H1 21,8 r=1 un=12 pn=1 fix; w D2.1 H1.0; w D4.0 H1.1; gnd G01 21,13; w H1.1 G01.0", "s": ["V G1.0", "U H1"], "x": 0.01, "plain": true}, "options": ["25", "50", "100"], "digest": "19bbd5473f964a7db0835efdc30cb64bbb4de5698d4eeb95b05c6bc321b0ae98"}, {"id": "t2", "type": "lab", "points": 20, "q": "Тренировка: насколько проседает напряжение? Реши верно три задачи.", "hint": "Амперы раздели на 100 и на фарады. 1000 мкФ = 0,001 Ф.", "level": 2, "drill": ["ripple"], "n": 3}, {"id": "t3", "type": "lab", "points": 15, "q": "Лампа мерцает сто раз в секунду. Добавь конденсатор, чтобы напряжение проседало меньше чем на 2 В. Следи за плюсом и минусом: электролитический конденсатор, включённый наоборот, может взорваться.", "hint": "Он включается параллельно лампе, плюсом вверх. Потом увеличь ёмкость.", "level": 2, "b": {"c": "gen G1 2,8 a=12 f=50 fix; dio D1 9,5 r=3; dio D2 15,5 r=3; dio D3 9,11 r=3; dio D4 15,11 r=3; o J1 9,8; o J2 15,8; w D3.1 J1; w J1 D1.0; w D4.1 J2; w J2 D2.0; w G1.0 J1; w G1.1 J2; w D1.1 D2.1; w D3.0 D4.0; lamp H1 25,8 r=1 un=12 pn=1 fix; w D2.1 H1.0; w D4.0 H1.1; gnd G01 25,13; w H1.1 G01.0", "s": ["U H1"], "x": 0.01, "tray": ["ecap"]}, "goals": [["has ecap", "конденсатор на столе"], ["pp H1.0 < 2", "напряжение проседает меньше чем на 2 В"], ["safe", "ничего не включено наоборот"]]}, {"id": "t4", "type": "choice", "points": 10, "q": "Один из четырёх диодов перегорел и больше совсем не проводит. Что будет?", "hint": "Другая половина волны идёт через другую пару.", "level": 2, "b": {"c": "gen G1 2,8 a=12 f=50; dio D2 15,5 r=3; dio D3 9,11 r=3; dio D4 15,11 r=3; o J1 9,8; o J2 15,8; w D3.1 J1; w D4.1 J2; w J2 D2.0; w G1.0 J1; w G1.1 J2; w D3.0 D4.0; lamp H1 21,8 r=1 un=12 pn=1 fix; w D2.1 H1.0; w D4.0 H1.1; gnd G01 21,13; w H1.1 G01.0", "s": ["U H1"], "x": 0.01, "plain": true}, "options": ["Всё перестанет работать", "Пропадёт половина горбов", "Напряжение удвоится"], "digest": "69d2df74faf7be1af2f27c46f8728fc8ed8b35460d48c727f3d43ca54eeab094"}, {"id": "t5", "type": "input", "points": 10, "q": "У трансформатора во второй катушке витков в 20 раз меньше. На входе 230 В. Сколько вольт на выходе?", "hint": "Раздели на 20.", "example": "<p>230 В, витков в 10 раз меньше</p><ol><li>230 / 10 = <b>23</b></li></ol>", "level": 2, "b": {"c": "gen G1 2,7 a=325 f=50 fix name=230_V; trafo TR1 9,7 n=20 fix; res R1 16,7 r=1 v=1000 fix; vm V1 22,7 r=1 hide; w G1.0 TR1.0; w TR1.1 G1.1; w TR1.2 R1.0; w R1.1 TR1.3; w R1.0 V1.0; w V1.1 R1.1; gnd G01 22,12; w V1.1 G01.0", "x": 0.02}, "kind": "num", "digest": "cf082b8c63a842d289b61c127a69248d62752b4f932da17c3cbc70555dbebfd1"}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/ru/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Инструменты безопасности, где всё доказуемо.</p>
+      </div>
+            <div>
+        <div class="colhead">Исправить ошибку</div>
+        <a href="/guides/repair-corrupted-zip/" hreflang="en">Повреждённый ZIP-файл</a>
+        <a href="/guides/zip-file-wont-open/" hreflang="en">ZIP не открывается</a>
+        <a href="/guides/central-directory-not-found/" hreflang="en">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/" hreflang="en">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/" hreflang="en">Unexpected end of archive</a>
+        <a href="/tools/zip-checker/" hreflang="en">Проверить ZIP в браузере</a>
+        <a href="/guides/" hreflang="en">Все руководства</a>
+      </div>
+      <div>
+        <div class="colhead">Продукты</div>
+        <a href="/studio/engine/" hreflang="en">Полный движок — бесплатно в браузере</a>
+        <a href="/engine/" hreflang="en">Как работает движок</a>
+        <a href="/recovery.html" hreflang="en">Проверяемое восстановление ZIP</a>
+        <a href="/mobile.html" hreflang="en">VERAQIS Archiver для Android</a>
+        <a href="/studio/" hreflang="en">VERAQIS Studio (в браузере)</a>
+        <a href="/download.html" hreflang="en">Загрузки и статус релизов</a>
+        <a href="/pricing.html" hreflang="en">Цены</a>
+      </div>
+      <div>
+        <div class="colhead">Доказательства</div>
+        <a href="/reference/evidence-model/" hreflang="en">Модель доказательств</a>
+        <a href="/testing.html" hreflang="en">Журнал тестов</a>
+        <a href="/research/" hreflang="en">Исследования</a>
+        <a href="/formats/zip/" hreflang="en">Справочник по формату ZIP</a>
+        <a href="/formats/" hreflang="en">Все справочники форматов</a>
+        <a href="/play/ru/">Игры о безопасности архивов</a>
+        <a href="/reference/" hreflang="en">Справочник и глоссарий</a>
+        <a href="/reports.html" hreflang="en">Отчёты и проверка</a>
+      </div>
+      <div>
+        <div class="colhead">Компания</div>
+        <a href="/about.html" hreflang="en">О VERAQIS</a>
+        <a href="/contact.html" hreflang="en">Контакты и поддержка</a>
+        <a href="/security.html" hreflang="en">Безопасность</a>
+        <a href="/changelog.html" hreflang="en">Журнал изменений</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · <span class="mono">v0.2.1 beta</span></p>
+  </div>
+</footer>
+</body>
+</html>

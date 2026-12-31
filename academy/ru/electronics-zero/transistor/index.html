@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Транзистор как выключатель | VERAQIS Academy</title>
+<meta name="description" content="Микросхема может дать несколько миллиампер, а мотору нужен ампер. Между ними стоит транзистор: слабый ток открывает дорогу сильному." />
+<link rel="canonical" href="https://veraqis.tech/academy/ru/electronics-zero/transistor/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/electronics-zero/transistor/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/electronics-zero/transistor/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/electronics-zero/transistor/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Транзистор как выключатель" />
+<meta property="og:description" content="Микросхема может дать несколько миллиампер, а мотору нужен ампер. Между ними стоит транзистор: слабый ток открывает дорогу сильному." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/ru/electronics-zero/transistor/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Академия", "item": "https://veraqis.tech/academy/ru/"}, {"@type": "ListItem", "position": 3, "name": "Электроника с нуля", "item": "https://veraqis.tech/academy/ru/electronics-zero/"}, {"@type": "ListItem", "position": 4, "name": "Транзистор как выключатель", "item": "https://veraqis.tech/academy/ru/electronics-zero/transistor/"}]}, {"@type": "LearningResource", "name": "Транзистор как выключатель", "description": "Микросхема может дать несколько миллиампер, а мотору нужен ампер. Между ними стоит транзистор: слабый ток открывает дорогу сильному.", "inLanguage": "ru", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Электроника с нуля", "url": "https://veraqis.tech/academy/ru/electronics-zero/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Перейти к содержимому</a>
+<header class="vh"><nav aria-label="Главное меню">
+<a class="vlogo" href="/ru/" aria-label="VERAQIS, главная"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/ru/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Курсы</span></a><a href="/academy/ru/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D-лаб</span></a><a href="/play/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Игры</span></a><a href="/news/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>Новости</span></a><a href="/tools/" hreflang="en"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Сервисы <small class="ven">EN</small></span></a></div>
+<div class="vactions"><a href="/academy/electronics-zero/transistor/" hreflang="en" lang="en" aria-label="EN: English version" title="English version">EN</a>
+<a class="vlogin" href="/academy/ru/profile/#login" data-in="Профиль"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9z M3.5 21q0-6 8.5-6t8.5 6"/></svg><span>Войти</span></a>
+<a href="/ru/#catalog" aria-label="Поиск в каталоге"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Меню" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Меню</span></button><a class="vfallback" href="/ru/#catalog">Все</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">Все разделы</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Закрыть">×</button></div><div class="vmenu"><a href="/ru/"><span>Главная</span></a><a href="/ru/#catalog"><span>Найти тему</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Учиться</p><div class="vmenu"><a href="/academy/ru/"><span>Все курсы</span></a><a href="/academy/ru/path/"><span>Путь: уроки и игра</span></a><a href="/academy/ru/computer-zero/lamp-and-bit/"><span>Первый урок</span></a><a href="/academy/ru/qc-lab/lab3d/"><span>3D-лаборатория</span></a><a href="/academy/ru/qc-lab/q100/"><span>Симулятор Q100</span></a><a href="/academy/ru/code/"><span>Код: Python и JavaScript</span></a><a href="/academy/ru/practice/"><span>Задание дня и тренировка</span></a><a href="/academy/ru/profile/"><span>Мой прогресс</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Практика и игры</p><div class="vmenu"><a href="/circuit/ru/"><span>Лаборатория схем: собери и измерь</span></a><a href="/academy/ru/range/"><span>Учебный полигон: сети, контракты, железо</span></a><a href="/play/neon-rift/ru/"><span>Neon Rift</span></a><a href="/play/ru/#arcade"><span>Мини-игры</span></a><a href="/chain/ru/"><span>Тестовый блокчейн</span></a><a href="/chain/ru/requests/"><span>Запросы к блокчейну</span></a><a href="/chain/ru/quantum/"><span>Квантовые атаки на блокчейн</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Сервисы</p><div class="vmenu"><a href="/studio/engine/" hreflang="en"><span>Восстановить файлы</span> <small class="ven">EN</small></a><a href="/contracts/"><span>Условия приёмки</span></a><a href="/contracts/builder/ru/"><span>Бесплатные смарт-контракты</span></a><a href="/contracts/check/ru/"><span>Проверка смарт-контракта</span></a><a href="/mobile.html" hreflang="en"><span>Приложение для Android</span> <small class="ven">EN</small></a><a href="/download.html" hreflang="en"><span>Скачать</span> <small class="ven">EN</small></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Знания и помощь</p><div class="vmenu"><a href="/news/ru/"><span>Новости</span></a><a href="/articles/ru/"><span>Статьи, одна в день</span></a><a href="/guides/" hreflang="en"><span>Инструкции</span> <small class="ven">EN</small></a><a href="/research/" hreflang="en"><span>Исследования</span> <small class="ven">EN</small></a><a href="/docs.html" hreflang="en"><span>Документация</span> <small class="ven">EN</small></a><a href="/sqlite/" hreflang="en"><span>SQLite</span> <small class="ven">EN</small></a><a href="/archives/" hreflang="en"><span>Архивы</span> <small class="ven">EN</small></a><a href="/contact.html" hreflang="en"><span>Контакты</span> <small class="ven">EN</small></a><a href="/privacy.html" hreflang="en"><span>Конфиден­циальность</span> <small class="ven">EN</small></a></div></div>
+</div></div><script type="module" src="/assets/account.js"></script></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/ru/electronics-zero/">Электроника с нуля</a> · урок 9 / 19</p>
+<h1>Транзистор как выключатель</h1>
+<p class="lead">Микросхема может дать несколько миллиампер, а мотору нужен ампер. Между ними стоит транзистор: слабый ток открывает дорогу сильному.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/electron/transistor.jpg" alt="На переднем плане маленький чёрный транзистор, за ним горит лампа." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">Маленький решает, большая светит.</figcaption></figure>
+<div class="ac-story"><p class="who">Зачем это нужно</p><p>В микросхеме телефона их миллиарды. Кто понял один, понял, из чего сделана вся электроника.</p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>Представь шлюз на канале. Ребёнок крутит маленькую рукоятку, и тяжёлые ворота пропускают целую реку. Сила идёт не от ребёнка, а от реки. Ребёнок только решает.</p></div>
+<div class="ac-tiny"><p>Лампе нужно 80 мА. Транзистор усиливает в 200 раз.</p><p class="ac-formula">80 / 200 = 0,4 мА в базу достаточно</p></div>
+<h2>Три ножки</h2><p><strong>База</strong>: сюда идёт слабый ток. <strong>Коллектор</strong>: сюда входит сильный. <strong>Эмиттер</strong>: отсюда выходят оба. Между базой и эмиттером прячется диод, поэтому там остаётся около 0,7 В.</p><h2>Число β</h2><p>Ток коллектора может быть в 100–300 раз больше тока базы. Но именно <em>может</em>: сколько пойдёт на самом деле, решают лампа и батарейка. Если дать в базу больше, чем нужно, транзистор просто откроется полностью. Для выключателя это и требуется, поэтому в базу дают в два-три раза больше расчётного.</p><p class="ac-formula">I<sub>К</sub> = β · I<sub>Б</sub></p><h2>Резистор перед базой</h2><p>Без него база оказалась бы диодом прямо на батарейке и сразу сгорела бы.</p><h2>Откуда он взялся</h2><p>Первый транзистор заработал в конце 1947 года в лабораториях Белла. Бардин, Браттейн и Шокли получили за него Нобелевскую премию в 1956 году. У транзистора типа NPN, с которым мы работаем, стрелка на схеме смотрит наружу.</p>
+<div class="ac-remember"><p>Слабый ток в базу открывает дорогу сильному от коллектора к эмиттеру.</p></div>
+<p class="ac-can">Включать лампу или мотор слабым сигналом. Дальше та же деталь сделает тихий звук громким.</p></div>
+<h2>Попробуй сам</h2>
+<div id="ac-widget"><noscript>Для этой части нужен JavaScript.</noscript></div>
+<h2>Задания</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Урок пройден: <strong>Слабый ток в базу открывает дорогу сильному от коллектора к эмиттеру.</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/ru/electronics-zero/coil/">← Катушка: ток, который не хочет останавливаться</a><a class="btn primary" href="/academy/ru/electronics-zero/amplifier/">Усилитель: маленькая волна становится большой →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "electronics-zero", "slug": "transistor", "badge": "Малый управляет большим", "bonus": 50, "widget": {"name": "l0-lab", "opts": {"title": "Решает слабый ток", "steps": [{"say": "Замкни выключатель и сравни два тока: через R1 в базу и через лампу.", "done": "5 мА управляют 80 мА. Сильный ток через выключатель вообще не идёт.", "lab": {"c": "bat B1 2,8 v=6 fix; sw S1 8,10 on=0; res R1 14,10 v=1000 ; npn Q1 20,10 b=200; lamp H1 21,4 r=1 un=6 pn=0.5 fix; w B1.0 H1.0; w H1.1 Q1.0; w B1.0 S1.0; w S1.1 R1.0; w R1.1 Q1.1; w Q1.2 B1.1", "s": ["I R1", "I H1"], "show": "i"}, "goals": ["set S1 on 1", "on H1"], "sol": ["tap S1", "wait 2"]}, {"say": "Базе хватит гораздо меньшего. Увеличь R1, чтобы в неё шло меньше 1,2 мА, но лампа светила в полную силу: на ней должно быть больше 5,7 В.", "done": "Меньше миллиампера хватает на всю лампу. Если взять R1 намного больше, транзистор откроется лишь наполовину и начнёт греться.", "lab": {"c": "bat B1 2,8 v=6 fix; sw S1 8,10 on=1; res R1 14,10 v=1000 ; npn Q1 20,10 b=200; lamp H1 21,4 r=1 un=6 pn=0.5 fix; w B1.0 H1.0; w H1.1 Q1.0; w B1.0 S1.0; w S1.1 R1.0; w R1.1 Q1.1; w Q1.2 B1.1", "pick": "R1", "show": "i"}, "goals": ["I R1 < 0.0012", "U H1 > 5.7"], "sol": ["set R1 v 5100", "wait 2"]}, {"say": "Ночник. Пока светло, фоторезистор прижимает базу к минусу. Убавляй свет, пока светодиод не загорится.", "done": "В темноте датчик ток не пропускает. Ток из R1 идёт в базу, и транзистор открывается. Микросхема не нужна.", "lab": {"c": "bat B1 2,8 v=6 fix; res R1 8,4 r=1 v=100000 fix; ldr LDR1 8,12 r=1 x=300 ; npn Q1 14,8; res R2 11,-1 v=330 fix; led D1 15,2 r=1 c=white; w B1.0 R1.0; w R1.1 LDR1.0; w LDR1.1 B1.1; w R1.1 Q1.1; w B1.0 R2.0; w R2.1 D1.0; w D1.1 Q1.0; w Q1.2 LDR1.1", "pick": "LDR1"}, "goals": ["on D1"], "sol": ["set LDR1 x 5", "wait 2"]}, {"say": "Тот же ночник вечером: 100 люкс, а он ещё не включился. Подбери R1 так, чтобы он загорелся.", "done": "Чем меньше R1, тем раньше на базе набирается 0,7 В и тем раньше включается свет. R1 задаёт порог.", "lab": {"c": "bat B1 2,8 v=6 fix; res R1 8,4 r=1 v=100000 ; ldr LDR1 8,12 r=1 x=100 fix; npn Q1 14,8; res R2 11,-1 v=330 fix; led D1 15,2 r=1 c=white; w B1.0 R1.0; w R1.1 LDR1.0; w LDR1.1 B1.1; w R1.1 Q1.1; w B1.0 R2.0; w R2.1 D1.0; w D1.1 Q1.0; w Q1.2 LDR1.1", "pick": "R1"}, "goals": ["on D1", "safe"], "sol": ["set R1 v 15000", "wait 2"]}]}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "На какую ножку подают слабый ток, который всё решает?", "hint": "Проследи провод от выключателя.", "level": 1, "b": {"c": "bat B1 2,8 v=6 fix; sw S1 8,10 on=0; res R1 14,10 v=1000 ; npn Q1 20,10 b=200; lamp H1 21,4 r=1 un=6 pn=0.5 fix; w B1.0 H1.0; w H1.1 Q1.0; w B1.0 S1.0; w S1.1 R1.0; w R1.1 Q1.1; w Q1.2 B1.1", "pick": "S1", "show": "i"}, "options": ["На коллектор", "На базу", "На эмиттер"], "digest": "4db5deff3c7938d500eb131ea4e3e8ee09e5a6b60881d343c94faa5e1ae967c7"}, {"id": "t2", "type": "lab", "points": 20, "q": "Тренировка: сколько нужно базе? Реши верно четыре задачи.", "hint": "Раздели сильный ток на усиление.", "level": 2, "drill": ["base"], "n": 4}, {"id": "t3", "type": "lab", "points": 15, "q": "Транзистор лежит на столе, но ни с чем не соединён. Подключи три его ножки так, чтобы выключатель управлял лампой, и включи её.", "hint": "Лампу к верхней ножке, R1 к левой, минус к нижней.", "level": 2, "b": {"c": "bat B1 2,8 v=6 fix; sw S1 8,10 on=0; res R1 14,10 v=1000 ; npn Q1 20,10 b=200; lamp H1 21,4 r=1 un=6 pn=0.5 fix; w B1.0 H1.0; w B1.0 S1.0; w S1.1 R1.0", "wire": true}, "goals": [["link R1.1 Q1.1", "база подключена к R1"], ["link Q1.2 B1.1", "эмиттер на минусе"], ["on H1", "лампа горит"]]}, {"id": "t4", "type": "lab", "points": 15, "q": "Выключатель замкнут, а лампа едва тлеет. Нажимай на детали, сравни токи и почини.", "hint": "Этот транзистор усиливает только в 100 раз. Сколько сейчас получает база и сколько ей нужно?", "level": 2, "b": {"c": "bat B1 2,8 v=6 fix; sw S1 8,10 on=1; res R1 14,10 v=47000 ; npn Q1 20,10 b=100; lamp H1 21,4 r=1 un=6 pn=0.5 fix; w B1.0 H1.0; w H1.1 Q1.0; w B1.0 S1.0; w S1.1 R1.0; w R1.1 Q1.1; w Q1.2 B1.1", "show": "i"}, "goals": [["U H1 > 5.7", "лампа светит в полную силу"], ["safe", "ничего не перегревается"]]}, {"id": "t5", "type": "input", "points": 10, "q": "Контроллер даёт 5 В. На базе остаётся 0,7 В, в неё нужно подать 2 мА. На сколько ом взять резистор?", "hint": "Резистору достаётся 4,3 В.", "example": "<p>3,3 В, 1 мА</p><ol><li>3,3 − 0,7 = 2,6 В</li><li>2,6 / 0,001 = <b>2600</b> Ом</li></ol>", "level": 2, "b": {"c": "psu PS1 2,8 v=5 fix; res R1 8,8 v=2150 hide; npn Q1 14,8; lamp H1 15,2 r=1 un=6 pn=0.5; bat B1 21,7 v=6; w PS1.0 R1.0; w R1.1 Q1.1; w H1.1 Q1.0; w B1.0 H1.0; w Q1.2 B1.1; w PS1.1 B1.1", "show": "i", "still": true}, "kind": "num", "digest": "7d664c37fa77f4d861a6aba3720a738bac322273af8209367dbf31a9c1cf233e"}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/ru/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Инструменты безопасности, где всё доказуемо.</p>
+      </div>
+            <div>
+        <div class="colhead">Исправить ошибку</div>
+        <a href="/guides/repair-corrupted-zip/" hreflang="en">Повреждённый ZIP-файл</a>
+        <a href="/guides/zip-file-wont-open/" hreflang="en">ZIP не открывается</a>
+        <a href="/guides/central-directory-not-found/" hreflang="en">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/" hreflang="en">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/" hreflang="en">Unexpected end of archive</a>
+        <a href="/tools/zip-checker/" hreflang="en">Проверить ZIP в браузере</a>
+        <a href="/guides/" hreflang="en">Все руководства</a>
+      </div>
+      <div>
+        <div class="colhead">Продукты</div>
+        <a href="/studio/engine/" hreflang="en">Полный движок — бесплатно в браузере</a>
+        <a href="/engine/" hreflang="en">Как работает движок</a>
+        <a href="/recovery.html" hreflang="en">Проверяемое восстановление ZIP</a>
+        <a href="/mobile.html" hreflang="en">VERAQIS Archiver для Android</a>
+        <a href="/studio/" hreflang="en">VERAQIS Studio (в браузере)</a>
+        <a href="/download.html" hreflang="en">Загрузки и статус релизов</a>
+        <a href="/pricing.html" hreflang="en">Цены</a>
+      </div>
+      <div>
+        <div class="colhead">Доказательства</div>
+        <a href="/reference/evidence-model/" hreflang="en">Модель доказательств</a>
+        <a href="/testing.html" hreflang="en">Журнал тестов</a>
+        <a href="/research/" hreflang="en">Исследования</a>
+        <a href="/formats/zip/" hreflang="en">Справочник по формату ZIP</a>
+        <a href="/formats/" hreflang="en">Все справочники форматов</a>
+        <a href="/play/ru/">Игры о безопасности архивов</a>
+        <a href="/reference/" hreflang="en">Справочник и глоссарий</a>
+        <a href="/reports.html" hreflang="en">Отчёты и проверка</a>
+      </div>
+      <div>
+        <div class="colhead">Компания</div>
+        <a href="/about.html" hreflang="en">О VERAQIS</a>
+        <a href="/contact.html" hreflang="en">Контакты и поддержка</a>
+        <a href="/security.html" hreflang="en">Безопасность</a>
+        <a href="/changelog.html" hreflang="en">Журнал изменений</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · <span class="mono">v0.2.1 beta</span></p>
+  </div>
+</footer>
+</body>
+</html>

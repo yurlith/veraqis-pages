@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>The controller: write instead of solder | VERAQIS Academy</title>
+<meta name="description" content="A blinker with a 555 can only blink. With a controller you change one word, and it becomes a traffic light, an alarm clock or a game." />
+<link rel="canonical" href="https://veraqis.tech/academy/electronics-zero/program/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/electronics-zero/program/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/electronics-zero/program/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/electronics-zero/program/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="The controller: write instead of solder" />
+<meta property="og:description" content="A blinker with a 555 can only blink. With a controller you change one word, and it becomes a traffic light, an alarm clock or a game." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/electronics-zero/program/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Academy", "item": "https://veraqis.tech/academy/"}, {"@type": "ListItem", "position": 3, "name": "Electronics from zero", "item": "https://veraqis.tech/academy/electronics-zero/"}, {"@type": "ListItem", "position": 4, "name": "The controller: write instead of solder", "item": "https://veraqis.tech/academy/electronics-zero/program/"}]}, {"@type": "LearningResource", "name": "The controller: write instead of solder", "description": "A blinker with a 555 can only blink. With a controller you change one word, and it becomes a traffic light, an alarm clock or a game.", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Electronics from zero", "url": "https://veraqis.tech/academy/electronics-zero/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header class="vh"><nav aria-label="Main">
+<a class="vlogo" href="/" aria-label="VERAQIS home"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Courses</span></a><a href="/academy/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D Lab</span></a><a href="/play/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Games</span></a><a href="/news/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>News</span></a><a href="/tools/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Tools</span></a></div>
+<div class="vactions"><a href="/academy/ru/electronics-zero/program/" hreflang="ru" lang="ru" aria-label="RU: Русская версия" title="Русская версия">RU</a>
+<a class="vlogin" href="/academy/profile/#login" data-in="Profile"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9z M3.5 21q0-6 8.5-6t8.5 6"/></svg><span>Sign in</span></a>
+<a href="/#catalog" aria-label="Search catalog"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Menu" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button><a class="vfallback" href="/#catalog">All</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">All sections</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Close">×</button></div><div class="vmenu"><a href="/"><span>Home</span></a><a href="/#catalog"><span>Find a topic</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Learn</p><div class="vmenu"><a href="/academy/"><span>All courses</span></a><a href="/academy/path/"><span>The path: lessons and game</span></a><a href="/academy/computer-zero/lamp-and-bit/"><span>First lesson</span></a><a href="/academy/qc-lab/lab3d/"><span>3D lab</span></a><a href="/academy/qc-lab/q100/"><span>Q100 simulator</span></a><a href="/academy/code/"><span>Code: Python and JavaScript</span></a><a href="/academy/practice/"><span>Daily tasks and practice</span></a><a href="/academy/profile/"><span>My progress</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Practise and play</p><div class="vmenu"><a href="/circuit/"><span>Circuit lab: build and measure</span></a><a href="/academy/range/"><span>The proving ground: networks, contracts, hardware</span></a><a href="/play/neon-rift/"><span>Neon Rift</span></a><a href="/play/#arcade"><span>Mini-games</span></a><a href="/chain/"><span>Test blockchain</span></a><a href="/chain/requests/"><span>Ask a blockchain</span></a><a href="/chain/quantum/"><span>Quantum attacks on blockchains</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Tools</p><div class="vmenu"><a href="/studio/engine/"><span>Recover files</span></a><a href="/contracts/" hreflang="ru"><span>Contracts</span> <small class="ven">RU / DE</small></a><a href="/contracts/builder/"><span>Free smart contracts</span></a><a href="/contracts/check/"><span>Check a smart contract</span></a><a href="/mobile.html"><span>Android app</span></a><a href="/download.html"><span>Downloads</span></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Knowledge and help</p><div class="vmenu"><a href="/news/"><span>News</span></a><a href="/articles/"><span>Articles, one a day</span></a><a href="/guides/"><span>Guides</span></a><a href="/research/"><span>Research</span></a><a href="/docs.html"><span>Documentation</span></a><a href="/sqlite/"><span>SQLite</span></a><a href="/archives/"><span>Archives</span></a><a href="/contact.html"><span>Contact</span></a><a href="/privacy.html"><span>Privacy</span></a></div></div>
+</div></div><script type="module" src="/assets/account.js"></script></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/electronics-zero/">Electronics from zero</a> · lesson 17 / 19</p>
+<h1>The controller: write instead of solder</h1>
+<p class="lead">A blinker with a 555 can only blink. With a controller you change one word, and it becomes a traffic light, an alarm clock or a game.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/electron/program.jpg" alt="A controller board with a chip and pins, two wires lead to a blue light." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">This light was not soldered but written.</figcaption></figure>
+<div class="ac-story"><p class="who">Why you need this</p><p>In a washing machine, in a toy, in a toothbrush: everywhere there is a tiny computer that switches pins on and off. It costs less than a coffee.</p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>A cook with a recipe. He reads line after line and does exactly what is written there, no more. If it says “from the beginning”, he goes back to the top, for hours if need be.</p></div>
+<div class="ac-tiny"><p class="ac-formula">on(D3) → wait(500) → off(D3) → wait(500)</p><p>500 ms on, 500 ms off: one flash a second.</p></div>
+<h2>Pins</h2><p>Each pin of the controller can be switched to 5 V or to 0 V by a command, or it can measure. D3, D5, D6, D9, D10, D11 are for switching, A0 to A3 for measuring. A pin gives about 20 mA. Enough for a LED; for more take a transistor.</p><h2>The words</h2><p><code>on(D3)</code> switches on, <code>off(D3)</code> switches off, <code>wait(500)</code> waits 500 milliseconds, <code>read(D6)</code> tells whether a pin is at 1. <code>while True:</code> means “for ever”, and everything indented belongs to it.</p><h2>The indentation counts</h2><p>In Python the spaces at the beginning of the line show what belongs together. Four too many or too few, and the program means something else.</p><h2>If something is wrong</h2><p>The lab tells you the line. Read the sentence, look at this line and the one above it. Most mistakes are a missing bracket, a missing colon or a missing indentation.</p>
+<div class="ac-remember"><p>The program switches pins line by line; “while True” repeats it for ever.</p></div>
+<p class="ac-can">Write a small program and find a mistake in it. Next: the program measures and decides by itself.</p></div>
+<h2>Try it</h2>
+<div id="ac-widget"><noscript>This part needs JavaScript.</noscript></div>
+<h2>Tasks</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Lesson complete: <strong>The program switches pins line by line; “while True” repeats it for ever.</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/electronics-zero/counter/">← Memory: how a circuit counts</a><a class="btn primary" href="/academy/electronics-zero/sense/">Measure and decide →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "electronics-zero", "slug": "program", "badge": "First line", "bonus": 50, "widget": {"name": "l0-lab", "opts": {"title": "Four lines that live", "steps": [{"say": "Start the program: the LED blinks once a second. Change the numbers so that it blinks <strong>twice</strong> a second, and start again.", "done": "250 ms on and 250 ms off make half a second. No part was changed, only the text.", "lab": {"c": "mcu MCU1 7,8; res R1 17,3 v=330 fix; led D1 22,8 r=1; w MCU1.6 R1.0; w R1.1 D1.0; w D1.1 MCU1.1", "code": "while True:\n    on(D3)\n    wait(500)\n    off(D3)\n    wait(500)\n", "s": ["I D1"], "x": 1}, "goals": ["f D1 2 0.1"], "sol": [["code", "while True:\n    on(D3)\n    wait(250)\n    off(D3)\n    wait(250)\n"], "wait 7"]}, {"say": "Now there are two LEDs, but only the red one blinks. Add the blue one on pin D5: it shall shine while the red one is dark.", "done": "One command for each pin. The controller does them one after the other, but so fast that it looks like at once.", "lab": {"c": "mcu MCU1 7,8; res R1 17,3 v=330 fix; res R2 17,6 v=330 fix; led D1 24,8 r=1; led D2 21,10 r=1 c=blue; w MCU1.6 R1.0; w MCU1.7 R2.0; w R1.1 D1.0; w R2.1 D2.0; w D1.1 D2.1; w D2.1 MCU1.1", "code": "while True:\n    on(D3)\n    wait(500)\n    off(D3)\n    wait(500)\n", "s": ["I D1", "I D2"], "x": 1}, "goals": ["f D1 1 0.1", "f D2 1 0.1"], "sol": [["code", "while True:\n    on(D3)\n    off(D5)\n    wait(500)\n    off(D3)\n    on(D5)\n    wait(500)\n"], "wait 7"]}, {"say": "The switch S1 is on pin D6. The program shall light the LED as long as it is on. Fill in the missing line under “if”, start and switch S1 on.", "done": "The program asks thousands of times a second. So you never notice that it only looks now and then.", "lab": {"c": "mcu MCU1 7,8; res R1 17,3 v=330 fix; led D1 24,8 r=1; sw S1 7,18; res R2 19,14 r=1 v=10000 fix; w MCU1.6 R1.0; w R1.1 D1.0; w D1.1 MCU1.1; w MCU1.0 S1.0; w S1.1 MCU1.8; w MCU1.8 R2.0; w R2.1 D1.1", "code": "while True:\n    if read(D6):\n        wait(10)          # on(D3)?\n    else:\n        off(D3)\n    wait(10)\n", "x": 1}, "goals": ["set S1 on 1", "on D1"], "sol": [["code", "while True:\n    if read(D6):\n        on(D3)\n    else:\n        off(D3)\n    wait(10)\n"], "tap S1", "wait 2"]}, {"say": "Read the program without starting it. How many times does the LED flash before the long pause?", "done": "range(3) means: three times. Then one second of rest, and again.", "lab": {"c": "mcu MCU1 7,8; res R1 17,3 v=330 fix; led D1 22,8 r=1; w MCU1.6 R1.0; w R1.1 D1.0; w D1.1 MCU1.1", "code": "while True:\n    for i in range(3):\n        on(D3)\n        wait(150)\n        off(D3)\n        wait(150)\n    wait(1000)\n", "x": 1, "s": ["I D1"]}, "num": ["times", 3, "Look at the line with “for”."]}]}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "What does wait(2000) do?", "hint": "The number is in milliseconds.", "level": 1, "b": {"c": "mcu MCU1 7,8; res R1 17,3 v=330 fix; led D1 22,8 r=1; w MCU1.6 R1.0; w R1.1 D1.0; w D1.1 MCU1.1", "code": "while True:\n    on(D3)\n    wait(2000)\n    off(D3)\n    wait(500)\n", "x": 1}, "options": ["Waits 2000 seconds", "Waits 2 seconds", "Repeats 2000 times"], "digest": "4db5deff3c7938d500eb131ea4e3e8ee09e5a6b60881d343c94faa5e1ae967c7"}, {"id": "t2", "type": "lab", "points": 15, "q": "This program is broken: the LED comes on and never goes out. Find the mistake, correct it and start: one flash a second.", "hint": "Read it line by line like the cook. Where should it go out?", "level": 2, "b": {"c": "mcu MCU1 7,8; res R1 17,3 v=330 fix; led D1 22,8 r=1; w MCU1.6 R1.0; w R1.1 D1.0; w D1.1 MCU1.1", "code": "while True:\n    on(D3)\n    wait(500)\n    on(D3)\n    wait(500)\n", "s": ["I D1"], "x": 1}, "goals": [["f D1 1 0.1", "one flash a second"]]}, {"id": "t3", "type": "input", "points": 10, "q": "on(D3), wait(200), off(D3), wait(300), and from the beginning. How many times a second does the LED flash?", "hint": "How long is one round? How many rounds fit into 1000 ms?", "example": "<p>100 on, 150 off</p><ol><li>100 + 150 = 250 ms</li><li>1000 / 250 = <b>4</b></li></ol>", "level": 2, "b": {"c": "mcu MCU1 7,8; res R1 17,3 v=330 fix; led D1 22,8 r=1; w MCU1.6 R1.0; w R1.1 D1.0; w D1.1 MCU1.1", "code": "while True:\n    on(D3)\n    wait(200)\n    off(D3)\n    wait(300)\n", "s": ["I D1"], "x": 1}, "kind": "num", "digest": "d370713f3d067343e9638792c773eecbbc982f2452b3675332edbd3448379271"}, {"id": "t4", "type": "lab", "points": 15, "q": "A lighthouse: a short flash of about a tenth of a second, and then almost two seconds of darkness. Write it.", "hint": "100 ms and 1900 ms.", "level": 2, "b": {"c": "mcu MCU1 7,8; res R1 17,3 v=330 fix; led D1 22,8 r=1; w MCU1.6 R1.0; w R1.1 D1.0; w D1.1 MCU1.1", "code": "while True:\n    on(D3)\n    wait(500)\n    off(D3)\n    wait(500)\n", "s": ["I D1"], "x": 1}, "goals": [["f D1 0.5 0.1", "one flash in two seconds"], ["I D1 < 0.0016", "the flash is short"]]}, {"id": "t5", "type": "choice", "points": 10, "q": "A motor needs 300 mA. A pin of the controller gives about 20 mA. How do you connect it?", "hint": "A small current steers a large one.", "level": 2, "b": {"c": "mcu MCU1 7,8; res R1 17,3 v=1000; nmos Q1 23,7; mot M1 24,1 r=1; bat B1 30,5 v=6; dio D1 19,0 r=3 m=1N5819; w MCU1.6 R1.0; w R1.1 Q1.1; w M1.1 Q1.0; w M1.0 B1.0; w Q1.2 B1.1; w B1.1 MCU1.1; w D1.1 M1.0; w D1.0 M1.1", "code": "while True:\n    on(D3)\n    wait(1000)\n    off(D3)\n    wait(1000)\n", "x": 1}, "options": ["Directly to the pin", "To two pins at once", "Through a transistor, with a diode at the motor"], "digest": "f69b1b03a6ad346d2158def026da7d195dabae6c074773882838d5f15e02bb48"}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Proof-first safety tools.</p>
+      </div>
+      <div>
+        <div class="colhead">Fix an error</div>
+        <a href="/guides/repair-corrupted-zip/">Corrupted ZIP file</a>
+        <a href="/guides/zip-file-wont-open/">A ZIP that will not open</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/guides/compressed-zipped-folder-is-invalid/">“Compressed (zipped) Folder is invalid”</a>
+        <a href="/guides/7-zip-errors/">7-Zip error messages</a>
+        <a href="/guides/tar-gz-errors/">tar / gzip: unexpected end of file</a>
+        <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
+        <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Repair a file</div>
+        <a href="/engine/structural-repair/">ZIP, TAR, GZIP, ISO repair</a>
+        <a href="/engine/repair-pdf/">Repair a PDF</a>
+        <a href="/engine/recover-office-documents/">Recover DOCX, XLSX, PPTX</a>
+        <a href="/engine/recover-sqlite-database/">Recover a SQLite database</a>
+        <a href="/engine/7z-recovery/">Recover a 7z archive</a>
+        <a href="/engine/open-rar-online/">Open a RAR file online</a>
+        <a href="/engine/check-file-integrity/">Check if a file is corrupted</a>
+        <a href="/tools/">All browser tools</a>
+      </div>
+      <div>
+        <div class="colhead">Products</div>
+        <a href="/studio/engine/">Full engine — free in your browser</a>
+        <a href="/engine/">How the engine works</a>
+        <a href="/recovery.html">Verified ZIP recovery</a>
+        <a href="/mobile.html">VERAQIS Archiver for Android</a>
+        <a href="/studio/">VERAQIS Studio (in-browser)</a>
+        <a href="/download.html">Downloads &amp; release status</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <div class="colhead">Evidence</div>
+        <a href="/reference/evidence-model/">Evidence model</a>
+        <a href="/testing.html">Test record</a>
+        <a href="/research/">Research</a>
+        <a href="/formats/zip/">ZIP format reference</a>
+        <a href="/formats/">All format references</a>
+        <a href="/play/">Archive safety games</a>
+        <a href="/reference/">Reference &amp; glossary</a>
+        <a href="/reports.html">Reports &amp; verification</a>
+      </div>
+      <div>
+        <div class="colhead">Company</div>
+        <a href="/about.html">About VERAQIS</a>
+        <a href="/contact.html">Contact / Support</a>
+        <a href="/security.html">Security</a>
+        <a href="/changelog.html">Changelog</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · offline-first, no telemetry · <span class="mono">v0.2.1 beta</span> ·
+      this site is statically hosted and does not upload files or send telemetry.
+      <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>

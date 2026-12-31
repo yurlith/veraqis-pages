@@ -21,13 +21,17 @@
 .cl-l{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mu)}
 .cl-s{background:#1a2536;border:1px solid var(--li);border-radius:10px;min-height:40px;padding:4px 8px;font-size:14px;max-width:100%}
 .cl-mid{display:grid;gap:10px;grid-template-columns:minmax(0,1fr) 268px;align-items:start}
+.cl-mid.alone{grid-template-columns:minmax(0,1fr)}
 .cl-stage{position:relative;height:min(64vh,560px);min-height:320px;border-radius:12px;overflow:hidden;background:#232b35}
-.cl.small .cl-stage{height:min(52vh,400px);min-height:280px}
+.cl.small .cl-stage{height:min(48vh,360px);min-height:260px}
+.cl.small .cl-mid{grid-template-columns:minmax(0,1fr) 236px}
+.cl.small .cl-mid.alone{grid-template-columns:minmax(0,1fr)}
 .cl-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:default}
 .cl-canvas.grab{cursor:pointer}
 .cl-canvas:focus-visible{outline-offset:-3px}
 .cl-zoom{position:absolute;right:8px;top:8px;display:grid;gap:6px}
 .cl-zoom .cl-b{background:rgba(16,24,38,.82);padding:4px;font-size:18px;min-height:38px;min-width:38px}
+.cl.small .cl-zoom{grid-auto-flow:column}
 .cl-un{right:auto;left:8px;grid-auto-flow:column}
 .cl-un .cl-b:disabled{visibility:hidden}
 .cl-tip{position:absolute;left:8px;right:8px;bottom:8px;background:rgba(12,18,29,.9);border-left:3px solid var(--in);border-radius:8px;padding:8px 12px;font-size:14px;pointer-events:none}
@@ -98,7 +102,8 @@
 .cl-mid{grid-template-columns:minmax(0,1fr)}
 .cl-dock,.cl.small .cl-dock{max-height:none}
 .cl-stage{height:min(52vh,440px)}
-.cl.small .cl-stage{height:min(48vh,360px)}
+.cl.small .cl-stage{height:min(42vh,320px);min-height:240px}
+.cl.small .cl-mid{grid-template-columns:minmax(0,1fr)}
 .cl-parts{display:flex;overflow-x:auto;gap:8px;padding-bottom:4px;scroll-snap-type:x proximity}
 .cl-p{flex:0 0 104px;scroll-snap-align:start}
 .cl-groups{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}
@@ -113,3 +118,19 @@
 .cl-top>.cl-l:first-of-type{flex:1}
 .cl-top>.cl-l:first-of-type .cl-s{width:100%}
 }
+/* a circuit inside a lesson */
+.cl-goals{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.cl-goals li{display:flex;gap:8px;align-items:baseline;margin:0}
+.cl-goals li::before{content:"○";font-weight:700;flex:none}
+.cl-goals li.ok::before{content:"✓";color:#0a7d55}
+.cl-goals li.ok{font-weight:600}
+.cl-under{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.cl-under input{min-height:44px;width:130px;max-width:100%;border:1px solid #8896ab;border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:#16202e}
+.cl-go{border:1px solid #1d4f91;background:#1d4f91;color:#fff;border-radius:10px;min-height:44px;padding:8px 16px;font:inherit;font-weight:600;cursor:pointer}
+.cl-go.alt{background:none;color:inherit;border-color:#8896ab}
+.cl-count{display:flex;gap:6px;margin-top:10px}
+.cl-count i{width:14px;height:14px;border-radius:50%;border:2px solid #8896ab}
+.cl-count i.on{background:#0a7d55;border-color:#0a7d55}
+.cl-msg{min-height:1.5em;margin:8px 0 0}
+.cl-msg.bad{color:#a3341f}
+.cl-msg.ok{color:#0a6b49}

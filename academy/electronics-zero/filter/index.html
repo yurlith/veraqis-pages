@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>The filter: let the slow ones through | VERAQIS Academy</title>
+<meta name="description" content="Music with a hiss in it, a sensor that trembles. One resistor and one capacitor take out what is too much." />
+<link rel="canonical" href="https://veraqis.tech/academy/electronics-zero/filter/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/electronics-zero/filter/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/electronics-zero/filter/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/electronics-zero/filter/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="The filter: let the slow ones through" />
+<meta property="og:description" content="Music with a hiss in it, a sensor that trembles. One resistor and one capacitor take out what is too much." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/electronics-zero/filter/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Academy", "item": "https://veraqis.tech/academy/"}, {"@type": "ListItem", "position": 3, "name": "Electronics from zero", "item": "https://veraqis.tech/academy/electronics-zero/"}, {"@type": "ListItem", "position": 4, "name": "The filter: let the slow ones through", "item": "https://veraqis.tech/academy/electronics-zero/filter/"}]}, {"@type": "LearningResource", "name": "The filter: let the slow ones through", "description": "Music with a hiss in it, a sensor that trembles. One resistor and one capacitor take out what is too much.", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Electronics from zero", "url": "https://veraqis.tech/academy/electronics-zero/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header class="vh"><nav aria-label="Main">
+<a class="vlogo" href="/" aria-label="VERAQIS home"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Courses</span></a><a href="/academy/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D Lab</span></a><a href="/play/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Games</span></a><a href="/news/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>News</span></a><a href="/tools/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Tools</span></a></div>
+<div class="vactions"><a href="/academy/ru/electronics-zero/filter/" hreflang="ru" lang="ru" aria-label="RU: Русская версия" title="Русская версия">RU</a>
+<a class="vlogin" href="/academy/profile/#login" data-in="Profile"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9z M3.5 21q0-6 8.5-6t8.5 6"/></svg><span>Sign in</span></a>
+<a href="/#catalog" aria-label="Search catalog"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Menu" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button><a class="vfallback" href="/#catalog">All</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">All sections</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Close">×</button></div><div class="vmenu"><a href="/"><span>Home</span></a><a href="/#catalog"><span>Find a topic</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Learn</p><div class="vmenu"><a href="/academy/"><span>All courses</span></a><a href="/academy/path/"><span>The path: lessons and game</span></a><a href="/academy/computer-zero/lamp-and-bit/"><span>First lesson</span></a><a href="/academy/qc-lab/lab3d/"><span>3D lab</span></a><a href="/academy/qc-lab/q100/"><span>Q100 simulator</span></a><a href="/academy/code/"><span>Code: Python and JavaScript</span></a><a href="/academy/practice/"><span>Daily tasks and practice</span></a><a href="/academy/profile/"><span>My progress</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Practise and play</p><div class="vmenu"><a href="/circuit/"><span>Circuit lab: build and measure</span></a><a href="/academy/range/"><span>The proving ground: networks, contracts, hardware</span></a><a href="/play/neon-rift/"><span>Neon Rift</span></a><a href="/play/#arcade"><span>Mini-games</span></a><a href="/chain/"><span>Test blockchain</span></a><a href="/chain/requests/"><span>Ask a blockchain</span></a><a href="/chain/quantum/"><span>Quantum attacks on blockchains</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Tools</p><div class="vmenu"><a href="/studio/engine/"><span>Recover files</span></a><a href="/contracts/" hreflang="ru"><span>Contracts</span> <small class="ven">RU / DE</small></a><a href="/contracts/builder/"><span>Free smart contracts</span></a><a href="/contracts/check/"><span>Check a smart contract</span></a><a href="/mobile.html"><span>Android app</span></a><a href="/download.html"><span>Downloads</span></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Knowledge and help</p><div class="vmenu"><a href="/news/"><span>News</span></a><a href="/articles/"><span>Articles, one a day</span></a><a href="/guides/"><span>Guides</span></a><a href="/research/"><span>Research</span></a><a href="/docs.html"><span>Documentation</span></a><a href="/sqlite/"><span>SQLite</span></a><a href="/archives/"><span>Archives</span></a><a href="/contact.html"><span>Contact</span></a><a href="/privacy.html"><span>Privacy</span></a></div></div>
+</div></div><script type="module" src="/assets/account.js"></script></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/electronics-zero/">Electronics from zero</a> · lesson 4 / 19</p>
+<h1>The filter: let the slow ones through</h1>
+<p class="lead">Music with a hiss in it, a sensor that trembles. One resistor and one capacitor take out what is too much.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/electron/filter.jpg" alt="On the oscilloscope a trembling pink wave above and a smooth green one below; in front of it capacitors and a resistor." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">Above before the filter, below after it.</figcaption></figure>
+<div class="ac-story"><p class="who">Why you need this</p><p>Real signals are never clean. Without a filter a loudspeaker crackles, a thermometer jumps, and a radio hears all stations at once.</p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>A capacitor is a bucket, a resistor is a thin hose. If somebody opens and closes the tap slowly, the water in the bucket goes up and down with it. If he does it very fast, the bucket has no time: the water stands still, about in the middle.</p></div>
+<div class="ac-tiny"><p>R = 10 kΩ, C = 10 µF.</p><p class="ac-formula">τ = R · C = 10 000 · 0.00001 = 0.1 s</p><p>Whatever is much faster than that does not get through.</p></div>
+<h2>Low-pass</h2><p>Signal through the resistor, output on the capacitor: slow waves pass, fast ones stay behind. The border is where 0.7 of the height still gets through. It is called the <strong>cutoff frequency</strong>:</p><p class="ac-formula">f = 1 / (6.28 · R · C)</p><h2>High-pass</h2><p>Swap the two parts, and everything turns round: the capacitor lets fast changes jump over and holds back whatever stands still. That is how amplifiers keep a constant voltage out and let the sound in.</p><h2>There is no sharp edge</h2><p>A simple RC filter is gentle: ten times above the border a tenth still comes through. Whoever needs more puts several in a row.</p><h2>The bench can do it by itself</h2><p>On the tab “Frequencies” the lab turns the generator from 1 Hz to 1 MHz and draws how much comes through.</p>
+<div class="ac-remember"><p>Resistor then capacitor: the slow passes, the fast stays. Border: 1 / (6.28 · R · C).</p></div>
+<p class="ac-can">Free a signal from hiss and from a constant voltage. Next: a part that lets the current through in one direction only.</p></div>
+<h2>Try it</h2>
+<div id="ac-widget"><noscript>This part needs JavaScript.</noscript></div>
+<h2>Tasks</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Lesson complete: <strong>Resistor then capacitor: the slow passes, the fast stays. Border: 1 / (6.28 · R · C).</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/electronics-zero/sensor/">← Sensors: light and warmth become volts</a><a class="btn primary" href="/academy/electronics-zero/diode/">The diode: only one way →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "electronics-zero", "slug": "filter", "badge": "Sieve", "bonus": 50, "widget": {"name": "l0-lab", "opts": {"title": "The bucket that cannot keep up", "steps": [{"say": "The input jumps, the capacitor creeps after it. Raise the frequency until its curve is almost flat: less than 1 V from bottom to top.", "done": "The capacitor does not even get started before everything turns round again. Fast changes are swallowed.", "lab": {"c": "gen G1 2,6 w=sq a=2.5 o=2.5 f=1; res R1 8,2 v=10000; ecap C1 14,6 r=1 v=1e-05; w G1.0 R1.0; w R1.1 C1.0; w C1.1 G1.1", "s": ["V G1.0", "V C1.0"], "pick": "G1"}, "goals": ["pp C1.0 < 1"], "sol": ["set G1 f 20", "wait 5"]}, {"say": "Now a sine. Look for the border: the frequency at which the output swings by 7 V, while 10 V go in. The tab “Frequencies” shows the whole picture.", "done": "About 1000 Hz. The formula says: 1 / (6.28 · 1600 · 0.0000001) = 995 Hz.", "lab": {"c": "gen G1 2,6 a=5 f=100; res R1 8,2 v=1600; cap C1 14,6 r=1 v=1e-07; w G1.0 R1.0; w R1.1 C1.0; w C1.1 G1.1", "s": ["V G1.0", "V C1.0"], "tabs": ["scope", "bode"], "pick": "G1"}, "goals": ["pp C1.0 7.07 0.045"], "sol": ["set G1 f 1000", "wait 4"]}, {"say": "The two parts have changed places. Turn the frequency: which waves come through to the resistor now?", "done": "The capacitor lets fast changes jump over. Slow ones do not get past it.", "lab": {"c": "gen G1 2,6 a=5 f=100; cap C1 8,2 v=1e-07; res R1 14,6 r=1 v=1600; w G1.0 C1.0; w C1.1 R1.0; w R1.1 G1.1", "s": ["V G1.0", "V R1.0"], "tabs": ["scope", "bode"], "pick": "G1"}, "ask": [["The slow ones", "Look at 10 Hz and at 100 kHz."], ["The fast ones", null], ["All of them", "Look at 10 Hz and at 100 kHz."]]}, {"say": "A voice at 200 Hz, and on top of it a hiss at 10,000 Hz. Choose the capacitor so that the hiss disappears but the voice stays high.", "done": "The border is now between 200 and 10,000 Hz. Too small a capacitor lets the hiss through, too large a one swallows the voice as well.", "lab": {"c": "gen G1 2,11 a=2 f=200 fix; gen G2 2,4 a=1 f=10000 fix; res R1 8,2 v=1600 fix; cap C1 14,8 r=1 v=1e-09 ; w G2.1 G1.0; w G2.0 R1.0; w R1.1 C1.0; w C1.1 G1.1", "s": ["V G2.0", "V C1.0"], "x": 0.002, "pick": "C1"}, "goals": ["pp C1.0 < 4.25", "pp C1.0 > 3.2"], "sol": ["set C1 v 1e-7", "wait 4"]}]}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "A sensor’s reading trembles fast, but the true temperature changes slowly. What helps?", "hint": "What do you want to keep?", "level": 1, "b": {"c": "gen G1 2,6 w=tri a=1 o=2.5 f=20; res R1 8,2 v=10000; cap C1 14,6 r=1 v=1e-06; w G1.0 R1.0; w R1.1 C1.0; w C1.1 G1.1", "s": ["V G1.0", "V C1.0"], "pick": "C1"}, "options": ["A filter that lets the slow through", "A filter that lets the fast through", "A larger battery"], "digest": "da4b67039c7ca8ed14115bb85bc65f336f31da1753be32d6e411519e5998c971"}, {"id": "t2", "type": "lab", "points": 20, "q": "Exercise: find the border of the filter. Get four right.", "hint": "1 divided by 6.28, by the ohms and by the farads. 1 nF = 0.000000001 F.", "level": 2, "drill": ["cut"], "n": 4}, {"id": "t3", "type": "lab", "points": 15, "q": "The sound sits on top of 6 volts of constant voltage. Bring only the sound to R1: no constant voltage, but at least half a volt of signal.", "hint": "Which part lets changes through and stops everything that stands still?", "level": 2, "b": {"c": "gen G1 2,6 a=1 o=6 f=1000 fix; res R1 16,6 r=1 v=10000 fix; w R1.1 G1.1", "s": ["V G1.0", "V R1.0"], "tray": ["cap", "res"]}, "goals": [["U R1 < 0.15", "no constant voltage on R1"], ["Urms R1 > 0.5", "the sound has come through"]]}, {"id": "t4", "type": "choice", "points": 10, "q": "You take a capacitor ten times larger. Where does the border of the filter move?", "hint": "A larger bucket fills more slowly.", "level": 2, "b": {"c": "gen G1 2,6 a=5 f=1000; res R1 8,2 v=1600; cap C1 14,6 r=1 v=1e-07; w G1.0 R1.0; w R1.1 C1.0; w C1.1 G1.1", "s": ["V G1.0", "V C1.0"], "tab": "bode", "tabs": ["bode", "scope"], "pick": "C1"}, "options": ["Ten times higher", "Ten times lower", "It stays"], "digest": "69d2df74faf7be1af2f27c46f8728fc8ed8b35460d48c727f3d43ca54eeab094"}, {"id": "t5", "type": "code", "points": 20, "q": "A filter without a capacitor. <span class=\"c0-more\">Programs smooth measurements in the same way: every new value moves the result only halfway towards it. One line is missing.</span>", "hint": "How far is it to x? Go half of that way.", "example": "<p>level = 2, new value 6</p><ol><li>the way: 6 − 2 = 4</li><li>half of it: 2</li><li>new level: <b>4</b></li></ol>", "level": 3, "starter": {"py": "def smooth(values):\n    level = values[0]\n    out = []\n    for x in values:\n        level = x            # fix this line\n        out.append(level)\n    return out\n\nprint(smooth([0, 8, 8, 8]))\n", "js": "function smooth(values) {\n  let level = values[0];\n  const out = [];\n  for (const x of values) {\n    level = x;            // fix this line\n    out.push(level);\n  }\n  return out;\n}\n\nconsole.log(smooth([0, 8, 8, 8]));\n"}, "check": {"fn": "smooth", "cases": [[[[0, 8, 8, 8]], [0, 4, 6, 7]], [[[4, 4, 4]], [4, 4, 4]], [[[0, 4, 0]], [0, 2, 1]]]}}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Proof-first safety tools.</p>
+      </div>
+      <div>
+        <div class="colhead">Fix an error</div>
+        <a href="/guides/repair-corrupted-zip/">Corrupted ZIP file</a>
+        <a href="/guides/zip-file-wont-open/">A ZIP that will not open</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/guides/compressed-zipped-folder-is-invalid/">“Compressed (zipped) Folder is invalid”</a>
+        <a href="/guides/7-zip-errors/">7-Zip error messages</a>
+        <a href="/guides/tar-gz-errors/">tar / gzip: unexpected end of file</a>
+        <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
+        <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Repair a file</div>
+        <a href="/engine/structural-repair/">ZIP, TAR, GZIP, ISO repair</a>
+        <a href="/engine/repair-pdf/">Repair a PDF</a>
+        <a href="/engine/recover-office-documents/">Recover DOCX, XLSX, PPTX</a>
+        <a href="/engine/recover-sqlite-database/">Recover a SQLite database</a>
+        <a href="/engine/7z-recovery/">Recover a 7z archive</a>
+        <a href="/engine/open-rar-online/">Open a RAR file online</a>
+        <a href="/engine/check-file-integrity/">Check if a file is corrupted</a>
+        <a href="/tools/">All browser tools</a>
+      </div>
+      <div>
+        <div class="colhead">Products</div>
+        <a href="/studio/engine/">Full engine — free in your browser</a>
+        <a href="/engine/">How the engine works</a>
+        <a href="/recovery.html">Verified ZIP recovery</a>
+        <a href="/mobile.html">VERAQIS Archiver for Android</a>
+        <a href="/studio/">VERAQIS Studio (in-browser)</a>
+        <a href="/download.html">Downloads &amp; release status</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <div class="colhead">Evidence</div>
+        <a href="/reference/evidence-model/">Evidence model</a>
+        <a href="/testing.html">Test record</a>
+        <a href="/research/">Research</a>
+        <a href="/formats/zip/">ZIP format reference</a>
+        <a href="/formats/">All format references</a>
+        <a href="/play/">Archive safety games</a>
+        <a href="/reference/">Reference &amp; glossary</a>
+        <a href="/reports.html">Reports &amp; verification</a>
+      </div>
+      <div>
+        <div class="colhead">Company</div>
+        <a href="/about.html">About VERAQIS</a>
+        <a href="/contact.html">Contact / Support</a>
+        <a href="/security.html">Security</a>
+        <a href="/changelog.html">Changelog</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · offline-first, no telemetry · <span class="mono">v0.2.1 beta</span> ·
+      this site is statically hosted and does not upload files or send telemetry.
+      <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>

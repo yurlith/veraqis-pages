@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Electronics from zero | VERAQIS Academy</title>
+<meta name="description" content="Nineteen short lessons and a final mission: signals, filters, diodes, transistors, chips and a small controller. You build every circuit yourself in the circuit lab, see the current move and read it on an oscilloscope." />
+<link rel="canonical" href="https://veraqis.tech/academy/electronics-zero/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/electronics-zero/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/electronics-zero/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/electronics-zero/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Electronics from zero" />
+<meta property="og:description" content="Nineteen short lessons and a final mission: signals, filters, diodes, transistors, chips and a small controller. You build every circuit yourself in the circuit lab, see the current move and read it on an oscilloscope." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/electronics-zero/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Academy", "item": "https://veraqis.tech/academy/"}, {"@type": "ListItem", "position": 3, "name": "Electronics from zero", "item": "https://veraqis.tech/academy/electronics-zero/"}]}, {"@type": "Course", "name": "Electronics from zero", "description": "Nineteen short lessons and a final mission: signals, filters, diodes, transistors, chips and a small controller. You build every circuit yourself in the circuit lab, see the current move and read it on an oscilloscope.", "inLanguage": "en", "isAccessibleForFree": true, "provider": {"@type": "Organization", "name": "VERAQIS", "sameAs": "https://veraqis.tech/"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT12H"}, "offers": {"@type": "Offer", "price": 0, "priceCurrency": "EUR", "category": "Free"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header class="vh"><nav aria-label="Main">
+<a class="vlogo" href="/" aria-label="VERAQIS home"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Courses</span></a><a href="/academy/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D Lab</span></a><a href="/play/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Games</span></a><a href="/news/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>News</span></a><a href="/tools/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Tools</span></a></div>
+<div class="vactions"><a href="/academy/ru/electronics-zero/" hreflang="ru" lang="ru" aria-label="RU: Русская версия" title="Русская версия">RU</a>
+<a class="vlogin" href="/academy/profile/#login" data-in="Profile"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9z M3.5 21q0-6 8.5-6t8.5 6"/></svg><span>Sign in</span></a>
+<a href="/#catalog" aria-label="Search catalog"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Menu" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button><a class="vfallback" href="/#catalog">All</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">All sections</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Close">×</button></div><div class="vmenu"><a href="/"><span>Home</span></a><a href="/#catalog"><span>Find a topic</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Learn</p><div class="vmenu"><a href="/academy/"><span>All courses</span></a><a href="/academy/path/"><span>The path: lessons and game</span></a><a href="/academy/computer-zero/lamp-and-bit/"><span>First lesson</span></a><a href="/academy/qc-lab/lab3d/"><span>3D lab</span></a><a href="/academy/qc-lab/q100/"><span>Q100 simulator</span></a><a href="/academy/code/"><span>Code: Python and JavaScript</span></a><a href="/academy/practice/"><span>Daily tasks and practice</span></a><a href="/academy/profile/"><span>My progress</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Practise and play</p><div class="vmenu"><a href="/circuit/"><span>Circuit lab: build and measure</span></a><a href="/academy/range/"><span>The proving ground: networks, contracts, hardware</span></a><a href="/play/neon-rift/"><span>Neon Rift</span></a><a href="/play/#arcade"><span>Mini-games</span></a><a href="/chain/"><span>Test blockchain</span></a><a href="/chain/requests/"><span>Ask a blockchain</span></a><a href="/chain/quantum/"><span>Quantum attacks on blockchains</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Tools</p><div class="vmenu"><a href="/studio/engine/"><span>Recover files</span></a><a href="/contracts/" hreflang="ru"><span>Contracts</span> <small class="ven">RU / DE</small></a><a href="/contracts/builder/"><span>Free smart contracts</span></a><a href="/contracts/check/"><span>Check a smart contract</span></a><a href="/mobile.html"><span>Android app</span></a><a href="/download.html"><span>Downloads</span></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Knowledge and help</p><div class="vmenu"><a href="/news/"><span>News</span></a><a href="/articles/"><span>Articles, one a day</span></a><a href="/guides/"><span>Guides</span></a><a href="/research/"><span>Research</span></a><a href="/docs.html"><span>Documentation</span></a><a href="/sqlite/"><span>SQLite</span></a><a href="/archives/"><span>Archives</span></a><a href="/contact.html"><span>Contact</span></a><a href="/privacy.html"><span>Privacy</span></a></div></div>
+</div></div><script type="module" src="/assets/account.js"></script></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/">Academy</a></p>
+<h1>Electronics from zero</h1>
+<p class="lead">Nineteen short lessons and a final mission: signals, filters, diodes, transistors, chips and a small controller. You build every circuit yourself in the circuit lab, see the current move and read it on an oscilloscope.</p><div class="ac-me"></div>
+</div></div>
+<section><div class="wrap" data-course="electronics-zero" data-lessons="20">
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/electron/course.jpg" alt="An oscilloscope with a green wave, in front of it a green circuit board with a chip and a red light, a transistor, a resistor and a knob." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">Everything on this table you will soon be able to read.</figcaption></figure>
+<details class="fold ac-before"><summary><h2>Before you start</h2></summary>
+<p>In <a href="/academy/electricity-zero/">electricity from zero</a> the current simply flowed. In electronics one current <strong>steers another</strong>: a small one opens the way for a large one, a voltage decides whether a lamp comes on, a chip counts seconds.</p><p>Every lesson has one circuit and one new part. You turn a knob, look at the curve and only then read why. The circuits stand in the <a href="/circuit/">circuit lab</a>: there you can go on building whatever you like, without a course.</p><p>You should know volts, amperes, ohms and I = U / R. If one of them is still foggy, start with electricity.</p>
+</details>
+<div class="ac-course-progress" role="progressbar"><span></span></div>
+<ol class="ac-lessons"><li data-lesson="electronics-zero/signal" data-tasks="7"><a href="/academy/electronics-zero/signal/"><span class="ac-num">1</span><span><strong>A signal: voltage that changes</strong><br><span class="note">A battery always pushes the same way. Sound, radio and the socket in the wall do not: their voltage moves all the time. Here you learn to see it.</span></span><span class="ac-done"></span></a></li><li data-lesson="electronics-zero/divider" data-tasks="7"><a href="/academy/electronics-zero/divider/"><span class="ac-num">2</span><span><strong>The divider: a part of the voltage</strong><br><span class="note">A sensor wants 3 volts, the battery gives 9. Two resistors are enough to cut off just the piece you need.</span></span><span class="ac-done"></span></a></li><li data-lesson="electronics-zero/sensor" data-tasks="6"><a href="/academy/electronics-zero/sensor/"><span class="ac-num">3</span><span><strong>Sensors: light and warmth become volts</strong><br><span class="note">A street lamp comes on by itself at dusk. It sees nothing. It measures a voltage, and that voltage depends on the light.</span></span><span class="ac-done"></span></a></li><li data-lesson="electronics-zero/filter" data-tasks="6"><a href="/academy/electronics-zero/filter/"><span class="ac-num">4</span><span><strong>The filter: let the slow ones through</strong><br><span class="note">Music with a hiss in it, a sensor that trembles. One resistor and one capacitor take out what is too much.</span></span><span class="ac-done"></span></a></li><li data-lesson="electronics-zero/diode" data-tasks="6"><a href="/academy/electronics-zero/diode/"><span class="ac-num">5</span><span><strong>The diode: only one way</strong><br><span class="note">A valve for current. In one direction it lets everything through, in the other nothing. And it takes a small fee.</span></span><span class="ac-done"></span></a></li><li data-lesson="electronics-zero/rectifier" data-tasks="6"><a href="/academy/electronics-zero/rectifier/"><span class="ac-num">6</span><span><strong>From the socket to direct current</strong><br><span class="note">The socket gives a wave, a phone wants a steady voltage. In between are four diodes and a capacitor.</span></span><span class="ac-done"></span></a></li><li data-lesson="electronics-zero/steady" data-tasks="6"><a href="/academy/electronics-zero/steady/"><span class="ac-num">7</span><span><strong>Steady voltage: the Zener diode</strong><br><span class="note">The battery runs down, the mains wobbles, and the chip still wants exactly 5 volts. There is a diode that is good at being the wrong way round.</span></span><span class="ac-done"></span></a></li><li data-lesson="electronics-zero/coil" data-tasks="6"><a href="/academy/electronics-zero/coil/"><span class="ac-num">8</span><span><strong>The coil: current that will not stop</strong><br><span class="note">A few hundred turns of wire, and the current gets a will of its own: it starts slowly and refuses to stop. Whoever does not know this burns transistors.</span></span><span class="ac-done"></span></a></li><li data-lesson="electronics-zero/transistor" data-tasks="6"><a href="/academy/electronics-zero/transistor/"><span class="ac-num">9</span><span><strong>The transistor as a switch</strong><br><span class="note">A chip can give a few milliamperes, a motor wants an ampere. The transistor stands between them: a small current opens the way for a large one.</span></span><span class="ac-done"></span></a></li><li data-lesson="electronics-zero/amplifier" data-tasks="6"><a href="/academy/electronics-zero/amplifier/"><span class="ac-num">10</span><span><strong>The amplifier: a small wave becomes a large one</strong><br><span class="note">A microphone gives thousandths of a volt, a loudspeaker needs volts. Half open, the transistor turns from a switch into an amplifier.</span></span><span class="ac-done"></span></a></li><li data-lesson="electronics-zero/mosfet" data-tasks="6"><a href="/academy/electronics-zero/mosfet/"><span class="ac-num">11</span><span><strong>MOSFET and brightness by blinking</strong><br><span class="note">How does a chip make a lamp half as bright if it can only switch on and off? It switches very fast.</span></span><span class="ac-done"></span></a></li><li data-lesson="electronics-zero/gates" data-tasks="6"><a href="/academy/electronics-zero/gates/"><span class="ac-num">12</span><span><strong>Logic: transistors decide</strong><br><span class="note">The alarm shall sound if the door is open AND the guard is on. Two switches and a handful of transistors understand this sentence.</span></span><span class="ac-done"></span></a></li><li data-lesson="electronics-zero/comparator" data-tasks="6"><a href="/academy/electronics-zero/comparator/"><span class="ac-num">13</span><span><strong>The comparator: which voltage is higher?</strong><br><span class="note">A sensor says “2.3 volts”. A lamp understands only “on” or “off”. Between them a judge is needed who says: higher or lower.</span></span><span class="ac-done"></span></a></li><li data-lesson="electronics-zero/opamp" data-tasks="6"><a href="/academy/electronics-zero/opamp/"><span class="ac-num">14</span><span><strong>Feedback: exact amplification</strong><br><span class="note">A chip that amplifies a hundred thousand times is as good as useless, until you lead a part of its output back. Then it obeys to the per cent.</span></span><span class="ac-done"></span></a></li><li data-lesson="electronics-zero/timer" data-tasks="6"><a href="/academy/electronics-zero/timer/"><span class="ac-num">15</span><span><strong>The timer 555: a chip that counts time</strong><br><span class="note">Blinkers, toys, sirens, the light on the stairs that goes out by itself. For half a century the same eight-legged chip has been sitting in them.</span></span><span class="ac-done"></span></a></li><li data-lesson="electronics-zero/counter" data-tasks="6"><a href="/academy/electronics-zero/counter/"><span class="ac-num">16</span><span><strong>Memory: how a circuit counts</strong><br><span class="note">Until now every circuit has forgotten everything at once. Two pieces of logic that hold each other fast remember a single bit. That is enough to count.</span></span><span class="ac-done"></span></a></li><li data-lesson="electronics-zero/program" data-tasks="6"><a href="/academy/electronics-zero/program/"><span class="ac-num">17</span><span><strong>The controller: write instead of solder</strong><br><span class="note">A blinker with a 555 can only blink. With a controller you change one word, and it becomes a traffic light, an alarm clock or a game.</span></span><span class="ac-done"></span></a></li><li data-lesson="electronics-zero/sense" data-tasks="6"><a href="/academy/electronics-zero/sense/"><span class="ac-num">18</span><span><strong>Measure and decide</strong><br><span class="note">A sensor turns light into volts, the controller turns volts into a number, and with a number one can calculate, compare and decide.</span></span><span class="ac-done"></span></a></li><li data-lesson="electronics-zero/repair" data-tasks="6"><a href="/academy/electronics-zero/repair/"><span class="ac-num">19</span><span><strong>It does not work: how to find the fault</strong><br><span class="note">A beginner replaces one part after another. A craftsman measures three times and knows where it is. The method can be learnt in a quarter of an hour.</span></span><span class="ac-done"></span></a></li><li data-lesson="electronics-zero/final-mission" data-tasks="7"><a href="/academy/electronics-zero/final-mission/"><span class="ac-num">★</span><span><strong>Final mission: the greenhouse at night</strong><br><span class="note">Outside it is freezing, in the greenhouse the light is out and the fan stands still. Four boards, four faults, one night.</span></span><span class="ac-done"></span></a></li></ol>
+<div data-ending="electronics-zero" data-lessons="20" hidden><figure class="ac-scene ac-pic"><img src="/assets/academy/zero/electron/ending.jpg" alt="The same greenhouse, now lamps shine in it, a fan stands in front of the board, a white light is on." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">Light on, fan ready. It looks after itself.</figcaption></figure><div class="ac-story"><p class="who">Morning in the greenhouse</p><p><strong>IT RUNS BY ITSELF.</strong></p><p>The supply is clean, the sensor watches, the program decides, the transistor switches. You have built every link of this chain yourself and you know how to find the broken one.</p><p>Look inside any device with a plug: it is made of these same links. How a machine that calculates is put together from switches is told in <a href="/academy/computer-zero/">computers from zero</a>.</p></div></div>
+</div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Proof-first safety tools.</p>
+      </div>
+      <div>
+        <div class="colhead">Fix an error</div>
+        <a href="/guides/repair-corrupted-zip/">Corrupted ZIP file</a>
+        <a href="/guides/zip-file-wont-open/">A ZIP that will not open</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/guides/compressed-zipped-folder-is-invalid/">“Compressed (zipped) Folder is invalid”</a>
+        <a href="/guides/7-zip-errors/">7-Zip error messages</a>
+        <a href="/guides/tar-gz-errors/">tar / gzip: unexpected end of file</a>
+        <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
+        <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Repair a file</div>
+        <a href="/engine/structural-repair/">ZIP, TAR, GZIP, ISO repair</a>
+        <a href="/engine/repair-pdf/">Repair a PDF</a>
+        <a href="/engine/recover-office-documents/">Recover DOCX, XLSX, PPTX</a>
+        <a href="/engine/recover-sqlite-database/">Recover a SQLite database</a>
+        <a href="/engine/7z-recovery/">Recover a 7z archive</a>
+        <a href="/engine/open-rar-online/">Open a RAR file online</a>
+        <a href="/engine/check-file-integrity/">Check if a file is corrupted</a>
+        <a href="/tools/">All browser tools</a>
+      </div>
+      <div>
+        <div class="colhead">Products</div>
+        <a href="/studio/engine/">Full engine — free in your browser</a>
+        <a href="/engine/">How the engine works</a>
+        <a href="/recovery.html">Verified ZIP recovery</a>
+        <a href="/mobile.html">VERAQIS Archiver for Android</a>
+        <a href="/studio/">VERAQIS Studio (in-browser)</a>
+        <a href="/download.html">Downloads &amp; release status</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <div class="colhead">Evidence</div>
+        <a href="/reference/evidence-model/">Evidence model</a>
+        <a href="/testing.html">Test record</a>
+        <a href="/research/">Research</a>
+        <a href="/formats/zip/">ZIP format reference</a>
+        <a href="/formats/">All format references</a>
+        <a href="/play/">Archive safety games</a>
+        <a href="/reference/">Reference &amp; glossary</a>
+        <a href="/reports.html">Reports &amp; verification</a>
+      </div>
+      <div>
+        <div class="colhead">Company</div>
+        <a href="/about.html">About VERAQIS</a>
+        <a href="/contact.html">Contact / Support</a>
+        <a href="/security.html">Security</a>
+        <a href="/changelog.html">Changelog</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · offline-first, no telemetry · <span class="mono">v0.2.1 beta</span> ·
+      this site is statically hosted and does not upload files or send telemetry.
+      <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>

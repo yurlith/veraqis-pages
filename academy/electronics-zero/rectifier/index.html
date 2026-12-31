@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>From the socket to direct current | VERAQIS Academy</title>
+<meta name="description" content="The socket gives a wave, a phone wants a steady voltage. In between are four diodes and a capacitor." />
+<link rel="canonical" href="https://veraqis.tech/academy/electronics-zero/rectifier/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/electronics-zero/rectifier/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/electronics-zero/rectifier/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/electronics-zero/rectifier/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="From the socket to direct current" />
+<meta property="og:description" content="The socket gives a wave, a phone wants a steady voltage. In between are four diodes and a capacitor." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/electronics-zero/rectifier/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Academy", "item": "https://veraqis.tech/academy/"}, {"@type": "ListItem", "position": 3, "name": "Electronics from zero", "item": "https://veraqis.tech/academy/electronics-zero/"}, {"@type": "ListItem", "position": 4, "name": "From the socket to direct current", "item": "https://veraqis.tech/academy/electronics-zero/rectifier/"}]}, {"@type": "LearningResource", "name": "From the socket to direct current", "description": "The socket gives a wave, a phone wants a steady voltage. In between are four diodes and a capacitor.", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Electronics from zero", "url": "https://veraqis.tech/academy/electronics-zero/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header class="vh"><nav aria-label="Main">
+<a class="vlogo" href="/" aria-label="VERAQIS home"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Courses</span></a><a href="/academy/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D Lab</span></a><a href="/play/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Games</span></a><a href="/news/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>News</span></a><a href="/tools/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Tools</span></a></div>
+<div class="vactions"><a href="/academy/ru/electronics-zero/rectifier/" hreflang="ru" lang="ru" aria-label="RU: Русская версия" title="Русская версия">RU</a>
+<a class="vlogin" href="/academy/profile/#login" data-in="Profile"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9z M3.5 21q0-6 8.5-6t8.5 6"/></svg><span>Sign in</span></a>
+<a href="/#catalog" aria-label="Search catalog"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Menu" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button><a class="vfallback" href="/#catalog">All</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">All sections</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Close">×</button></div><div class="vmenu"><a href="/"><span>Home</span></a><a href="/#catalog"><span>Find a topic</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Learn</p><div class="vmenu"><a href="/academy/"><span>All courses</span></a><a href="/academy/path/"><span>The path: lessons and game</span></a><a href="/academy/computer-zero/lamp-and-bit/"><span>First lesson</span></a><a href="/academy/qc-lab/lab3d/"><span>3D lab</span></a><a href="/academy/qc-lab/q100/"><span>Q100 simulator</span></a><a href="/academy/code/"><span>Code: Python and JavaScript</span></a><a href="/academy/practice/"><span>Daily tasks and practice</span></a><a href="/academy/profile/"><span>My progress</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Practise and play</p><div class="vmenu"><a href="/circuit/"><span>Circuit lab: build and measure</span></a><a href="/academy/range/"><span>The proving ground: networks, contracts, hardware</span></a><a href="/play/neon-rift/"><span>Neon Rift</span></a><a href="/play/#arcade"><span>Mini-games</span></a><a href="/chain/"><span>Test blockchain</span></a><a href="/chain/requests/"><span>Ask a blockchain</span></a><a href="/chain/quantum/"><span>Quantum attacks on blockchains</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Tools</p><div class="vmenu"><a href="/studio/engine/"><span>Recover files</span></a><a href="/contracts/" hreflang="ru"><span>Contracts</span> <small class="ven">RU / DE</small></a><a href="/contracts/builder/"><span>Free smart contracts</span></a><a href="/contracts/check/"><span>Check a smart contract</span></a><a href="/mobile.html"><span>Android app</span></a><a href="/download.html"><span>Downloads</span></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Knowledge and help</p><div class="vmenu"><a href="/news/"><span>News</span></a><a href="/articles/"><span>Articles, one a day</span></a><a href="/guides/"><span>Guides</span></a><a href="/research/"><span>Research</span></a><a href="/docs.html"><span>Documentation</span></a><a href="/sqlite/"><span>SQLite</span></a><a href="/archives/"><span>Archives</span></a><a href="/contact.html"><span>Contact</span></a><a href="/privacy.html"><span>Privacy</span></a></div></div>
+</div></div><script type="module" src="/assets/account.js"></script></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/electronics-zero/">Electronics from zero</a> · lesson 6 / 19</p>
+<h1>From the socket to direct current</h1>
+<p class="lead">The socket gives a wave, a phone wants a steady voltage. In between are four diodes and a capacitor.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/electron/rectifier.jpg" alt="A transformer, four diodes in two rows, a large blue capacitor and a small green light." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">From left to right: smaller, one way, smooth.</figcaption></figure>
+<div class="ac-story"><p class="who">Why you need this</p><p>Every charger begins like this. If a power supply hums or a device keeps restarting, the fault is very often in exactly these five parts.</p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>A crowd pushes a door back and forth. Four turnstiles are set up so that everybody who comes, no matter from which side, leaves through the same exit. Behind the exit is a waiting room: people come in bursts and leave in an even stream.</p></div>
+<div class="ac-tiny"><p>Tops at 12 V, the current passes two diodes.</p><p class="ac-formula">12 − 0.7 − 0.7 = 10.6 V</p></div>
+<h2>Half and whole</h2><p>One diode cuts off half of the wave: simple, but half of the time nothing comes. Four diodes in a <strong>bridge</strong> turn the lower half up. At every moment two of them conduct and two block. From 50 waves a second you get 100 humps.</p><h2>The waiting room</h2><p>A large capacitor behind the bridge is filled at every hump and feeds the device in between. The voltage still sags a little. This sag is called <strong>ripple</strong>:</p><p class="ac-formula">ΔU = I / (100 · C)</p><p>More current, more sag. Larger capacitor, less sag.</p><h2>And the 230 volts?</h2><p>They are made smaller first, by a transformer: two coils on one iron core. With 20 times fewer turns on the second one, 230 V become 11.5 V. A modern charger rectifies first and then chops the current very fast, so that a tiny transformer is enough.</p><p><strong>Never open a device that is plugged in.</strong> A charged capacitor can bite even after you have pulled the plug.</p>
+<div class="ac-remember"><p>A bridge of four diodes turns the wave one way, a capacitor fills the gaps.</p></div>
+<p class="ac-can">Build a power supply and choose the capacitor for it. Next: how to make the voltage really steady.</p></div>
+<h2>Try it</h2>
+<div id="ac-widget"><noscript>This part needs JavaScript.</noscript></div>
+<h2>Tasks</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Lesson complete: <strong>A bridge of four diodes turns the wave one way, a capacitor fills the gaps.</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/electronics-zero/diode/">← The diode: only one way</a><a class="btn primary" href="/academy/electronics-zero/steady/">Steady voltage: the Zener diode →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "electronics-zero", "slug": "rectifier", "badge": "Wave tamer", "bonus": 50, "widget": {"name": "l0-lab", "opts": {"title": "From wave to steady", "steps": [{"say": "One diode, a slow wave. Look which half reaches the lamp. Then turn the diode round and compare.", "done": "Now the other half passes. Either way half of the time is lost.", "lab": {"c": "gen G1 2,7 a=12 f=1; dio D1 9,3; lamp H1 16,7 r=1 un=12 pn=1; w G1.0 D1.0; w D1.1 H1.0; w H1.1 G1.1", "s": ["V G1.0", "U H1"], "x": 1, "pick": "D1", "flip": true}, "goals": ["did flip D1"], "sol": ["flip D1", "wait 2"]}, {"say": "Four diodes make a bridge: all current shall leave at the top and come back at the bottom. One of them is the wrong way round, and the source is overloaded. Find it and turn it round.", "done": "All stripes look upwards now. Both halves of the wave go through the lamp the same way: 100 humps a second.", "lab": {"c": "gen G1 2,8 a=12 f=50; dio D1 9,5 r=3; dio D2 15,5 r=3; dio D3 9,11 r=1; dio D4 15,11 r=3; o J1 9,8; o J2 15,8; w D3.0 J1; w J1 D1.0; w D4.1 J2; w J2 D2.0; w G1.0 J1; w G1.1 J2; w D1.1 D2.1; w D3.1 D4.0; lamp H1 21,8 r=1 un=12 pn=1 fix; w D2.1 H1.0; w D4.0 H1.1; gnd G01 21,13; w H1.1 G01.0", "s": ["U H1"], "x": 0.01, "flip": true}, "goals": ["f H1 100 0.05", "safe"], "sol": ["flip D3", "wait 4"]}, {"say": "The capacitor fills the gaps. Make it larger until the voltage sags by less than 1 V.", "done": "Between two humps the lamp now lives on the stored charge.", "lab": {"c": "gen G1 2,8 a=12 f=50; dio D1 9,5 r=3; dio D2 15,5 r=3; dio D3 9,11 r=3; dio D4 15,11 r=3; o J1 9,8; o J2 15,8; w D3.1 J1; w J1 D1.0; w D4.1 J2; w J2 D2.0; w G1.0 J1; w G1.1 J2; w D1.1 D2.1; w D3.0 D4.0; ecap C1 20,8 r=1 v=1e-5; w D2.1 C1.0; w D4.0 C1.1; lamp H1 25,8 r=1 un=12 pn=1 fix; w C1.0 H1.0; w C1.1 H1.1; gnd G01 20,13; w C1.1 G01.0", "s": ["U H1"], "x": 0.01, "pick": "C1"}, "goals": ["pp C1.0 < 1", "U H1 > 9"], "sol": ["set C1 v 1e-3", "wait 6"]}, {"say": "The tops of the wave are at 17 V. The current passes two diodes on its way. How many volts will be on the capacitor?", "done": "17 − 0.7 − 0.7 = 15.6 V. At a very small current the diodes keep a little less, so the meter shows a touch more.", "lab": {"c": "gen G1 2,8 a=17 f=50 fix; dio D1 9,5 r=3; dio D2 15,5 r=3; dio D3 9,11 r=3; dio D4 15,11 r=3; o J1 9,8; o J2 15,8; w D3.1 J1; w J1 D1.0; w D4.1 J2; w J2 D2.0; w G1.0 J1; w G1.1 J2; w D1.1 D2.1; w D3.0 D4.0; ecap C1 20,8 r=1 v=1e-4 fix; w D2.1 C1.0; w D4.0 C1.1; vm V1 25,8 r=1 hide; w C1.0 V1.0; w C1.1 V1.1", "x": 0.02}, "num": ["volts", 15.6, "Take off 0.7 V twice."]}]}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "The mains swings 50 times a second. How many humps a second come out of a bridge?", "hint": "Each wave has two halves, and none is lost.", "level": 1, "b": {"c": "gen G1 2,8 a=12 f=50; dio D1 9,5 r=3; dio D2 15,5 r=3; dio D3 9,11 r=3; dio D4 15,11 r=3; o J1 9,8; o J2 15,8; w D3.1 J1; w J1 D1.0; w D4.1 J2; w J2 D2.0; w G1.0 J1; w G1.1 J2; w D1.1 D2.1; w D3.0 D4.0; lamp H1 21,8 r=1 un=12 pn=1 fix; w D2.1 H1.0; w D4.0 H1.1; gnd G01 21,13; w H1.1 G01.0", "s": ["V G1.0", "U H1"], "x": 0.01, "plain": true}, "options": ["25", "50", "100"], "digest": "19bbd5473f964a7db0835efdc30cb64bbb4de5698d4eeb95b05c6bc321b0ae98"}, {"id": "t2", "type": "lab", "points": 20, "q": "Exercise: how far does the voltage sag? Get three right.", "hint": "Amperes, divided by 100 and by the farads. 1000 µF = 0.001 F.", "level": 2, "drill": ["ripple"], "n": 3}, {"id": "t3", "type": "lab", "points": 15, "q": "The lamp flickers a hundred times a second. Add a capacitor so that the voltage sags by less than 2 V. Mind plus and minus: an electrolytic capacitor connected the wrong way round can burst.", "hint": "It lies beside the lamp, plus on top. Then make it large enough.", "level": 2, "b": {"c": "gen G1 2,8 a=12 f=50 fix; dio D1 9,5 r=3; dio D2 15,5 r=3; dio D3 9,11 r=3; dio D4 15,11 r=3; o J1 9,8; o J2 15,8; w D3.1 J1; w J1 D1.0; w D4.1 J2; w J2 D2.0; w G1.0 J1; w G1.1 J2; w D1.1 D2.1; w D3.0 D4.0; lamp H1 25,8 r=1 un=12 pn=1 fix; w D2.1 H1.0; w D4.0 H1.1; gnd G01 25,13; w H1.1 G01.0", "s": ["U H1"], "x": 0.01, "tray": ["ecap"]}, "goals": [["has ecap", "the capacitor is on the table"], ["pp H1.0 < 2", "the voltage sags by less than 2 V"], ["safe", "nothing is the wrong way round"]]}, {"id": "t4", "type": "choice", "points": 10, "q": "One of the four diodes has burnt through and no longer conducts at all. What happens?", "hint": "The other half of the wave goes through the other pair.", "level": 2, "b": {"c": "gen G1 2,8 a=12 f=50; dio D2 15,5 r=3; dio D3 9,11 r=3; dio D4 15,11 r=3; o J1 9,8; o J2 15,8; w D3.1 J1; w D4.1 J2; w J2 D2.0; w G1.0 J1; w G1.1 J2; w D3.0 D4.0; lamp H1 21,8 r=1 un=12 pn=1 fix; w D2.1 H1.0; w D4.0 H1.1; gnd G01 21,13; w H1.1 G01.0", "s": ["U H1"], "x": 0.01, "plain": true}, "options": ["Nothing works any more", "Half of the humps are missing", "The voltage doubles"], "digest": "69d2df74faf7be1af2f27c46f8728fc8ed8b35460d48c727f3d43ca54eeab094"}, {"id": "t5", "type": "input", "points": 10, "q": "A transformer has 20 times fewer turns on its second coil. 230 V go in. How many volts come out?", "hint": "Divide by 20.", "example": "<p>230 V, 10 times fewer turns</p><ol><li>230 / 10 = <b>23</b></li></ol>", "level": 2, "b": {"c": "gen G1 2,7 a=325 f=50 fix name=230_V; trafo TR1 9,7 n=20 fix; res R1 16,7 r=1 v=1000 fix; vm V1 22,7 r=1 hide; w G1.0 TR1.0; w TR1.1 G1.1; w TR1.2 R1.0; w R1.1 TR1.3; w R1.0 V1.0; w V1.1 R1.1; gnd G01 22,12; w V1.1 G01.0", "x": 0.02}, "kind": "num", "digest": "cf082b8c63a842d289b61c127a69248d62752b4f932da17c3cbc70555dbebfd1"}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Proof-first safety tools.</p>
+      </div>
+      <div>
+        <div class="colhead">Fix an error</div>
+        <a href="/guides/repair-corrupted-zip/">Corrupted ZIP file</a>
+        <a href="/guides/zip-file-wont-open/">A ZIP that will not open</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/guides/compressed-zipped-folder-is-invalid/">“Compressed (zipped) Folder is invalid”</a>
+        <a href="/guides/7-zip-errors/">7-Zip error messages</a>
+        <a href="/guides/tar-gz-errors/">tar / gzip: unexpected end of file</a>
+        <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
+        <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Repair a file</div>
+        <a href="/engine/structural-repair/">ZIP, TAR, GZIP, ISO repair</a>
+        <a href="/engine/repair-pdf/">Repair a PDF</a>
+        <a href="/engine/recover-office-documents/">Recover DOCX, XLSX, PPTX</a>
+        <a href="/engine/recover-sqlite-database/">Recover a SQLite database</a>
+        <a href="/engine/7z-recovery/">Recover a 7z archive</a>
+        <a href="/engine/open-rar-online/">Open a RAR file online</a>
+        <a href="/engine/check-file-integrity/">Check if a file is corrupted</a>
+        <a href="/tools/">All browser tools</a>
+      </div>
+      <div>
+        <div class="colhead">Products</div>
+        <a href="/studio/engine/">Full engine — free in your browser</a>
+        <a href="/engine/">How the engine works</a>
+        <a href="/recovery.html">Verified ZIP recovery</a>
+        <a href="/mobile.html">VERAQIS Archiver for Android</a>
+        <a href="/studio/">VERAQIS Studio (in-browser)</a>
+        <a href="/download.html">Downloads &amp; release status</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <div class="colhead">Evidence</div>
+        <a href="/reference/evidence-model/">Evidence model</a>
+        <a href="/testing.html">Test record</a>
+        <a href="/research/">Research</a>
+        <a href="/formats/zip/">ZIP format reference</a>
+        <a href="/formats/">All format references</a>
+        <a href="/play/">Archive safety games</a>
+        <a href="/reference/">Reference &amp; glossary</a>
+        <a href="/reports.html">Reports &amp; verification</a>
+      </div>
+      <div>
+        <div class="colhead">Company</div>
+        <a href="/about.html">About VERAQIS</a>
+        <a href="/contact.html">Contact / Support</a>
+        <a href="/security.html">Security</a>
+        <a href="/changelog.html">Changelog</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · offline-first, no telemetry · <span class="mono">v0.2.1 beta</span> ·
+      this site is statically hosted and does not upload files or send telemetry.
+      <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>

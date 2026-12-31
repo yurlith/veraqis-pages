@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Измерить и решить | VERAQIS Academy</title>
+<meta name="description" content="Датчик превращает свет в вольты, контроллер превращает вольты в число, а с числом уже можно считать, сравнивать и решать." />
+<link rel="canonical" href="https://veraqis.tech/academy/ru/electronics-zero/sense/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/electronics-zero/sense/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/electronics-zero/sense/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/electronics-zero/sense/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Измерить и решить" />
+<meta property="og:description" content="Датчик превращает свет в вольты, контроллер превращает вольты в число, а с числом уже можно считать, сравнивать и решать." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/ru/electronics-zero/sense/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Академия", "item": "https://veraqis.tech/academy/ru/"}, {"@type": "ListItem", "position": 3, "name": "Электроника с нуля", "item": "https://veraqis.tech/academy/ru/electronics-zero/"}, {"@type": "ListItem", "position": 4, "name": "Измерить и решить", "item": "https://veraqis.tech/academy/ru/electronics-zero/sense/"}]}, {"@type": "LearningResource", "name": "Измерить и решить", "description": "Датчик превращает свет в вольты, контроллер превращает вольты в число, а с числом уже можно считать, сравнивать и решать.", "inLanguage": "ru", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Электроника с нуля", "url": "https://veraqis.tech/academy/ru/electronics-zero/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Перейти к содержимому</a>
+<header class="vh"><nav aria-label="Главное меню">
+<a class="vlogo" href="/ru/" aria-label="VERAQIS, главная"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/ru/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Курсы</span></a><a href="/academy/ru/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D-лаб</span></a><a href="/play/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Игры</span></a><a href="/news/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>Новости</span></a><a href="/tools/" hreflang="en"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Сервисы <small class="ven">EN</small></span></a></div>
+<div class="vactions"><a href="/academy/electronics-zero/sense/" hreflang="en" lang="en" aria-label="EN: English version" title="English version">EN</a>
+<a class="vlogin" href="/academy/ru/profile/#login" data-in="Профиль"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9z M3.5 21q0-6 8.5-6t8.5 6"/></svg><span>Войти</span></a>
+<a href="/ru/#catalog" aria-label="Поиск в каталоге"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Меню" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Меню</span></button><a class="vfallback" href="/ru/#catalog">Все</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">Все разделы</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Закрыть">×</button></div><div class="vmenu"><a href="/ru/"><span>Главная</span></a><a href="/ru/#catalog"><span>Найти тему</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Учиться</p><div class="vmenu"><a href="/academy/ru/"><span>Все курсы</span></a><a href="/academy/ru/path/"><span>Путь: уроки и игра</span></a><a href="/academy/ru/computer-zero/lamp-and-bit/"><span>Первый урок</span></a><a href="/academy/ru/qc-lab/lab3d/"><span>3D-лаборатория</span></a><a href="/academy/ru/qc-lab/q100/"><span>Симулятор Q100</span></a><a href="/academy/ru/code/"><span>Код: Python и JavaScript</span></a><a href="/academy/ru/practice/"><span>Задание дня и тренировка</span></a><a href="/academy/ru/profile/"><span>Мой прогресс</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Практика и игры</p><div class="vmenu"><a href="/circuit/ru/"><span>Лаборатория схем: собери и измерь</span></a><a href="/academy/ru/range/"><span>Учебный полигон: сети, контракты, железо</span></a><a href="/play/neon-rift/ru/"><span>Neon Rift</span></a><a href="/play/ru/#arcade"><span>Мини-игры</span></a><a href="/chain/ru/"><span>Тестовый блокчейн</span></a><a href="/chain/ru/requests/"><span>Запросы к блокчейну</span></a><a href="/chain/ru/quantum/"><span>Квантовые атаки на блокчейн</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Сервисы</p><div class="vmenu"><a href="/studio/engine/" hreflang="en"><span>Восстановить файлы</span> <small class="ven">EN</small></a><a href="/contracts/"><span>Условия приёмки</span></a><a href="/contracts/builder/ru/"><span>Бесплатные смарт-контракты</span></a><a href="/contracts/check/ru/"><span>Проверка смарт-контракта</span></a><a href="/mobile.html" hreflang="en"><span>Приложение для Android</span> <small class="ven">EN</small></a><a href="/download.html" hreflang="en"><span>Скачать</span> <small class="ven">EN</small></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Знания и помощь</p><div class="vmenu"><a href="/news/ru/"><span>Новости</span></a><a href="/articles/ru/"><span>Статьи, одна в день</span></a><a href="/guides/" hreflang="en"><span>Инструкции</span> <small class="ven">EN</small></a><a href="/research/" hreflang="en"><span>Исследования</span> <small class="ven">EN</small></a><a href="/docs.html" hreflang="en"><span>Документация</span> <small class="ven">EN</small></a><a href="/sqlite/" hreflang="en"><span>SQLite</span> <small class="ven">EN</small></a><a href="/archives/" hreflang="en"><span>Архивы</span> <small class="ven">EN</small></a><a href="/contact.html" hreflang="en"><span>Контакты</span> <small class="ven">EN</small></a><a href="/privacy.html" hreflang="en"><span>Конфиден­циальность</span> <small class="ven">EN</small></a></div></div>
+</div></div><script type="module" src="/assets/account.js"></script></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/ru/electronics-zero/">Электроника с нуля</a> · урок 18 / 19</p>
+<h1>Измерить и решить</h1>
+<p class="lead">Датчик превращает свет в вольты, контроллер превращает вольты в число, а с числом уже можно считать, сравнивать и решать.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/electron/sense.jpg" alt="Плата контроллера, от неё провода к фоторезистору, терморезистору и ручке." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">Два датчика, ручка и голова посередине.</figcaption></figure>
+<div class="ac-story"><p class="who">Зачем это нужно</p><p>Из этого состоят все «умные» приборы: измерить, подумать, сделать и снова сначала. Термостат, робот и ракета ничего другого не делают.</p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>Представь линейку, на которой между нулём и пятью вольтами 1024 деления. Контроллер прикладывает её к напряжению и читает ближайшее деление. Между делениями он ничего не видит: его мир идёт ступеньками по пять тысячных вольта.</p></div>
+<div class="ac-tiny"><p>На ножке A0 2,5 В.</p><p class="ac-formula">2,5 / 5 · 1023 ≈ 512</p></div>
+<h2>Из вольт в число</h2><p><code>analog(A0)</code> измеряет и возвращает число от 0 до 1023. 0 значит 0 В, 1023 значит 5 В. Делает это аналого-цифровой преобразователь. У него 10 двоичных разрядов, отсюда и 1024 ступеньки.</p><h2>Из числа в действие</h2><p><code>if x &lt; 300:</code> выполняет команду, только если условие верно. <code>pwm(D5, 40)</code> включает ножку на 40 % времени: так число превращается в яркость или скорость.</p><h2>Снова два порога</h2><p>Ты помнишь дрожь на пороге. В программе лекарство ничего не стоит: один <code>if</code> включает, второй, с другим числом, выключает, а между ними ничего не происходит.</p><h2>Посмотри его глазами</h2><p><code>print(x)</code> пишет число под программой. Если прибор ведёт себя странно, пусть сначала расскажет, что он измеряет. Очень часто ошибка не в решении, а в измерении.</p>
+<div class="ac-remember"><p>Измерить → сравнить → сделать → сначала. От 0 до 5 В превращаются в 0–1023.</p></div>
+<p class="ac-can">Научить программу отвечать на свет, тепло и ручку. Дальше: что делать, если ничего не работает.</p></div>
+<h2>Попробуй сам</h2>
+<div id="ac-widget"><noscript>Для этой части нужен JavaScript.</noscript></div>
+<h2>Задания</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Урок пройден: <strong>Измерить → сравнить → сделать → сначала. От 0 до 5 В превращаются в 0–1023.</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/ru/electronics-zero/program/">← Контроллер: писать вместо того, чтобы паять</a><a class="btn primary" href="/academy/ru/electronics-zero/repair/">Не работает: как найти неисправность →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "electronics-zero", "slug": "sense", "badge": "Глаза и голова", "bonus": 50, "widget": {"name": "l0-lab", "opts": {"title": "Измерить, подумать, сделать", "steps": [{"say": "Программа печатает то, что измеряет на ручке. Поворачивай ручку, пока число не станет больше 800.", "done": "800 из 1023 — это 3,9 В. Число и есть напряжение, только на другой шкале.", "lab": {"c": "pot RV1 0,7 r=3 v=10000 x=80; mcu MCU1 11,8; res R1 21,5 v=330 fix; led D1 26,9 r=1 c=blue; w MCU1.0 RV1.1; w RV1.0 MCU1.1; w RV1.2 MCU1.2; w MCU1.7 R1.0; w R1.1 D1.0; w D1.1 MCU1.1", "code": "while True:\n    print(analog(A0))\n    wait(400)\n", "x": 1, "pick": "RV1"}, "goals": ["V MCU1.2 > 3.92"], "sol": ["set RV1 x 15", "wait 2"]}, {"say": "Ручка должна задавать яркость светодиода на D5. Команде pwm нужны проценты, от 0 до 100, а analog даёт от 0 до 1023. Исправь формулу, запусти и прибавь: нужно больше 3 мА.", "done": "x / 1023 — это доля, умноженная на 100 она даёт проценты.", "lab": {"c": "pot RV1 0,7 r=3 v=10000 x=80; mcu MCU1 11,8; res R1 21,5 v=330 fix; led D1 26,9 r=1 c=blue; w MCU1.0 RV1.1; w RV1.0 MCU1.1; w RV1.2 MCU1.2; w MCU1.7 R1.0; w R1.1 D1.0; w D1.1 MCU1.1", "code": "while True:\n    x = analog(A0)\n    pwm(D5, 0)          # x / 1023 * 100\n    wait(50)\n", "x": 1, "pick": "RV1", "s": ["I D1"]}, "goals": ["I D1 > 0.003"], "sol": [["code", "while True:\n    x = analog(A0)\n    pwm(D5, x / 1023 * 100)\n    wait(50)\n"], "set RV1 x 20", "wait 3"]}, {"say": "Ночник. Темно, всего 5 люкс, а светодиод не горит: порог в программе неправильный. Посмотри, какие числа она печатает, и выбери порог получше.", "done": "В темноте программа видит около 300, в светлой комнате больше 800. Порог нужно взять где-то между ними.", "lab": {"c": "mcu MCU1 11,8; ldr LDR1 0,3 r=1 x=5 fix; res R1 0,11 r=1 v=10000 fix; res R2 21,3 v=330 fix; led D1 26,8 r=1 c=white; w MCU1.0 LDR1.0; w LDR1.1 R1.0; w R1.1 MCU1.1; w R1.0 MCU1.2; w MCU1.6 R2.0; w R2.1 D1.0; w D1.1 MCU1.1", "code": "while True:\n    x = analog(A0)\n    print(x)\n    if x < 100:\n        on(D3)\n    else:\n        off(D3)\n    wait(200)\n", "x": 1}, "goals": ["on D1"], "sol": [["code", "while True:\n    x = analog(A0)\n    print(x)\n    if x < 500:\n        on(D3)\n    else:\n        off(D3)\n    wait(200)\n"], "wait 2"]}, {"say": "analog(A0) вернула 614. Сколько вольт на ножке? Хватит одного знака после запятой.", "done": "614 / 1023 · 5 = 3 В.", "lab": {"c": "psu PS1 2,8 v=3 hide fix; mcu MCU1 13,8; w PS1.0 MCU1.2; w PS1.1 MCU1.1", "code": "while True:\n    print(analog(A0))\n    wait(500)\n", "x": 1}, "num": ["вольт", 3, "Какая это доля от 1023? Возьми такую же долю от 5 В."]}]}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "Что вернёт analog(A0) при 5 В?", "hint": "Выкрути ручку до упора.", "level": 1, "b": {"c": "pot RV1 0,7 r=3 v=10000 x=0; mcu MCU1 11,8; res R1 21,5 v=330 fix; led D1 26,9 r=1 c=blue; w MCU1.0 RV1.1; w RV1.0 MCU1.1; w RV1.2 MCU1.2; w MCU1.7 R1.0; w R1.1 D1.0; w D1.1 MCU1.1", "code": "while True:\n    print(analog(A0))\n    wait(400)\n", "x": 1, "pick": "RV1"}, "options": ["5", "100", "1023"], "digest": "19bbd5473f964a7db0835efdc30cb64bbb4de5698d4eeb95b05c6bc321b0ae98"}, {"id": "t2", "type": "lab", "points": 20, "q": "Тренировка: вольты и числа. Реши верно четыре задачи.", "hint": "От 0 до 5 В — это от 0 до 1023.", "level": 2, "drill": ["adc", "volt"], "n": 4}, {"id": "t3", "type": "lab", "points": 15, "q": "Обогреватель: ниже 410 включается, выше 460 выключается. Правило включения уже есть. Добавь правило выключения, запусти, а потом нагрей датчик выше 35 °C.", "hint": "Второй «if» со знаком > и off(D3), с тем же отступом, что и первый.", "level": 2, "b": {"c": "mcu MCU1 11,8; ntc NTC1 0,3 r=1 x=10; res R1 0,11 r=1 v=10000 fix; res R2 21,3 v=330 fix; led D1 26,8 r=1 c=red; w MCU1.0 NTC1.0; w NTC1.1 R1.0; w R1.1 MCU1.1; w R1.0 MCU1.2; w MCU1.6 R2.0; w R2.1 D1.0; w D1.1 MCU1.1", "code": "while True:\n    x = analog(A0)\n    if x < 410:\n        on(D3)\n    wait(100)\n", "x": 1, "pick": "NTC1"}, "goals": [["set NTC1 x > 35", "датчик тёплый"], ["off D1", "обогреватель выключился"]]}, {"id": "t4", "type": "choice", "points": 10, "q": "Прибор реагирует неправильно. С чего начать?", "hint": "Сначала посмотри его глазами.", "level": 2, "b": {"c": "mcu MCU1 11,8; ldr LDR1 0,3 r=1 x=50 ; res R1 0,11 r=1 v=10000 fix; res R2 21,3 v=330 fix; led D1 26,8 r=1 c=white; w MCU1.0 LDR1.0; w LDR1.1 R1.0; w R1.1 MCU1.1; w R1.0 MCU1.2; w MCU1.6 R2.0; w R2.1 D1.0; w D1.1 MCU1.1", "code": "while True:\n    x = analog(A0)\n    print(x)\n    wait(300)\n", "x": 1, "pick": "LDR1"}, "options": ["Переписать всю программу", "Напечатать, что он измеряет", "Заменить контроллер"], "digest": "69d2df74faf7be1af2f27c46f8728fc8ed8b35460d48c727f3d43ca54eeab094"}, {"id": "t5", "type": "code", "points": 20, "q": "Числа поспокойнее. <span class=\"c0-more\">Одно измерение дрожит, а среднее из нескольких нет. Функция получает список измерений и возвращает среднее. Не хватает одной строки.</span>", "hint": "Сложи все измерения.", "example": "<p>4 и 8</p><ol><li>4 + 8 = 12</li><li>12 / 2 = <b>6</b></li></ol>", "level": 3, "starter": {"py": "def calm(values):\n    total = 0\n    for x in values:\n        total += 0            # допиши эту строку\n    return total / len(values)\n\nprint(calm([510, 514, 512]))\n", "js": "function calm(values) {\n  let total = 0;\n  for (const x of values) {\n    total += 0;            // допиши эту строку\n  }\n  return total / values.length;\n}\n\nconsole.log(calm([510, 514, 512]));\n"}, "check": {"fn": "calm", "cases": [[[[510, 514, 512]], 512], [[[1, 2, 3, 4]], 2.5], [[[7]], 7]]}}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/ru/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Инструменты безопасности, где всё доказуемо.</p>
+      </div>
+            <div>
+        <div class="colhead">Исправить ошибку</div>
+        <a href="/guides/repair-corrupted-zip/" hreflang="en">Повреждённый ZIP-файл</a>
+        <a href="/guides/zip-file-wont-open/" hreflang="en">ZIP не открывается</a>
+        <a href="/guides/central-directory-not-found/" hreflang="en">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/" hreflang="en">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/" hreflang="en">Unexpected end of archive</a>
+        <a href="/tools/zip-checker/" hreflang="en">Проверить ZIP в браузере</a>
+        <a href="/guides/" hreflang="en">Все руководства</a>
+      </div>
+      <div>
+        <div class="colhead">Продукты</div>
+        <a href="/studio/engine/" hreflang="en">Полный движок — бесплатно в браузере</a>
+        <a href="/engine/" hreflang="en">Как работает движок</a>
+        <a href="/recovery.html" hreflang="en">Проверяемое восстановление ZIP</a>
+        <a href="/mobile.html" hreflang="en">VERAQIS Archiver для Android</a>
+        <a href="/studio/" hreflang="en">VERAQIS Studio (в браузере)</a>
+        <a href="/download.html" hreflang="en">Загрузки и статус релизов</a>
+        <a href="/pricing.html" hreflang="en">Цены</a>
+      </div>
+      <div>
+        <div class="colhead">Доказательства</div>
+        <a href="/reference/evidence-model/" hreflang="en">Модель доказательств</a>
+        <a href="/testing.html" hreflang="en">Журнал тестов</a>
+        <a href="/research/" hreflang="en">Исследования</a>
+        <a href="/formats/zip/" hreflang="en">Справочник по формату ZIP</a>
+        <a href="/formats/" hreflang="en">Все справочники форматов</a>
+        <a href="/play/ru/">Игры о безопасности архивов</a>
+        <a href="/reference/" hreflang="en">Справочник и глоссарий</a>
+        <a href="/reports.html" hreflang="en">Отчёты и проверка</a>
+      </div>
+      <div>
+        <div class="colhead">Компания</div>
+        <a href="/about.html" hreflang="en">О VERAQIS</a>
+        <a href="/contact.html" hreflang="en">Контакты и поддержка</a>
+        <a href="/security.html" hreflang="en">Безопасность</a>
+        <a href="/changelog.html" hreflang="en">Журнал изменений</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · <span class="mono">v0.2.1 beta</span></p>
+  </div>
+</footer>
+</body>
+</html>
