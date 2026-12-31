@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Сигнал: напряжение, которое меняется | VERAQIS Academy</title>
+<meta name="description" content="Батарейка всегда толкает ток одинаково. А в наушниках, в антенне и в розетке напряжение всё время меняется. В этом уроке ты научишься его видеть." />
+<link rel="canonical" href="https://veraqis.tech/academy/ru/electronics-zero/signal/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/electronics-zero/signal/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/electronics-zero/signal/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/electronics-zero/signal/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Сигнал: напряжение, которое меняется" />
+<meta property="og:description" content="Батарейка всегда толкает ток одинаково. А в наушниках, в антенне и в розетке напряжение всё время меняется. В этом уроке ты научишься его видеть." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/ru/electronics-zero/signal/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Академия", "item": "https://veraqis.tech/academy/ru/"}, {"@type": "ListItem", "position": 3, "name": "Электроника с нуля", "item": "https://veraqis.tech/academy/ru/electronics-zero/"}, {"@type": "ListItem", "position": 4, "name": "Сигнал: напряжение, которое меняется", "item": "https://veraqis.tech/academy/ru/electronics-zero/signal/"}]}, {"@type": "LearningResource", "name": "Сигнал: напряжение, которое меняется", "description": "Батарейка всегда толкает ток одинаково. А в наушниках, в антенне и в розетке напряжение всё время меняется. В этом уроке ты научишься его видеть.", "inLanguage": "ru", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Электроника с нуля", "url": "https://veraqis.tech/academy/ru/electronics-zero/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Перейти к содержимому</a>
+<header class="vh"><nav aria-label="Главное меню">
+<a class="vlogo" href="/ru/" aria-label="VERAQIS, главная"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/ru/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Курсы</span></a><a href="/academy/ru/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D-лаб</span></a><a href="/play/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Игры</span></a><a href="/news/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>Новости</span></a><a href="/tools/" hreflang="en"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Сервисы <small class="ven">EN</small></span></a></div>
+<div class="vactions"><a href="/academy/electronics-zero/signal/" hreflang="en" lang="en" aria-label="EN: English version" title="English version">EN</a>
+<a class="vlogin" href="/academy/ru/profile/#login" data-in="Профиль"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9z M3.5 21q0-6 8.5-6t8.5 6"/></svg><span>Войти</span></a>
+<a href="/ru/#catalog" aria-label="Поиск в каталоге"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Меню" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Меню</span></button><a class="vfallback" href="/ru/#catalog">Все</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">Все разделы</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Закрыть">×</button></div><div class="vmenu"><a href="/ru/"><span>Главная</span></a><a href="/ru/#catalog"><span>Найти тему</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Учиться</p><div class="vmenu"><a href="/academy/ru/"><span>Все курсы</span></a><a href="/academy/ru/path/"><span>Путь: уроки и игра</span></a><a href="/academy/ru/computer-zero/lamp-and-bit/"><span>Первый урок</span></a><a href="/academy/ru/qc-lab/lab3d/"><span>3D-лаборатория</span></a><a href="/academy/ru/qc-lab/q100/"><span>Симулятор Q100</span></a><a href="/academy/ru/code/"><span>Код: Python и JavaScript</span></a><a href="/academy/ru/practice/"><span>Задание дня и тренировка</span></a><a href="/academy/ru/profile/"><span>Мой прогресс</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Практика и игры</p><div class="vmenu"><a href="/circuit/ru/"><span>Лаборатория схем: собери и измерь</span></a><a href="/academy/ru/range/"><span>Учебный полигон: сети, контракты, железо</span></a><a href="/play/neon-rift/ru/"><span>Neon Rift</span></a><a href="/play/ru/#arcade"><span>Мини-игры</span></a><a href="/chain/ru/"><span>Тестовый блокчейн</span></a><a href="/chain/ru/requests/"><span>Запросы к блокчейну</span></a><a href="/chain/ru/quantum/"><span>Квантовые атаки на блокчейн</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Сервисы</p><div class="vmenu"><a href="/studio/engine/" hreflang="en"><span>Восстановить файлы</span> <small class="ven">EN</small></a><a href="/contracts/"><span>Условия приёмки</span></a><a href="/contracts/builder/ru/"><span>Бесплатные смарт-контракты</span></a><a href="/contracts/check/ru/"><span>Проверка смарт-контракта</span></a><a href="/mobile.html" hreflang="en"><span>Приложение для Android</span> <small class="ven">EN</small></a><a href="/download.html" hreflang="en"><span>Скачать</span> <small class="ven">EN</small></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Знания и помощь</p><div class="vmenu"><a href="/news/ru/"><span>Новости</span></a><a href="/articles/ru/"><span>Статьи, одна в день</span></a><a href="/guides/" hreflang="en"><span>Инструкции</span> <small class="ven">EN</small></a><a href="/research/" hreflang="en"><span>Исследования</span> <small class="ven">EN</small></a><a href="/docs.html" hreflang="en"><span>Документация</span> <small class="ven">EN</small></a><a href="/sqlite/" hreflang="en"><span>SQLite</span> <small class="ven">EN</small></a><a href="/archives/" hreflang="en"><span>Архивы</span> <small class="ven">EN</small></a><a href="/contact.html" hreflang="en"><span>Контакты</span> <small class="ven">EN</small></a><a href="/privacy.html" hreflang="en"><span>Конфиден­циальность</span> <small class="ven">EN</small></a></div></div>
+</div></div><script type="module" src="/assets/account.js"></script></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/ru/electronics-zero/">Электроника с нуля</a> · урок 1 / 19</p>
+<h1>Сигнал: напряжение, которое меняется</h1>
+<p class="lead">Батарейка всегда толкает ток одинаково. А в наушниках, в антенне и в розетке напряжение всё время меняется. В этом уроке ты научишься его видеть.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/electron/signal.jpg" alt="Осциллограф рисует большую волну, рядом стоит динамик." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">Осциллограф рисует то, что ты слышишь.</figcaption></figure>
+<div class="ac-story"><p class="who">Зачем это нужно</p><p>Вольтметр показывает одно число. Если напряжение меняется тысячу раз в секунду, от этого числа мало толку. Нужен прибор, который рисует.</p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>Представь качели. Они летят вперёд, замирают и возвращаются. О них можно спросить две вещи: <strong>как далеко</strong> они отклоняются и <strong>как часто</strong> качаются.</p></div>
+<div class="ac-tiny"><p>Одно колебание туда и обратно длится 0,02 секунды.</p><p class="ac-formula">f = 1 / 0,02 = 50 раз в секунду = 50 Гц</p></div>
+<h2>Осциллограф</h2><p>Этот прибор рисует напряжение линией: вправо идёт время, вверх откладываются вольты. От батарейки получается ровная черта, от генератора волна.</p><h2>Три слова</h2><p><strong>Амплитуда</strong> — это высота от середины до вершины, в вольтах. <strong>Период</strong> T — время одной полной волны, в секундах. <strong>Частота</strong> f показывает, сколько волн помещается в одну секунду. Её измеряют в герцах.</p><p class="ac-formula">f = 1 / T</p><h2>Действующее напряжение</h2><p>На самой вершине волна бывает лишь мгновение. Чтобы сравнить её с батарейкой, спрашивают так: какое постоянное напряжение нагрело бы лампу так же сильно? Для синусоиды это амплитуда, делённая на 1,41. Те самые 230 В в розетке и есть действующее значение, а вершины доходят до 325 В.</p><h2>Постоянный и переменный</h2><p>Ток, который всегда идёт в одну сторону, называют постоянным. Ток, который то и дело меняет направление, называют переменным.</p>
+<div class="ac-remember"><p>Амплитуда: как высоко. Частота: как часто. f = 1 / T.</p></div>
+<p class="ac-can">Прочитать волну на осциллографе: высоту, длину и частоту. Дальше узнаешь, как из большого напряжения получить маленькое.</p></div>
+<h2>Попробуй сам</h2>
+<div id="ac-widget"><noscript>Для этой части нужен JavaScript.</noscript></div>
+<h2>Задания</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Урок пройден: <strong>Амплитуда: как высоко. Частота: как часто. f = 1 / T.</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/ru/electronics-zero/">← Электроника с нуля</a><a class="btn primary" href="/academy/ru/electronics-zero/divider/">Делитель: как взять часть напряжения →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "electronics-zero", "slug": "signal", "badge": "Первая волна", "bonus": 50, "widget": {"name": "l0-lab", "opts": {"title": "Напряжение, которое не стоит на месте", "steps": [{"say": "Этот прибор — генератор: он толкает ток то в одну сторону, то в другую, и лампа мигает вместе с ним. Повышай частоту, пока лампа не перестанет мигать.", "done": "Нить уже не успевает остыть, и свет кажется ровным. Так же быстро меняется ток в розетке: 50 раз в секунду.", "lab": {"c": "gen G1 2,6 a=8.5 f=0.5; lamp H1 10,6 r=1 un=6 pn=1; w G1.0 H1.0; w H1.1 G1.1", "s": ["U H1"], "x": 1, "pick": "G1"}, "goals": ["set G1 f > 30"], "sol": ["set G1 f 50"]}, {"say": "Теперь время идёт в сто раз медленнее, и видно каждую волну. Сделай её высотой 5 вольт от середины до вершины.", "done": "Вершина на +5 В, впадина на −5 В. Высоту от середины до вершины называют амплитудой.", "lab": {"c": "gen G1 2,6 a=2 f=50; res R1 10,6 r=1 v=1000; w G1.0 R1.0; w R1.1 G1.1", "s": ["U R1"], "x": 0.01, "pick": "G1"}, "goals": ["set G1 a 5 0.01"], "sol": ["set G1 a 5"]}, {"say": "Надпись на этом генераторе стёрлась. Посмотри по нижней оси, сколько длится одна волна от вершины до вершины. Какая это частота?", "done": "Одна волна длится 5 мс, то есть 0,005 с. 1 / 0,005 = 200 Гц.", "lab": {"c": "gen G1 2,6 a=5 f=200 hide; res R1 10,6 r=1 v=1000; w G1.0 R1.0; w R1.1 G1.1", "s": ["U R1"], "x": 0.005, "plain": true}, "num": ["герц", 200, "Сколько таких волн поместится в одну секунду? В ней 1000 мс."]}, {"say": "Две одинаковые лампы. Левая включена на волну с вершинами 8,5 В. Меняй напряжение блока питания справа, пока обе не засветят одинаково.", "done": "Получилось 6 вольт. На вершине волна бывает лишь мгновение и греет лампу так же, как постоянные 6 В: 8,5 / 1,41 = 6. Это и есть действующее напряжение.", "lab": {"c": "gen G1 2,6 a=8.5 f=50; lamp H1 8,6 r=1 un=6 pn=1; w G1.0 H1.0; w H1.1 G1.1; psu PS1 14,6 v=2; lamp H2 20,6 r=1 un=6 pn=1; w PS1.0 H2.0; w H2.1 PS1.1", "x": 0.1, "pick": "PS1", "show": "p"}, "goals": ["set PS1 v 6 0.035"], "sol": ["set PS1 v 6"]}], "free": {"say": "Попробуй другие формы волны: прямоугольную и треугольную. От какой лампа светит ярче при той же высоте?", "lab": {"c": "gen G1 2,6 a=6 f=50; lamp H1 10,6 r=1 un=6 pn=1; w G1.0 H1.0; w H1.1 G1.1", "s": ["U H1"], "x": 0.01, "pick": "G1"}}}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "Осциллограф показывает ровную черту на высоте 9 вольт. Что к нему подключено?", "hint": "Черта ровная, значит, ничего не меняется.", "level": 1, "b": {"c": "bat B1 2,6 v=9; res R1 10,6 r=1 v=1000; w B1.0 R1.0; w R1.1 B1.1", "s": ["U R1"]}, "options": ["Батарейка", "Генератор", "Ничего"], "digest": "da4b67039c7ca8ed14115bb85bc65f336f31da1753be32d6e411519e5998c971"}, {"id": "t2", "type": "lab", "points": 20, "q": "Тренировка: из времени в частоту и обратно. Реши верно пять задач.", "hint": "f = 1 / T и T = 1 / f. Не забудь про миллисекунды: 1 мс = 0,001 с.", "level": 2, "drill": ["freq", "period"], "n": 5}, {"id": "t3", "type": "lab", "points": 15, "q": "Настрой генератор на гул трансформатора: 100 герц, вершины на 3 вольтах.", "hint": "Нажми на генератор: для частоты и для размаха у него отдельные ручки.", "level": 2, "b": {"c": "gen G1 2,6 a=6 f=20; res R1 10,6 r=1 v=1000; w G1.0 R1.0; w R1.1 G1.1", "s": ["U R1"], "pick": "G1"}, "goals": [["set G1 f 100 0.06", "100 волн в секунду"], ["set G1 a 3 0.02", "вершины на 3 В"]]}, {"id": "t4", "type": "lab", "points": 20, "q": "Тренировка: от вершин к действующему напряжению. Реши верно три задачи.", "hint": "Раздели на 1,41.", "level": 2, "drill": ["rms"], "n": 3}, {"id": "t5", "type": "choice", "points": 10, "q": "Два генератора, две кривые. У какой волны частота выше?", "hint": "Высота здесь ни при чём. Посчитай вершины.", "level": 2, "b": {"c": "gen G1 2,6 a=5 f=50 hide; res R1 8,6 r=1 v=1000; w G1.0 R1.0; w R1.1 G1.1; gen G2 14,6 a=3 f=150 hide; res R2 20,6 r=1 v=1000; w G2.0 R2.0; w R2.1 G2.1", "s": ["U R1", "U R2"], "x": 0.01, "plain": true}, "options": ["У первой", "У второй", "Одинаковая"], "digest": "3d125ddf0548ee1b874d69e5fc7ae88a23615740c712e3e955029ae8a4b9bb2f"}, {"id": "t6", "type": "code", "points": 20, "q": "Как часто бьётся волна? <span class=\"c0-more\">Функция получает моменты, когда волна была на вершине, в миллисекундах. Вернуть нужно частоту в герцах. Не хватает строки, которая находит длину одной волны.</span>", "hint": "От одной вершины до следующей.", "example": "<p>Вершины на 2 мс и 6 мс</p><ol><li>6 − 2 = 4 мс</li><li>1000 / 4 = <b>250</b> Гц</li></ol>", "level": 3, "starter": {"py": "def hertz(tops):\n    period = 1            # допиши эту строку\n    return 1000 / period\n\nprint(hertz([0, 20, 40]))\nprint(hertz([3, 8, 13]))\n", "js": "function hertz(tops) {\n  const period = 1;            // допиши эту строку\n  return 1000 / period;\n}\n\nconsole.log(hertz([0, 20, 40]));\nconsole.log(hertz([3, 8, 13]));\n"}, "check": {"fn": "hertz", "cases": [[[[0, 20, 40]], 50], [[[3, 8, 13]], 200], [[[7, 17]], 100]]}}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/ru/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Инструменты безопасности, где всё доказуемо.</p>
+      </div>
+            <div>
+        <div class="colhead">Исправить ошибку</div>
+        <a href="/guides/repair-corrupted-zip/" hreflang="en">Повреждённый ZIP-файл</a>
+        <a href="/guides/zip-file-wont-open/" hreflang="en">ZIP не открывается</a>
+        <a href="/guides/central-directory-not-found/" hreflang="en">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/" hreflang="en">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/" hreflang="en">Unexpected end of archive</a>
+        <a href="/tools/zip-checker/" hreflang="en">Проверить ZIP в браузере</a>
+        <a href="/guides/" hreflang="en">Все руководства</a>
+      </div>
+      <div>
+        <div class="colhead">Продукты</div>
+        <a href="/studio/engine/" hreflang="en">Полный движок — бесплатно в браузере</a>
+        <a href="/engine/" hreflang="en">Как работает движок</a>
+        <a href="/recovery.html" hreflang="en">Проверяемое восстановление ZIP</a>
+        <a href="/mobile.html" hreflang="en">VERAQIS Archiver для Android</a>
+        <a href="/studio/" hreflang="en">VERAQIS Studio (в браузере)</a>
+        <a href="/download.html" hreflang="en">Загрузки и статус релизов</a>
+        <a href="/pricing.html" hreflang="en">Цены</a>
+      </div>
+      <div>
+        <div class="colhead">Доказательства</div>
+        <a href="/reference/evidence-model/" hreflang="en">Модель доказательств</a>
+        <a href="/testing.html" hreflang="en">Журнал тестов</a>
+        <a href="/research/" hreflang="en">Исследования</a>
+        <a href="/formats/zip/" hreflang="en">Справочник по формату ZIP</a>
+        <a href="/formats/" hreflang="en">Все справочники форматов</a>
+        <a href="/play/ru/">Игры о безопасности архивов</a>
+        <a href="/reference/" hreflang="en">Справочник и глоссарий</a>
+        <a href="/reports.html" hreflang="en">Отчёты и проверка</a>
+      </div>
+      <div>
+        <div class="colhead">Компания</div>
+        <a href="/about.html" hreflang="en">О VERAQIS</a>
+        <a href="/contact.html" hreflang="en">Контакты и поддержка</a>
+        <a href="/security.html" hreflang="en">Безопасность</a>
+        <a href="/changelog.html" hreflang="en">Журнал изменений</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · <span class="mono">v0.2.1 beta</span></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Обратная связь: точное усиление | VERAQIS Academy</title>
+<meta name="description" content="Микросхема, которая усиливает в сто тысяч раз, почти бесполезна. Но если вернуть ей на вход часть выхода, она станет послушной до процента." />
+<link rel="canonical" href="https://veraqis.tech/academy/ru/electronics-zero/opamp/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/electronics-zero/opamp/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/electronics-zero/opamp/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/electronics-zero/opamp/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Обратная связь: точное усиление" />
+<meta property="og:description" content="Микросхема, которая усиливает в сто тысяч раз, почти бесполезна. Но если вернуть ей на вход часть выхода, она станет послушной до процента." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/ru/electronics-zero/opamp/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Академия", "item": "https://veraqis.tech/academy/ru/"}, {"@type": "ListItem", "position": 3, "name": "Электроника с нуля", "item": "https://veraqis.tech/academy/ru/electronics-zero/"}, {"@type": "ListItem", "position": 4, "name": "Обратная связь: точное усиление", "item": "https://veraqis.tech/academy/ru/electronics-zero/opamp/"}]}, {"@type": "LearningResource", "name": "Обратная связь: точное усиление", "description": "Микросхема, которая усиливает в сто тысяч раз, почти бесполезна. Но если вернуть ей на вход часть выхода, она станет послушной до процента.", "inLanguage": "ru", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Электроника с нуля", "url": "https://veraqis.tech/academy/ru/electronics-zero/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Перейти к содержимому</a>
+<header class="vh"><nav aria-label="Главное меню">
+<a class="vlogo" href="/ru/" aria-label="VERAQIS, главная"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/ru/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Курсы</span></a><a href="/academy/ru/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D-лаб</span></a><a href="/play/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Игры</span></a><a href="/news/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>Новости</span></a><a href="/tools/" hreflang="en"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Сервисы <small class="ven">EN</small></span></a></div>
+<div class="vactions"><a href="/academy/electronics-zero/opamp/" hreflang="en" lang="en" aria-label="EN: English version" title="English version">EN</a>
+<a class="vlogin" href="/academy/ru/profile/#login" data-in="Профиль"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9z M3.5 21q0-6 8.5-6t8.5 6"/></svg><span>Войти</span></a>
+<a href="/ru/#catalog" aria-label="Поиск в каталоге"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Меню" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Меню</span></button><a class="vfallback" href="/ru/#catalog">Все</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">Все разделы</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Закрыть">×</button></div><div class="vmenu"><a href="/ru/"><span>Главная</span></a><a href="/ru/#catalog"><span>Найти тему</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Учиться</p><div class="vmenu"><a href="/academy/ru/"><span>Все курсы</span></a><a href="/academy/ru/path/"><span>Путь: уроки и игра</span></a><a href="/academy/ru/computer-zero/lamp-and-bit/"><span>Первый урок</span></a><a href="/academy/ru/qc-lab/lab3d/"><span>3D-лаборатория</span></a><a href="/academy/ru/qc-lab/q100/"><span>Симулятор Q100</span></a><a href="/academy/ru/code/"><span>Код: Python и JavaScript</span></a><a href="/academy/ru/practice/"><span>Задание дня и тренировка</span></a><a href="/academy/ru/profile/"><span>Мой прогресс</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Практика и игры</p><div class="vmenu"><a href="/circuit/ru/"><span>Лаборатория схем: собери и измерь</span></a><a href="/academy/ru/range/"><span>Учебный полигон: сети, контракты, железо</span></a><a href="/play/neon-rift/ru/"><span>Neon Rift</span></a><a href="/play/ru/#arcade"><span>Мини-игры</span></a><a href="/chain/ru/"><span>Тестовый блокчейн</span></a><a href="/chain/ru/requests/"><span>Запросы к блокчейну</span></a><a href="/chain/ru/quantum/"><span>Квантовые атаки на блокчейн</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Сервисы</p><div class="vmenu"><a href="/studio/engine/" hreflang="en"><span>Восстановить файлы</span> <small class="ven">EN</small></a><a href="/contracts/"><span>Условия приёмки</span></a><a href="/contracts/builder/ru/"><span>Бесплатные смарт-контракты</span></a><a href="/contracts/check/ru/"><span>Проверка смарт-контракта</span></a><a href="/mobile.html" hreflang="en"><span>Приложение для Android</span> <small class="ven">EN</small></a><a href="/download.html" hreflang="en"><span>Скачать</span> <small class="ven">EN</small></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Знания и помощь</p><div class="vmenu"><a href="/news/ru/"><span>Новости</span></a><a href="/articles/ru/"><span>Статьи, одна в день</span></a><a href="/guides/" hreflang="en"><span>Инструкции</span> <small class="ven">EN</small></a><a href="/research/" hreflang="en"><span>Исследования</span> <small class="ven">EN</small></a><a href="/docs.html" hreflang="en"><span>Документация</span> <small class="ven">EN</small></a><a href="/sqlite/" hreflang="en"><span>SQLite</span> <small class="ven">EN</small></a><a href="/archives/" hreflang="en"><span>Архивы</span> <small class="ven">EN</small></a><a href="/contact.html" hreflang="en"><span>Контакты</span> <small class="ven">EN</small></a><a href="/privacy.html" hreflang="en"><span>Конфиден­циальность</span> <small class="ven">EN</small></a></div></div>
+</div></div><script type="module" src="/assets/account.js"></script></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/ru/electronics-zero/">Электроника с нуля</a> · урок 14 / 19</p>
+<h1>Обратная связь: точное усиление</h1>
+<p class="lead">Микросхема, которая усиливает в сто тысяч раз, почти бесполезна. Но если вернуть ей на вход часть выхода, она станет послушной до процента.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/electron/opamp.jpg" alt="На экране маленькая голубая волна и большая жёлтая; перед осциллографом микросхема и два резистора." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">На входе маленькая, на выходе большая. Во сколько раз, решают два резистора.</figcaption></figure>
+<div class="ac-story"><p class="who">Зачем это нужно</p><p>Транзисторы отличаются друг от друга вдвое. И всё же сто приборов с одного завода показывают одно и то же. Секрет в двух резисторах.</p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>Ты ведёшь машину и держишь полосу. Никаких расчётов: видишь, что уводит влево, и подруливаешь вправо, пока ошибка не исчезнет. Усилитель поступает так же: он двигает выход, пока <strong>напряжения на обоих входах не сравняются</strong>.</p></div>
+<div class="ac-tiny"><p>1 кОм на землю, 10 кОм с выхода назад.</p><p class="ac-formula">1 + 10 / 1 = 11 раз</p></div>
+<h2>Хватает двух правил</h2><p>1. Ток во входы не идёт. 2. Если выход вернуть на «−», усилитель держит на обоих входах одинаковое напряжение. Этими двумя фразами можно рассчитать почти любую схему с этим треугольником.</p><h2>Повторитель</h2><p>Выход соединён прямо с «−»: он в точности повторяет вход. Зачем это нужно? Вход тока не берёт, а выход может отдать много. Он стоит за слабым источником, как сильный друг.</p><h2>Усилитель</h2><p>На «−» возвращается только часть выхода, через делитель R2, R1. Поэтому выходу приходится стать во столько же раз больше, чтобы входы сравнялись:</p><p class="ac-formula">усиление = 1 + R2 / R1</p><h2>Пределы</h2><p>Выход не может подняться выше питания. И чем больше усиление, тем медленнее становится микросхема.</p><h2>Откуда такая точность</h2><p>Усиление зависит только от двух резисторов, а их продают с точностью до процента за копейки. На что способна сама микросхема, уже почти не важно.</p>
+<div class="ac-remember"><p>Выход возвращён на «−», и входы сравниваются. Усиление = 1 + R2 / R1.</p></div>
+<p class="ac-can">Усилить сигнал ровно во столько раз, сколько нужно. Дальше микросхема, которая отсчитывает секунды.</p></div>
+<h2>Попробуй сам</h2>
+<div id="ac-widget"><noscript>Для этой части нужен JavaScript.</noscript></div>
+<h2>Задания</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Урок пройден: <strong>Выход возвращён на «−», и входы сравниваются. Усиление = 1 + R2 / R1.</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/ru/electronics-zero/comparator/">← Компаратор: какое напряжение выше?</a><a class="btn primary" href="/academy/ru/electronics-zero/timer/">Таймер 555: микросхема, которая отсчитывает время →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "electronics-zero", "slug": "opamp", "badge": "Точная мера", "bonus": 50, "widget": {"name": "l0-lab", "opts": {"title": "Треугольник, который сам себя поправляет", "steps": [{"say": "Помнишь делитель, который проседал под нагрузкой? Между ним и R3 стоит усилитель, но его выход ещё не возвращён на вход. Соедини выход со входом «−».", "done": "Ровно половина от 9 В, хотя R3 берёт ток. У делителя усилитель не берёт ничего, а R3 отдаёт столько, сколько тот просит.", "lab": {"c": "psu PS1 2,8 v=9 fix; res R1 8,4 r=1 v=10000 fix; res R2 8,12 r=1 v=10000 fix; opa U1 15,7; res R3 21,11 r=1 v=1000 fix; w PS1.0 R1.0; w R1.1 R2.0; w R2.1 PS1.1; w R1.1 U1.0; w U1.2 R3.0; w R3.1 R2.1; w U1.3 PS1.0; w U1.4 PS1.1", "wire": true, "show": "u"}, "goals": ["link U1.2 U1.1", "U R3 4.5 0.02"], "sol": ["wire U1.2 U1.1", "wait 1"]}, {"say": "На входе 0,3 В вверх и вниз. На выходе нужно 3,3 В, в одиннадцать раз больше. Подбери R2.", "done": "1 + 10 / 1 = 11. Решают только два резистора, а не микросхема.", "lab": {"c": "gen G1 2,9 a=0.3 f=1000 fix; opa U1 11,7; res R2 11,13 v=1000 ; res R1 6,16 r=1 v=1000 fix; psu PS1 20,3 v=9 fix; psu PS2 20,11 v=9 fix; w G1.0 U1.0; w U1.1 R2.0; w R2.0 R1.0; w U1.2 R2.1; w PS1.0 U1.3; w PS1.1 PS2.0; w PS2.1 U1.4; gnd G01 6,20; w R1.1 G01.0; w G1.1 G01.0; gnd G02 25,7; w PS1.1 G02.0", "s": ["V G1.0", "V U1.2"], "x": 0.001, "rest": true, "pick": "R2"}, "goals": ["pp U1.2 6.6 0.03"], "sol": ["set R2 v 10000", "wait 3"]}, {"say": "Питание ±9 В. Поднимай вход, пока вершины на выходе не срежет.", "done": "Одиннадцать раз по 0,9 было бы 9,9 В, а питание кончается на 9. Усилитель отдаёт всё, что у него есть.", "lab": {"c": "gen G1 2,9 a=0.3 f=1000 ; opa U1 11,7; res R2 11,13 v=10000 fix; res R1 6,16 r=1 v=1000 fix; psu PS1 20,3 v=9 fix; psu PS2 20,11 v=9 fix; w G1.0 U1.0; w U1.1 R2.0; w R2.0 R1.0; w U1.2 R2.1; w PS1.0 U1.3; w PS1.1 PS2.0; w PS2.1 U1.4; gnd G01 6,20; w R1.1 G01.0; w G1.1 G01.0; gnd G02 25,7; w PS1.1 G02.0", "s": ["V G1.0", "V U1.2"], "x": 0.001, "rest": true, "pick": "G1"}, "goals": ["set G1 a > 0.85", "pp U1.2 > 17.5"], "sol": ["set G1 a 1.2", "wait 3"]}, {"say": "На вход «+» подано 0,5 В. R1 равен 2 кОм, R2 равен 18 кОм. Что на выходе?", "done": "1 + 18 / 2 = 10 раз: 5 В. Тогда на «−» приходит ровно 0,5 В, столько же, сколько на «+».", "lab": {"c": "psu PS2 2,12 v=0.5 fix; opa U1 11,7; res R2 11,13 v=18000 fix; res R1 6,17 r=1 v=2000 fix; psu PS1 20,8 v=9 fix; vm V1 26,11 r=1 hide; w PS2.0 U1.0; w U1.1 R2.0; w R2.0 R1.0; w U1.2 R2.1; w U1.2 V1.0; w PS1.0 U1.3; w PS1.1 U1.4; w R1.1 PS2.1; w V1.1 PS1.1; gnd G01 6,21; w R1.1 G01.0; w PS1.1 R1.1"}, "num": ["вольт", 5, "1 + R2 / R1, потом умножь на 0,5."]}]}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "Что делает усилитель, если вернуть его выход на вход «−»?", "hint": "Сравни оба входа на осциллографе.", "level": 1, "b": {"c": "gen G1 2,9 a=0.3 f=1000 ; opa U1 11,7; res R2 11,13 v=10000 ; res R1 6,16 r=1 v=1000 fix; psu PS1 20,3 v=9 fix; psu PS2 20,11 v=9 fix; w G1.0 U1.0; w U1.1 R2.0; w R2.0 R1.0; w U1.2 R2.1; w PS1.0 U1.3; w PS1.1 PS2.0; w PS2.1 U1.4; gnd G01 6,20; w R1.1 G01.0; w G1.1 G01.0; gnd G02 25,7; w PS1.1 G02.0", "s": ["V U1.0", "V U1.1"], "x": 0.001, "rest": true}, "options": ["Двигает выход, пока входы не сравняются", "Выключается", "Скачет от плюса к минусу"], "digest": "da4b67039c7ca8ed14115bb85bc65f336f31da1753be32d6e411519e5998c971"}, {"id": "t2", "type": "lab", "points": 20, "q": "Тренировка: что на выходе? Реши верно четыре задачи.", "hint": "1 плюс верхний резистор, делённый на нижний, и умножить на вход.", "level": 2, "drill": ["gain"], "n": 4}, {"id": "t3", "type": "lab", "points": 15, "q": "Термометр даёт только 0,1 В, а контроллеру нужно 2 В. Подбери R2, чтобы усилить в двадцать раз.", "hint": "1 + R2 / 1 = 20. Возьми ближайший номинал, который бывает.", "explain": "Резисторов на 19 кОм не делают, 18 или 20 достаточно близко.", "level": 2, "b": {"c": "psu PS2 2,12 v=0.1 fix; opa U1 11,7; res R2 11,13 v=10000; res R1 6,17 r=1 v=1000 fix; psu PS1 20,8 v=5 fix; vm V1 26,11 r=1; w PS2.0 U1.0; w U1.1 R2.0; w R2.0 R1.0; w U1.2 R2.1; w U1.2 V1.0; w PS1.0 U1.3; w PS1.1 U1.4; w R1.1 PS2.1; w V1.1 PS1.1; gnd G01 6,21; w R1.1 G01.0; w PS1.1 R1.1", "pick": "R2"}, "goals": [["U V1 2 0.06", "на выходе 2 В"]]}, {"id": "t4", "type": "choice", "points": 10, "q": "Слабый источник даёт 3 В, но проседает от любой нагрузки. Что поможет?", "hint": "Кто не берёт ток у источника, но сам отдаёт много?", "level": 2, "b": {"c": "psu PS1 2,8 v=9; res R1 8,4 r=1 v=20000; res R2 8,12 r=1 v=10000; opa U1 15,7; res R3 21,11 r=1 v=1000; w PS1.0 R1.0; w R1.1 R2.0; w R2.1 PS1.1; w R1.1 U1.0; w U1.2 U1.1; w U1.2 R3.0; w R3.1 R2.1; w U1.3 PS1.0; w U1.4 PS1.1", "show": "u"}, "options": ["Повторитель: выход соединён с «−»", "Резистор побольше в разрыв", "Диод"], "digest": "95d0207580180c60ed9700ef8798773b5b65f7790d0ab3bdc7d7b02e6618af29"}, {"id": "t5", "type": "code", "points": 20, "q": "Усилитель с потолком. <span class=\"c0-more\">Функция получает вход и оба резистора. Выход не может подняться выше питания. Не хватает одной строки.</span>", "hint": "Усиление = 1 + R2 / R1.", "example": "<p>0,2 В, 1 кОм, 4 кОм</p><ol><li>1 + 4 / 1 = 5</li><li>0,2 · 5 = <b>1</b> В</li></ol>", "level": 3, "starter": {"py": "def amplify(u, r1, r2, supply):\n    out = u            # допиши эту строку\n    return min(out, supply)\n\nprint(amplify(0.5, 1000, 9000, 9))\nprint(amplify(2, 1000, 9000, 9))\n", "js": "function amplify(u, r1, r2, supply) {\n  const out = u;            // допиши эту строку\n  return Math.min(out, supply);\n}\n\nconsole.log(amplify(0.5, 1000, 9000, 9));\nconsole.log(amplify(2, 1000, 9000, 9));\n"}, "check": {"fn": "amplify", "cases": [[[0.5, 1000, 9000, 9], 5], [[2, 1000, 9000, 9], 9], [[1, 1000, 1000, 5], 2]]}}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/ru/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Инструменты безопасности, где всё доказуемо.</p>
+      </div>
+            <div>
+        <div class="colhead">Исправить ошибку</div>
+        <a href="/guides/repair-corrupted-zip/" hreflang="en">Повреждённый ZIP-файл</a>
+        <a href="/guides/zip-file-wont-open/" hreflang="en">ZIP не открывается</a>
+        <a href="/guides/central-directory-not-found/" hreflang="en">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/" hreflang="en">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/" hreflang="en">Unexpected end of archive</a>
+        <a href="/tools/zip-checker/" hreflang="en">Проверить ZIP в браузере</a>
+        <a href="/guides/" hreflang="en">Все руководства</a>
+      </div>
+      <div>
+        <div class="colhead">Продукты</div>
+        <a href="/studio/engine/" hreflang="en">Полный движок — бесплатно в браузере</a>
+        <a href="/engine/" hreflang="en">Как работает движок</a>
+        <a href="/recovery.html" hreflang="en">Проверяемое восстановление ZIP</a>
+        <a href="/mobile.html" hreflang="en">VERAQIS Archiver для Android</a>
+        <a href="/studio/" hreflang="en">VERAQIS Studio (в браузере)</a>
+        <a href="/download.html" hreflang="en">Загрузки и статус релизов</a>
+        <a href="/pricing.html" hreflang="en">Цены</a>
+      </div>
+      <div>
+        <div class="colhead">Доказательства</div>
+        <a href="/reference/evidence-model/" hreflang="en">Модель доказательств</a>
+        <a href="/testing.html" hreflang="en">Журнал тестов</a>
+        <a href="/research/" hreflang="en">Исследования</a>
+        <a href="/formats/zip/" hreflang="en">Справочник по формату ZIP</a>
+        <a href="/formats/" hreflang="en">Все справочники форматов</a>
+        <a href="/play/ru/">Игры о безопасности архивов</a>
+        <a href="/reference/" hreflang="en">Справочник и глоссарий</a>
+        <a href="/reports.html" hreflang="en">Отчёты и проверка</a>
+      </div>
+      <div>
+        <div class="colhead">Компания</div>
+        <a href="/about.html" hreflang="en">О VERAQIS</a>
+        <a href="/contact.html" hreflang="en">Контакты и поддержка</a>
+        <a href="/security.html" hreflang="en">Безопасность</a>
+        <a href="/changelog.html" hreflang="en">Журнал изменений</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · <span class="mono">v0.2.1 beta</span></p>
+  </div>
+</footer>
+</body>
+</html>

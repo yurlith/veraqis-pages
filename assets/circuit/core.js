@@ -88,10 +88,10 @@ export const KIND = {
     settle(S, d) { if (d.m2) d.m = d.m2.slice(); },
     amps(S, d, x) { const o = d.p.length - 1, r = d.p.map((p, i) => (i === o ? (V(x, p) - (used(d) ? d.vdd ?? 5 : 0)) / (d.rout ?? 50) : V(x, p) * 1e-8)); return r; },
   },
-  // D flip-flop: data, clock, output, inverted output. Takes the data over when the clock rises
+  // D flip-flop: data, clock, output, inverted output. Takes the data over when the clock rises; in the first microsecond the levels only find their places
   J: {
     stamp(S, d) { const g = 1 / (d.rout ?? 50), v = d.vdd ?? 5; for (const [o, u] of [[d.p[2], d.on], [d.p[3], !d.on]]) { S.g(o, -1, g); S.i(-1, o, g * (u ? v : 0)); } S.g(d.p[0], -1, 1e-8); S.g(d.p[1], -1, 1e-8); },
-    wants(S, d, x) { const v = d.vdd ?? 5, c = V(x, d.p[1]) > v * (d.ck ? 0.4 : 0.6), rise = c && !d.ck; d.ck2 = c; return rise ? V(x, d.p[0]) > v / 2 : d.on; }, watch: (d) => d.ck2 !== !!d.ck,
+    wants(S, d, x) { const v = d.vdd ?? 5, c = V(x, d.p[1]) > v * (d.ck ? 0.4 : 0.6), rise = c && !d.ck && S.t > 1e-6; d.ck2 = c;  return rise ? V(x, d.p[0]) > v / 2 : d.on; }, watch: (d) => d.ck2 !== !!d.ck,
     settle(S, d) { d.ck = d.ck2; },
     amps(S, d, x) { const v = d.vdd ?? 5, r = d.rout ?? 50; return [V(x, d.p[0]) * 1e-8, V(x, d.p[1]) * 1e-8, (V(x, d.p[2]) - (used(d) ? v : 0)) / r, (V(x, d.p[3]) - (used(d) ? 0 : v)) / r]; },
   },

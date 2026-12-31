@@ -99,7 +99,7 @@ function taskCard(task, lesson) {
   if (task.level) box.append(h('span', { class: `ac-lvl l${task.level}` }, [L('Warm-up', 'Разминка'), L('Problem', 'Задача'), L('Code', 'Код')][task.level - 1] || ''));
   if (task.body) { const d = h('div', { class: 'ac-task-body' }); d.innerHTML = T(task.body); box.append(d); }
   let scene = null;                // the living picture under the question (live/task.js)
-  if (task.type !== 'code' && task.type !== 'bench') { const slot = h('div', { class: 'ac-live' }); box.append(slot); import('./live/task.js').then((m) => m.mountTask(slot, id, L, solved())).then((x) => { scene = x; }).catch((e) => console.warn('academy scene', e)); }
+  if (task.type !== 'code' && task.type !== 'bench' && task.type !== 'lab') { const slot = h('div', { class: 'ac-live' }); box.append(slot); import('./live/task.js').then((m) => m.mountTask(slot, id, L, solved())).then((x) => { scene = x; }).catch((e) => console.warn('academy scene', e)); }
   const help = helper({ task, id, L, T, h, digest: (v) => sha(`${task.id}:${v}`), store });
   const finish = (good, value) => {
     if (good) {
@@ -123,6 +123,9 @@ function taskCard(task, lesson) {
   } else if (task.type === 'bench') {      // done with the hands on the electricity bench (bench/task.js)
     const slot = h('div'); box.append(slot);
     import('./bench/task.js').then((m) => m.mountBench(slot, task, { L, T, h, lang: LANG, finish, solved })).catch((err) => { slot.textContent = L('The bench could not load.', 'Не удалось загрузить стол с электрической цепью.'); console.warn('academy bench', err); });
+  } else if (task.type === 'lab') {      // done with the hands in the circuit lab (/assets/circuit/task.js)
+    const slot = h('div'); box.append(slot);
+    import('/assets/circuit/task.js').then((m) => m.mountLab(slot, task, { L, T, lang: LANG, finish, solved })).catch((err) => { slot.textContent = L('The circuit lab could not load.', 'Не удалось загрузить лабораторию схем.'); console.warn('academy lab', err); });
   } else if (task.type === 'choice') {
     const opts = h('div', { class: 'ac-choices', role: 'group' });
     task.options.forEach((o, i) => { const btn = h('button', { type: 'button', class: 'ac-choice', onclick: async () => finish((await sha(`${task.id}:${i}`)) === task.digest, i) }); btn.innerHTML = T(o); opts.append(btn); });

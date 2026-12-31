@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>The comparator: which voltage is higher? | VERAQIS Academy</title>
+<meta name="description" content="A sensor says “2.3 volts”. A lamp understands only “on” or “off”. Between them a judge is needed who says: higher or lower." />
+<link rel="canonical" href="https://veraqis.tech/academy/electronics-zero/comparator/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/electronics-zero/comparator/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/electronics-zero/comparator/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/electronics-zero/comparator/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="The comparator: which voltage is higher?" />
+<meta property="og:description" content="A sensor says “2.3 volts”. A lamp understands only “on” or “off”. Between them a judge is needed who says: higher or lower." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/electronics-zero/comparator/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Academy", "item": "https://veraqis.tech/academy/"}, {"@type": "ListItem", "position": 3, "name": "Electronics from zero", "item": "https://veraqis.tech/academy/electronics-zero/"}, {"@type": "ListItem", "position": 4, "name": "The comparator: which voltage is higher?", "item": "https://veraqis.tech/academy/electronics-zero/comparator/"}]}, {"@type": "LearningResource", "name": "The comparator: which voltage is higher?", "description": "A sensor says “2.3 volts”. A lamp understands only “on” or “off”. Between them a judge is needed who says: higher or lower.", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Electronics from zero", "url": "https://veraqis.tech/academy/electronics-zero/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header class="vh"><nav aria-label="Main">
+<a class="vlogo" href="/" aria-label="VERAQIS home"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Courses</span></a><a href="/academy/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D Lab</span></a><a href="/play/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Games</span></a><a href="/news/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>News</span></a><a href="/tools/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Tools</span></a></div>
+<div class="vactions"><a href="/academy/ru/electronics-zero/comparator/" hreflang="ru" lang="ru" aria-label="RU: Русская версия" title="Русская версия">RU</a>
+<a class="vlogin" href="/academy/profile/#login" data-in="Profile"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9z M3.5 21q0-6 8.5-6t8.5 6"/></svg><span>Sign in</span></a>
+<a href="/#catalog" aria-label="Search catalog"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Menu" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button><a class="vfallback" href="/#catalog">All</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">All sections</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Close">×</button></div><div class="vmenu"><a href="/"><span>Home</span></a><a href="/#catalog"><span>Find a topic</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Learn</p><div class="vmenu"><a href="/academy/"><span>All courses</span></a><a href="/academy/path/"><span>The path: lessons and game</span></a><a href="/academy/computer-zero/lamp-and-bit/"><span>First lesson</span></a><a href="/academy/qc-lab/lab3d/"><span>3D lab</span></a><a href="/academy/qc-lab/q100/"><span>Q100 simulator</span></a><a href="/academy/code/"><span>Code: Python and JavaScript</span></a><a href="/academy/practice/"><span>Daily tasks and practice</span></a><a href="/academy/profile/"><span>My progress</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Practise and play</p><div class="vmenu"><a href="/circuit/"><span>Circuit lab: build and measure</span></a><a href="/academy/range/"><span>The proving ground: networks, contracts, hardware</span></a><a href="/play/neon-rift/"><span>Neon Rift</span></a><a href="/play/#arcade"><span>Mini-games</span></a><a href="/chain/"><span>Test blockchain</span></a><a href="/chain/requests/"><span>Ask a blockchain</span></a><a href="/chain/quantum/"><span>Quantum attacks on blockchains</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Tools</p><div class="vmenu"><a href="/studio/engine/"><span>Recover files</span></a><a href="/contracts/" hreflang="ru"><span>Contracts</span> <small class="ven">RU / DE</small></a><a href="/contracts/builder/"><span>Free smart contracts</span></a><a href="/contracts/check/"><span>Check a smart contract</span></a><a href="/mobile.html"><span>Android app</span></a><a href="/download.html"><span>Downloads</span></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Knowledge and help</p><div class="vmenu"><a href="/news/"><span>News</span></a><a href="/articles/"><span>Articles, one a day</span></a><a href="/guides/"><span>Guides</span></a><a href="/research/"><span>Research</span></a><a href="/docs.html"><span>Documentation</span></a><a href="/sqlite/"><span>SQLite</span></a><a href="/archives/"><span>Archives</span></a><a href="/contact.html"><span>Contact</span></a><a href="/privacy.html"><span>Privacy</span></a></div></div>
+</div></div><script type="module" src="/assets/account.js"></script></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/electronics-zero/">Electronics from zero</a> · lesson 13 / 19</p>
+<h1>The comparator: which voltage is higher?</h1>
+<p class="lead">A sensor says “2.3 volts”. A lamp understands only “on” or “off”. Between them a judge is needed who says: higher or lower.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/electron/comparator.jpg" alt="Almost dark: a photoresistor, a chip and a white LED that has come on." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">It got dark, and the chip has decided.</figcaption></figure>
+<div class="ac-story"><p class="who">Why you need this</p><p>A fridge, an iron, a battery charger, a street lamp: all of them compare a measurement with a limit and then switch.</p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>A pair of scales with two pans. One gram more on the left, and the pointer falls all the way over. It does not say by how much, only <strong>which side</strong>.</p></div>
+<div class="ac-tiny"><p class="ac-formula">+ input 2.51 V, − input 2.50 V → output 5 V</p><p class="ac-formula">+ input 2.49 V, − input 2.50 V → output 0 V</p></div>
+<h2>Two inputs, one output</h2><p>The chip in the shape of a triangle is an <strong>operational amplifier</strong>. It amplifies the difference between its two inputs a hundred thousand times. So the smallest difference is enough to drive the output to the stop: to the supply if “+” is higher, to zero if “−” is higher. Used like this it is a <strong>comparator</strong>.</p><h2>The limit</h2><p>At one input is the sensor, at the other a divider that sets the limit. With a knob instead of the divider, the user can choose the limit himself.</p><h2>Trembling at the limit</h2><p>If the measurement hovers exactly at the limit, a little noise is enough to make the output rattle on and off. The remedy: a part of the output is led back to the “+” input. After switching, the limit moves a little away. So there are two limits: one for switching on and one for switching off. This is called <strong>hysteresis</strong>. Your fridge has it too: on at 6 °C, off at 4 °C.</p>
+<div class="ac-remember"><p>“+” higher: output up. “−” higher: output down. Two limits stop the trembling.</p></div>
+<p class="ac-can">Turn any sensor into a switch and calm it down. Next: the same triangle amplifies exactly.</p></div>
+<h2>Try it</h2>
+<div id="ac-widget"><noscript>This part needs JavaScript.</noscript></div>
+<h2>Tasks</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Lesson complete: <strong>“+” higher: output up. “−” higher: output down. Two limits stop the trembling.</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/electronics-zero/gates/">← Logic: transistors decide</a><a class="btn primary" href="/academy/electronics-zero/opamp/">Feedback: exact amplification →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "electronics-zero", "slug": "comparator", "badge": "Judge", "bonus": 50, "widget": {"name": "l0-lab", "opts": {"title": "The judge with two inputs", "steps": [{"say": "The sensor gives a voltage to “+”, the knob another one to “−”. Turn the knob until the LED comes on.", "done": "As soon as the knob’s voltage falls below that of the sensor, the output jumps. There is nothing in between.", "lab": {"c": "psu PS1 2,8 v=5 fix; res R1 8,4 r=1 v=10000 fix; ldr LDR1 8,12 r=1 x=50 fix; pot RV1 14,13 r=3 v=10000 x=20 ; opa U1 20,8; res R2 26,8 v=330 fix; led D1 30,12 r=1 c=white; w PS1.0 R1.0; w R1.1 LDR1.0; w LDR1.1 PS1.1; w R1.1 U1.0; w RV1.1 PS1.0; w RV1.0 PS1.1; w RV1.2 U1.1; w U1.2 R2.0; w R2.1 D1.0; w D1.1 PS1.1; w U1.3 PS1.0; w U1.4 PS1.1", "pick": "RV1", "s": ["V U1.0", "V U1.1", "V U1.2"]}, "goals": ["on D1"], "sol": ["set RV1 x 80", "wait 1"]}, {"say": "Now the limit is set, and it is bright. Make it dark until the light comes on by itself.", "done": "A street lamp. In the dark the sensor’s voltage rises above the limit.", "lab": {"c": "psu PS1 2,8 v=5 fix; res R1 8,4 r=1 v=10000 fix; ldr LDR1 8,12 r=1 x=500 ; pot RV1 14,13 r=3 v=10000 x=50 fix; opa U1 20,8; res R2 26,8 v=330 fix; led D1 30,12 r=1 c=white; w PS1.0 R1.0; w R1.1 LDR1.0; w LDR1.1 PS1.1; w R1.1 U1.0; w RV1.1 PS1.0; w RV1.0 PS1.1; w RV1.2 U1.1; w U1.2 R2.0; w R2.1 D1.0; w D1.1 PS1.1; w U1.3 PS1.0; w U1.4 PS1.1", "pick": "LDR1", "s": ["V U1.0", "V U1.1"]}, "goals": ["on D1"], "sol": ["set LDR1 x 5", "wait 1"]}, {"say": "What would have to be changed so that the lamp shines in the <strong>light</strong> and goes out in the dark?", "done": "Swap the two inputs, and the judge says the opposite. (Swapping R1 and the sensor would do it too.)", "lab": {"c": "psu PS1 2,8 v=5 fix; res R1 8,4 r=1 v=10000 fix; ldr LDR1 8,12 r=1 x=50 ; pot RV1 14,13 r=3 v=10000 x=50 ; opa U1 20,8; res R2 26,8 v=330 fix; led D1 30,12 r=1 c=white; w PS1.0 R1.0; w R1.1 LDR1.0; w LDR1.1 PS1.1; w R1.1 U1.0; w RV1.1 PS1.0; w RV1.0 PS1.1; w RV1.2 U1.1; w U1.2 R2.0; w R2.1 D1.0; w D1.1 PS1.1; w U1.3 PS1.0; w U1.4 PS1.1", "pick": "LDR1"}, "ask": [["Take a brighter LED", "It would still react to the dark."], ["Swap the two inputs", null], ["Turn the battery round", "Then nothing would work any more."]]}, {"say": "The sensor trembles round the limit, and the LED flickers. R4 leads a part of the output back. Make R4 smaller until the flickering stops.", "done": "Now there are two limits, and the trembling fits in between. This is hysteresis.", "lab": {"c": "gen G1 2,9 w=tri a=0.15 o=2.5 f=4 fix; res R3 8,9 v=10000 fix; opa U1 15,8; res R4 15,14 v=1000000; pot RV1 9,2 r=1 v=10000 x=50 fix; psu PS1 27,6 v=5 fix; res R2 21,8 v=330 fix; led D1 23,13 r=1; w G1.0 R3.0; w R3.1 U1.0; w R4.0 U1.0; w R4.1 U1.2; w RV1.2 U1.1; w RV1.0 PS1.0; w RV1.1 PS1.1; w U1.2 R2.0; w R2.1 D1.0; w D1.1 PS1.1; w U1.3 PS1.0; w U1.4 PS1.1; w G1.1 PS1.1", "s": ["V U1.0", "V U1.2"], "x": 1, "pick": "R4"}, "goals": ["set R4 v < 400000", "pp U1.2 < 0.5"], "sol": ["set R4 v 100000", "wait 4"]}]}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "2.0 V are on “+” and 2.2 V on “−”. What does the output do?", "hint": "Which of the two is higher?", "level": 1, "b": {"c": "psu PS1 2,8 v=5 fix; res R1 8,4 r=1 v=10000 fix; ldr LDR1 8,12 r=1 x=50 ; pot RV1 14,13 r=3 v=10000 x=50 ; opa U1 20,8; res R2 26,8 v=330 fix; led D1 30,12 r=1 c=white; w PS1.0 R1.0; w R1.1 LDR1.0; w LDR1.1 PS1.1; w R1.1 U1.0; w RV1.1 PS1.0; w RV1.0 PS1.1; w RV1.2 U1.1; w U1.2 R2.0; w R2.1 D1.0; w D1.1 PS1.1; w U1.3 PS1.0; w U1.4 PS1.1", "pick": "RV1", "show": "u"}, "options": ["It is up at the supply", "It is down at zero", "It shows 0.2 V"], "digest": "4db5deff3c7938d500eb131ea4e3e8ee09e5a6b60881d343c94faa5e1ae967c7"}, {"id": "t2", "type": "input", "points": 10, "q": "The supply is 9 V. The limit is set by a divider: 6 kΩ on top, 3 kΩ below. At how many volts does the comparator switch?", "hint": "It is the divider from lesson 2.", "example": "<p>5 V, 1 kΩ on top, 1 kΩ below</p><ol><li>5 · 1 / 2 = <b>2.5</b> V</li></ol>", "level": 2, "b": {"c": "psu PS1 2,8 v=9; res R1 9,4 r=1 v=6000; res R2 9,12 r=1 v=3000; vm V1 15,12 r=1 hide; w PS1.0 R1.0; w R1.1 R2.0; w R2.1 PS1.1; w R2.0 V1.0; w V1.1 R2.1"}, "kind": "num", "digest": "9ab11882f1f4961c10ca072213b3f37c4e3df7c69babef44d4530fca6c3e2e57"}, {"id": "t3", "type": "lab", "points": 15, "q": "The lamp shall come on at 20 lux, but only just: with a little more light it must stay off. Set the knob so that the limit is less than 0.3 V below the sensor.", "hint": "Turn slowly and stop directly after it has come on.", "level": 2, "b": {"c": "psu PS1 2,8 v=5 fix; res R1 8,4 r=1 v=10000 fix; ldr LDR1 8,12 r=1 x=20 fix; pot RV1 14,13 r=3 v=10000 x=10 ; opa U1 20,8; res R2 26,8 v=330 fix; led D1 30,12 r=1 c=white; w PS1.0 R1.0; w R1.1 LDR1.0; w LDR1.1 PS1.1; w R1.1 U1.0; w RV1.1 PS1.0; w RV1.0 PS1.1; w RV1.2 U1.1; w U1.2 R2.0; w R2.1 D1.0; w D1.1 PS1.1; w U1.3 PS1.0; w U1.4 PS1.1", "pick": "RV1", "s": ["V U1.0", "V U1.1"]}, "goals": [["on D1", "the lamp shines at 20 lux"], ["V U1.1 > 2.15", "the limit is close"]]}, {"id": "t4", "type": "choice", "points": 10, "q": "Why does a fridge switch on at 6 °C and off only at 4 °C, and not both at 5 °C?", "hint": "Look at the LED when R4 is large.", "level": 2, "b": {"c": "gen G1 2,9 w=tri a=0.15 o=2.5 f=4 fix; res R3 8,9 v=10000 fix; opa U1 15,8; res R4 15,14 v=1000000; pot RV1 9,2 r=1 v=10000 x=50 fix; psu PS1 27,6 v=5 fix; res R2 21,8 v=330 fix; led D1 23,13 r=1; w G1.0 R3.0; w R3.1 U1.0; w R4.0 U1.0; w R4.1 U1.2; w RV1.2 U1.1; w RV1.0 PS1.0; w RV1.1 PS1.1; w U1.2 R2.0; w R2.1 D1.0; w D1.1 PS1.1; w U1.3 PS1.0; w U1.4 PS1.1; w G1.1 PS1.1", "s": ["V U1.0", "V U1.2"], "x": 1, "pick": "R4"}, "options": ["Otherwise the motor would start and stop all the time", "It cannot measure more exactly", "So that it uses more electricity"], "digest": "95d0207580180c60ed9700ef8798773b5b65f7790d0ab3bdc7d7b02e6618af29"}, {"id": "t5", "type": "code", "points": 20, "q": "A heater with two limits. <span class=\"c0-more\">Below 19 degrees it switches on, above 21 off, in between everything stays as it was. The rule for switching off is missing.</span>", "hint": "At which temperature is it warm enough?", "example": "<p>It is on, 21.5 degrees</p><ol><li>21.5 is above 21</li><li>so: <b>off</b></li></ol>", "level": 3, "starter": {"py": "def heater(on, t):\n    if t < 19:\n        on = True\n    if False:            # fix this line\n        on = False\n    return on\n\nprint(heater(True, 20))\nprint(heater(True, 22))\n", "js": "function heater(on, t) {\n  if (t < 19) on = true;\n  if (false) {            // fix this line\n    on = false;\n  }\n  return on;\n}\n\nconsole.log(heater(true, 20));\nconsole.log(heater(true, 22));\n"}, "check": {"fn": "heater", "cases": [[[true, 20], true], [[false, 20], false], [[true, 22], false], [[false, 18], true]]}}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Proof-first safety tools.</p>
+      </div>
+      <div>
+        <div class="colhead">Fix an error</div>
+        <a href="/guides/repair-corrupted-zip/">Corrupted ZIP file</a>
+        <a href="/guides/zip-file-wont-open/">A ZIP that will not open</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/guides/compressed-zipped-folder-is-invalid/">“Compressed (zipped) Folder is invalid”</a>
+        <a href="/guides/7-zip-errors/">7-Zip error messages</a>
+        <a href="/guides/tar-gz-errors/">tar / gzip: unexpected end of file</a>
+        <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
+        <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Repair a file</div>
+        <a href="/engine/structural-repair/">ZIP, TAR, GZIP, ISO repair</a>
+        <a href="/engine/repair-pdf/">Repair a PDF</a>
+        <a href="/engine/recover-office-documents/">Recover DOCX, XLSX, PPTX</a>
+        <a href="/engine/recover-sqlite-database/">Recover a SQLite database</a>
+        <a href="/engine/7z-recovery/">Recover a 7z archive</a>
+        <a href="/engine/open-rar-online/">Open a RAR file online</a>
+        <a href="/engine/check-file-integrity/">Check if a file is corrupted</a>
+        <a href="/tools/">All browser tools</a>
+      </div>
+      <div>
+        <div class="colhead">Products</div>
+        <a href="/studio/engine/">Full engine — free in your browser</a>
+        <a href="/engine/">How the engine works</a>
+        <a href="/recovery.html">Verified ZIP recovery</a>
+        <a href="/mobile.html">VERAQIS Archiver for Android</a>
+        <a href="/studio/">VERAQIS Studio (in-browser)</a>
+        <a href="/download.html">Downloads &amp; release status</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <div class="colhead">Evidence</div>
+        <a href="/reference/evidence-model/">Evidence model</a>
+        <a href="/testing.html">Test record</a>
+        <a href="/research/">Research</a>
+        <a href="/formats/zip/">ZIP format reference</a>
+        <a href="/formats/">All format references</a>
+        <a href="/play/">Archive safety games</a>
+        <a href="/reference/">Reference &amp; glossary</a>
+        <a href="/reports.html">Reports &amp; verification</a>
+      </div>
+      <div>
+        <div class="colhead">Company</div>
+        <a href="/about.html">About VERAQIS</a>
+        <a href="/contact.html">Contact / Support</a>
+        <a href="/security.html">Security</a>
+        <a href="/changelog.html">Changelog</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · offline-first, no telemetry · <span class="mono">v0.2.1 beta</span> ·
+      this site is statically hosted and does not upload files or send telemetry.
+      <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>

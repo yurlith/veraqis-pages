@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Контроллер: писать вместо того, чтобы паять | VERAQIS Academy</title>
+<meta name="description" content="Мигалка на 555 умеет только мигать. А в контроллере меняешь одно слово, и он становится светофором, будильником или игрой." />
+<link rel="canonical" href="https://veraqis.tech/academy/ru/electronics-zero/program/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/electronics-zero/program/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/electronics-zero/program/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/electronics-zero/program/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Контроллер: писать вместо того, чтобы паять" />
+<meta property="og:description" content="Мигалка на 555 умеет только мигать. А в контроллере меняешь одно слово, и он становится светофором, будильником или игрой." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/ru/electronics-zero/program/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Академия", "item": "https://veraqis.tech/academy/ru/"}, {"@type": "ListItem", "position": 3, "name": "Электроника с нуля", "item": "https://veraqis.tech/academy/ru/electronics-zero/"}, {"@type": "ListItem", "position": 4, "name": "Контроллер: писать вместо того, чтобы паять", "item": "https://veraqis.tech/academy/ru/electronics-zero/program/"}]}, {"@type": "LearningResource", "name": "Контроллер: писать вместо того, чтобы паять", "description": "Мигалка на 555 умеет только мигать. А в контроллере меняешь одно слово, и он становится светофором, будильником или игрой.", "inLanguage": "ru", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Электроника с нуля", "url": "https://veraqis.tech/academy/ru/electronics-zero/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Перейти к содержимому</a>
+<header class="vh"><nav aria-label="Главное меню">
+<a class="vlogo" href="/ru/" aria-label="VERAQIS, главная"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/ru/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Курсы</span></a><a href="/academy/ru/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D-лаб</span></a><a href="/play/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Игры</span></a><a href="/news/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>Новости</span></a><a href="/tools/" hreflang="en"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Сервисы <small class="ven">EN</small></span></a></div>
+<div class="vactions"><a href="/academy/electronics-zero/program/" hreflang="en" lang="en" aria-label="EN: English version" title="English version">EN</a>
+<a class="vlogin" href="/academy/ru/profile/#login" data-in="Профиль"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9z M3.5 21q0-6 8.5-6t8.5 6"/></svg><span>Войти</span></a>
+<a href="/ru/#catalog" aria-label="Поиск в каталоге"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Меню" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Меню</span></button><a class="vfallback" href="/ru/#catalog">Все</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">Все разделы</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Закрыть">×</button></div><div class="vmenu"><a href="/ru/"><span>Главная</span></a><a href="/ru/#catalog"><span>Найти тему</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Учиться</p><div class="vmenu"><a href="/academy/ru/"><span>Все курсы</span></a><a href="/academy/ru/path/"><span>Путь: уроки и игра</span></a><a href="/academy/ru/computer-zero/lamp-and-bit/"><span>Первый урок</span></a><a href="/academy/ru/qc-lab/lab3d/"><span>3D-лаборатория</span></a><a href="/academy/ru/qc-lab/q100/"><span>Симулятор Q100</span></a><a href="/academy/ru/code/"><span>Код: Python и JavaScript</span></a><a href="/academy/ru/practice/"><span>Задание дня и тренировка</span></a><a href="/academy/ru/profile/"><span>Мой прогресс</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Практика и игры</p><div class="vmenu"><a href="/circuit/ru/"><span>Лаборатория схем: собери и измерь</span></a><a href="/academy/ru/range/"><span>Учебный полигон: сети, контракты, железо</span></a><a href="/play/neon-rift/ru/"><span>Neon Rift</span></a><a href="/play/ru/#arcade"><span>Мини-игры</span></a><a href="/chain/ru/"><span>Тестовый блокчейн</span></a><a href="/chain/ru/requests/"><span>Запросы к блокчейну</span></a><a href="/chain/ru/quantum/"><span>Квантовые атаки на блокчейн</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Сервисы</p><div class="vmenu"><a href="/studio/engine/" hreflang="en"><span>Восстановить файлы</span> <small class="ven">EN</small></a><a href="/contracts/"><span>Условия приёмки</span></a><a href="/contracts/builder/ru/"><span>Бесплатные смарт-контракты</span></a><a href="/contracts/check/ru/"><span>Проверка смарт-контракта</span></a><a href="/mobile.html" hreflang="en"><span>Приложение для Android</span> <small class="ven">EN</small></a><a href="/download.html" hreflang="en"><span>Скачать</span> <small class="ven">EN</small></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Знания и помощь</p><div class="vmenu"><a href="/news/ru/"><span>Новости</span></a><a href="/articles/ru/"><span>Статьи, одна в день</span></a><a href="/guides/" hreflang="en"><span>Инструкции</span> <small class="ven">EN</small></a><a href="/research/" hreflang="en"><span>Исследования</span> <small class="ven">EN</small></a><a href="/docs.html" hreflang="en"><span>Документация</span> <small class="ven">EN</small></a><a href="/sqlite/" hreflang="en"><span>SQLite</span> <small class="ven">EN</small></a><a href="/archives/" hreflang="en"><span>Архивы</span> <small class="ven">EN</small></a><a href="/contact.html" hreflang="en"><span>Контакты</span> <small class="ven">EN</small></a><a href="/privacy.html" hreflang="en"><span>Конфиден­циальность</span> <small class="ven">EN</small></a></div></div>
+</div></div><script type="module" src="/assets/account.js"></script></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/ru/electronics-zero/">Электроника с нуля</a> · урок 17 / 19</p>
+<h1>Контроллер: писать вместо того, чтобы паять</h1>
+<p class="lead">Мигалка на 555 умеет только мигать. А в контроллере меняешь одно слово, и он становится светофором, будильником или игрой.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/electron/program.jpg" alt="Плата контроллера с микросхемой и ножками, два провода ведут к синему огоньку." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">Этот огонёк не спаяли, а написали.</figcaption></figure>
+<div class="ac-story"><p class="who">Зачем это нужно</p><p>В стиральной машине, в игрушке, в зубной щётке: везде сидит крошечный компьютер, который включает и выключает ножки. Он стоит дешевле чашки кофе.</p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>Повар с рецептом. Он читает строку за строкой и делает ровно то, что написано, ничего больше. Если там сказано «сначала», он возвращается наверх, хоть целый день подряд.</p></div>
+<div class="ac-tiny"><p class="ac-formula">on(D3) → wait(500) → off(D3) → wait(500)</p><p>500 мс горит, 500 мс нет: одна вспышка в секунду.</p></div>
+<h2>Ножки</h2><p>Каждую ножку контроллера можно командой переключить на 5 В или на 0 В, а можно ею мерить. D3, D5, D6, D9, D10, D11 нужны, чтобы включать, A0–A3, чтобы измерять. Одна ножка даёт около 20 мА. Для светодиода хватит, а для большего возьми транзистор.</p><h2>Слова</h2><p><code>on(D3)</code> включает, <code>off(D3)</code> выключает, <code>wait(500)</code> ждёт 500 миллисекунд, <code>read(D6)</code> говорит, есть ли на ножке единица. <code>while True:</code> значит «всё время», и к нему относится всё, что написано с отступом.</p><h2>Отступ важен</h2><p>В Python пробелы в начале строки показывают, что к чему относится. Лишних или недостающих четырёх пробелов хватит, чтобы программа означала другое.</p><h2>Если что-то не так</h2><p>Лаборатория назовёт строку. Прочитай сообщение, посмотри на эту строку и на ту, что над ней. Чаще всего забыта скобка, двоеточие или отступ.</p>
+<div class="ac-remember"><p>Программа включает ножки строка за строкой, «while True» повторяет её без конца.</p></div>
+<p class="ac-can">Написать маленькую программу и найти в ней ошибку. Дальше программа начнёт измерять и решать сама.</p></div>
+<h2>Попробуй сам</h2>
+<div id="ac-widget"><noscript>Для этой части нужен JavaScript.</noscript></div>
+<h2>Задания</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Урок пройден: <strong>Программа включает ножки строка за строкой, «while True» повторяет её без конца.</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/ru/electronics-zero/counter/">← Память: как схема считает</a><a class="btn primary" href="/academy/ru/electronics-zero/sense/">Измерить и решить →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "electronics-zero", "slug": "program", "badge": "Первая строка", "bonus": 50, "widget": {"name": "l0-lab", "opts": {"title": "Четыре строки, которые живут", "steps": [{"say": "Запусти программу: светодиод мигает раз в секунду. Измени числа так, чтобы он мигал <strong>дважды</strong> в секунду, и запусти снова.", "done": "250 мс горит и 250 мс нет, вместе полсекунды. Ни одной детали ты не менял, только текст.", "lab": {"c": "mcu MCU1 7,8; res R1 17,3 v=330 fix; led D1 22,8 r=1; w MCU1.6 R1.0; w R1.1 D1.0; w D1.1 MCU1.1", "code": "while True:\n    on(D3)\n    wait(500)\n    off(D3)\n    wait(500)\n", "s": ["I D1"], "x": 1}, "goals": ["f D1 2 0.1"], "sol": [["code", "while True:\n    on(D3)\n    wait(250)\n    off(D3)\n    wait(250)\n"], "wait 7"]}, {"say": "Теперь светодиодов два, а мигает только красный. Добавь синий на ножке D5: он должен гореть, пока красный не горит.", "done": "Каждой ножке своя команда. Контроллер выполняет их по очереди, но так быстро, что кажется, будто сразу.", "lab": {"c": "mcu MCU1 7,8; res R1 17,3 v=330 fix; res R2 17,6 v=330 fix; led D1 24,8 r=1; led D2 21,10 r=1 c=blue; w MCU1.6 R1.0; w MCU1.7 R2.0; w R1.1 D1.0; w R2.1 D2.0; w D1.1 D2.1; w D2.1 MCU1.1", "code": "while True:\n    on(D3)\n    wait(500)\n    off(D3)\n    wait(500)\n", "s": ["I D1", "I D2"], "x": 1}, "goals": ["f D1 1 0.1", "f D2 1 0.1"], "sol": [["code", "while True:\n    on(D3)\n    off(D5)\n    wait(500)\n    off(D3)\n    on(D5)\n    wait(500)\n"], "wait 7"]}, {"say": "Выключатель S1 подключён к ножке D6. Пока он включён, программа должна зажигать светодиод. Допиши строку под «if», запусти и включи S1.", "done": "Программа спрашивает тысячи раз в секунду. Поэтому незаметно, что она лишь время от времени поглядывает.", "lab": {"c": "mcu MCU1 7,8; res R1 17,3 v=330 fix; led D1 24,8 r=1; sw S1 7,18; res R2 19,14 r=1 v=10000 fix; w MCU1.6 R1.0; w R1.1 D1.0; w D1.1 MCU1.1; w MCU1.0 S1.0; w S1.1 MCU1.8; w MCU1.8 R2.0; w R2.1 D1.1", "code": "while True:\n    if read(D6):\n        wait(10)          # on(D3)?\n    else:\n        off(D3)\n    wait(10)\n", "x": 1}, "goals": ["set S1 on 1", "on D1"], "sol": [["code", "while True:\n    if read(D6):\n        on(D3)\n    else:\n        off(D3)\n    wait(10)\n"], "tap S1", "wait 2"]}, {"say": "Прочитай программу, не запуская. Сколько раз вспыхнет светодиод до длинной паузы?", "done": "range(3) значит «три раза». Потом секунда отдыха, и всё сначала.", "lab": {"c": "mcu MCU1 7,8; res R1 17,3 v=330 fix; led D1 22,8 r=1; w MCU1.6 R1.0; w R1.1 D1.0; w D1.1 MCU1.1", "code": "while True:\n    for i in range(3):\n        on(D3)\n        wait(150)\n        off(D3)\n        wait(150)\n    wait(1000)\n", "x": 1, "s": ["I D1"]}, "num": ["раз", 3, "Посмотри на строку с «for»."]}]}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "Что делает wait(2000)?", "hint": "Число задано в миллисекундах.", "level": 1, "b": {"c": "mcu MCU1 7,8; res R1 17,3 v=330 fix; led D1 22,8 r=1; w MCU1.6 R1.0; w R1.1 D1.0; w D1.1 MCU1.1", "code": "while True:\n    on(D3)\n    wait(2000)\n    off(D3)\n    wait(500)\n", "x": 1}, "options": ["Ждёт 2000 секунд", "Ждёт 2 секунды", "Повторяет 2000 раз"], "digest": "4db5deff3c7938d500eb131ea4e3e8ee09e5a6b60881d343c94faa5e1ae967c7"}, {"id": "t2", "type": "lab", "points": 15, "q": "Программа сломана: светодиод загорается и больше не гаснет. Найди ошибку, исправь и запусти: нужна одна вспышка в секунду.", "hint": "Прочитай строку за строкой, как повар. Где он должен погаснуть?", "level": 2, "b": {"c": "mcu MCU1 7,8; res R1 17,3 v=330 fix; led D1 22,8 r=1; w MCU1.6 R1.0; w R1.1 D1.0; w D1.1 MCU1.1", "code": "while True:\n    on(D3)\n    wait(500)\n    on(D3)\n    wait(500)\n", "s": ["I D1"], "x": 1}, "goals": [["f D1 1 0.1", "одна вспышка в секунду"]]}, {"id": "t3", "type": "input", "points": 10, "q": "on(D3), wait(200), off(D3), wait(300), и сначала. Сколько раз в секунду вспыхивает светодиод?", "hint": "Сколько длится один круг? Сколько кругов поместится в 1000 мс?", "example": "<p>100 горит, 150 нет</p><ol><li>100 + 150 = 250 мс</li><li>1000 / 250 = <b>4</b></li></ol>", "level": 2, "b": {"c": "mcu MCU1 7,8; res R1 17,3 v=330 fix; led D1 22,8 r=1; w MCU1.6 R1.0; w R1.1 D1.0; w D1.1 MCU1.1", "code": "while True:\n    on(D3)\n    wait(200)\n    off(D3)\n    wait(300)\n", "s": ["I D1"], "x": 1}, "kind": "num", "digest": "d370713f3d067343e9638792c773eecbbc982f2452b3675332edbd3448379271"}, {"id": "t4", "type": "lab", "points": 15, "q": "Маяк: короткая вспышка примерно в десятую долю секунды и потом почти две секунды темноты. Напиши программу.", "hint": "100 мс и 1900 мс.", "level": 2, "b": {"c": "mcu MCU1 7,8; res R1 17,3 v=330 fix; led D1 22,8 r=1; w MCU1.6 R1.0; w R1.1 D1.0; w D1.1 MCU1.1", "code": "while True:\n    on(D3)\n    wait(500)\n    off(D3)\n    wait(500)\n", "s": ["I D1"], "x": 1}, "goals": [["f D1 0.5 0.1", "одна вспышка за две секунды"], ["I D1 < 0.0016", "вспышка короткая"]]}, {"id": "t5", "type": "choice", "points": 10, "q": "Мотору нужно 300 мА, а ножка контроллера даёт около 20 мА. Как его подключить?", "hint": "Слабый ток управляет сильным.", "level": 2, "b": {"c": "mcu MCU1 7,8; res R1 17,3 v=1000; nmos Q1 23,7; mot M1 24,1 r=1; bat B1 30,5 v=6; dio D1 19,0 r=3 m=1N5819; w MCU1.6 R1.0; w R1.1 Q1.1; w M1.1 Q1.0; w M1.0 B1.0; w Q1.2 B1.1; w B1.1 MCU1.1; w D1.1 M1.0; w D1.0 M1.1", "code": "while True:\n    on(D3)\n    wait(1000)\n    off(D3)\n    wait(1000)\n", "x": 1}, "options": ["Прямо к ножке", "Сразу к двум ножкам", "Через транзистор, с диодом у мотора"], "digest": "f69b1b03a6ad346d2158def026da7d195dabae6c074773882838d5f15e02bb48"}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/ru/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Инструменты безопасности, где всё доказуемо.</p>
+      </div>
+            <div>
+        <div class="colhead">Исправить ошибку</div>
+        <a href="/guides/repair-corrupted-zip/" hreflang="en">Повреждённый ZIP-файл</a>
+        <a href="/guides/zip-file-wont-open/" hreflang="en">ZIP не открывается</a>
+        <a href="/guides/central-directory-not-found/" hreflang="en">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/" hreflang="en">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/" hreflang="en">Unexpected end of archive</a>
+        <a href="/tools/zip-checker/" hreflang="en">Проверить ZIP в браузере</a>
+        <a href="/guides/" hreflang="en">Все руководства</a>
+      </div>
+      <div>
+        <div class="colhead">Продукты</div>
+        <a href="/studio/engine/" hreflang="en">Полный движок — бесплатно в браузере</a>
+        <a href="/engine/" hreflang="en">Как работает движок</a>
+        <a href="/recovery.html" hreflang="en">Проверяемое восстановление ZIP</a>
+        <a href="/mobile.html" hreflang="en">VERAQIS Archiver для Android</a>
+        <a href="/studio/" hreflang="en">VERAQIS Studio (в браузере)</a>
+        <a href="/download.html" hreflang="en">Загрузки и статус релизов</a>
+        <a href="/pricing.html" hreflang="en">Цены</a>
+      </div>
+      <div>
+        <div class="colhead">Доказательства</div>
+        <a href="/reference/evidence-model/" hreflang="en">Модель доказательств</a>
+        <a href="/testing.html" hreflang="en">Журнал тестов</a>
+        <a href="/research/" hreflang="en">Исследования</a>
+        <a href="/formats/zip/" hreflang="en">Справочник по формату ZIP</a>
+        <a href="/formats/" hreflang="en">Все справочники форматов</a>
+        <a href="/play/ru/">Игры о безопасности архивов</a>
+        <a href="/reference/" hreflang="en">Справочник и глоссарий</a>
+        <a href="/reports.html" hreflang="en">Отчёты и проверка</a>
+      </div>
+      <div>
+        <div class="colhead">Компания</div>
+        <a href="/about.html" hreflang="en">О VERAQIS</a>
+        <a href="/contact.html" hreflang="en">Контакты и поддержка</a>
+        <a href="/security.html" hreflang="en">Безопасность</a>
+        <a href="/changelog.html" hreflang="en">Журнал изменений</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · <span class="mono">v0.2.1 beta</span></p>
+  </div>
+</footer>
+</body>
+</html>

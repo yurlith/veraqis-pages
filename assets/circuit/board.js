@@ -91,19 +91,26 @@ export class Board {
   run(T, budget = 9, h) {
     if (this.stale) this.build(); const s = this.sim; if (!s) return false; const t0 = s.t; let ok; try { ok = s.advance(T, h || T / 6, (q) => this.seen?.(q), budget); } catch (e) { this.fault = e; this.sim = null; this.stale = true; return false; } this.t = s.t; this.last = s.t - t0; return ok;
   }
-  /** Means over the last window of simulated time, kept by a slow filter. dt: simulated seconds since the last call; win: length of the window. */
-  measure(dt, win, quick = win / 6) { if (!this.sim || !(dt > 0)) return; const a = 1 - Math.exp(-dt / win), c = 1 - Math.exp(-dt / quick); for (const p of this.parts) { const i = this.amps(p), u = PART[p.k].pins.length > 1 ? this.v(`${p.id}.0`) - this.v(`${p.id}.1`) : this.v(`${p.id}.0`), w = this.power(p); let m = this.stat.get(p.id); if (!m) this.stat.set(p.id, m = { i, u, w, ii: i * i, uu: u * u, fi: i, n: 0 }); m.n++; m.i += a * (i - m.i); m.u += a * (u - m.u); m.w += a * (w - m.w); m.ii += a * (i * i - m.ii); m.uu += a * (u * u - m.uu); m.fi += c * (i - m.fi); m.ni = i; m.nu = u; m.nw = w; } }
-  mean(p) { const m = this.stat?.get(p.id); return m ? { i: m.i, u: m.u, p: m.w, irms: Math.sqrt(m.ii), urms: Math.sqrt(m.uu), fi: m.fi, i1: m.ni, u1: m.nu, p1: m.nw } : { i: 0, u: 0, p: 0, irms: 0, urms: 0, fi: 0, i1: 0, u1: 0, p1: 0 }; }
+  /** Means over windows of simulated time, one after the other: an inrush is forgotten as soon as its window has passed. dt: simulated seconds since the last call; win: length of a window; quick: for the light of an LED. */
+  measure(dt, win, quick = win / 6) {
+    if (!this.sim || !(dt > 0)) return; const c = 1 - Math.exp(-dt / quick), W = win / 2;
+    for (const p of this.parts) {
+      const i = this.amps(p), u = PART[p.k].pins.length > 1 ? this.v(`${p.id}.0`) - this.v(`${p.id}.1`) : this.v(`${p.id}.0`), w = this.power(p); let m = this.stat.get(p.id); if (!m) this.stat.set(p.id, m = { i, u, w, ii: i * i, uu: u * u, fi: i, s: [0, 0, 0, 0, 0, 0], full: 0 });
+      const s = m.s; s[0] += dt; s[1] += i * dt; s[2] += u * dt; s[3] += w * dt; s[4] += i * i * dt; s[5] += u * u * dt; m.fi += c * (i - m.fi); m.ni = i; m.nu = u; m.nw = w;
+      const end = s[0] >= W * 0.999; if (end || !m.full) { m.i = s[1] / s[0]; m.u = s[2] / s[0]; m.w = s[3] / s[0]; m.ii = s[4] / s[0]; m.uu = s[5] / s[0]; } if (end) { m.full++; s.fill(0); }
+    }
+  }
+  mean(p) { const m = this.stat?.get(p.id); return m ? { i: m.i, u: m.u, p: m.w, irms: Math.sqrt(m.ii), urms: Math.sqrt(m.uu), fi: m.fi, i1: m.ni, u1: m.nu, p1: m.nw, full: m.full } : { i: 0, u: 0, p: 0, irms: 0, urms: 0, fi: 0, i1: 0, u1: 0, p1: 0, full: 0 }; }
   /** Things that go wrong by themselves: fuses and LEDs that burn, parts that get too hot. real: seconds on the wall. Returns ids that have just died. */
   wear(real) {
-    const died = []; for (const p of this.parts) { const K = PART[p.k], m = this.mean(p); if (p.p.dead) continue; const lim = p.k === 'fuse' ? p.p.v : p.k === 'led' ? 0.03 : p.k === 'lamp' ? 1.35 * p.p.pn / p.p.un : 0; if (!lim) continue; const x = m.irms / lim; p.heat = Math.max(0, (p.heat || 0) + (x > 1.05 ? (x * x - 1) * real * (p.k === 'fuse' ? 1.5 : 1) : -real)); if (p.k === 'lamp' && m.irms * m.urms < 1.6 * p.p.pn) p.heat = 0; if (p.heat > 1.2) { p.p.dead = 1; p.heat = 0; died.push(p.id); this.stale = true; } if (K.max === undefined) continue; } return died;
+    const died = []; for (const p of this.parts) { const K = PART[p.k], m = this.mean(p); if (p.p.dead) continue; const lim = p.k === 'fuse' ? p.p.v : p.k === 'led' ? 0.03 : p.k === 'lamp' ? 1.35 * p.p.un : 0; if (!lim || !m.full) continue; const x = (p.k === 'lamp' ? m.urms : m.irms) / lim; p.heat = Math.max(0, (p.heat || 0) + (x > 1.05 ? (x * x - 1) * real * (p.k === 'fuse' ? 1.5 : 1) : -real)); if (p.heat > 1.2) { p.p.dead = 1; p.heat = 0; died.push(p.id); this.stale = true; } if (K.max === undefined) continue; } return died;
   }
   heal() { for (const p of this.parts) { delete p.p.dead; p.heat = 0; } this.stale = true; }
   // ---------------------------------------------------------------- what a careful friend would say. Returns [code, part or node, numbers]
   advice() {
     const o = []; if (!this.parts.length) return [['empty']]; const src = this.parts.filter((p) => ['bat', 'psu', 'gen', 'mcu'].includes(p.k)); if (this.fault) return [['fault', this.fault.code, this.fault.info]]; for (const p of this.parts) if (p.p.dead) o.push(['dead', p]); if (!src.length && !this.parts.some((p) => p.p.ic)) return [...o, ['nosource']];
-    for (const p of src) { const m = this.mean(p); if (p.k !== 'gen' && Math.abs(m.i) > (p.k === 'bat' ? 3 : p.k === 'mcu' ? 0.5 : 5)) o.push(['short', p, Math.abs(m.i)]); if (p.k === 'gen' && m.irms > 5) o.push(['short', p, m.irms]); }
-    for (const p of this.parts) { const K = PART[p.k], m = this.mean(p); if (p.p.dead) continue; if (K.maxi && m.irms > K.maxi) o.push(['amps', p, m.irms, K.maxi]); else if (p.k === 'dio' && m.irms > 1) o.push(['amps', p, m.irms, 1]); const w = ['npn', 'pnp'].includes(p.k) ? 0.6 : K.max; if (w && Math.abs(m.p) > w) o.push(['watts', p, Math.abs(m.p), w]); if (p.k === 'ecap' && m.u < -0.5) o.push(['polar', p]); }
+    for (const p of src) { const m = this.mean(p); if (m.full < 2) continue; if (p.k !== 'gen' && Math.abs(m.i) > (p.k === 'bat' ? 3 : p.k === 'mcu' ? 0.5 : 5)) o.push(['short', p, Math.abs(m.i)]); if (p.k === 'gen' && m.irms > 5) o.push(['short', p, m.irms]); }
+    for (const p of this.parts) { const K = PART[p.k], m = this.mean(p); if (p.p.dead || m.full < 2) continue; if (K.maxi && m.irms > K.maxi) o.push(['amps', p, m.irms, K.maxi]); else if (p.k === 'dio' && m.irms > 1) o.push(['amps', p, m.irms, 1]); const w = ['npn', 'pnp'].includes(p.k) ? 0.6 : K.max; if (w && Math.abs(m.p) > w) o.push(['watts', p, Math.abs(m.p), w]); if (p.k === 'ecap' && m.u < -0.5) o.push(['polar', p]); }
     const n = new Map(); for (const [e, k] of this.node) if (!this.by.get(e.split('.')[0]).x === undefined) n.set(k, 0); for (const p of this.parts) { if (['gnd', 'mcu', 'opa', 't555', 'dff', 'relay', 'pot', 'spdt'].includes(p.k)) continue; PART[p.k].pins.forEach((_, i) => { const e = `${p.id}.${i}`; if (!this.links.some(([a, b]) => a === e || b === e)) o.push(['loose', p, i]); }); }
     return o;
   }

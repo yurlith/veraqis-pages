@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>The diode: only one way | VERAQIS Academy</title>
+<meta name="description" content="A valve for current. In one direction it lets everything through, in the other nothing. And it takes a small fee." />
+<link rel="canonical" href="https://veraqis.tech/academy/electronics-zero/diode/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/electronics-zero/diode/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/electronics-zero/diode/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/electronics-zero/diode/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="The diode: only one way" />
+<meta property="og:description" content="A valve for current. In one direction it lets everything through, in the other nothing. And it takes a small fee." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/electronics-zero/diode/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Academy", "item": "https://veraqis.tech/academy/"}, {"@type": "ListItem", "position": 3, "name": "Electronics from zero", "item": "https://veraqis.tech/academy/electronics-zero/"}, {"@type": "ListItem", "position": 4, "name": "The diode: only one way", "item": "https://veraqis.tech/academy/electronics-zero/diode/"}]}, {"@type": "LearningResource", "name": "The diode: only one way", "description": "A valve for current. In one direction it lets everything through, in the other nothing. And it takes a small fee.", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Electronics from zero", "url": "https://veraqis.tech/academy/electronics-zero/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header class="vh"><nav aria-label="Main">
+<a class="vlogo" href="/" aria-label="VERAQIS home"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Courses</span></a><a href="/academy/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D Lab</span></a><a href="/play/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Games</span></a><a href="/news/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>News</span></a><a href="/tools/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Tools</span></a></div>
+<div class="vactions"><a href="/academy/ru/electronics-zero/diode/" hreflang="ru" lang="ru" aria-label="RU: Русская версия" title="Русская версия">RU</a>
+<a class="vlogin" href="/academy/profile/#login" data-in="Profile"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9z M3.5 21q0-6 8.5-6t8.5 6"/></svg><span>Sign in</span></a>
+<a href="/#catalog" aria-label="Search catalog"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Menu" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button><a class="vfallback" href="/#catalog">All</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">All sections</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Close">×</button></div><div class="vmenu"><a href="/"><span>Home</span></a><a href="/#catalog"><span>Find a topic</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Learn</p><div class="vmenu"><a href="/academy/"><span>All courses</span></a><a href="/academy/path/"><span>The path: lessons and game</span></a><a href="/academy/computer-zero/lamp-and-bit/"><span>First lesson</span></a><a href="/academy/qc-lab/lab3d/"><span>3D lab</span></a><a href="/academy/qc-lab/q100/"><span>Q100 simulator</span></a><a href="/academy/code/"><span>Code: Python and JavaScript</span></a><a href="/academy/practice/"><span>Daily tasks and practice</span></a><a href="/academy/profile/"><span>My progress</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Practise and play</p><div class="vmenu"><a href="/circuit/"><span>Circuit lab: build and measure</span></a><a href="/academy/range/"><span>The proving ground: networks, contracts, hardware</span></a><a href="/play/neon-rift/"><span>Neon Rift</span></a><a href="/play/#arcade"><span>Mini-games</span></a><a href="/chain/"><span>Test blockchain</span></a><a href="/chain/requests/"><span>Ask a blockchain</span></a><a href="/chain/quantum/"><span>Quantum attacks on blockchains</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Tools</p><div class="vmenu"><a href="/studio/engine/"><span>Recover files</span></a><a href="/contracts/" hreflang="ru"><span>Contracts</span> <small class="ven">RU / DE</small></a><a href="/contracts/builder/"><span>Free smart contracts</span></a><a href="/contracts/check/"><span>Check a smart contract</span></a><a href="/mobile.html"><span>Android app</span></a><a href="/download.html"><span>Downloads</span></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Knowledge and help</p><div class="vmenu"><a href="/news/"><span>News</span></a><a href="/articles/"><span>Articles, one a day</span></a><a href="/guides/"><span>Guides</span></a><a href="/research/"><span>Research</span></a><a href="/docs.html"><span>Documentation</span></a><a href="/sqlite/"><span>SQLite</span></a><a href="/archives/"><span>Archives</span></a><a href="/contact.html"><span>Contact</span></a><a href="/privacy.html"><span>Privacy</span></a></div></div>
+</div></div><script type="module" src="/assets/account.js"></script></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/electronics-zero/">Electronics from zero</a> · lesson 5 / 19</p>
+<h1>The diode: only one way</h1>
+<p class="lead">A valve for current. In one direction it lets everything through, in the other nothing. And it takes a small fee.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/electron/diode.jpg" alt="A black diode with a white stripe, behind it a red, a green and a blue LED are shining." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">The stripe shows where the current comes out.</figcaption></figure>
+<div class="ac-story"><p class="who">Why you need this</p><p>A battery put in the wrong way round can kill a device in a moment. A part for a few cents prevents that.</p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>A turnstile in the underground. From one side you push and walk through. From the other side it does not budge, however hard you press. And to walk through you must push a little: a feather does not turn it.</p></div>
+<div class="ac-tiny"><p>9 V, a diode and a resistor of 820 Ω. The diode keeps 0.7 V for itself.</p><p class="ac-formula">I = (9 − 0.7) / 820 = 0.0101 A = 10 mA</p></div>
+<h2>Two legs, two names</h2><p>The current enters at the <strong>anode</strong> and leaves at the <strong>cathode</strong>. On the case the cathode is marked with a stripe. In the diagram the triangle points where the current may go.</p><h2>The fee</h2><p>Below about half a volt a silicon diode lets hardly anything through. Then the current rises very steeply, and the voltage hardly changes any more: about 0.7 V, whether little or much flows. That is why you calculate with 0.7 V.</p><h2>Light</h2><p>A LED is a diode too. Its fee depends on the colour: red about 2 V, blue about 3 V. Each particle of blue light needs more energy, so more volts. Making a bright blue LED was so difficult that its inventors received the Nobel Prize in 2014.</p><h2>The wrong way round</h2><p>In the blocking direction the diode takes the whole voltage and lets nothing through. But every diode has a limit; a 1N4007 stands 1000 V.</p>
+<div class="ac-remember"><p>A diode lets current through one way only and keeps about 0.7 V.</p></div>
+<p class="ac-can">Protect a device from a wrongly inserted battery and calculate a current with a diode in it. Next: diodes turn the wave of the socket into direct current.</p></div>
+<h2>Try it</h2>
+<div id="ac-widget"><noscript>This part needs JavaScript.</noscript></div>
+<h2>Tasks</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Lesson complete: <strong>A diode lets current through one way only and keeps about 0.7 V.</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/electronics-zero/filter/">← The filter: let the slow ones through</a><a class="btn primary" href="/academy/electronics-zero/rectifier/">From the socket to direct current →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "electronics-zero", "slug": "diode", "badge": "One-way street", "bonus": 50, "widget": {"name": "l0-lab", "opts": {"title": "The valve", "steps": [{"say": "The battery is full, the lamp is whole, and still it is dark. Press the diode and turn it round.", "done": "Now the stripe is on the side of the lamp, and the current may pass. Turn it once more, and it is dark again.", "lab": {"c": "bat B1 2,7 v=6; dio D1 9,3 r=2; lamp H1 16,7 r=1 un=6 pn=1; w B1.0 D1.1; w D1.0 H1.0; w H1.1 B1.1", "pick": "D1", "flip": true}, "goals": ["on H1"], "sol": ["flip D1", "wait 2"]}, {"say": "Raise the supply slowly from 0.3 to 6 V and watch the voltage on the diode.", "done": "At first everything stays on the diode. Then it opens, and its voltage hardly grows any more: about 0.7 V. The curve below shows the whole way at once.", "lab": {"c": "psu PS1 2,6 v=0.3; res R1 8,2 v=220; dio D1 15,6 r=1; w PS1.0 R1.0; w R1.1 D1.0; w D1.1 PS1.1", "s": ["U D1", "I D1"], "tab": "curve", "tabs": ["curve", "scope"], "pick": "PS1", "show": "u"}, "goals": ["set PS1 v > 5.9"], "sol": ["set PS1 v 6"]}, {"say": "A blue LED. Raise the voltage until it shines. Then look how many volts it keeps.", "done": "It needs almost 3 volts; a red one would be content with 2. That is why a single 1.5 V battery never lights a LED by itself.", "lab": {"c": "psu PS1 2,6 v=1.5; res R1 8,2 v=100; led D1 15,6 r=1 c=blue; w PS1.0 R1.0; w R1.1 D1.0; w D1.1 PS1.1", "pick": "PS1", "show": "u"}, "goals": ["on D1"], "sol": ["set PS1 v 4"]}, {"say": "9 V, a resistor of 820 Ω and a diode. How many milliamperes will the ammeter show?", "done": "0.7 V stay on the diode, 8.3 V are left for the resistor: 8.3 / 820 = 10 mA.", "lab": {"c": "psu PS1 2,8 v=9 fix; am A1 7,2 r=0 hide; res R1 14,2 v=820 fix; dio D1 20,8 r=1; w PS1.0 A1.0; w A1.1 R1.0; w R1.1 D1.0; w D1.1 PS1.1"}, "num": ["mA", 10.1, "First take off the 0.7 V, then Ohm’s law. The answer is in thousandths of an ampere."]}]}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "Which of the two LEDs shines?", "hint": "Follow the current from plus. Where does the triangle point?", "level": 1, "b": {"c": "bat B1 2,7 v=6; res R1 8,3 v=470; led D1 15,3 r=2; res R2 8,11 v=470; led D2 15,11 c=green; w B1.0 R1.0; w R1.1 D1.1; w D1.0 B1.1; w B1.0 R2.0; w R2.1 D2.0; w D2.1 B1.1", "still": true, "scheme": true}, "options": ["The upper one", "The lower one", "Both"], "digest": "4db5deff3c7938d500eb131ea4e3e8ee09e5a6b60881d343c94faa5e1ae967c7"}, {"id": "t2", "type": "lab", "points": 20, "q": "Exercise: the resistor for a LED. Get four right.", "hint": "Take the fee off first. What is left belongs to the resistor.", "level": 2, "drill": ["ledr"], "n": 4}, {"id": "t3", "type": "lab", "points": 15, "q": "A reserve battery for the lamp. As long as the supply works, it shall rest. If S1 is opened, it shall take over. Put in the second diode, connect it and open S1.", "hint": "From the plus of the battery through the diode to the lamp. The stripe looks towards the lamp.", "explain": "Both sources are connected, and still neither pushes current into the other. The higher voltage wins.", "level": 2, "b": {"c": "psu PS1 2,4 v=9 fix; sw S1 8,2 on=1; dio D1 14,2 m=1N5819; bat B1 2,12 v=6 fix; lamp H1 21,8 r=1 un=12 pn=1 fix; w PS1.0 S1.0; w S1.1 D1.0; w D1.1 H1.0; w H1.1 B1.1; w PS1.1 B1.1", "tray": ["dio"]}, "goals": [["has dio 2", "the second diode is in"], ["set S1 on 0", "the supply is switched off"], ["I H1 > 0.02", "the lamp still gets current"]]}, {"id": "t4", "type": "input", "points": 10, "q": "Three silicon diodes stand in a row in a 5-volt line. How many volts are left behind them?", "hint": "Each keeps 0.7 V.", "example": "<p>Two diodes, 9 V</p><ol><li>0.7 + 0.7 = 1.4</li><li>9 − 1.4 = <b>7.6</b></li></ol>", "level": 2, "b": {"c": "psu PS1 2,8 v=5; dio D1 8,2; dio D2 13,2; dio D3 18,2; res R1 22,6 r=1 v=470; w PS1.0 D1.0; w D1.1 D2.0; w D2.1 D3.0; w D3.1 R1.0; w R1.1 PS1.1", "show": "u", "still": true}, "kind": "num", "digest": "6efecb108f74b46241adb38dcb44272d2a0125c175abe26ceda720c009c21a22"}, {"id": "t5", "type": "choice", "points": 10, "q": "The diode is the wrong way round, nothing flows. What does the voltmeter on the diode show?", "hint": "No current, so no volts on the resistor. Where are they all?", "level": 2, "b": {"c": "psu PS1 2,8 v=9; res R1 8,2 v=1000; dio D1 15,6 r=3; vm V1 21,6 r=1 hide; w PS1.0 R1.0; w R1.1 D1.1; w D1.0 PS1.1; w D1.1 V1.0; w V1.1 D1.0", "still": true}, "options": ["0 V", "0.7 V", "9 V"], "digest": "f69b1b03a6ad346d2158def026da7d195dabae6c074773882838d5f15e02bb48"}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Proof-first safety tools.</p>
+      </div>
+      <div>
+        <div class="colhead">Fix an error</div>
+        <a href="/guides/repair-corrupted-zip/">Corrupted ZIP file</a>
+        <a href="/guides/zip-file-wont-open/">A ZIP that will not open</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/guides/compressed-zipped-folder-is-invalid/">“Compressed (zipped) Folder is invalid”</a>
+        <a href="/guides/7-zip-errors/">7-Zip error messages</a>
+        <a href="/guides/tar-gz-errors/">tar / gzip: unexpected end of file</a>
+        <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
+        <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Repair a file</div>
+        <a href="/engine/structural-repair/">ZIP, TAR, GZIP, ISO repair</a>
+        <a href="/engine/repair-pdf/">Repair a PDF</a>
+        <a href="/engine/recover-office-documents/">Recover DOCX, XLSX, PPTX</a>
+        <a href="/engine/recover-sqlite-database/">Recover a SQLite database</a>
+        <a href="/engine/7z-recovery/">Recover a 7z archive</a>
+        <a href="/engine/open-rar-online/">Open a RAR file online</a>
+        <a href="/engine/check-file-integrity/">Check if a file is corrupted</a>
+        <a href="/tools/">All browser tools</a>
+      </div>
+      <div>
+        <div class="colhead">Products</div>
+        <a href="/studio/engine/">Full engine — free in your browser</a>
+        <a href="/engine/">How the engine works</a>
+        <a href="/recovery.html">Verified ZIP recovery</a>
+        <a href="/mobile.html">VERAQIS Archiver for Android</a>
+        <a href="/studio/">VERAQIS Studio (in-browser)</a>
+        <a href="/download.html">Downloads &amp; release status</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <div class="colhead">Evidence</div>
+        <a href="/reference/evidence-model/">Evidence model</a>
+        <a href="/testing.html">Test record</a>
+        <a href="/research/">Research</a>
+        <a href="/formats/zip/">ZIP format reference</a>
+        <a href="/formats/">All format references</a>
+        <a href="/play/">Archive safety games</a>
+        <a href="/reference/">Reference &amp; glossary</a>
+        <a href="/reports.html">Reports &amp; verification</a>
+      </div>
+      <div>
+        <div class="colhead">Company</div>
+        <a href="/about.html">About VERAQIS</a>
+        <a href="/contact.html">Contact / Support</a>
+        <a href="/security.html">Security</a>
+        <a href="/changelog.html">Changelog</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · offline-first, no telemetry · <span class="mono">v0.2.1 beta</span> ·
+      this site is statically hosted and does not upload files or send telemetry.
+      <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>

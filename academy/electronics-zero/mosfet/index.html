@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>MOSFET and brightness by blinking | VERAQIS Academy</title>
+<meta name="description" content="How does a chip make a lamp half as bright if it can only switch on and off? It switches very fast." />
+<link rel="canonical" href="https://veraqis.tech/academy/electronics-zero/mosfet/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/electronics-zero/mosfet/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/electronics-zero/mosfet/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/electronics-zero/mosfet/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="MOSFET and brightness by blinking" />
+<meta property="og:description" content="How does a chip make a lamp half as bright if it can only switch on and off? It switches very fast." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/electronics-zero/mosfet/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Academy", "item": "https://veraqis.tech/academy/"}, {"@type": "ListItem", "position": 3, "name": "Electronics from zero", "item": "https://veraqis.tech/academy/electronics-zero/"}, {"@type": "ListItem", "position": 4, "name": "MOSFET and brightness by blinking", "item": "https://veraqis.tech/academy/electronics-zero/mosfet/"}]}, {"@type": "LearningResource", "name": "MOSFET and brightness by blinking", "description": "How does a chip make a lamp half as bright if it can only switch on and off? It switches very fast.", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Electronics from zero", "url": "https://veraqis.tech/academy/electronics-zero/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header class="vh"><nav aria-label="Main">
+<a class="vlogo" href="/" aria-label="VERAQIS home"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Courses</span></a><a href="/academy/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D Lab</span></a><a href="/play/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Games</span></a><a href="/news/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>News</span></a><a href="/tools/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Tools</span></a></div>
+<div class="vactions"><a href="/academy/ru/electronics-zero/mosfet/" hreflang="ru" lang="ru" aria-label="RU: Русская версия" title="Русская версия">RU</a>
+<a class="vlogin" href="/academy/profile/#login" data-in="Profile"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9z M3.5 21q0-6 8.5-6t8.5 6"/></svg><span>Sign in</span></a>
+<a href="/#catalog" aria-label="Search catalog"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Menu" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button><a class="vfallback" href="/#catalog">All</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">All sections</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Close">×</button></div><div class="vmenu"><a href="/"><span>Home</span></a><a href="/#catalog"><span>Find a topic</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Learn</p><div class="vmenu"><a href="/academy/"><span>All courses</span></a><a href="/academy/path/"><span>The path: lessons and game</span></a><a href="/academy/computer-zero/lamp-and-bit/"><span>First lesson</span></a><a href="/academy/qc-lab/lab3d/"><span>3D lab</span></a><a href="/academy/qc-lab/q100/"><span>Q100 simulator</span></a><a href="/academy/code/"><span>Code: Python and JavaScript</span></a><a href="/academy/practice/"><span>Daily tasks and practice</span></a><a href="/academy/profile/"><span>My progress</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Practise and play</p><div class="vmenu"><a href="/circuit/"><span>Circuit lab: build and measure</span></a><a href="/academy/range/"><span>The proving ground: networks, contracts, hardware</span></a><a href="/play/neon-rift/"><span>Neon Rift</span></a><a href="/play/#arcade"><span>Mini-games</span></a><a href="/chain/"><span>Test blockchain</span></a><a href="/chain/requests/"><span>Ask a blockchain</span></a><a href="/chain/quantum/"><span>Quantum attacks on blockchains</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Tools</p><div class="vmenu"><a href="/studio/engine/"><span>Recover files</span></a><a href="/contracts/" hreflang="ru"><span>Contracts</span> <small class="ven">RU / DE</small></a><a href="/contracts/builder/"><span>Free smart contracts</span></a><a href="/contracts/check/"><span>Check a smart contract</span></a><a href="/mobile.html"><span>Android app</span></a><a href="/download.html"><span>Downloads</span></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Knowledge and help</p><div class="vmenu"><a href="/news/"><span>News</span></a><a href="/articles/"><span>Articles, one a day</span></a><a href="/guides/"><span>Guides</span></a><a href="/research/"><span>Research</span></a><a href="/docs.html"><span>Documentation</span></a><a href="/sqlite/"><span>SQLite</span></a><a href="/archives/"><span>Archives</span></a><a href="/contact.html"><span>Contact</span></a><a href="/privacy.html"><span>Privacy</span></a></div></div>
+</div></div><script type="module" src="/assets/account.js"></script></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/electronics-zero/">Electronics from zero</a> · lesson 11 / 19</p>
+<h1>MOSFET and brightness by blinking</h1>
+<p class="lead">How does a chip make a lamp half as bright if it can only switch on and off? It switches very fast.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/electron/mosfet.jpg" alt="A power transistor with a metal tab, a motor with an orange propeller and a diode." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">It switches hundreds of times a second and stays cold.</figcaption></figure>
+<div class="ac-story"><p class="who">Why you need this</p><p>Screens, drills, electric cars, chargers: their power is not throttled but chopped into slices. That saves the heat.</p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>Take a coloured top with one white quarter. As long as it stands, you see the colours. If it spins fast, you see one single pale tone. The eye forms the mean. So does the filament of a lamp, and so does a motor.</p></div>
+<div class="ac-tiny"><p>12 V, switched on for a quarter of the time.</p><p class="ac-formula">12 · 0.25 = 3 V on average</p></div>
+<h2>Steered by voltage</h2><p>A <strong>MOSFET</strong> has a gate, separated from the rest by a very thin layer of glass. No current flows into it. The voltage alone opens the channel between <strong>drain</strong> and <strong>source</strong>. Ours starts to open at 2 V and is wide open at 5 V.</p><h2>On, off, and in between</h2><p>Closed: no current, no heat. Fully open: hardly any voltage, hardly any heat. In between it has voltage <em>and</em> current, and gets hot. So it is never left in between.</p><h2>PWM</h2><p>Switch on and off hundreds of times a second and change the <strong>share of time</strong> it is on. This is called pulse-width modulation, PWM for short.</p><p class="ac-formula">mean voltage = voltage · share</p><h2>How fast?</h2><p>The eye sees flicker up to about 60 times a second. LEDs react at once, so one takes several hundred hertz. Motors whistle if the frequency is audible, so there one often goes above 20,000.</p><p>And do not forget: a motor is a coil. It needs a diode.</p>
+<div class="ac-remember"><p>A MOSFET is opened by voltage. Power is set by the share of time it is on.</p></div>
+<p class="ac-can">Set the brightness of a lamp and the speed of a motor without wasting heat. Next: transistors learn to decide “yes” or “no”.</p></div>
+<h2>Try it</h2>
+<div id="ac-widget"><noscript>This part needs JavaScript.</noscript></div>
+<h2>Tasks</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Lesson complete: <strong>A MOSFET is opened by voltage. Power is set by the share of time it is on.</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/electronics-zero/amplifier/">← The amplifier: a small wave becomes a large one</a><a class="btn primary" href="/academy/electronics-zero/gates/">Logic: transistors decide →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "electronics-zero", "slug": "mosfet", "badge": "Quick hand", "bonus": 50, "widget": {"name": "l0-lab", "opts": {"title": "Open, closed, and never in between", "steps": [{"say": "Raise the voltage at the gate until the lamp shines at full: more than 11 V on it. In front of the gate is a resistor of 1 million ohms.", "done": "The million ohms disturb nobody, because no current flows into the gate. Voltage alone opens the transistor.", "lab": {"c": "psu PS2 2,10 v=0; res R1 8,8 v=1000000 fix; nmos Q1 14,8; lamp H1 15,2 r=1 un=12 pn=5 fix; psu PS1 21,7 v=12 fix; w PS2.0 R1.0; w R1.1 Q1.1; w H1.1 Q1.0; w H1.0 PS1.0; w Q1.2 PS1.1; w PS1.1 PS2.1", "pick": "PS2", "show": "u"}, "goals": ["U H1 > 11"], "sol": ["set PS2 v 5", "wait 2"]}, {"say": "Now look for the worst place: the gate voltage at which the <strong>transistor itself</strong> gets hottest. More than 1.1 W on it.", "done": "Half open, it burns as much as the lamp gets. Fully open, it takes only a few hundredths of that. So: on or off, nothing in between.", "lab": {"c": "psu PS2 2,10 v=5; res R1 8,8 v=1000000 fix; nmos Q1 14,8; lamp H1 15,2 r=1 un=12 pn=5 fix; psu PS1 21,7 v=12 fix; w PS2.0 R1.0; w R1.1 Q1.1; w H1.1 Q1.0; w H1.0 PS1.0; w Q1.2 PS1.1; w PS1.1 PS2.1", "pick": "PS2", "show": "p"}, "goals": ["P Q1 > 1.1"], "sol": ["set PS2 v 2.8", "wait 2"]}, {"say": "The generator switches the transistor on and off once a second, half of the time each. Raise the frequency until the lamp no longer flickers.", "done": "The lamp is no longer blinking but simply darker, and the transistor stays cold.", "lab": {"c": "gen G1 2,10 w=sq a=2.5 o=2.5 f=1 d=50 ; res R1 8,8 v=100 fix; nmos Q1 14,8; lamp H1 15,3 r=1 un=12 pn=5 fix; psu PS1 21,7 v=12 fix; w G1.0 R1.0; w R1.1 Q1.1; w H1.1 Q1.0; w H1.0 PS1.0; w Q1.2 PS1.1; w PS1.1 G1.1", "s": ["V G1.0", "I H1"], "x": 1, "pick": "G1"}, "goals": ["set G1 f > 40"], "sol": ["set G1 f 100", "wait 1"]}, {"say": "Give the lamp current for only a quarter of the time.", "done": "That is how every dimmable LED lamp and every phone screen works.", "lab": {"c": "gen G1 2,10 w=sq a=2.5 o=2.5 f=200 d=80 ; res R1 8,8 v=100 fix; nmos Q1 14,8; lamp H1 15,3 r=1 un=12 pn=5 fix; psu PS1 21,7 v=12 fix; w G1.0 R1.0; w R1.1 Q1.1; w H1.1 Q1.0; w H1.0 PS1.0; w Q1.2 PS1.1; w PS1.1 G1.1", "s": ["V G1.0", "I H1"], "x": 0.01, "pick": "G1"}, "goals": ["set G1 d 25 0.05"], "sol": ["set G1 d 25"]}]}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "How much current flows into the gate of a MOSFET while it is open?", "hint": "Press R1 in front of the gate.", "level": 1, "b": {"c": "psu PS2 2,10 v=5; res R1 8,8 v=1000000 fix; nmos Q1 14,8; lamp H1 15,2 r=1 un=12 pn=5 fix; psu PS1 21,7 v=12 fix; w PS2.0 R1.0; w R1.1 Q1.1; w H1.1 Q1.0; w H1.0 PS1.0; w Q1.2 PS1.1; w PS1.1 PS2.1", "show": "i"}, "options": ["As much as through the lamp", "A hundredth of it", "Practically none"], "digest": "19bbd5473f964a7db0835efdc30cb64bbb4de5698d4eeb95b05c6bc321b0ae98"}, {"id": "t2", "type": "lab", "points": 20, "q": "Exercise: the mean voltage. Get four right.", "hint": "Volts times the share. 25 % = 0.25.", "level": 2, "drill": ["pwm"], "n": 4}, {"id": "t3", "type": "lab", "points": 15, "q": "A motor hangs on the transistor. Every time it is switched off, its coil strikes back. Put a diode across the motor and set 60 % of the time.", "hint": "Stripe to plus, as with the coil. The share is a knob of the generator.", "level": 2, "b": {"c": "gen G1 2,10 w=sq a=2.5 o=2.5 f=200 d=30 ; res R1 8,8 v=100 fix; nmos Q1 14,8; mot H1 15,3 r=1 load=10; psu PS1 21,7 v=6 fix; w G1.0 R1.0; w R1.1 Q1.1; w H1.1 Q1.0; w H1.0 PS1.0; w Q1.2 PS1.1; w PS1.1 G1.1", "s": ["V Q1.0"], "x": 0.01, "tray": ["dio"]}, "goals": [["has dio", "the diode is on the table"], ["pp Q1.0 < 8", "no more blows"], ["set G1 d 60 0.04", "60 % of the time"]]}, {"id": "t4", "type": "input", "points": 10, "q": "2 A flow through a fully open transistor. Its channel still has 0.05 Ω. How many watts of heat arise? P = I² · R", "hint": "2 · 2 · 0.05", "example": "<p>3 A, 0.1 Ω</p><ol><li>3 · 3 · 0.1 = <b>0.9</b> W</li></ol>", "level": 2, "b": {"c": "psu PS2 2,10 v=5; res R1 8,8 v=1000000 fix; nmos Q1 14,8; lamp H1 15,2 r=1 un=12 pn=5 fix; psu PS1 21,7 v=12 fix; w PS2.0 R1.0; w R1.1 Q1.1; w H1.1 Q1.0; w H1.0 PS1.0; w Q1.2 PS1.1; w PS1.1 PS2.1", "show": "p", "pick": "Q1"}, "kind": "num", "digest": "c0616d97656e188fda808f5045cc74e56649abf79b717c9d361a037ded5df4f3"}, {"id": "t5", "type": "code", "points": 20, "q": "Breathing light. <span class=\"c0-more\">The lamp shall become brighter evenly from 0 to 100 percent. The function gets the number of steps and returns the list of shares. One line is missing.</span>", "hint": "Step k of all steps, times one hundred.", "example": "<p>2 steps</p><ol><li>k = 0: 0</li><li>k = 1: 100 · 1 / 2 = 50</li><li>k = 2: <b>100</b></li></ol>", "level": 3, "starter": {"py": "def fade(steps):\n    out = []\n    for k in range(steps + 1):\n        share = 0            # fix this line\n        out.append(share)\n    return out\n\nprint(fade(4))\n", "js": "function fade(steps) {\n  const out = [];\n  for (let k = 0; k <= steps; k++) {\n    const share = 0;            // fix this line\n    out.push(share);\n  }\n  return out;\n}\n\nconsole.log(fade(4));\n"}, "check": {"fn": "fade", "cases": [[[4], [0, 25, 50, 75, 100]], [[2], [0, 50, 100]], [[5], [0, 20, 40, 60, 80, 100]]]}}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Proof-first safety tools.</p>
+      </div>
+      <div>
+        <div class="colhead">Fix an error</div>
+        <a href="/guides/repair-corrupted-zip/">Corrupted ZIP file</a>
+        <a href="/guides/zip-file-wont-open/">A ZIP that will not open</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/guides/compressed-zipped-folder-is-invalid/">“Compressed (zipped) Folder is invalid”</a>
+        <a href="/guides/7-zip-errors/">7-Zip error messages</a>
+        <a href="/guides/tar-gz-errors/">tar / gzip: unexpected end of file</a>
+        <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
+        <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Repair a file</div>
+        <a href="/engine/structural-repair/">ZIP, TAR, GZIP, ISO repair</a>
+        <a href="/engine/repair-pdf/">Repair a PDF</a>
+        <a href="/engine/recover-office-documents/">Recover DOCX, XLSX, PPTX</a>
+        <a href="/engine/recover-sqlite-database/">Recover a SQLite database</a>
+        <a href="/engine/7z-recovery/">Recover a 7z archive</a>
+        <a href="/engine/open-rar-online/">Open a RAR file online</a>
+        <a href="/engine/check-file-integrity/">Check if a file is corrupted</a>
+        <a href="/tools/">All browser tools</a>
+      </div>
+      <div>
+        <div class="colhead">Products</div>
+        <a href="/studio/engine/">Full engine — free in your browser</a>
+        <a href="/engine/">How the engine works</a>
+        <a href="/recovery.html">Verified ZIP recovery</a>
+        <a href="/mobile.html">VERAQIS Archiver for Android</a>
+        <a href="/studio/">VERAQIS Studio (in-browser)</a>
+        <a href="/download.html">Downloads &amp; release status</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <div class="colhead">Evidence</div>
+        <a href="/reference/evidence-model/">Evidence model</a>
+        <a href="/testing.html">Test record</a>
+        <a href="/research/">Research</a>
+        <a href="/formats/zip/">ZIP format reference</a>
+        <a href="/formats/">All format references</a>
+        <a href="/play/">Archive safety games</a>
+        <a href="/reference/">Reference &amp; glossary</a>
+        <a href="/reports.html">Reports &amp; verification</a>
+      </div>
+      <div>
+        <div class="colhead">Company</div>
+        <a href="/about.html">About VERAQIS</a>
+        <a href="/contact.html">Contact / Support</a>
+        <a href="/security.html">Security</a>
+        <a href="/changelog.html">Changelog</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · offline-first, no telemetry · <span class="mono">v0.2.1 beta</span> ·
+      this site is statically hosted and does not upload files or send telemetry.
+      <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>

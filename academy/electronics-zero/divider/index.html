@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>The divider: a part of the voltage | VERAQIS Academy</title>
+<meta name="description" content="A sensor wants 3 volts, the battery gives 9. Two resistors are enough to cut off just the piece you need." />
+<link rel="canonical" href="https://veraqis.tech/academy/electronics-zero/divider/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/electronics-zero/divider/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/electronics-zero/divider/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/electronics-zero/divider/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="The divider: a part of the voltage" />
+<meta property="og:description" content="A sensor wants 3 volts, the battery gives 9. Two resistors are enough to cut off just the piece you need." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/electronics-zero/divider/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Academy", "item": "https://veraqis.tech/academy/"}, {"@type": "ListItem", "position": 3, "name": "Electronics from zero", "item": "https://veraqis.tech/academy/electronics-zero/"}, {"@type": "ListItem", "position": 4, "name": "The divider: a part of the voltage", "item": "https://veraqis.tech/academy/electronics-zero/divider/"}]}, {"@type": "LearningResource", "name": "The divider: a part of the voltage", "description": "A sensor wants 3 volts, the battery gives 9. Two resistors are enough to cut off just the piece you need.", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Electronics from zero", "url": "https://veraqis.tech/academy/electronics-zero/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header class="vh"><nav aria-label="Main">
+<a class="vlogo" href="/" aria-label="VERAQIS home"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Courses</span></a><a href="/academy/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D Lab</span></a><a href="/play/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Games</span></a><a href="/news/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>News</span></a><a href="/tools/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Tools</span></a></div>
+<div class="vactions"><a href="/academy/ru/electronics-zero/divider/" hreflang="ru" lang="ru" aria-label="RU: Русская версия" title="Русская версия">RU</a>
+<a class="vlogin" href="/academy/profile/#login" data-in="Profile"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9z M3.5 21q0-6 8.5-6t8.5 6"/></svg><span>Sign in</span></a>
+<a href="/#catalog" aria-label="Search catalog"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Menu" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button><a class="vfallback" href="/#catalog">All</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">All sections</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Close">×</button></div><div class="vmenu"><a href="/"><span>Home</span></a><a href="/#catalog"><span>Find a topic</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Learn</p><div class="vmenu"><a href="/academy/"><span>All courses</span></a><a href="/academy/path/"><span>The path: lessons and game</span></a><a href="/academy/computer-zero/lamp-and-bit/"><span>First lesson</span></a><a href="/academy/qc-lab/lab3d/"><span>3D lab</span></a><a href="/academy/qc-lab/q100/"><span>Q100 simulator</span></a><a href="/academy/code/"><span>Code: Python and JavaScript</span></a><a href="/academy/practice/"><span>Daily tasks and practice</span></a><a href="/academy/profile/"><span>My progress</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Practise and play</p><div class="vmenu"><a href="/circuit/"><span>Circuit lab: build and measure</span></a><a href="/academy/range/"><span>The proving ground: networks, contracts, hardware</span></a><a href="/play/neon-rift/"><span>Neon Rift</span></a><a href="/play/#arcade"><span>Mini-games</span></a><a href="/chain/"><span>Test blockchain</span></a><a href="/chain/requests/"><span>Ask a blockchain</span></a><a href="/chain/quantum/"><span>Quantum attacks on blockchains</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Tools</p><div class="vmenu"><a href="/studio/engine/"><span>Recover files</span></a><a href="/contracts/" hreflang="ru"><span>Contracts</span> <small class="ven">RU / DE</small></a><a href="/contracts/builder/"><span>Free smart contracts</span></a><a href="/contracts/check/"><span>Check a smart contract</span></a><a href="/mobile.html"><span>Android app</span></a><a href="/download.html"><span>Downloads</span></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Knowledge and help</p><div class="vmenu"><a href="/news/"><span>News</span></a><a href="/articles/"><span>Articles, one a day</span></a><a href="/guides/"><span>Guides</span></a><a href="/research/"><span>Research</span></a><a href="/docs.html"><span>Documentation</span></a><a href="/sqlite/"><span>SQLite</span></a><a href="/archives/"><span>Archives</span></a><a href="/contact.html"><span>Contact</span></a><a href="/privacy.html"><span>Privacy</span></a></div></div>
+</div></div><script type="module" src="/assets/account.js"></script></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/electronics-zero/">Electronics from zero</a> · lesson 2 / 19</p>
+<h1>The divider: a part of the voltage</h1>
+<p class="lead">A sensor wants 3 volts, the battery gives 9. Two resistors are enough to cut off just the piece you need.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/electron/divider.jpg" alt="A blue variable resistor with a white knob, two resistors and a red meter that shows 3.0 V." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">Two resistors or one knob: the principle is the same.</figcaption></figure>
+<div class="ac-story"><p class="who">Why you need this</p><p>This pair of resistors is in almost every device: behind the volume knob, in front of a sensor, at the input of a chip. Whoever sees it at once reads half of any circuit.</p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>A staircase of two steps leads up to 9 volts. If the steps are equal, the middle is at 4.5. If the lower step is twice as high as the upper one, the middle is at 6. The total height never changes, only <strong>where the middle lies</strong>.</p></div>
+<div class="ac-tiny"><p>9 V, 1 kΩ on top, 2 kΩ below.</p><p class="ac-formula">9 · 2 / (1 + 2) = 6 V</p></div>
+<h2>Why it divides</h2><p>The same current flows through both resistors. Where there are more ohms, more volts are left (U = I · R). So the voltage is shared out in the same proportion as the ohms.</p><p class="ac-formula">U<sub>out</sub> = U · R2 / (R1 + R2)</p><h2>The knob</h2><p>A variable resistor is a divider in one case: a strip of resistance with a slider on it. The slider picks off a part of the voltage. That is what sits behind a volume knob.</p><h2>Where it fails</h2><p>If a device takes current from the middle, it lies beside R2, and the lower step shrinks. So a divider is good for <strong>signals</strong>, but not for feeding a motor. Rule of thumb: the current through the divider should be ten times the current you take.</p>
+<div class="ac-remember"><p>The voltage is shared like the ohms: U · R2 / (R1 + R2).</p></div>
+<p class="ac-can">Get any smaller voltage from a larger one. Next: one of the two resistors will feel light and warmth.</p></div>
+<h2>Try it</h2>
+<div id="ac-widget"><noscript>This part needs JavaScript.</noscript></div>
+<h2>Tasks</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Lesson complete: <strong>The voltage is shared like the ohms: U · R2 / (R1 + R2).</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/electronics-zero/signal/">← A signal: voltage that changes</a><a class="btn primary" href="/academy/electronics-zero/sensor/">Sensors: light and warmth become volts →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "electronics-zero", "slug": "divider", "badge": "Fair share", "bonus": 50, "widget": {"name": "l0-lab", "opts": {"title": "Two resistors share", "steps": [{"say": "Two equal resistors halve the 9 volts. Change only the lower one, R2, until the meter shows 6 V.", "done": "R2 is now twice as large as R1, so it keeps two thirds of the voltage.", "lab": {"c": "psu PS1 2,8 v=9; res R1 9,4 r=1 v=1000; res R2 9,12 r=1 v=1000; vm V1 15,12 r=1 ; w PS1.0 R1.0; w R1.1 R2.0; w R2.1 PS1.1; w R2.0 V1.0; w V1.1 R2.1", "pick": "R2"}, "goals": ["U V1 6 0.02"], "sol": ["set R2 v 2000"]}, {"say": "Make <strong>both</strong> resistors ten times larger: 10 kΩ and 20 kΩ. What happens to the 6 volts? Guess first, then try.", "done": "Only the proportion counts. The current became ten times smaller, the voltage in the middle stayed.", "lab": {"c": "psu PS1 2,8 v=9; res R1 9,4 r=1 v=1000; res R2 9,12 r=1 v=2000; vm V1 15,12 r=1 ; w PS1.0 R1.0; w R1.1 R2.0; w R2.1 PS1.1; w R2.0 V1.0; w V1.1 R2.1", "pick": "R1"}, "ask": [["It stays 6 V", null], ["It becomes 0.6 V", "Turn both knobs and look at the meter."], ["It becomes 60 V", "More than the source gives? Try it."]]}, {"say": "Both resistors in one case: a knob with a slider. Turn it until the meter shows 3 V.", "done": "The slider is a third of the way up, so it picks off a third of the voltage. A volume knob works just like that.", "lab": {"c": "vm V1 3,10 r=1 ; pot RV1 9,8 r=1 v=10000 x=80; psu PS1 15,8 v=9; w PS1.0 RV1.0; w RV1.1 PS1.1; w RV1.2 V1.0; w V1.1 RV1.1", "pick": "RV1"}, "goals": ["U V1 3 0.02"], "sol": ["set RV1 x 33"]}, {"say": "The meter shows half of 9 V. Switch on the device R3. The voltage collapses. Now make R1 and R2 smaller, but equal, until more than 4.1 V remain.", "done": "Now the divider itself lets through much more current than the device takes, and the voltage holds. The price: the resistors get warm for nothing.", "lab": {"c": "psu PS1 2,8 v=9; res R1 8,4 r=1 v=10000; res R2 8,12 r=1 v=10000; vm V1 14,12 r=1; sw S1 18,9; res R3 22,12 r=1 v=1000 fix; w PS1.0 R1.0; w R1.1 R2.0; w R2.1 PS1.1; w R2.0 V1.0; w V1.0 S1.0; w S1.1 R3.0; w V1.1 R2.1; w R3.1 V1.1", "pick": "R1"}, "goals": ["set S1 on 1", "U V1 > 4.1", "safe"], "sol": ["tap S1", "set R1 v 100", "set R2 v 100"]}]}, "points": 20, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "R1 and R2 are equal, the supply gives 9 V. What does the meter show?", "hint": "Two equal steps.", "level": 1, "b": {"c": "psu PS1 2,8 v=9; res R1 9,4 r=1 v=4700; res R2 9,12 r=1 v=4700; vm V1 15,12 r=1 hide; w PS1.0 R1.0; w R1.1 R2.0; w R2.1 PS1.1; w R2.0 V1.0; w V1.1 R2.1"}, "options": ["9 V", "4.5 V", "3 V"], "digest": "4db5deff3c7938d500eb131ea4e3e8ee09e5a6b60881d343c94faa5e1ae967c7"}, {"id": "t2", "type": "lab", "points": 20, "q": "Exercise: calculate the divider. Get five right.", "hint": "Volts times the lower resistor, divided by both together.", "level": 2, "drill": ["divide"], "n": 5}, {"id": "t3", "type": "lab", "points": 15, "q": "A controller works with 5 V, its sensor can only stand 3.3 V. R1 is 1 kΩ. Choose R2.", "hint": "3.3 is about two thirds of 5.", "explain": "5 · 2 / 3 = 3.33 V. Good enough.", "level": 2, "b": {"c": "psu PS1 2,8 v=5; res R1 9,4 r=1 v=1000 fix; res R2 9,12 r=1 v=1000; vm V1 15,12 r=1 ; w PS1.0 R1.0; w R1.1 R2.0; w R2.1 PS1.1; w R2.0 V1.0; w V1.1 R2.1", "pick": "R2"}, "goals": [["U V1 3.3 0.03", "3.3 V on the sensor"]]}, {"id": "t4", "type": "input", "points": 10, "q": "A volume knob stands at 30 %. 5 V come in. How many volts go on to the loudspeaker’s amplifier?", "hint": "30 % of 5.", "example": "<p>Knob at 20 %, 10 V come in.</p><ol><li>10 · 0.2 = <b>2</b></li></ol>", "level": 2, "b": {"c": "vm V1 3,10 r=1 hide; pot RV1 9,8 r=1 v=10000 x=30; psu PS1 15,8 v=5; w PS1.0 RV1.0; w RV1.1 PS1.1; w RV1.2 V1.0; w V1.1 RV1.1"}, "kind": "num", "digest": "193664110208267396157ca9a742394e9fa49b5a32a8fad0109426d51c20a5cc"}, {"id": "t5", "type": "lab", "points": 15, "q": "Now without help: build a divider that gives a third of the 9 V, and connect the meter.", "hint": "The upper resistor must be twice as large as the lower one. The meter lies beside the lower one.", "level": 2, "b": {"c": "psu PS1 2,8 v=9 fix", "tray": ["res", "vm"]}, "goals": [["has res 2", "two resistors on the table"], ["has vm", "the voltmeter is there"], ["U V1 3 0.03", "the meter shows 3 V"]]}, {"id": "t6", "type": "code", "points": 20, "q": "The divider as a program. <span class=\"c0-more\">It gets the voltage and both resistors and returns the voltage in the middle.</span>", "hint": "What share of all ohms does the lower resistor have?", "example": "<p>12 V, 2 kΩ above, 1 kΩ below</p><ol><li>1 / (2 + 1) = one third</li><li>12 / 3 = <b>4</b> V</li></ol>", "level": 3, "starter": {"py": "def middle(volts, upper, lower):\n    share = 1            # fix this line\n    return volts * share\n\nprint(middle(9, 1000, 2000))\n", "js": "function middle(volts, upper, lower) {\n  const share = 1;            // fix this line\n  return volts * share;\n}\n\nconsole.log(middle(9, 1000, 2000));\n"}, "check": {"fn": "middle", "cases": [[[9, 1000, 2000], 6], [[12, 3000, 1000], 3], [[5, 100, 100], 2.5]]}}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Proof-first safety tools.</p>
+      </div>
+      <div>
+        <div class="colhead">Fix an error</div>
+        <a href="/guides/repair-corrupted-zip/">Corrupted ZIP file</a>
+        <a href="/guides/zip-file-wont-open/">A ZIP that will not open</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/guides/compressed-zipped-folder-is-invalid/">“Compressed (zipped) Folder is invalid”</a>
+        <a href="/guides/7-zip-errors/">7-Zip error messages</a>
+        <a href="/guides/tar-gz-errors/">tar / gzip: unexpected end of file</a>
+        <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
+        <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Repair a file</div>
+        <a href="/engine/structural-repair/">ZIP, TAR, GZIP, ISO repair</a>
+        <a href="/engine/repair-pdf/">Repair a PDF</a>
+        <a href="/engine/recover-office-documents/">Recover DOCX, XLSX, PPTX</a>
+        <a href="/engine/recover-sqlite-database/">Recover a SQLite database</a>
+        <a href="/engine/7z-recovery/">Recover a 7z archive</a>
+        <a href="/engine/open-rar-online/">Open a RAR file online</a>
+        <a href="/engine/check-file-integrity/">Check if a file is corrupted</a>
+        <a href="/tools/">All browser tools</a>
+      </div>
+      <div>
+        <div class="colhead">Products</div>
+        <a href="/studio/engine/">Full engine — free in your browser</a>
+        <a href="/engine/">How the engine works</a>
+        <a href="/recovery.html">Verified ZIP recovery</a>
+        <a href="/mobile.html">VERAQIS Archiver for Android</a>
+        <a href="/studio/">VERAQIS Studio (in-browser)</a>
+        <a href="/download.html">Downloads &amp; release status</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <div class="colhead">Evidence</div>
+        <a href="/reference/evidence-model/">Evidence model</a>
+        <a href="/testing.html">Test record</a>
+        <a href="/research/">Research</a>
+        <a href="/formats/zip/">ZIP format reference</a>
+        <a href="/formats/">All format references</a>
+        <a href="/play/">Archive safety games</a>
+        <a href="/reference/">Reference &amp; glossary</a>
+        <a href="/reports.html">Reports &amp; verification</a>
+      </div>
+      <div>
+        <div class="colhead">Company</div>
+        <a href="/about.html">About VERAQIS</a>
+        <a href="/contact.html">Contact / Support</a>
+        <a href="/security.html">Security</a>
+        <a href="/changelog.html">Changelog</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · offline-first, no telemetry · <span class="mono">v0.2.1 beta</span> ·
+      this site is statically hosted and does not upload files or send telemetry.
+      <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>
