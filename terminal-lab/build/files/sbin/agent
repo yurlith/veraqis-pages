@@ -1,0 +1,7 @@
+#!/bin/sh
+# the helper of the lesson: takes a job from the page over the second serial line and sends the answer back
+stty raw -echo; echo @ready
+while read -r id job; do
+  echo "$job" | base64 -d > /run/job; timeout 25 sh /run/job > /run/out 2>&1 < /dev/null; code=$?
+  echo "@$id $code $(base64 /run/out | tr -d '\n')"
+done

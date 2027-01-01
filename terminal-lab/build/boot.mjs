@@ -1,6 +1,6 @@
 // starts the machine in node: node boot.mjs [seconds] [text to type]
 import { readFileSync, writeFileSync } from 'node:fs'; import { execSync } from 'node:child_process';
-import { Machine } from '../engine/machine.js';
+import { Machine } from '../../assets/machine/machine.js';
 const V = new URL('./', import.meta.url).pathname, secs = +(process.argv[2] || 20), say = process.argv[3] || '', mb = +(process.env.MB || 32), img = readFileSync(V + 'linux-6.12/arch/riscv/boot/Image'), rd = readFileSync(V + 'initrd.cpio');
 const load = 0x80000000 + (+(process.env.OFF ?? 0x400000)); const top = 0x80000000 + (mb << 20), rdAt = (top - rd.length - 0x100000) & ~0xfff, dtAt = (top - 0x10000) >>> 0, hx = (n) => '0x' + (n >>> 0).toString(16);
 let dts = readFileSync(V + 'dt/vq.dts', 'utf8').replace('linux,initrd-start = <0x81800000>', `linux,initrd-start = <${hx(rdAt)}>`).replace('linux,initrd-end = <0x81800000>', `linux,initrd-end = <${hx(rdAt + rd.length)}>`).replace('0x02000000', hx(mb << 20)); if (process.env.APP) dts = dts.replace('quiet loglevel=4', process.env.APP); writeFileSync('/tmp/vq.dts', dts); execSync('dtc -q -I dts -O dtb -o /tmp/vq.dtb /tmp/vq.dts');

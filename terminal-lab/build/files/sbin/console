@@ -1,0 +1,5 @@
+#!/bin/sh
+# the screen and keyboard of the machine; the first time it waits until the machine has its name
+[ -e /run/ready ] || cat /run/go > /dev/null
+export HOME=/root TERM=xterm; cd /root; stty sane; stty $(cat /run/size 2>/dev/null)
+exec sh -l
