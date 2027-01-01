@@ -1,0 +1,5 @@
+#!/bin/sh
+# service NAME start|stop|restart|status      starts and stops the programs that run in the background
+n=$1; run() { case $n in dnsmasq) dnsmasq ;; dropbear|ssh) n=dropbear; mkdir -p /etc/dropbear; dropbear -R ;; httpd) httpd -p 80 -h /srv/www ;; bird) bird ;; *) echo "service: $n: unknown service"; exit 1 ;; esac; }
+end() { killall "$n" 2>/dev/null; i=0; while pidof "$n" > /dev/null && [ $i -lt 40 ]; do usleep 50000; i=$((i+1)); done; }
+case $2 in start) run && echo "$n: started" ;; stop) end; echo "$n: stopped" ;; restart|reload) end; run && echo "$n: restarted" ;; status) pidof "$n" > /dev/null && echo "$n: running" || echo "$n: stopped" ;; *) echo "usage: service NAME start|stop|restart|status"; exit 1 ;; esac

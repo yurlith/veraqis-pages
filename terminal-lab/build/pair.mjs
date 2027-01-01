@@ -1,6 +1,6 @@
 // two machines and a cable in node, the same files as on the page
 import { Worker as W } from 'node:worker_threads'; import { readFileSync, writeFileSync } from 'node:fs';
-const R = new URL('../../assets/machine/', import.meta.url).pathname; writeFileSync('/tmp/w.mjs', `import { parentPort as P } from 'node:worker_threads'; globalThis.postMessage = (m, t) => P.postMessage(m, t); P.on('message', (d) => globalThis.onmessage({ data: d })); await import('${R}worker.js'); P.postMessage({ k: 'hello' });`);
+const R = '/home/claude/wt/all/assets/machine/'; writeFileSync('/tmp/w.mjs', `import { parentPort as P } from 'node:worker_threads'; globalThis.postMessage = (m, t) => P.postMessage(m, t); P.on('message', (d) => globalThis.onmessage({ data: d })); await import('${R}worker.js'); P.postMessage({ k: 'hello' });`);
 globalThis.btoa ??= (s) => Buffer.from(s, 'latin1').toString('base64'); const { Computer, Cable, mac, macText } = await import(R + 'plant.js');
 const make = () => { const w = new W('/tmp/w.mjs'), o = { postMessage: (m, t) => w.postMessage(m, t), terminate: () => w.terminate() }; w.on('message', (d) => o.onmessage?.({ data: d })); w.on('error', (e) => console.log('ERR', e)); return o; };
 const file = readFileSync(R + 'linux.bin'), T = { anna: '', boris: '' }, log = []; let cable; const mk = (n) => { const c = new Computer(n, [mac()], { text: (s) => { T[n] += s; }, frame: (i, f) => cable.carry(c, i, f), fault: (e) => console.log('FAULT', n, e) }, make); return c; };

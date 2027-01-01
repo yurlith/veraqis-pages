@@ -1,0 +1,64 @@
+--- a/networking/ping.c
++++ b/networking/ping.c
+@@ -689,12 +689,52 @@
+ 	puts(dupmsg);
+ 	fflush_all();
+ }
++/* VERAQIS: an error that somebody on the way reports about one of our own packets */
++static unsigned nerrors;
++static int unpack4_error(char *buf, int sz, struct sockaddr_in *from)
++{
++	struct iphdr *ip = (struct iphdr *) buf, *in;
++	struct icmp *e, *p;
++	const char *t = "Destination Unreachable";
++	int h = ip->ihl << 2;
++
++	if (sz < h + 8 + 28)
++		return 0;
++	e = (struct icmp *) (buf + h);
++	if (e->icmp_type != ICMP_TIME_EXCEEDED && e->icmp_type != ICMP_DEST_UNREACH)
++		return 0;
++	in = (struct iphdr *) (buf + h + 8);
++	p = (struct icmp *) (buf + h + 8 + (in->ihl << 2));
++	if (in->protocol != IPPROTO_ICMP || p->icmp_id != myid)
++		return 0;
++	nerrors++;
++	printf("From %s: seq=%u ", inet_ntoa(from->sin_addr), ntohs(p->icmp_seq));
++	if (e->icmp_type == ICMP_TIME_EXCEEDED)
++		t = "Time to live exceeded";
++	else if (e->icmp_code == 4) {
++		printf("Frag needed and DF set (mtu = %u)\n", ntohs(e->icmp_nextmtu));
++		return 1;
++	}
++	else if (e->icmp_code == 0)
++		t = "Destination Net Unreachable";
++	else if (e->icmp_code == 1)
++		t = "Destination Host Unreachable";
++	else if (e->icmp_code == 3)
++		t = "Destination Port Unreachable";
++	else if (e->icmp_code == 9 || e->icmp_code == 10 || e->icmp_code == 13)
++		t = "Packet filtered";
++	puts(t);
++	return 1;
++}
++
+ static int unpack4(char *buf, int sz, struct sockaddr_in *from)
+ {
+ 	struct icmp *icmppkt;
+ 	struct iphdr *iphdr;
+ 	int hlen;
+ 
++	if (unpack4_error(buf, sz, from))
++		return 0;
+ 	/* discard if too short */
+ 	if (sz < (datalen + ICMP_MINLEN))
+ 		return 0;
+@@ -806,7 +846,7 @@
+ 			continue;
+ 		}
+ 		c = unpack4(G.rcv_packet, c, &from);
+-		if (pingcount && G.nreceived >= pingcount)
++		if (pingcount && G.nreceived + nerrors >= pingcount)
+ 			break;
+ 		if (c && (option_mask32 & OPT_A)) {
+ 			goto send_ping;

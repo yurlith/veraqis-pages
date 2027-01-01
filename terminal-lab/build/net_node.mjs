@@ -1,0 +1,3 @@
+import { Worker as W } from 'node:worker_threads'; import { writeFileSync } from 'node:fs';
+const R = '/home/claude/wt/all/assets/machine/', SHIM = `/tmp/wn${process.pid}.mjs`; writeFileSync(SHIM, `import { parentPort as P } from 'node:worker_threads'; globalThis.postMessage = (m, t) => P.postMessage(m, t); P.on('message', (d) => globalThis.onmessage({ data: d })); await import('${R}worker.js');`);
+export const make = () => { const w = new W(SHIM), o = { postMessage: (m, t) => w.postMessage(m, t), terminate: () => w.terminate() }; w.on('message', (d) => o.onmessage?.({ data: d })); w.on('error', (e) => console.log('ERR', e)); return o; };

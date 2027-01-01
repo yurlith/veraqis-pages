@@ -1,0 +1,4 @@
+#!/bin/sh
+# the line is up: remember the server of names the provider has told us
+[ -n "$USEPEERDNS" ] && { : > /etc/resolv.conf; for d in $DNS1 $DNS2; do echo "nameserver $d" >> /etc/resolv.conf; done; }
+exit 0

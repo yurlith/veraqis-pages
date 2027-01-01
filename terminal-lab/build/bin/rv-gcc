@@ -1,6 +1,6 @@
 #!/usr/bin/python3
 import os, sys
-z = os.path.join(os.path.dirname(os.path.dirname(os.path.realpath(__file__))), 'zv/bin/python'); out = []
+z = '/home/claude/vm/zv/bin/python'; out = []
 if '--print-sysroot' in sys.argv or '-print-sysroot' in sys.argv: print(''); sys.exit(0)
 for a in sys.argv[1:]:
     if a in ('-Wl,--warn-common', '-Wl,--verbose', '-static-libgcc', '-Wl,--sort-common') or a.startswith(('-Wl,-Map', '-finline-limit', '-falign-')): continue
