@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Файрвол: кого впускать | VERAQIS Academy</title>
+<meta name="description" content="Роутер открывает любую дверь в обе стороны. Сегодня ты научишь его сначала спрашивать, кто пришёл." />
+<link rel="canonical" href="https://veraqis.tech/academy/ru/net-hands/firewall/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/net-hands/firewall/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/net-hands/firewall/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/net-hands/firewall/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Файрвол: кого впускать" />
+<meta property="og:description" content="Роутер открывает любую дверь в обе стороны. Сегодня ты научишь его сначала спрашивать, кто пришёл." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/ru/net-hands/firewall/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Академия", "item": "https://veraqis.tech/academy/ru/"}, {"@type": "ListItem", "position": 3, "name": "Интернет своими руками", "item": "https://veraqis.tech/academy/ru/net-hands/"}, {"@type": "ListItem", "position": 4, "name": "Файрвол: кого впускать", "item": "https://veraqis.tech/academy/ru/net-hands/firewall/"}]}, {"@type": "LearningResource", "name": "Файрвол: кого впускать", "description": "Роутер открывает любую дверь в обе стороны. Сегодня ты научишь его сначала спрашивать, кто пришёл.", "inLanguage": "ru", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Интернет своими руками", "url": "https://veraqis.tech/academy/ru/net-hands/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Перейти к содержимому</a>
+<header class="vh"><nav aria-label="Главное меню">
+<a class="vlogo" href="/ru/" aria-label="VERAQIS, главная"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/ru/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Курсы</span></a><a href="/academy/ru/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D-лаб</span></a><a href="/play/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Игры</span></a><a href="/news/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>Новости</span></a><a href="/tools/" hreflang="en"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Сервисы <small class="ven">EN</small></span></a></div>
+<div class="vactions"><a href="/academy/net-hands/firewall/" hreflang="en" lang="en" aria-label="EN: English version" title="English version">EN</a>
+<a class="vlogin" href="/academy/ru/profile/#login" data-in="Профиль"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9z M3.5 21q0-6 8.5-6t8.5 6"/></svg><span>Войти</span></a>
+<a href="/ru/#catalog" aria-label="Поиск в каталоге"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Меню" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Меню</span></button><a class="vfallback" href="/ru/#catalog">Все</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">Все разделы</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Закрыть">×</button></div><div class="vmenu"><a href="/ru/"><span>Главная</span></a><a href="/ru/#catalog"><span>Найти тему</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Учиться</p><div class="vmenu"><a href="/academy/ru/"><span>Все курсы</span></a><a href="/academy/ru/path/"><span>Путь: уроки и игра</span></a><a href="/academy/ru/computer-zero/lamp-and-bit/"><span>Первый урок</span></a><a href="/academy/ru/qc-lab/lab3d/"><span>3D-лаборатория</span></a><a href="/academy/ru/qc-lab/q100/"><span>Симулятор Q100</span></a><a href="/academy/ru/code/"><span>Код: Python и JavaScript</span></a><a href="/academy/ru/practice/"><span>Задание дня и тренировка</span></a><a href="/academy/ru/profile/"><span>Мой прогресс</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Практика и игры</p><div class="vmenu"><a href="/terminal/ru/"><span>Первый терминал: два компьютера и кабель</span></a><a href="/circuit/ru/"><span>Лаборатория схем: собери и измерь</span></a><a href="/academy/ru/range/"><span>Учебный полигон: сети, контракты, железо</span></a><a href="/play/neon-rift/ru/"><span>Neon Rift</span></a><a href="/play/ru/#arcade"><span>Мини-игры</span></a><a href="/chain/ru/"><span>Тестовый блокчейн</span></a><a href="/chain/ru/requests/"><span>Запросы к блокчейну</span></a><a href="/chain/ru/quantum/"><span>Квантовые атаки на блокчейн</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Сервисы</p><div class="vmenu"><a href="/studio/engine/" hreflang="en"><span>Восстановить файлы</span> <small class="ven">EN</small></a><a href="/contracts/"><span>Условия приёмки</span></a><a href="/contracts/builder/ru/"><span>Бесплатные смарт-контракты</span></a><a href="/contracts/check/ru/"><span>Проверка смарт-контракта</span></a><a href="/mobile.html" hreflang="en"><span>Приложение для Android</span> <small class="ven">EN</small></a><a href="/download.html" hreflang="en"><span>Скачать</span> <small class="ven">EN</small></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Знания и помощь</p><div class="vmenu"><a href="/news/ru/"><span>Новости</span></a><a href="/articles/ru/"><span>Статьи, одна в день</span></a><a href="/guides/" hreflang="en"><span>Инструкции</span> <small class="ven">EN</small></a><a href="/research/" hreflang="en"><span>Исследования</span> <small class="ven">EN</small></a><a href="/docs.html" hreflang="en"><span>Документация</span> <small class="ven">EN</small></a><a href="/sqlite/" hreflang="en"><span>SQLite</span> <small class="ven">EN</small></a><a href="/archives/" hreflang="en"><span>Архивы</span> <small class="ven">EN</small></a><a href="/contact.html" hreflang="en"><span>Контакты</span> <small class="ven">EN</small></a><a href="/privacy.html" hreflang="en"><span>Конфиден­циальность</span> <small class="ven">EN</small></a></div></div>
+</div></div><script type="module" src="/assets/account.js"></script></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/ru/net-hands/">Интернет своими руками</a> · урок 18 / 18</p>
+<h1>Файрвол: кого впускать</h1>
+<p class="lead">Роутер открывает любую дверь в обе стороны. Сегодня ты научишь его сначала спрашивать, кто пришёл.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/hands/firewall.jpg" alt="Вечер, дом со светящимися окнами, перед ним красно-белый шлагбаум и камера." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">Кто здесь живёт, выходит и возвращается. Остальные ждут.</figcaption></figure>
+<div class="ac-story"><p class="who">Зачем это нужно</p><p>Есть поисковики по камерам, котлам и дверным замкам, которые кто-то оставил открытыми на весь интернет. Хозяева чаще всего ни о чём не догадываются. Пять строк в роутере, и твоих среди них не будет.</p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>У вахтёра короткий список. «Кто здесь живёт, может выйти и вернуться. Кто пришёл с улицы без приглашения, остаётся на улице». Он читает список сверху вниз, и решает первая подходящая строка.</p></div>
+<div class="ac-tiny"><p>Политика <code>drop</code>: запрещено всё. И два исключения: ответы на наши собственные вопросы и всё, что идёт из <code>lan</code>.</p></div>
+<h2>Три цепочки</h2><p><code>input</code> — то, что пришло к самому роутеру. <code>forward</code> — сквозь роутер, с одной стороны на другую. <code>output</code> — от самого роутера. Для дома важнее всего <code>forward</code>.</p><h2>established</h2><p>Файрвол помнит разговоры. <code>ct state established,related accept</code> значит: ответы в разговоре, который начали мы, пропускать. Без этой строки никто не открыл бы ни одной страницы.</p><h2>drop или reject</h2><p><code>drop</code> молча выбрасывает, и чужак ждёт. <code>reject</code> отвечает «нельзя». Внутри дома вежливее <code>reject</code>, а наружу обычно ставят <code>drop</code>.</p><h2>NAT — это не стена</h2><p>NAT прячет адреса, но ничего не запрещает. Сосед на линии того же провайдера может отправить пакет прямо на <code>192.168.1.50</code>, если назначит твой роутер своим шлюзом. Ты увидишь это в первом же шаге.</p><h2>Команды этого урока</h2><dl class="ac-cmds"><div><dt><code>nft add table inet wall</code></dt><dd>таблица для наших правил</dd></div><div><dt><code>nft add chain inet wall forward '{ type filter hook forward priority 0; policy drop; }'</code></dt><dd>сквозь роутер больше ничего не проходит</dd></div><div><dt><code>nft add rule inet wall forward ct state established,related accept</code></dt><dd>ответы на наши вопросы</dd></div><div><dt><code>nft add rule inet wall forward iifname lan accept</code></dt><dd>всё, что идёт из дома</dd></div><div><dt><code>nft -a list ruleset</code></dt><dd>показать правила с номерами</dd></div></dl>
+<div class="ac-remember"><p>Сначала запрети всё, потом разреши нужное.</p></div>
+<p class="ac-can">Закрыть дом так, чтобы жильцы ничего не заметили. Дальше — то, что за розеткой: модем и провайдер.</p></div>
+<h2>Попробуй сам</h2>
+<div id="ac-widget"><noscript>Для этой части нужен JavaScript.</noscript></div>
+<h2>Задания</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Запомни: <strong>Сначала запрети всё, потом разреши нужное.</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/ru/net-hands/nat/">← NAT: целая семья за одним номером</a><a class="btn primary" href="/academy/ru/net-hands/">К финалу курса →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "net-hands", "slug": "firewall", "badge": "Стой, кто идёт?", "bonus": 50, "widget": {"name": "l0-machine", "opts": {"title": "Камера в детской", "net": {"n": {"anna": {"k": "pc", "s": "ip addr add 192.168.1.10/24 dev eth0; ip route add default via 192.168.1.1"}, "camera": {"k": "server", "s": "ip addr add 192.168.1.50/24 dev eth0; ip route add default via 192.168.1.1; mkdir -p /srv/www; echo \"CAMERA: the baby is asleep\" > /srv/www/index.html; httpd -p 80 -h /srv/www"}, "sw": {"k": "dumb", "p": 4}, "router": {"k": "router", "p": ["lan", "wan"], "s": "ip addr add 192.168.1.1/24 dev lan; ip addr add 203.0.113.2/24 dev wan; nft add table ip nat; nft add chain ip nat post '{ type nat hook postrouting priority 100; }'; nft add rule ip nat post oifname wan masquerade; nft add chain ip nat pre '{ type nat hook prerouting priority -100; }'; echo router > /etc/hostname; mkdir -p /srv/www; echo 'ROUTER SETTINGS' > /srv/www/index.html; httpd -p 80 -h /srv/www"}, "stranger": {"k": "pc", "s": "ip addr add 203.0.113.66/24 dev eth0; ip route add 192.168.1.0/24 via 203.0.113.2; mkdir -p /srv/www; echo \"a page somewhere on the internet\" > /srv/www/index.html; httpd -p 80 -h /srv/www"}}, "at": "anna camera / sw / router / stranger", "w": ["anna.0 sw.1", "camera.0 sw.2", "sw.3 router.lan", "router.wan stranger.0"]}, "steps": [{"t": "Чужой заглядывает", "say": "<code>stranger</code> — сосед на линии того же провайдера. Он назначил твой роутер своим шлюзом. Пусть он откроет <code>http://192.168.1.50/</code>, камеру в детской.", "goals": ["said stranger: CAMERA"], "goal_text": ["он видит камеру"], "sol": ["stranger: wget -q -T 2 -O - http://192.168.1.50/"], "done": "NAT был включён и не помог. Роутер просто передал пакет дальше, это его работа.", "do": true}, {"t": "Закрой проход", "say": "Запрети всё, что идёт сквозь роутер, и разреши две вещи: ответы в наших разговорах и всё, что идёт из <code>lan</code>. Потом чужак пробует снова.", "goals": ["sh router: nft list ruleset | grep -q \"hook forward.*policy drop\"", "sh router: nft list ruleset | grep -q \"ct state established,related accept\"", "said stranger: timed out|can.t connect"], "goal_text": ["проход закрыт", "ответам можно", "чужак ждёт напрасно"], "sol": ["router: nft add table inet wall", "router: nft add chain inet wall forward '{ type filter hook forward priority 0; policy drop; }'", "router: nft add rule inet wall forward ct state established,related accept", "router: nft add rule inet wall forward iifname lan accept", "~stranger: wget -q -T 2 -O - http://192.168.1.50/"], "done": "Тишина. Он даже не узнает, есть ли здесь камера.", "do": true, "err": true}, {"t": "А те, кто внутри?", "say": "Стена, через которую и сам не выйдешь, — это тюрьма. Проверь, что Анна по-прежнему выходит наружу: <code>http://203.0.113.66/</code>.", "goals": ["said anna: somewhere on the internet"], "goal_text": ["страница у Анны открывается"], "sol": ["anna: wget -q -T 3 -O - http://203.0.113.66/"], "done": "Её вопрос пришёл из <code>lan</code>, а ответ относится к её разговору. Понадобились обе строки.", "do": true}, {"t": "Сам роутер", "say": "Чужак может открыть и настройки самого роутера: <code>http://203.0.113.2/</code>. Это другая цепочка, <code>input</code>. Впускай только ответы и то, что приходит не через <code>wan</code>.", "goals": ["sh router: nft list ruleset | grep -q \"hook input.*policy drop\"", "sh anna: wget -q -T 2 -O - http://192.168.1.1/ | grep -q SETTINGS", "sh stranger: ! wget -q -T 2 -O - http://203.0.113.2/"], "goal_text": ["закрыт и сам роутер", "из дома настройки по-прежнему открываются", "а снаружи нет"], "sol": ["router: nft add chain inet wall input '{ type filter hook input priority 0; policy drop; }'", "router: nft add rule inet wall input ct state established,related accept", "router: nft add rule inet wall input iifname != wan accept"], "done": "Пароли у роутеров часто одинаковые на целую серию. Поэтому лучше, чтобы снаружи этой страницы вообще никто не видел.", "do": true, "time": 25}, {"t": "Одно окошко", "say": "Бабушка хочет смотреть камеру из своего дома. Открой ровно одну дверь: кто пришёл на порт <code>8080</code> роутера, того веди к камере, <code>192.168.1.50:80</code>. Цепочка <code>pre</code> для этого уже есть.", "goals": ["sh stranger: wget -q -T 2 -O - http://203.0.113.2:8080/ | grep -q CAMERA", "sh stranger: ! wget -q -T 2 -O - http://192.168.1.50/"], "goal_text": ["камера видна на порту 8080", "а напрямую по-прежнему нет"], "sol": ["router: nft add rule ip nat pre iifname wan tcp dport 8080 dnat to 192.168.1.50:80", "router: nft add rule inet wall forward ct status dnat accept"], "done": "Работает, но теперь окошко открыто для всех, а не только для бабушки. Лучше VPN: тогда никто, кроме неё, не войдёт. О нём будет отдельный урок.", "do": true, "time": 25}]}, "points": 30, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "Может ли кто-то снаружи открыть камеру в доме?", "hint": "Прочитай слово после <code>policy</code>.", "explain": "Два прекрасных правила, а в конце открытые ворота: <code>policy accept</code>. Это самая частая ошибка.", "level": 1, "b": {"term": "router:~# nft list ruleset\ntable inet wall {\n  chain forward {\n    type filter hook forward priority filter; policy accept;\n    ct state established,related accept\n    iifname \"lan\" accept\n  }\n}", "tips": [["policy", "Что будет со всем, что не подошло ни к одной строке?"], ["established", "Ответы разрешены."], ["iifname", "Всё из дома разрешено."]]}, "options": ["Да", "Нет"], "digest": "da4b67039c7ca8ed14115bb85bc65f336f31da1753be32d6e411519e5998c971"}, {"id": "t2", "type": "choice", "points": 10, "q": "Почему никто не попадает на веб-сервер, порт 80?", "hint": "Список читают сверху вниз, и решает первая подходящая строка.", "level": 2, "b": {"term": "server:~# nft list chain inet wall input\nchain input {\n  type filter hook input priority filter; policy drop;\n  ct state established,related accept\n  tcp dport 22 accept\n  drop\n  tcp dport 80 accept\n}", "tips": [["dport 22", "Порту 22 можно."], ["  drop", "Здесь выбрасывается всё, что осталось."], ["dport 80", "Порту 80 можно, если он вообще сюда дойдёт."]]}, "options": ["Порт 80 нигде не разрешён", "Строка с drop стоит выше", "Сервер выключен"], "digest": "db173f70f00030155c9a3fecdb7e6fb188fef6bd5e1643227de8398c5617e771"}, {"id": "t3", "type": "net", "points": 25, "q": "Защити сервер <code>srv</code>: снаружи должна быть доступна только веб-страница (TCP, порт 80), всё остальное закрыто, и ping тоже. Но сам сервер должен по-прежнему уметь спрашивать: он должен доставать до <code>10.9.0.2</code>.", "hint": "Цепочка <code>input</code> с политикой <code>drop</code>, потом исключения. Не забудь про ответы на вопросы самого сервера: <code>ct state established,related accept</code>.", "explain": "Четыре строки. Сервер с ними безопаснее, чем с сотней запрещённых портов: что не разрешили, то закрыто, и завтра тоже.", "level": 2, "b": {"net": {"n": {"srv": {"k": "server", "s": "ip addr add 10.9.0.1/24 dev eth0; mkdir -p /srv/www; echo \"hello\" > /srv/www/index.html; httpd -p 80 -h /srv/www; echo secret > /srv/secret.txt; (while true; do nc -l -p 2323 < /srv/secret.txt; done) > /dev/null 2>&1 &"}, "pc": {"k": "pc", "s": "ip addr add 10.9.0.2/24 dev eth0"}}, "at": "srv / pc", "w": ["srv.0 pc.0"]}}, "goals": [["sh pc: wget -q -T 2 -O - http://10.9.0.1/ | grep -q hello", "страница открывается"], ["sh pc: ! ping -c 1 -W 1 10.9.0.1", "на ping снаружи никто не отвечает"], ["sh pc: ! nc -w 1 10.9.0.1 2323 < /dev/null | grep -q secret", "порт 2323 закрыт"], ["sh srv: ping -c 1 -W 1 10.9.0.2", "сам сервер получает ответы"]]}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/ru/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Инструменты безопасности, где всё доказуемо.</p>
+      </div>
+            <div>
+        <div class="colhead">Исправить ошибку</div>
+        <a href="/guides/repair-corrupted-zip/" hreflang="en">Повреждённый ZIP-файл</a>
+        <a href="/guides/zip-file-wont-open/" hreflang="en">ZIP не открывается</a>
+        <a href="/guides/central-directory-not-found/" hreflang="en">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/" hreflang="en">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/" hreflang="en">Unexpected end of archive</a>
+        <a href="/tools/zip-checker/" hreflang="en">Проверить ZIP в браузере</a>
+        <a href="/guides/" hreflang="en">Все руководства</a>
+      </div>
+      <div>
+        <div class="colhead">Продукты</div>
+        <a href="/studio/engine/" hreflang="en">Полный движок — бесплатно в браузере</a>
+        <a href="/engine/" hreflang="en">Как работает движок</a>
+        <a href="/recovery.html" hreflang="en">Проверяемое восстановление ZIP</a>
+        <a href="/mobile.html" hreflang="en">VERAQIS Archiver для Android</a>
+        <a href="/studio/" hreflang="en">VERAQIS Studio (в браузере)</a>
+        <a href="/download.html" hreflang="en">Загрузки и статус релизов</a>
+        <a href="/pricing.html" hreflang="en">Цены</a>
+      </div>
+      <div>
+        <div class="colhead">Доказательства</div>
+        <a href="/reference/evidence-model/" hreflang="en">Модель доказательств</a>
+        <a href="/testing.html" hreflang="en">Журнал тестов</a>
+        <a href="/research/" hreflang="en">Исследования</a>
+        <a href="/formats/zip/" hreflang="en">Справочник по формату ZIP</a>
+        <a href="/formats/" hreflang="en">Все справочники форматов</a>
+        <a href="/play/ru/">Игры о безопасности архивов</a>
+        <a href="/reference/" hreflang="en">Справочник и глоссарий</a>
+        <a href="/reports.html" hreflang="en">Отчёты и проверка</a>
+      </div>
+      <div>
+        <div class="colhead">Компания</div>
+        <a href="/about.html" hreflang="en">О VERAQIS</a>
+        <a href="/contact.html" hreflang="en">Контакты и поддержка</a>
+        <a href="/security.html" hreflang="en">Безопасность</a>
+        <a href="/changelog.html" hreflang="en">Журнал изменений</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · <span class="mono">v0.2.1 beta</span></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Транк: много сетей через один кабель | VERAQIS Academy</title>
+<meta name="description" content="Два этажа, два свича, две сети. Значит, между этажами нужно два кабеля? Нет: каждый кадр получит ярлык со своим номером." />
+<link rel="canonical" href="https://veraqis.tech/academy/ru/net-hands/trunk/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/net-hands/trunk/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/net-hands/trunk/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/net-hands/trunk/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Транк: много сетей через один кабель" />
+<meta property="og:description" content="Два этажа, два свича, две сети. Значит, между этажами нужно два кабеля? Нет: каждый кадр получит ярлык со своим номером." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/ru/net-hands/trunk/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Академия", "item": "https://veraqis.tech/academy/ru/"}, {"@type": "ListItem", "position": 3, "name": "Интернет своими руками", "item": "https://veraqis.tech/academy/ru/net-hands/"}, {"@type": "ListItem", "position": 4, "name": "Транк: много сетей через один кабель", "item": "https://veraqis.tech/academy/ru/net-hands/trunk/"}]}, {"@type": "LearningResource", "name": "Транк: много сетей через один кабель", "description": "Два этажа, два свича, две сети. Значит, между этажами нужно два кабеля? Нет: каждый кадр получит ярлык со своим номером.", "inLanguage": "ru", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Интернет своими руками", "url": "https://veraqis.tech/academy/ru/net-hands/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Перейти к содержимому</a>
+<header class="vh"><nav aria-label="Главное меню">
+<a class="vlogo" href="/ru/" aria-label="VERAQIS, главная"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/ru/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Курсы</span></a><a href="/academy/ru/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D-лаб</span></a><a href="/play/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Игры</span></a><a href="/news/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>Новости</span></a><a href="/tools/" hreflang="en"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Сервисы <small class="ven">EN</small></span></a></div>
+<div class="vactions"><a href="/academy/net-hands/trunk/" hreflang="en" lang="en" aria-label="EN: English version" title="English version">EN</a>
+<a class="vlogin" href="/academy/ru/profile/#login" data-in="Профиль"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9z M3.5 21q0-6 8.5-6t8.5 6"/></svg><span>Войти</span></a>
+<a href="/ru/#catalog" aria-label="Поиск в каталоге"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Меню" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Меню</span></button><a class="vfallback" href="/ru/#catalog">Все</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">Все разделы</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Закрыть">×</button></div><div class="vmenu"><a href="/ru/"><span>Главная</span></a><a href="/ru/#catalog"><span>Найти тему</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Учиться</p><div class="vmenu"><a href="/academy/ru/"><span>Все курсы</span></a><a href="/academy/ru/path/"><span>Путь: уроки и игра</span></a><a href="/academy/ru/computer-zero/lamp-and-bit/"><span>Первый урок</span></a><a href="/academy/ru/qc-lab/lab3d/"><span>3D-лаборатория</span></a><a href="/academy/ru/qc-lab/q100/"><span>Симулятор Q100</span></a><a href="/academy/ru/code/"><span>Код: Python и JavaScript</span></a><a href="/academy/ru/practice/"><span>Задание дня и тренировка</span></a><a href="/academy/ru/profile/"><span>Мой прогресс</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Практика и игры</p><div class="vmenu"><a href="/terminal/ru/"><span>Первый терминал: два компьютера и кабель</span></a><a href="/circuit/ru/"><span>Лаборатория схем: собери и измерь</span></a><a href="/academy/ru/range/"><span>Учебный полигон: сети, контракты, железо</span></a><a href="/play/neon-rift/ru/"><span>Neon Rift</span></a><a href="/play/ru/#arcade"><span>Мини-игры</span></a><a href="/chain/ru/"><span>Тестовый блокчейн</span></a><a href="/chain/ru/requests/"><span>Запросы к блокчейну</span></a><a href="/chain/ru/quantum/"><span>Квантовые атаки на блокчейн</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Сервисы</p><div class="vmenu"><a href="/studio/engine/" hreflang="en"><span>Восстановить файлы</span> <small class="ven">EN</small></a><a href="/contracts/"><span>Условия приёмки</span></a><a href="/contracts/builder/ru/"><span>Бесплатные смарт-контракты</span></a><a href="/contracts/check/ru/"><span>Проверка смарт-контракта</span></a><a href="/mobile.html" hreflang="en"><span>Приложение для Android</span> <small class="ven">EN</small></a><a href="/download.html" hreflang="en"><span>Скачать</span> <small class="ven">EN</small></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Знания и помощь</p><div class="vmenu"><a href="/news/ru/"><span>Новости</span></a><a href="/articles/ru/"><span>Статьи, одна в день</span></a><a href="/guides/" hreflang="en"><span>Инструкции</span> <small class="ven">EN</small></a><a href="/research/" hreflang="en"><span>Исследования</span> <small class="ven">EN</small></a><a href="/docs.html" hreflang="en"><span>Документация</span> <small class="ven">EN</small></a><a href="/sqlite/" hreflang="en"><span>SQLite</span> <small class="ven">EN</small></a><a href="/archives/" hreflang="en"><span>Архивы</span> <small class="ven">EN</small></a><a href="/contact.html" hreflang="en"><span>Контакты</span> <small class="ven">EN</small></a><a href="/privacy.html" hreflang="en"><span>Конфиден­циальность</span> <small class="ven">EN</small></a></div></div>
+</div></div><script type="module" src="/assets/account.js"></script></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/ru/net-hands/">Интернет своими руками</a> · урок 9 / 18</p>
+<h1>Транк: много сетей через один кабель</h1>
+<p class="lead">Два этажа, два свича, две сети. Значит, между этажами нужно два кабеля? Нет: каждый кадр получит ярлык со своим номером.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/hands/trunk.jpg" alt="Два свича, один на столе, другой на полке, соединены одним толстым кабелем." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">Два этажа и один кабель на всех.</figcaption></figure>
+<div class="ac-story"><p class="who">Зачем это нужно</p><p>Так проложена сеть в любом большом здании. От этажа к этажу идёт один толстый кабель, а по нему — офис, гости, телефоны и камеры, и никто никого не видит.</p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>Синие и жёлтые письма едут между домами в одном мешке. Консьерж клеит на каждый конверт цветную точку, а его коллега в другом доме снимает её. Жильцы этих точек никогда не видят.</p></div>
+<div class="ac-tiny"><p>Без ярлыка: 1514 байт. С ярлыком: 1518. Всего четыре байта, и 12 бит из них — номер сети.</p></div>
+<h2>Ярлык</h2><p>По стандарту IEEE 802.1Q в кадр вставляют четыре байта: два говорят «здесь ярлык», а в двух других записан номер сети. Ярлык называют <strong>тегом</strong>.</p><h2>Access и trunk</h2><p>Обычный разъём (access) снимает тег: <code>untagged</code>. Разъём между свичами (trunk) его оставляет. Поэтому на транке номера добавляют без слов <code>pvid untagged</code>.</p><h2>Классическая поломка</h2><p>На одном конце транк пропускает сети 10 и 20, на другом только 10. Двадцатая сеть мертва, а десятая работает. Всегда смотри на оба конца.</p><h2>Команды этого урока</h2><dl class="ac-cmds"><div><dt><code>bridge vlan add dev p4 vid 10</code></dt><dd>пропускать сеть 10 вместе с тегом</dd></div><div><dt><code>tcpdump -n -e -i p4</code></dt><dd>показать и теги</dd></div><div><dt><code>bridge vlan show dev p4</code></dt><dd>что пропускает этот разъём</dd></div></dl>
+<div class="ac-remember"><p>Access снимает тег, trunk оставляет. Оба конца должны знать одни и те же номера.</p></div>
+<p class="ac-can">Пустить несколько сетей по одному кабелю. Дальше: что будет, если кабелей слишком много.</p></div>
+<h2>Попробуй сам</h2>
+<div id="ac-widget"><noscript>Для этой части нужен JavaScript.</noscript></div>
+<h2>Задания</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Запомни: <strong>Access снимает тег, trunk оставляет. Оба конца должны знать одни и те же номера.</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/ru/net-hands/vlan/">← VLAN: из одного свича два</a><a class="btn primary" href="/academy/ru/net-hands/loop/">Кольцо из кабелей: буря и спасение →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "net-hands", "slug": "trunk", "badge": "Двое в одном кабеле", "bonus": 50, "widget": {"name": "l0-machine", "opts": {"title": "Два этажа", "net": {"n": {"anna": {"k": "pc", "s": "ip addr add 192.168.1.1/24 dev eth0"}, "clara": {"k": "pc", "s": "ip addr add 192.168.1.3/24 dev eth0"}, "boris": {"k": "pc", "s": "ip addr add 192.168.1.2/24 dev eth0"}, "dora": {"k": "pc", "s": "ip addr add 192.168.1.4/24 dev eth0"}, "sw1": {"k": "switch", "p": 4, "s": "ip link set br0 type bridge vlan_filtering 1; bridge vlan add dev p1 vid 10 pvid untagged; bridge vlan del dev p1 vid 1; bridge vlan add dev p2 vid 20 pvid untagged; bridge vlan del dev p2 vid 1"}, "sw2": {"k": "switch", "p": 4, "s": "ip link set br0 type bridge vlan_filtering 1; bridge vlan add dev p1 vid 10 pvid untagged; bridge vlan del dev p1 vid 1; bridge vlan add dev p2 vid 20 pvid untagged; bridge vlan del dev p2 vid 1"}}, "at": "anna clara / sw1 sw2 / boris dora", "w": ["anna.0 sw1.p1", "clara.0 sw1.p2", "boris.0 sw2.p1", "dora.0 sw2.p2", "sw1.p4 sw2.p4"]}, "steps": [{"t": "Кабель есть, но…", "say": "Анна (сеть 10) на первом этаже, Борис (тоже 10) на втором. Оба свича уже разделены. Пусть Анна позовёт Бориса, а потом посмотри, какие сети пропускает <code>p4</code>.", "goals": ["said anna: 100% packet loss", "said sw1: p4\\s+1 PVID"], "goal_text": ["ответа нет", "p4 знает только сеть 1"], "sol": ["~anna: ping -c 2 -W 1 192.168.1.2", "sw1: bridge vlan"], "done": "Между этажами проходит только сеть 1, а в ней никого нет.", "do": true}, {"t": "Пропусти обе", "say": "Добавь сети 10 и 20 на <code>p4</code>, на обоих свичах и без слов <code>pvid untagged</code>. Тогда обе пары услышат друг друга: Анна с Борисом, Клара с Дорой.", "goals": ["saw reply sw2>sw1 b=192.168.1.1", "saw reply sw2>sw1 b=192.168.1.3"], "goal_text": ["Борис отвечает Анне", "Дора отвечает Кларе"], "sol": ["sw1: bridge vlan add dev p4 vid 10", "sw1: bridge vlan add dev p4 vid 20", "sw2: bridge vlan add dev p4 vid 10", "sw2: bridge vlan add dev p4 vid 20", "~anna: ping -c 2 192.168.1.2", "~clara: ping -c 2 192.168.1.4"], "done": "Две сети, один кабель, и никто ни с кем не путается.", "do": true}, {"t": "Посмотри на ярлык", "say": "Послушай кабель между свичами: <code>tcpdump -n -e -i p4 icmp</code>. Анна зовёт. Что стоит после слова <code>vlan</code>?", "goals": ["said sw1: vlan 10"], "goal_text": ["ярлык 10 замечен"], "sol": ["sw1&: tcpdump -n -e -i p4 icmp", "wait 1.8", "~anna: ping -c 2 192.168.1.2", "sw1!C"], "done": "У самой Анны этот же пакет без ярлыка, а на кабеле между свичами — с ярлыком.", "do": true}, {"t": "Через стену не перейти", "say": "А может ли Клара теперь достать до Бориса? Они в разных сетях, но на одном кабеле.", "goals": ["said clara: 100% packet loss"], "goal_text": ["Клара до Бориса не достаёт"], "sol": ["~clara: ping -c 2 -W 1 192.168.1.2"], "done": "Медь у них общая, а сеть нет. Свести их может только роутер, и он же может запретить. Скоро дойдём и до него."}]}, "points": 30, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "Сеть 20 между этажами не проходит, а сеть 10 проходит. Где поломка?", "hint": "Сравни оба списка.", "level": 1, "b": {"term": "sw1:~# bridge vlan show dev p4\np4                1 PVID Egress Untagged\n                  10\n                  20\nsw2:~# bridge vlan show dev p4\np4                1 PVID Egress Untagged\n                  10", "tips": [["sw1", "Здесь проходят 1, 10 и 20."], ["sw2", "А здесь?"]]}, "options": ["В кабеле", "На первом свиче", "На втором свиче"], "digest": "19bbd5473f964a7db0835efdc30cb64bbb4de5698d4eeb95b05c6bc321b0ae98"}, {"id": "t2", "type": "input", "points": 10, "q": "На номер в ярлыке отведено 12 бит. Значения 0 и 4095 не используют. Сколько всего может быть сетей?", "hint": "Два в двенадцатой степени, минус два.", "example": "<p>3 бита</p><ol><li>2³ = 8 значений</li><li>минус первое и последнее: <b>6</b></li></ol>", "level": 2, "b": {"term": "09:31:07.44 52:54:00:0a:11:01 > 52:54:00:91:0c:3e, ethertype 802.1Q (0x8100), length 102: vlan 10, p 0, ethertype IPv4", "tips": [["802.1Q", "<code>0x8100</code> — здесь ярлык. За ним <code>vlan 10</code>."]]}, "kind": "num", "digest": "86088cd58a273440c2cc16aea691b775cd07e9a55f88ef5abc43035672112282"}, {"id": "t3", "type": "code", "points": 20, "q": "Прочитай ярлык. <span class=\"c0-more\">В двух байтах ярлыка нижние 12 бит — номер сети, верхние 4 говорят о срочности. Функция получает оба байта одним числом.</span>", "hint": "Оставь нижние 12 бит: & 0x0FFF.", "example": "<p>0xA014</p><ol><li>верхние 4 бита: A</li><li>нижние 12 бит: 014 = <b>20</b></li></ol>", "level": 3, "starter": {"py": "def network(tag):\n    return tag            # допиши эту строку\n\nprint(network(0x000A))\nprint(network(0xA014))\n", "js": "function network(tag) {\n  return tag;            // допиши эту строку\n}\n\nconsole.log(network(0x000A));\nconsole.log(network(0xA014));\n"}, "check": {"fn": "network", "cases": [[[10], 10], [[40980], 20], [[28670], 4094]]}}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/ru/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Инструменты безопасности, где всё доказуемо.</p>
+      </div>
+            <div>
+        <div class="colhead">Исправить ошибку</div>
+        <a href="/guides/repair-corrupted-zip/" hreflang="en">Повреждённый ZIP-файл</a>
+        <a href="/guides/zip-file-wont-open/" hreflang="en">ZIP не открывается</a>
+        <a href="/guides/central-directory-not-found/" hreflang="en">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/" hreflang="en">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/" hreflang="en">Unexpected end of archive</a>
+        <a href="/tools/zip-checker/" hreflang="en">Проверить ZIP в браузере</a>
+        <a href="/guides/" hreflang="en">Все руководства</a>
+      </div>
+      <div>
+        <div class="colhead">Продукты</div>
+        <a href="/studio/engine/" hreflang="en">Полный движок — бесплатно в браузере</a>
+        <a href="/engine/" hreflang="en">Как работает движок</a>
+        <a href="/recovery.html" hreflang="en">Проверяемое восстановление ZIP</a>
+        <a href="/mobile.html" hreflang="en">VERAQIS Archiver для Android</a>
+        <a href="/studio/" hreflang="en">VERAQIS Studio (в браузере)</a>
+        <a href="/download.html" hreflang="en">Загрузки и статус релизов</a>
+        <a href="/pricing.html" hreflang="en">Цены</a>
+      </div>
+      <div>
+        <div class="colhead">Доказательства</div>
+        <a href="/reference/evidence-model/" hreflang="en">Модель доказательств</a>
+        <a href="/testing.html" hreflang="en">Журнал тестов</a>
+        <a href="/research/" hreflang="en">Исследования</a>
+        <a href="/formats/zip/" hreflang="en">Справочник по формату ZIP</a>
+        <a href="/formats/" hreflang="en">Все справочники форматов</a>
+        <a href="/play/ru/">Игры о безопасности архивов</a>
+        <a href="/reference/" hreflang="en">Справочник и глоссарий</a>
+        <a href="/reports.html" hreflang="en">Отчёты и проверка</a>
+      </div>
+      <div>
+        <div class="colhead">Компания</div>
+        <a href="/about.html" hreflang="en">О VERAQIS</a>
+        <a href="/contact.html" hreflang="en">Контакты и поддержка</a>
+        <a href="/security.html" hreflang="en">Безопасность</a>
+        <a href="/changelog.html" hreflang="en">Журнал изменений</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · <span class="mono">v0.2.1 beta</span></p>
+  </div>
+</footer>
+</body>
+</html>

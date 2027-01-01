@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Два кабеля как один: bonding | VERAQIS Academy</title>
+<meta name="description" content="Сервер не должен пропадать из-за одного отошедшего кабеля. Поэтому ему дают два, а для программ они выглядят как один." />
+<link rel="canonical" href="https://veraqis.tech/academy/ru/net-hands/bond/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/net-hands/bond/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/net-hands/bond/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/net-hands/bond/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Два кабеля как один: bonding" />
+<meta property="og:description" content="Сервер не должен пропадать из-за одного отошедшего кабеля. Поэтому ему дают два, а для программ они выглядят как один." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/ru/net-hands/bond/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Академия", "item": "https://veraqis.tech/academy/ru/"}, {"@type": "ListItem", "position": 3, "name": "Интернет своими руками", "item": "https://veraqis.tech/academy/ru/net-hands/"}, {"@type": "ListItem", "position": 4, "name": "Два кабеля как один: bonding", "item": "https://veraqis.tech/academy/ru/net-hands/bond/"}]}, {"@type": "LearningResource", "name": "Два кабеля как один: bonding", "description": "Сервер не должен пропадать из-за одного отошедшего кабеля. Поэтому ему дают два, а для программ они выглядят как один.", "inLanguage": "ru", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Интернет своими руками", "url": "https://veraqis.tech/academy/ru/net-hands/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Перейти к содержимому</a>
+<header class="vh"><nav aria-label="Главное меню">
+<a class="vlogo" href="/ru/" aria-label="VERAQIS, главная"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/ru/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Курсы</span></a><a href="/academy/ru/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D-лаб</span></a><a href="/play/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Игры</span></a><a href="/news/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>Новости</span></a><a href="/tools/" hreflang="en"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Сервисы <small class="ven">EN</small></span></a></div>
+<div class="vactions"><a href="/academy/net-hands/bond/" hreflang="en" lang="en" aria-label="EN: English version" title="English version">EN</a>
+<a class="vlogin" href="/academy/ru/profile/#login" data-in="Профиль"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9z M3.5 21q0-6 8.5-6t8.5 6"/></svg><span>Войти</span></a>
+<a href="/ru/#catalog" aria-label="Поиск в каталоге"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Меню" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Меню</span></button><a class="vfallback" href="/ru/#catalog">Все</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">Все разделы</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Закрыть">×</button></div><div class="vmenu"><a href="/ru/"><span>Главная</span></a><a href="/ru/#catalog"><span>Найти тему</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Учиться</p><div class="vmenu"><a href="/academy/ru/"><span>Все курсы</span></a><a href="/academy/ru/path/"><span>Путь: уроки и игра</span></a><a href="/academy/ru/computer-zero/lamp-and-bit/"><span>Первый урок</span></a><a href="/academy/ru/qc-lab/lab3d/"><span>3D-лаборатория</span></a><a href="/academy/ru/qc-lab/q100/"><span>Симулятор Q100</span></a><a href="/academy/ru/code/"><span>Код: Python и JavaScript</span></a><a href="/academy/ru/practice/"><span>Задание дня и тренировка</span></a><a href="/academy/ru/profile/"><span>Мой прогресс</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Практика и игры</p><div class="vmenu"><a href="/terminal/ru/"><span>Первый терминал: два компьютера и кабель</span></a><a href="/circuit/ru/"><span>Лаборатория схем: собери и измерь</span></a><a href="/academy/ru/range/"><span>Учебный полигон: сети, контракты, железо</span></a><a href="/play/neon-rift/ru/"><span>Neon Rift</span></a><a href="/play/ru/#arcade"><span>Мини-игры</span></a><a href="/chain/ru/"><span>Тестовый блокчейн</span></a><a href="/chain/ru/requests/"><span>Запросы к блокчейну</span></a><a href="/chain/ru/quantum/"><span>Квантовые атаки на блокчейн</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Сервисы</p><div class="vmenu"><a href="/studio/engine/" hreflang="en"><span>Восстановить файлы</span> <small class="ven">EN</small></a><a href="/contracts/"><span>Условия приёмки</span></a><a href="/contracts/builder/ru/"><span>Бесплатные смарт-контракты</span></a><a href="/contracts/check/ru/"><span>Проверка смарт-контракта</span></a><a href="/mobile.html" hreflang="en"><span>Приложение для Android</span> <small class="ven">EN</small></a><a href="/download.html" hreflang="en"><span>Скачать</span> <small class="ven">EN</small></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Знания и помощь</p><div class="vmenu"><a href="/news/ru/"><span>Новости</span></a><a href="/articles/ru/"><span>Статьи, одна в день</span></a><a href="/guides/" hreflang="en"><span>Инструкции</span> <small class="ven">EN</small></a><a href="/research/" hreflang="en"><span>Исследования</span> <small class="ven">EN</small></a><a href="/docs.html" hreflang="en"><span>Документация</span> <small class="ven">EN</small></a><a href="/sqlite/" hreflang="en"><span>SQLite</span> <small class="ven">EN</small></a><a href="/archives/" hreflang="en"><span>Архивы</span> <small class="ven">EN</small></a><a href="/contact.html" hreflang="en"><span>Контакты</span> <small class="ven">EN</small></a><a href="/privacy.html" hreflang="en"><span>Конфиден­циальность</span> <small class="ven">EN</small></a></div></div>
+</div></div><script type="module" src="/assets/account.js"></script></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/ru/net-hands/">Интернет своими руками</a> · урок 11 / 18</p>
+<h1>Два кабеля как один: bonding</h1>
+<p class="lead">Сервер не должен пропадать из-за одного отошедшего кабеля. Поэтому ему дают два, а для программ они выглядят как один.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/hands/bond.jpg" alt="Сервер с двумя кабелями, синим и оранжевым, оба ведут к одному свичу." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">Порвётся один, удержит другой.</figcaption></figure>
+<div class="ac-story"><p class="who">Зачем это нужно</p><p>В дата-центре каждая важная машина висит на двух кабелях, а часто и на двух свичах. Оборвут один во время ремонта, и никто не заметит. Сейчас ты сделаешь так же.</p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>Альпинист висит на двух верёвках. Одна держит, другая идёт рядом свободно. Порвётся первая, и он провалится на ладонь и повиснет на второй.</p></div>
+<div class="ac-tiny"><p><code>eth0</code> + <code>eth1</code> → <code>bond0</code>. Адрес получает только <code>bond0</code>.</p></div>
+<h2>Два способа</h2><p><strong>active-backup</strong>: один работает, другой ждёт. Свичу об этом знать не нужно, поэтому подойдёт любой. <strong>802.3ad (LACP)</strong>: работают оба, и скорость складывается. Для этого нужно настроить и свич.</p><h2>Кто заметит обрыв</h2><p><code>miimon 100</code> значит: проверяй карты каждые 100 миллисекунд. Если одна сообщила <code>NO-CARRIER</code>, её сменяет другая и сразу объявляет всем: «теперь я здесь».</p><h2>Названия</h2><p>В Linux говорят bond, в Cisco — EtherChannel или port-channel, у других — LAG или trunk. Речь об одном и том же.</p><h2>Команды этого урока</h2><dl class="ac-cmds"><div><dt><code>ip link add bond0 type bond mode active-backup miimon 100</code></dt><dd>создать пару</dd></div><div><dt><code>ip link set eth0 down</code></dt><dd>перед вступлением в пару карту выключают</dd></div><div><dt><code>ip link set eth0 master bond0</code></dt><dd>карта вступает в пару</dd></div><div><dt><code>cat /proc/net/bonding/bond0</code></dt><dd>кто сейчас работает?</dd></div></dl>
+<div class="ac-remember"><p>Две карты, одно имя, один адрес. Откажет одна — продолжит другая.</p></div>
+<p class="ac-can">Подключить сервер так, чтобы обрыв кабеля был не страшен. На этом часть про свичи закончена. Дальше выходим с улицы через роутер.</p></div>
+<h2>Попробуй сам</h2>
+<div id="ac-widget"><noscript>Для этой части нужен JavaScript.</noscript></div>
+<h2>Задания</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Запомни: <strong>Две карты, одно имя, один адрес. Откажет одна — продолжит другая.</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/ru/net-hands/loop/">← Кольцо из кабелей: буря и спасение</a><a class="btn primary" href="/academy/ru/net-hands/router/">Роутер: компьютер с двумя картами →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "net-hands", "slug": "bond", "badge": "Двойная верёвка", "bonus": 50, "widget": {"name": "l0-machine", "opts": {"title": "Две верёвки", "net": {"n": {"anna": {"k": "pc", "p": ["eth0", "eth1"]}, "boris": {"k": "pc", "s": "ip addr add 192.168.1.2/24 dev eth0"}, "sw": {"k": "dumb", "p": 5}}, "at": "anna / sw / boris", "w": ["anna.eth0 sw.1", "anna.eth1 sw.2", "boris.0 sw.3"]}, "steps": [{"t": "Создай пару", "say": "У Анны два разъёма. Создай <code>bond0</code>, выключи обе карты и добавь их в пару.", "goals": ["sh anna: [ \"$(cat /sys/class/net/bond0/bonding/mode)\" = \"active-backup 1\" ]", "sh anna: grep -q eth0 /sys/class/net/bond0/bonding/slaves", "sh anna: grep -q eth1 /sys/class/net/bond0/bonding/slaves"], "goal_text": ["bond0 создан", "eth0 в паре", "eth1 в паре"], "sol": ["anna: ip link add bond0 type bond mode active-backup miimon 100", "anna: ip link set eth0 down", "anna: ip link set eth1 down", "anna: ip link set eth0 master bond0", "anna: ip link set eth1 master bond0"], "done": "Теперь две карты отзываются на одно имя.", "do": true}, {"t": "Включи", "say": "Включи <code>bond0</code> и дай ему адрес <code>192.168.1.1/24</code>. Потом позови Бориса.", "goals": ["sh anna: ip -o -4 addr show dev bond0 | grep -q 'inet 192.168.1.1/24 '", "saw reply boris>sw"], "goal_text": ["у bond0 есть адрес", "Борис отвечает"], "sol": ["anna: ip link set bond0 up", "anna: ip addr add 192.168.1.1/24 dev bond0", "~anna: ping -c 2 192.168.1.2"], "done": "Адрес принадлежит паре, а не одной из карт.", "do": true}, {"t": "Кто работает?", "say": "Система рассказывает об этом в файле <code>/proc/net/bonding/bond0</code>. Найди строку <code>Currently Active Slave</code>.", "goals": ["answer"], "goal_text": [], "sol": ["anna: cat /proc/net/bonding/bond0"], "done": "В папке <code>/proc</code> Linux показывает свою внутреннюю жизнь в виде файлов. На диске их нет: они появляются в тот момент, когда ты их читаешь.", "do": true, "ask": {"q": "Какая карта работает прямо сейчас?", "a": "sh anna: cat /sys/class/net/bond0/bonding/active_slave", "no": "<code>eth0</code> или <code>eth1</code>."}}, {"t": "Оборви", "say": "Запусти у Анны <code>ping</code> без числа и вынь именно тот кабель, который работает. Пропадут ли ответы?", "goals": ["saw reply boris>sw 3", "sh anna: grep -q \"MII Status: down\" /proc/net/bonding/bond0", "saw here|ask|call anna>sw 1", "said anna: packets received, [0-2]?[0-9]% packet loss"], "goal_text": ["ответы шли", "один кабель вынут", "его сменил другой", "почти ничего не потеряно"], "sol": ["anna&: ping 192.168.1.2", "wait 3", "out anna.eth0", "wait 3", "anna!C"], "done": "Десятая доля секунды, и работу продолжает вторая карта. А порванный кабель теперь можно искать спокойно.", "hints": ["В конце останови <code>ping</code> кнопкой «Стоп»."], "time": 20}]}, "points": 30, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "Какой кабель нужно заменить?", "hint": "Четырнадцать отказов — это уже не случайность.", "level": 1, "b": {"term": "server:~# cat /proc/net/bonding/bond0\nBonding Mode: fault-tolerance (active-backup)\nCurrently Active Slave: eth1\nSlave Interface: eth0\nMII Status: down\nLink Failure Count: 14\nSlave Interface: eth1\nMII Status: up\nLink Failure Count: 0", "tips": [["Currently Active", "Сейчас работает eth1."], ["down", "Это относится к карте выше: eth0 не работает."], ["14", "eth0 отказывала уже четырнадцать раз."]]}, "options": ["У eth0", "У eth1", "Никакой"], "digest": "da4b67039c7ca8ed14115bb85bc65f336f31da1753be32d6e411519e5998c971"}, {"id": "t2", "type": "choice", "points": 10, "q": "Два кабеля по 1 гигабиту в режиме active-backup. Какая будет скорость?", "hint": "Сколько из них работают одновременно?", "level": 2, "b": {"term": "server:~# head -3 /proc/net/bonding/bond0\nBonding Mode: fault-tolerance (active-backup)\nPrimary Slave: None\nCurrently Active Slave: eth0", "tips": [["active-backup", "Один работает, другой ждёт."], ["Currently", "Данные несёт только eth0."]]}, "options": ["1 гигабит", "2 гигабита", "Полгигабита"], "digest": "83fa9da361465a35fca7c19f0287efd09c46f75923bc1d25157fa173fb2f3360"}, {"id": "t3", "type": "net", "points": 25, "q": "Пару настроили, но стоит вынуть первый кабель, и связь пропадает: вторая карта в пару не вошла. Почини.", "hint": "Перед вступлением в пару карту нужно выключить.", "explain": "От непривязанной запасной верёвки нет толку. Поэтому после настройки хотя бы раз вынь кабель нарочно.", "level": 2, "b": {"net": {"n": {"srv": {"k": "server", "p": ["eth0", "eth1"], "s": "ip link add bond0 type bond mode active-backup miimon 100; ip link set eth0 down; ip link set eth0 master bond0; ip link set bond0 up; ip addr add 192.168.1.1/24 dev bond0"}, "boris": {"k": "pc", "s": "ip addr add 192.168.1.2/24 dev eth0"}, "sw": {"k": "dumb", "p": 5}}, "at": "srv / sw / boris", "w": ["srv.eth0 sw.1", "srv.eth1 sw.2", "boris.0 sw.3"]}}, "goals": [["sh srv: grep -q eth1 /sys/class/net/bond0/bonding/slaves", "eth1 в паре"], ["sh srv: [ \"$(grep -c \"MII Status: up\" /proc/net/bonding/bond0)\" -eq 3 ]", "оба кабеля живые"]]}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/ru/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Инструменты безопасности, где всё доказуемо.</p>
+      </div>
+            <div>
+        <div class="colhead">Исправить ошибку</div>
+        <a href="/guides/repair-corrupted-zip/" hreflang="en">Повреждённый ZIP-файл</a>
+        <a href="/guides/zip-file-wont-open/" hreflang="en">ZIP не открывается</a>
+        <a href="/guides/central-directory-not-found/" hreflang="en">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/" hreflang="en">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/" hreflang="en">Unexpected end of archive</a>
+        <a href="/tools/zip-checker/" hreflang="en">Проверить ZIP в браузере</a>
+        <a href="/guides/" hreflang="en">Все руководства</a>
+      </div>
+      <div>
+        <div class="colhead">Продукты</div>
+        <a href="/studio/engine/" hreflang="en">Полный движок — бесплатно в браузере</a>
+        <a href="/engine/" hreflang="en">Как работает движок</a>
+        <a href="/recovery.html" hreflang="en">Проверяемое восстановление ZIP</a>
+        <a href="/mobile.html" hreflang="en">VERAQIS Archiver для Android</a>
+        <a href="/studio/" hreflang="en">VERAQIS Studio (в браузере)</a>
+        <a href="/download.html" hreflang="en">Загрузки и статус релизов</a>
+        <a href="/pricing.html" hreflang="en">Цены</a>
+      </div>
+      <div>
+        <div class="colhead">Доказательства</div>
+        <a href="/reference/evidence-model/" hreflang="en">Модель доказательств</a>
+        <a href="/testing.html" hreflang="en">Журнал тестов</a>
+        <a href="/research/" hreflang="en">Исследования</a>
+        <a href="/formats/zip/" hreflang="en">Справочник по формату ZIP</a>
+        <a href="/formats/" hreflang="en">Все справочники форматов</a>
+        <a href="/play/ru/">Игры о безопасности архивов</a>
+        <a href="/reference/" hreflang="en">Справочник и глоссарий</a>
+        <a href="/reports.html" hreflang="en">Отчёты и проверка</a>
+      </div>
+      <div>
+        <div class="colhead">Компания</div>
+        <a href="/about.html" hreflang="en">О VERAQIS</a>
+        <a href="/contact.html" hreflang="en">Контакты и поддержка</a>
+        <a href="/security.html" hreflang="en">Безопасность</a>
+        <a href="/changelog.html" hreflang="en">Журнал изменений</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · <span class="mono">v0.2.1 beta</span></p>
+  </div>
+</footer>
+</body>
+</html>

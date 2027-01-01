@@ -7,8 +7,8 @@ const COURSES = {}; const course = (c) => (COURSES[c] ||= import(`./tasks/${c}.j
 export async function sceneOf(uid, kind = 'tasks') { const [c, ...rest] = uid.split('/'); return (await course(c))[kind]?.[rest.join('/')] || null; }
 
 /** Puts the scene of a task into slot. Returns { solved() } or null. */
-export async function mountTask(slot, uid, L, solved) {
-  const make = await sceneOf(uid); if (!make) return null; await K.css();
+export async function mountTask(slot, uid, L, solved, task) {
+  const make = task?.b?.term ? (await import('./screen.js')).screen(task.b) : await sceneOf(uid); if (!make) return null; await K.css();
   const s = make(L, K), el = K.h('div', { class: 'lv lv-task', 'data-uid': uid }, K.h('div', { class: 'lv-body wide' }, s.el)); let turn = 0, seen = false, won = false;
   slot.replaceChildren(el);
   async function run() { const me = ++turn, alive = () => me === turn && el.isConnected; try { if (won) await s.done?.(alive); else if (s.loop) { if (K.calm()) await s.loop(() => false); else while (alive()) { await s.loop(alive); if (alive()) await K.wait(700); } } } catch (e) { console.warn('academy scene', uid, e); } }

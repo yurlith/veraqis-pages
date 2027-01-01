@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Внутри свича: таблица карт | VERAQIS Academy</title>
+<meta name="description" content="У этого свича есть экран и командная строка. Загляни ему в голову: что он знает, с какого времени и что делает, когда кто-то переезжает." />
+<link rel="canonical" href="https://veraqis.tech/academy/ru/net-hands/memory/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/net-hands/memory/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/net-hands/memory/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/net-hands/memory/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Внутри свича: таблица карт" />
+<meta property="og:description" content="У этого свича есть экран и командная строка. Загляни ему в голову: что он знает, с какого времени и что делает, когда кто-то переезжает." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/ru/net-hands/memory/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Академия", "item": "https://veraqis.tech/academy/ru/"}, {"@type": "ListItem", "position": 3, "name": "Интернет своими руками", "item": "https://veraqis.tech/academy/ru/net-hands/"}, {"@type": "ListItem", "position": 4, "name": "Внутри свича: таблица карт", "item": "https://veraqis.tech/academy/ru/net-hands/memory/"}]}, {"@type": "LearningResource", "name": "Внутри свича: таблица карт", "description": "У этого свича есть экран и командная строка. Загляни ему в голову: что он знает, с какого времени и что делает, когда кто-то переезжает.", "inLanguage": "ru", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "Интернет своими руками", "url": "https://veraqis.tech/academy/ru/net-hands/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Перейти к содержимому</a>
+<header class="vh"><nav aria-label="Главное меню">
+<a class="vlogo" href="/ru/" aria-label="VERAQIS, главная"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/ru/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Курсы</span></a><a href="/academy/ru/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D-лаб</span></a><a href="/play/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Игры</span></a><a href="/news/ru/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>Новости</span></a><a href="/tools/" hreflang="en"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Сервисы <small class="ven">EN</small></span></a></div>
+<div class="vactions"><a href="/academy/net-hands/memory/" hreflang="en" lang="en" aria-label="EN: English version" title="English version">EN</a>
+<a class="vlogin" href="/academy/ru/profile/#login" data-in="Профиль"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9z M3.5 21q0-6 8.5-6t8.5 6"/></svg><span>Войти</span></a>
+<a href="/ru/#catalog" aria-label="Поиск в каталоге"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Меню" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Меню</span></button><a class="vfallback" href="/ru/#catalog">Все</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">Все разделы</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Закрыть">×</button></div><div class="vmenu"><a href="/ru/"><span>Главная</span></a><a href="/ru/#catalog"><span>Найти тему</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Учиться</p><div class="vmenu"><a href="/academy/ru/"><span>Все курсы</span></a><a href="/academy/ru/path/"><span>Путь: уроки и игра</span></a><a href="/academy/ru/computer-zero/lamp-and-bit/"><span>Первый урок</span></a><a href="/academy/ru/qc-lab/lab3d/"><span>3D-лаборатория</span></a><a href="/academy/ru/qc-lab/q100/"><span>Симулятор Q100</span></a><a href="/academy/ru/code/"><span>Код: Python и JavaScript</span></a><a href="/academy/ru/practice/"><span>Задание дня и тренировка</span></a><a href="/academy/ru/profile/"><span>Мой прогресс</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Практика и игры</p><div class="vmenu"><a href="/terminal/ru/"><span>Первый терминал: два компьютера и кабель</span></a><a href="/circuit/ru/"><span>Лаборатория схем: собери и измерь</span></a><a href="/academy/ru/range/"><span>Учебный полигон: сети, контракты, железо</span></a><a href="/play/neon-rift/ru/"><span>Neon Rift</span></a><a href="/play/ru/#arcade"><span>Мини-игры</span></a><a href="/chain/ru/"><span>Тестовый блокчейн</span></a><a href="/chain/ru/requests/"><span>Запросы к блокчейну</span></a><a href="/chain/ru/quantum/"><span>Квантовые атаки на блокчейн</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Сервисы</p><div class="vmenu"><a href="/studio/engine/" hreflang="en"><span>Восстановить файлы</span> <small class="ven">EN</small></a><a href="/contracts/"><span>Условия приёмки</span></a><a href="/contracts/builder/ru/"><span>Бесплатные смарт-контракты</span></a><a href="/contracts/check/ru/"><span>Проверка смарт-контракта</span></a><a href="/mobile.html" hreflang="en"><span>Приложение для Android</span> <small class="ven">EN</small></a><a href="/download.html" hreflang="en"><span>Скачать</span> <small class="ven">EN</small></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Знания и помощь</p><div class="vmenu"><a href="/news/ru/"><span>Новости</span></a><a href="/articles/ru/"><span>Статьи, одна в день</span></a><a href="/guides/" hreflang="en"><span>Инструкции</span> <small class="ven">EN</small></a><a href="/research/" hreflang="en"><span>Исследования</span> <small class="ven">EN</small></a><a href="/docs.html" hreflang="en"><span>Документация</span> <small class="ven">EN</small></a><a href="/sqlite/" hreflang="en"><span>SQLite</span> <small class="ven">EN</small></a><a href="/archives/" hreflang="en"><span>Архивы</span> <small class="ven">EN</small></a><a href="/contact.html" hreflang="en"><span>Контакты</span> <small class="ven">EN</small></a><a href="/privacy.html" hreflang="en"><span>Конфиден­циальность</span> <small class="ven">EN</small></a></div></div>
+</div></div><script type="module" src="/assets/account.js"></script></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/ru/net-hands/">Интернет своими руками</a> · урок 7 / 18</p>
+<h1>Внутри свича: таблица карт</h1>
+<p class="lead">У этого свича есть экран и командная строка. Загляни ему в голову: что он знает, с какого времени и что делает, когда кто-то переезжает.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/hands/memory.jpg" alt="Разобранный свич: крышка висит над платой и разъёмами, рядом раскрытая тетрадь." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">Под крышкой компьютер, и он ведёт тетрадь.</figcaption></figure>
+<div class="ac-story"><p class="who">Зачем это нужно</p><p>«В какой разъём воткнут этот принтер?» В офисе на 200 кабелей никто не ползает вдоль стен. Спрашивают свич, и он отвечает одной строкой.</p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>У консьержа есть тетрадь: «зелёное пальто — дверь 3». Вышло пальто из двери 4 — он зачеркнёт тройку. Не видел его пять минут — вырвет страницу.</p></div>
+<div class="ac-tiny"><p><code>52:54:00:91:0c:3e dev p2 master br0</code>: эта карта за разъёмом <code>p2</code>.</p></div>
+<h2>Свич — это компьютер</h2><p>Внутри управляемого свича работает маленький компьютер, очень часто с Linux. Его разъёмы — это сетевые карты, здесь от <code>p1</code> до <code>p4</code>. Они объединены в мост <code>br0</code>. «Мост» — старое название свича.</p><h2>FDB</h2><p>Таблица карт называется FDB. У свичей Cisco это «MAC address table» (<code>show mac address-table</code>), в Linux — <code>bridge fdb</code>. Строки со словом <code>permanent</code> — собственные карты свича. Остальные он выучил сам.</p><h2>300 секунд</h2><p>Если запись не обновлялась 300 секунд, свич её забывает. Это число есть в стандарте IEEE 802.1D, его же использует Linux.</p><h2>Команды этого урока</h2><dl class="ac-cmds"><div><dt><code>bridge link</code></dt><dd>разъёмы свича</dd></div><div><dt><code>bridge fdb show</code></dt><dd>какая карта за каким разъёмом</dd></div><div><dt><code>bridge fdb show | grep -v permanent</code></dt><dd>только то, что выучено</dd></div><div><dt><code>ip -d link show br0</code></dt><dd>настройки моста</dd></div></dl>
+<div class="ac-remember"><p>Свич учится по отправителю и забывает через 300 секунд.</p></div>
+<p class="ac-can">Узнать, за каким разъёмом устройство. Дальше из одного свича получится два.</p></div>
+<h2>Попробуй сам</h2>
+<div id="ac-widget"><noscript>Для этой части нужен JavaScript.</noscript></div>
+<h2>Задания</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Запомни: <strong>Свич учится по отправителю и забывает через 300 секунд.</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/ru/net-hands/switch/">← Хаб и свич: кто кого слышит</a><a class="btn primary" href="/academy/ru/net-hands/vlan/">VLAN: из одного свича два →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "net-hands", "slug": "memory", "badge": "Я тебя помню", "bonus": 50, "widget": {"name": "l0-machine", "opts": {"title": "Тетрадь свича", "net": {"n": {"anna": {"k": "pc", "s": "ip addr add 192.168.1.1/24 dev eth0"}, "boris": {"k": "pc", "s": "ip addr add 192.168.1.2/24 dev eth0"}, "clara": {"k": "pc", "s": "ip addr add 192.168.1.3/24 dev eth0"}, "sw": {"k": "switch", "p": 4}}, "at": "anna boris clara / sw", "w": ["anna.0 sw.p1", "boris.0 sw.p2", "clara.0 sw.p3"]}, "steps": [{"t": "Что в нём есть?", "say": "Перейди к свичу. <code>bridge link</code> перечислит его разъёмы. В одном из них нет кабеля.", "goals": ["answer"], "goal_text": [], "sol": ["sw: bridge link"], "done": "<code>state forwarding</code> — разъём работает. <code>NO-CARRIER</code> и <code>state disabled</code> — там никого.", "do": true, "ask": {"q": "Какой разъём свободен?", "a": "sh sw: bridge link | grep NO-CARRIER | sed 's/^[0-9]*: //;s/:.*//'", "no": "Найди строку со словом <code>NO-CARRIER</code>."}}, {"t": "Кто где?", "say": "Пусть Анна позовёт Бориса. Потом спроси свич, что он выучил.", "goals": ["saw reply boris>sw", "said sw: dev p1 master br0", "said sw: dev p2 master br0"], "goal_text": ["Анна и Борис поговорили", "свич показал разъём Анны", "и разъём Бориса"], "sol": ["~anna: ping -c 2 192.168.1.2", "sw: bridge fdb show | grep -v permanent"], "done": "По строке на каждого, кто говорил. Свичу никто ничего не объяснял, он просто слушал.", "do": true}, {"t": "Анна переезжает", "say": "Вынь кабель Анны из <code>p1</code> и вставь в свободный <code>p4</code>. Анна зовёт снова. Что свич скажет теперь?", "goals": ["wire anna sw.p4", "sh sw: bridge fdb show | grep -v permanent | grep -q 'dev p4'", "said sw: dev p4 master br0"], "goal_text": ["Анна подключена к p4", "свич это понял", "ты увидел это в таблице"], "sol": ["cut sw.p1", "wire anna.0 sw.p4", "wait 0.6", "~anna: ping -c 2 192.168.1.2", "sw: bridge fdb show | grep -v permanent"], "done": "Хватило одного кадра от Анны, и старая запись заменилась. Поэтому ноутбук можно спокойно носить из комнаты в комнату.", "hints": ["Посмотреть таблицу: <code>bridge fdb show | grep -v permanent</code>."]}, {"t": "Найди по номеру", "say": "Тебя спрашивают: «Куда подключено устройство с адресом <code>192.168.1.3</code>?» Сначала узнай у Анны номер карты (<code>ping</code>, потом <code>ip neigh</code>), а затем спроси свич.", "goals": ["answer"], "goal_text": [], "sol": ["~anna: ping -c 1 192.168.1.3", "anna: ip neigh show 192.168.1.3", "sw: bridge fdb show | grep -v permanent"], "done": "От IP-адреса к карте, от карты к разъёму: так находят любое устройство в большом здании.", "hints": ["В таблице свича найди MAC-адрес, который у Анны стоит после <code>lladdr</code>."], "ask": {"q": "В каком разъёме свича оно сидит?", "a": "p3", "no": "Ответ — <code>p</code> с номером."}}]}, "points": 30, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "За каким разъёмом карта <code>52:54:00:77:3b:10</code>?", "hint": "Разъём стоит после <code>dev</code>.", "level": 1, "b": {"term": "switch:~# bridge fdb show | grep -v permanent\n52:54:00:0a:11:01 dev p1 master br0\n52:54:00:91:0c:3e dev p2 master br0\n52:54:00:77:3b:10 dev p4 master br0", "tips": [["0a:11:01", "Карта, потом <code>dev</code> и разъём."], ["91:0c:3e", "Эта за p2."], ["77:3b:10", "Вот она."]]}, "options": ["p1", "p2", "p4"], "digest": "19bbd5473f964a7db0835efdc30cb64bbb4de5698d4eeb95b05c6bc321b0ae98"}, {"id": "t2", "type": "choice", "points": 10, "q": "Сорок карт за одним разъёмом. Что там, скорее всего?", "hint": "У одного компьютера одна карта.", "level": 2, "b": {"term": "switch:~# bridge fdb show | grep -v permanent | grep -c p1\n1\nswitch:~# bridge fdb show | grep -v permanent | grep -c p2\n1\nswitch:~# bridge fdb show | grep -v permanent | grep -c p8\n40", "tips": [["p1", "Одна карта: один компьютер."], ["p8", "Оттуда слышали сорок карт."]]}, "options": ["Очень занятой компьютер", "Ещё один свич", "Сломанный кабель"], "digest": "db173f70f00030155c9a3fecdb7e6fb188fef6bd5e1643227de8398c5617e771"}, {"id": "t3", "type": "net", "points": 25, "q": "В шкафу все кабели одного цвета. Нужно отключить один компьютер: тот, у которого адрес <code>10.0.0.23</code>. Найди его разъём на свиче и вынь именно этот кабель.", "hint": "У свича есть свой адрес, и он сам умеет звать: <code>ping</code>, <code>ip neigh</code>, потом таблица карт.", "explain": "Конечно, можно было подсмотреть на картинке. В настоящем шкафу её нет.", "level": 2, "b": {"net": {"n": {"pc1": {"k": "pc", "s": "ip addr add 10.0.0.21/24 dev eth0"}, "pc2": {"k": "pc", "s": "ip addr add 10.0.0.23/24 dev eth0"}, "pc3": {"k": "pc", "s": "ip addr add 10.0.0.22/24 dev eth0"}, "sw": {"k": "switch", "p": 4, "s": "ip addr add 10.0.0.1/24 dev br0"}}, "at": "pc1 pc2 pc3 / sw", "w": ["pc1.0 sw.p3", "pc2.0 sw.p1", "pc3.0 sw.p2"]}}, "goals": [["nowire sw.p1", "нужный кабель вынут"], ["wire pc1 sw", "pc1 по-прежнему подключён"], ["wire pc3 sw", "pc3 по-прежнему подключён"]]}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/ru/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Инструменты безопасности, где всё доказуемо.</p>
+      </div>
+            <div>
+        <div class="colhead">Исправить ошибку</div>
+        <a href="/guides/repair-corrupted-zip/" hreflang="en">Повреждённый ZIP-файл</a>
+        <a href="/guides/zip-file-wont-open/" hreflang="en">ZIP не открывается</a>
+        <a href="/guides/central-directory-not-found/" hreflang="en">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/" hreflang="en">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/" hreflang="en">Unexpected end of archive</a>
+        <a href="/tools/zip-checker/" hreflang="en">Проверить ZIP в браузере</a>
+        <a href="/guides/" hreflang="en">Все руководства</a>
+      </div>
+      <div>
+        <div class="colhead">Продукты</div>
+        <a href="/studio/engine/" hreflang="en">Полный движок — бесплатно в браузере</a>
+        <a href="/engine/" hreflang="en">Как работает движок</a>
+        <a href="/recovery.html" hreflang="en">Проверяемое восстановление ZIP</a>
+        <a href="/mobile.html" hreflang="en">VERAQIS Archiver для Android</a>
+        <a href="/studio/" hreflang="en">VERAQIS Studio (в браузере)</a>
+        <a href="/download.html" hreflang="en">Загрузки и статус релизов</a>
+        <a href="/pricing.html" hreflang="en">Цены</a>
+      </div>
+      <div>
+        <div class="colhead">Доказательства</div>
+        <a href="/reference/evidence-model/" hreflang="en">Модель доказательств</a>
+        <a href="/testing.html" hreflang="en">Журнал тестов</a>
+        <a href="/research/" hreflang="en">Исследования</a>
+        <a href="/formats/zip/" hreflang="en">Справочник по формату ZIP</a>
+        <a href="/formats/" hreflang="en">Все справочники форматов</a>
+        <a href="/play/ru/">Игры о безопасности архивов</a>
+        <a href="/reference/" hreflang="en">Справочник и глоссарий</a>
+        <a href="/reports.html" hreflang="en">Отчёты и проверка</a>
+      </div>
+      <div>
+        <div class="colhead">Компания</div>
+        <a href="/about.html" hreflang="en">О VERAQIS</a>
+        <a href="/contact.html" hreflang="en">Контакты и поддержка</a>
+        <a href="/security.html" hreflang="en">Безопасность</a>
+        <a href="/changelog.html" hreflang="en">Журнал изменений</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · <span class="mono">v0.2.1 beta</span></p>
+  </div>
+</footer>
+</body>
+</html>

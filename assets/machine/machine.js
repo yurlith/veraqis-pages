@@ -1,7 +1,7 @@
-// The computer round the processor: memory, two serial lines, an interrupt controller (PLIC), four network cards (virtio-net) and the firmware the kernel asks for time, text and switching off.
+// The computer round the processor: memory, four serial lines (the screen, the helper of the lesson, a modem, one spare), an interrupt controller (PLIC), eight network cards (virtio-net) and the firmware the kernel asks for time, text and switching off.
 // Addresses as on QEMU's "virt" board, so the same kernel runs there too. Written from the PLIC, 16550 and virtio 1.2 documents.
 import { Cpu } from './cpu.js';
-export const RAM = 0x80000000, UART = [0x10000000, 0x10009000], NETS = 4;
+export const RAM = 0x80000000, UART = [0x10000000, 0x10009000, 0x1000a000, 0x1000b000], NETS = 8;
 /** out(line, text bytes), frame(card, Uint8Array) are called when the machine says something on a serial line or sends a frame. */
 export function Machine({ mb = 32, macs = [], out = () => {}, frame = () => {}, clock = () => performance.now() }) {
   const ram = new ArrayBuffer(mb << 20), m8 = new Uint8Array(ram), m16 = new Uint16Array(ram), m32 = new Uint32Array(ram); let t0 = clock(), ticks0 = 0; const now = () => ticks0 + Math.floor((clock() - t0) * 1e4);
@@ -11,7 +11,7 @@ export function Machine({ mb = 32, macs = [], out = () => {}, frame = () => {}, 
   const plicRead = (a) => { if (a < 0x80) return plic.prio[a >> 2]; if (a === 0x1000) return plic.level; if (a === 0x2000) return plic.enable; if (a === 0x200000) return plic.limit; if (a === 0x200004) { const k = best(); if (k) { plic.busy |= 1 << k; ask(); } return k; } return 0; };
   const plicWrite = (a, v) => { if (a < 0x80) plic.prio[a >> 2] = v; else if (a === 0x2000) plic.enable = v; else if (a === 0x200000) plic.limit = v; else if (a === 0x200004) plic.busy &= ~(1 << v); ask(); };
   // ---------------------------------------------------------------- serial lines
-  const uart = UART.map((_, i) => ({ i, irq: [10, 11][i], in: [], buf: [], ier: 0, lcr: 0, mcr: 0, scr: 0, dl: 1, thre: false }));
+  const uart = UART.map((_, i) => ({ i, irq: 10 + i, in: [], buf: [], ier: 0, lcr: 0, mcr: 0, scr: 0, dl: 1, thre: false }));
   const uartIrq = (u) => line(u.irq, (u.ier & 1 && u.in.length > 0) || (u.ier & 2 && u.thre)), uartOut = (u) => { if (u.buf.length) { out(u.i, Uint8Array.from(u.buf)); u.buf = []; } };
   const uartRead = (u, a) => { switch (a) { case 0: if (u.lcr & 128) return u.dl & 255; { const v = u.in.length ? u.in.shift() : 0; uartIrq(u); return v; } case 1: return u.lcr & 128 ? u.dl >> 8 : u.ier; case 2: if (u.ier & 1 && u.in.length) return 0xc4; if (u.ier & 2 && u.thre) { u.thre = false; uartIrq(u); return 0xc2; } return 0xc1; case 3: return u.lcr; case 4: return u.mcr; case 5: return 0x60 | (u.in.length ? 1 : 0); case 6: return 0xb0; default: return u.scr; } };
   const uartWrite = (u, a, v) => { switch (a) { case 0: if (u.lcr & 128) u.dl = (u.dl & 0xff00) | v; else { u.buf.push(v); u.thre = true; uartIrq(u); if (u.buf.length > 4000) uartOut(u); } break; case 1: if (u.lcr & 128) u.dl = (u.dl & 255) | v << 8; else { if (v & 2 && !(u.ier & 2)) u.thre = true; u.ier = v & 15; uartIrq(u); } break; case 3: u.lcr = v; break; case 4: u.mcr = v; break; case 7: u.scr = v; break; default: } };
@@ -31,8 +31,8 @@ export function Machine({ mb = 32, macs = [], out = () => {}, frame = () => {}, 
   // ---------------------------------------------------------------- the bus and the firmware
   const dev = {
     now, pending: () => hot,
-    read(p, size) { if (p >= 0x10000000 && p < 0x10000008) return uartRead(uart[0], p & 7); if (p >= 0x10009000 && p < 0x10009008) return uartRead(uart[1], p & 7); if (p >= 0x10001000 && p < 0x10001000 + NETS * 0x1000) return netRead(nets[(p >>> 12) - 0x10001], p & 0xfff, size); if (p >= 0x0c000000 && p < 0x10000000) return plicRead(p - 0x0c000000) | 0; return p >= 0x10001000 && p < 0x10009000 ? 0 : null; },
-    write(p, v, size) { if (p >= 0x10000000 && p < 0x10000008) uartWrite(uart[0], p & 7, v & 255); else if (p >= 0x10009000 && p < 0x10009008) uartWrite(uart[1], p & 7, v & 255); else if (p >= 0x10001000 && p < 0x10001000 + NETS * 0x1000) netWrite(nets[(p >>> 12) - 0x10001], p & 0xfff, v); else if (p >= 0x0c000000 && p < 0x10000000) plicWrite(p - 0x0c000000, v >>> 0); else return p >= 0x10001000 && p < 0x10009000; void size; return true; },
+    read(p, size) { if (p >= 0x10000000 && p < 0x10000008) return uartRead(uart[0], p & 7); if (p >= 0x10009000 && p < 0x1000c000) return (p & 0xfff) < 8 ? uartRead(uart[(p >>> 12) - 0x10008], p & 7) : 0; if (p >= 0x10001000 && p < 0x10001000 + NETS * 0x1000) return netRead(nets[(p >>> 12) - 0x10001], p & 0xfff, size); if (p >= 0x0c000000 && p < 0x10000000) return plicRead(p - 0x0c000000) | 0; return p >= 0x10001000 && p < 0x10009000 ? 0 : null; },
+    write(p, v, size) { if (p >= 0x10000000 && p < 0x10000008) uartWrite(uart[0], p & 7, v & 255); else if (p >= 0x10009000 && p < 0x1000c000) { if ((p & 0xfff) < 8) uartWrite(uart[(p >>> 12) - 0x10008], p & 7, v & 255); } else if (p >= 0x10001000 && p < 0x10001000 + NETS * 0x1000) netWrite(nets[(p >>> 12) - 0x10001], p & 0xfff, v); else if (p >= 0x0c000000 && p < 0x10000000) plicWrite(p - 0x0c000000, v >>> 0); else return p >= 0x10001000 && p < 0x10009000; void size; return true; },
     sbi(x, c) {
       const ext = x[17], fn = x[16], a0 = x[10], a1 = x[11]; let err = 0, val = 0;
       if (ext === 0x10) { val = [0x02000000, 0x5651, 1, [0x10, 0x54494d45, 0x53525354, 0x4442434e].includes(a0) ? 1 : 0, 0, 0, 0][fn] ?? 0; } else if (ext === 0x54494d45) { c.timer = (a1 >>> 0) * 4294967296 + (a0 >>> 0); } else if (ext === 0x53525354) { dev.off?.(a0); return 'off'; }
@@ -45,7 +45,7 @@ export function Machine({ mb = 32, macs = [], out = () => {}, frame = () => {}, 
     put(bytes, p) { m8.set(bytes, at(p)); },
     start(pc, dtb) { cpu.x.fill(0); cpu.x[11] = dtb | 0; cpu.pc = pc; },
     /** Lets the machine work for at most ms milliseconds. Returns how long it may sleep: 0 if it still has something to do. */
-    work(ms) { const end = clock() + ms; let idle = false; do { idle = cpu.run(4000); if (idle && !cpu.c.off && cpu.waiting() & cpu.c.sie) idle = false; } while (!idle && clock() < end); uartOut(uart[0]); uartOut(uart[1]); return !idle ? 0 : cpu.c.off ? Infinity : Math.max(0.05, Math.min(1000, (cpu.c.timer - now()) / 1e4)); },
+    work(ms) { const end = clock() + ms; let idle = false; do { idle = cpu.run(4000); if (idle && !cpu.c.off && cpu.waiting() & cpu.c.sie) idle = false; } while (!idle && clock() < end); for (const u of uart) uartOut(u); return !idle ? 0 : cpu.c.off ? Infinity : Math.max(0.05, Math.min(1000, (cpu.c.timer - now()) / 1e4)); },
     type(l, bytes) { const u = uart[l]; for (const b of bytes) u.in.push(b); uartIrq(u); },
     receive(i, f) { const n = nets[i]; if (!n.up || !(n.status & 4)) return; n.wait.push(f); fill(n); },
     link(i, up) { const n = nets[i]; if (n.up === up) return; n.up = up; n.gen++; if (n.status & 4) { n.isr |= 2; line(n.irq, true); } },

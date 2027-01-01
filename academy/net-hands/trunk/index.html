@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Trunk: many networks through one cable | VERAQIS Academy</title>
+<meta name="description" content="Two floors, two switches, two networks. Do you need two cables between the floors? No: each frame gets a label with its number." />
+<link rel="canonical" href="https://veraqis.tech/academy/net-hands/trunk/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/net-hands/trunk/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/net-hands/trunk/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/net-hands/trunk/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Trunk: many networks through one cable" />
+<meta property="og:description" content="Two floors, two switches, two networks. Do you need two cables between the floors? No: each frame gets a label with its number." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/net-hands/trunk/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Academy", "item": "https://veraqis.tech/academy/"}, {"@type": "ListItem", "position": 3, "name": "The internet, hands on", "item": "https://veraqis.tech/academy/net-hands/"}, {"@type": "ListItem", "position": 4, "name": "Trunk: many networks through one cable", "item": "https://veraqis.tech/academy/net-hands/trunk/"}]}, {"@type": "LearningResource", "name": "Trunk: many networks through one cable", "description": "Two floors, two switches, two networks. Do you need two cables between the floors? No: each frame gets a label with its number.", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "The internet, hands on", "url": "https://veraqis.tech/academy/net-hands/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header class="vh"><nav aria-label="Main">
+<a class="vlogo" href="/" aria-label="VERAQIS home"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Courses</span></a><a href="/academy/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D Lab</span></a><a href="/play/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Games</span></a><a href="/news/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>News</span></a><a href="/tools/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Tools</span></a></div>
+<div class="vactions"><a href="/academy/ru/net-hands/trunk/" hreflang="ru" lang="ru" aria-label="RU: Русская версия" title="Русская версия">RU</a>
+<a class="vlogin" href="/academy/profile/#login" data-in="Profile"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9z M3.5 21q0-6 8.5-6t8.5 6"/></svg><span>Sign in</span></a>
+<a href="/#catalog" aria-label="Search catalog"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Menu" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button><a class="vfallback" href="/#catalog">All</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">All sections</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Close">×</button></div><div class="vmenu"><a href="/"><span>Home</span></a><a href="/#catalog"><span>Find a topic</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Learn</p><div class="vmenu"><a href="/academy/"><span>All courses</span></a><a href="/academy/path/"><span>The path: lessons and game</span></a><a href="/academy/computer-zero/lamp-and-bit/"><span>First lesson</span></a><a href="/academy/qc-lab/lab3d/"><span>3D lab</span></a><a href="/academy/qc-lab/q100/"><span>Q100 simulator</span></a><a href="/academy/code/"><span>Code: Python and JavaScript</span></a><a href="/academy/practice/"><span>Daily tasks and practice</span></a><a href="/academy/profile/"><span>My progress</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Practise and play</p><div class="vmenu"><a href="/terminal/"><span>First terminal: two computers, one cable</span></a><a href="/circuit/"><span>Circuit lab: build and measure</span></a><a href="/academy/range/"><span>The proving ground: networks, contracts, hardware</span></a><a href="/play/neon-rift/"><span>Neon Rift</span></a><a href="/play/#arcade"><span>Mini-games</span></a><a href="/chain/"><span>Test blockchain</span></a><a href="/chain/requests/"><span>Ask a blockchain</span></a><a href="/chain/quantum/"><span>Quantum attacks on blockchains</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Tools</p><div class="vmenu"><a href="/studio/engine/"><span>Recover files</span></a><a href="/contracts/" hreflang="ru"><span>Contracts</span> <small class="ven">RU / DE</small></a><a href="/contracts/builder/"><span>Free smart contracts</span></a><a href="/contracts/check/"><span>Check a smart contract</span></a><a href="/mobile.html"><span>Android app</span></a><a href="/download.html"><span>Downloads</span></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Knowledge and help</p><div class="vmenu"><a href="/news/"><span>News</span></a><a href="/articles/"><span>Articles, one a day</span></a><a href="/guides/"><span>Guides</span></a><a href="/research/"><span>Research</span></a><a href="/docs.html"><span>Documentation</span></a><a href="/sqlite/"><span>SQLite</span></a><a href="/archives/"><span>Archives</span></a><a href="/contact.html"><span>Contact</span></a><a href="/privacy.html"><span>Privacy</span></a></div></div>
+</div></div><script type="module" src="/assets/account.js"></script></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/net-hands/">The internet, hands on</a> · lesson 9 / 18</p>
+<h1>Trunk: many networks through one cable</h1>
+<p class="lead">Two floors, two switches, two networks. Do you need two cables between the floors? No: each frame gets a label with its number.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/hands/trunk.jpg" alt="Two switches, one on the table and one on a shelf, joined by a single thick cable." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">Two floors and one cable for everybody.</figcaption></figure>
+<div class="ac-story"><p class="who">Why you need this</p><p>Every larger building is wired this way. One thick cable goes from floor to floor, and offices, guests, telephones and cameras run through it without seeing each other.</p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>Blue and yellow letters go into one postbag between two houses. On every envelope the concierge sticks a coloured dot, and his colleague peels it off again. The people who live there never see a dot.</p></div>
+<div class="ac-tiny"><p>Without a label: 1514 bytes. With a label: 1518. Four bytes more, 12 bits of them are the number of the network.</p></div>
+<h2>The label</h2><p>The standard IEEE 802.1Q puts four bytes into the frame: two say “here comes a label”, in the other two stands the number of the network. This is called a <strong>tag</strong>.</p><h2>Access and trunk</h2><p>An access port takes the tag off (<code>untagged</code>), a trunk port leaves it on. So on a trunk you add the numbers without the words <code>pvid untagged</code>.</p><h2>A classic fault</h2><p>On one side the trunk lets networks 10 and 20 through, on the other only 10. Then network 20 is dead, and network 10 works. Always look at both ends.</p><h2>Commands of this lesson</h2><dl class="ac-cmds"><div><dt><code>bridge vlan add dev p4 vid 10</code></dt><dd>let network 10 through with its tag</dd></div><div><dt><code>tcpdump -n -e -i p4</code></dt><dd>show the tags as well</dd></div><div><dt><code>bridge vlan show dev p4</code></dt><dd>what this socket lets through</dd></div></dl>
+<div class="ac-remember"><p>Access: the tag comes off. Trunk: the tag stays on. Both ends must know the same numbers.</p></div>
+<p class="ac-can">Carry several networks over one cable. Next: what happens if there is one cable too many.</p></div>
+<h2>Try it</h2>
+<div id="ac-widget"><noscript>This part needs JavaScript.</noscript></div>
+<h2>Tasks</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Keep in mind: <strong>Access: the tag comes off. Trunk: the tag stays on. Both ends must know the same numbers.</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/net-hands/vlan/">← VLAN: one switch becomes two</a><a class="btn primary" href="/academy/net-hands/loop/">A ring of cables: storm and rescue →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "net-hands", "slug": "trunk", "badge": "Two in one cable", "bonus": 50, "widget": {"name": "l0-machine", "opts": {"title": "Two floors", "net": {"n": {"anna": {"k": "pc", "s": "ip addr add 192.168.1.1/24 dev eth0"}, "clara": {"k": "pc", "s": "ip addr add 192.168.1.3/24 dev eth0"}, "boris": {"k": "pc", "s": "ip addr add 192.168.1.2/24 dev eth0"}, "dora": {"k": "pc", "s": "ip addr add 192.168.1.4/24 dev eth0"}, "sw1": {"k": "switch", "p": 4, "s": "ip link set br0 type bridge vlan_filtering 1; bridge vlan add dev p1 vid 10 pvid untagged; bridge vlan del dev p1 vid 1; bridge vlan add dev p2 vid 20 pvid untagged; bridge vlan del dev p2 vid 1"}, "sw2": {"k": "switch", "p": 4, "s": "ip link set br0 type bridge vlan_filtering 1; bridge vlan add dev p1 vid 10 pvid untagged; bridge vlan del dev p1 vid 1; bridge vlan add dev p2 vid 20 pvid untagged; bridge vlan del dev p2 vid 1"}}, "at": "anna clara / sw1 sw2 / boris dora", "w": ["anna.0 sw1.p1", "clara.0 sw1.p2", "boris.0 sw2.p1", "dora.0 sw2.p2", "sw1.p4 sw2.p4"]}, "steps": [{"t": "The cable is in, and yet …", "say": "Anna (network 10) is on the first floor, Boris (also 10) on the second. Both switches are divided already. Let Anna call Boris, and then look which networks <code>p4</code> lets through.", "goals": ["said anna: 100% packet loss", "said sw1: p4\\s+1 PVID"], "goal_text": ["no answer", "p4 knows only network 1"], "sol": ["~anna: ping -c 2 -W 1 192.168.1.2", "sw1: bridge vlan"], "done": "Between the floors only network 1 is let through, and nobody is in it.", "do": true}, {"t": "Let both through", "say": "Add the networks 10 and 20 to <code>p4</code>, on both switches and without <code>pvid untagged</code>. Then both pairs should hear each other: Anna and Boris, Clara and Dora.", "goals": ["saw reply sw2>sw1 b=192.168.1.1", "saw reply sw2>sw1 b=192.168.1.3"], "goal_text": ["Boris answers Anna", "Dora answers Clara"], "sol": ["sw1: bridge vlan add dev p4 vid 10", "sw1: bridge vlan add dev p4 vid 20", "sw2: bridge vlan add dev p4 vid 10", "sw2: bridge vlan add dev p4 vid 20", "~anna: ping -c 2 192.168.1.2", "~clara: ping -c 2 192.168.1.4"], "done": "Two networks, one cable, and nobody gets mixed up.", "do": true}, {"t": "See the label", "say": "Listen on the cable between the switches: <code>tcpdump -n -e -i p4 icmp</code>. Anna calls. What stands behind the word <code>vlan</code>?", "goals": ["said sw1: vlan 10"], "goal_text": ["the label 10 has been seen"], "sol": ["sw1&: tcpdump -n -e -i p4 icmp", "wait 1.8", "~anna: ping -c 2 192.168.1.2", "sw1!C"], "done": "The same packet is without a label at Anna’s computer and with one on the cable between the switches.", "do": true}, {"t": "Nobody gets across", "say": "And can Clara now reach Boris? They are in different networks, but on the same cable.", "goals": ["said clara: 100% packet loss"], "goal_text": ["Clara does not reach Boris"], "sol": ["~clara: ping -c 2 -W 1 192.168.1.2"], "done": "They share the copper, but not the network. Only a router can bring them together, and it can also forbid it. More about that soon."}]}, "points": 30, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "Network 20 does not get from floor to floor, network 10 does. Where is the fault?", "hint": "Compare the two lists.", "level": 1, "b": {"term": "sw1:~# bridge vlan show dev p4\np4                1 PVID Egress Untagged\n                  10\n                  20\nsw2:~# bridge vlan show dev p4\np4                1 PVID Egress Untagged\n                  10", "tips": [["sw1", "Here 1, 10 and 20 are let through."], ["sw2", "And here?"]]}, "options": ["In the cable", "At switch 1", "At switch 2"], "digest": "19bbd5473f964a7db0835efdc30cb64bbb4de5698d4eeb95b05c6bc321b0ae98"}, {"id": "t2", "type": "input", "points": 10, "q": "In the label 12 bits are reserved for the number. The values 0 and 4095 are not used. How many networks are possible?", "hint": "2 to the power of 12, minus two.", "example": "<p>3 bits</p><ol><li>2³ = 8 values</li><li>minus the first and the last: <b>6</b></li></ol>", "level": 2, "b": {"term": "09:31:07.44 52:54:00:0a:11:01 > 52:54:00:91:0c:3e, ethertype 802.1Q (0x8100), length 102: vlan 10, p 0, ethertype IPv4", "tips": [["802.1Q", "<code>0x8100</code>: here comes a label. Behind it <code>vlan 10</code>."]]}, "kind": "num", "digest": "86088cd58a273440c2cc16aea691b775cd07e9a55f88ef5abc43035672112282"}, {"id": "t3", "type": "code", "points": 20, "q": "Read the label. <span class=\"c0-more\">In the two bytes of the label the lower 12 bits are the number of the network, the upper 4 say how urgent it is. The function gets both bytes as one number.</span>", "hint": "Keep the lower 12 bits: & 0x0FFF.", "example": "<p>0xA014</p><ol><li>upper 4 bits: A</li><li>lower 12 bits: 014 = <b>20</b></li></ol>", "level": 3, "starter": {"py": "def network(tag):\n    return tag            # fix this line\n\nprint(network(0x000A))\nprint(network(0xA014))\n", "js": "function network(tag) {\n  return tag;            // fix this line\n}\n\nconsole.log(network(0x000A));\nconsole.log(network(0xA014));\n"}, "check": {"fn": "network", "cases": [[[10], 10], [[40980], 20], [[28670], 4094]]}}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Proof-first safety tools.</p>
+      </div>
+      <div>
+        <div class="colhead">Fix an error</div>
+        <a href="/guides/repair-corrupted-zip/">Corrupted ZIP file</a>
+        <a href="/guides/zip-file-wont-open/">A ZIP that will not open</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/guides/compressed-zipped-folder-is-invalid/">“Compressed (zipped) Folder is invalid”</a>
+        <a href="/guides/7-zip-errors/">7-Zip error messages</a>
+        <a href="/guides/tar-gz-errors/">tar / gzip: unexpected end of file</a>
+        <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
+        <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Repair a file</div>
+        <a href="/engine/structural-repair/">ZIP, TAR, GZIP, ISO repair</a>
+        <a href="/engine/repair-pdf/">Repair a PDF</a>
+        <a href="/engine/recover-office-documents/">Recover DOCX, XLSX, PPTX</a>
+        <a href="/engine/recover-sqlite-database/">Recover a SQLite database</a>
+        <a href="/engine/7z-recovery/">Recover a 7z archive</a>
+        <a href="/engine/open-rar-online/">Open a RAR file online</a>
+        <a href="/engine/check-file-integrity/">Check if a file is corrupted</a>
+        <a href="/tools/">All browser tools</a>
+      </div>
+      <div>
+        <div class="colhead">Products</div>
+        <a href="/studio/engine/">Full engine — free in your browser</a>
+        <a href="/engine/">How the engine works</a>
+        <a href="/recovery.html">Verified ZIP recovery</a>
+        <a href="/mobile.html">VERAQIS Archiver for Android</a>
+        <a href="/studio/">VERAQIS Studio (in-browser)</a>
+        <a href="/download.html">Downloads &amp; release status</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <div class="colhead">Evidence</div>
+        <a href="/reference/evidence-model/">Evidence model</a>
+        <a href="/testing.html">Test record</a>
+        <a href="/research/">Research</a>
+        <a href="/formats/zip/">ZIP format reference</a>
+        <a href="/formats/">All format references</a>
+        <a href="/play/">Archive safety games</a>
+        <a href="/reference/">Reference &amp; glossary</a>
+        <a href="/reports.html">Reports &amp; verification</a>
+      </div>
+      <div>
+        <div class="colhead">Company</div>
+        <a href="/about.html">About VERAQIS</a>
+        <a href="/contact.html">Contact / Support</a>
+        <a href="/security.html">Security</a>
+        <a href="/changelog.html">Changelog</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · offline-first, no telemetry · <span class="mono">v0.2.1 beta</span> ·
+      this site is statically hosted and does not upload files or send telemetry.
+      <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>

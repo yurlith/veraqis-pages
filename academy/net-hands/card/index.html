@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>The network card: cable, lamp, MAC address | VERAQIS Academy</title>
+<meta name="description" content="Before computers can talk, there has to be a wire between them and a card at each end that feels it." />
+<link rel="canonical" href="https://veraqis.tech/academy/net-hands/card/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/net-hands/card/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/net-hands/card/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/net-hands/card/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="The network card: cable, lamp, MAC address" />
+<meta property="og:description" content="Before computers can talk, there has to be a wire between them and a card at each end that feels it." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/net-hands/card/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Academy", "item": "https://veraqis.tech/academy/"}, {"@type": "ListItem", "position": 3, "name": "The internet, hands on", "item": "https://veraqis.tech/academy/net-hands/"}, {"@type": "ListItem", "position": 4, "name": "The network card: cable, lamp, MAC address", "item": "https://veraqis.tech/academy/net-hands/card/"}]}, {"@type": "LearningResource", "name": "The network card: cable, lamp, MAC address", "description": "Before computers can talk, there has to be a wire between them and a card at each end that feels it.", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "The internet, hands on", "url": "https://veraqis.tech/academy/net-hands/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header class="vh"><nav aria-label="Main">
+<a class="vlogo" href="/" aria-label="VERAQIS home"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Courses</span></a><a href="/academy/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D Lab</span></a><a href="/play/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Games</span></a><a href="/news/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>News</span></a><a href="/tools/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Tools</span></a></div>
+<div class="vactions"><a href="/academy/ru/net-hands/card/" hreflang="ru" lang="ru" aria-label="RU: Русская версия" title="Русская версия">RU</a>
+<a class="vlogin" href="/academy/profile/#login" data-in="Profile"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9z M3.5 21q0-6 8.5-6t8.5 6"/></svg><span>Sign in</span></a>
+<a href="/#catalog" aria-label="Search catalog"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Menu" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button><a class="vfallback" href="/#catalog">All</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">All sections</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Close">×</button></div><div class="vmenu"><a href="/"><span>Home</span></a><a href="/#catalog"><span>Find a topic</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Learn</p><div class="vmenu"><a href="/academy/"><span>All courses</span></a><a href="/academy/path/"><span>The path: lessons and game</span></a><a href="/academy/computer-zero/lamp-and-bit/"><span>First lesson</span></a><a href="/academy/qc-lab/lab3d/"><span>3D lab</span></a><a href="/academy/qc-lab/q100/"><span>Q100 simulator</span></a><a href="/academy/code/"><span>Code: Python and JavaScript</span></a><a href="/academy/practice/"><span>Daily tasks and practice</span></a><a href="/academy/profile/"><span>My progress</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Practise and play</p><div class="vmenu"><a href="/terminal/"><span>First terminal: two computers, one cable</span></a><a href="/circuit/"><span>Circuit lab: build and measure</span></a><a href="/academy/range/"><span>The proving ground: networks, contracts, hardware</span></a><a href="/play/neon-rift/"><span>Neon Rift</span></a><a href="/play/#arcade"><span>Mini-games</span></a><a href="/chain/"><span>Test blockchain</span></a><a href="/chain/requests/"><span>Ask a blockchain</span></a><a href="/chain/quantum/"><span>Quantum attacks on blockchains</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Tools</p><div class="vmenu"><a href="/studio/engine/"><span>Recover files</span></a><a href="/contracts/" hreflang="ru"><span>Contracts</span> <small class="ven">RU / DE</small></a><a href="/contracts/builder/"><span>Free smart contracts</span></a><a href="/contracts/check/"><span>Check a smart contract</span></a><a href="/mobile.html"><span>Android app</span></a><a href="/download.html"><span>Downloads</span></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Knowledge and help</p><div class="vmenu"><a href="/news/"><span>News</span></a><a href="/articles/"><span>Articles, one a day</span></a><a href="/guides/"><span>Guides</span></a><a href="/research/"><span>Research</span></a><a href="/docs.html"><span>Documentation</span></a><a href="/sqlite/"><span>SQLite</span></a><a href="/archives/"><span>Archives</span></a><a href="/contact.html"><span>Contact</span></a><a href="/privacy.html"><span>Privacy</span></a></div></div>
+</div></div><script type="module" src="/assets/account.js"></script></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/net-hands/">The internet, hands on</a> · lesson 3 / 18</p>
+<h1>The network card: cable, lamp, MAC address</h1>
+<p class="lead">Before computers can talk, there has to be a wire between them and a card at each end that feels it.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/hands/card.jpg" alt="A green network card with a metal socket, beside it an opened plug with eight coloured wires." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">Here the cable ends and the computer begins.</figcaption></figure>
+<div class="ac-story"><p class="who">Why you need this</p><p>“The internet is gone” is most often a cable that has slipped out. Linux says it in one word. Whoever knows this word saves himself an hour.</p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>A network card is a door phone. <code>UP</code> means that you have switched it on. <code>LOWER_UP</code> means that the wire to the neighbour is whole. You need both, and they are not the same.</p></div>
+<div class="ac-tiny"><p><code>52:54:00:1f:a2:07</code> are six pairs of characters. Each pair is a number from 0 to 255, written as <code>00</code> to <code>ff</code>.</p></div>
+<h2>What the line says</h2><p><code>ip link</code> shows every card of the computer. <code>eth0</code>, <code>eth1</code> are sockets for a cable. <code>lo</code> is not a card: that way the computer talks to itself.</p><h2>MAC address</h2><p>Every card has a number of its own. The factory writes it in: the first three pairs belong to the maker. You can give the card another one until the next restart. Phones do this by themselves so that shops cannot recognise them by it.</p><h2>A made-up address must be marked</h2><p>If the second character is <code>2</code>, <code>6</code>, <code>a</code> or <code>e</code>, the address was made up by a person or a program, not in a factory. So <code>02:…</code> can never clash with a bought card.</p><h2>Commands of this lesson</h2><dl class="ac-cmds"><div><dt><code>ip link</code></dt><dd>all network cards</dd></div><div><dt><code>ip link show eth0</code></dt><dd>only this one</dd></div><div><dt><code>ip link set eth0 down</code></dt><dd>switch the card off</dd></div><div><dt><code>ip link set eth0 up</code></dt><dd>switch it on</dd></div><div><dt><code>ip link set eth0 address 02:…</code></dt><dd>another MAC address</dd></div></dl>
+<div class="ac-remember"><p><code>UP</code>: switched on. <code>LOWER_UP</code>: the cable is alive. <code>NO-CARRIER</code>: no live cable.</p></div>
+<p class="ac-can">See in one line whether a cable works. Next: the computers get addresses.</p></div>
+<h2>Try it</h2>
+<div id="ac-widget"><noscript>This part needs JavaScript.</noscript></div>
+<h2>Tasks</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Keep in mind: <strong>UP: switched on. LOWER_UP: the cable is alive. NO-CARRIER: no live cable.</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/net-hands/files/">← Files: write, search, repair</a><a class="btn primary" href="/academy/net-hands/address/">IP address and mask: who lives in my street →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "net-hands", "slug": "card", "badge": "In the socket", "bonus": 50, "widget": {"name": "l0-machine", "opts": {"title": "Two sockets and a wire", "net": {"n": {"anna": {"k": "pc"}, "boris": {"k": "server", "p": ["eth0", "eth1", "eth2"]}}, "at": "anna boris", "w": ["anna.0 boris.1"]}, "steps": [{"t": "One is alive", "say": "Boris has three sockets, and the cable from Anna is in one of them. Do not look at the picture, ask Linux: where does it say <code>LOWER_UP</code>?", "goals": ["answer"], "goal_text": [], "sol": ["boris: ip link"], "done": "In a real server room nobody crawls behind the cabinet. One command tells which socket is connected.", "do": true, "ask": {"q": "Which socket is the cable in?", "a": "sh boris: ip -o link | grep LOWER_UP | grep -v lo: | sed 's/^[0-9]*: //;s/:.*//'", "no": "Look for the line without <code>NO-CARRIER</code>. Its name is <code>eth</code> with a number."}}, {"t": "Another socket", "say": "Move the cable to the last socket: press the occupied one to pull the cable out, then connect Anna with <code>eth2</code> of Boris. Ask <code>ip link</code> again.", "goals": ["wire anna.0 boris.eth2", "said boris: eth2: <[^>]*LOWER_UP"], "goal_text": ["the cable is in eth2", "Linux has noticed it"], "sol": ["cut anna.0", "wire anna.0 boris.eth2", "wait 0.5", "boris: ip link"], "done": "The card feels the other end of the wire by itself. Nothing had to be restarted.", "hints": ["To make a cable, press one free socket, then the other one."]}, {"t": "Off and on", "say": "You can also switch a card off by a command, although the cable is in. Do it at Anna and look.", "goals": ["said anna: eth0: <BROADCAST,MULTICAST>", "sh anna: ip link show eth0 | grep -q LOWER_UP"], "goal_text": ["the word UP has gone", "the card is on again"], "sol": ["anna: ip link set eth0 down", "anna: ip link show eth0", "anna: ip link set eth0 up"], "done": "The plug was in all the time. So “no internet” has two different reasons, and now you can tell them apart.", "do": true}, {"t": "A new number", "say": "Give Anna’s card the address <code>02:00:00:00:00:0a</code>. The <code>02</code> at the beginning says honestly: made up.", "goals": ["sh anna: grep -qi 02:00:00:00:00:0a /sys/class/net/eth0/address"], "goal_text": ["Anna’s card has the new address"], "sol": ["anna: ip link set eth0 address 02:00:00:00:00:0a", "anna: ip link show eth0"], "done": "Until the next start the card lives with its new number. That is why nobody should be let into a network only because of his MAC address: it is easy to change.", "do": true}]}, "points": 30, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "What is wrong with this card?", "hint": "Is <code>UP</code> there? Then it is switched on.", "level": 1, "b": {"term": "server:~# ip link show eth0\n2: eth0: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 state DOWN\n    link/ether 52:54:00:91:0c:3e brd ff:ff:ff:ff:ff:ff", "tips": [["NO-CARRIER", "<code>UP</code> at the end: switched on. <code>NO-CARRIER</code> at the beginning: nothing at the other end of the wire."], ["link/ether", "The MAC address of the card, then the address “to everybody”."]]}, "options": ["It is switched off", "There is no live cable in it", "It is broken"], "digest": "4db5deff3c7938d500eb131ea4e3e8ee09e5a6b60881d343c94faa5e1ae967c7"}, {"id": "t2", "type": "choice", "points": 10, "q": "Which of these addresses was made up and not given by a factory?", "hint": "Made-up ones have 2, 6, a or e as the second character.", "explain": "This is what the address of a phone in a strange Wi-Fi looks like.", "level": 2, "b": {"term": "00:1b:21:3c:9d:f8\nda:a1:19:00:3c:71\n3c:52:82:11:4e:0f", "tips": [["00:1b", "The second character is 0."], ["da:a1", "The second character is a."], ["3c:52", "The second character is c."]]}, "options": ["00:1b:21:3c:9d:f8", "da:a1:19:00:3c:71", "3c:52:82:11:4e:0f"], "digest": "db173f70f00030155c9a3fecdb7e6fb188fef6bd5e1643227de8398c5617e771"}, {"id": "t3", "type": "code", "points": 20, "q": "Made up or from the factory? <span class=\"c0-more\">The first pair of a MAC address is a number. If its bit with the value 2 is set, the address was made up. The function must return true for such addresses.</span>", "hint": "The sign & keeps only the bits that both numbers have.", "example": "<p>da</p><ol><li>da = 218 = 1101 1010</li><li>the bit for 2 is the second from the right: <b>1</b></li></ol>", "level": 3, "starter": {"py": "def madeup(mac):\n    first = int(mac.split(\":\")[0], 16)\n    return False            # fix this line\n\nprint(madeup(\"02:00:00:00:00:0a\"))\nprint(madeup(\"00:1b:21:3c:9d:f8\"))\n", "js": "function madeup(mac) {\n  const first = parseInt(mac.split(\":\")[0], 16);\n  return false;            // fix this line\n}\n\nconsole.log(madeup(\"02:00:00:00:00:0a\"));\nconsole.log(madeup(\"00:1b:21:3c:9d:f8\"));\n"}, "check": {"fn": "madeup", "cases": [[["02:00:00:00:00:0a"], true], [["00:1b:21:3c:9d:f8"], false], [["da:a1:19:00:3c:71"], true], [["3c:52:82:11:4e:0f"], false]]}}, {"id": "t4", "type": "net", "points": 25, "q": "This server has four sockets and two cables. One of the two cards that are connected has been switched off by somebody. Find it and switch it on.", "hint": "In the line of a card that is switched off the word <code>UP</code> is missing altogether.", "explain": "<code>NO-CARRIER</code> is a matter for your hands, a missing <code>UP</code> is a matter for the keyboard.", "level": 2, "b": {"net": {"n": {"anna": {"k": "pc"}, "boris": {"k": "pc"}, "srv": {"k": "server", "p": ["eth0", "eth1", "eth2", "eth3"], "s": "ip link set eth3 down"}}, "at": "anna boris / srv", "w": ["anna.0 srv.1", "boris.0 srv.3"]}}, "goals": [["sh srv: ip link show eth3 | grep -q LOWER_UP", "both connected cards are on"]]}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Proof-first safety tools.</p>
+      </div>
+      <div>
+        <div class="colhead">Fix an error</div>
+        <a href="/guides/repair-corrupted-zip/">Corrupted ZIP file</a>
+        <a href="/guides/zip-file-wont-open/">A ZIP that will not open</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/guides/compressed-zipped-folder-is-invalid/">“Compressed (zipped) Folder is invalid”</a>
+        <a href="/guides/7-zip-errors/">7-Zip error messages</a>
+        <a href="/guides/tar-gz-errors/">tar / gzip: unexpected end of file</a>
+        <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
+        <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Repair a file</div>
+        <a href="/engine/structural-repair/">ZIP, TAR, GZIP, ISO repair</a>
+        <a href="/engine/repair-pdf/">Repair a PDF</a>
+        <a href="/engine/recover-office-documents/">Recover DOCX, XLSX, PPTX</a>
+        <a href="/engine/recover-sqlite-database/">Recover a SQLite database</a>
+        <a href="/engine/7z-recovery/">Recover a 7z archive</a>
+        <a href="/engine/open-rar-online/">Open a RAR file online</a>
+        <a href="/engine/check-file-integrity/">Check if a file is corrupted</a>
+        <a href="/tools/">All browser tools</a>
+      </div>
+      <div>
+        <div class="colhead">Products</div>
+        <a href="/studio/engine/">Full engine — free in your browser</a>
+        <a href="/engine/">How the engine works</a>
+        <a href="/recovery.html">Verified ZIP recovery</a>
+        <a href="/mobile.html">VERAQIS Archiver for Android</a>
+        <a href="/studio/">VERAQIS Studio (in-browser)</a>
+        <a href="/download.html">Downloads &amp; release status</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <div class="colhead">Evidence</div>
+        <a href="/reference/evidence-model/">Evidence model</a>
+        <a href="/testing.html">Test record</a>
+        <a href="/research/">Research</a>
+        <a href="/formats/zip/">ZIP format reference</a>
+        <a href="/formats/">All format references</a>
+        <a href="/play/">Archive safety games</a>
+        <a href="/reference/">Reference &amp; glossary</a>
+        <a href="/reports.html">Reports &amp; verification</a>
+      </div>
+      <div>
+        <div class="colhead">Company</div>
+        <a href="/about.html">About VERAQIS</a>
+        <a href="/contact.html">Contact / Support</a>
+        <a href="/security.html">Security</a>
+        <a href="/changelog.html">Changelog</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · offline-first, no telemetry · <span class="mono">v0.2.1 beta</span> ·
+      this site is statically hosted and does not upload files or send telemetry.
+      <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>

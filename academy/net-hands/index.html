@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>The internet, hands on | VERAQIS Academy</title>
+<meta name="description" content="Every computer, switch and router here is a real Linux machine running in your browser. You plug in cables, type real commands and watch what goes through the wire. From the first cable to switches, routers and a firewall of your own." />
+<link rel="canonical" href="https://veraqis.tech/academy/net-hands/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/net-hands/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/net-hands/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/net-hands/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="The internet, hands on" />
+<meta property="og:description" content="Every computer, switch and router here is a real Linux machine running in your browser. You plug in cables, type real commands and watch what goes through the wire. From the first cable to switches, routers and a firewall of your own." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/net-hands/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Academy", "item": "https://veraqis.tech/academy/"}, {"@type": "ListItem", "position": 3, "name": "The internet, hands on", "item": "https://veraqis.tech/academy/net-hands/"}]}, {"@type": "Course", "name": "The internet, hands on", "description": "Every computer, switch and router here is a real Linux machine running in your browser. You plug in cables, type real commands and watch what goes through the wire. From the first cable to switches, routers and a firewall of your own.", "inLanguage": "en", "isAccessibleForFree": true, "provider": {"@type": "Organization", "name": "VERAQIS", "sameAs": "https://veraqis.tech/"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT12H"}, "offers": {"@type": "Offer", "price": 0, "priceCurrency": "EUR", "category": "Free"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header class="vh"><nav aria-label="Main">
+<a class="vlogo" href="/" aria-label="VERAQIS home"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Courses</span></a><a href="/academy/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D Lab</span></a><a href="/play/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Games</span></a><a href="/news/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>News</span></a><a href="/tools/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Tools</span></a></div>
+<div class="vactions"><a href="/academy/ru/net-hands/" hreflang="ru" lang="ru" aria-label="RU: Русская версия" title="Русская версия">RU</a>
+<a class="vlogin" href="/academy/profile/#login" data-in="Profile"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9z M3.5 21q0-6 8.5-6t8.5 6"/></svg><span>Sign in</span></a>
+<a href="/#catalog" aria-label="Search catalog"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Menu" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button><a class="vfallback" href="/#catalog">All</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">All sections</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Close">×</button></div><div class="vmenu"><a href="/"><span>Home</span></a><a href="/#catalog"><span>Find a topic</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Learn</p><div class="vmenu"><a href="/academy/"><span>All courses</span></a><a href="/academy/path/"><span>The path: lessons and game</span></a><a href="/academy/computer-zero/lamp-and-bit/"><span>First lesson</span></a><a href="/academy/qc-lab/lab3d/"><span>3D lab</span></a><a href="/academy/qc-lab/q100/"><span>Q100 simulator</span></a><a href="/academy/code/"><span>Code: Python and JavaScript</span></a><a href="/academy/practice/"><span>Daily tasks and practice</span></a><a href="/academy/profile/"><span>My progress</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Practise and play</p><div class="vmenu"><a href="/terminal/"><span>First terminal: two computers, one cable</span></a><a href="/circuit/"><span>Circuit lab: build and measure</span></a><a href="/academy/range/"><span>The proving ground: networks, contracts, hardware</span></a><a href="/play/neon-rift/"><span>Neon Rift</span></a><a href="/play/#arcade"><span>Mini-games</span></a><a href="/chain/"><span>Test blockchain</span></a><a href="/chain/requests/"><span>Ask a blockchain</span></a><a href="/chain/quantum/"><span>Quantum attacks on blockchains</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Tools</p><div class="vmenu"><a href="/studio/engine/"><span>Recover files</span></a><a href="/contracts/" hreflang="ru"><span>Contracts</span> <small class="ven">RU / DE</small></a><a href="/contracts/builder/"><span>Free smart contracts</span></a><a href="/contracts/check/"><span>Check a smart contract</span></a><a href="/mobile.html"><span>Android app</span></a><a href="/download.html"><span>Downloads</span></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Knowledge and help</p><div class="vmenu"><a href="/news/"><span>News</span></a><a href="/articles/"><span>Articles, one a day</span></a><a href="/guides/"><span>Guides</span></a><a href="/research/"><span>Research</span></a><a href="/docs.html"><span>Documentation</span></a><a href="/sqlite/"><span>SQLite</span></a><a href="/archives/"><span>Archives</span></a><a href="/contact.html"><span>Contact</span></a><a href="/privacy.html"><span>Privacy</span></a></div></div>
+</div></div><script type="module" src="/assets/account.js"></script></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/">Academy</a></p>
+<h1>The internet, hands on</h1>
+<p class="lead">Every computer, switch and router here is a real Linux machine running in your browser. You plug in cables, type real commands and watch what goes through the wire. From the first cable to switches, routers and a firewall of your own.</p><div class="ac-me"></div>
+</div></div>
+<section><div class="wrap" data-course="net-hands" data-lessons="18">
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/hands/course.jpg" alt="A laptop with lines of a terminal, a small switch, a router and a provider’s cabinet, joined by three cables." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">You will connect all of this yourself.</figcaption></figure>
+<details class="fold ac-before"><summary><h2>Before you start</h2></summary>
+<p>This is not a film and not an imitation. When you press “Switch everything on”, several computers start in your browser, each with a real Linux. Between them there are cables that you can pull out.</p><p>Nothing leaves this page: the machines see only each other. So try everything, mix up addresses, cause a storm in the network. “Start afresh” puts everything back in its place.</p><p>You need no knowledge. If you would like to see two computers and one cable first, there is <a href="/terminal/">a small table for that</a>. A computer with a keyboard is more comfortable, but a phone will do.</p>
+</details>
+<div class="ac-course-progress" role="progressbar"><span></span></div>
+<details class="fold ac-part" open><summary><h2>The computer and its cable</h2></summary>
+<ol class="ac-lessons"><li data-lesson="net-hands/hello" data-tasks="5"><a href="/academy/net-hands/hello/"><span class="ac-num">1</span><span><strong>The terminal: you type, Linux answers</strong><br><span class="note">No buttons, no pictures, only a line that waits for you. Half the internet is run from this line. Here it is a real one.</span></span><span class="ac-done"></span></a></li><li data-lesson="net-hands/files" data-tasks="5"><a href="/academy/net-hands/files/"><span class="ac-num">2</span><span><strong>Files: write, search, repair</strong><br><span class="note">In Linux almost every setting is an ordinary text file. Whoever can change one line of it can set up a server.</span></span><span class="ac-done"></span></a></li><li data-lesson="net-hands/card" data-tasks="5"><a href="/academy/net-hands/card/"><span class="ac-num">3</span><span><strong>The network card: cable, lamp, MAC address</strong><br><span class="note">Before computers can talk, there has to be a wire between them and a card at each end that feels it.</span></span><span class="ac-done"></span></a></li><li data-lesson="net-hands/address" data-tasks="6"><a href="/academy/net-hands/address/"><span class="ac-num">4</span><span><strong>IP address and mask: who lives in my street</strong><br><span class="note">The cable is in, and still two computers cannot hear each other. Most often they live in different streets without knowing it.</span></span><span class="ac-done"></span></a></li><li data-lesson="net-hands/arp" data-tasks="5"><a href="/academy/net-hands/arp/"><span class="ac-num">5</span><span><strong>ARP: from the IP address to the card</strong><br><span class="note">A cable knows nothing about IP addresses. It knows only cards. So before the first word a computer shouts a question into the street.</span></span><span class="ac-done"></span></a></li></ol></details>
+<details class="fold ac-part"><summary><h2>Switches</h2></summary>
+<ol class="ac-lessons"><li data-lesson="net-hands/switch" data-tasks="4"><a href="/academy/net-hands/switch/"><span class="ac-num">6</span><span><strong>Hub and switch: who hears whom</strong><br><span class="note">With two computers one cable is enough. With three you need a box in the middle. And it matters a great deal which one.</span></span><span class="ac-done"></span></a></li><li data-lesson="net-hands/memory" data-tasks="4"><a href="/academy/net-hands/memory/"><span class="ac-num">7</span><span><strong>Inside a switch: the table of cards</strong><br><span class="note">This switch has a screen and a command line. Look into its head: what does it know, since when, and what does it do if somebody moves house?</span></span><span class="ac-done"></span></a></li><li data-lesson="net-hands/vlan" data-tasks="4"><a href="/academy/net-hands/vlan/"><span class="ac-num">8</span><span><strong>VLAN: one switch becomes two</strong><br><span class="note">The guests should have internet, but they should not see the till. You need no second box for that, only four commands.</span></span><span class="ac-done"></span></a></li><li data-lesson="net-hands/trunk" data-tasks="4"><a href="/academy/net-hands/trunk/"><span class="ac-num">9</span><span><strong>Trunk: many networks through one cable</strong><br><span class="note">Two floors, two switches, two networks. Do you need two cables between the floors? No: each frame gets a label with its number.</span></span><span class="ac-done"></span></a></li><li data-lesson="net-hands/loop" data-tasks="4"><a href="/academy/net-hands/loop/"><span class="ac-num">10</span><span><strong>A ring of cables: storm and rescue</strong><br><span class="note">One cable too many, and the whole building stands still. Here you may cause the storm yourself and stop it.</span></span><span class="ac-done"></span></a></li><li data-lesson="net-hands/bond" data-tasks="4"><a href="/academy/net-hands/bond/"><span class="ac-num">11</span><span><strong>Two cables as one: bonding</strong><br><span class="note">A server must not disappear because a cable has slipped out. So it gets two, and for the programs they look like one.</span></span><span class="ac-done"></span></a></li></ol></details>
+<details class="fold ac-part"><summary><h2>Routers and the house</h2></summary>
+<ol class="ac-lessons"><li data-lesson="net-hands/router" data-tasks="4"><a href="/academy/net-hands/router/"><span class="ac-num">12</span><span><strong>The router: a computer with two cards</strong><br><span class="note">So far you have only talked to neighbours. Now there is somebody in the middle who stands with one foot in each street.</span></span><span class="ac-done"></span></a></li><li data-lesson="net-hands/hops" data-tasks="4"><a href="/academy/net-hands/hops/"><span class="ac-num">13</span><span><strong>The way through many routers: traceroute</strong><br><span class="note">Nobody knows the whole way. Each router knows only the next step, and that is enough for the whole world.</span></span><span class="ac-done"></span></a></li><li data-lesson="net-hands/paths" data-tasks="5"><a href="/academy/net-hands/paths/"><span class="ac-num">14</span><span><strong>Two ways: which signpost wins</strong><br><span class="note">The router has several signposts that all fit. Which one does it follow? The rule is short, and the whole internet obeys it.</span></span><span class="ac-done"></span></a></li><li data-lesson="net-hands/dhcp" data-tasks="4"><a href="/academy/net-hands/dhcp/"><span class="ac-num">15</span><span><strong>DHCP: who gives out the addresses</strong><br><span class="note">You have never typed an address into your phone, and still it has one. Somebody gives it out. Today that will be you.</span></span><span class="ac-done"></span></a></li><li data-lesson="net-hands/names" data-tasks="4"><a href="/academy/net-hands/names/"><span class="ac-num">16</span><span><strong>DNS: names instead of numbers</strong><br><span class="note">Nobody remembers 203.0.113.80. People remember “shop.test”. Between them stands a book in which the computer looks things up before every step.</span></span><span class="ac-done"></span></a></li><li data-lesson="net-hands/nat" data-tasks="4"><a href="/academy/net-hands/nat/"><span class="ac-num">17</span><span><strong>NAT: a whole family behind one number</strong><br><span class="note">Ten devices at home, and the provider has given you a single address. How does each answer find the right one?</span></span><span class="ac-done"></span></a></li><li data-lesson="net-hands/firewall" data-tasks="4"><a href="/academy/net-hands/firewall/"><span class="ac-num">18</span><span><strong>The firewall: whom to let in</strong><br><span class="note">The router opens every door in both directions. Today you teach it to ask first who is standing there.</span></span><span class="ac-done"></span></a></li></ol></details>
+
+<details class="fold"><summary><h2>What is running here</h2></summary>
+<p>A small RISC-V computer, written by us in JavaScript, and on it an unchanged Linux kernel with the usual network programs. Each machine has 32 MB of memory and runs in a thread of its own. The cables are part of the page: no packet leaves your browser. Addresses come from the ranges for private use and for documentation, names end in <code>.test</code>.</p>
+<p>Free programs in the image: <a href="https://github.com/torvalds/linux/tree/v6.12" rel="noopener">Linux 6.12</a>, <a href="https://busybox.net/" rel="noopener">BusyBox</a>, <a href="https://wiki.linuxfoundation.org/networking/iproute2" rel="noopener">iproute2</a>, <a href="https://netfilter.org/projects/nftables/" rel="noopener">nftables</a>, <a href="https://thekelleys.org.uk/dnsmasq/doc.html" rel="noopener">dnsmasq</a>, <a href="https://www.tcpdump.org/" rel="noopener">tcpdump, libpcap</a>, <a href="https://www.nano-editor.org/" rel="noopener">nano</a>, <a href="https://github.com/ppp-project/ppp" rel="noopener">ppp</a>, <a href="https://dianne.skoll.ca/projects/rp-pppoe/" rel="noopener">rp-pppoe</a>, <a href="https://www.wireguard.com/" rel="noopener">WireGuard</a>, <a href="https://bird.network.cz/" rel="noopener">BIRD</a>, <a href="https://matt.ucc.asn.au/dropbear/dropbear.html" rel="noopener">Dropbear</a>, <a href="https://github.com/esnet/iperf" rel="noopener">iperf3</a>, <a href="https://mirrors.edge.kernel.org/pub/software/network/ethtool/" rel="noopener">ethtool</a>, <a href="https://invisible-island.net/ncurses/" rel="noopener">ncurses</a>, <a href="https://musl.libc.org/" rel="noopener">musl</a>. Our settings, patches and build scripts are <a href="https://github.com/yurlith/veraqis-pages/tree/wip/terminal/terminal-lab" rel="noopener">on GitHub</a>.</p></details>
+<div data-ending="net-hands" data-lessons="18" hidden><figure class="ac-scene ac-pic"><img src="/assets/academy/zero/hands/ending.jpg" alt="Three switches joined in a ring, at each of them laptops with open terminals." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">This network survives a torn cable.</figcaption></figure><div class="ac-story"><p class="who">As far as it goes today</p><p><strong>YOU HAVE BUILT A HOUSE WITH A DOOR, A BOOK OF NAMES AND A DOORMAN.</strong></p><p>Cards, addresses, switches, a ring without a storm, routers, DHCP, DNS, NAT and a firewall. With this one can already wire an office and explain afterwards why it works.</p><p>The next lessons lead behind the wall socket: modems, the provider, speed, secret tunnels. Until then: <a href="/academy/net-deep/">Networks in depth</a> and <a href="/academy/range/">the proving ground</a>.</p></div></div>
+</div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Proof-first safety tools.</p>
+      </div>
+      <div>
+        <div class="colhead">Fix an error</div>
+        <a href="/guides/repair-corrupted-zip/">Corrupted ZIP file</a>
+        <a href="/guides/zip-file-wont-open/">A ZIP that will not open</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/guides/compressed-zipped-folder-is-invalid/">“Compressed (zipped) Folder is invalid”</a>
+        <a href="/guides/7-zip-errors/">7-Zip error messages</a>
+        <a href="/guides/tar-gz-errors/">tar / gzip: unexpected end of file</a>
+        <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
+        <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Repair a file</div>
+        <a href="/engine/structural-repair/">ZIP, TAR, GZIP, ISO repair</a>
+        <a href="/engine/repair-pdf/">Repair a PDF</a>
+        <a href="/engine/recover-office-documents/">Recover DOCX, XLSX, PPTX</a>
+        <a href="/engine/recover-sqlite-database/">Recover a SQLite database</a>
+        <a href="/engine/7z-recovery/">Recover a 7z archive</a>
+        <a href="/engine/open-rar-online/">Open a RAR file online</a>
+        <a href="/engine/check-file-integrity/">Check if a file is corrupted</a>
+        <a href="/tools/">All browser tools</a>
+      </div>
+      <div>
+        <div class="colhead">Products</div>
+        <a href="/studio/engine/">Full engine — free in your browser</a>
+        <a href="/engine/">How the engine works</a>
+        <a href="/recovery.html">Verified ZIP recovery</a>
+        <a href="/mobile.html">VERAQIS Archiver for Android</a>
+        <a href="/studio/">VERAQIS Studio (in-browser)</a>
+        <a href="/download.html">Downloads &amp; release status</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <div class="colhead">Evidence</div>
+        <a href="/reference/evidence-model/">Evidence model</a>
+        <a href="/testing.html">Test record</a>
+        <a href="/research/">Research</a>
+        <a href="/formats/zip/">ZIP format reference</a>
+        <a href="/formats/">All format references</a>
+        <a href="/play/">Archive safety games</a>
+        <a href="/reference/">Reference &amp; glossary</a>
+        <a href="/reports.html">Reports &amp; verification</a>
+      </div>
+      <div>
+        <div class="colhead">Company</div>
+        <a href="/about.html">About VERAQIS</a>
+        <a href="/contact.html">Contact / Support</a>
+        <a href="/security.html">Security</a>
+        <a href="/changelog.html">Changelog</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · offline-first, no telemetry · <span class="mono">v0.2.1 beta</span> ·
+      this site is statically hosted and does not upload files or send telemetry.
+      <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -139,6 +139,10 @@ export function guide(root, lesson, tools) {
   };
   recall.append(h('strong',{},L('Answer from memory first','Сначала ответь по памяти')),question,reveal,message);
   end.prepend(recall);
+  // a question about lines on a screen makes sense only together with the screen
+  if (task?.b?.term) Promise.all([import('./live/screen.js'), import('./live/kit.js')]).then(([s, K]) => {
+    for (const box of [intro, recall]) box.children[1]?.after(s.screen(task.b)(L, K).el);
+  }).catch(console.warn);
 }
 
 // The two continuous labs already use the URL fragment to select a circuit.

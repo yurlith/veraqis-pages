@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>VLAN: one switch becomes two | VERAQIS Academy</title>
+<meta name="description" content="The guests should have internet, but they should not see the till. You need no second box for that, only four commands." />
+<link rel="canonical" href="https://veraqis.tech/academy/net-hands/vlan/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/net-hands/vlan/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/net-hands/vlan/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/net-hands/vlan/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="VLAN: one switch becomes two" />
+<meta property="og:description" content="The guests should have internet, but they should not see the till. You need no second box for that, only four commands." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/net-hands/vlan/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Academy", "item": "https://veraqis.tech/academy/"}, {"@type": "ListItem", "position": 3, "name": "The internet, hands on", "item": "https://veraqis.tech/academy/net-hands/"}, {"@type": "ListItem", "position": 4, "name": "VLAN: one switch becomes two", "item": "https://veraqis.tech/academy/net-hands/vlan/"}]}, {"@type": "LearningResource", "name": "VLAN: one switch becomes two", "description": "The guests should have internet, but they should not see the till. You need no second box for that, only four commands.", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "The internet, hands on", "url": "https://veraqis.tech/academy/net-hands/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header class="vh"><nav aria-label="Main">
+<a class="vlogo" href="/" aria-label="VERAQIS home"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Courses</span></a><a href="/academy/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D Lab</span></a><a href="/play/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Games</span></a><a href="/news/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>News</span></a><a href="/tools/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Tools</span></a></div>
+<div class="vactions"><a href="/academy/ru/net-hands/vlan/" hreflang="ru" lang="ru" aria-label="RU: Русская версия" title="Русская версия">RU</a>
+<a class="vlogin" href="/academy/profile/#login" data-in="Profile"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9z M3.5 21q0-6 8.5-6t8.5 6"/></svg><span>Sign in</span></a>
+<a href="/#catalog" aria-label="Search catalog"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Menu" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button><a class="vfallback" href="/#catalog">All</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">All sections</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Close">×</button></div><div class="vmenu"><a href="/"><span>Home</span></a><a href="/#catalog"><span>Find a topic</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Learn</p><div class="vmenu"><a href="/academy/"><span>All courses</span></a><a href="/academy/path/"><span>The path: lessons and game</span></a><a href="/academy/computer-zero/lamp-and-bit/"><span>First lesson</span></a><a href="/academy/qc-lab/lab3d/"><span>3D lab</span></a><a href="/academy/qc-lab/q100/"><span>Q100 simulator</span></a><a href="/academy/code/"><span>Code: Python and JavaScript</span></a><a href="/academy/practice/"><span>Daily tasks and practice</span></a><a href="/academy/profile/"><span>My progress</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Practise and play</p><div class="vmenu"><a href="/terminal/"><span>First terminal: two computers, one cable</span></a><a href="/circuit/"><span>Circuit lab: build and measure</span></a><a href="/academy/range/"><span>The proving ground: networks, contracts, hardware</span></a><a href="/play/neon-rift/"><span>Neon Rift</span></a><a href="/play/#arcade"><span>Mini-games</span></a><a href="/chain/"><span>Test blockchain</span></a><a href="/chain/requests/"><span>Ask a blockchain</span></a><a href="/chain/quantum/"><span>Quantum attacks on blockchains</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Tools</p><div class="vmenu"><a href="/studio/engine/"><span>Recover files</span></a><a href="/contracts/" hreflang="ru"><span>Contracts</span> <small class="ven">RU / DE</small></a><a href="/contracts/builder/"><span>Free smart contracts</span></a><a href="/contracts/check/"><span>Check a smart contract</span></a><a href="/mobile.html"><span>Android app</span></a><a href="/download.html"><span>Downloads</span></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Knowledge and help</p><div class="vmenu"><a href="/news/"><span>News</span></a><a href="/articles/"><span>Articles, one a day</span></a><a href="/guides/"><span>Guides</span></a><a href="/research/"><span>Research</span></a><a href="/docs.html"><span>Documentation</span></a><a href="/sqlite/"><span>SQLite</span></a><a href="/archives/"><span>Archives</span></a><a href="/contact.html"><span>Contact</span></a><a href="/privacy.html"><span>Privacy</span></a></div></div>
+</div></div><script type="module" src="/assets/account.js"></script></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/net-hands/">The internet, hands on</a> · lesson 8 / 18</p>
+<h1>VLAN: one switch becomes two</h1>
+<p class="lead">The guests should have internet, but they should not see the till. You need no second box for that, only four commands.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/hands/vlan.jpg" alt="One switch, divided by a pane of glass: blue cables on the left, orange ones on the right." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">One box, two networks.</figcaption></figure>
+<div class="ac-story"><p class="who">Why you need this</p><p>A cheap camera, a till, a laptop of a guest: if they hang on one switch, each can knock at the other’s door. A VLAN puts a wall between them, and the cables stay where they are.</p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>A house with one corridor. You paint some doors blue and some yellow and tell the concierge: letters from a blue door go only to blue doors. There is no wall, yet nobody gets across.</p></div>
+<div class="ac-tiny"><p><code>p1</code>, <code>p2</code>: network 10. <code>p3</code>: network 20. A question “to everybody” from <code>p1</code> comes out only at <code>p2</code>.</p></div>
+<h2>The number of the network</h2><p>Every VLAN has a number from 1 to 4094. At the beginning all sockets are in number 1. As long as you have not switched on filtering, the switch ignores the numbers.</p><h2>PVID and untagged</h2><p><code>pvid</code> means: whatever comes in here without a number gets this one. <code>untagged</code> means: on the way out the number is taken off again. That is right for a computer, it need not know anything about VLANs. Such a socket is called an access port.</p><h2>And in a Cisco?</h2><p><code>switchport mode access</code> and <code>switchport access vlan 20</code> do the same. The words differ, the idea is one: IEEE 802.1Q.</p><h2>Commands of this lesson</h2><dl class="ac-cmds"><div><dt><code>ip link set br0 type bridge vlan_filtering 1</code></dt><dd>look at the numbers from now on</dd></div><div><dt><code>bridge vlan</code></dt><dd>which socket is in which network</dd></div><div><dt><code>bridge vlan add dev p3 vid 20 pvid untagged</code></dt><dd>put p3 into network 20</dd></div><div><dt><code>bridge vlan del dev p3 vid 1</code></dt><dd>take it out of network 1</dd></div></dl>
+<div class="ac-remember"><p>The number decides who belongs together, not the cable.</p></div>
+<p class="ac-can">Divide one switch into several networks. Next: two switches, both networks, one cable between them.</p></div>
+<h2>Try it</h2>
+<div id="ac-widget"><noscript>This part needs JavaScript.</noscript></div>
+<h2>Tasks</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Keep in mind: <strong>The number decides who belongs together, not the cable.</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/net-hands/memory/">← Inside a switch: the table of cards</a><a class="btn primary" href="/academy/net-hands/trunk/">Trunk: many networks through one cable →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "net-hands", "slug": "vlan", "badge": "Wall without bricks", "bonus": 50, "widget": {"name": "l0-machine", "opts": {"title": "The guest and the till", "net": {"n": {"anna": {"k": "pc", "s": "ip addr add 192.168.1.1/24 dev eth0"}, "boris": {"k": "pc", "s": "ip addr add 192.168.1.2/24 dev eth0"}, "clara": {"k": "pc", "s": "ip addr add 192.168.1.3/24 dev eth0"}, "sw": {"k": "switch", "p": 4}}, "at": "anna boris clara / sw", "w": ["anna.0 sw.p1", "boris.0 sw.p2", "clara.0 sw.p3"]}, "steps": [{"t": "So far everybody sees everybody", "say": "Clara is a guest, Anna and Boris work here. Check that Clara can reach Anna’s computer.", "goals": ["saw reply anna>sw"], "goal_text": ["Anna has answered Clara"], "sol": ["~clara: ping -c 2 192.168.1.1"], "done": "So a guest would also get to the till.", "do": true}, {"t": "Switch the numbers on", "say": "Tell the switch to look at the numbers of the networks, and then look at the list.", "goals": ["sh sw: ip -d link show br0 | grep -q \"vlan_filtering 1\"", "said sw: p3\\s+1 PVID Egress Untagged"], "goal_text": ["the switch looks at the numbers", "the list has been shown"], "sol": ["sw: ip link set br0 type bridge vlan_filtering 1", "sw: bridge vlan"], "done": "All sockets are in network 1. So for the time being nothing has changed.", "do": true}, {"t": "The guest gets her own network", "say": "Move the socket <code>p3</code> from network 1 to network 20. Then let Clara call Anna once more.", "goals": ["sh sw: bridge vlan show dev p3 | grep -q '20 PVID Egress Untagged'", "sh sw: ! bridge vlan show dev p3 | grep -qE '(^|\\s)1( |$)'", "said clara: 100% packet loss"], "goal_text": ["p3 is in network 20", "p3 is no longer in network 1", "Clara gets no answer"], "sol": ["sw: bridge vlan add dev p3 vid 20 pvid untagged", "sw: bridge vlan del dev p3 vid 1", "~clara: ping -c 2 -W 1 192.168.1.1"], "done": "Same cable, same address, but even her question “who is 192.168.1.1?” does not reach Anna any more.", "do": true}, {"t": "And the others?", "say": "Make sure that you have not cut off the office: Anna and Boris must still hear each other.", "goals": ["saw reply boris>sw"], "goal_text": ["Boris answers Anna"], "sol": ["~anna: ping -c 2 192.168.1.2"], "done": "After every change check both: what should be closed and what should be open."}]}, "points": 30, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "Which sockets can talk to each other?", "hint": "Look for the same number.", "level": 1, "b": {"term": "switch:~# bridge vlan\nport              vlan-id\np1                10 PVID Egress Untagged\np2                20 PVID Egress Untagged\np3                10 PVID Egress Untagged\np4                30 PVID Egress Untagged", "tips": [["p1", "p1 belongs to network 10."], ["p2", "p2 belongs to network 20."], ["p3", "p3 belongs to network 10."], ["p4", "p4 belongs to network 30."]]}, "options": ["p1 and p2", "p1 and p3", "p2 and p4"], "digest": "4db5deff3c7938d500eb131ea4e3e8ee09e5a6b60881d343c94faa5e1ae967c7"}, {"id": "t2", "type": "choice", "points": 10, "q": "The list is right, and still the guest sees everything. What has been forgotten?", "hint": "What does the 0 in the last line mean?", "level": 2, "b": {"term": "switch:~# bridge vlan show dev p3\np3                20 PVID Egress Untagged\nswitch:~# ip -d link show br0 | grep -o \"vlan_filtering .\"\nvlan_filtering 0", "tips": [["20 PVID", "p3 is in network 20."], ["vlan_filtering 0", "0 means: off."]]}, "options": ["To restart the switch", "To switch on <code>vlan_filtering</code>", "To change the address of the guest"], "digest": "db173f70f00030155c9a3fecdb7e6fb188fef6bd5e1643227de8398c5617e771"}, {"id": "t3", "type": "net", "points": 25, "q": "Four devices: two cameras and two computers. Set up the switch so that the cameras (<code>p3</code>, <code>p4</code>) see only each other, and so do the computers (<code>p1</code>, <code>p2</code>). Use the numbers 10 for the computers and 30 for the cameras.", "hint": "For every socket two commands: add the new number, delete the 1.", "explain": "In large switches this is done for dozens of sockets at once: <code>interface range</code> in Cisco, a loop <code>for</code> in Linux.", "level": 2, "b": {"net": {"n": {"pc1": {"k": "pc", "s": "ip addr add 10.1.1.1/24 dev eth0"}, "pc2": {"k": "pc", "s": "ip addr add 10.1.1.2/24 dev eth0"}, "cam1": {"k": "pc", "s": "ip addr add 10.1.1.3/24 dev eth0"}, "cam2": {"k": "pc", "s": "ip addr add 10.1.1.4/24 dev eth0"}, "sw": {"k": "switch", "p": 4}}, "at": "pc1 pc2 cam1 cam2 / sw", "w": ["pc1.0 sw.p1", "pc2.0 sw.p2", "cam1.0 sw.p3", "cam2.0 sw.p4"]}}, "goals": [["sh sw: ip -d link show br0 | grep -q \"vlan_filtering 1\"", "the numbers are switched on"], ["sh sw: [ \"$(bridge vlan show dev p1 | tail -n +2 | grep -oE '[0-9]+( PVID Egress Untagged)?' | grep -vE '^[0-9]$' | tr '\\n' ';')\" = '10 PVID Egress Untagged;' ] && ! bridge vlan show dev p1 | grep -qE '\\s1( |$)'", "p1: only network 10"], ["sh sw: [ \"$(bridge vlan show dev p2 | tail -n +2 | grep -oE '[0-9]+( PVID Egress Untagged)?' | grep -vE '^[0-9]$' | tr '\\n' ';')\" = '10 PVID Egress Untagged;' ] && ! bridge vlan show dev p2 | grep -qE '\\s1( |$)'", "p2: only network 10"], ["sh sw: [ \"$(bridge vlan show dev p3 | tail -n +2 | grep -oE '[0-9]+( PVID Egress Untagged)?' | grep -vE '^[0-9]$' | tr '\\n' ';')\" = '30 PVID Egress Untagged;' ] && ! bridge vlan show dev p3 | grep -qE '\\s1( |$)'", "p3: only network 30"], ["sh sw: [ \"$(bridge vlan show dev p4 | tail -n +2 | grep -oE '[0-9]+( PVID Egress Untagged)?' | grep -vE '^[0-9]$' | tr '\\n' ';')\" = '30 PVID Egress Untagged;' ] && ! bridge vlan show dev p4 | grep -qE '\\s1( |$)'", "p4: only network 30"]]}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Proof-first safety tools.</p>
+      </div>
+      <div>
+        <div class="colhead">Fix an error</div>
+        <a href="/guides/repair-corrupted-zip/">Corrupted ZIP file</a>
+        <a href="/guides/zip-file-wont-open/">A ZIP that will not open</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/guides/compressed-zipped-folder-is-invalid/">“Compressed (zipped) Folder is invalid”</a>
+        <a href="/guides/7-zip-errors/">7-Zip error messages</a>
+        <a href="/guides/tar-gz-errors/">tar / gzip: unexpected end of file</a>
+        <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
+        <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Repair a file</div>
+        <a href="/engine/structural-repair/">ZIP, TAR, GZIP, ISO repair</a>
+        <a href="/engine/repair-pdf/">Repair a PDF</a>
+        <a href="/engine/recover-office-documents/">Recover DOCX, XLSX, PPTX</a>
+        <a href="/engine/recover-sqlite-database/">Recover a SQLite database</a>
+        <a href="/engine/7z-recovery/">Recover a 7z archive</a>
+        <a href="/engine/open-rar-online/">Open a RAR file online</a>
+        <a href="/engine/check-file-integrity/">Check if a file is corrupted</a>
+        <a href="/tools/">All browser tools</a>
+      </div>
+      <div>
+        <div class="colhead">Products</div>
+        <a href="/studio/engine/">Full engine — free in your browser</a>
+        <a href="/engine/">How the engine works</a>
+        <a href="/recovery.html">Verified ZIP recovery</a>
+        <a href="/mobile.html">VERAQIS Archiver for Android</a>
+        <a href="/studio/">VERAQIS Studio (in-browser)</a>
+        <a href="/download.html">Downloads &amp; release status</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <div class="colhead">Evidence</div>
+        <a href="/reference/evidence-model/">Evidence model</a>
+        <a href="/testing.html">Test record</a>
+        <a href="/research/">Research</a>
+        <a href="/formats/zip/">ZIP format reference</a>
+        <a href="/formats/">All format references</a>
+        <a href="/play/">Archive safety games</a>
+        <a href="/reference/">Reference &amp; glossary</a>
+        <a href="/reports.html">Reports &amp; verification</a>
+      </div>
+      <div>
+        <div class="colhead">Company</div>
+        <a href="/about.html">About VERAQIS</a>
+        <a href="/contact.html">Contact / Support</a>
+        <a href="/security.html">Security</a>
+        <a href="/changelog.html">Changelog</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · offline-first, no telemetry · <span class="mono">v0.2.1 beta</span> ·
+      this site is statically hosted and does not upload files or send telemetry.
+      <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>

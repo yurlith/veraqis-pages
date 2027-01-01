@@ -99,7 +99,7 @@ function taskCard(task, lesson) {
   if (task.level) box.append(h('span', { class: `ac-lvl l${task.level}` }, [L('Warm-up', 'Разминка'), L('Problem', 'Задача'), L('Code', 'Код')][task.level - 1] || ''));
   if (task.body) { const d = h('div', { class: 'ac-task-body' }); d.innerHTML = T(task.body); box.append(d); }
   let scene = null;                // the living picture under the question (live/task.js)
-  if (task.type !== 'code' && task.type !== 'bench' && task.type !== 'lab') { const slot = h('div', { class: 'ac-live' }); box.append(slot); import('./live/task.js').then((m) => m.mountTask(slot, id, L, solved())).then((x) => { scene = x; }).catch((e) => console.warn('academy scene', e)); }
+  if (!['code', 'bench', 'lab', 'net'].includes(task.type)) { const slot = h('div', { class: 'ac-live' }); box.append(slot); import('./live/task.js').then((m) => m.mountTask(slot, id, L, solved(), task)).then((x) => { scene = x; }).catch((e) => console.warn('academy scene', e)); }
   const help = helper({ task, id, L, T, h, digest: (v) => sha(`${task.id}:${v}`), store });
   const finish = (good, value) => {
     if (good) {
@@ -126,6 +126,9 @@ function taskCard(task, lesson) {
   } else if (task.type === 'lab') {      // done with the hands in the circuit lab (/assets/circuit/task.js)
     const slot = h('div'); box.append(slot);
     import('/assets/circuit/task.js').then((m) => m.mountLab(slot, task, { L, T, lang: LANG, finish, solved })).catch((err) => { slot.textContent = L('The circuit lab could not load.', 'Не удалось загрузить лабораторию схем.'); console.warn('academy lab', err); });
+  } else if (task.type === 'net') {      // done at a table with real machines (/assets/machine/task.js)
+    const slot = h('div'); box.append(slot);
+    import('/assets/machine/task.js').then((m) => m.mountNet(slot, task, { lang: LANG, finish, solved })).catch((err) => { slot.textContent = L('The machines could not load.', 'Не удалось загрузить компьютеры.'); console.warn('academy net', err); });
   } else if (task.type === 'choice') {
     const opts = h('div', { class: 'ac-choices', role: 'group' });
     task.options.forEach((o, i) => { const btn = h('button', { type: 'button', class: 'ac-choice', onclick: async () => finish((await sha(`${task.id}:${i}`)) === task.digest, i) }); btn.innerHTML = T(o); opts.append(btn); });
@@ -257,6 +260,8 @@ function coursePages() {
     if (s.lessons[lid]) { card.classList.add('ok'); if (tag) tag.textContent = L('Completed', 'Пройдено'); }
     else if (done && tag) tag.textContent = L(`${done} of ${n} solved`, `Решено ${done} из ${n}`);
   }
+  const parts = [...document.querySelectorAll('.ac-part')];      // a long course folds up: the part with the next lesson is open
+  if (parts.length && !parts[0].dataset.set) { parts.forEach((p) => { p.dataset.set = '1'; }); const here = parts.find((p) => p.querySelector('[data-lesson]:not(.ok)')) || parts[0]; for (const p of parts) p.open = p === here; }
   for (const c of document.querySelectorAll('[data-course]')) {
     const cid = c.getAttribute('data-course'); const n = Number(c.getAttribute('data-lessons') || 0);
     const s = store.get(); const done = Object.keys(s.lessons).filter((k) => k.startsWith(cid + '/')).length;

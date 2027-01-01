@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>The way through many routers: traceroute | VERAQIS Academy</title>
+<meta name="description" content="Nobody knows the whole way. Each router knows only the next step, and that is enough for the whole world." />
+<link rel="canonical" href="https://veraqis.tech/academy/net-hands/hops/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/net-hands/hops/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/net-hands/hops/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/net-hands/hops/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="The way through many routers: traceroute" />
+<meta property="og:description" content="Nobody knows the whole way. Each router knows only the next step, and that is enough for the whole world." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/net-hands/hops/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Academy", "item": "https://veraqis.tech/academy/"}, {"@type": "ListItem", "position": 3, "name": "The internet, hands on", "item": "https://veraqis.tech/academy/net-hands/"}, {"@type": "ListItem", "position": 4, "name": "The way through many routers: traceroute", "item": "https://veraqis.tech/academy/net-hands/hops/"}]}, {"@type": "LearningResource", "name": "The way through many routers: traceroute", "description": "Nobody knows the whole way. Each router knows only the next step, and that is enough for the whole world.", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "The internet, hands on", "url": "https://veraqis.tech/academy/net-hands/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header class="vh"><nav aria-label="Main">
+<a class="vlogo" href="/" aria-label="VERAQIS home"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Courses</span></a><a href="/academy/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D Lab</span></a><a href="/play/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Games</span></a><a href="/news/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>News</span></a><a href="/tools/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Tools</span></a></div>
+<div class="vactions"><a href="/academy/ru/net-hands/hops/" hreflang="ru" lang="ru" aria-label="RU: Русская версия" title="Русская версия">RU</a>
+<a class="vlogin" href="/academy/profile/#login" data-in="Profile"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9z M3.5 21q0-6 8.5-6t8.5 6"/></svg><span>Sign in</span></a>
+<a href="/#catalog" aria-label="Search catalog"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Menu" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button><a class="vfallback" href="/#catalog">All</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">All sections</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Close">×</button></div><div class="vmenu"><a href="/"><span>Home</span></a><a href="/#catalog"><span>Find a topic</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Learn</p><div class="vmenu"><a href="/academy/"><span>All courses</span></a><a href="/academy/path/"><span>The path: lessons and game</span></a><a href="/academy/computer-zero/lamp-and-bit/"><span>First lesson</span></a><a href="/academy/qc-lab/lab3d/"><span>3D lab</span></a><a href="/academy/qc-lab/q100/"><span>Q100 simulator</span></a><a href="/academy/code/"><span>Code: Python and JavaScript</span></a><a href="/academy/practice/"><span>Daily tasks and practice</span></a><a href="/academy/profile/"><span>My progress</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Practise and play</p><div class="vmenu"><a href="/terminal/"><span>First terminal: two computers, one cable</span></a><a href="/circuit/"><span>Circuit lab: build and measure</span></a><a href="/academy/range/"><span>The proving ground: networks, contracts, hardware</span></a><a href="/play/neon-rift/"><span>Neon Rift</span></a><a href="/play/#arcade"><span>Mini-games</span></a><a href="/chain/"><span>Test blockchain</span></a><a href="/chain/requests/"><span>Ask a blockchain</span></a><a href="/chain/quantum/"><span>Quantum attacks on blockchains</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Tools</p><div class="vmenu"><a href="/studio/engine/"><span>Recover files</span></a><a href="/contracts/" hreflang="ru"><span>Contracts</span> <small class="ven">RU / DE</small></a><a href="/contracts/builder/"><span>Free smart contracts</span></a><a href="/contracts/check/"><span>Check a smart contract</span></a><a href="/mobile.html"><span>Android app</span></a><a href="/download.html"><span>Downloads</span></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Knowledge and help</p><div class="vmenu"><a href="/news/"><span>News</span></a><a href="/articles/"><span>Articles, one a day</span></a><a href="/guides/"><span>Guides</span></a><a href="/research/"><span>Research</span></a><a href="/docs.html"><span>Documentation</span></a><a href="/sqlite/"><span>SQLite</span></a><a href="/archives/"><span>Archives</span></a><a href="/contact.html"><span>Contact</span></a><a href="/privacy.html"><span>Privacy</span></a></div></div>
+</div></div><script type="module" src="/assets/account.js"></script></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/net-hands/">The internet, hands on</a> · lesson 13 / 18</p>
+<h1>The way through many routers: traceroute</h1>
+<p class="lead">Nobody knows the whole way. Each router knows only the next step, and that is enough for the whole world.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/hands/hops.jpg" alt="Three boxes one behind the other, joined by a cable, far behind them a server." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">From box to box, each knows only the next one.</figcaption></figure>
+<div class="ac-story"><p class="who">Why you need this</p><p>A page does not open. Is it your cable, your provider, or somebody on the other side of the ocean? `traceroute` shows the last place the packet has reached. Then you know whom to call.</p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>You ask the way in a strange town. Nobody describes it to the end: “To the corner, and ask again there”. And so that a lost traveller does not wander for ever, he has a strip of tickets. At every corner one is torn off.</p></div>
+<div class="ac-tiny"><p>A packet with TTL 1 gets to the first router. There the counter becomes 0. The router throws the packet away and writes back: “yours ended with me”. Now you know its address.</p></div>
+<h2>The trick of traceroute</h2><p>It sends packets with TTL 1, 2, 3 … and collects the names of those who throw them away. Nobody planned this, TTL was invented against eternal circles. Steve Deering had the idea that a map can be made of it, and Van Jacobson wrote the program in 1987.</p><h2>Stars</h2><p><code>* * *</code> means: no message came from there. Often a router simply does not answer, and the way goes on behind it. Only when there are stars <strong>to the very end</strong> is something broken.</p><h2>A circle</h2><p>Two routers each think that the other one knows more, and throw a packet to and fro until its tickets are used up. In <code>traceroute</code> the same two addresses take turns.</p><h2>Commands of this lesson</h2><dl class="ac-cmds"><div><dt><code>traceroute -n 203.0.113.80</code></dt><dd>who passes my packets on?</dd></div><div><dt><code>ping -c 1 -t 2 203.0.113.80</code></dt><dd>a packet for only two steps</dd></div><div><dt><code>ip route add 10.5.0.0/16 via 10.0.0.2</code></dt><dd>this network lies behind that neighbour</dd></div><div><dt><code>ip route add unreachable 10.5.0.0/16</code></dt><dd>say at once that nobody is there</dd></div></dl>
+<div class="ac-remember"><p>Each router knows only the next step. TTL sees to it that nobody wanders for ever.</p></div>
+<p class="ac-can">Find the place where a way breaks off. Next: how a router chooses between two ways.</p></div>
+<h2>Try it</h2>
+<div id="ac-widget"><noscript>This part needs JavaScript.</noscript></div>
+<h2>Tasks</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Keep in mind: <strong>Each router knows only the next step. TTL sees to it that nobody wanders for ever.</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/net-hands/router/">← The router: a computer with two cards</a><a class="btn primary" href="/academy/net-hands/paths/">Two ways: which signpost wins →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "net-hands", "slug": "hops", "badge": "Step by step", "bonus": 50, "widget": {"name": "l0-machine", "opts": {"title": "Three routers", "net": {"n": {"anna": {"k": "pc", "s": "ip addr add 192.168.1.10/24 dev eth0; ip route add default via 192.168.1.1"}, "r1": {"k": "router", "p": ["in", "out"], "s": "ip addr add 192.168.1.1/24 dev in; ip addr add 10.0.12.1/30 dev out; ip route add default via 10.0.12.2"}, "r2": {"k": "router", "p": ["in", "out"], "s": "ip addr add 10.0.12.2/30 dev in; ip addr add 10.0.23.1/30 dev out; ip route add 192.168.1.0/24 via 10.0.12.1; ip route add 203.0.113.0/24 via 10.0.23.2"}, "r3": {"k": "router", "p": ["in", "out"], "s": "ip addr add 10.0.23.2/30 dev in; ip addr add 203.0.113.1/25 dev out; ip route add default via 10.0.23.1"}, "web": {"k": "server", "s": "ip addr add 203.0.113.80/25 dev eth0; ip route add default via 203.0.113.1"}}, "at": "anna r1 r2 / web r3", "w": ["anna.0 r1.in", "r1.out r2.in", "r2.out r3.in", "r3.out web.0"]}, "steps": [{"t": "Draw the map", "say": "Let Anna ask who passes her packets on.", "goals": ["answer"], "goal_text": [], "sol": ["anna: traceroute -n 203.0.113.80"], "done": "The last line is the server itself, all those before it are routers.", "do": true, "ask": {"q": "How many routers are on the way?", "a": "3", "no": "The server is at the end of the list, and it is not a router."}}, {"t": "Do it by hand", "say": "Send a signal that may make only two steps: <code>-t 2</code>. Who reports?", "goals": ["saw expired r2>r1", "answer"], "goal_text": ["the second router has thrown the packet away"], "sol": ["anna: ping -c 1 -t 2 203.0.113.80"], "done": "That is exactly what <code>traceroute</code> does, only it counts up by itself.", "do": true, "ask": {"q": "Which address has reported?", "a": "10.0.12.2", "no": "It stands after the word <code>From</code>."}}, {"t": "Round and round", "say": "The provider <code>r2</code> sends the whole network <code>203.0.113.0/24</code> to <code>r3</code>. But <code>r3</code> uses only the first half of it. What happens to a packet for the unused address <code>203.0.113.200</code>?", "goals": ["said anna: Time to live exceeded", "saw call r3>r2 20"], "goal_text": ["the tickets have run out", "r3 has thrown it back many times"], "sol": ["anna: ping -c 1 203.0.113.200"], "done": "<code>r3</code> does not know the address and gives it to its gateway. That is <code>r2</code>, and <code>r2</code> gives it back. Sixty times, until the counter is empty.", "do": true}, {"t": "Break the circle", "say": "Tell <code>r3</code> what is true: nobody lives in the rest of this network. Then the answer comes at once.", "goals": ["sh r3: ip route | grep -qE '^(unreachable|blackhole|prohibit) 203.0.113.(0/24|128/25)'", "said anna: Destination Host Unreachable|Packet filtered|100% packet loss"], "goal_text": ["r3 knows that nobody is there", "no more circle"], "sol": ["r3: ip route add unreachable 203.0.113.0/24", "~anna: ping -c 1 203.0.113.200"], "done": "The server is still reachable: for it there is a more exact signpost, <code>/25</code>. More about that in the next lesson.", "do": true}, {"t": "Where does it break off?", "say": "Pull out the cable between <code>r2</code> and <code>r3</code> and run <code>traceroute</code> with a limit: <code>traceroute -n -m 5 -w 1 203.0.113.80</code>. Who is the last to answer?", "goals": ["nowire r2.out", "answer"], "goal_text": ["the cable is out"], "sol": ["out r2.out", "anna: traceroute -n -m 5 -w 1 203.0.113.80"], "done": "So the fault is at <code>r2</code> or right behind it. Without leaving your chair you know whom to call.", "do": true, "ask": {"q": "The last address that answers:", "a": "10.0.12.2", "no": "The last line that has an address and not only stars."}, "time": 20}]}, "points": 30, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "Is anything broken here?", "hint": "Could the fourth answer if the third were dead?", "level": 1, "b": {"term": "anna:~# traceroute -n 203.0.113.80\n 1  192.168.1.1  1.204 ms  0.988 ms  1.010 ms\n 2  100.64.0.1  8.114 ms  7.902 ms  8.240 ms\n 3  *  *  *\n 4  203.0.113.80  15.330 ms  15.104 ms  15.418 ms", "tips": [[" 3  ", "No message from the third one."], [" 4  ", "But the fourth has answered, and the way to it leads through the third."]]}, "options": ["Yes, router 3 is dead", "No, router 3 just does not answer", "Yes, the server is switched off"], "digest": "4db5deff3c7938d500eb131ea4e3e8ee09e5a6b60881d343c94faa5e1ae967c7"}, {"id": "t2", "type": "choice", "points": 10, "q": "What has happened to this packet?", "hint": "Compare the addresses in lines 2 to 6.", "level": 2, "b": {"term": "anna:~# traceroute -n 198.51.100.7\n 1  192.168.1.1  1.1 ms\n 2  10.0.12.2  4.0 ms\n 3  10.0.23.2  6.9 ms\n 4  10.0.12.2  9.8 ms\n 5  10.0.23.2  12.7 ms\n 6  10.0.12.2  15.5 ms", "tips": [[" 2  ", "10.0.12.2, remember this one."], [" 3  ", "10.0.23.2."], [" 4  ", "10.0.12.2, once more."], [" 5  ", "10.0.23.2, once more."]]}, "options": ["It goes round in a circle", "The way is simply long", "The cable is torn"], "digest": "83fa9da361465a35fca7c19f0287efd09c46f75923bc1d25157fa173fb2f3360"}, {"id": "t3", "type": "net", "points": 25, "q": "<code>pc</code> cannot reach the server <code>web</code>, although every cable is in. Somebody on the way does not know where to send the answers. Find the router and give it the missing signpost.", "hint": "Look at <code>ip route</code> of each router and ask about the address of <code>pc</code>: does this router know where <code>10.20.0.0/24</code> is?", "explain": "The signal reached the server every time. Only the answers were lost. So always think in both directions.", "level": 2, "b": {"net": {"n": {"pc": {"k": "pc", "s": "ip addr add 10.20.0.5/24 dev eth0; ip route add default via 10.20.0.1"}, "r1": {"k": "router", "p": ["in", "out"], "s": "ip addr add 10.20.0.1/24 dev in; ip addr add 10.0.12.1/30 dev out; ip route add default via 10.0.12.2"}, "r2": {"k": "router", "p": ["in", "out"], "s": "ip addr add 10.0.12.2/30 dev in; ip addr add 203.0.113.1/24 dev out"}, "web": {"k": "server", "s": "ip addr add 203.0.113.80/24 dev eth0; ip route add default via 203.0.113.1"}}, "at": "pc r1 / web r2", "w": ["pc.0 r1.in", "r1.out r2.in", "r2.out web.0"]}}, "goals": [["sh pc: ping -c 1 -W 1 203.0.113.80", "pc gets answers from web"], ["sh web: [ \"$(ip route | grep -c .)\" -eq 2 ]", "nothing was changed at the server"]]}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Proof-first safety tools.</p>
+      </div>
+      <div>
+        <div class="colhead">Fix an error</div>
+        <a href="/guides/repair-corrupted-zip/">Corrupted ZIP file</a>
+        <a href="/guides/zip-file-wont-open/">A ZIP that will not open</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/guides/compressed-zipped-folder-is-invalid/">“Compressed (zipped) Folder is invalid”</a>
+        <a href="/guides/7-zip-errors/">7-Zip error messages</a>
+        <a href="/guides/tar-gz-errors/">tar / gzip: unexpected end of file</a>
+        <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
+        <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Repair a file</div>
+        <a href="/engine/structural-repair/">ZIP, TAR, GZIP, ISO repair</a>
+        <a href="/engine/repair-pdf/">Repair a PDF</a>
+        <a href="/engine/recover-office-documents/">Recover DOCX, XLSX, PPTX</a>
+        <a href="/engine/recover-sqlite-database/">Recover a SQLite database</a>
+        <a href="/engine/7z-recovery/">Recover a 7z archive</a>
+        <a href="/engine/open-rar-online/">Open a RAR file online</a>
+        <a href="/engine/check-file-integrity/">Check if a file is corrupted</a>
+        <a href="/tools/">All browser tools</a>
+      </div>
+      <div>
+        <div class="colhead">Products</div>
+        <a href="/studio/engine/">Full engine — free in your browser</a>
+        <a href="/engine/">How the engine works</a>
+        <a href="/recovery.html">Verified ZIP recovery</a>
+        <a href="/mobile.html">VERAQIS Archiver for Android</a>
+        <a href="/studio/">VERAQIS Studio (in-browser)</a>
+        <a href="/download.html">Downloads &amp; release status</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <div class="colhead">Evidence</div>
+        <a href="/reference/evidence-model/">Evidence model</a>
+        <a href="/testing.html">Test record</a>
+        <a href="/research/">Research</a>
+        <a href="/formats/zip/">ZIP format reference</a>
+        <a href="/formats/">All format references</a>
+        <a href="/play/">Archive safety games</a>
+        <a href="/reference/">Reference &amp; glossary</a>
+        <a href="/reports.html">Reports &amp; verification</a>
+      </div>
+      <div>
+        <div class="colhead">Company</div>
+        <a href="/about.html">About VERAQIS</a>
+        <a href="/contact.html">Contact / Support</a>
+        <a href="/security.html">Security</a>
+        <a href="/changelog.html">Changelog</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · offline-first, no telemetry · <span class="mono">v0.2.1 beta</span> ·
+      this site is statically hosted and does not upload files or send telemetry.
+      <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>
