@@ -1,0 +1,2 @@
+#!/bin/sh
+exec "$(dirname "$(dirname "$(readlink -f "$0")")")/zv/bin/python" -m ziglang ranlib "$@"

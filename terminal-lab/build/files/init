@@ -1,0 +1,4 @@
+#!/bin/sh
+mount -t proc proc /proc; mount -t sysfs sys /sys; mount -t devtmpfs dev /dev 2>/dev/null; mkdir -p /dev/pts; mount -t devpts pts /dev/pts
+echo "machine: up"; uname -a; free; ls /sys/class/net
+exec setsid cttyhack sh

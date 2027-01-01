@@ -1,0 +1,16 @@
+/dts-v1/;
+/ { #address-cells = <1>; #size-cells = <1>; compatible = "riscv-virtio"; model = "VERAQIS machine";
+ chosen { bootargs = "console=ttyS0 quiet loglevel=4"; stdout-path = "/soc/serial@10000000"; linux,initrd-start = <0x81800000>; linux,initrd-end = <0x81800000>; rng-seed = <0 0 0 0 0 0 0 0>; };
+ memory@80000000 { device_type = "memory"; reg = <0x80000000 0x02000000>; };
+ cpus { #address-cells = <1>; #size-cells = <0>; timebase-frequency = <10000000>;
+  cpu@0 { device_type = "cpu"; reg = <0>; status = "okay"; compatible = "riscv"; riscv,isa = "rv32ima"; riscv,isa-base = "rv32i"; riscv,isa-extensions = "i", "m", "a", "zicsr", "zifencei", "zicntr"; mmu-type = "riscv,sv32";
+   intc: interrupt-controller { #interrupt-cells = <1>; interrupt-controller; compatible = "riscv,cpu-intc"; }; }; };
+ soc { #address-cells = <1>; #size-cells = <1>; compatible = "simple-bus"; ranges;
+  plic: plic@c000000 { compatible = "sifive,plic-1.0.0", "riscv,plic0"; reg = <0x0c000000 0x04000000>; #interrupt-cells = <1>; #address-cells = <0>; interrupt-controller; interrupts-extended = <&intc 9>; riscv,ndev = <31>; };
+  serial@10000000 { compatible = "ns16550a"; reg = <0x10000000 0x100>; interrupts = <10>; interrupt-parent = <&plic>; clock-frequency = <3686400>; };
+  serial@10009000 { compatible = "ns16550a"; reg = <0x10009000 0x100>; interrupts = <11>; interrupt-parent = <&plic>; clock-frequency = <3686400>; };
+  virtio_mmio@10001000 { compatible = "virtio,mmio"; reg = <0x10001000 0x1000>; interrupts = <1>; interrupt-parent = <&plic>; };
+  virtio_mmio@10002000 { compatible = "virtio,mmio"; reg = <0x10002000 0x1000>; interrupts = <2>; interrupt-parent = <&plic>; };
+  virtio_mmio@10003000 { compatible = "virtio,mmio"; reg = <0x10003000 0x1000>; interrupts = <3>; interrupt-parent = <&plic>; };
+  virtio_mmio@10004000 { compatible = "virtio,mmio"; reg = <0x10004000 0x1000>; interrupts = <4>; interrupt-parent = <&plic>; };
+ }; };

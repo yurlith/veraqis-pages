@@ -1,0 +1,9 @@
+#!/usr/bin/python3
+import os, sys
+z = os.path.join(os.path.dirname(os.path.dirname(os.path.realpath(__file__))), 'zv/bin/python'); out = []
+if '--print-sysroot' in sys.argv or '-print-sysroot' in sys.argv: print(''); sys.exit(0)
+for a in sys.argv[1:]:
+    if a in ('-Wl,--warn-common', '-Wl,--verbose', '-static-libgcc', '-Wl,--sort-common') or a.startswith(('-Wl,-Map', '-finline-limit', '-falign-')): continue
+    if a == '-Oz': a = '-Os'
+    out.append(a)
+os.execv(z, [z, '-m', 'ziglang', 'cc', '-target', 'riscv32-linux-musl', '-mcpu=generic_rv32+m+a', '-fno-sanitize=all', '-ffunction-sections', '-fdata-sections', '-fno-unwind-tables', '-fno-asynchronous-unwind-tables', '-g0', *out, *([] if any(a.startswith('-O') for a in out) else ['-Os']), *([] if '-c' in out or '-E' in out or '-S' in out else ['-Wl,--gc-sections'])])
