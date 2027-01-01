@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>The router: a computer with two cards | VERAQIS Academy</title>
+<meta name="description" content="So far you have only talked to neighbours. Now there is somebody in the middle who stands with one foot in each street." />
+<link rel="canonical" href="https://veraqis.tech/academy/net-hands/router/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/net-hands/router/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/net-hands/router/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/net-hands/router/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="The router: a computer with two cards" />
+<meta property="og:description" content="So far you have only talked to neighbours. Now there is somebody in the middle who stands with one foot in each street." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/net-hands/router/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Academy", "item": "https://veraqis.tech/academy/"}, {"@type": "ListItem", "position": 3, "name": "The internet, hands on", "item": "https://veraqis.tech/academy/net-hands/"}, {"@type": "ListItem", "position": 4, "name": "The router: a computer with two cards", "item": "https://veraqis.tech/academy/net-hands/router/"}]}, {"@type": "LearningResource", "name": "The router: a computer with two cards", "description": "So far you have only talked to neighbours. Now there is somebody in the middle who stands with one foot in each street.", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "The internet, hands on", "url": "https://veraqis.tech/academy/net-hands/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header class="vh"><nav aria-label="Main">
+<a class="vlogo" href="/" aria-label="VERAQIS home"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Courses</span></a><a href="/academy/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D Lab</span></a><a href="/play/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Games</span></a><a href="/news/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>News</span></a><a href="/tools/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Tools</span></a></div>
+<div class="vactions"><a href="/academy/ru/net-hands/router/" hreflang="ru" lang="ru" aria-label="RU: Русская версия" title="Русская версия">RU</a>
+<a class="vlogin" href="/academy/profile/#login" data-in="Profile"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9z M3.5 21q0-6 8.5-6t8.5 6"/></svg><span>Sign in</span></a>
+<a href="/#catalog" aria-label="Search catalog"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Menu" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button><a class="vfallback" href="/#catalog">All</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">All sections</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Close">×</button></div><div class="vmenu"><a href="/"><span>Home</span></a><a href="/#catalog"><span>Find a topic</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Learn</p><div class="vmenu"><a href="/academy/"><span>All courses</span></a><a href="/academy/path/"><span>The path: lessons and game</span></a><a href="/academy/computer-zero/lamp-and-bit/"><span>First lesson</span></a><a href="/academy/qc-lab/lab3d/"><span>3D lab</span></a><a href="/academy/qc-lab/q100/"><span>Q100 simulator</span></a><a href="/academy/code/"><span>Code: Python and JavaScript</span></a><a href="/academy/practice/"><span>Daily tasks and practice</span></a><a href="/academy/profile/"><span>My progress</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Practise and play</p><div class="vmenu"><a href="/terminal/"><span>First terminal: two computers, one cable</span></a><a href="/circuit/"><span>Circuit lab: build and measure</span></a><a href="/academy/range/"><span>The proving ground: networks, contracts, hardware</span></a><a href="/play/neon-rift/"><span>Neon Rift</span></a><a href="/play/#arcade"><span>Mini-games</span></a><a href="/chain/"><span>Test blockchain</span></a><a href="/chain/requests/"><span>Ask a blockchain</span></a><a href="/chain/quantum/"><span>Quantum attacks on blockchains</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Tools</p><div class="vmenu"><a href="/studio/engine/"><span>Recover files</span></a><a href="/contracts/" hreflang="ru"><span>Contracts</span> <small class="ven">RU / DE</small></a><a href="/contracts/builder/"><span>Free smart contracts</span></a><a href="/contracts/check/"><span>Check a smart contract</span></a><a href="/mobile.html"><span>Android app</span></a><a href="/download.html"><span>Downloads</span></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Knowledge and help</p><div class="vmenu"><a href="/news/"><span>News</span></a><a href="/articles/"><span>Articles, one a day</span></a><a href="/guides/"><span>Guides</span></a><a href="/research/"><span>Research</span></a><a href="/docs.html"><span>Documentation</span></a><a href="/sqlite/"><span>SQLite</span></a><a href="/archives/"><span>Archives</span></a><a href="/contact.html"><span>Contact</span></a><a href="/privacy.html"><span>Privacy</span></a></div></div>
+</div></div><script type="module" src="/assets/account.js"></script></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/net-hands/">The internet, hands on</a> · lesson 12 / 18</p>
+<h1>The router: a computer with two cards</h1>
+<p class="lead">So far you have only talked to neighbours. Now there is somebody in the middle who stands with one foot in each street.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/hands/router.jpg" alt="A router with three aerials; on the left a laptop, on the right a server. In front stand two plates: 192.168.1.1 and 203.0.113.1." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">Two streets, two addresses, one box.</figcaption></figure>
+<div class="ac-story"><p class="who">Why you need this</p><p>Whatever you open in the browser, the first step always goes to your router. If you understand this one step, you understand the whole internet: it consists of such steps.</p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>A letter to another town is not carried there by you. You give it to the post office. The office puts it into a new bag and sends it on to the next office. The letter stays the same, the bag is a new one every time.</p></div>
+<div class="ac-tiny"><p>Anna is <code>192.168.1.10/24</code>. The address <code>203.0.113.80</code> is not in her street. So the packet goes to the gateway, <code>192.168.1.1</code>.</p></div>
+<h2>The gateway</h2><p><code>ip route</code> shows the signposts of a computer. <code>192.168.1.0/24 dev eth0</code> means: these are neighbours, go straight there. <code>default via 192.168.1.1</code> means: everything else goes to this address. It is called the gateway.</p><h2>What a router does with a packet</h2><p>It takes the packet out of the frame, looks at the address, takes one off the counter <strong>TTL</strong> and packs it into a new frame for the next street. The IP addresses stay, the MAC addresses are new.</p><h2>Every Linux can do it</h2><p>A router is an ordinary computer with two cards and one permission: <code>1</code> in the file <code>/proc/sys/net/ipv4/ip_forward</code>. Without it a computer throws away whatever is not meant for itself.</p><h2>Commands of this lesson</h2><dl class="ac-cmds"><div><dt><code>ip route</code></dt><dd>the signposts of this computer</dd></div><div><dt><code>ip route add default via 192.168.1.1</code></dt><dd>everything unknown goes there</dd></div><div><dt><code>cat /proc/sys/net/ipv4/ip_forward</code></dt><dd>1: this computer passes packets on</dd></div><div><dt><code>ip route get 203.0.113.80</code></dt><dd>which way would a packet take?</dd></div></dl>
+<div class="ac-remember"><p>Neighbours directly, everything else to the gateway.</p></div>
+<p class="ac-can">Turn an ordinary computer into a router. Next: a way through several of them.</p></div>
+<h2>Try it</h2>
+<div id="ac-widget"><noscript>This part needs JavaScript.</noscript></div>
+<h2>Tasks</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Keep in mind: <strong>Neighbours directly, everything else to the gateway.</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/net-hands/bond/">← Two cables as one: bonding</a><a class="btn primary" href="/academy/net-hands/hops/">The way through many routers: traceroute →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "net-hands", "slug": "router", "badge": "Out of the street", "bonus": 50, "widget": {"name": "l0-machine", "opts": {"title": "Two streets", "net": {"n": {"anna": {"k": "pc", "s": "ip addr add 192.168.1.10/24 dev eth0"}, "router": {"k": "router", "p": ["lan", "wan"], "s": "ip addr add 192.168.1.1/24 dev lan; ip addr add 203.0.113.1/24 dev wan"}, "web": {"k": "server", "s": "ip addr add 203.0.113.80/24 dev eth0; ip route add default via 203.0.113.1"}}, "at": "anna / router / web", "w": ["anna.0 router.lan", "router.wan web.0"]}, "steps": [{"t": "No way there", "say": "The server <code>web</code> has the address <code>203.0.113.80</code>. Let Anna call it.", "goals": ["said anna: Network unreachable"], "goal_text": ["Linux says why it does not work"], "sol": ["anna: ping -c 1 203.0.113.80"], "done": "“Network unreachable”: not a single signal has left the computer. It has looked at its signposts and found none for this address.", "do": true, "err": true}, {"t": "Show her the door", "say": "The router has the address <code>192.168.1.1</code> in Anna’s street. Tell her to give everything unknown to it, and call again.", "goals": ["sh anna: ip route | grep -q '^default via 192.168.1.1'", "saw reply web>router"], "goal_text": ["Anna knows the gateway", "the server has answered"], "sol": ["anna: ip route add default via 192.168.1.1", "~anna: ping -c 2 203.0.113.80"], "done": "One line, and a whole other street is open to her.", "do": true}, {"t": "The counter", "say": "Each answer has a number <code>ttl</code>. The server sent it off with 64. What is left of it when it reaches Anna?", "goals": ["answer"], "goal_text": [], "sol": ["anna: ping -c 1 203.0.113.80"], "done": "Every router takes one off. So you can see from the answer how many routers lie between you.", "do": true, "ask": {"q": "What is the <code>ttl</code> of the answer?", "a": "63", "no": "Look for <code>ttl=</code> in the line <code>64 bytes from …</code>."}}, {"t": "A new bag", "say": "The router listens on its outer side: <code>tcpdump -n -e -i wan icmp</code>. Then Anna calls. First in the line stands the MAC address of the sender. Whose is it? Compare it with <code>ip link</code> at Anna and at the router.", "goals": ["answer"], "goal_text": [], "sol": ["router&: tcpdump -n -e -i wan icmp", "wait 1.5", "~anna: ping -c 1 203.0.113.80", "router!C", "router: ip link"], "done": "The IP address is still Anna’s, but the card belongs to the router. That is why nobody outside sees your MAC address.", "do": true, "ask": {"q": "Whose MAC address is it: <code>anna</code>, <code>router</code> or <code>web</code>?", "a": "router", "no": "Look at the entry <code>wan</code> in <code>ip link</code> of the router."}}, {"t": "Take the permission away", "say": "Write <code>0</code> into <code>/proc/sys/net/ipv4/ip_forward</code> and let Anna call. Then write <code>1</code> in again.", "goals": ["said anna: 100% packet loss", "sh router: grep -q 1 /proc/sys/net/ipv4/ip_forward", "saw reply web>router"], "goal_text": ["without the permission nothing gets through", "the permission is back", "the answers too"], "sol": ["router: echo 0 > /proc/sys/net/ipv4/ip_forward", "~anna: ping -c 2 -W 1 203.0.113.80", "router: echo 1 > /proc/sys/net/ipv4/ip_forward", "~anna: ping -c 2 203.0.113.80"], "done": "That is the whole difference between a computer and a router: one number in one file.", "do": true}]}, "points": 30, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "Where does this computer send a packet for <code>198.51.100.7</code>?", "hint": "Does 198.51.100.7 belong to the street 10.0.0.0/24?", "level": 1, "b": {"term": "anna:~# ip route\ndefault via 10.0.0.1 dev eth0\n10.0.0.0/24 dev eth0 proto kernel scope link src 10.0.0.23", "tips": [["default", "Everything that fits nowhere else goes to 10.0.0.1."], ["10.0.0.0/24", "These are the neighbours: addresses from 10.0.0.1 to 10.0.0.254."]]}, "options": ["Straight to 198.51.100.7", "To 10.0.0.1", "Nowhere, it knows no way"], "digest": "4db5deff3c7938d500eb131ea4e3e8ee09e5a6b60881d343c94faa5e1ae967c7"}, {"id": "t2", "type": "input", "points": 10, "q": "The server sends its answers off with TTL 64. How many routers are between it and this computer?", "hint": "Every router takes one off.", "example": "<p>ttl=61</p><ol><li>64 − 61</li><li>= <b>3</b> routers</li></ol>", "level": 2, "b": {"term": "anna:~# ping -c 1 203.0.113.80\nPING 203.0.113.80 (203.0.113.80): 56 data bytes\n64 bytes from 203.0.113.80: seq=0 ttl=57 time=18.204 ms", "tips": [["ttl=57", "57 are left. “64 bytes” at the beginning is only the size."]]}, "kind": "num", "digest": "23f70686b4f2ae13cf910c700e26eaba484d3d3ff1e5f9baf90a2d5cc9603b4f"}, {"id": "t3", "type": "net", "points": 25, "q": "Two streets, <code>10.1.0.0/24</code> and <code>10.2.0.0/24</code>. The router in the middle is new and has no addresses at all, and the computers know no gateway. Get <code>pc1</code> and <code>pc2</code> to hear each other.", "hint": "The router needs an address in each street. And both computers need a gateway, otherwise the answer does not find its way back.", "explain": "The way back is forgotten most often. The signal arrives, the answer does not.", "level": 2, "b": {"net": {"n": {"pc1": {"k": "pc", "s": "ip addr add 10.1.0.5/24 dev eth0"}, "pc2": {"k": "pc", "s": "ip addr add 10.2.0.5/24 dev eth0"}, "router": {"k": "router", "p": ["left", "right"]}}, "at": "pc1 / router / pc2", "w": ["pc1.0 router.left", "router.right pc2.0"]}}, "goals": [["sh router: ip -o -4 addr show dev left | grep -q 'inet 10.1.0.'", "the router lives in the left street"], ["sh router: ip -o -4 addr show dev right | grep -q 'inet 10.2.0.'", "and in the right one"], ["sh pc1: ping -c 1 -W 1 10.2.0.5", "pc1 reaches pc2"]]}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Proof-first safety tools.</p>
+      </div>
+      <div>
+        <div class="colhead">Fix an error</div>
+        <a href="/guides/repair-corrupted-zip/">Corrupted ZIP file</a>
+        <a href="/guides/zip-file-wont-open/">A ZIP that will not open</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/guides/compressed-zipped-folder-is-invalid/">“Compressed (zipped) Folder is invalid”</a>
+        <a href="/guides/7-zip-errors/">7-Zip error messages</a>
+        <a href="/guides/tar-gz-errors/">tar / gzip: unexpected end of file</a>
+        <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
+        <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Repair a file</div>
+        <a href="/engine/structural-repair/">ZIP, TAR, GZIP, ISO repair</a>
+        <a href="/engine/repair-pdf/">Repair a PDF</a>
+        <a href="/engine/recover-office-documents/">Recover DOCX, XLSX, PPTX</a>
+        <a href="/engine/recover-sqlite-database/">Recover a SQLite database</a>
+        <a href="/engine/7z-recovery/">Recover a 7z archive</a>
+        <a href="/engine/open-rar-online/">Open a RAR file online</a>
+        <a href="/engine/check-file-integrity/">Check if a file is corrupted</a>
+        <a href="/tools/">All browser tools</a>
+      </div>
+      <div>
+        <div class="colhead">Products</div>
+        <a href="/studio/engine/">Full engine — free in your browser</a>
+        <a href="/engine/">How the engine works</a>
+        <a href="/recovery.html">Verified ZIP recovery</a>
+        <a href="/mobile.html">VERAQIS Archiver for Android</a>
+        <a href="/studio/">VERAQIS Studio (in-browser)</a>
+        <a href="/download.html">Downloads &amp; release status</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <div class="colhead">Evidence</div>
+        <a href="/reference/evidence-model/">Evidence model</a>
+        <a href="/testing.html">Test record</a>
+        <a href="/research/">Research</a>
+        <a href="/formats/zip/">ZIP format reference</a>
+        <a href="/formats/">All format references</a>
+        <a href="/play/">Archive safety games</a>
+        <a href="/reference/">Reference &amp; glossary</a>
+        <a href="/reports.html">Reports &amp; verification</a>
+      </div>
+      <div>
+        <div class="colhead">Company</div>
+        <a href="/about.html">About VERAQIS</a>
+        <a href="/contact.html">Contact / Support</a>
+        <a href="/security.html">Security</a>
+        <a href="/changelog.html">Changelog</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · offline-first, no telemetry · <span class="mono">v0.2.1 beta</span> ·
+      this site is statically hosted and does not upload files or send telemetry.
+      <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>

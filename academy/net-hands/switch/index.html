@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Hub and switch: who hears whom | VERAQIS Academy</title>
+<meta name="description" content="With two computers one cable is enough. With three you need a box in the middle. And it matters a great deal which one." />
+<link rel="canonical" href="https://veraqis.tech/academy/net-hands/switch/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/net-hands/switch/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/net-hands/switch/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/net-hands/switch/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="Hub and switch: who hears whom" />
+<meta property="og:description" content="With two computers one cable is enough. With three you need a box in the middle. And it matters a great deal which one." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/net-hands/switch/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Academy", "item": "https://veraqis.tech/academy/"}, {"@type": "ListItem", "position": 3, "name": "The internet, hands on", "item": "https://veraqis.tech/academy/net-hands/"}, {"@type": "ListItem", "position": 4, "name": "Hub and switch: who hears whom", "item": "https://veraqis.tech/academy/net-hands/switch/"}]}, {"@type": "LearningResource", "name": "Hub and switch: who hears whom", "description": "With two computers one cable is enough. With three you need a box in the middle. And it matters a great deal which one.", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "The internet, hands on", "url": "https://veraqis.tech/academy/net-hands/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header class="vh"><nav aria-label="Main">
+<a class="vlogo" href="/" aria-label="VERAQIS home"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Courses</span></a><a href="/academy/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D Lab</span></a><a href="/play/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Games</span></a><a href="/news/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>News</span></a><a href="/tools/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Tools</span></a></div>
+<div class="vactions"><a href="/academy/ru/net-hands/switch/" hreflang="ru" lang="ru" aria-label="RU: Русская версия" title="Русская версия">RU</a>
+<a class="vlogin" href="/academy/profile/#login" data-in="Profile"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9z M3.5 21q0-6 8.5-6t8.5 6"/></svg><span>Sign in</span></a>
+<a href="/#catalog" aria-label="Search catalog"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Menu" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button><a class="vfallback" href="/#catalog">All</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">All sections</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Close">×</button></div><div class="vmenu"><a href="/"><span>Home</span></a><a href="/#catalog"><span>Find a topic</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Learn</p><div class="vmenu"><a href="/academy/"><span>All courses</span></a><a href="/academy/path/"><span>The path: lessons and game</span></a><a href="/academy/computer-zero/lamp-and-bit/"><span>First lesson</span></a><a href="/academy/qc-lab/lab3d/"><span>3D lab</span></a><a href="/academy/qc-lab/q100/"><span>Q100 simulator</span></a><a href="/academy/code/"><span>Code: Python and JavaScript</span></a><a href="/academy/practice/"><span>Daily tasks and practice</span></a><a href="/academy/profile/"><span>My progress</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Practise and play</p><div class="vmenu"><a href="/terminal/"><span>First terminal: two computers, one cable</span></a><a href="/circuit/"><span>Circuit lab: build and measure</span></a><a href="/academy/range/"><span>The proving ground: networks, contracts, hardware</span></a><a href="/play/neon-rift/"><span>Neon Rift</span></a><a href="/play/#arcade"><span>Mini-games</span></a><a href="/chain/"><span>Test blockchain</span></a><a href="/chain/requests/"><span>Ask a blockchain</span></a><a href="/chain/quantum/"><span>Quantum attacks on blockchains</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Tools</p><div class="vmenu"><a href="/studio/engine/"><span>Recover files</span></a><a href="/contracts/" hreflang="ru"><span>Contracts</span> <small class="ven">RU / DE</small></a><a href="/contracts/builder/"><span>Free smart contracts</span></a><a href="/contracts/check/"><span>Check a smart contract</span></a><a href="/mobile.html"><span>Android app</span></a><a href="/download.html"><span>Downloads</span></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Knowledge and help</p><div class="vmenu"><a href="/news/"><span>News</span></a><a href="/articles/"><span>Articles, one a day</span></a><a href="/guides/"><span>Guides</span></a><a href="/research/"><span>Research</span></a><a href="/docs.html"><span>Documentation</span></a><a href="/sqlite/"><span>SQLite</span></a><a href="/archives/"><span>Archives</span></a><a href="/contact.html"><span>Contact</span></a><a href="/privacy.html"><span>Privacy</span></a></div></div>
+</div></div><script type="module" src="/assets/account.js"></script></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/net-hands/">The internet, hands on</a> · lesson 6 / 18</p>
+<h1>Hub and switch: who hears whom</h1>
+<p class="lead">With two computers one cable is enough. With three you need a box in the middle. And it matters a great deal which one.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/hands/switch.jpg" alt="The front of a switch from close up: five coloured cables are plugged in, three sockets are empty." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">Each cable has a socket of its own, and the box remembers who is behind it.</figcaption></figure>
+<div class="ac-story"><p class="who">Why you need this</p><p>In old networks everybody heard everybody: passwords, letters, everything. The switch ended that and made the network many times faster. You will see the difference with your own eyes.</p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>A hub is a loudspeaker in the stairwell: whatever one says, all floors hear. A switch is a concierge: he has noticed who lives behind which door and carries the letter only there.</p></div>
+<div class="ac-tiny"><p>Anna → Boris, ten packets. Behind a hub Clara gets ten strange ones, behind a switch none.</p></div>
+<h2>How the switch learns</h2><p>Every frame bears the card of the sender. The switch reads it and writes down: “this card is behind socket 2”. It never asks anybody, it only watches who speaks.</p><h2>If it does not know</h2><p>A frame to everybody, or to a card it has not yet heard, it sends to all sockets except the one it came from. This is called flooding. The very first ARP question always goes that way.</p><h2>And the speed</h2><p>Behind a hub only one may speak at a time. Behind a switch Anna and Boris can talk at full speed while Clara talks to David. Hubs are no longer made.</p><h2>Commands of this lesson</h2><dl class="ac-cmds"><div><dt><code>tcpdump -n -i eth0 icmp</code></dt><dd>show only ping</dd></div><div><dt><code>ping -c 3 address</code></dt><dd>call three times</dd></div></dl>
+<div class="ac-remember"><p>A hub sends everything to everybody. A switch remembers the cards and sends only where it must.</p></div>
+<p class="ac-can">Connect three computers and know who can listen in. Next: you look into the memory of a switch.</p></div>
+<h2>Try it</h2>
+<div id="ac-widget"><noscript>This part needs JavaScript.</noscript></div>
+<h2>Tasks</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Keep in mind: <strong>A hub sends everything to everybody. A switch remembers the cards and sends only where it must.</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/net-hands/arp/">← ARP: from the IP address to the card</a><a class="btn primary" href="/academy/net-hands/memory/">Inside a switch: the table of cards →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "net-hands", "slug": "switch", "badge": "The box in the middle", "bonus": 50, "widget": {"name": "l0-machine", "opts": {"title": "Old box, new box", "net": {"n": {"anna": {"k": "pc", "s": "ip addr add 192.168.1.1/24 dev eth0"}, "boris": {"k": "pc", "s": "ip addr add 192.168.1.2/24 dev eth0"}, "clara": {"k": "pc", "s": "ip addr add 192.168.1.3/24 dev eth0"}, "hub": {"k": "dumb", "p": 4, "hub": true}, "sw": {"k": "dumb", "p": 4}}, "at": "anna boris clara / hub sw", "w": ["anna.0 hub.1", "boris.0 hub.2", "clara.0 hub.3"]}, "steps": [{"t": "Everybody hears", "say": "All three are connected to an old hub. Let Clara listen for ping and let Anna call Boris.", "goals": ["said clara: 192\\.168\\.1\\.1 > 192\\.168\\.1\\.2: ICMP echo request"], "goal_text": ["Clara hears a talk that is none of her business"], "sol": ["clara&: tcpdump -n -i eth0 icmp", "wait 1.5", "~anna: ping -c 3 192.168.1.2", "clara!C"], "done": "That was a harmless ping. In the same way she would have read every letter and every password.", "do": true}, {"t": "Connect them anew", "say": "Move all three cables from the hub to the switch. Press a socket of the hub to pull the cable out, then a free socket of the switch.", "goals": ["wire anna sw", "wire boris sw", "wire clara sw"], "goal_text": ["Anna is at the switch", "Boris is at the switch", "Clara is at the switch"], "sol": ["cut hub.1", "wire anna.0 sw.1", "cut hub.2", "wire boris.0 sw.2", "cut hub.3", "wire clara.0 sw.3"], "done": "The computers have not noticed anything: same addresses, same cards, only the box is another one."}, {"t": "Now it is quiet", "say": "Once more: Clara listens, Anna calls Boris. What does Clara hear this time?", "goals": ["saw reply boris>sw 3", "said clara: [01] packets? captured"], "goal_text": ["Anna and Boris have talked", "Clara no longer hears their talk"], "sol": ["clara&: tcpdump -n -i eth0 icmp", "wait 1.5", "~anna: ping -c 3 192.168.1.2", "clara!C"], "done": "The switch knows behind which socket Boris is and carries the signals only there. If Clara has caught the very first one: at that moment the switch had not heard anything from Boris yet and asked everybody.", "hints": ["At Clara: <code>tcpdump -n -i eth0 icmp</code>. At Anna: <code>ping -c 3 192.168.1.2</code>. Then stop Clara with “Stop”, and she shows how many packets there were."]}, {"t": "But one thing she still hears", "say": "Let Clara listen to everything, without the word <code>icmp</code>. Anna forgets her neighbours and calls again.", "goals": ["said clara: who-has 192\\.168\\.1\\.2"], "goal_text": ["Clara hears the question to everybody"], "sol": ["clara&: tcpdump -n -i eth0", "wait 1.5", "anna: ip neigh flush all", "~anna: ping -c 1 192.168.1.2", "clara!C"], "done": "A question “to everybody” has to reach everybody, that is what it is for. If a network has thousands of computers, these questions alone become a burden. Then it is divided, and you will soon do that.", "do": true}]}, "points": 30, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "Is Clara behind a hub or behind a switch?", "hint": "Are these packets meant for her?", "level": 1, "b": {"term": "clara:~# ip -o -4 addr show dev eth0\n2: eth0    inet 192.168.1.3/24\nclara:~# tcpdump -n -i eth0 icmp\n192.168.1.1 > 192.168.1.2: ICMP echo request\n192.168.1.2 > 192.168.1.1: ICMP echo reply", "tips": [["inet", "Clara herself is 192.168.1.3."], ["echo request", "From 1 to 2. Not for Clara."], ["echo reply", "From 2 to 1. Not for her either."]]}, "options": ["Behind a hub", "Behind a switch", "This cannot be seen here"], "digest": "da4b67039c7ca8ed14115bb85bc65f336f31da1753be32d6e411519e5998c971"}, {"id": "t2", "type": "choice", "points": 10, "q": "A switch gets a frame for a card that it has never heard. What does it do?", "hint": "The right one will answer, and then the switch knows it.", "level": 2, "b": {"term": "card                 socket\n52:54:00:0a:11:01    1\n52:54:00:0a:11:02    2\n\nframe for 52:54:00:0a:11:03 from socket 1", "tips": [["11:01", "This card was heard at socket 1."], ["11:02", "This one at socket 2."], ["frame for", "Such a card is not in the list."]]}, "options": ["Throws it away", "Sends it to all other sockets", "Sends it back"], "digest": "db173f70f00030155c9a3fecdb7e6fb188fef6bd5e1643227de8398c5617e771"}, {"id": "t3", "type": "code", "points": 20, "q": "A switch in ten lines. <span class=\"c0-more\">The table holds: card → socket. For every frame the function learns the sender and returns the sockets to which the frame goes. The line that learns is missing.</span>", "hint": "Write down behind which socket the sender is.", "example": "<p>frame from A, socket 1</p><ol><li>table: A → <b>1</b></li></ol>", "level": 3, "starter": {"py": "def forward(frames, sockets):\n    table = {}\n    out = []\n    for sender, receiver, socket in frames:\n        pass            # fix this line\n        if receiver in table:\n            out.append([table[receiver]])\n        else:\n            out.append([s for s in range(1, sockets + 1) if s != socket])\n    return out\n\nprint(forward([[\"A\", \"B\", 1], [\"B\", \"A\", 2], [\"A\", \"B\", 1]], 3))\n", "js": "function forward(frames, sockets) {\n  const table = {}, out = [];\n  for (const [sender, receiver, socket] of frames) {\n    // fix this line\n    if (receiver in table) out.push([table[receiver]]);\n    else out.push(Array.from({ length: sockets }, (_, i) => i + 1).filter((s) => s !== socket));\n  }\n  return out;\n}\n\nconsole.log(forward([[\"A\", \"B\", 1], [\"B\", \"A\", 2], [\"A\", \"B\", 1]], 3));\n"}, "check": {"fn": "forward", "cases": [[[[["A", "B", 1], ["B", "A", 2], ["A", "B", 1]], 3], [[2, 3], [1], [2]]], [[[["C", "A", 3]], 4], [[1, 2, 4]]]]}}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Proof-first safety tools.</p>
+      </div>
+      <div>
+        <div class="colhead">Fix an error</div>
+        <a href="/guides/repair-corrupted-zip/">Corrupted ZIP file</a>
+        <a href="/guides/zip-file-wont-open/">A ZIP that will not open</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/guides/compressed-zipped-folder-is-invalid/">“Compressed (zipped) Folder is invalid”</a>
+        <a href="/guides/7-zip-errors/">7-Zip error messages</a>
+        <a href="/guides/tar-gz-errors/">tar / gzip: unexpected end of file</a>
+        <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
+        <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Repair a file</div>
+        <a href="/engine/structural-repair/">ZIP, TAR, GZIP, ISO repair</a>
+        <a href="/engine/repair-pdf/">Repair a PDF</a>
+        <a href="/engine/recover-office-documents/">Recover DOCX, XLSX, PPTX</a>
+        <a href="/engine/recover-sqlite-database/">Recover a SQLite database</a>
+        <a href="/engine/7z-recovery/">Recover a 7z archive</a>
+        <a href="/engine/open-rar-online/">Open a RAR file online</a>
+        <a href="/engine/check-file-integrity/">Check if a file is corrupted</a>
+        <a href="/tools/">All browser tools</a>
+      </div>
+      <div>
+        <div class="colhead">Products</div>
+        <a href="/studio/engine/">Full engine — free in your browser</a>
+        <a href="/engine/">How the engine works</a>
+        <a href="/recovery.html">Verified ZIP recovery</a>
+        <a href="/mobile.html">VERAQIS Archiver for Android</a>
+        <a href="/studio/">VERAQIS Studio (in-browser)</a>
+        <a href="/download.html">Downloads &amp; release status</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <div class="colhead">Evidence</div>
+        <a href="/reference/evidence-model/">Evidence model</a>
+        <a href="/testing.html">Test record</a>
+        <a href="/research/">Research</a>
+        <a href="/formats/zip/">ZIP format reference</a>
+        <a href="/formats/">All format references</a>
+        <a href="/play/">Archive safety games</a>
+        <a href="/reference/">Reference &amp; glossary</a>
+        <a href="/reports.html">Reports &amp; verification</a>
+      </div>
+      <div>
+        <div class="colhead">Company</div>
+        <a href="/about.html">About VERAQIS</a>
+        <a href="/contact.html">Contact / Support</a>
+        <a href="/security.html">Security</a>
+        <a href="/changelog.html">Changelog</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · offline-first, no telemetry · <span class="mono">v0.2.1 beta</span> ·
+      this site is statically hosted and does not upload files or send telemetry.
+      <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>

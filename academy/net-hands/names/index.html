@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>DNS: names instead of numbers | VERAQIS Academy</title>
+<meta name="description" content="Nobody remembers 203.0.113.80. People remember “shop.test”. Between them stands a book in which the computer looks things up before every step." />
+<link rel="canonical" href="https://veraqis.tech/academy/net-hands/names/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/net-hands/names/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/net-hands/names/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/net-hands/names/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="DNS: names instead of numbers" />
+<meta property="og:description" content="Nobody remembers 203.0.113.80. People remember “shop.test”. Between them stands a book in which the computer looks things up before every step." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/net-hands/names/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Academy", "item": "https://veraqis.tech/academy/"}, {"@type": "ListItem", "position": 3, "name": "The internet, hands on", "item": "https://veraqis.tech/academy/net-hands/"}, {"@type": "ListItem", "position": 4, "name": "DNS: names instead of numbers", "item": "https://veraqis.tech/academy/net-hands/names/"}]}, {"@type": "LearningResource", "name": "DNS: names instead of numbers", "description": "Nobody remembers 203.0.113.80. People remember “shop.test”. Between them stands a book in which the computer looks things up before every step.", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "The internet, hands on", "url": "https://veraqis.tech/academy/net-hands/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header class="vh"><nav aria-label="Main">
+<a class="vlogo" href="/" aria-label="VERAQIS home"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Courses</span></a><a href="/academy/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D Lab</span></a><a href="/play/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Games</span></a><a href="/news/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>News</span></a><a href="/tools/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Tools</span></a></div>
+<div class="vactions"><a href="/academy/ru/net-hands/names/" hreflang="ru" lang="ru" aria-label="RU: Русская версия" title="Русская версия">RU</a>
+<a class="vlogin" href="/academy/profile/#login" data-in="Profile"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9z M3.5 21q0-6 8.5-6t8.5 6"/></svg><span>Sign in</span></a>
+<a href="/#catalog" aria-label="Search catalog"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Menu" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button><a class="vfallback" href="/#catalog">All</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">All sections</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Close">×</button></div><div class="vmenu"><a href="/"><span>Home</span></a><a href="/#catalog"><span>Find a topic</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Learn</p><div class="vmenu"><a href="/academy/"><span>All courses</span></a><a href="/academy/path/"><span>The path: lessons and game</span></a><a href="/academy/computer-zero/lamp-and-bit/"><span>First lesson</span></a><a href="/academy/qc-lab/lab3d/"><span>3D lab</span></a><a href="/academy/qc-lab/q100/"><span>Q100 simulator</span></a><a href="/academy/code/"><span>Code: Python and JavaScript</span></a><a href="/academy/practice/"><span>Daily tasks and practice</span></a><a href="/academy/profile/"><span>My progress</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Practise and play</p><div class="vmenu"><a href="/terminal/"><span>First terminal: two computers, one cable</span></a><a href="/circuit/"><span>Circuit lab: build and measure</span></a><a href="/academy/range/"><span>The proving ground: networks, contracts, hardware</span></a><a href="/play/neon-rift/"><span>Neon Rift</span></a><a href="/play/#arcade"><span>Mini-games</span></a><a href="/chain/"><span>Test blockchain</span></a><a href="/chain/requests/"><span>Ask a blockchain</span></a><a href="/chain/quantum/"><span>Quantum attacks on blockchains</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Tools</p><div class="vmenu"><a href="/studio/engine/"><span>Recover files</span></a><a href="/contracts/" hreflang="ru"><span>Contracts</span> <small class="ven">RU / DE</small></a><a href="/contracts/builder/"><span>Free smart contracts</span></a><a href="/contracts/check/"><span>Check a smart contract</span></a><a href="/mobile.html"><span>Android app</span></a><a href="/download.html"><span>Downloads</span></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Knowledge and help</p><div class="vmenu"><a href="/news/"><span>News</span></a><a href="/articles/"><span>Articles, one a day</span></a><a href="/guides/"><span>Guides</span></a><a href="/research/"><span>Research</span></a><a href="/docs.html"><span>Documentation</span></a><a href="/sqlite/"><span>SQLite</span></a><a href="/archives/"><span>Archives</span></a><a href="/contact.html"><span>Contact</span></a><a href="/privacy.html"><span>Privacy</span></a></div></div>
+</div></div><script type="module" src="/assets/account.js"></script></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/net-hands/">The internet, hands on</a> · lesson 16 / 18</p>
+<h1>DNS: names instead of numbers</h1>
+<p class="lead">Nobody remembers 203.0.113.80. People remember “shop.test”. Between them stands a book in which the computer looks things up before every step.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/hands/names.jpg" alt="An open book with names and numbers, a telephone on the left, a magnifying glass on the right." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">First the book, then the call.</figcaption></figure>
+<div class="ac-story"><p class="who">Why you need this</p><p>“The internet does not work” very often means: the cable is fine, the way is fine, only the book of names is silent. Technicians have a saying: it is always DNS.</p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>You want to call Aunt Olga. First you look up her number, then you dial it. The telephone network knows nothing of Aunt Olga, it knows only numbers. If the book is lost, all telephones still work, and you still reach nobody.</p></div>
+<div class="ac-tiny"><p><code>shop.test</code> → question to <code>192.168.1.1</code>, port 53 → answer <code>203.0.113.80</code> → only now the page is opened.</p></div>
+<h2>Who is asked</h2><p>The address of the server of names stands in the file <code>/etc/resolv.conf</code>. Usually it comes with DHCP. But before that the computer looks into its own file <code>/etc/hosts</code>: what stands there wins.</p><h2>One book for the whole world</h2><p>There is no single big book. The server asks step by step: first a root server “who knows about .ch?”, then the one for <code>.ch</code>, and that one names the server of the site itself. The answers are kept for a while, so that one need not ask every time.</p><h2>NXDOMAIN</h2><p>“Non-existent domain”: the server has answered, and there is no such name. That is something else than silence.</p><h2>Why here .test</h2><p>The ending <code>.test</code> is reserved for exercises (RFC 6761). Such a name can never belong to anybody.</p><h2>Commands of this lesson</h2><dl class="ac-cmds"><div><dt><code>nslookup shop.test</code></dt><dd>what is the number of this name?</dd></div><div><dt><code>cat /etc/resolv.conf</code></dt><dd>whom do I ask?</dd></div><div><dt><code>cat /etc/hosts</code></dt><dd>my own small book</dd></div><div><dt><code>wget -q -O - http://shop.test/</code></dt><dd>fetch a page and show it</dd></div><div><dt><code>host-record=cactus.test,192.168.1.30</code></dt><dd>a new name in dnsmasq</dd></div></dl>
+<div class="ac-remember"><p>First the name is turned into a number, then the way begins.</p></div>
+<p class="ac-can">Give out names and find out whether the book or the way is broken. Next: how a whole family lives behind one address.</p></div>
+<h2>Try it</h2>
+<div id="ac-widget"><noscript>This part needs JavaScript.</noscript></div>
+<h2>Tasks</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Keep in mind: <strong>First the name is turned into a number, then the way begins.</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/net-hands/dhcp/">← DHCP: who gives out the addresses</a><a class="btn primary" href="/academy/net-hands/nat/">NAT: a whole family behind one number →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "net-hands", "slug": "names", "badge": "Phone book", "bonus": 50, "widget": {"name": "l0-machine", "opts": {"title": "The shop and the cactus", "net": {"n": {"anna": {"k": "pc", "s": "ip addr add 192.168.1.10/24 dev eth0; ip route add default via 192.168.1.1; echo nameserver 192.168.1.1 > /etc/resolv.conf"}, "other": {"k": "server", "s": "ip addr add 192.168.1.30/24 dev eth0; ip route add default via 192.168.1.1; mkdir -p /srv/www; echo \"This is NOT the shop. This is a cactus.\" > /srv/www/index.html; httpd -p 80 -h /srv/www"}, "sw": {"k": "dumb", "p": 4}, "router": {"k": "router", "p": ["lan", "wan"], "s": "ip addr add 192.168.1.1/24 dev lan; ip addr add 203.0.113.1/24 dev wan; printf \"interface=lan\\nno-resolv\\nlocal=/test/\\nhost-record=shop.test,203.0.113.80\\n\" > /etc/dnsmasq.conf; dnsmasq"}, "web": {"k": "server", "s": "ip addr add 203.0.113.80/24 dev eth0; ip route add default via 203.0.113.1; mkdir -p /srv/www; echo \"Welcome to the shop. Today: potatoes\" > /srv/www/index.html; httpd -p 80 -h /srv/www"}}, "at": "anna other / sw / router / web", "w": ["anna.0 sw.1", "other.0 sw.2", "sw.3 router.lan", "router.wan web.0"]}, "steps": [{"t": "Look it up", "say": "Ask what number the name <code>shop.test</code> has.", "goals": ["saw query anna>sw", "answer"], "goal_text": ["the question has gone out"], "sol": ["anna: nslookup shop.test"], "done": "The question went to <code>192.168.1.1</code>, port 53. The router knew the answer itself.", "do": true, "ask": {"q": "Which address does <code>shop.test</code> have?", "a": "203.0.113.80", "no": "The address after the word <code>Name</code>, not that of the server above it."}}, {"t": "Open the page", "say": "<code>wget</code> fetches a page as a browser does, only without pictures. Open <code>http://shop.test/</code>.", "goals": ["saw page router>web", "answer"], "goal_text": ["the request has reached the shop"], "sol": ["anna: wget -q -O - http://shop.test/"], "done": "In the cables you could see it: first the name, then the handshake, then the page.", "do": true, "ask": {"q": "What is on sale today? Write the English word.", "a": "potatoes|potato", "no": "It stands after <code>Today:</code>."}}, {"t": "Give the cactus a name", "say": "In the house there is a second server, <code>192.168.1.30</code>. Let it be called <code>cactus.test</code>. Add a line to <code>/etc/dnsmasq.conf</code> of the router, start <code>dnsmasq</code> again and open the page by name.", "goals": ["sh anna: nslookup cactus.test 192.168.1.1 | grep -q '192.168.1.30'", "said anna: This is a cactus"], "goal_text": ["the name is known", "the page has opened"], "sol": ["router: echo host-record=cactus.test,192.168.1.30 >> /etc/dnsmasq.conf", "router: service dnsmasq restart", "~anna: wget -q -O - http://cactus.test/"], "done": "That is how names are given in a company: <code>printer</code>, <code>store</code>, <code>camera</code>.", "do": true}, {"t": "The small book lies", "say": "Somebody has access to Anna’s computer and writes a line into <code>/etc/hosts</code>. Do it yourself and then open the shop.", "goals": ["said anna: NOT the shop"], "goal_text": ["instead of the shop the cactus has opened"], "sol": ["anna: echo 192.168.1.30 shop.test >> /etc/hosts", "anna: wget -q -O - http://shop.test/"], "done": "The server of names was not even asked. Bad programs do this to send people to a false bank. That is why the browser checks the certificate as well, and why warnings about it should be taken seriously.", "do": true}, {"t": "Put it right", "say": "Take the false line out of <code>/etc/hosts</code> and make sure that the real shop opens again.", "goals": ["sh anna: ! grep -q shop.test /etc/hosts", "said anna: Welcome to the shop"], "goal_text": ["the line is gone", "the real shop has opened"], "sol": ["anna: sed -i /shop.test/d /etc/hosts", "~anna: wget -q -O - http://shop.test/"], "done": "If a name leads to a wrong place, look first into <code>/etc/hosts</code>, then into <code>/etc/resolv.conf</code>.", "hints": ["You can open the file with <code>nano /etc/hosts</code> and delete the line with <code>Ctrl</code>+<code>K</code>."]}]}, "points": 30, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "The cable is in, and the page does not open. What is broken?", "hint": "What is the difference between the second and the third attempt?", "level": 1, "b": {"term": "anna:~# ping -c 1 203.0.113.80\n64 bytes from 203.0.113.80: seq=0 ttl=63 time=9.114 ms\nanna:~# wget -q -O - http://203.0.113.80/\nWelcome to the shop.\nanna:~# wget -q -O - http://shop.test/\nwget: bad address 'shop.test'", "tips": [["64 bytes", "By number the server answers."], ["Welcome", "The page opens by number too."], ["bad address", "And by name it does not."]]}, "options": ["The way to the server", "The server of names", "The server itself"], "digest": "4db5deff3c7938d500eb131ea4e3e8ee09e5a6b60881d343c94faa5e1ae967c7"}, {"id": "t2", "type": "choice", "points": 10, "q": "What does this answer mean?", "hint": "Somebody has answered, so nothing is switched off.", "level": 2, "b": {"term": "anna:~# nslookup shpo.test\nServer:    192.168.1.1\nAddress:   192.168.1.1:53\n\n** server can't find shpo.test: NXDOMAIN", "tips": [["Server", "This server has answered."], ["NXDOMAIN", "“Non-existent domain”."], ["nslookup", "Read the name letter by letter."]]}, "options": ["The server of names is switched off", "There is no such name, perhaps a typing mistake", "The shop is closed"], "digest": "db173f70f00030155c9a3fecdb7e6fb188fef6bd5e1643227de8398c5617e771"}, {"id": "t3", "type": "net", "points": 25, "q": "At <code>pc</code> no page opens by name, although the page of the server opens by its number. Find the mistake and get <code>http://shop.test/</code> to open. The server of names is the router <code>10.3.0.1</code>.", "hint": "Whom does <code>pc</code> ask for names? <code>cat /etc/resolv.conf</code>.", "explain": "One digit too many, and it looks as if the whole internet were gone.", "level": 2, "b": {"net": {"n": {"pc": {"k": "pc", "s": "ip addr add 10.3.0.5/24 dev eth0; ip route add default via 10.3.0.1; echo nameserver 10.3.0.11 > /etc/resolv.conf"}, "router": {"k": "router", "p": ["lan", "wan"], "s": "ip addr add 10.3.0.1/24 dev lan; ip addr add 203.0.113.1/24 dev wan; printf \"interface=lan\\nno-resolv\\nlocal=/test/\\nhost-record=shop.test,203.0.113.80\\n\" > /etc/dnsmasq.conf; dnsmasq"}, "web": {"k": "server", "s": "ip addr add 203.0.113.80/24 dev eth0; ip route add default via 203.0.113.1; mkdir -p /srv/www; echo \"Welcome to the shop\" > /srv/www/index.html; httpd -p 80 -h /srv/www"}}, "at": "pc / router / web", "w": ["pc.0 router.lan", "router.wan web.0"]}}, "goals": [["sh pc: wget -q -T 3 -O - http://shop.test/ | grep -q Welcome", "the page opens by name"], ["sh pc: ! grep -q shop.test /etc/hosts", "and without a trick in /etc/hosts"]]}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Proof-first safety tools.</p>
+      </div>
+      <div>
+        <div class="colhead">Fix an error</div>
+        <a href="/guides/repair-corrupted-zip/">Corrupted ZIP file</a>
+        <a href="/guides/zip-file-wont-open/">A ZIP that will not open</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/guides/compressed-zipped-folder-is-invalid/">“Compressed (zipped) Folder is invalid”</a>
+        <a href="/guides/7-zip-errors/">7-Zip error messages</a>
+        <a href="/guides/tar-gz-errors/">tar / gzip: unexpected end of file</a>
+        <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
+        <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Repair a file</div>
+        <a href="/engine/structural-repair/">ZIP, TAR, GZIP, ISO repair</a>
+        <a href="/engine/repair-pdf/">Repair a PDF</a>
+        <a href="/engine/recover-office-documents/">Recover DOCX, XLSX, PPTX</a>
+        <a href="/engine/recover-sqlite-database/">Recover a SQLite database</a>
+        <a href="/engine/7z-recovery/">Recover a 7z archive</a>
+        <a href="/engine/open-rar-online/">Open a RAR file online</a>
+        <a href="/engine/check-file-integrity/">Check if a file is corrupted</a>
+        <a href="/tools/">All browser tools</a>
+      </div>
+      <div>
+        <div class="colhead">Products</div>
+        <a href="/studio/engine/">Full engine — free in your browser</a>
+        <a href="/engine/">How the engine works</a>
+        <a href="/recovery.html">Verified ZIP recovery</a>
+        <a href="/mobile.html">VERAQIS Archiver for Android</a>
+        <a href="/studio/">VERAQIS Studio (in-browser)</a>
+        <a href="/download.html">Downloads &amp; release status</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <div class="colhead">Evidence</div>
+        <a href="/reference/evidence-model/">Evidence model</a>
+        <a href="/testing.html">Test record</a>
+        <a href="/research/">Research</a>
+        <a href="/formats/zip/">ZIP format reference</a>
+        <a href="/formats/">All format references</a>
+        <a href="/play/">Archive safety games</a>
+        <a href="/reference/">Reference &amp; glossary</a>
+        <a href="/reports.html">Reports &amp; verification</a>
+      </div>
+      <div>
+        <div class="colhead">Company</div>
+        <a href="/about.html">About VERAQIS</a>
+        <a href="/contact.html">Contact / Support</a>
+        <a href="/security.html">Security</a>
+        <a href="/changelog.html">Changelog</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · offline-first, no telemetry · <span class="mono">v0.2.1 beta</span> ·
+      this site is statically hosted and does not upload files or send telemetry.
+      <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>

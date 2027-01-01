@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://bxiuivgyhvvguocwfsld.supabase.co; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>IP address and mask: who lives in my street | VERAQIS Academy</title>
+<meta name="description" content="The cable is in, and still two computers cannot hear each other. Most often they live in different streets without knowing it." />
+<link rel="canonical" href="https://veraqis.tech/academy/net-hands/address/" />
+<link rel="alternate" hreflang="en" href="https://veraqis.tech/academy/net-hands/address/" />
+<link rel="alternate" hreflang="ru" href="https://veraqis.tech/academy/ru/net-hands/address/" />
+<link rel="alternate" hreflang="x-default" href="https://veraqis.tech/academy/net-hands/address/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VERAQIS" />
+<meta property="og:title" content="IP address and mask: who lives in my street" />
+<meta property="og:description" content="The cable is in, and still two computers cannot hear each other. Most often they live in different streets without knowing it." />
+<meta property="og:image" content="https://veraqis.tech/assets/veraqis-card.png" />
+<meta property="og:url" content="https://veraqis.tech/academy/net-hands/address/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/veraqis.css" />
+<link rel="stylesheet" href="/assets/academy/academy.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VERAQIS", "item": "https://veraqis.tech/"}, {"@type": "ListItem", "position": 2, "name": "Academy", "item": "https://veraqis.tech/academy/"}, {"@type": "ListItem", "position": 3, "name": "The internet, hands on", "item": "https://veraqis.tech/academy/net-hands/"}, {"@type": "ListItem", "position": 4, "name": "IP address and mask: who lives in my street", "item": "https://veraqis.tech/academy/net-hands/address/"}]}, {"@type": "LearningResource", "name": "IP address and mask: who lives in my street", "description": "The cable is in, and still two computers cannot hear each other. Most often they live in different streets without knowing it.", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Interactive lesson", "educationalLevel": "Beginner", "isPartOf": {"@type": "Course", "name": "The internet, hands on", "url": "https://veraqis.tech/academy/net-hands/"}}]}</script>
+<script type="module" src="/assets/academy/academy.js"></script>
+<link rel="stylesheet" href="/assets/explore.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header class="vh"><nav aria-label="Main">
+<a class="vlogo" href="/" aria-label="VERAQIS home"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6238dd"/><path d="M6 10h8l7 14 7-14h7L24 31h-7z" fill="white"/><path d="M19 10h6l-3 6z" fill="#99ffec"/></svg>VERAQIS</a>
+<div class="vlinks"><a href="/academy/" class="in-group" aria-current="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l10-4 10 4-10 5z M6 9v7q6 5 12 0V9 M22 6v9"/></svg><span>Courses</span></a><a href="/academy/qc-lab/lab3d/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg><span>3D Lab</span></a><a href="/play/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h6q5-2 6 5l1 6q0 5-6-1H8Q2 22 2 17l1-6q1-7 6-5z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></svg><span>Games</span></a><a href="/news/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6q-2 0-2-2z M17 9h3v9q0 2-2 2 M7 8h7M7 12h7M7 16h4"/></svg><span>News</span></a><a href="/tools/"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg><span>Tools</span></a></div>
+<div class="vactions"><a href="/academy/ru/net-hands/address/" hreflang="ru" lang="ru" aria-label="RU: Русская версия" title="Русская версия">RU</a>
+<a class="vlogin" href="/academy/profile/#login" data-in="Profile"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9z M3.5 21q0-6 8.5-6t8.5 6"/></svg><span>Sign in</span></a>
+<a href="/#catalog" aria-label="Search catalog"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a>
+<button aria-label="Menu" type="button" popovertarget="vmore"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button><a class="vfallback" href="/#catalog">All</a></div></nav>
+<div popover id="vmore" role="dialog" aria-labelledby="vmt" tabindex="-1" autofocus><div><strong id="vmt">All sections</strong><button type="button" popovertarget="vmore" popovertargetaction="hide" aria-label="Close">×</button></div><div class="vmenu"><a href="/"><span>Home</span></a><a href="/#catalog"><span>Find a topic</span></a></div>
+<div class="vsections">
+<div role="group" aria-labelledby="vg1"><p id="vg1">Learn</p><div class="vmenu"><a href="/academy/"><span>All courses</span></a><a href="/academy/path/"><span>The path: lessons and game</span></a><a href="/academy/computer-zero/lamp-and-bit/"><span>First lesson</span></a><a href="/academy/qc-lab/lab3d/"><span>3D lab</span></a><a href="/academy/qc-lab/q100/"><span>Q100 simulator</span></a><a href="/academy/code/"><span>Code: Python and JavaScript</span></a><a href="/academy/practice/"><span>Daily tasks and practice</span></a><a href="/academy/profile/"><span>My progress</span></a></div></div>
+<div role="group" aria-labelledby="vg2"><p id="vg2">Practise and play</p><div class="vmenu"><a href="/terminal/"><span>First terminal: two computers, one cable</span></a><a href="/circuit/"><span>Circuit lab: build and measure</span></a><a href="/academy/range/"><span>The proving ground: networks, contracts, hardware</span></a><a href="/play/neon-rift/"><span>Neon Rift</span></a><a href="/play/#arcade"><span>Mini-games</span></a><a href="/chain/"><span>Test blockchain</span></a><a href="/chain/requests/"><span>Ask a blockchain</span></a><a href="/chain/quantum/"><span>Quantum attacks on blockchains</span></a></div></div>
+<div role="group" aria-labelledby="vg3"><p id="vg3">Tools</p><div class="vmenu"><a href="/studio/engine/"><span>Recover files</span></a><a href="/contracts/" hreflang="ru"><span>Contracts</span> <small class="ven">RU / DE</small></a><a href="/contracts/builder/"><span>Free smart contracts</span></a><a href="/contracts/check/"><span>Check a smart contract</span></a><a href="/mobile.html"><span>Android app</span></a><a href="/download.html"><span>Downloads</span></a></div></div>
+<div role="group" aria-labelledby="vg4"><p id="vg4">Knowledge and help</p><div class="vmenu"><a href="/news/"><span>News</span></a><a href="/articles/"><span>Articles, one a day</span></a><a href="/guides/"><span>Guides</span></a><a href="/research/"><span>Research</span></a><a href="/docs.html"><span>Documentation</span></a><a href="/sqlite/"><span>SQLite</span></a><a href="/archives/"><span>Archives</span></a><a href="/contact.html"><span>Contact</span></a><a href="/privacy.html"><span>Privacy</span></a></div></div>
+</div></div><script type="module" src="/assets/account.js"></script></header>
+<main id="content">
+<div class="page-head"><div class="wrap">
+<p class="kicker"><a href="/academy/net-hands/">The internet, hands on</a> · lesson 4 / 18</p>
+<h1>IP address and mask: who lives in my street</h1>
+<p class="lead">The cable is in, and still two computers cannot hear each other. Most often they live in different streets without knowing it.</p>
+<div class="ac-me"></div>
+</div></div>
+<section><div class="wrap">
+<div class="ac-lesson-progress" role="progressbar" aria-valuemin="0" aria-valuemax="7"><span></span></div>
+<figure class="ac-scene ac-pic"><img src="/assets/academy/zero/hands/address.jpg" alt="Two laptops joined by a blue cable, in front of them plates with 192.168.1.1 and 192.168.1.2." width="1200" height="510" decoding="async" /><figcaption class="ac-cap">Same street, neighbouring houses.</figcaption></figure>
+<div class="ac-story"><p class="who">Why you need this</p><p>A wrong mask is the most frequent mistake of beginners and a favourite question at job interviews. Here you will break it yourself and repair it.</p></div>
+<div class="ac-learn"><div class="ac-assoc"><p>An address is a street and a house in one number. The mask, the number after the slash, says where the street ends. Before sending, a computer asks itself only one thing: <strong>is that my street?</strong> If yes, it calls over the fence. If not, it needs a road out.</p></div>
+<div class="ac-tiny"><p><code>192.168.1.10/24</code>: 24 bits are three numbers, so the street is <code>192.168.1</code>, the house is <code>10</code>.</p></div>
+<h2>How many houses</h2><p>An address has 32 bits. With <code>/24</code> eight are left for the house: 256 numbers. The first one (<code>.0</code>) is the name of the street, the last one (<code>.255</code>) means “everybody in this street”. 254 are left.</p><p class="ac-formula">houses = 2<sup>32 − mask</sup> − 2</p><h2>A shorter street</h2><p><code>/25</code> cuts the street in two halves: 1 to 126 and 129 to 254. <code>/26</code> makes four of it. That is how a large network is divided among departments.</p><h2>Private streets</h2><p>Addresses beginning with <code>10.</code>, <code>192.168.</code> and <code>172.16.</code> to <code>172.31.</code> are free for everybody to use at home. They do not exist on the big internet, so millions of homes can have the same ones.</p><h2>Commands of this lesson</h2><dl class="ac-cmds"><div><dt><code>ip addr</code></dt><dd>all addresses of this computer</dd></div><div><dt><code>ip addr add 192.168.1.1/24 dev eth0</code></dt><dd>give an address</dd></div><div><dt><code>ip addr del 192.168.1.1/24 dev eth0</code></dt><dd>take it away</dd></div><div><dt><code>ping -c 3 192.168.1.2</code></dt><dd>call three times</dd></div><div><dt><code>ipcalc -nb 192.168.1.1/24</code></dt><dd>name of the street and its last house</dd></div></dl>
+<div class="ac-remember"><p>Same street: call directly. Another street: no answer without a router. The mask says where the street ends.</p></div>
+<p class="ac-can">See at once whether two addresses are neighbours. Next: how a neighbour is found by his address.</p></div>
+<h2>Try it</h2>
+<div id="ac-widget"><noscript>This part needs JavaScript.</noscript></div>
+<h2>Tasks</h2>
+<div id="ac-tasks"></div>
+<div class="ac-fragment" hidden><p>Keep in mind: <strong>Same street: call directly. Another street: no answer without a router. The mask says where the street ends.</strong></p></div>
+<div class="ac-nav"><a class="btn ghost" href="/academy/net-hands/card/">← The network card: cable, lamp, MAC address</a><a class="btn primary" href="/academy/net-hands/arp/">ARP: from the IP address to the card →</a></div>
+</div></section>
+<script type="application/json" id="lesson-data">{"course": "net-hands", "slug": "address", "badge": "Street and house", "bonus": 50, "widget": {"name": "l0-machine", "opts": {"title": "Over the fence", "net": {"n": {"anna": {"k": "pc"}, "boris": {"k": "pc"}}, "at": "anna boris", "w": ["anna.0 boris.0"]}, "steps": [{"t": "Two houses in one street", "say": "Give Anna the house number 1 and Boris the number 2 in the street <code>192.168.1</code>. Then let Anna call.", "goals": ["sh anna: ip -o -4 addr show dev eth0 | grep -q 'inet 192.168.1.1/24 '", "sh boris: ip -o -4 addr show dev eth0 | grep -q 'inet 192.168.1.2/24 '", "saw reply boris>anna"], "goal_text": ["Anna has 192.168.1.1/24", "Boris has 192.168.1.2/24", "Boris has answered"], "sol": ["anna: ip addr add 192.168.1.1/24 dev eth0", "boris: ip addr add 192.168.1.2/24 dev eth0", "~anna: ping -c 2 192.168.1.2"], "done": "They live in the same street, so Anna needed nobody in between.", "do": true}, {"t": "Boris moves", "say": "Boris moves to another street: <code>192.168.2.2/24</code>. Take the old address away from him and give him the new one. Then let Anna call the new address.", "goals": ["sh boris: ip -o -4 addr show dev eth0 | grep -q 'inet 192.168.2.2/24 '", "sh boris: ! ip -4 addr show dev eth0 | grep -q 192.168.1.2", "said anna: 192\\.168\\.2\\.2[\\s\\S]*unreachable"], "goal_text": ["Boris lives at 192.168.2.2", "the old address is gone", "Anna does not know the way"], "sol": ["boris: ip addr del 192.168.1.2/24 dev eth0", "boris: ip addr add 192.168.2.2/24 dev eth0", "~anna: ping -c 2 192.168.2.2"], "done": "Anna did not even try: “network is unreachable”. The cable is the same, but for her this is a strange street.", "do": true, "err": true}, {"t": "Make the street longer", "say": "With the mask <code>/16</code> only the first two numbers are the street: <code>192.168</code>. Then house <code>1.1</code> and house <code>2.2</code> are neighbours again. Give both the same addresses with <code>/16</code>.", "goals": ["sh anna: ip -o -4 addr show dev eth0 | grep -q 'inet 192.168.1.1/16 '", "sh boris: ip -o -4 addr show dev eth0 | grep -q 'inet 192.168.2.2/16 '", "saw reply boris>anna"], "goal_text": ["Anna has the mask /16", "Boris has the mask /16", "Boris answers again"], "sol": ["anna: ip addr del 192.168.1.1/24 dev eth0", "anna: ip addr add 192.168.1.1/16 dev eth0", "boris: ip addr del 192.168.2.2/24 dev eth0", "boris: ip addr add 192.168.2.2/16 dev eth0", "~anna: ping -c 2 192.168.2.2"], "done": "The addresses have stayed, only the mask has changed. It alone decides who is a neighbour.", "hints": ["First take away the old address with its old mask, then add the new one."]}, {"t": "Where does the street end?", "say": "The command <code>ipcalc</code> does the arithmetic for you. Ask it about <code>192.168.1.77/26</code>.", "goals": ["answer"], "goal_text": [], "sol": ["anna: ipcalc -nb 192.168.1.77/26"], "done": "This street has only 64 numbers: from 64 to 127. House 77 is in it, house 20 is not.", "do": true, "ask": {"q": "What is the last address of this street, the one for everybody (<code>BROADCAST</code>)?", "a": "sh anna: ipcalc -b 192.168.1.77/26 | cut -d= -f2", "no": "Copy all four numbers."}}]}, "points": 30, "goal": true}, "tasks": [{"id": "t1", "type": "choice", "points": 5, "q": "Who can this computer call directly, without a router?", "hint": "Compare the first three numbers.", "level": 1, "b": {"term": "$ ip -o -4 addr show dev eth0\n2: eth0    inet 10.0.5.17/24 brd 10.0.5.255 scope global eth0", "tips": [["inet", "Address 10.0.5.17, mask 24: the street is the first three numbers."]]}, "options": ["10.0.5.200", "10.0.6.17", "10.1.5.17"], "digest": "da4b67039c7ca8ed14115bb85bc65f336f31da1753be32d6e411519e5998c971"}, {"id": "t2", "type": "choice", "points": 10, "q": "Two computers on one cable: <code>192.168.1.10/25</code> and <code>192.168.1.200/25</code>. Will they hear each other?", "hint": "Look where each street begins and ends.", "level": 2, "b": {"term": "anna:~# ipcalc -nb 192.168.1.10/25\nBROADCAST=192.168.1.127\nNETWORK=192.168.1.0\nboris:~# ipcalc -nb 192.168.1.200/25\nBROADCAST=192.168.1.255\nNETWORK=192.168.1.128", "tips": [["NETWORK=192.168.1.0", "This street begins at 0 …"], ["BROADCAST=192.168.1.127", "… and ends at 127."], ["NETWORK=192.168.1.128", "The other half begins at 128."]]}, "options": ["Yes, three numbers are the same", "No, they are in different halves", "Only Anna hears Boris"], "digest": "db173f70f00030155c9a3fecdb7e6fb188fef6bd5e1643227de8398c5617e771"}, {"id": "t3", "type": "input", "points": 10, "q": "How many computers fit into a street with the mask <code>/27</code>?", "hint": "2 to the power of (32 − 27), minus the first and the last one.", "example": "<p>/28</p><ol><li>32 − 28 = 4 bits for the house</li><li>2⁴ = 16 numbers</li><li>16 − 2 = <b>14</b></li></ol>", "level": 2, "b": {"term": "$ ipcalc -nb 192.168.1.33/27\nBROADCAST=192.168.1.63\nNETWORK=192.168.1.32", "tips": [["BROADCAST", "The last number is for everybody."], ["NETWORK", "The first number is the name of the street."]]}, "kind": "num", "digest": "0552d909291b5be88c868bbae1f98b430f39c9d965f30faa11e97d55c47ba3d0"}, {"id": "t4", "type": "net", "points": 25, "q": "Anna and Boris do not hear each other. The addresses were typed by somebody in a hurry. Find the mistake and repair it so that Boris keeps the address <code>10.0.0.9</code>.", "hint": "Compare the two lines <code>inet</code>. The numbers after the slash have to be the same.", "explain": "With <code>/30</code> the street of Boris has only two houses, 9 and 10. Anna with her 5 was a stranger to him.", "level": 2, "b": {"net": {"n": {"anna": {"k": "pc", "s": "ip addr add 10.0.0.5/24 dev eth0"}, "boris": {"k": "pc", "s": "ip addr add 10.0.0.9/30 dev eth0"}}, "at": "anna boris", "w": ["anna.0 boris.0"]}}, "goals": [["saw reply boris>anna", "Boris answers Anna"], ["sh boris: ip -o -4 addr show dev eth0 | grep -q 'inet 10.0.0.9/24 '", "Boris has the right mask"]]}, {"id": "t5", "type": "code", "points": 20, "q": "Neighbours or not? <span class=\"c0-more\">The function gets two addresses as numbers and a mask. It must say whether both lie in one street. The line that makes the mask out of its length is missing.</span>", "hint": "How many numbers does such a street have?", "example": "<p>/30</p><ol><li>32 − 30 = 2</li><li>2² = <b>4</b> numbers</li></ol>", "level": 3, "starter": {"py": "def number(ip):\n    a, b, c, d = map(int, ip.split(\".\"))\n    return a * 2**24 + b * 2**16 + c * 2**8 + d\n\ndef neighbours(x, y, length):\n    houses = 1            # fix this line\n    return number(x) // houses == number(y) // houses\n\nprint(neighbours(\"192.168.1.10\", \"192.168.1.200\", 24))\nprint(neighbours(\"192.168.1.10\", \"192.168.1.200\", 25))\n", "js": "function number(ip) {\n  const [a, b, c, d] = ip.split(\".\").map(Number);\n  return a * 2 ** 24 + b * 2 ** 16 + c * 2 ** 8 + d;\n}\n\nfunction neighbours(x, y, length) {\n  const houses = 1;            // fix this line\n  return Math.floor(number(x) / houses) === Math.floor(number(y) / houses);\n}\n\nconsole.log(neighbours(\"192.168.1.10\", \"192.168.1.200\", 24));\nconsole.log(neighbours(\"192.168.1.10\", \"192.168.1.200\", 25));\n"}, "check": {"fn": "neighbours", "cases": [[["192.168.1.10", "192.168.1.200", 24], true], [["192.168.1.10", "192.168.1.200", 25], false], [["10.0.0.5", "10.0.0.9", 30], false], [["192.168.1.1", "192.168.2.2", 16], true]]}}]}</script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1.5 2.5 1 5-1 6.5 3-1 5.5.5 6.5 3-1-.5-2.5-.3-3.5.5 2 1 3 3.5 2.5 6-1.3-2-3.5-3-6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2c-1.5 2.5-1 5 1 6.5-3-1-5.5.5-6.5 3 1-.5 2.5-.3 3.5.5-2 1-3 3.5-2.5 6 1.3-2 3.5-3 6-2.8" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v9M9 21h6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> VERAQIS</a>
+        <p class="note mt-10">Proof-first safety tools.</p>
+      </div>
+      <div>
+        <div class="colhead">Fix an error</div>
+        <a href="/guides/repair-corrupted-zip/">Corrupted ZIP file</a>
+        <a href="/guides/zip-file-wont-open/">A ZIP that will not open</a>
+        <a href="/guides/central-directory-not-found/">End of central directory not found</a>
+        <a href="/guides/zip-crc-error/">CRC failed</a>
+        <a href="/guides/unexpected-end-of-zip/">Unexpected end of archive</a>
+        <a href="/guides/compressed-zipped-folder-is-invalid/">“Compressed (zipped) Folder is invalid”</a>
+        <a href="/guides/7-zip-errors/">7-Zip error messages</a>
+        <a href="/guides/tar-gz-errors/">tar / gzip: unexpected end of file</a>
+        <a href="/tools/zip-checker/">Check a ZIP in your browser</a>
+        <a href="/guides/">All guides</a>
+      </div>
+      <div>
+        <div class="colhead">Repair a file</div>
+        <a href="/engine/structural-repair/">ZIP, TAR, GZIP, ISO repair</a>
+        <a href="/engine/repair-pdf/">Repair a PDF</a>
+        <a href="/engine/recover-office-documents/">Recover DOCX, XLSX, PPTX</a>
+        <a href="/engine/recover-sqlite-database/">Recover a SQLite database</a>
+        <a href="/engine/7z-recovery/">Recover a 7z archive</a>
+        <a href="/engine/open-rar-online/">Open a RAR file online</a>
+        <a href="/engine/check-file-integrity/">Check if a file is corrupted</a>
+        <a href="/tools/">All browser tools</a>
+      </div>
+      <div>
+        <div class="colhead">Products</div>
+        <a href="/studio/engine/">Full engine — free in your browser</a>
+        <a href="/engine/">How the engine works</a>
+        <a href="/recovery.html">Verified ZIP recovery</a>
+        <a href="/mobile.html">VERAQIS Archiver for Android</a>
+        <a href="/studio/">VERAQIS Studio (in-browser)</a>
+        <a href="/download.html">Downloads &amp; release status</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <div class="colhead">Evidence</div>
+        <a href="/reference/evidence-model/">Evidence model</a>
+        <a href="/testing.html">Test record</a>
+        <a href="/research/">Research</a>
+        <a href="/formats/zip/">ZIP format reference</a>
+        <a href="/formats/">All format references</a>
+        <a href="/play/">Archive safety games</a>
+        <a href="/reference/">Reference &amp; glossary</a>
+        <a href="/reports.html">Reports &amp; verification</a>
+      </div>
+      <div>
+        <div class="colhead">Company</div>
+        <a href="/about.html">About VERAQIS</a>
+        <a href="/contact.html">Contact / Support</a>
+        <a href="/security.html">Security</a>
+        <a href="/changelog.html">Changelog</a>
+      </div>
+    </div>
+    <hr>
+    <p class="note">© 2026 VERAQIS · offline-first, no telemetry · <span class="mono">v0.2.1 beta</span> ·
+      this site is statically hosted and does not upload files or send telemetry.
+      <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>
